@@ -31,7 +31,7 @@ for (const c of CATEGORIES) {
   lines.push('')
 }
 
-lines.push('## How to ship a tool', '')
+lines.push('## How to ship a tool', '', 'Every tool follows [APP_PRINCIPLES.md](APP_PRINCIPLES.md) and its Definition of Done checklist.', '')
 lines.push('1. Build `src/apps/<Name>.tsx` (client component, shared `.tool` styles) and register it in `src/apps/registry.tsx` + `src/apps/options.ts`.')
 lines.push('2. In the admin, open the tool (already created from this roadmap), set **Component**, add features, how-to steps, guide and FAQs.')
 lines.push('3. Change status to **Live** (or Beta). It then appears in listings, the sitemap, `llms.txt` and is auto-linked from articles.')
