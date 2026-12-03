@@ -1,0 +1,10 @@
+# Add to the Caddyfile that already serves safcstats.co.uk, then: caddy reload
+techieshelp.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3100
+	# If Caddy runs in Docker on the same network instead, use: reverse_proxy techieshelp:3000
+}
+
+www.techieshelp.com {
+	redir https://techieshelp.com{uri} permanent
+}

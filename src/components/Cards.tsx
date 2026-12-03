@@ -1,0 +1,67 @@
+import Link from 'next/link'
+import Image from 'next/image'
+import type { App, Article, Category, Media } from '@/payload-types'
+import { formatDate } from '@/lib/site'
+
+const STATUS: Record<string, { cls: string; label: string }> = {
+  live: { cls: 'live', label: 'Live' },
+  beta: { cls: 'beta', label: 'Beta' },
+  'coming-soon': { cls: 'soon', label: 'Coming soon' },
+}
+
+export function StatusChip({ status }: { status: App['status'] }) {
+  const s = STATUS[status] ?? STATUS['coming-soon']
+  return <span className={`chip ${s.cls}`}>{s.label}</span>
+}
+
+export function AppCard({ app, big }: { app: App; big?: boolean }) {
+  const cat = typeof app.category === 'object' ? (app.category as Category | null) : null
+  return (
+    <article className={`card app-card reveal ${big ? 'feature-big' : ''}`} data-accent={app.accent ?? 'cyan'}>
+      <div className="top">
+        <div className="app-glyph" aria-hidden="true">{app.icon || '⌘'}</div>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'end' }}>
+          {app.sponsorship?.isSponsored && <span className="chip sponsored">{app.sponsorship.label || 'Sponsored'}</span>}
+          <StatusChip status={app.status} />
+        </div>
+      </div>
+      <h3>
+        <Link href={`/apps/${app.slug}`} className="card-link">{app.name}</Link>
+      </h3>
+      <p>{app.tagline}</p>
+      <div className="meta">
+        {cat && <span className="mono">#{cat.slug}</span>}
+        {app.audience && <span>For {app.audience}</span>}
+      </div>
+    </article>
+  )
+}
+
+export function ArticleCard({ article }: { article: Article }) {
+  const hero = typeof article.heroImage === 'object' ? (article.heroImage as Media | null) : null
+  const cats = (article.categories ?? []).filter((c): c is Category => typeof c === 'object')
+  const accent = cats[0]?.accent ?? 'violet'
+  return (
+    <article className="card article-card reveal" data-accent={accent}>
+      <div className="thumb">
+        {hero?.url ? (
+          <Image src={hero.sizes?.card?.url || hero.url} alt={hero.alt} width={960} height={540} />
+        ) : (
+          <div className="thumb-gen" aria-hidden="true">{`</${cats[0]?.slug ?? 'insight'}>`}</div>
+        )}
+      </div>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        {article.sponsorship?.isSponsored && <span className="chip sponsored">{article.sponsorship.label || 'Sponsored'}</span>}
+        {cats.slice(0, 2).map((c) => <span className="chip" key={c.id}>{c.name}</span>)}
+      </div>
+      <h3>
+        <Link href={`/articles/${article.slug}`} className="card-link">{article.title}</Link>
+      </h3>
+      <p>{article.excerpt}</p>
+      <div className="meta">
+        <time dateTime={article.publishedAt ?? undefined}>{formatDate(article.publishedAt)}</time>
+        {article.readingTime ? <span>· {article.readingTime} min read</span> : null}
+      </div>
+    </article>
+  )
+}

@@ -1,0 +1,115 @@
+import type { GlobalConfig } from 'payload'
+import { anyone, isAdmin } from '../access'
+
+export const Integrations: GlobalConfig = {
+  slug: 'integrations',
+  label: 'Analytics & Ads',
+  admin: {
+    group: 'Settings',
+    description: 'Google Analytics, AdSense, consent, search-engine verification and AI crawler policy. No code changes needed.',
+  },
+  access: { read: anyone, update: isAdmin },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Google Analytics',
+          fields: [
+            {
+              name: 'ga4MeasurementId',
+              label: 'GA4 Measurement ID',
+              type: 'text',
+              admin: { placeholder: 'G-XXXXXXXXXX', description: 'From Google Analytics → Admin → Data streams.' },
+              validate: (v: unknown) => !v || /^G-[A-Z0-9]+$/.test(String(v)) || 'Should look like G-XXXXXXXXXX',
+            },
+            {
+              name: 'gtmContainerId',
+              label: 'Google Tag Manager ID (optional)',
+              type: 'text',
+              admin: { placeholder: 'GTM-XXXXXXX', description: 'Only if you prefer to manage tags in GTM. Usually leave empty.' },
+            },
+            {
+              name: 'trackAppEvents',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: { description: 'Send GA4 events when people use a tool (e.g. "app_use") and click sponsor ads.' },
+            },
+          ],
+        },
+        {
+          label: 'AdSense',
+          fields: [
+            { name: 'adsenseEnabled', type: 'checkbox', defaultValue: false },
+            {
+              name: 'adsenseClientId',
+              label: 'Publisher ID',
+              type: 'text',
+              admin: { placeholder: 'ca-pub-0000000000000000' },
+              validate: (v: unknown) => !v || /^ca-pub-\d+$/.test(String(v)) || 'Should look like ca-pub-0000000000000000',
+            },
+            {
+              name: 'adsenseAutoAds',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: { description: 'Let Google place extra ads automatically. Off keeps full control via ad slots.' },
+            },
+            {
+              name: 'adsTxtExtra',
+              label: 'Extra ads.txt lines',
+              type: 'textarea',
+              admin: { description: 'The AdSense line is added to /ads.txt automatically. Add other ad networks here.' },
+            },
+            {
+              name: 'showHouseAds',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: { description: 'When a slot has no ad booked, show an "Advertise here" card that links to /advertise.' },
+            },
+          ],
+        },
+        {
+          label: 'Consent & privacy',
+          fields: [
+            {
+              name: 'consentMode',
+              type: 'select',
+              defaultValue: 'builtin',
+              options: [
+                { label: 'Built-in banner (Google Consent Mode v2, tags load only after consent)', value: 'builtin' },
+                { label: 'Google certified CMP (AdSense "Privacy & messaging") — recommended once AdSense is on', value: 'google-cmp' },
+                { label: 'None (not recommended in the UK/EU)', value: 'none' },
+              ],
+            },
+            {
+              name: 'bannerText',
+              type: 'textarea',
+              defaultValue:
+                'We use cookies for anonymous analytics and, if you allow it, ads that keep the tools free. You choose.',
+            },
+          ],
+        },
+        {
+          label: 'Search & AI',
+          fields: [
+            { name: 'googleSiteVerification', type: 'text', admin: { description: 'Search Console HTML-tag content value (if not using DNS).' } },
+            { name: 'bingSiteVerification', type: 'text' },
+            {
+              name: 'allowAiCrawlers',
+              label: 'Allow AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…)',
+              type: 'checkbox',
+              defaultValue: true,
+              admin: { description: 'On = your content can be cited in AI answers (GEO). Off = blocked in robots.txt.' },
+            },
+            {
+              name: 'llmsIntro',
+              label: 'llms.txt intro',
+              type: 'textarea',
+              admin: { description: 'Short description of the site for AI agents, served at /llms.txt.' },
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

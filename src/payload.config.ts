@@ -1,0 +1,68 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { redirectsPlugin } from '@payloadcms/plugin-redirects'
+import { seoPlugin } from '@payloadcms/plugin-seo'
+import path from 'path'
+import { buildConfig } from 'payload'
+import { fileURLToPath } from 'url'
+import sharp from 'sharp'
+
+import { isAdmin, anyone } from './access'
+import { Ads } from './collections/Ads'
+import { Apps } from './collections/Apps'
+import { Articles } from './collections/Articles'
+import { Authors } from './collections/Authors'
+import { Categories } from './collections/Categories'
+import { LegacyHits } from './collections/LegacyHits'
+import { Media } from './collections/Media'
+import { Sponsors } from './collections/Sponsors'
+import { Users } from './collections/Users'
+import { Integrations } from './globals/Integrations'
+import { SiteSettings } from './globals/SiteSettings'
+import { richEditor } from './lib/editor'
+import { siteUrl } from './lib/site'
+import { migrations } from './migrations'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+export default buildConfig({
+  serverURL: siteUrl,
+  admin: {
+    user: Users.slug,
+    importMap: { baseDir: path.resolve(dirname) },
+    meta: { titleSuffix: ' · Techies Help admin' },
+    theme: 'dark',
+    avatar: 'default',
+  },
+  collections: [Articles, Apps, Categories, Authors, Media, Sponsors, Ads, LegacyHits, Users],
+  globals: [SiteSettings, Integrations],
+  editor: richEditor,
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Development: schema is pushed automatically. Production: migrations in src/migrations run on start-up.
+    push: process.env.NODE_ENV !== 'production',
+    prodMigrations: migrations,
+  }),
+  sharp,
+  plugins: [
+    seoPlugin({
+      generateTitle: ({ doc }) => `${doc?.title ?? doc?.name ?? ''} · Techies Help`,
+      generateURL: ({ doc, collectionConfig }) =>
+        `${siteUrl}/${collectionConfig?.slug === 'apps' ? 'apps' : 'articles'}/${doc?.slug ?? ''}`,
+    }),
+    redirectsPlugin({
+      collections: ['articles', 'apps'],
+      overrides: {
+        admin: {
+          group: 'SEO',
+          description:
+            'Map old techieshelp.com URLs to new pages. Anything not listed here is sent to the homepage automatically. Check "Legacy URL hits" to see which old URLs still get traffic.',
+        },
+        access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
+      },
+      redirectTypes: ['301', '302'],
+    }),
+  ],
+})

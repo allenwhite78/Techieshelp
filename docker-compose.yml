@@ -1,0 +1,56 @@
+# Techies Help — runs alongside SAFC Stats on the same droplet, with its OWN
+# Postgres container and volumes so it can't affect SAFC Stats.
+#
+#   Caddy:   docker compose up -d --build      (+ deploy/Caddyfile.snippet)
+#   Traefik: docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d --build
+services:
+  techieshelp:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://techieshelp.com}
+    container_name: techieshelp
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://techieshelp:${POSTGRES_PASSWORD}@techieshelp-db:5432/techieshelp
+    depends_on:
+      techieshelp-db:
+        condition: service_healthy
+    volumes:
+      - techieshelp_media:/app/media
+    ports:
+      - '127.0.0.1:3100:3000' # localhost only; the proxy in front handles HTTPS
+
+  # One-off starter content:  docker compose --profile seed run --rm techieshelp-seed
+  techieshelp-seed:
+    profiles: [seed]
+    build: { context: ., target: builder }
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://techieshelp:${POSTGRES_PASSWORD}@techieshelp-db:5432/techieshelp
+    depends_on:
+      techieshelp-db:
+        condition: service_healthy
+    command: npm run seed
+
+  techieshelp-db:
+    image: postgres:16-alpine
+    container_name: techieshelp-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: techieshelp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: techieshelp
+    volumes:
+      - techieshelp_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U techieshelp']
+      interval: 10s
+      retries: 5
+
+volumes:
+  techieshelp_pg:
+  techieshelp_media:

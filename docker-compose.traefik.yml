@@ -1,0 +1,21 @@
+# Traefik override. Set TRAEFIK_NETWORK / TRAEFIK_ENTRYPOINT / TRAEFIK_CERTRESOLVER in .env
+# to match the Traefik setup already serving safcstats.co.uk (check its labels).
+services:
+  techieshelp:
+    networks: [default, proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=${TRAEFIK_NETWORK:-proxy}
+      - traefik.http.routers.techieshelp.rule=Host(`techieshelp.com`) || Host(`www.techieshelp.com`)
+      - traefik.http.routers.techieshelp.entrypoints=${TRAEFIK_ENTRYPOINT:-websecure}
+      - traefik.http.routers.techieshelp.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.routers.techieshelp.middlewares=techieshelp-www
+      - traefik.http.middlewares.techieshelp-www.redirectregex.regex=^https?://www\.techieshelp\.com/(.*)
+      - traefik.http.middlewares.techieshelp-www.redirectregex.replacement=https://techieshelp.com/$${1}
+      - traefik.http.middlewares.techieshelp-www.redirectregex.permanent=true
+      - traefik.http.services.techieshelp.loadbalancer.server.port=3000
+
+networks:
+  proxy:
+    name: ${TRAEFIK_NETWORK:-proxy}
+    external: true
