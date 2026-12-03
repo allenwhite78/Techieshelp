@@ -18,9 +18,13 @@ export const getIntegrations = cache(async (): Promise<Integration> => {
 
 const published: Where = { _status: { equals: 'published' } }
 
-export async function getApps(opts: { featured?: boolean; limit?: number } = {}): Promise<App[]> {
+/** Published tools. Planned (roadmap-only) tools are excluded unless includePlanned is set. */
+export async function getApps(opts: { featured?: boolean; limit?: number; includePlanned?: boolean } = {}): Promise<App[]> {
   const p = await getClient()
-  const where: Where = opts.featured ? { and: [published, { featured: { equals: true } }] } : published
+  const and: Where[] = [published]
+  if (!opts.includePlanned) and.push({ status: { not_equals: 'planned' } })
+  if (opts.featured) and.push({ featured: { equals: true } })
+  const where: Where = { and }
   const res = await p.find({ collection: 'apps', where, sort: 'order', limit: opts.limit ?? 100, depth: 1 })
   return res.docs
 }
@@ -53,7 +57,7 @@ export const getCategory = cache(async (slug: string) => {
 
 export async function getCategories() {
   const p = await getClient()
-  return (await p.find({ collection: 'categories', limit: 50, sort: 'name' })).docs
+  return (await p.find({ collection: 'categories', limit: 100, sort: 'order' })).docs
 }
 
 export async function getSupporters() {
@@ -97,9 +101,11 @@ export async function getAdsForSlot(slot: string, ctx: { appId?: number; categor
 export async function search(q: string) {
   const p = await getClient()
   const like = { like: q }
-  const [apps, articles] = await Promise.all([
+  const [apps, articles, cats, tags] = await Promise.all([
     p.find({ collection: 'apps', where: { and: [published, { or: [{ name: like }, { tagline: like }, { summary: like }] }] }, limit: 20, depth: 1 }),
     p.find({ collection: 'articles', where: { and: [published, { or: [{ title: like }, { excerpt: like }] }] }, limit: 20, depth: 1 }),
+    p.find({ collection: 'categories', where: { name: like }, limit: 10 }),
+    p.find({ collection: 'tags', where: { name: like }, limit: 20 }),
   ])
-  return { apps: apps.docs, articles: articles.docs }
+  return { apps: apps.docs, articles: articles.docs, categories: cats.docs, tags: tags.docs }
 }

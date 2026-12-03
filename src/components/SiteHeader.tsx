@@ -2,10 +2,11 @@ import Link from 'next/link'
 import type { SiteSetting } from '@/payload-types'
 
 const NAV = [
-  { href: '/apps', label: 'Apps' },
+  { href: '/apps', label: 'Tools' },
   { href: '/articles', label: 'Articles' },
+  { href: '/topics', label: 'Topics' },
+  { href: '/roadmap', label: 'Roadmap' },
   { href: '/vision', label: 'Vision' },
-  { href: '/about', label: 'About' },
   { href: '/advertise', label: 'Advertise' },
 ]
 

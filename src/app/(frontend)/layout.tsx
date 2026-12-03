@@ -9,7 +9,8 @@ import Analytics from '@/components/Analytics'
 import Spotlight from '@/components/Spotlight'
 import JsonLd from '@/components/JsonLd'
 import AdSlot from '@/components/AdSlot'
-import { getIntegrations, getSettings } from '@/lib/data'
+import { getApps, getIntegrations, getSettings } from '@/lib/data'
+import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { siteLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 
@@ -38,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, integ] = await Promise.all([getSettings(), getIntegrations()])
+  const [settings, integ, topics, tools] = await Promise.all([getSettings(), getIntegrations(), getTopicsWithCounts(), getApps()])
   return (
     <html lang="en-GB" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
@@ -51,7 +52,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div className="wrap" style={{ marginTop: 48 }}>
           <AdSlot slot="footer-banner" />
         </div>
-        <SiteFooter settings={settings} showCookieButton={(integ.consentMode ?? 'builtin') === 'builtin'} />
+        <SiteFooter settings={settings} showCookieButton={(integ.consentMode ?? 'builtin') === 'builtin'} topics={topics} tools={tools.filter((t) => t.status !== 'coming-soon').concat(tools.filter((t) => t.status === 'coming-soon'))} />
         <Analytics
           ga4Id={integ.ga4MeasurementId}
           gtmId={integ.gtmContainerId}

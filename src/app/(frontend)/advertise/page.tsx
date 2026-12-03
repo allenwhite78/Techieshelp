@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import { getSettings } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
@@ -17,6 +18,7 @@ export default async function AdvertisePage() {
     <div className="wrap">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Advertise on Techies Help' }} />
       <header className="page-head">
+        <Breadcrumbs items={[{ name: 'Advertise', href: '/advertise' }]} />
         <span className="eyebrow">Advertise &amp; sponsor</span>
         <h1>Reach the people who choose and run the tech.</h1>
         <p>Techies Help readers are engineers, sysadmins and architects — the people who evaluate, recommend and run infrastructure, cloud and Microsoft platforms. Placements are few, relevant and clearly labelled.</p>

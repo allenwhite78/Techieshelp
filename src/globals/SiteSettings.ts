@@ -19,7 +19,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'description',
               type: 'textarea',
               defaultValue:
-                'Free, practical tools and plain-English insight for IT engineers, sysadmins and architects — from a practitioner who has been doing this since the early 2000s.',
+                'Free, practical tools and plain-English insight for IT engineers, sysadmins and architects — built and written by a working solutions architect.',
             },
             { name: 'defaultOgImage', type: 'upload', relationTo: 'media', admin: { description: 'Fallback social image. If empty, one is generated automatically.' } },
             { name: 'contactEmail', type: 'email', admin: { description: 'Shown on the Advertise page.' } },
@@ -53,13 +53,13 @@ export const SiteSettings: GlobalConfig = {
         {
           label: 'Homepage',
           fields: [
-            { name: 'heroEyebrow', type: 'text', defaultValue: 'Online since the 2000s · rebuilt for now' },
+            { name: 'heroEyebrow', type: 'text', defaultValue: 'Free tools · honest insight · no sign-up' },
             { name: 'heroTitle', type: 'text', defaultValue: 'Tools that fix real IT problems.' },
             {
               name: 'heroSubtitle',
               type: 'textarea',
               defaultValue:
-                'Techies Help started as a blog that helped thousands of engineers a day. Now it’s a growing toolkit — free, fast, built by a working architect — with honest write-ups on what’s happening in tech.',
+                'Free, fast, browser-based tools for the jobs IT people actually do — plus plain-English analysis of what’s changing in tech, written by a working solutions architect.',
             },
           ],
         },
