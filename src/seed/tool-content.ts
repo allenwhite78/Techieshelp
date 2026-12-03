@@ -135,4 +135,126 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Does an SLA guarantee uptime?', answer: 'No. An SLA defines the service credit you can claim if availability falls below the target, usually measured monthly. Design for your own availability needs, not just the vendor’s SLA.' },
     ],
   },
+  'address-overlap-checker': {
+    component: 'overlap-checker',
+    features: [
+      { title: 'Finds every overlap', description: 'Paste VNets, VPCs, on-prem sites and VPN peers; see which ranges contain or duplicate each other.' },
+      { title: 'Checks common defaults', description: 'Flags clashes with Docker, the AWS default VPC, Kubernetes and AKS service ranges, CGNAT and link-local.' },
+      { title: 'Suggests free space', description: 'Finds the next free block of any size in 10/8, 172.16/12 or 192.168/16.' },
+      { title: 'Shareable report', description: 'Copy or download the report, or share a link to the exact check.' },
+    ],
+    howTo: [
+      { step: 'Paste your address spaces, one per line', detail: 'Name and CIDR in any order, e.g. "hub-vnet 10.0.0.0/16".' },
+      { step: 'Read the overlaps', detail: 'Red rows overlap one of your other ranges; clashes with defaults are listed separately.' },
+      { step: 'Find a free range for the next network', detail: 'Pick a size and copy the suggestion.' },
+    ],
+    faqs: [
+      { question: 'Why can’t overlapping VNets be peered?', answer: 'Routing needs every destination to be unique. Azure and AWS refuse to peer networks whose address spaces overlap, and VPNs between overlapping ranges need NAT, which adds complexity and breaks some protocols.' },
+      { question: 'Can two CIDR ranges partly overlap?', answer: 'No. Two CIDR blocks are either completely separate, identical, or one sits entirely inside the other. That’s why the checker reports “contains” rather than partial overlaps.' },
+      { question: 'Why check against Docker and Kubernetes ranges?', answer: 'Docker’s default bridge (172.17.0.0/16) and Kubernetes service ranges are created automatically. If your corporate network uses the same range, hosts and pods can’t reach those destinations, and the cause is hard to spot.' },
+    ],
+  },
+  'email-auth-record-generator': {
+    component: 'email-auth-records',
+    features: [
+      { title: 'SPF builder', description: 'Tick your email services, add your own IPs, and get a valid record with the DNS lookup count.' },
+      { title: 'DKIM and DMARC', description: 'Turn a public key into a DKIM record, and build a DMARC policy with reporting.' },
+      { title: 'SPF checker', description: 'Paste an existing record to find +all, ptr, ordering mistakes and lookup-limit problems.' },
+      { title: 'Ready for your DNS host', description: 'Host name, type and value, plus a BIND zone-file line with long values split correctly.' },
+    ],
+    howTo: [
+      { step: 'Enter your domain', detail: '' },
+      { step: 'Build SPF: tick every service that sends as you', detail: 'Start with ~all, then move to -all once reports look clean.' },
+      { step: 'Add DKIM for each sender that gives you a key', detail: 'Microsoft 365 and Google create DKIM for you in their admin centres.' },
+      { step: 'Publish DMARC with p=none and a report address', detail: 'Review reports for a few weeks, then move to quarantine and reject.' },
+    ],
+    faqs: [
+      { question: 'Can a domain have two SPF records?', answer: 'No. A domain must have exactly one TXT record starting v=spf1. Two records cause a permanent error and SPF fails for all mail. Merge them into one.' },
+      { question: 'What is the SPF 10 lookup limit?', answer: 'Evaluating SPF may trigger at most 10 DNS lookups, counting include, a, mx, exists and redirect, including those inside the records you include. Exceed it and receivers return a permanent error.' },
+      { question: 'What is the difference between ~all and -all?', answer: '~all (soft fail) asks receivers to accept but mark mail from unlisted servers; -all (fail) asks them to reject it. With DMARC in place, either works; -all is the stronger statement.' },
+      { question: 'What DMARC policy should I start with?', answer: 'Start with p=none and a rua report address to see who sends as your domain. Once all legitimate mail passes, move to p=quarantine, then p=reject.' },
+    ],
+  },
+  'ssl-certificate-csr-toolkit': {
+    component: 'cert-toolkit',
+    features: [
+      { title: 'Decode certificates and CSRs', description: 'Subject, issuer, validity, key size, signature, SANs, key usage and SHA-256 fingerprint for certificates, chains and requests.' },
+      { title: 'Spot problems', description: 'Expired or expiring, missing SANs, weak keys, SHA-1, self-signed and over-long lifetimes.' },
+      { title: 'Build a CSR', description: 'OpenSSL config and command, or a Windows certreq INF, with every SAN in place.' },
+      { title: 'Private by design', description: 'Decoded in your browser. Private keys are detected and refused.' },
+    ],
+    howTo: [
+      { step: 'To check a certificate, paste the PEM text', detail: 'A whole chain works: each certificate is decoded separately.' },
+      { step: 'Read the findings', detail: 'Red items will cause browser errors; amber ones are worth fixing.' },
+      { step: 'To request a certificate, switch to Build a CSR', detail: 'Enter the hostname and every other name the service answers to.' },
+      { step: 'Run the generated command on your server', detail: 'The private key stays on your machine; send only the .csr to your CA.' },
+    ],
+    faqs: [
+      { question: 'Why does the certificate need Subject Alternative Names?', answer: 'Browsers ignore the Common Name and only check the SAN list. A certificate without the hostname in its SANs shows a name-mismatch error, even if the CN is right.' },
+      { question: 'How long can a public TLS certificate be valid?', answer: 'Publicly trusted certificates are currently limited to 398 days, and the CA/Browser Forum has agreed to shorten this in stages. Automate renewal (for example with ACME) where you can.' },
+      { question: 'Is it safe to paste a certificate here?', answer: 'Yes. Certificates and CSRs contain only public information, and they’re decoded in your browser. Never paste a private key into any website; this tool refuses them.' },
+      { question: 'RSA or ECDSA?', answer: 'RSA 2048 works with everything. ECDSA P-256 gives equivalent security with smaller keys and faster handshakes, and is supported by all modern clients; some very old devices only support RSA.' },
+    ],
+  },
+  'email-header-analyzer': {
+    component: 'header-analyzer',
+    features: [
+      { title: 'Authentication at a glance', description: 'SPF, DKIM, DMARC and Microsoft composite authentication results, with the domains involved.' },
+      { title: 'Phishing tells', description: 'Display-name spoofing, Reply-To redirection, misaligned senders and spam verdicts.' },
+      { title: 'Delivery route', description: 'Every Received hop, oldest first, with the delay at each step.' },
+      { title: 'Local only', description: 'Headers contain names and addresses, so they’re parsed in your browser and never uploaded.' },
+    ],
+    howTo: [
+      { step: 'Copy the message headers from your mail client', detail: 'Instructions for Outlook and Gmail are shown above the input.' },
+      { step: 'Paste them in', detail: 'Only the headers are needed, not the message body.' },
+      { step: 'Read the verdict and findings', detail: 'Red findings are strong warning signs; amber ones need a second look.' },
+      { step: 'Copy the report for your ticket or security team', detail: '' },
+    ],
+    faqs: [
+      { question: 'Can headers prove an email is genuine?', answer: 'They show whether the sending server was authorised and the message unaltered. They can’t detect a compromised real account sending genuine-looking mail, so treat unexpected requests with caution regardless.' },
+      { question: 'What does DMARC fail mean?', answer: 'Neither SPF nor DKIM passed for a domain that aligns with the visible From address. It’s the strongest sign that the From address was forged.' },
+      { question: 'Why is the Return-Path different from the From address?', answer: 'Mailing services and CRMs send on your behalf and use their own bounce address. That’s normal if DMARC passes; combined with a DMARC failure it’s a warning sign.' },
+      { question: 'What is SCL in Microsoft 365 headers?', answer: 'The Spam Confidence Level: −1 means filtering was bypassed, 0–1 not spam, 5–6 spam and 9 high-confidence spam.' },
+    ],
+  },
+  'security-header-builder': {
+    component: 'security-headers',
+    features: [
+      { title: 'All the important headers', description: 'HSTS, Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, X-Frame-Options and cross-origin policies.' },
+      { title: 'CSP made practical', description: 'Add origins per resource type, toggle inline styles, and start in report-only mode.' },
+      { title: 'Config for your server', description: 'Ready-to-paste Nginx, Apache, Caddy, IIS, Cloudflare Pages / Netlify and Next.js configuration.' },
+      { title: 'Warnings that matter', description: 'Explains the risk of unsafe-inline, HSTS preload and cross-origin isolation before you deploy.' },
+    ],
+    howTo: [
+      { step: 'Start from the sample or the strict preset', detail: '' },
+      { step: 'List the external origins your site loads from', detail: 'Check your browser’s Network tab for scripts, fonts and APIs.' },
+      { step: 'Pick your server and copy the configuration', detail: '' },
+      { step: 'Deploy CSP in report-only mode, fix violations, then enforce', detail: '' },
+    ],
+    faqs: [
+      { question: 'Do I still need X-Frame-Options if I set frame-ancestors?', answer: 'Modern browsers use CSP frame-ancestors and ignore X-Frame-Options when both are present. Keeping X-Frame-Options covers older browsers and some scanners.' },
+      { question: 'Why start CSP in report-only mode?', answer: 'A strict policy often blocks something you forgot, such as an analytics script or font. Report-only shows the violations without breaking the site, so you can fix the policy first.' },
+      { question: 'What does HSTS preload do?', answer: 'It adds your domain to a list built into browsers so they never connect over plain HTTP. It requires includeSubDomains and a max-age of at least a year, and removal takes months, so make sure every subdomain supports HTTPS first.' },
+    ],
+  },
+  'cloud-naming-generator': {
+    component: 'cloud-naming',
+    features: [
+      { title: 'CAF-style names', description: 'Resource-type abbreviations from Microsoft’s Cloud Adoption Framework, with environment, region and instance.' },
+      { title: 'Checks the rules', description: 'Length limits, character rules and globally unique names, with automatic hyphen removal where needed.' },
+      { title: 'Export', description: 'CSV for documentation, or a Terraform locals block to use in code.' },
+      { title: 'Shareable', description: 'Agree a convention by sharing a link with your team.' },
+    ],
+    howTo: [
+      { step: 'Enter an optional org prefix and the workload name', detail: '' },
+      { step: 'Choose the environment, region and instance number', detail: '' },
+      { step: 'Pick the resources you need', detail: 'Red rows break a naming rule; shorten the workload name.' },
+      { step: 'Copy the CSV or Terraform locals', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why do storage account names have no hyphens?', answer: 'Storage account names must be 3–24 lowercase letters and numbers only, and globally unique because they become part of the account’s public URL.' },
+      { question: 'Should names include the cost centre or owner?', answer: 'No. Names are hard to change, and owners and cost centres change often. Put that information in tags instead and keep names to type, workload, environment, region and instance.' },
+      { question: 'Why is the Windows VM name limited to 15 characters?', answer: 'Azure uses the VM name as the Windows computer name by default, and Windows NetBIOS names are limited to 15 characters.' },
+    ],
+  },
 }

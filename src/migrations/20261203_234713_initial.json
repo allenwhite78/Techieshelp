@@ -6695,6 +6695,12 @@
         "config-formatter",
         "copy-command-builder",
         "sla-calculator",
+        "overlap-checker",
+        "email-auth-records",
+        "cert-toolkit",
+        "header-analyzer",
+        "security-headers",
+        "cloud-naming",
         "placeholder"
       ]
     },
@@ -6765,6 +6771,12 @@
         "config-formatter",
         "copy-command-builder",
         "sla-calculator",
+        "overlap-checker",
+        "email-auth-records",
+        "cert-toolkit",
+        "header-analyzer",
+        "security-headers",
+        "cloud-naming",
         "placeholder"
       ]
     },
@@ -6911,6 +6923,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "9950b4ef-209a-49f3-8c14-88a82a770204",
+  "id": "8d914a8b-2433-4e1e-9259-cf6e14991881",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

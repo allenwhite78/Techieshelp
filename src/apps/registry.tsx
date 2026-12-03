@@ -15,5 +15,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'config-formatter': dynamic(() => import('./ConfigFormatter')),
   'copy-command-builder': dynamic(() => import('./CopyCommandBuilder')),
   'sla-calculator': dynamic(() => import('./SlaCalculator')),
+  'overlap-checker': dynamic(() => import('./OverlapChecker')),
+  'email-auth-records': dynamic(() => import('./EmailAuth')),
+  'cert-toolkit': dynamic(() => import('./CertToolkit')),
+  'header-analyzer': dynamic(() => import('./HeaderAnalyzer')),
+  'security-headers': dynamic(() => import('./SecurityHeaders')),
+  'cloud-naming': dynamic(() => import('./CloudNaming')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

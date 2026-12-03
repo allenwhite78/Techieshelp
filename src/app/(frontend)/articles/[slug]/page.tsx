@@ -9,6 +9,8 @@ import RichText from '@/components/RichText'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { AuthorBox, Avatar, Faq, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips, TopicChips } from '@/components/Taxonomy'
+import ShareBar from '@/components/ShareBar'
+import { absoluteUrl } from '@/lib/site'
 import { getArticle } from '@/lib/data'
 import { extractToc } from '@/lib/lexical'
 import { adjacentArticles, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
@@ -84,7 +86,10 @@ export default async function ArticlePage({ params }: P) {
             {a.readingTime ? ` · ${a.readingTime} min read` : ''}
           </span>
         </div>
-        <div style={{ marginTop: 16 }}><TopicChips items={cats} /></div>
+        <div style={{ marginTop: 16, display: 'grid', gap: 12 }}>
+          <TopicChips items={cats} />
+          <ShareBar title={a.title} url={absoluteUrl(`/articles/${a.slug}`)} compact />
+        </div>
       </header>
 
       <SponsorDisclosure s={a.sponsorship} />
@@ -113,6 +118,10 @@ export default async function ArticlePage({ params }: P) {
             </>
           )}
           <div style={{ marginTop: 32 }}><TagChips items={tags} label /></div>
+          <div className="share-block">
+            <p>Know someone who’d find this useful?</p>
+            <ShareBar title={a.title} url={absoluteUrl(`/articles/${a.slug}`)} />
+          </div>
           <AdSlot slot="article-end" categoryIds={catIds} className="slot-pad" />
           {author && <div style={{ marginTop: 32 }}><AuthorBox author={author} /></div>}
           {(adj.prev || adj.next) && (

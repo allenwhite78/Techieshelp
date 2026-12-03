@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**47 tools in 8 categories.** 6 live · 0 in development · 41 planned.
+**47 tools in 8 categories.** 12 live · 0 in development · 35 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -23,12 +23,12 @@ _High search volume, fast to build, builds a returning audience._
 
 _Client-side security and M365 tools that build credibility, plus timely cost tools._
 
-- 📋 Planned **Cloud Resource Naming Generator** (Architecture & Design)
-- 📋 Planned **Phishing & Email Header Analyzer** (Security & Compliance)
-- 📋 Planned **SSL/TLS Certificate & CSR Toolkit** (Security & Compliance)
-- 📋 Planned **Security Header & CSP Builder** (Security & Compliance)
-- 📋 Planned **VNet / VPC Address Overlap Checker** (Networking & DNS)
-- 📋 Planned **SPF, DKIM & DMARC Record Generator** (Networking & DNS)
+- ✅ Live **Cloud Resource Naming Generator** (Architecture & Design)
+- ✅ Live **Phishing & Email Header Analyzer** (Security & Compliance)
+- ✅ Live **SSL/TLS Certificate & CSR Toolkit** (Security & Compliance)
+- ✅ Live **Security Header & CSP Builder** (Security & Compliance)
+- ✅ Live **VNet / VPC Address Overlap Checker** (Networking & DNS)
+- ✅ Live **SPF, DKIM & DMARC Record Generator** (Networking & DNS)
 - 📋 Planned **M365 & Exchange PowerShell Builder** (Sysadmin & Command Builders)
 - 📋 Planned **Microsoft 365 Licence Comparison** (Microsoft 365 & Endpoint)
 - 📋 Planned **Windows Error Code & BSOD Translator** (Microsoft 365 & Endpoint)
@@ -89,7 +89,7 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **API & Integration Pattern Advisor** <br>`/apps/integration-pattern-advisor` | Answer a few questions about consumers, latency and coupling, and get a recommended integration style (REST, GraphQL, gRPC, WebSockets, or event-driven with Kafka or RabbitMQ), with the trade-offs explained. | 4 | 📋 Planned | Data & Developer Utilities | api |
 | **Identity & Access Blueprint Generator** <br>`/apps/iam-blueprint-generator` | Recommends an authentication and authorisation architecture (OIDC/OAuth 2.0, SAML 2.0, MFA, Zero Trust controls) from your user types, apps and compliance needs. | 4 | 📋 Planned | Security & Compliance | identity, compliance |
 | **Architecture Decision Record (ADR) Generator** <br>`/apps/adr-generator` | A structured form for context, options, decision and consequences that outputs a clean Markdown ADR for Git repos, Confluence or SharePoint. | 3 | 📋 Planned |  | documentation |
-| **Cloud Resource Naming Generator** <br>`/apps/cloud-naming-generator` | Builds a naming convention from your organisation, environment, region and workload, in line with Azure CAF and AWS tagging guidance, and generates names that fit each resource’s length and character rules. | 2 | 📋 Planned | Cloud & FinOps | azure, aws, automation |
+| **Cloud Resource Naming Generator** <br>`/apps/cloud-naming-generator` | Builds a naming convention from your organisation, environment, region and workload, in line with Azure CAF and AWS tagging guidance, and generates names that fit each resource’s length and character rules. | 2 | ✅ Live | Cloud & FinOps | azure, aws, automation |
 | **Well-Architected Review Checklist** <br>`/apps/well-architected-checklist` | An interactive review covering reliability, security, cost, performance and operations, aligned to the AWS and Azure Well-Architected frameworks, with an exportable action list. | 3 | 📋 Planned | Cloud & FinOps | aws, azure, high-availability, cost |
 
 ### ⛨ Security & Compliance
@@ -98,9 +98,9 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **Phishing & Email Header Analyzer** <br>`/apps/email-header-analyzer` | Paste raw email headers to trace Received hops, read SPF/DKIM/DMARC results and spot spoofing. Everything is parsed in your browser. | 2 | 📋 Planned | Microsoft 365 & Endpoint | email-security, incident-response, exchange |
-| **SSL/TLS Certificate & CSR Toolkit** <br>`/apps/ssl-certificate-csr-toolkit` | Decode PEM certificates and CSRs to check Subject Alternative Names, key strength and expiry, and build a complete SAN list and CSR config for multi-name services. _Includes the earlier "Certificate SAN Builder" idea._ | 2 | 📋 Planned | Networking & DNS | certificates, exchange |
-| **Security Header & CSP Builder** <br>`/apps/security-header-builder` | Generates Content-Security-Policy, HSTS, Permissions-Policy and related headers, with ready-to-paste config for Nginx, Apache, Caddy, Cloudflare and IIS. | 2 | 📋 Planned | Networking & DNS | certificates |
+| **Phishing & Email Header Analyzer** <br>`/apps/email-header-analyzer` | Paste raw email headers to trace Received hops, read SPF/DKIM/DMARC results and spot spoofing. Everything is parsed in your browser. | 2 | ✅ Live | Microsoft 365 & Endpoint | email-security, incident-response, exchange |
+| **SSL/TLS Certificate & CSR Toolkit** <br>`/apps/ssl-certificate-csr-toolkit` | Decode PEM certificates and CSRs to check Subject Alternative Names, key strength and expiry, and build a complete SAN list and CSR config for multi-name services. _Includes the earlier "Certificate SAN Builder" idea._ | 2 | ✅ Live | Networking & DNS | certificates, exchange |
+| **Security Header & CSP Builder** <br>`/apps/security-header-builder` | Generates Content-Security-Policy, HSTS, Permissions-Policy and related headers, with ready-to-paste config for Nginx, Apache, Caddy, Cloudflare and IIS. | 2 | ✅ Live | Networking & DNS | certificates |
 | **CVSS v4.0 / v3.1 Calculator** <br>`/apps/cvss-calculator` | An interactive CVSS v4.0 and v3.1 calculator that produces the severity rating and vector string, with plain-English explanations of each metric. | 4 | 📋 Planned |  | incident-response, compliance |
 | **Incident Response Triage Playbooks** <br>`/apps/incident-response-playbooks` | Interactive triage and containment checklists for ransomware, compromised Microsoft 365 accounts and phishing, with an exportable timestamped log of the actions taken. | 4 | 📋 Planned | Microsoft 365 & Endpoint | incident-response, microsoft-365 |
 | **Compliance Readiness Mapper** <br>`/apps/compliance-readiness-mapper` | A gap assessment covering Cyber Essentials and Cyber Essentials Plus, ISO 27001, SOC 2 and NIST CSF, with shared controls mapped across frameworks and an exportable gap list. | 3 | 📋 Planned |  | compliance |
@@ -113,8 +113,8 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
 | **CIDR & Subnet Planner** <br>`/apps/cidr-subnet-planner` | Enter an address space and the subnets you need. The planner sizes and packs them with no overlaps, allows for Azure’s and AWS’s reserved addresses, and exports CSV or Terraform. _Covers the "Subnet & CIDR Calculator" (planner + single-subnet mode with wildcard masks)._ | 1 | ✅ Live | Cloud & FinOps | subnetting, networking, azure, aws, terraform |
-| **VNet / VPC Address Overlap Checker** <br>`/apps/address-overlap-checker` | Paste the address spaces of your VNets, VPCs, on-prem sites and VPN peers and see every overlap and conflict before you try to peer or connect them. | 2 | 📋 Planned | Cloud & FinOps | subnetting, azure, aws |
-| **SPF, DKIM & DMARC Record Generator** <br>`/apps/email-auth-record-generator` | A guided builder for SPF, DKIM and DMARC TXT records, with lookup-limit checks and Microsoft 365 / Google Workspace presets, to stop your domain being spoofed. | 2 | 📋 Planned | Security & Compliance | dns, email-security, microsoft-365 |
+| **VNet / VPC Address Overlap Checker** <br>`/apps/address-overlap-checker` | Paste the address spaces of your VNets, VPCs, on-prem sites and VPN peers and see every overlap and conflict before you try to peer or connect them. | 2 | ✅ Live | Cloud & FinOps | subnetting, azure, aws |
+| **SPF, DKIM & DMARC Record Generator** <br>`/apps/email-auth-record-generator` | A guided builder for SPF, DKIM and DMARC TXT records, with lookup-limit checks and Microsoft 365 / Google Workspace presets, to stop your domain being spoofed. | 2 | ✅ Live | Security & Compliance | dns, email-security, microsoft-365 |
 | **Firewall Rule & NAT Translator** <br>`/apps/firewall-rule-translator` | Describe a rule in plain English and get the syntax for Cisco ASA, pfSense, iptables/nftables, Windows Firewall and cloud NSGs / security groups. | 4 | 📋 Planned | Security & Compliance | firewall |
 | **Port & Protocol Lookup** <br>`/apps/port-lookup` | A fast, searchable directory of TCP and UDP ports, the services that use them, and whether the protocol is encrypted. | 4 | 📋 Planned |  | firewall, troubleshooting |
 | **IPv6 Address Planner** <br>`/apps/ipv6-planner` | Plans IPv6 subnets from a /48 or /56 allocation by site, VLAN and function, with nibble-aligned boundaries and readable addressing. | 4 | 📋 Planned |  | subnetting, networking |

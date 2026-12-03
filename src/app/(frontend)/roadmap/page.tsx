@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import { StatusChip } from '@/components/Cards'
+import ShareBar from '@/components/ShareBar'
 import { getApps, getSettings } from '@/lib/data'
 import { getAllCategories, idOf } from '@/lib/taxonomy'
 import { pageMeta } from '@/lib/seo'
@@ -61,6 +62,7 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
         <span className="eyebrow">Roadmap</span>
         <h1>{apps.length} tools. One job each.</h1>
         <p>Everything that’s live, being built and planned, grouped by category and delivery wave. Order may change based on what people ask for.</p>
+        <div style={{ marginTop: 16 }}><ShareBar title="Techies Help tool roadmap" url={absoluteUrl('/roadmap')} compact /></div>
       </header>
 
       <div className="stats" style={{ marginBottom: 28 }}>
