@@ -16,7 +16,7 @@ Our users are IT professionals, often mid-ticket, mid-outage or mid-deployment, 
 - sends only the minimum needed (an error code, never a full log);
 - is marked in the admin as **Processing → Uses a server / AI service**, which changes the tool's trust badge.
 
-**1.3 The trust badge.** Every tool header shows the execution badge. For browser-only tools it reads 🔒 *Runs in your browser. Your data never leaves this device.* It's driven by the tool's *Processing* setting, so it can't drift from the truth.
+**1.3 The trust badge.** Every tool header shows the execution badge (`components/TrustBadge.tsx`). For browser-only tools it reads 🔒 *Runs in your browser. Your data never leaves this device.* It's driven by the tool's *Processing* setting, so it can't drift from the truth.
 
 **1.4 Analytics never see inputs.** GA4 may record page views and anonymous usage events (`app_use` with an action name like `export_csv`, `load_sample`). Never put typed or pasted values, file names, IPs, hostnames or results into event parameters, URLs or logs.
 
@@ -40,7 +40,7 @@ Our users are IT professionals, often mid-ticket, mid-outage or mid-deployment, 
 | Inputs & controls | `.field`, `.tool input`, `.seg`, `.btn`, `.icon-btn` |
 | Results | `table.result`, `.codeblock`, `.usage-bar` |
 
-**2.2 Dark mode first, light mode supported.** Dark is the default because engineers live in dark terminals. A light theme with a toggle (remembered in `localStorage`, following the system setting by default) is a site-level feature. Tools must therefore only use tokens, so they work in both themes automatically. *(Status: dark theme shipped; light theme + toggle is a site task, see the backlog below.)*
+**2.2 Dark mode first, light mode supported.** Dark is the default because engineers live in dark terminals. A light theme is available from the header toggle (remembered in `localStorage`). Tools must only use tokens, so they work in both themes automatically. Output panels and code blocks stay dark in both themes, like a terminal.
 
 **2.3 Monospace for data, sans for UI.** Geist Sans for labels, buttons and explanations. Geist Mono (`.mono`) for **all** code, IP addresses, CIDRs, logs, commands, hashes, keys and outputs.
 
@@ -58,7 +58,7 @@ Our users are IT professionals, often mid-ticket, mid-outage or mid-deployment, 
 
 **3.1 Instant live output.** Results update as the user types or toggles. Only genuinely heavy operations (hashing large files, parsing big logs) get a *Run* button, and those show progress.
 
-**3.2 One-click copy, optional download.** Every output has a prominent **Copy** button with instant feedback (*Copied ✓*). Configs and reports also offer **Download** (`.txt`, `.json`, `.md`, `.csv`, `.tf` as appropriate). Use the shared `CopyButton`.
+**3.2 One-click copy, optional download.** Every output has a prominent **Copy** button with instant feedback (*Copied ✓*). Configs and reports also offer **Download** (`.txt`, `.json`, `.md`, `.csv`, `.tf` as appropriate). Use the kit's `OutputBox`.
 
 **3.3 Try a sample.** Every tool has a **Load sample** button that fills realistic example input, so a first-time visitor sees the tool working in one click. Samples must be obviously fictional (RFC 5737 / RFC 1918 addresses, `example.com`, `contoso`).
 
@@ -153,13 +153,29 @@ Copy this into the pull request for each tool.
 
 ---
 
-## Site-level backlog these principles create
+## The tool kit (`src/apps/kit`)
 
-Work outside individual tools that the principles above depend on:
+Use these instead of building your own, and every principle above comes for free:
 
-- [ ] **Light theme + toggle** (2.2). Add light values for every token and a toggle in the header, stored in `localStorage` and defaulting to the system setting.
-- [ ] **Trust badge component** (1.3). Make it a shared header element driven by *Processing* (currently a line in the stage bar).
-- [ ] **Reserved ad-slot heights** (2.5). Give each slot a fixed minimum height by slot type.
-- [ ] **Shared tool kit** (3.2–3.4, 5.4). `ToolToolbar` (Load sample / Clear / Share link), `OutputBox` (Copy + Download), `useUrlState` hook and `Field` with inline error, so every tool gets these for free.
-- [ ] **Unit test setup** (5.3). Vitest for `src/apps/**/*.logic.ts`.
-- [ ] **Bring the CIDR planner up to standard.** Add Load sample, Clear, Download, URL sharing and a single-subnet / wildcard-mask mode.
+| Need | Use |
+|---|---|
+| Load sample / Clear / Copy link bar | `<ToolBar tool onSample onClear share>` |
+| Output with Copy + Download | `<OutputBox tool label value filename>` |
+| Labelled input with inline error (no layout shift) | `<Field label hint error>{(id) => <input id={id} />}</Field>` |
+| Radio group / checkbox | `<Segmented>` / `<Check>` |
+| Shareable URL state (non-sensitive tools only) | `const [state, set, reset] = useUrlState(SAMPLE, query)` |
+| Ctrl/⌘+Enter | `useRunShortcut(run)` |
+| Live output on large input | `useDebounced(value)` |
+| GA4 event (never values) | `track('app_use', { app, action })` |
+
+Every tool receives `{ query }` (the page's URL parameters) so a shared link renders the same result on the server.
+
+## Site-level backlog
+
+- [x] **Light theme + toggle** (2.2)
+- [x] **Trust badge component** (1.3)
+- [x] **Reserved ad-slot heights** (2.5) for AdSense units; direct ads are server-rendered and don't shift
+- [x] **Shared tool kit** (3.2–3.4, 5.4)
+- [x] **Unit tests** (5.3): `npm test` runs Vitest on `src/**/*.test.ts`
+- [x] **CIDR planner brought up to standard**: Load sample, Clear, Download, URL sharing, single-subnet / wildcard-mask mode
+- [ ] Move heavy parsing into Web Workers once a tool needs it (1.7, 5.6). The Log Sanitizer currently switches to on-demand processing above 300 KB instead.

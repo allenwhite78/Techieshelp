@@ -8,6 +8,7 @@ import RichText from '@/components/RichText'
 import { AppCard, ArticleCard, StatusChip } from '@/components/Cards'
 import { Faq, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips, TopicChips } from '@/components/Taxonomy'
+import TrustBadge from '@/components/TrustBadge'
 import { appRegistry } from '@/apps/registry'
 import { getApp } from '@/lib/data'
 import { getAppsWhere, getArticlesWhere, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
@@ -15,7 +16,7 @@ import { appLd, faqLd, howToLd, pageMeta } from '@/lib/seo'
 import { formatDate } from '@/lib/site'
 import type { App, Category, Tag } from '@/payload-types'
 
-type P = { params: Promise<{ slug: string }> }
+type P = { params: Promise<{ slug: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const app = await getApp((await params).slug)
@@ -31,9 +32,11 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   })
 }
 
-export default async function AppPage({ params }: P) {
+export default async function AppPage({ params, searchParams }: P) {
   const app = await getApp((await params).slug)
   if (!app) notFound()
+  const query = (await searchParams) ?? {}
+  const isSoon = app.status === 'coming-soon' || app.status === 'planned'
 
   const cats = objs<Category>(app.categories)
   const tags = objs<Tag>(app.tags)
@@ -59,7 +62,6 @@ export default async function AppPage({ params }: P) {
       howToLd(app),
     ].filter(Boolean),
   }
-  const isSoon = app.status === 'coming-soon' || app.status === 'planned'
 
   return (
     <div className="wrap" data-accent={app.accent ?? 'cyan'}>
@@ -82,7 +84,8 @@ export default async function AppPage({ params }: P) {
             <h1>{app.name}</h1>
           </div>
         </div>
-        <p style={{ fontSize: 20, color: 'var(--text-2)', maxWidth: '62ch', margin: '0 0 14px' }}>{app.summary}</p>
+        <p className="app-summary">{app.summary}</p>
+        {!isSoon && <div style={{ marginBottom: 14 }}><TrustBadge processing={app.processing} /></div>}
         <div style={{ display: 'grid', gap: 8 }}>
           <TopicChips items={cats} />
           <TagChips items={tags} />
@@ -118,7 +121,7 @@ export default async function AppPage({ params }: P) {
             <a href={app.externalUrl} target="_blank" rel="noopener" className="btn primary">Launch {app.name} →</a>
           </div>
         ) : Tool ? (
-          <div className="app-stage-body"><Tool /></div>
+          <div className="app-stage-body"><Tool query={query} slug={app.slug ?? ''} /></div>
         ) : (
           <div className="coming-soon"><p>Tool not configured.</p></div>
         )}

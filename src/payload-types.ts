@@ -385,7 +385,17 @@ export interface App {
   /**
    * Which coded tool to load. New tools are registered in src/apps/registry.tsx.
    */
-  component?: ('cidr-planner' | 'placeholder') | null;
+  component?:
+    | (
+        | 'cidr-planner'
+        | 'log-sanitizer'
+        | 'cron-generator'
+        | 'config-formatter'
+        | 'copy-command-builder'
+        | 'sla-calculator'
+        | 'placeholder'
+      )
+    | null;
   /**
    * URL loaded in the app frame.
    */

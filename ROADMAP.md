@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**47 tools in 8 categories.** 1 live · 5 in development · 41 planned.
+**47 tools in 8 categories.** 6 live · 0 in development · 41 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -12,12 +12,12 @@ Rules: one job per tool · runs in the browser unless stated · every tool page 
 
 _High search volume, fast to build, builds a returning audience._
 
-- 🛠 In development **Log & Config Sanitizer** (Security & Compliance)
+- ✅ Live **Log & Config Sanitizer** (Security & Compliance)
 - ✅ Live **CIDR & Subnet Planner** (Networking & DNS)
-- 🛠 In development **Robocopy & Rsync Command Builder** (Sysadmin & Command Builders)
-- 🛠 In development **Cron & Scheduled Task Generator** (Sysadmin & Command Builders)
-- 🛠 In development **JSON / YAML / XML Formatter & Converter** (Data & Developer Utilities)
-- 🛠 In development **SLA & Downtime Calculator** (Microsoft 365 & Endpoint)
+- ✅ Live **Robocopy & Rsync Command Builder** (Sysadmin & Command Builders)
+- ✅ Live **Cron & Scheduled Task Generator** (Sysadmin & Command Builders)
+- ✅ Live **JSON / YAML / XML Formatter & Converter** (Data & Developer Utilities)
+- ✅ Live **SLA & Downtime Calculator** (Microsoft 365 & Endpoint)
 
 ### Wave 2 · Security & trust
 
@@ -104,7 +104,7 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **CVSS v4.0 / v3.1 Calculator** <br>`/apps/cvss-calculator` | An interactive CVSS v4.0 and v3.1 calculator that produces the severity rating and vector string, with plain-English explanations of each metric. | 4 | 📋 Planned |  | incident-response, compliance |
 | **Incident Response Triage Playbooks** <br>`/apps/incident-response-playbooks` | Interactive triage and containment checklists for ransomware, compromised Microsoft 365 accounts and phishing, with an exportable timestamped log of the actions taken. | 4 | 📋 Planned | Microsoft 365 & Endpoint | incident-response, microsoft-365 |
 | **Compliance Readiness Mapper** <br>`/apps/compliance-readiness-mapper` | A gap assessment covering Cyber Essentials and Cyber Essentials Plus, ISO 27001, SOC 2 and NIST CSF, with shared controls mapped across frameworks and an exportable gap list. | 3 | 📋 Planned |  | compliance |
-| **Log & Config Sanitizer** <br>`/apps/log-sanitizer` | Removes or consistently masks internal IPs, MAC addresses, hostnames, usernames and email addresses from logs and configs, so you can share them with vendor support safely. Runs entirely in your browser. | 1 | 🛠 In development | Data & Developer Utilities | troubleshooting, compliance |
+| **Log & Config Sanitizer** <br>`/apps/log-sanitizer` | Removes or consistently masks internal IPs, MAC addresses, hostnames, usernames and email addresses from logs and configs, so you can share them with vendor support safely. Runs entirely in your browser. | 1 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
 
 ### ⌗ Networking & DNS
 
@@ -112,7 +112,7 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **CIDR & Subnet Planner** <br>`/apps/cidr-subnet-planner` | Enter an address space and the subnets you need. The planner sizes and packs them with no overlaps, allows for Azure’s and AWS’s reserved addresses, and exports CSV or Terraform. _Covers the "Subnet & CIDR Calculator". Next: a single-subnet mode with wildcard masks for ACLs._ | 1 | ✅ Live | Cloud & FinOps | subnetting, networking, azure, aws, terraform |
+| **CIDR & Subnet Planner** <br>`/apps/cidr-subnet-planner` | Enter an address space and the subnets you need. The planner sizes and packs them with no overlaps, allows for Azure’s and AWS’s reserved addresses, and exports CSV or Terraform. _Covers the "Subnet & CIDR Calculator" (planner + single-subnet mode with wildcard masks)._ | 1 | ✅ Live | Cloud & FinOps | subnetting, networking, azure, aws, terraform |
 | **VNet / VPC Address Overlap Checker** <br>`/apps/address-overlap-checker` | Paste the address spaces of your VNets, VPCs, on-prem sites and VPN peers and see every overlap and conflict before you try to peer or connect them. | 2 | 📋 Planned | Cloud & FinOps | subnetting, azure, aws |
 | **SPF, DKIM & DMARC Record Generator** <br>`/apps/email-auth-record-generator` | A guided builder for SPF, DKIM and DMARC TXT records, with lookup-limit checks and Microsoft 365 / Google Workspace presets, to stop your domain being spoofed. | 2 | 📋 Planned | Security & Compliance | dns, email-security, microsoft-365 |
 | **Firewall Rule & NAT Translator** <br>`/apps/firewall-rule-translator` | Describe a rule in plain English and get the syntax for Cisco ASA, pfSense, iptables/nftables, Windows Firewall and cloud NSGs / security groups. | 4 | 📋 Planned | Security & Compliance | firewall |
@@ -125,8 +125,8 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **Robocopy & Rsync Command Builder** <br>`/apps/robocopy-rsync-builder` | Pick options for mirroring, retries, multithreading, logging and exclusions visually and get a correct Robocopy or rsync command, with an explanation of each flag. | 1 | 🛠 In development |  | windows, linux, backup |
-| **Cron & Scheduled Task Generator** <br>`/apps/cron-task-generator` | Turn a plain-English schedule into cron syntax, or into a PowerShell command that creates a Windows scheduled task, and preview the next run times. | 1 | 🛠 In development |  | linux, windows, automation, powershell |
+| **Robocopy & Rsync Command Builder** <br>`/apps/robocopy-rsync-builder` | Pick options for mirroring, retries, multithreading, logging and exclusions visually and get a correct Robocopy or rsync command, with an explanation of each flag. | 1 | ✅ Live |  | windows, linux, backup |
+| **Cron & Scheduled Task Generator** <br>`/apps/cron-task-generator` | Turn a plain-English schedule into cron syntax, or into a PowerShell command that creates a Windows scheduled task, and preview the next run times. | 1 | ✅ Live |  | linux, windows, automation, powershell |
 | **chmod & umask Calculator** <br>`/apps/chmod-calculator` | An interactive permission matrix that converts between numeric (755) and symbolic (rwxr-xr-x) permissions, including setuid, setgid, sticky bit and umask. | 4 | 📋 Planned |  | linux |
 | **LDAP & AD Filter Builder** <br>`/apps/ldap-filter-builder` | Build LDAP filters for disabled accounts, nested group membership, OUs, password age and more, with matching Get-ADUser / Get-ADObject PowerShell. | 4 | 📋 Planned | Microsoft 365 & Endpoint | active-directory, powershell, identity |
 | **M365 & Exchange PowerShell Builder** <br>`/apps/powershell-admin-builder` | Pick a task such as mailbox permissions, licence assignment or calendar delegation and get the right Exchange Online, Microsoft Graph or Entra PowerShell, with connection steps. | 2 | 📋 Planned | Microsoft 365 & Endpoint | powershell, exchange, microsoft-365, identity |
@@ -149,7 +149,7 @@ Fast, zero-tracking formatters, decoders and testers for everyday engineering.
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **JSON / YAML / XML Formatter & Converter** <br>`/apps/json-yaml-formatter` | Pretty-print, minify and validate JSON, YAML and XML, and convert between JSON and YAML, with clear error locations. Nothing leaves your browser. | 1 | 🛠 In development |  | json-yaml |
+| **JSON / YAML / XML Formatter & Converter** <br>`/apps/json-yaml-formatter` | Pretty-print, minify and validate JSON, YAML and XML, and convert between JSON and YAML, with clear error locations. Nothing leaves your browser. | 1 | ✅ Live |  | json-yaml |
 | **Regex Tester & IT Pattern Library** <br>`/apps/regex-tester` | A real-time regex matcher with a library of common IT patterns (IPv4/IPv6, MAC addresses, timestamps, GUIDs, UPNs) and an explanation of each part. | 4 | 📋 Planned |  | troubleshooting |
 | **Diff & Config Comparison** <br>`/apps/config-diff` | A side-by-side diff for configuration files, with whitespace and ordering options and structural diffs for JSON and YAML. | 4 | 📋 Planned | Sysadmin & Command Builders | troubleshooting, json-yaml |
 | **JWT Decoder** <br>`/apps/jwt-decoder` | Decodes JSON Web Token headers and payloads locally, explains standard claims and shows expiry, without sending the token anywhere. | 4 | 📋 Planned | Security & Compliance | identity, encoding |
@@ -165,7 +165,7 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 |---|---|---|---|---|---|
 | **Microsoft 365 Licence Comparison** <br>`/apps/m365-license-matrix` | A filterable matrix that matches the features you need, such as Intune, Defender, Entra ID P1/P2 and desktop apps, to the most cost-effective Microsoft 365 plan or add-on. | 2 | 📋 Planned | Cloud & FinOps | microsoft-365, cost, identity |
 | **Windows Error Code & BSOD Translator** <br>`/apps/windows-error-translator` | A searchable lookup for Windows hex error codes, Windows Update errors and stop codes, with likely causes and the commands to check each one. An optional AI explainer covers codes that aren’t in the database. _Includes the earlier "Error Code Explainer" idea._ | 2 | 📋 Planned |  | windows, troubleshooting |
-| **SLA & Downtime Calculator** <br>`/apps/sla-downtime-calculator` | Converts availability percentages into allowed downtime per day, month and year, and calculates the combined SLA of dependent services. | 1 | 🛠 In development | Architecture & Design | high-availability |
+| **SLA & Downtime Calculator** <br>`/apps/sla-downtime-calculator` | Converts availability percentages into allowed downtime per day, month and year, and calculates the combined SLA of dependent services. | 1 | ✅ Live | Architecture & Design | high-availability |
 | **Conditional Access Policy Planner** <br>`/apps/conditional-access-planner` | Builds a baseline set of Microsoft Entra Conditional Access policies (MFA, legacy authentication, device compliance, risk) from your licensing and requirements, with break-glass accounts covered. | 3 | 📋 Planned | Security & Compliance | identity, microsoft-365 |
 
 ### ☁ Cloud & FinOps

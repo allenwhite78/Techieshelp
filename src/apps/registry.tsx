@@ -1,13 +1,19 @@
 import dynamic from 'next/dynamic'
 import type { ComponentType } from 'react'
+import type { ToolProps } from './kit'
 
 /**
- * Coded tools. To add a new tool:
- * 1. Create src/apps/MyTool.tsx (a 'use client' component)
- * 2. Add it below, and add the same key to src/apps/options.ts
- * 3. In the admin, create an App with type "Built into this site" and pick the component
+ * Coded tools. To add one (see APP_PRINCIPLES.md §5):
+ * 1. Create src/apps/MyTool.tsx (a 'use client' component taking ToolProps) + MyTool.logic.ts with tests
+ * 2. Register it below and add the same key to src/apps/options.ts
+ * 3. In the admin, set the tool's Component to it and its status to Live
  */
-export const appRegistry: Record<string, ComponentType> = {
+export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'cidr-planner': dynamic(() => import('./CidrPlanner')),
+  'log-sanitizer': dynamic(() => import('./LogSanitizer')),
+  'cron-generator': dynamic(() => import('./CronGenerator')),
+  'config-formatter': dynamic(() => import('./ConfigFormatter')),
+  'copy-command-builder': dynamic(() => import('./CopyCommandBuilder')),
+  'sla-calculator': dynamic(() => import('./SlaCalculator')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

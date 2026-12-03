@@ -6690,6 +6690,11 @@
       "schema": "public",
       "values": [
         "cidr-planner",
+        "log-sanitizer",
+        "cron-generator",
+        "config-formatter",
+        "copy-command-builder",
+        "sla-calculator",
         "placeholder"
       ]
     },
@@ -6755,6 +6760,11 @@
       "schema": "public",
       "values": [
         "cidr-planner",
+        "log-sanitizer",
+        "cron-generator",
+        "config-formatter",
+        "copy-command-builder",
+        "sla-calculator",
         "placeholder"
       ]
     },
@@ -6901,6 +6911,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "9bda43a8-a241-4dd1-aa57-4864455d0b81",
+  "id": "9950b4ef-209a-49f3-8c14-88a82a770204",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

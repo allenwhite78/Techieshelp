@@ -7,6 +7,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { block, doc, h, p, ul } from './lexical'
 import { CATEGORIES, TAGS, TOOLS } from './roadmap'
+import { TOOL_CONTENT } from './tool-content'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[seed] ${m}`)
@@ -49,30 +50,6 @@ for (const [slug, name, description] of TAGS) {
   tags[slug] = await upsert('tags', 'slug', slug, { slug, name, description })
 }
 
-// Extra page content for tools that are already built
-const DETAILS: Record<string, Record<string, unknown>> = {
-  'cidr-subnet-planner': {
-    features: [
-      { title: 'Cloud-aware sizing', description: 'Allows for the 5 addresses Azure and AWS reserve in every subnet, and each platform’s minimum subnet size.' },
-      { title: 'No overlaps', description: 'Packs the largest subnets first, on correct boundaries.' },
-      { title: 'Export', description: 'Copy as CSV, or as Terraform for azurerm or aws.' },
-      { title: 'Private', description: 'Runs entirely in your browser. Nothing is sent anywhere.' },
-    ],
-    howTo: [
-      { step: 'Enter your VNet or VPC address space', detail: 'For example 10.20.0.0/16.' },
-      { step: 'Pick the platform', detail: 'Azure, AWS or generic. This changes reserved addresses and minimum sizes.' },
-      { step: 'List the subnets and how many hosts each needs', detail: 'Include growth: it’s painful to resize later.' },
-      { step: 'Copy the plan', detail: 'Export as CSV for documentation or Terraform for deployment.' },
-    ],
-    faqs: [
-      { question: 'How many IP addresses does Azure reserve in a subnet?', answer: 'Five: the network address, the default gateway, two addresses for Azure DNS, and the broadcast address. A /29 therefore gives you 3 usable addresses.' },
-      { question: 'How many IP addresses does AWS reserve in a subnet?', answer: 'Five: the network address, the VPC router, the DNS server, one reserved for future use, and the broadcast address. The smallest subnet AWS allows is a /28, which gives 11 usable addresses.' },
-      { question: 'Why does the planner allocate the biggest subnets first?', answer: 'Larger blocks must start on larger boundaries. Placing them first avoids gaps and keeps the remaining space in one contiguous range for future subnets.' },
-    ],
-  },
-}
-const COMPONENTS: Record<string, string> = { 'cidr-subnet-planner': 'cidr-planner' }
-
 for (const [i, t] of TOOLS.entries()) {
   await upsert('apps', 'slug', t.slug, {
     name: t.name,
@@ -85,14 +62,14 @@ for (const [i, t] of TOOLS.entries()) {
     wave: t.wave,
     processing: t.processing ?? 'browser',
     appType: 'internal',
-    component: COMPONENTS[t.slug] ?? 'placeholder',
+    component: TOOL_CONTENT[t.slug]?.component ?? 'placeholder',
     categories: t.categories.map((c) => cats[c].id),
     tags: t.tags.map((g) => tags[g]?.id).filter(Boolean),
     linkKeywords: t.linkKeywords ?? [],
     audience: t.audience,
     featured: t.status !== 'planned',
     order: (t.status === 'live' ? 0 : t.status === 'coming-soon' ? 100 : 500) + Number(t.wave) * 10 + i,
-    ...(DETAILS[t.slug] ?? {}),
+    ...(TOOL_CONTENT[t.slug] ? { features: TOOL_CONTENT[t.slug].features, howTo: TOOL_CONTENT[t.slug].howTo, faqs: TOOL_CONTENT[t.slug].faqs } : {}),
     _status: 'published',
   })
 }
