@@ -38,5 +38,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'timestamp-converter': dynamic(() => import('./Timestamp')),
   'password-generator': dynamic(() => import('./Password')),
   'chmod-calculator': dynamic(() => import('./Chmod')),
+  'port-lookup': dynamic(() => import('./Ports')),
+  'ipv6-planner': dynamic(() => import('./Ipv6')),
+  'ldap-filter-builder': dynamic(() => import('./Ldap')),
+  'systemd-generator': dynamic(() => import('./Systemd')),
+  'raid-calculator': dynamic(() => import('./Raid')),
+  'ups-estimator': dynamic(() => import('./Ups')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

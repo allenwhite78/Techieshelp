@@ -605,4 +605,121 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What does a capital S mean in ls -l?', answer: 'The setuid or setgid bit is set but execute isn’t, which is usually a mistake. A lower-case s means both are set.' },
     ],
   },
+  'port-lookup': {
+    component: 'port-lookup',
+    features: [
+      { title: 'Instant search', description: 'Look up by port number, range (1-1024) or keyword (ldap, database, vpn).' },
+      { title: 'Security at a glance', description: 'Each port is marked encrypted, cleartext or optional TLS, with notes on what never to expose.' },
+      { title: 'Enterprise focus', description: 'AD, Exchange, SQL, VMware, Hyper-V, Kubernetes, Docker and VPN ports, not just the basics.' },
+      { title: 'Port ranges explained', description: 'Shows whether a number is well-known, registered or ephemeral.' },
+    ],
+    howTo: [
+      { step: 'Type a port number, a range or a service name', detail: '' },
+      { step: 'Check the protocol and whether it’s encrypted', detail: '' },
+      { step: 'Read the notes before opening it on a firewall', detail: '' },
+    ],
+    faqs: [
+      { question: 'Which ports does Active Directory need?', answer: 'DNS 53, Kerberos 88 and 464, NTP 123, RPC 135 plus dynamic 49152–65535, LDAP 389 (and LDAPS 636), SMB 445, and Global Catalog 3268/3269. AD Web Services uses 9389.' },
+      { question: 'What is the difference between TCP and UDP?', answer: 'TCP sets up a connection and guarantees delivery and order, so it suits web, email and file transfer. UDP just sends packets with no guarantees, which suits DNS, VoIP, video and VPNs where speed matters more.' },
+      { question: 'How do I check whether a port is open?', answer: 'From Windows: Test-NetConnection server -Port 443. From Linux or macOS: nc -vz server 443. To see what is listening locally: ss -tulpn on Linux or netstat -ano on Windows.' },
+    ],
+  },
+  'ipv6-planner': {
+    component: 'ipv6-planner',
+    features: [
+      { title: 'Nibble-aligned', description: 'Site boundaries fall on whole hex digits, so the site number is readable in every address.' },
+      { title: 'Sites and VLANs', description: 'Splits a /48 or /56 into per-site prefixes and /64 networks, and tells you if it won’t fit.' },
+      { title: 'Address checker', description: 'Compresses and expands any address (RFC 5952) and tells you what type it is.' },
+      { title: 'CSV export', description: 'Download the plan for your IPAM or documentation.' },
+    ],
+    howTo: [
+      { step: 'Enter your allocation', detail: 'For example 2001:db8:abcd::/48.' },
+      { step: 'Enter the number of sites and VLANs per site', detail: '' },
+      { step: 'Review the site prefixes and download the CSV', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why should every LAN be a /64?', answer: 'IPv6 stateless address autoconfiguration (SLAAC) and several other features assume a 64-bit interface ID. Smaller subnets break them, and there’s no shortage of /64s.' },
+      { question: 'What does nibble-aligned mean?', answer: 'Making prefix boundaries fall on multiples of 4 bits, so each boundary is a whole hex digit. Site 3 of a /48 split into /52s then reads 2001:db8:abcd:3000::/52, which is much easier to work with.' },
+      { question: 'How much IPv6 space should an organisation get?', answer: 'Common practice is a /48 per site or organisation from a provider or RIR, which holds 65,536 /64 networks. Some ISPs give a /56 (256 networks) to small sites.' },
+    ],
+  },
+  'ldap-filter-builder': {
+    component: 'ldap-filter-builder',
+    features: [
+      { title: 'Point and click', description: 'Tick conditions such as disabled, stale, password never expires or nested group membership.' },
+      { title: 'Correct by construction', description: 'Bitwise userAccountControl rules, the in-chain rule for nested groups, FILETIME dates and RFC 4515 escaping.' },
+      { title: 'Three outputs', description: 'The raw LDAP filter, a Get-ADUser / Get-ADComputer command that exports CSV with readable dates, and ldapsearch.' },
+      { title: 'Audit presets', description: 'Stale accounts, Kerberoastable users, old operating systems, empty groups and more.' },
+    ],
+    howTo: [
+      { step: 'Pick a preset or an object type', detail: '' },
+      { step: 'Tick the conditions and fill in days, names or group DNs', detail: '' },
+      { step: 'Optionally limit to an OU', detail: '' },
+      { step: 'Copy the filter or PowerShell', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I find nested group members with LDAP?', answer: 'Use the LDAP_MATCHING_RULE_IN_CHAIN rule: (memberOf:1.2.840.113556.1.4.1941:=CN=Group,OU=…,DC=…). It walks every level of nesting.' },
+      { question: 'How do I find disabled accounts?', answer: 'Test bit 2 of userAccountControl with the bitwise AND rule: (userAccountControl:1.2.840.113556.1.4.803:=2). Put ! in front to find enabled accounts.' },
+      { question: 'Why isn’t lastLogonTimestamp exact?', answer: 'It only replicates when it changes by more than about 9–14 days, to reduce replication traffic. It’s right for finding stale accounts, but use lastLogon on each DC or sign-in logs for precise times.' },
+    ],
+  },
+  'systemd-unit-generator': {
+    component: 'systemd-generator',
+    features: [
+      { title: 'Services and timers', description: 'A long-running service, or a oneshot job with a matching timer as a modern cron replacement.' },
+      { title: 'Sensible defaults', description: 'Waits for the network, restarts on failure, runs as an unprivileged user.' },
+      { title: 'Sandboxing levels', description: 'Basic or strict hardening (ProtectSystem, NoNewPrivileges, PrivateTmp and more), explained.' },
+      { title: 'Install commands', description: 'Copy, reload, enable and check, plus how to test the schedule.' },
+    ],
+    howTo: [
+      { step: 'Choose a service or a scheduled job', detail: '' },
+      { step: 'Enter the command, user and environment', detail: '' },
+      { step: 'Pick restart and sandboxing options, or a schedule', detail: '' },
+      { step: 'Download the unit files and run the install commands', detail: '' },
+    ],
+    faqs: [
+      { question: 'Should I use a systemd timer or cron?', answer: 'Timers log to the journal, can catch up on runs missed while the machine was off (Persistent=true), add a random delay, and reuse the service’s sandboxing. Cron is simpler for one-liners.' },
+      { question: 'What does Restart=on-failure do?', answer: 'Restarts the service if it exits with an error, crashes or times out, but not if it exits cleanly or you stop it. It’s the right choice for most daemons.' },
+      { question: 'How do I check how well a service is sandboxed?', answer: 'Run systemd-analyze security name.service. It scores the exposure and lists every setting you could tighten.' },
+    ],
+  },
+  'raid-calculator': {
+    component: 'raid-calculator',
+    features: [
+      { title: 'Every common layout', description: 'RAID 0, 1, 5, 6, 10, 50 and 60, and ZFS RAID-Z1/2/3 and 3-way mirrors, side by side.' },
+      { title: 'TB and TiB', description: 'Usable capacity as sold and as your operating system will show it.' },
+      { title: 'Rebuild risk', description: 'The chance of an unrecoverable read error while rebuilding, from your drives’ rated error rate.' },
+      { title: 'Speed and tolerance', description: 'How many failures each layout survives, and rough read and write multiples.' },
+    ],
+    howTo: [
+      { step: 'Enter the number and size of drives', detail: '' },
+      { step: 'Set the drive error rate from the spec sheet', detail: '' },
+      { step: 'Compare usable space, failure tolerance and rebuild risk', detail: '' },
+    ],
+    faqs: [
+      { question: 'Is RAID 5 still safe?', answer: 'With large hard drives, it’s risky: rebuilding means reading every other drive in full, and a single unrecoverable read error during that time can lose the array. RAID 6, RAID 10 or RAID-Z2 are safer choices.' },
+      { question: 'Why does my 12 TB drive show as 10.9 TB?', answer: 'Drives are sold in decimal terabytes (10^12 bytes) but most operating systems show binary tebibytes (2^40 bytes). 12 TB is 10.9 TiB.' },
+      { question: 'Is RAID a backup?', answer: 'No. RAID keeps you running when a drive fails, but deletion, corruption, ransomware or losing the whole server affect every copy at once. You still need backups.' },
+    ],
+  },
+  'ups-runtime-estimator': {
+    component: 'ups-estimator',
+    features: [
+      { title: 'Load from your kit', description: 'List devices and quantities to get the total load.' },
+      { title: 'UPS sizing', description: 'Recommends a standard VA rating with headroom at your power factor.' },
+      { title: 'Realistic runtime', description: 'Accounts for inverter losses, usable capacity and faster drain at high load, with new and aged batteries.' },
+      { title: 'Overload warnings', description: 'Flags loads above 80% and 100% of the UPS rating.' },
+    ],
+    howTo: [
+      { step: 'List what’s plugged into the UPS', detail: 'Use measured draw where you can.' },
+      { step: 'Check the suggested UPS size', detail: '' },
+      { step: 'Enter your UPS rating and batteries', detail: '' },
+      { step: 'Read the runtime and plan your shutdown timing', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between VA and watts?', answer: 'VA (volt-amperes) is apparent power; watts is the real power your kit uses. A UPS has both ratings, and the ratio is its power factor (often 0.9). Size on watts, and don’t exceed either.' },
+      { question: 'Why does runtime drop so much at high load?', answer: 'Batteries deliver less of their energy when drained quickly (the Peukert effect), and the inverter wastes more. Halving the load usually more than doubles the runtime.' },
+      { question: 'How often should UPS batteries be replaced?', answer: 'Sealed lead-acid batteries typically last 3–5 years, less in warm rooms. Lithium-ion batteries in newer units last 8–10 years. Run the UPS self-test regularly.' },
+    ],
+  },
 }

@@ -29,5 +29,11 @@ export const appComponentOptions = [
   { label: 'Timestamp & Time-zone Converter', value: 'timestamp-converter' },
   { label: 'Password & API Key Generator', value: 'password-generator' },
   { label: 'chmod & umask Calculator', value: 'chmod-calculator' },
+  { label: 'Port & Protocol Lookup', value: 'port-lookup' },
+  { label: 'IPv6 Address Planner', value: 'ipv6-planner' },
+  { label: 'LDAP & AD Filter Builder', value: 'ldap-filter-builder' },
+  { label: 'systemd Unit File Generator', value: 'systemd-generator' },
+  { label: 'RAID Capacity & Fault Tolerance Estimator', value: 'raid-calculator' },
+  { label: 'UPS Runtime & Power Load Estimator', value: 'ups-estimator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

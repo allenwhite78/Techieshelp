@@ -416,6 +416,12 @@ export interface App {
         | 'timestamp-converter'
         | 'password-generator'
         | 'chmod-calculator'
+        | 'port-lookup'
+        | 'ipv6-planner'
+        | 'ldap-filter-builder'
+        | 'systemd-generator'
+        | 'raid-calculator'
+        | 'ups-estimator'
         | 'placeholder'
       )
     | null;
