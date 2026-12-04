@@ -657,3 +657,12 @@ details.matrix > summary { cursor: pointer; font-family: var(--mono); font-size:
 .decode dt { color: var(--muted); } .decode dd { margin: 0; }
 table.result .bar { height: 8px; border-radius: 99px; background: var(--grad); min-width: 3px; }
 .tool-grid > .span-2 { grid-column: 1 / -1; }
+.wa-scores { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; align-items: center; border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 6px 0 10px; }
+.wa-total { grid-row: span 6; display: grid; justify-items: center; padding-right: 14px; border-right: 1px solid var(--line); }
+.wa-total .mono { font-size: 38px; font-weight: 600; }
+.wa-total small { color: var(--muted); font-size: 12px; }
+.wa-pillar { display: grid; grid-template-columns: 190px 1fr 48px; gap: 12px; align-items: center; color: var(--text); text-decoration: none; font-size: 14px; }
+.wa-pillar:hover span:first-child { color: var(--accent, var(--cyan)); }
+.wa-bar { height: 8px; border-radius: 99px; background: rgb(var(--tint) / 0.08); overflow: hidden; }
+.wa-bar > div { height: 100%; border-radius: 99px; transition: width .3s; }
+@media (max-width: 640px) { .wa-scores { grid-template-columns: 1fr; } .wa-total { grid-row: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 10px; } .wa-pillar { grid-template-columns: 130px 1fr 40px; } }

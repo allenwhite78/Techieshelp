@@ -9,16 +9,19 @@ import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
 
 export default async function HomePage() {
-  const [settings, apps, articles, supporters, topics, tags] = await Promise.all([
+  const [settings, apps, allApps, articles, supporters, topics, tags] = await Promise.all([
     getSettings(),
     getApps({ featured: true, limit: 6 }),
+    getApps({ includePlanned: true, limit: 500 }),
     getArticles({ limit: 3 }),
     getSupporters(),
     getTopicsWithCounts(),
     getTagsWithCounts(),
   ])
-  const live = apps.filter((a) => a.status !== 'coming-soon')
-  const soon = apps.filter((a) => a.status === 'coming-soon')
+  // Counts come from the whole catalogue (not the 6 featured cards), so they update with every release.
+  const live = allApps.filter((a) => a.status === 'live' || a.status === 'beta')
+  const soon = allApps.filter((a) => a.status === 'coming-soon')
+  const roadmapCount = allApps.length - live.length
 
   // The hero terminal reflects the real catalogue, so it stays current as tools ship.
   const term: TermLine[] = [
@@ -50,7 +53,7 @@ export default async function HomePage() {
         <div className="stats reveal">
           <div><b className="grad-text">Free</b><span>no sign-up, no paywall</span></div>
           <div><b>In-browser</b><span>your data stays on your machine</span></div>
-          <div><b>{apps.length}</b><span>tools live &amp; in the works ({live.length} live)</span></div>
+          <div><b>{live.length}</b><span>tools live{roadmapCount > 0 ? `, ${roadmapCount} more on the roadmap` : ''}</span></div>
           <div><b>{topics.length}</b><span>topics across cloud, Microsoft, data &amp; more</span></div>
         </div>
         <div style={{ marginTop: 32 }}><AdSlot slot="home-below-hero" /></div>
@@ -64,7 +67,7 @@ export default async function HomePage() {
               <h2>Small tools. Real problems. Zero fluff.</h2>
               <p>Each tool does one job well, runs in your browser and comes with a guide written by someone who’s done the job.</p>
             </div>
-            <Link href="/apps" className="link-arrow">All tools →</Link>
+            <Link href="/apps" className="link-arrow">All {live.length} tools →</Link>
           </div>
           <div className="grid">
             {apps.map((a, i) => <AppCard key={a.id} app={a} big={i === 0 && apps.length > 2} />)}

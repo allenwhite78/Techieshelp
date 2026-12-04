@@ -25,5 +25,12 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'llm-cost': dynamic(() => import('./LlmCost')),
   'powershell-builder': dynamic(() => import('./PowerShellBuilder')),
   'windows-errors': dynamic(() => import('./WinErrors')),
+  'ca-planner': dynamic(() => import('./CaPlanner')),
+  'adr-generator': dynamic(() => import('./AdrGenerator')),
+  'ha-dr-planner': dynamic(() => import('./HaDrPlanner')),
+  'well-architected': dynamic(() => import('./WellArchitected')),
+  'vmware-exit': dynamic(() => import('./VmwareExit')),
+  'tco-calc': dynamic(() => import('./TcoCalc')),
+  'compliance-mapper': dynamic(() => import('./Compliance')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

@@ -342,4 +342,146 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'How can I look up a code that isn’t listed?', answer: 'On any Windows machine, run certutil -error followed by the code to print the system’s own message text.' },
     ],
   },
+  'conditional-access-planner': {
+    component: 'ca-planner',
+    features: [
+      { title: 'A baseline in minutes', description: 'Up to 10 Microsoft-recommended Conditional Access policies from a few choices: admin MFA, all-user MFA, legacy auth, guests, devices, countries and risk.' },
+      { title: 'Matches your licence', description: 'Free tenants get Security defaults advice; P1 and P2 unlock device and risk-based policies.' },
+      { title: 'Ready to deploy', description: 'A Microsoft Graph PowerShell script that creates the break-glass group, a named location and every policy, plus the raw JSON.' },
+      { title: 'Report-only first', description: 'Policies are created in report-only mode with a step-by-step rollout plan, so nobody gets locked out.' },
+    ],
+    howTo: [
+      { step: 'Choose your Entra ID licence', detail: 'P1 comes with Business Premium and E3; P2 with E5.' },
+      { step: 'Tick the policies you want', detail: 'The defaults are a sensible baseline.' },
+      { step: 'Download and run the PowerShell script', detail: 'Policies are created in report-only mode.' },
+      { step: 'Follow the rollout plan', detail: 'Review the report-only results for a week, then switch policies on one at a time.' },
+    ],
+    faqs: [
+      { question: 'What is a break-glass account?', answer: 'An emergency access account excluded from Conditional Access, so you can still sign in if a policy or MFA service goes wrong. Microsoft recommends two cloud-only accounts with strong passwords or FIDO2 keys, monitored for any sign-in.' },
+      { question: 'Should I use Security defaults or Conditional Access?', answer: 'Security defaults are free and require MFA for everyone and block legacy authentication. If you have Entra ID P1 or P2, Conditional Access gives you finer control. You can’t use both at once.' },
+      { question: 'What is report-only mode?', answer: 'The policy is evaluated at every sign-in and the result is logged, but nothing is enforced. It shows exactly who would have been blocked or prompted before you switch it on.' },
+      { question: 'What is phishing-resistant MFA?', answer: 'Sign-in methods bound to the real website, such as FIDO2 security keys, passkeys and Windows Hello for Business, which can’t be relayed by phishing proxies the way app approvals and codes can.' },
+    ],
+  },
+  'adr-generator': {
+    component: 'adr-generator',
+    features: [
+      { title: 'MADR or classic', description: 'Outputs MADR 4 (with front matter and pros and cons) or the original Nygard format.' },
+      { title: 'Prompts for the hard parts', description: 'A completeness check flags missing context, single-option decisions and decisions with no downsides.' },
+      { title: 'Git-ready file names', description: 'Numbers and names files like 0007-use-postgresql-for-the-order-service.md.' },
+      { title: 'Drafts stay private', description: 'Your draft is kept in this browser only, so you can come back to it later.' },
+    ],
+    howTo: [
+      { step: 'Give the decision a short title and number', detail: '' },
+      { step: 'Describe the context and drivers', detail: 'Why the decision is needed now and what matters most.' },
+      { step: 'Add at least two options with pros and cons, and pick one', detail: '' },
+      { step: 'Record the reason and the trade-offs, then download the Markdown', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is an Architecture Decision Record?', answer: 'A short document that captures one significant technical decision: the context, the options considered, what was chosen and why, and the consequences. Kept with the code, ADRs explain why the system is the way it is.' },
+      { question: 'MADR or Nygard format?', answer: 'Michael Nygard’s original format is short: context, decision, consequences. MADR adds decision drivers and the pros and cons of each option, which suits decisions with real alternatives.' },
+      { question: 'Can I change an accepted ADR?', answer: 'Treat accepted ADRs as a record. To change a decision, write a new ADR that supersedes the old one and update the old one’s status to Superseded.' },
+    ],
+  },
+  'ha-dr-planner': {
+    component: 'ha-dr-planner',
+    features: [
+      { title: 'Strategy per workload', description: 'Enter RTO and RPO and get the cheapest of the four DR strategies that meets them, with the reason the cheaper one falls short.' },
+      { title: 'AWS and Azure examples', description: 'The services that implement each strategy on both clouds, and how often to test it.' },
+      { title: 'Composite availability', description: 'Multiply the SLAs of everything in a request’s path, add zone redundancy and see the real number of nines and downtime.' },
+      { title: 'Shareable plan', description: 'Export the whole plan as Markdown for a design document.' },
+    ],
+    howTo: [
+      { step: 'List your workloads with RTO and RPO', detail: 'Use 30s, 15m, 4h or 2d, or add a tier.' },
+      { step: 'Read the recommended strategy for each', detail: '' },
+      { step: 'List the components in one workload’s path with their SLAs', detail: 'Add parallel instances for zone redundancy.' },
+      { step: 'Check it meets the target and export the plan', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between RTO and RPO?', answer: 'RTO (recovery time objective) is how long a system can be down. RPO (recovery point objective) is how much recent data you can afford to lose, measured in time.' },
+      { question: 'What is pilot light vs warm standby?', answer: 'Pilot light keeps data replicated with the rest of the system switched off, so it must be started and scaled during a disaster. Warm standby keeps a smaller, fully working copy running all the time, so recovery takes minutes.' },
+      { question: 'How do I calculate composite availability?', answer: 'Multiply the availability of every component a request depends on. Three components at 99.9% give about 99.7%. Running a component twice in parallel turns 99.9% into 99.9999%, if failures are independent.' },
+    ],
+  },
+  'well-architected-checklist': {
+    component: 'well-architected',
+    features: [
+      { title: 'Six pillars, 34 practices', description: 'Operations, security, reliability, performance, cost and sustainability, in plain questions.' },
+      { title: 'Weighted scores', description: 'Key practices count for more, and each pillar gets a score and a bar.' },
+      { title: 'Ranked risks', description: 'Every “No” and “Partly” becomes a risk ranked High, Medium or Low, with room for notes and actions.' },
+      { title: 'Report to share', description: 'Export a Markdown report for the team or a design review. Answers are saved in your browser only.' },
+    ],
+    howTo: [
+      { step: 'Name the workload', detail: '' },
+      { step: 'Answer each practice Yes, Partly, No or N/A', detail: 'Add a note to anything that isn’t a Yes.' },
+      { step: 'Review the scores and ranked risks', detail: '' },
+      { step: 'Export the report', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the Well-Architected Framework?', answer: 'Guidance from AWS and Microsoft Azure for designing and running reliable, secure, efficient and cost-effective cloud workloads, organised into pillars.' },
+      { question: 'Is this the official review?', answer: 'No. It’s a quick self-assessment of the practices both frameworks share. Use the official AWS Well-Architected Tool or Azure Well-Architected Review for a full assessment.' },
+      { question: 'How often should we review a workload?', answer: 'Before go-live, after major changes and at least once a year.' },
+    ],
+  },
+  'vmware-exit-calculator': {
+    component: 'vmware-exit',
+    features: [
+      { title: 'Four options side by side', description: 'Staying on VMware (VCF or VVF) against Hyper-V, Proxmox VE and public cloud, over one to ten years.' },
+      { title: 'Broadcom’s core rules built in', description: 'Applies the 16-core-per-CPU minimum and, optionally, the 72-core minimum order, and shows how many cores you pay for that you don’t have.' },
+      { title: 'The whole cost', description: 'Licences, migration effort, training, hardware refresh and datacentre running costs, each with a breakdown.' },
+      { title: 'Your numbers', description: 'Every price and rate is editable, in 15 currencies, with sourced 2026 defaults.' },
+    ],
+    howTo: [
+      { step: 'Enter your hosts, CPUs, cores, VMs and storage', detail: '' },
+      { step: 'Pick VCF or VVF and enter your renewal quote if you have one', detail: '' },
+      { step: 'Adjust migration effort, cloud rates and hardware costs', detail: '' },
+      { step: 'Compare the totals and copy the summary', detail: '' },
+    ],
+    faqs: [
+      { question: 'How is VMware licensed now?', answer: 'Since Broadcom’s acquisition, VMware is sold as per-core subscriptions in two main bundles: VMware Cloud Foundation (VCF) and vSphere Foundation (VVF). Every physical core is counted, with a minimum of 16 cores per CPU, and Broadcom introduced a 72-core minimum order in April 2025.' },
+      { question: 'Do I need extra Windows licences for Hyper-V?', answer: 'Usually not. If you already license Windows Server Datacenter on every host for your Windows VMs, which you need on VMware too, that same licence covers Hyper-V and unlimited Windows VMs.' },
+      { question: 'Is Proxmox free?', answer: 'Proxmox VE is open source and free to use. The subscription, priced per CPU socket per year, buys access to the enterprise update repository and technical support.' },
+      { question: 'What does this leave out?', answer: 'Backup and monitoring licence changes, storage or network redesign, downtime during migration, and any VMware contract penalties. Add them to the training and tooling figure if they apply.' },
+    ],
+  },
+  'cloud-vs-onprem-tco': {
+    component: 'tco-calc',
+    features: [
+      { title: 'Year by year', description: 'Hardware purchases and refreshes, power, space, support, licences and staff against the cloud bill, with running totals.' },
+      { title: 'Finds the crossover', description: 'Shows the year when one option overtakes the other, which is often the real answer.' },
+      { title: 'Growth and discounts', description: 'Models yearly growth, reservation discounts, egress and support plans.' },
+      { title: 'Any currency', description: 'Enter figures in your own currency and export the projection as CSV.' },
+    ],
+    howTo: [
+      { step: 'Set the period, growth and staff cost', detail: '' },
+      { step: 'Fill in the on-premises side', detail: 'Servers, power, space, storage, licences and engineers.' },
+      { step: 'Fill in the cloud side', detail: 'Use the AWS or Azure pricing calculator for compute.' },
+      { step: 'Compare running totals and download the CSV', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is PUE?', answer: 'Power usage effectiveness: total facility power divided by IT power. A PUE of 1.6 means every 1 kW of servers needs another 0.6 kW for cooling and losses. Modern colocation is around 1.2–1.4; a typical office server room can be 2 or more.' },
+      { question: 'Is cloud always more expensive for steady workloads?', answer: 'Not always. Steady workloads on reserved instances can be close to on-premises once staff, power, space and refresh are included. The gap widens for very large, stable estates and narrows for small or spiky ones.' },
+      { question: 'Why include staff costs?', answer: 'Engineer time is often the largest line in on-premises TCO, covering hardware, firmware, patching and capacity planning. Moving to cloud changes that work rather than removing it, so estimate both sides honestly.' },
+    ],
+  },
+  'compliance-readiness-mapper': {
+    component: 'compliance-mapper',
+    features: [
+      { title: 'Answer once, six frameworks', description: '24 common controls mapped to Cyber Essentials, ISO 27001:2022, SOC 2, NIST CSF 2.0, NIS2 and GDPR.' },
+      { title: 'Clause references', description: 'Each control shows the Annex A controls, criteria, categories or articles it helps you meet.' },
+      { title: 'Readiness per framework', description: 'A score and gap count for every framework you pick.' },
+      { title: 'Export and keep private', description: 'A gap report or full control matrix as CSV. Answers stay in your browser.' },
+    ],
+    howTo: [
+      { step: 'Pick the frameworks you care about', detail: '' },
+      { step: 'Mark each control In place, Partly or Missing', detail: '' },
+      { step: 'Review readiness and gaps for each framework', detail: '' },
+      { step: 'Export the gap report or control matrix', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between Cyber Essentials and ISO 27001?', answer: 'Cyber Essentials is a UK certification covering five technical controls: firewalls, secure configuration, security updates, user access control and malware protection. ISO 27001 is an international standard for a whole information security management system, including risk management, policies, audits and 93 Annex A controls.' },
+      { question: 'Does NIS2 apply to my organisation?', answer: 'NIS2 applies to medium and large organisations in sectors the EU lists as essential or important, such as energy, transport, health, digital infrastructure and managed service providers, plus some smaller ones. Each EU country sets the details in its own law. It doesn’t apply in the UK, which has its own NIS regulations.' },
+      { question: 'Is a high score the same as being compliant?', answer: 'No. Each framework also requires documentation, scoping, evidence and, for certification, an audit. Use the score to find gaps and plan work, then confirm with the standard or an auditor.' },
+    ],
+  },
 }

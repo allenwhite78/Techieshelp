@@ -300,7 +300,17 @@ docker compose pull techieshelp && docker compose up -d
 docker image prune -f          # removes the previous image; safe for SAFC Stats
 ```
 
-Database changes apply automatically on start. To roll back, set `TH_TAG=<previous commit sha>` in `.env` and run `docker compose up -d`. Every build is also tagged with its commit.
+Database changes apply automatically on start.
+
+**When a release adds or finishes tools**, update the tool pages too. This makes new tools live and fills in their features and FAQs, but never touches text you've edited in the admin:
+
+```bash
+docker compose --profile seed pull techieshelp-seed
+docker compose --profile seed run --rm techieshelp-seed npm run sync:tools
+docker image rm ghcr.io/allenwhite78/techieshelp:seed
+```
+
+It ends with `[sync] done ✓ … created, … updated`. To roll back, set `TH_TAG=<previous commit sha>` in `.env` and run `docker compose up -d`. Every build is also tagged with its commit.
 
 ---
 
