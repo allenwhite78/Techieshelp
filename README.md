@@ -2,6 +2,8 @@
 
 Free, practical tools and practitioner-written insight for IT engineers and architects, with a back end for sponsorship, ads, analytics and SEO.
 
+**Building a tool?** Read [APP_PRINCIPLES.md](APP_PRINCIPLES.md) first. What to build next is in [ROADMAP.md](ROADMAP.md).
+
 **Stack:** Next.js 16 (App Router) · Payload CMS 3 (admin at `/admin`) · PostgreSQL 16 · Docker. It's the same style as SAFC Stats, but in its own containers with its own database.
 
 ---
@@ -105,6 +107,8 @@ npm run seed           # optional starter content
 In dev, the schema is pushed automatically. Don't point dev mode at the production database. Production uses migrations.
 
 ## Adding a new tool
+
+Follow [APP_PRINCIPLES.md](APP_PRINCIPLES.md), including its Definition of Done checklist.
 
 1. Create `src/apps/MyTool.tsx`, a `'use client'` component. Use the shared `.tool`, `.field`, `.seg` and `table.result` styles so it matches the site.
 2. Register it in `src/apps/registry.tsx` and add the key to `src/apps/options.ts`.

@@ -15,6 +15,7 @@ import { Categories } from './collections/Categories'
 import { LegacyHits } from './collections/LegacyHits'
 import { Media } from './collections/Media'
 import { Sponsors } from './collections/Sponsors'
+import { Tags } from './collections/Tags'
 import { Users } from './collections/Users'
 import { Integrations } from './globals/Integrations'
 import { SiteSettings } from './globals/SiteSettings'
@@ -34,7 +35,7 @@ export default buildConfig({
     theme: 'dark',
     avatar: 'default',
   },
-  collections: [Articles, Apps, Categories, Authors, Media, Sponsors, Ads, LegacyHits, Users],
+  collections: [Articles, Apps, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, Users],
   globals: [SiteSettings, Integrations],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',

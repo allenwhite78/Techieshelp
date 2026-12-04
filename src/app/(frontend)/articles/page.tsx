@@ -2,7 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArticleCard } from '@/components/Cards'
 import AdSlot from '@/components/AdSlot'
-import { getArticles, getCategories } from '@/lib/data'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import { TagCloud } from '@/components/Taxonomy'
+import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
+import { getArticles } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
@@ -14,21 +17,28 @@ export const metadata: Metadata = pageMeta({
 
 export default async function ArticlesPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const page = Math.max(1, Number((await searchParams).page) || 1)
-  const [res, cats] = await Promise.all([getArticles({ limit: 12, page }), getCategories()])
+  const [res, cats, tags] = await Promise.all([getArticles({ limit: 12, page }), getTopicsWithCounts(), getTagsWithCounts()])
   return (
     <div className="wrap">
       <header className="page-head">
+        <Breadcrumbs items={[{ name: 'Articles', href: '/articles' }]} />
         <span className="eyebrow">Insight</span>
         <h1>What’s happening in tech — and what it means for you.</h1>
         <p>Analysis from a working solutions architect. No churnalism, no AI filler — just what’s worth knowing and what to do about it.</p>
       </header>
       <nav className="filters" aria-label="Topics">
         <Link href="/articles" aria-current="true">All</Link>
-        {cats.map((c) => <Link key={c.id} href={`/topics/${c.slug}`}>{c.name}</Link>)}
+        {cats.filter((c) => c.articles > 0).map((c) => <Link key={c.id} href={`/topics/${c.slug}`}>{c.icon} {c.name} <span className="muted">{c.articles}</span></Link>)}
       </nav>
       <div className="grid">{res.docs.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
       {!res.docs.length && <p className="muted">The first articles are on their way.</p>}
       <div style={{ marginTop: 40 }}><AdSlot slot="listing-inline" /></div>
+      {tags.some((t) => t.articles > 0) && (
+        <section style={{ marginTop: 48 }}>
+          <h2 className="sub" style={{ marginTop: 0 }}>Browse by tag</h2>
+          <TagCloud tags={tags.filter((t) => t.articles > 0)} />
+        </section>
+      )}
       <nav className="pager" aria-label="Pagination">
         {res.hasPrevPage ? <Link className="btn ghost sm" href={`/articles?page=${page - 1}`}>← Newer</Link> : <span />}
         {res.hasNextPage ? <Link className="btn ghost sm" href={`/articles?page=${page + 1}`}>Older →</Link> : <span />}

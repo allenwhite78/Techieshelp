@@ -1,46 +1,37 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import JsonLd from '@/components/JsonLd'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import { getApps } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
 import { StatusChip } from '@/components/Cards'
 
 export const metadata: Metadata = pageMeta({
-  title: 'The vision: Techies Help, rebuilt',
-  description: 'Techies Help helped 20–30k engineers a day as a blog. Here is what it’s becoming: free practical tools, honest insight, and transparent sponsorship.',
+  title: 'The vision',
+  description: 'What Techies Help is for: free practical tools for IT work, honest insight on what’s changing in tech, and transparent sponsorship.',
   path: '/vision',
   kicker: 'The vision',
 })
 
 export default async function VisionPage() {
-  const apps = await getApps()
+  const [apps, all] = await Promise.all([getApps(), getApps({ includePlanned: true, limit: 500 })])
+  const total = all.length
   return (
     <div className="wrap">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'The vision', url: '/vision' }} />
       <header className="page-head">
+        <Breadcrumbs items={[{ name: 'Vision', href: '/vision' }]} />
         <span className="eyebrow">The vision</span>
-        <h1>Same name. Same purpose. <span className="grad-text">New shape.</span></h1>
-        <p>Techies Help has always existed for one reason: to get an engineer unstuck. For fifteen years that meant blog posts. Now it means tools you can use, and insight you can trust.</p>
+        <h1>Practical tools for people who <span className="grad-text">run technology.</span></h1>
+        <p>Search and AI can answer “how do I…?” in seconds. What’s still hard is doing the job quickly and correctly, and knowing which way to go when the choices are expensive. That’s what Techies Help is for.</p>
       </header>
 
       <section className="section" style={{ paddingTop: 24 }}>
-        <ol className="timeline">
-          <li data-accent="blue">
-            <span className="when">2000s – 2020</span>
-            <h3>The blog</h3>
-            <p>Fixes, walkthroughs and lessons from real Microsoft, VMware and infrastructure work — written up as they happened. At its peak, 20–30 thousand engineers a day found an answer here.</p>
-          </li>
-          <li data-accent="amber">
-            <span className="when">2020 – 2026</span>
-            <h3>The quiet years</h3>
-            <p>The day job got bigger. The blog went still. The questions didn’t stop — they just moved from “how do I configure this?” to “which way should we go, and what will it cost?”</p>
-          </li>
-          <li data-accent="cyan">
-            <span className="when">Now</span>
-            <h3>Tools + insight</h3>
-            <p>Search engines and AI now answer the simple “how do I” questions. What’s still missing is <em>doing</em> the job quickly and getting a practitioner’s judgement. That’s what Techies Help is for now.</p>
-          </li>
-        </ol>
+        <div className="pillars">
+          <div className="pillar" data-accent="cyan"><span className="n">01 / tools</span><h3>Tools that do the job</h3><p>Small, focused utilities for real IT work: planning, sizing, checking, comparing. They run in your browser and show their working.</p></div>
+          <div className="pillar" data-accent="violet"><span className="n">02 / insight</span><h3>Insight you can act on</h3><p>What changes in cloud, Microsoft, virtualisation and data actually mean for the people who run them, and what to do next.</p></div>
+          <div className="pillar" data-accent="lime"><span className="n">03 / guides</span><h3>Guides from practice</h3><p>Every tool comes with the reasoning behind it, written by someone who does this work, with answers to the questions people really ask.</p></div>
+        </div>
       </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
@@ -56,21 +47,22 @@ export default async function VisionPage() {
       </section>
 
       <section className="section" style={{ paddingTop: 0 }}>
-        <div className="section-head"><div><span className="eyebrow">Roadmap</span><h2>What’s live and what’s next</h2></div><Link href="/apps" className="link-arrow">All tools →</Link></div>
+        <div className="section-head"><div><span className="eyebrow">Roadmap</span><h2>What’s live and what’s next</h2></div><Link href="/roadmap" className="link-arrow">Full roadmap →</Link></div>
         <div className="table-wrap">
-          <table className="result">
-            <thead><tr><th>Tool</th><th>What it does</th><th>Status</th></tr></thead>
+          <table className="result roadmap">
+            <thead><tr><th>Tool</th><th>Wave</th><th>Status</th></tr></thead>
             <tbody>
               {apps.map((a) => (
                 <tr key={a.id}>
-                  <td><Link href={`/apps/${a.slug}`}><b>{a.icon} {a.name}</b></Link></td>
-                  <td style={{ whiteSpace: 'normal' }} className="muted">{a.tagline}</td>
+                  <td><Link href={`/apps/${a.slug}`}><b>{a.icon} {a.name}</b></Link><div className="muted" style={{ fontSize: 14 }}>{a.tagline}</div></td>
+                  <td className="mono muted">W{a.wave ?? '4'}</td>
                   <td><StatusChip status={a.status} /></td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <p className="muted" style={{ marginTop: 16 }}>Showing tools that are live or being built. <Link className="accent" href="/roadmap">See all {total} tools on the roadmap →</Link></p>
       </section>
 
       <div className="cta-band">

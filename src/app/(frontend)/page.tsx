@@ -1,19 +1,32 @@
 import Link from 'next/link'
 import HeroCanvas from '@/components/HeroCanvas'
-import Terminal from '@/components/Terminal'
+import Terminal, { type TermLine } from '@/components/Terminal'
 import AdSlot from '@/components/AdSlot'
 import { AppCard, ArticleCard } from '@/components/Cards'
+import { TagCloud, TopicGrid } from '@/components/Taxonomy'
 import { getApps, getArticles, getSettings, getSupporters } from '@/lib/data'
+import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
 
 export default async function HomePage() {
-  const [settings, apps, articles, supporters] = await Promise.all([
+  const [settings, apps, articles, supporters, topics, tags] = await Promise.all([
     getSettings(),
     getApps({ featured: true, limit: 6 }),
     getArticles({ limit: 3 }),
     getSupporters(),
+    getTopicsWithCounts(),
+    getTagsWithCounts(),
   ])
-  const live = apps.filter((a) => a.status !== 'coming-soon').length
+  const live = apps.filter((a) => a.status !== 'coming-soon')
+  const soon = apps.filter((a) => a.status === 'coming-soon')
+
+  // The hero terminal reflects the real catalogue, so it stays current as tools ship.
+  const term: TermLine[] = [
+    { k: 'p', t: '$ techieshelp tools --live' },
+    ...(live.length ? live.slice(0, 3).map((a) => ({ k: 'h' as const, t: `✓ ${a.name}` })) : [{ k: 'o' as const, t: '  first tools shipping soon' }]),
+    ...(soon.length ? [{ k: 'p' as const, t: '$ techieshelp tools --next' }, ...soon.slice(0, 3).map((a) => ({ k: 'o' as const, t: `○ ${a.name}` }))] : []),
+  ]
+  const words = (settings.heroTitle ?? '').split(' ')
 
   return (
     <>
@@ -22,24 +35,23 @@ export default async function HomePage() {
         <div className="wrap">
           <span className="eyebrow">{settings.heroEyebrow}</span>
           <h1>
-            {settings.heroTitle?.split(' ').slice(0, -2).join(' ')}{' '}
-            <span className="grad-text">{settings.heroTitle?.split(' ').slice(-2).join(' ')}</span>
+            {words.slice(0, -2).join(' ')} <span className="grad-text">{words.slice(-2).join(' ')}</span>
           </h1>
           <p className="lede">{settings.heroSubtitle}</p>
           <div className="hero-ctas">
             <Link href="/apps" className="btn primary">Explore the tools <span className="arrow">→</span></Link>
-            <Link href="/vision" className="btn ghost">Read the vision</Link>
+            <Link href="/topics" className="btn ghost">Browse topics</Link>
           </div>
-          <Terminal />
+          <Terminal lines={term} />
         </div>
       </section>
 
       <div className="wrap">
         <div className="stats reveal">
-          <div><b className="grad-text">20 yrs</b><span>helping engineers online</span></div>
-          <div><b>20–30k</b><span>readers a day at the blog’s peak</span></div>
-          <div><b>{apps.length}</b><span>tools live &amp; in the works ({live} live)</span></div>
-          <div><b>£0</b><span>to use. Always free at the core.</span></div>
+          <div><b className="grad-text">Free</b><span>no sign-up, no paywall</span></div>
+          <div><b>In-browser</b><span>your data stays on your machine</span></div>
+          <div><b>{apps.length}</b><span>tools live &amp; in the works ({live.length} live)</span></div>
+          <div><b>{topics.length}</b><span>topics across cloud, Microsoft, data &amp; more</span></div>
         </div>
         <div style={{ marginTop: 32 }}><AdSlot slot="home-below-hero" /></div>
       </div>
@@ -48,9 +60,9 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="eyebrow">Apps &amp; tools</span>
+              <span className="eyebrow">Tools</span>
               <h2>Small tools. Real problems. Zero fluff.</h2>
-              <p>Each tool does one job well, runs in your browser and gets its own guide written by someone who’s done the job.</p>
+              <p>Each tool does one job well, runs in your browser and comes with a guide written by someone who’s done the job.</p>
             </div>
             <Link href="/apps" className="link-arrow">All tools →</Link>
           </div>
@@ -60,19 +72,34 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {topics.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Browse by topic</span>
+                <h2>Find what you’re working on.</h2>
+              </div>
+              <Link href="/topics" className="link-arrow">All topics →</Link>
+            </div>
+            <TopicGrid topics={topics} />
+          </div>
+        </section>
+      )}
+
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">
             <div>
-              <span className="eyebrow">What’s different now</span>
-              <h2>From tutorials to tools.</h2>
+              <span className="eyebrow">Why Techies Help</span>
+              <h2>Tools first. Insight second. Trust always.</h2>
             </div>
-            <Link href="/vision" className="link-arrow">The full vision →</Link>
+            <Link href="/vision" className="link-arrow">The vision →</Link>
           </div>
           <div className="pillars">
-            <div className="pillar reveal" data-accent="cyan"><span className="n">01 / tools</span><h3>Do it, don’t just read it</h3><p>The old blog told you how. The new site does it with you — calculators, builders and checkers you can use in seconds.</p></div>
-            <div className="pillar reveal" data-accent="violet"><span className="n">02 / insight</span><h3>Analysis, not noise</h3><p>What this week’s cloud, Microsoft and infrastructure news actually means for the people running it — from a working architect.</p></div>
-            <div className="pillar reveal" data-accent="lime"><span className="n">03 / trust</span><h3>Free, honest, labelled</h3><p>Every core tool is free. Sponsors keep it that way, and sponsored content is always clearly marked.</p></div>
+            <div className="pillar reveal" data-accent="cyan"><span className="n">01 / tools</span><h3>Do it, don’t just read it</h3><p>Calculators, builders and checkers that finish the job in seconds, with the reasoning shown so you can trust the answer.</p></div>
+            <div className="pillar reveal" data-accent="violet"><span className="n">02 / insight</span><h3>Analysis, not noise</h3><p>What cloud, Microsoft, infrastructure and data news actually means for the people running it, from a working architect.</p></div>
+            <div className="pillar reveal" data-accent="lime"><span className="n">03 / trust</span><h3>Free, honest, labelled</h3><p>Every core tool is free. Sponsors help keep it that way, and sponsored content is always clearly marked.</p></div>
           </div>
         </div>
       </section>
@@ -90,6 +117,11 @@ export default async function HomePage() {
               <Link href="/articles" className="link-arrow">All articles →</Link>
             </div>
             <div className="grid">{articles.docs.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
+            {tags.length > 0 && (
+              <div style={{ marginTop: 28 }}>
+                <TagCloud tags={tags.slice(0, 24)} />
+              </div>
+            )}
           </div>
         </section>
       )}

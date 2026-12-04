@@ -6,11 +6,15 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE TYPE "public"."enum__articles_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum_apps_app_type" AS ENUM('internal', 'embed', 'external');
   CREATE TYPE "public"."enum_apps_component" AS ENUM('cidr-planner', 'placeholder');
-  CREATE TYPE "public"."enum_apps_release_status" AS ENUM('live', 'beta', 'coming-soon');
+  CREATE TYPE "public"."enum_apps_release_status" AS ENUM('live', 'beta', 'coming-soon', 'planned');
+  CREATE TYPE "public"."enum_apps_wave" AS ENUM('1', '2', '3', '4');
+  CREATE TYPE "public"."enum_apps_processing" AS ENUM('browser', 'ai');
   CREATE TYPE "public"."enum_apps_accent" AS ENUM('cyan', 'violet', 'lime', 'amber', 'rose', 'blue');
   CREATE TYPE "public"."enum_apps_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__apps_v_version_app_type" AS ENUM('internal', 'embed', 'external');
   CREATE TYPE "public"."enum__apps_v_version_component" AS ENUM('cidr-planner', 'placeholder');
+  CREATE TYPE "public"."enum__apps_v_version_wave" AS ENUM('1', '2', '3', '4');
+  CREATE TYPE "public"."enum__apps_v_version_processing" AS ENUM('browser', 'ai');
   CREATE TYPE "public"."enum__apps_v_version_accent" AS ENUM('cyan', 'violet', 'lime', 'amber', 'rose', 'blue');
   CREATE TYPE "public"."enum__apps_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum_categories_accent" AS ENUM('cyan', 'violet', 'lime', 'amber', 'rose', 'blue');
@@ -59,20 +63,13 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_status" "enum_articles_status" DEFAULT 'draft'
   );
   
-  CREATE TABLE "articles_texts" (
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"order" integer NOT NULL,
-  	"parent_id" integer NOT NULL,
-  	"path" varchar NOT NULL,
-  	"text" varchar
-  );
-  
   CREATE TABLE "articles_rels" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"order" integer,
   	"parent_id" integer NOT NULL,
   	"path" varchar NOT NULL,
   	"categories_id" integer,
+  	"tags_id" integer,
   	"apps_id" integer
   );
   
@@ -120,20 +117,13 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"autosave" boolean
   );
   
-  CREATE TABLE "_articles_v_texts" (
-  	"id" serial PRIMARY KEY NOT NULL,
-  	"order" integer NOT NULL,
-  	"parent_id" integer NOT NULL,
-  	"path" varchar NOT NULL,
-  	"text" varchar
-  );
-  
   CREATE TABLE "_articles_v_rels" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"order" integer,
   	"parent_id" integer NOT NULL,
   	"path" varchar NOT NULL,
   	"categories_id" integer,
+  	"tags_id" integer,
   	"apps_id" integer
   );
   
@@ -177,9 +167,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"meta_description" varchar,
   	"slug" varchar,
   	"status" "enum_apps_release_status" DEFAULT 'coming-soon',
+  	"wave" "enum_apps_wave" DEFAULT '4',
+  	"processing" "enum_apps_processing" DEFAULT 'browser',
   	"icon" varchar DEFAULT '⌘',
   	"accent" "enum_apps_accent" DEFAULT 'cyan',
-  	"category_id" integer,
   	"audience" varchar,
   	"featured" boolean DEFAULT true,
   	"order" numeric DEFAULT 100,
@@ -189,6 +180,24 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
   	"_status" "enum_apps_status" DEFAULT 'draft'
+  );
+  
+  CREATE TABLE "apps_texts" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"order" integer NOT NULL,
+  	"parent_id" integer NOT NULL,
+  	"path" varchar NOT NULL,
+  	"text" varchar
+  );
+  
+  CREATE TABLE "apps_rels" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"order" integer,
+  	"parent_id" integer NOT NULL,
+  	"path" varchar NOT NULL,
+  	"categories_id" integer,
+  	"tags_id" integer,
+  	"apps_id" integer
   );
   
   CREATE TABLE "_apps_v_version_features" (
@@ -235,9 +244,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"version_meta_description" varchar,
   	"version_slug" varchar,
   	"version_status" "enum_apps_release_status" DEFAULT 'coming-soon',
+  	"version_wave" "enum__apps_v_version_wave" DEFAULT '4',
+  	"version_processing" "enum__apps_v_version_processing" DEFAULT 'browser',
   	"version_icon" varchar DEFAULT '⌘',
   	"version_accent" "enum__apps_v_version_accent" DEFAULT 'cyan',
-  	"version_category_id" integer,
   	"version_audience" varchar,
   	"version_featured" boolean DEFAULT true,
   	"version_order" numeric DEFAULT 100,
@@ -252,14 +262,22 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"latest" boolean
   );
   
-  CREATE TABLE "categories" (
+  CREATE TABLE "_apps_v_texts" (
   	"id" serial PRIMARY KEY NOT NULL,
-  	"name" varchar NOT NULL,
-  	"slug" varchar,
-  	"description" varchar,
-  	"accent" "enum_categories_accent" DEFAULT 'cyan',
-  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
-  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
+  	"order" integer NOT NULL,
+  	"parent_id" integer NOT NULL,
+  	"path" varchar NOT NULL,
+  	"text" varchar
+  );
+  
+  CREATE TABLE "_apps_v_rels" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"order" integer,
+  	"parent_id" integer NOT NULL,
+  	"path" varchar NOT NULL,
+  	"categories_id" integer,
+  	"tags_id" integer,
+  	"apps_id" integer
   );
   
   CREATE TABLE "authors_links" (
@@ -323,6 +341,27 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"sizes_og_mime_type" varchar,
   	"sizes_og_filesize" numeric,
   	"sizes_og_filename" varchar
+  );
+  
+  CREATE TABLE "categories" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"name" varchar NOT NULL,
+  	"slug" varchar,
+  	"description" varchar,
+  	"icon" varchar DEFAULT '◆',
+  	"order" numeric DEFAULT 100,
+  	"accent" "enum_categories_accent" DEFAULT 'cyan',
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
+  );
+  
+  CREATE TABLE "tags" (
+  	"id" serial PRIMARY KEY NOT NULL,
+  	"name" varchar NOT NULL,
+  	"slug" varchar,
+  	"description" varchar,
+  	"updated_at" timestamp(3) with time zone DEFAULT now() NOT NULL,
+  	"created_at" timestamp(3) with time zone DEFAULT now() NOT NULL
   );
   
   CREATE TABLE "sponsors" (
@@ -454,9 +493,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"path" varchar NOT NULL,
   	"articles_id" integer,
   	"apps_id" integer,
-  	"categories_id" integer,
   	"authors_id" integer,
   	"media_id" integer,
+  	"categories_id" integer,
+  	"tags_id" integer,
   	"sponsors_id" integer,
   	"ads_id" integer,
   	"legacy_hits_id" integer,
@@ -500,15 +540,15 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"id" serial PRIMARY KEY NOT NULL,
   	"site_name" varchar DEFAULT 'Techies Help' NOT NULL,
   	"tagline" varchar DEFAULT 'Practical tools for people who run technology.',
-  	"description" varchar DEFAULT 'Free, practical tools and plain-English insight for IT engineers, sysadmins and architects — from a practitioner who has been doing this since the early 2000s.',
+  	"description" varchar DEFAULT 'Free, practical tools and plain-English insight for IT engineers, sysadmins and architects — built and written by a working solutions architect.',
   	"default_og_image_id" integer,
   	"contact_email" varchar,
   	"announcement_enabled" boolean DEFAULT false,
   	"announcement_text" varchar,
   	"announcement_link" varchar,
-  	"hero_eyebrow" varchar DEFAULT 'Online since the 2000s · rebuilt for now',
+  	"hero_eyebrow" varchar DEFAULT 'Free tools · honest insight · no sign-up',
   	"hero_title" varchar DEFAULT 'Tools that fix real IT problems.',
-  	"hero_subtitle" varchar DEFAULT 'Techies Help started as a blog that helped thousands of engineers a day. Now it’s a growing toolkit — free, fast, built by a working architect — with honest write-ups on what’s happening in tech.',
+  	"hero_subtitle" varchar DEFAULT 'Free, fast, browser-based tools for the jobs IT people actually do — plus plain-English analysis of what’s changing in tech, written by a working solutions architect.',
   	"updated_at" timestamp(3) with time zone,
   	"created_at" timestamp(3) with time zone
   );
@@ -539,9 +579,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "articles" ADD CONSTRAINT "articles_meta_image_id_media_id_fk" FOREIGN KEY ("meta_image_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "articles" ADD CONSTRAINT "articles_author_id_authors_id_fk" FOREIGN KEY ("author_id") REFERENCES "public"."authors"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "articles" ADD CONSTRAINT "articles_sponsorship_sponsor_id_sponsors_id_fk" FOREIGN KEY ("sponsorship_sponsor_id") REFERENCES "public"."sponsors"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "articles_texts" ADD CONSTRAINT "articles_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."articles"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "articles_rels" ADD CONSTRAINT "articles_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."articles"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "articles_rels" ADD CONSTRAINT "articles_rels_categories_fk" FOREIGN KEY ("categories_id") REFERENCES "public"."categories"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "articles_rels" ADD CONSTRAINT "articles_rels_tags_fk" FOREIGN KEY ("tags_id") REFERENCES "public"."tags"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "articles_rels" ADD CONSTRAINT "articles_rels_apps_fk" FOREIGN KEY ("apps_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_articles_v_version_key_takeaways" ADD CONSTRAINT "_articles_v_version_key_takeaways_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_articles_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_articles_v_version_faqs" ADD CONSTRAINT "_articles_v_version_faqs_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_articles_v"("id") ON DELETE cascade ON UPDATE no action;
@@ -550,23 +590,31 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "_articles_v" ADD CONSTRAINT "_articles_v_version_meta_image_id_media_id_fk" FOREIGN KEY ("version_meta_image_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "_articles_v" ADD CONSTRAINT "_articles_v_version_author_id_authors_id_fk" FOREIGN KEY ("version_author_id") REFERENCES "public"."authors"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "_articles_v" ADD CONSTRAINT "_articles_v_version_sponsorship_sponsor_id_sponsors_id_fk" FOREIGN KEY ("version_sponsorship_sponsor_id") REFERENCES "public"."sponsors"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "_articles_v_texts" ADD CONSTRAINT "_articles_v_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."_articles_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_articles_v_rels" ADD CONSTRAINT "_articles_v_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."_articles_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_articles_v_rels" ADD CONSTRAINT "_articles_v_rels_categories_fk" FOREIGN KEY ("categories_id") REFERENCES "public"."categories"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_articles_v_rels" ADD CONSTRAINT "_articles_v_rels_tags_fk" FOREIGN KEY ("tags_id") REFERENCES "public"."tags"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_articles_v_rels" ADD CONSTRAINT "_articles_v_rels_apps_fk" FOREIGN KEY ("apps_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "apps_features" ADD CONSTRAINT "apps_features_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "apps_how_to" ADD CONSTRAINT "apps_how_to_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "apps_faqs" ADD CONSTRAINT "apps_faqs_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "apps" ADD CONSTRAINT "apps_meta_image_id_media_id_fk" FOREIGN KEY ("meta_image_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "apps" ADD CONSTRAINT "apps_category_id_categories_id_fk" FOREIGN KEY ("category_id") REFERENCES "public"."categories"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "apps" ADD CONSTRAINT "apps_sponsorship_sponsor_id_sponsors_id_fk" FOREIGN KEY ("sponsorship_sponsor_id") REFERENCES "public"."sponsors"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "apps_texts" ADD CONSTRAINT "apps_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "apps_rels" ADD CONSTRAINT "apps_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "apps_rels" ADD CONSTRAINT "apps_rels_categories_fk" FOREIGN KEY ("categories_id") REFERENCES "public"."categories"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "apps_rels" ADD CONSTRAINT "apps_rels_tags_fk" FOREIGN KEY ("tags_id") REFERENCES "public"."tags"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "apps_rels" ADD CONSTRAINT "apps_rels_apps_fk" FOREIGN KEY ("apps_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_apps_v_version_features" ADD CONSTRAINT "_apps_v_version_features_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_apps_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_apps_v_version_how_to" ADD CONSTRAINT "_apps_v_version_how_to_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_apps_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_apps_v_version_faqs" ADD CONSTRAINT "_apps_v_version_faqs_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_apps_v"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "_apps_v" ADD CONSTRAINT "_apps_v_parent_id_apps_id_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."apps"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "_apps_v" ADD CONSTRAINT "_apps_v_version_meta_image_id_media_id_fk" FOREIGN KEY ("version_meta_image_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "_apps_v" ADD CONSTRAINT "_apps_v_version_category_id_categories_id_fk" FOREIGN KEY ("version_category_id") REFERENCES "public"."categories"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "_apps_v" ADD CONSTRAINT "_apps_v_version_sponsorship_sponsor_id_sponsors_id_fk" FOREIGN KEY ("version_sponsorship_sponsor_id") REFERENCES "public"."sponsors"("id") ON DELETE set null ON UPDATE no action;
+  ALTER TABLE "_apps_v_texts" ADD CONSTRAINT "_apps_v_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."_apps_v"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_apps_v_rels" ADD CONSTRAINT "_apps_v_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."_apps_v"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_apps_v_rels" ADD CONSTRAINT "_apps_v_rels_categories_fk" FOREIGN KEY ("categories_id") REFERENCES "public"."categories"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_apps_v_rels" ADD CONSTRAINT "_apps_v_rels_tags_fk" FOREIGN KEY ("tags_id") REFERENCES "public"."tags"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "_apps_v_rels" ADD CONSTRAINT "_apps_v_rels_apps_fk" FOREIGN KEY ("apps_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "authors_links" ADD CONSTRAINT "authors_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."authors"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "authors" ADD CONSTRAINT "authors_avatar_id_media_id_fk" FOREIGN KEY ("avatar_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
   ALTER TABLE "authors_texts" ADD CONSTRAINT "authors_texts_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."authors"("id") ON DELETE cascade ON UPDATE no action;
@@ -584,9 +632,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_parent_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."payload_locked_documents"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_articles_fk" FOREIGN KEY ("articles_id") REFERENCES "public"."articles"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_apps_fk" FOREIGN KEY ("apps_id") REFERENCES "public"."apps"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_categories_fk" FOREIGN KEY ("categories_id") REFERENCES "public"."categories"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_authors_fk" FOREIGN KEY ("authors_id") REFERENCES "public"."authors"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_media_fk" FOREIGN KEY ("media_id") REFERENCES "public"."media"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_categories_fk" FOREIGN KEY ("categories_id") REFERENCES "public"."categories"("id") ON DELETE cascade ON UPDATE no action;
+  ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_tags_fk" FOREIGN KEY ("tags_id") REFERENCES "public"."tags"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_sponsors_fk" FOREIGN KEY ("sponsors_id") REFERENCES "public"."sponsors"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_ads_fk" FOREIGN KEY ("ads_id") REFERENCES "public"."ads"("id") ON DELETE cascade ON UPDATE no action;
   ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_legacy_hits_fk" FOREIGN KEY ("legacy_hits_id") REFERENCES "public"."legacy_hits"("id") ON DELETE cascade ON UPDATE no action;
@@ -608,11 +657,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "articles_updated_at_idx" ON "articles" USING btree ("updated_at");
   CREATE INDEX "articles_created_at_idx" ON "articles" USING btree ("created_at");
   CREATE INDEX "articles__status_idx" ON "articles" USING btree ("_status");
-  CREATE INDEX "articles_texts_order_parent" ON "articles_texts" USING btree ("order","parent_id");
   CREATE INDEX "articles_rels_order_idx" ON "articles_rels" USING btree ("order");
   CREATE INDEX "articles_rels_parent_idx" ON "articles_rels" USING btree ("parent_id");
   CREATE INDEX "articles_rels_path_idx" ON "articles_rels" USING btree ("path");
   CREATE INDEX "articles_rels_categories_id_idx" ON "articles_rels" USING btree ("categories_id");
+  CREATE INDEX "articles_rels_tags_id_idx" ON "articles_rels" USING btree ("tags_id");
   CREATE INDEX "articles_rels_apps_id_idx" ON "articles_rels" USING btree ("apps_id");
   CREATE INDEX "_articles_v_version_key_takeaways_order_idx" ON "_articles_v_version_key_takeaways" USING btree ("_order");
   CREATE INDEX "_articles_v_version_key_takeaways_parent_id_idx" ON "_articles_v_version_key_takeaways" USING btree ("_parent_id");
@@ -631,11 +680,11 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_articles_v_updated_at_idx" ON "_articles_v" USING btree ("updated_at");
   CREATE INDEX "_articles_v_latest_idx" ON "_articles_v" USING btree ("latest");
   CREATE INDEX "_articles_v_autosave_idx" ON "_articles_v" USING btree ("autosave");
-  CREATE INDEX "_articles_v_texts_order_parent" ON "_articles_v_texts" USING btree ("order","parent_id");
   CREATE INDEX "_articles_v_rels_order_idx" ON "_articles_v_rels" USING btree ("order");
   CREATE INDEX "_articles_v_rels_parent_idx" ON "_articles_v_rels" USING btree ("parent_id");
   CREATE INDEX "_articles_v_rels_path_idx" ON "_articles_v_rels" USING btree ("path");
   CREATE INDEX "_articles_v_rels_categories_id_idx" ON "_articles_v_rels" USING btree ("categories_id");
+  CREATE INDEX "_articles_v_rels_tags_id_idx" ON "_articles_v_rels" USING btree ("tags_id");
   CREATE INDEX "_articles_v_rels_apps_id_idx" ON "_articles_v_rels" USING btree ("apps_id");
   CREATE INDEX "apps_features_order_idx" ON "apps_features" USING btree ("_order");
   CREATE INDEX "apps_features_parent_id_idx" ON "apps_features" USING btree ("_parent_id");
@@ -645,11 +694,17 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "apps_faqs_parent_id_idx" ON "apps_faqs" USING btree ("_parent_id");
   CREATE INDEX "apps_meta_meta_image_idx" ON "apps" USING btree ("meta_image_id");
   CREATE UNIQUE INDEX "apps_slug_idx" ON "apps" USING btree ("slug");
-  CREATE INDEX "apps_category_idx" ON "apps" USING btree ("category_id");
   CREATE INDEX "apps_sponsorship_sponsorship_sponsor_idx" ON "apps" USING btree ("sponsorship_sponsor_id");
   CREATE INDEX "apps_updated_at_idx" ON "apps" USING btree ("updated_at");
   CREATE INDEX "apps_created_at_idx" ON "apps" USING btree ("created_at");
   CREATE INDEX "apps__status_idx" ON "apps" USING btree ("_status");
+  CREATE INDEX "apps_texts_order_parent" ON "apps_texts" USING btree ("order","parent_id");
+  CREATE INDEX "apps_rels_order_idx" ON "apps_rels" USING btree ("order");
+  CREATE INDEX "apps_rels_parent_idx" ON "apps_rels" USING btree ("parent_id");
+  CREATE INDEX "apps_rels_path_idx" ON "apps_rels" USING btree ("path");
+  CREATE INDEX "apps_rels_categories_id_idx" ON "apps_rels" USING btree ("categories_id");
+  CREATE INDEX "apps_rels_tags_id_idx" ON "apps_rels" USING btree ("tags_id");
+  CREATE INDEX "apps_rels_apps_id_idx" ON "apps_rels" USING btree ("apps_id");
   CREATE INDEX "_apps_v_version_features_order_idx" ON "_apps_v_version_features" USING btree ("_order");
   CREATE INDEX "_apps_v_version_features_parent_id_idx" ON "_apps_v_version_features" USING btree ("_parent_id");
   CREATE INDEX "_apps_v_version_how_to_order_idx" ON "_apps_v_version_how_to" USING btree ("_order");
@@ -659,7 +714,6 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_apps_v_parent_idx" ON "_apps_v" USING btree ("parent_id");
   CREATE INDEX "_apps_v_version_meta_version_meta_image_idx" ON "_apps_v" USING btree ("version_meta_image_id");
   CREATE INDEX "_apps_v_version_version_slug_idx" ON "_apps_v" USING btree ("version_slug");
-  CREATE INDEX "_apps_v_version_version_category_idx" ON "_apps_v" USING btree ("version_category_id");
   CREATE INDEX "_apps_v_version_sponsorship_version_sponsorship_sponsor_idx" ON "_apps_v" USING btree ("version_sponsorship_sponsor_id");
   CREATE INDEX "_apps_v_version_version_updated_at_idx" ON "_apps_v" USING btree ("version_updated_at");
   CREATE INDEX "_apps_v_version_version_created_at_idx" ON "_apps_v" USING btree ("version_created_at");
@@ -667,9 +721,13 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_apps_v_created_at_idx" ON "_apps_v" USING btree ("created_at");
   CREATE INDEX "_apps_v_updated_at_idx" ON "_apps_v" USING btree ("updated_at");
   CREATE INDEX "_apps_v_latest_idx" ON "_apps_v" USING btree ("latest");
-  CREATE UNIQUE INDEX "categories_slug_idx" ON "categories" USING btree ("slug");
-  CREATE INDEX "categories_updated_at_idx" ON "categories" USING btree ("updated_at");
-  CREATE INDEX "categories_created_at_idx" ON "categories" USING btree ("created_at");
+  CREATE INDEX "_apps_v_texts_order_parent" ON "_apps_v_texts" USING btree ("order","parent_id");
+  CREATE INDEX "_apps_v_rels_order_idx" ON "_apps_v_rels" USING btree ("order");
+  CREATE INDEX "_apps_v_rels_parent_idx" ON "_apps_v_rels" USING btree ("parent_id");
+  CREATE INDEX "_apps_v_rels_path_idx" ON "_apps_v_rels" USING btree ("path");
+  CREATE INDEX "_apps_v_rels_categories_id_idx" ON "_apps_v_rels" USING btree ("categories_id");
+  CREATE INDEX "_apps_v_rels_tags_id_idx" ON "_apps_v_rels" USING btree ("tags_id");
+  CREATE INDEX "_apps_v_rels_apps_id_idx" ON "_apps_v_rels" USING btree ("apps_id");
   CREATE INDEX "authors_links_order_idx" ON "authors_links" USING btree ("_order");
   CREATE INDEX "authors_links_parent_id_idx" ON "authors_links" USING btree ("_parent_id");
   CREATE UNIQUE INDEX "authors_slug_idx" ON "authors" USING btree ("slug");
@@ -683,6 +741,13 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "media_sizes_thumb_sizes_thumb_filename_idx" ON "media" USING btree ("sizes_thumb_filename");
   CREATE INDEX "media_sizes_card_sizes_card_filename_idx" ON "media" USING btree ("sizes_card_filename");
   CREATE INDEX "media_sizes_og_sizes_og_filename_idx" ON "media" USING btree ("sizes_og_filename");
+  CREATE UNIQUE INDEX "categories_slug_idx" ON "categories" USING btree ("slug");
+  CREATE INDEX "categories_updated_at_idx" ON "categories" USING btree ("updated_at");
+  CREATE INDEX "categories_created_at_idx" ON "categories" USING btree ("created_at");
+  CREATE UNIQUE INDEX "tags_name_idx" ON "tags" USING btree ("name");
+  CREATE UNIQUE INDEX "tags_slug_idx" ON "tags" USING btree ("slug");
+  CREATE INDEX "tags_updated_at_idx" ON "tags" USING btree ("updated_at");
+  CREATE INDEX "tags_created_at_idx" ON "tags" USING btree ("created_at");
   CREATE INDEX "sponsors_logo_idx" ON "sponsors" USING btree ("logo_id");
   CREATE INDEX "sponsors_updated_at_idx" ON "sponsors" USING btree ("updated_at");
   CREATE INDEX "sponsors_created_at_idx" ON "sponsors" USING btree ("created_at");
@@ -722,9 +787,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "payload_locked_documents_rels_path_idx" ON "payload_locked_documents_rels" USING btree ("path");
   CREATE INDEX "payload_locked_documents_rels_articles_id_idx" ON "payload_locked_documents_rels" USING btree ("articles_id");
   CREATE INDEX "payload_locked_documents_rels_apps_id_idx" ON "payload_locked_documents_rels" USING btree ("apps_id");
-  CREATE INDEX "payload_locked_documents_rels_categories_id_idx" ON "payload_locked_documents_rels" USING btree ("categories_id");
   CREATE INDEX "payload_locked_documents_rels_authors_id_idx" ON "payload_locked_documents_rels" USING btree ("authors_id");
   CREATE INDEX "payload_locked_documents_rels_media_id_idx" ON "payload_locked_documents_rels" USING btree ("media_id");
+  CREATE INDEX "payload_locked_documents_rels_categories_id_idx" ON "payload_locked_documents_rels" USING btree ("categories_id");
+  CREATE INDEX "payload_locked_documents_rels_tags_id_idx" ON "payload_locked_documents_rels" USING btree ("tags_id");
   CREATE INDEX "payload_locked_documents_rels_sponsors_id_idx" ON "payload_locked_documents_rels" USING btree ("sponsors_id");
   CREATE INDEX "payload_locked_documents_rels_ads_id_idx" ON "payload_locked_documents_rels" USING btree ("ads_id");
   CREATE INDEX "payload_locked_documents_rels_legacy_hits_id_idx" ON "payload_locked_documents_rels" USING btree ("legacy_hits_id");
@@ -749,26 +815,29 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
    DROP TABLE "articles_key_takeaways" CASCADE;
   DROP TABLE "articles_faqs" CASCADE;
   DROP TABLE "articles" CASCADE;
-  DROP TABLE "articles_texts" CASCADE;
   DROP TABLE "articles_rels" CASCADE;
   DROP TABLE "_articles_v_version_key_takeaways" CASCADE;
   DROP TABLE "_articles_v_version_faqs" CASCADE;
   DROP TABLE "_articles_v" CASCADE;
-  DROP TABLE "_articles_v_texts" CASCADE;
   DROP TABLE "_articles_v_rels" CASCADE;
   DROP TABLE "apps_features" CASCADE;
   DROP TABLE "apps_how_to" CASCADE;
   DROP TABLE "apps_faqs" CASCADE;
   DROP TABLE "apps" CASCADE;
+  DROP TABLE "apps_texts" CASCADE;
+  DROP TABLE "apps_rels" CASCADE;
   DROP TABLE "_apps_v_version_features" CASCADE;
   DROP TABLE "_apps_v_version_how_to" CASCADE;
   DROP TABLE "_apps_v_version_faqs" CASCADE;
   DROP TABLE "_apps_v" CASCADE;
-  DROP TABLE "categories" CASCADE;
+  DROP TABLE "_apps_v_texts" CASCADE;
+  DROP TABLE "_apps_v_rels" CASCADE;
   DROP TABLE "authors_links" CASCADE;
   DROP TABLE "authors" CASCADE;
   DROP TABLE "authors_texts" CASCADE;
   DROP TABLE "media" CASCADE;
+  DROP TABLE "categories" CASCADE;
+  DROP TABLE "tags" CASCADE;
   DROP TABLE "sponsors" CASCADE;
   DROP TABLE "ads_slots" CASCADE;
   DROP TABLE "ads" CASCADE;
@@ -792,10 +861,14 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TYPE "public"."enum_apps_app_type";
   DROP TYPE "public"."enum_apps_component";
   DROP TYPE "public"."enum_apps_release_status";
+  DROP TYPE "public"."enum_apps_wave";
+  DROP TYPE "public"."enum_apps_processing";
   DROP TYPE "public"."enum_apps_accent";
   DROP TYPE "public"."enum_apps_status";
   DROP TYPE "public"."enum__apps_v_version_app_type";
   DROP TYPE "public"."enum__apps_v_version_component";
+  DROP TYPE "public"."enum__apps_v_version_wave";
+  DROP TYPE "public"."enum__apps_v_version_processing";
   DROP TYPE "public"."enum__apps_v_version_accent";
   DROP TYPE "public"."enum__apps_v_version_status";
   DROP TYPE "public"."enum_categories_accent";

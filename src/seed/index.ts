@@ -6,11 +6,12 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { block, doc, h, p, ul } from './lexical'
+import { CATEGORIES, TAGS, TOOLS } from './roadmap'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[seed] ${m}`)
 
-async function upsert<T extends 'categories' | 'authors' | 'apps' | 'articles' | 'sponsors'>(
+async function upsert<T extends 'categories' | 'tags' | 'authors' | 'apps' | 'articles' | 'sponsors'>(
   collection: T,
   slugField: string,
   slug: string,
@@ -30,106 +31,71 @@ async function upsert<T extends 'categories' | 'authors' | 'apps' | 'articles' |
 const author = await upsert('authors', 'slug', 'author', {
   name: process.env.SEED_AUTHOR_NAME || 'Your Name',
   slug: 'author',
-  role: 'Lead Solutions Architect · 25 years in IT',
+  role: 'Lead Solutions Architect',
   shortBio:
-    'Solutions architect who started out as an IT engineer and consultant on Microsoft and VMware estates. Founded Techies Help in the 2000s to share fixes from the field.',
+    'Solutions architect with a background as an IT engineer and consultant on Microsoft, VMware and cloud platforms. Builds the tools on Techies Help and writes about what’s changing in tech.',
   bio:
-    'I spent two decades on the tools: Exchange, Active Directory, VMware, Windows Server and the networks underneath them, first as an engineer and then as a consultant. Techies Help began as my notebook of fixes and grew to 20–30 thousand readers a day.\n\nToday I lead solution architecture for a large enterprise data platform on AWS. The new Techies Help is where I build the tools I wish I’d had, and write plainly about what’s changing in tech.',
+    'I came up through hands-on engineering and consultancy: Exchange, Active Directory, VMware, Windows Server and the networks underneath them. Today I lead solution architecture for a large enterprise data platform on AWS.\n\nTechies Help is where I build the tools I wish I’d had, and write plainly about what’s changing in tech and what it means for the people running it.',
   expertise: ['Solution architecture', 'AWS', 'Azure', 'Microsoft 365', 'VMware', 'Data integration'],
 })
 
-// --- Categories ---
+// --- Categories, tags and every roadmap tool (see ./roadmap.ts) ---
 const cats: Record<string, { id: number }> = {}
-for (const [slug, name, accent, description] of [
-  ['cloud', 'Cloud & Infrastructure', 'cyan', 'Azure, AWS, networking and the platforms everything runs on.'],
-  ['microsoft', 'Microsoft & Identity', 'blue', 'Microsoft 365, Entra ID, Exchange and Windows Server.'],
-  ['virtualisation', 'Virtualisation', 'amber', 'VMware, Hyper-V, Proxmox and the post-Broadcom landscape.'],
-  ['data', 'Data & Integration', 'lime', 'Data platforms, pipelines and integration patterns.'],
-  ['architecture', 'Architecture', 'violet', 'Decisions, trade-offs and patterns from real enterprise work.'],
-  ['security', 'Security', 'rose', 'Certificates, hardening and keeping the lights on safely.'],
-] as const) {
-  cats[slug] = await upsert('categories', 'slug', slug, { slug, name, accent, description })
+for (const [i, c] of CATEGORIES.entries()) {
+  cats[c.slug] = await upsert('categories', 'slug', c.slug, { ...c, order: (i + 1) * 10 })
+}
+const tags: Record<string, { id: number }> = {}
+for (const [slug, name, description] of TAGS) {
+  tags[slug] = await upsert('tags', 'slug', slug, { slug, name, description })
 }
 
-// --- Apps ---
-await upsert('apps', 'slug', 'cidr-subnet-planner', {
-  name: 'CIDR & Subnet Planner',
-  slug: 'cidr-subnet-planner',
-  tagline: 'Plan Azure, AWS and on-prem subnets in seconds',
-  summary:
-    'Enter an address space and the subnets you need. The planner sizes and packs them with no overlaps, allows for Azure’s and AWS’s reserved addresses, and exports CSV or Terraform.',
-  icon: '⌗',
-  accent: 'cyan',
-  status: 'live',
-  appType: 'internal',
-  component: 'cidr-planner',
-  category: cats.cloud.id,
-  audience: 'cloud & network engineers',
-  order: 1,
-  features: [
-    { title: 'Cloud-aware sizing', description: 'Allows for the 5 addresses Azure and AWS reserve in every subnet, and each platform’s minimum subnet size.' },
-    { title: 'No overlaps', description: 'Packs the largest subnets first, on correct boundaries.' },
-    { title: 'Export', description: 'Copy as CSV, or as Terraform for azurerm or aws.' },
-    { title: 'Private', description: 'Runs entirely in your browser. Nothing is sent anywhere.' },
-  ],
-  howTo: [
-    { step: 'Enter your VNet or VPC address space', detail: 'For example 10.20.0.0/16.' },
-    { step: 'Pick the platform', detail: 'Azure, AWS or generic. This changes reserved addresses and minimum sizes.' },
-    { step: 'List the subnets and how many hosts each needs', detail: 'Include growth: it’s painful to resize later.' },
-    { step: 'Copy the plan', detail: 'Export as CSV for documentation or Terraform for deployment.' },
-  ],
-  faqs: [
-    { question: 'How many IP addresses does Azure reserve in a subnet?', answer: 'Five: the network address, the default gateway, two addresses for Azure DNS, and the broadcast address. A /29 therefore gives you 3 usable addresses.' },
-    { question: 'How many IP addresses does AWS reserve in a subnet?', answer: 'Five: the network address, the VPC router, the DNS server, one reserved for future use, and the broadcast address. The smallest subnet AWS allows is a /28, which gives 11 usable addresses.' },
-    { question: 'Why does the planner allocate the biggest subnets first?', answer: 'Larger blocks must start on larger boundaries. Placing them first avoids gaps and keeps the remaining space in one contiguous range for future subnets.' },
-  ],
-  _status: 'published',
-})
-await upsert('apps', 'slug', 'certificate-san-builder', {
-  name: 'Certificate SAN Builder',
-  slug: 'certificate-san-builder',
-  tagline: 'Get every Subject Alternative Name right first time',
-  summary: 'List your servers and services, and get a complete set of SANs (internal, external and autodiscover names), a ready-to-use CSR config, and warnings for common mistakes.',
-  icon: '🔐',
-  accent: 'violet',
-  status: 'coming-soon',
-  appType: 'internal',
-  component: 'placeholder',
-  category: cats.security.id,
-  audience: 'sysadmins',
-  order: 2,
-  _status: 'published',
-})
-await upsert('apps', 'slug', 'vmware-exit-calculator', {
-  name: 'VMware Exit Calculator',
-  slug: 'vmware-exit-calculator',
-  tagline: 'Compare staying, moving to Hyper-V or Proxmox, or going to cloud',
-  summary: 'Model your estate’s cores, VMs and storage and compare the multi-year cost and effort of the main routes off — or staying on — VMware.',
-  icon: '⇄',
-  accent: 'amber',
-  status: 'coming-soon',
-  appType: 'internal',
-  component: 'placeholder',
-  category: cats.virtualisation.id,
-  audience: 'infrastructure leads',
-  order: 3,
-  _status: 'published',
-})
-await upsert('apps', 'slug', 'error-code-explainer', {
-  name: 'Error Code Explainer',
-  slug: 'error-code-explainer',
-  tagline: 'Paste a Windows, Exchange, Azure or VMware error, get likely causes and fixes',
-  summary: 'AI-assisted triage for cryptic error codes, with causes ranked by likelihood and the commands to check each one.',
-  icon: '⚡',
-  accent: 'rose',
-  status: 'coming-soon',
-  appType: 'internal',
-  component: 'placeholder',
-  category: cats.microsoft.id,
-  audience: 'sysadmins & support engineers',
-  order: 4,
-  _status: 'published',
-})
+// Extra page content for tools that are already built
+const DETAILS: Record<string, Record<string, unknown>> = {
+  'cidr-subnet-planner': {
+    features: [
+      { title: 'Cloud-aware sizing', description: 'Allows for the 5 addresses Azure and AWS reserve in every subnet, and each platform’s minimum subnet size.' },
+      { title: 'No overlaps', description: 'Packs the largest subnets first, on correct boundaries.' },
+      { title: 'Export', description: 'Copy as CSV, or as Terraform for azurerm or aws.' },
+      { title: 'Private', description: 'Runs entirely in your browser. Nothing is sent anywhere.' },
+    ],
+    howTo: [
+      { step: 'Enter your VNet or VPC address space', detail: 'For example 10.20.0.0/16.' },
+      { step: 'Pick the platform', detail: 'Azure, AWS or generic. This changes reserved addresses and minimum sizes.' },
+      { step: 'List the subnets and how many hosts each needs', detail: 'Include growth: it’s painful to resize later.' },
+      { step: 'Copy the plan', detail: 'Export as CSV for documentation or Terraform for deployment.' },
+    ],
+    faqs: [
+      { question: 'How many IP addresses does Azure reserve in a subnet?', answer: 'Five: the network address, the default gateway, two addresses for Azure DNS, and the broadcast address. A /29 therefore gives you 3 usable addresses.' },
+      { question: 'How many IP addresses does AWS reserve in a subnet?', answer: 'Five: the network address, the VPC router, the DNS server, one reserved for future use, and the broadcast address. The smallest subnet AWS allows is a /28, which gives 11 usable addresses.' },
+      { question: 'Why does the planner allocate the biggest subnets first?', answer: 'Larger blocks must start on larger boundaries. Placing them first avoids gaps and keeps the remaining space in one contiguous range for future subnets.' },
+    ],
+  },
+}
+const COMPONENTS: Record<string, string> = { 'cidr-subnet-planner': 'cidr-planner' }
+
+for (const [i, t] of TOOLS.entries()) {
+  await upsert('apps', 'slug', t.slug, {
+    name: t.name,
+    slug: t.slug,
+    tagline: t.tagline,
+    summary: t.summary,
+    icon: t.icon,
+    accent: CATEGORIES.find((c) => c.slug === t.categories[0])?.accent ?? 'cyan',
+    status: t.status,
+    wave: t.wave,
+    processing: t.processing ?? 'browser',
+    appType: 'internal',
+    component: COMPONENTS[t.slug] ?? 'placeholder',
+    categories: t.categories.map((c) => cats[c].id),
+    tags: t.tags.map((g) => tags[g]?.id).filter(Boolean),
+    linkKeywords: t.linkKeywords ?? [],
+    audience: t.audience,
+    featured: t.status !== 'planned',
+    order: (t.status === 'live' ? 0 : t.status === 'coming-soon' ? 100 : 500) + Number(t.wave) * 10 + i,
+    ...(DETAILS[t.slug] ?? {}),
+    _status: 'published',
+  })
+}
 
 // --- Articles ---
 const cidr = (await payload.find({ collection: 'apps', where: { slug: { equals: 'cidr-subnet-planner' } }, limit: 1 })).docs[0]
@@ -140,6 +106,7 @@ await upsert('articles', 'slug', 'techies-help-is-back', {
   excerpt: 'After years of silence, Techies Help is being rebuilt around free practical tools and honest insight. Here is what is changing and why.',
   author: author.id,
   categories: [cats.architecture.id],
+  tags: [tags.documentation.id],
   featured: true,
   relatedApps: cidr ? [cidr.id] : [],
   keyTakeaways: [
@@ -176,7 +143,8 @@ await upsert('articles', 'slug', 'azure-aws-subnet-planning-reserved-ips', {
   slug: 'azure-aws-subnet-planning-reserved-ips',
   excerpt: 'Both Azure and AWS keep five addresses in every subnet. On small subnets that is a big share of your space. Here is how to size subnets so you don’t have to rebuild them later.',
   author: author.id,
-  categories: [cats.cloud.id, cats.architecture.id],
+  categories: [cats.networking.id, cats['cloud-finops'].id],
+  tags: [tags.azure.id, tags.aws.id, tags.subnetting.id, tags.networking.id],
   relatedApps: cidr ? [cidr.id] : [],
   keyTakeaways: [
     { point: 'Azure and AWS both reserve 5 IP addresses in every subnet.' },
@@ -201,7 +169,7 @@ await payload.updateGlobal({
   slug: 'integrations',
   data: {
     llmsIntro:
-      'Techies Help (techieshelp.com) publishes free browser-based tools and practitioner-written analysis for IT engineers and solution architects. Online since the 2000s.',
+      'Techies Help (techieshelp.com) publishes free browser-based tools and practitioner-written analysis for IT engineers, sysadmins and solution architects.',
   },
 })
 

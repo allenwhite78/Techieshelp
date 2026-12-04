@@ -1,48 +1,105 @@
-import { RichText as PayloadRichText, type JSXConvertersFunction } from '@payloadcms/richtext-lexical/react'
+import Link from 'next/link'
+import { Fragment } from 'react'
+import {
+  LinkJSXConverter,
+  RichText as PayloadRichText,
+  type JSXConvertersFunction,
+} from '@payloadcms/richtext-lexical/react'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { slugify } from '@/lib/slug'
 import { nodeText } from '@/lib/lexical'
+import { docHref, getAutoLinkTargets, type AutoLinkTarget } from '@/lib/taxonomy'
 import CopyButton from './CopyButton'
 import AdSlot from './AdSlot'
 
-type Ctx = { categoryIds?: number[]; appId?: number }
+type Ctx = { categoryIds?: number[]; appId?: number; selfHref?: string }
+type AnyNode = { type?: string; parent?: AnyNode }
+
+const MAX_AUTOLINKS = 8
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+/** True when a text node sits inside a link or heading (never auto-link there). */
+function insideNoLinkZone(parent?: AnyNode): boolean {
+  for (let p = parent; p; p = p.parent) {
+    if (p.type === 'link' || p.type === 'autolink' || p.type === 'heading') return true
+  }
+  return false
+}
 
 const converters =
-  (ctx: Ctx): JSXConvertersFunction =>
-  ({ defaultConverters }) => ({
-    ...defaultConverters,
-    heading: ({ node, nodesToJSX }) => {
-      const Tag = (['h2', 'h3', 'h4'].includes(node.tag) ? node.tag : 'h2') as 'h2' | 'h3' | 'h4'
-      return <Tag id={slugify(nodeText(node as never))}>{nodesToJSX({ nodes: node.children })}</Tag>
-    },
-    blocks: {
-      code: ({ node }: { node: { fields: unknown } }) => {
-        const f = node.fields as { code: string; language?: string; filename?: string }
-        return (
-          <figure className="codeblock">
-            <div className="codeblock-bar">
-              <span>{f.filename || f.language}</span>
-              <CopyButton text={f.code} />
-            </div>
-            <pre><code data-lang={f.language}>{f.code}</code></pre>
-          </figure>
-        )
-      },
-      callout: ({ node }: { node: { fields: unknown } }) => {
-        const f = node.fields as { tone?: string; title?: string; body: string }
-        const label = f.title || { info: 'Note', tip: 'Tip', warning: 'Warning', field: 'From the field' }[f.tone ?? 'info']
-        return (
-          <aside className={`callout ${f.tone ?? 'info'}`}>
-            <strong>{label}</strong>
-            {f.body}
-          </aside>
-        )
-      },
-      adBreak: () => <AdSlot slot="article-inline" categoryIds={ctx.categoryIds} appId={ctx.appId} className="slot-pad" />,
-    },
-  })
+  (ctx: Ctx, targets: AutoLinkTarget[]): JSXConvertersFunction =>
+  ({ defaultConverters }) => {
+    // First mention of each tool gets linked, once per page, capped.
+    const used = new Set<string>(ctx.selfHref ? [ctx.selfHref] : [])
+    const defaultText = defaultConverters.text as (args: unknown) => React.ReactNode
 
-export default function RichText({ data, ctx = {} }: { data: unknown; ctx?: Ctx }) {
+    return {
+      ...defaultConverters,
+      ...LinkJSXConverter({ internalDocToHref: ({ linkNode }) => docHref(linkNode.fields.doc?.relationTo ?? '', linkNode.fields.doc?.value) }),
+
+      text: (args) => {
+        const { node, parent } = args as { node: { text: string }; parent?: AnyNode }
+        if (used.size - (ctx.selfHref ? 1 : 0) >= MAX_AUTOLINKS || insideNoLinkZone(parent) || !node.text) return defaultText(args)
+        for (const t of targets) {
+          if (used.has(t.key)) continue
+          const m = new RegExp(`\\b${escapeRe(t.phrase)}\\b`, 'i').exec(node.text)
+          if (!m) continue
+          used.add(t.key)
+          const before = node.text.slice(0, m.index)
+          const match = node.text.slice(m.index, m.index + m[0].length)
+          const after = node.text.slice(m.index + m[0].length)
+          const piece = (text: string) => defaultText({ ...(args as object), node: { ...node, text } })
+          return (
+            <Fragment>
+              {before && piece(before)}
+              <Link href={t.href} className="autolink" title={`Free tool: ${t.phrase}`}>{piece(match)}</Link>
+              {after && piece(after)}
+            </Fragment>
+          )
+        }
+        return defaultText(args)
+      },
+
+      heading: ({ node, nodesToJSX }) => {
+        const Tag = (['h2', 'h3', 'h4'].includes(node.tag) ? node.tag : 'h2') as 'h2' | 'h3' | 'h4'
+        return <Tag id={slugify(nodeText(node as never))}>{nodesToJSX({ nodes: node.children })}</Tag>
+      },
+
+      blocks: {
+        code: ({ node }: { node: { fields: unknown } }) => {
+          const f = node.fields as { code: string; language?: string; filename?: string }
+          return (
+            <figure className="codeblock">
+              <div className="codeblock-bar">
+                <span>{f.filename || f.language}</span>
+                <CopyButton text={f.code} />
+              </div>
+              <pre><code data-lang={f.language}>{f.code}</code></pre>
+            </figure>
+          )
+        },
+        callout: ({ node }: { node: { fields: unknown } }) => {
+          const f = node.fields as { tone?: string; title?: string; body: string }
+          const label = f.title || { info: 'Note', tip: 'Tip', warning: 'Warning', field: 'From the field' }[f.tone ?? 'info']
+          return (
+            <aside className={`callout ${f.tone ?? 'info'}`}>
+              <strong>{label}</strong>
+              {f.body}
+            </aside>
+          )
+        },
+        adBreak: () => <AdSlot slot="article-inline" categoryIds={ctx.categoryIds} appId={ctx.appId} className="slot-pad" />,
+      },
+    }
+  }
+
+/**
+ * Renders Payload rich text with: heading anchors (for the table of contents),
+ * internal links to tools/articles/topics/tags, automatic links to tools on first
+ * mention, and the Code / Callout / Ad break blocks.
+ */
+export default async function RichText({ data, ctx = {} }: { data: unknown; ctx?: Ctx }) {
   if (!data) return null
-  return <PayloadRichText data={data as SerializedEditorState} converters={converters(ctx)} disableContainer />
+  const targets = await getAutoLinkTargets()
+  return <PayloadRichText data={data as SerializedEditorState} converters={converters(ctx, targets)} disableContainer />
 }

@@ -13,7 +13,7 @@ export const Authors: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     slugField('name'),
-    { name: 'role', type: 'text', admin: { description: 'e.g. "Lead Solutions Architect · 25 years in IT"' } },
+    { name: 'role', type: 'text', admin: { description: 'e.g. "Lead Solutions Architect"' } },
     { name: 'shortBio', type: 'textarea', admin: { description: 'One or two sentences shown under articles.' } },
     { name: 'bio', type: 'textarea', admin: { description: 'Longer bio for the About page.' } },
     { name: 'avatar', type: 'upload', relationTo: 'media' },

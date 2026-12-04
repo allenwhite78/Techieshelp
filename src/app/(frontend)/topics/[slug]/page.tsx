@@ -1,38 +1,93 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import JsonLd from '@/components/JsonLd'
+import AdSlot from '@/components/AdSlot'
 import { AppCard, ArticleCard } from '@/components/Cards'
-import { getApps, getArticles, getCategory } from '@/lib/data'
+import { TagCloud, TopicGrid } from '@/components/Taxonomy'
+import { getCategory } from '@/lib/data'
+import { getAppsWhere, getArticlesWhere, getTagsWithCounts, getTopicsWithCounts, ids } from '@/lib/taxonomy'
 import { pageMeta } from '@/lib/seo'
+import { absoluteUrl } from '@/lib/site'
 
 type P = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const c = await getCategory((await params).slug)
   if (!c) return {}
-  return pageMeta({ title: `${c.name}: tools & articles`, description: c.description || `Tools and articles about ${c.name}.`, path: `/topics/${c.slug}`, kicker: 'Topic' })
+  return pageMeta({
+    title: `${c.name}: free tools & articles`,
+    description: c.description || `Free tools and practitioner-written articles about ${c.name}.`,
+    path: `/topics/${c.slug}`,
+    kicker: 'Topic',
+  })
 }
 
 export default async function TopicPage({ params }: P) {
   const c = await getCategory((await params).slug)
   if (!c) notFound()
-  const [articles, apps] = await Promise.all([getArticles({ category: c.id, limit: 24 }), getApps()])
-  const topicApps = apps.filter((a) => (typeof a.category === 'object' ? a.category?.id : a.category) === c.id)
+  const [apps, articles, allTags, topics] = await Promise.all([
+    getAppsWhere({ categories: { contains: c.id } }),
+    getArticlesWhere({ categories: { contains: c.id } }, 48),
+    getTagsWithCounts(),
+    getTopicsWithCounts(),
+  ])
+  // Tags used by content in this topic
+  const used = new Set([...apps, ...articles].flatMap((d) => ids(d.tags)))
+  const topicTags = allTags.filter((t) => used.has(t.id))
+  const others = topics.filter((t) => t.id !== c.id)
+
   return (
     <div className="wrap" data-accent={c.accent ?? 'cyan'}>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: c.name,
+          description: c.description ?? undefined,
+          url: absoluteUrl(`/topics/${c.slug}`),
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: [...apps.map((a) => `/apps/${a.slug}`), ...articles.map((a) => `/articles/${a.slug}`)].map((u, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(u) })),
+          },
+        }}
+      />
       <header className="page-head">
-        <span className="eyebrow">Topic</span>
+        <Breadcrumbs items={[{ name: 'Topics', href: '/topics' }, { name: c.name, href: `/topics/${c.slug}` }]} />
+        <span className="eyebrow">{c.icon} Topic</span>
         <h1>{c.name}</h1>
         {c.description && <p>{c.description}</p>}
       </header>
-      {topicApps.length > 0 && (
-        <>
-          <h2 className="sub" style={{ marginTop: 0 }}>Tools</h2>
-          <div className="grid">{topicApps.map((a) => <AppCard key={a.id} app={a} />)}</div>
-        </>
+
+      {apps.length > 0 && (
+        <section>
+          <div className="section-head" style={{ marginBottom: 20 }}><h2 style={{ fontSize: 26 }}>Tools</h2><Link className="link-arrow" href={`/apps?category=${c.slug}`}>Filter tools →</Link></div>
+          <div className="grid">{apps.map((a) => <AppCard key={a.id} app={a} />)}</div>
+        </section>
       )}
-      <h2 className="sub">Articles</h2>
-      <div className="grid">{articles.docs.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
-      {!articles.docs.length && <p className="muted">No articles in this topic yet.</p>}
+
+      <div style={{ marginTop: 40 }}><AdSlot slot="listing-inline" categoryIds={[c.id]} /></div>
+
+      <section style={{ marginTop: 48 }}>
+        <div className="section-head" style={{ marginBottom: 20 }}><h2 style={{ fontSize: 26 }}>Articles</h2></div>
+        <div className="grid">{articles.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
+        {!articles.length && <p className="muted">No articles in this topic yet.</p>}
+      </section>
+
+      {topicTags.length > 0 && (
+        <section style={{ marginTop: 48 }}>
+          <h2 className="sub" style={{ marginTop: 0 }}>Tags in {c.name}</h2>
+          <TagCloud tags={topicTags} />
+        </section>
+      )}
+
+      {others.length > 0 && (
+        <section style={{ marginTop: 48 }}>
+          <h2 className="sub" style={{ marginTop: 0 }}>Other topics</h2>
+          <TopicGrid topics={others} />
+        </section>
+      )}
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import { CookieSettingsButton } from '@/components/Analytics'
 import { getIntegrations, getSettings } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
@@ -9,7 +10,8 @@ export default async function PrivacyPage() {
   const [s, i] = await Promise.all([getSettings(), getIntegrations()])
   return (
     <div className="wrap">
-      <header className="page-head"><span className="eyebrow">Legal</span><h1>Privacy &amp; cookies</h1><p>Plain English, kept short. Please have this reviewed before launch.</p></header>
+      <header className="page-head">
+        <Breadcrumbs items={[{ name: 'Privacy & cookies', href: '/privacy' }]} /><span className="eyebrow">Legal</span><h1>Privacy &amp; cookies</h1><p>Plain English, kept short. Please have this reviewed before launch.</p></header>
       <div className="prose">
         <h2>Tools</h2>
         <p>Where possible our tools run entirely in your browser — what you type isn’t sent to us. If a tool needs a server (for example an AI-powered feature), its page says so.</p>

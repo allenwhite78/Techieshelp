@@ -69,9 +69,10 @@ export interface Config {
   collections: {
     articles: Article;
     apps: App;
-    categories: Category;
     authors: Author;
     media: Media;
+    categories: Category;
+    tags: Tag;
     sponsors: Sponsor;
     ads: Ad;
     'legacy-hits': LegacyHit;
@@ -86,9 +87,10 @@ export interface Config {
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     apps: AppsSelect<false> | AppsSelect<true>;
-    categories: CategoriesSelect<false> | CategoriesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
+    tags: TagsSelect<false> | TagsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     ads: AdsSelect<false> | AdsSelect<true>;
     'legacy-hits': LegacyHitsSelect<false> | LegacyHitsSelect<true>;
@@ -200,9 +202,9 @@ export interface Article {
   publishedAt?: string | null;
   author: number | Author;
   categories?: (number | Category)[] | null;
-  tags?: string[] | null;
+  tags?: (number | Tag)[] | null;
   /**
-   * Tools to promote alongside this article.
+   * Tools to promote alongside this article. Tool names in the text are also linked automatically.
    */
   relatedApps?: (number | App)[] | null;
   featured?: boolean | null;
@@ -285,7 +287,7 @@ export interface Author {
    */
   slug?: string | null;
   /**
-   * e.g. "Lead Solutions Architect · 25 years in IT"
+   * e.g. "Lead Solutions Architect"
    */
   role?: string | null;
   /**
@@ -315,6 +317,8 @@ export interface Author {
   createdAt: string;
 }
 /**
+ * Broad areas used to group tools and articles. Each has a page at /topics/<slug>.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories".
  */
@@ -325,11 +329,42 @@ export interface Category {
    * Used in the URL. Leave blank to generate from "name".
    */
   slug?: string | null;
+  /**
+   * Shown on the topic page and used as its meta description.
+   */
   description?: string | null;
+  /**
+   * Emoji or 1–2 characters.
+   */
+  icon?: string | null;
+  /**
+   * Lower shows first in menus.
+   */
+  order?: number | null;
   /**
    * Colour used for this item’s glow and badges.
    */
   accent?: ('cyan' | 'violet' | 'lime' | 'amber' | 'rose' | 'blue') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Specific subjects (e.g. "Exchange", "Terraform", "Subnetting"). Use categories for broad areas.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags".
+ */
+export interface Tag {
+  id: number;
+  name: string;
+  /**
+   * Used in the URL. Leave blank to generate from "name".
+   */
+  slug?: string | null;
+  /**
+   * One or two sentences shown on the tag page — helps the page rank on its own.
+   */
+  description?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -415,7 +450,15 @@ export interface App {
    * Used in the URL. Leave blank to generate from "name".
    */
   slug?: string | null;
-  status: 'live' | 'beta' | 'coming-soon';
+  status: 'live' | 'beta' | 'coming-soon' | 'planned';
+  /**
+   * Delivery wave on the public roadmap.
+   */
+  wave?: ('1' | '2' | '3' | '4') | null;
+  /**
+   * Shown on the tool page so people know whether data leaves their browser.
+   */
+  processing?: ('browser' | 'ai') | null;
   /**
    * Emoji or 1–2 characters shown as the app glyph.
    */
@@ -424,7 +467,19 @@ export interface App {
    * Colour used for this item’s glow and badges.
    */
   accent?: ('cyan' | 'violet' | 'lime' | 'amber' | 'rose' | 'blue') | null;
-  category?: (number | null) | Category;
+  /**
+   * The first one is the primary category (used in breadcrumbs).
+   */
+  categories: (number | Category)[];
+  tags?: (number | Tag)[] | null;
+  /**
+   * Phrases that automatically link to this tool when they appear in articles (first mention only), e.g. "subnet", "CIDR". The tool name is always included.
+   */
+  linkKeywords?: string[] | null;
+  /**
+   * Hand-picked related tools. Empty = picked automatically from shared categories and tags.
+   */
+  relatedApps?: (number | App)[] | null;
   /**
    * e.g. "Sysadmins, cloud engineers"
    */
@@ -651,16 +706,20 @@ export interface PayloadLockedDocument {
         value: number | App;
       } | null)
     | ({
-        relationTo: 'categories';
-        value: number | Category;
-      } | null)
-    | ({
         relationTo: 'authors';
         value: number | Author;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'categories';
+        value: number | Category;
+      } | null)
+    | ({
+        relationTo: 'tags';
+        value: number | Tag;
       } | null)
     | ({
         relationTo: 'sponsors';
@@ -816,9 +875,14 @@ export interface AppsSelect<T extends boolean = true> {
       };
   slug?: T;
   status?: T;
+  wave?: T;
+  processing?: T;
   icon?: T;
   accent?: T;
-  category?: T;
+  categories?: T;
+  tags?: T;
+  linkKeywords?: T;
+  relatedApps?: T;
   audience?: T;
   featured?: T;
   order?: T;
@@ -832,18 +896,6 @@ export interface AppsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories_select".
- */
-export interface CategoriesSelect<T extends boolean = true> {
-  name?: T;
-  slug?: T;
-  description?: T;
-  accent?: T;
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -919,6 +971,31 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  icon?: T;
+  order?: T;
+  accent?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tags_select".
+ */
+export interface TagsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

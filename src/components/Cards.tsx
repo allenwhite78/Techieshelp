@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import type { App, Article, Category, Media } from '@/payload-types'
+import type { App, Article, Category, Media, Tag } from '@/payload-types'
 import { formatDate } from '@/lib/site'
 
 const STATUS: Record<string, { cls: string; label: string }> = {
   live: { cls: 'live', label: 'Live' },
   beta: { cls: 'beta', label: 'Beta' },
-  'coming-soon': { cls: 'soon', label: 'Coming soon' },
+  'coming-soon': { cls: 'soon', label: 'In development' },
+  planned: { cls: 'soon', label: 'Planned' },
 }
 
 export function StatusChip({ status }: { status: App['status'] }) {
@@ -15,7 +16,8 @@ export function StatusChip({ status }: { status: App['status'] }) {
 }
 
 export function AppCard({ app, big }: { app: App; big?: boolean }) {
-  const cat = typeof app.category === 'object' ? (app.category as Category | null) : null
+  const cat = (app.categories ?? []).find((c): c is Category => typeof c === 'object')
+  const tags = (app.tags ?? []).filter((t): t is Tag => typeof t === 'object')
   return (
     <article className={`card app-card reveal ${big ? 'feature-big' : ''}`} data-accent={app.accent ?? 'cyan'}>
       <div className="top">
@@ -30,8 +32,8 @@ export function AppCard({ app, big }: { app: App; big?: boolean }) {
       </h3>
       <p>{app.tagline}</p>
       <div className="meta">
-        {cat && <span className="mono">#{cat.slug}</span>}
-        {app.audience && <span>For {app.audience}</span>}
+        {cat && <Link href={`/topics/${cat.slug}`} className="chip topic" data-accent={cat.accent ?? 'cyan'}>{cat.name}</Link>}
+        {tags.slice(0, 2).map((t) => <Link key={t.id} href={`/tags/${t.slug}`} className="chip tag">#{t.slug}</Link>)}
       </div>
     </article>
   )
@@ -52,7 +54,7 @@ export function ArticleCard({ article }: { article: Article }) {
       </div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         {article.sponsorship?.isSponsored && <span className="chip sponsored">{article.sponsorship.label || 'Sponsored'}</span>}
-        {cats.slice(0, 2).map((c) => <span className="chip" key={c.id}>{c.name}</span>)}
+        {cats.slice(0, 2).map((c) => <Link className="chip topic" data-accent={c.accent ?? 'cyan'} key={c.id} href={`/topics/${c.slug}`}>{c.name}</Link>)}
       </div>
       <h3>
         <Link href={`/articles/${article.slug}`} className="card-link">{article.title}</Link>

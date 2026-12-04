@@ -2,29 +2,50 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AppCard } from '@/components/Cards'
 import AdSlot from '@/components/AdSlot'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
+import { TagCloud } from '@/components/Taxonomy'
 import { getApps } from '@/lib/data'
+import { getTagsWithCounts, getTopicsWithCounts, ids } from '@/lib/taxonomy'
 import { pageMeta } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
-export const metadata: Metadata = pageMeta({
-  title: 'Free IT tools for engineers & architects',
-  description: 'Browser-based tools for sysadmins, cloud engineers and solution architects: subnet planning, certificates, migration costs and more. Free to use.',
-  path: '/apps',
-  kicker: 'Apps & tools',
-})
+type SP = Promise<{ status?: string; category?: string }>
 
-const FILTERS = [
-  { key: '', label: 'All' },
+export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
+  const { status, category } = await searchParams
+  return pageMeta({
+    title: 'Free IT tools for engineers & architects',
+    description: 'Browser-based tools for sysadmins, cloud engineers and solution architects: subnet planning, certificates, migration costs and more. Free to use.',
+    path: '/apps',
+    kicker: 'Tools',
+    // filtered views are useful to people but shouldn't compete with topic pages in search
+    noindex: Boolean(status || category),
+  })
+}
+
+const STATUSES = [
+  { key: '', label: 'Any status' },
   { key: 'live', label: 'Live' },
   { key: 'beta', label: 'Beta' },
-  { key: 'coming-soon', label: 'Coming soon' },
+  { key: 'coming-soon', label: 'In development' },
 ]
 
-export default async function AppsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status = '' } = await searchParams
-  const all = await getApps()
-  const apps = status ? all.filter((a) => a.status === status) : all
+export default async function AppsPage({ searchParams }: { searchParams: SP }) {
+  const { status = '', category = '' } = await searchParams
+  const [all, topics, tags] = await Promise.all([getApps(), getTopicsWithCounts(), getTagsWithCounts()])
+  const toolTopics = topics.filter((t) => t.apps > 0)
+  const activeCat = toolTopics.find((t) => t.slug === category)
+  const filtered = all.filter((a) => (!status || a.status === status) && (!activeCat || ids(a.categories).includes(activeCat.id)))
+  const href = (s: string, c: string) => {
+    const q = new URLSearchParams()
+    if (s) q.set('status', s)
+    if (c) q.set('category', c)
+    const qs = q.toString()
+    return qs ? `/apps?${qs}` : '/apps'
+  }
+  const grouped = !status && !activeCat
+
   return (
     <div className="wrap">
       <JsonLd
@@ -36,22 +57,59 @@ export default async function AppsPage({ searchParams }: { searchParams: Promise
         }}
       />
       <header className="page-head">
-        <span className="eyebrow">Apps &amp; tools</span>
+        <Breadcrumbs items={[{ name: 'Tools', href: '/apps' }]} />
+        <span className="eyebrow">Tools</span>
         <h1>Tools that save you an afternoon.</h1>
         <p>Free, fast, browser-based tools for the jobs IT people actually do. Each one has a plain-English guide and answers to the questions people really ask.</p>
       </header>
-      <nav className="filters" aria-label="Filter by status">
-        {FILTERS.map((f) => (
-          <Link key={f.key} href={f.key ? `/apps?status=${f.key}` : '/apps'} aria-current={status === f.key ? 'true' : undefined}>
-            {f.label}
+
+      <nav className="filters" aria-label="Filter by topic">
+        <Link href={href(status, '')} aria-current={!activeCat ? 'true' : undefined}>All topics</Link>
+        {toolTopics.map((t) => (
+          <Link key={t.id} href={href(status, t.slug!)} aria-current={activeCat?.id === t.id ? 'true' : undefined}>
+            {t.icon} {t.name} <span className="muted">{t.apps}</span>
           </Link>
         ))}
       </nav>
-      <div className="grid">
-        {apps.map((a) => <AppCard key={a.id} app={a} />)}
-      </div>
-      {!apps.length && <p className="muted">Nothing here yet.</p>}
-      <div style={{ marginTop: 40 }}><AdSlot slot="listing-inline" /></div>
+      <nav className="filters" aria-label="Filter by status" style={{ marginTop: -16 }}>
+        {STATUSES.map((s) => (
+          <Link key={s.key} href={href(s.key, category)} aria-current={status === s.key ? 'true' : undefined}>{s.label}</Link>
+        ))}
+      </nav>
+
+      {grouped ? (
+        toolTopics.map((t) => {
+          const inCat = all.filter((a) => ids(a.categories)[0] === t.id)
+          if (!inCat.length) return null
+          return (
+            <section key={t.id} className="cat-section" data-accent={t.accent ?? 'cyan'}>
+              <h2><span aria-hidden="true">{t.icon}</span><Link href={`/topics/${t.slug}`}>{t.name}</Link></h2>
+              {t.description && <p>{t.description}</p>}
+              <div className="grid">{inCat.map((a) => <AppCard key={a.id} app={a} />)}</div>
+            </section>
+          )
+        })
+      ) : (
+        <>
+          {activeCat && (
+            <p className="muted" style={{ marginTop: 0 }}>
+              Showing {filtered.length} tool{filtered.length === 1 ? '' : 's'} in <Link className="accent" href={`/topics/${activeCat.slug}`}>{activeCat.name}</Link>. See the full topic page for related articles.
+            </p>
+          )}
+          <div className="grid">{filtered.map((a) => <AppCard key={a.id} app={a} />)}</div>
+          {!filtered.length && <p className="muted">No tools match those filters yet.</p>}
+        </>
+      )}
+
+      <p className="muted" style={{ marginTop: 32 }}>More tools are on the way. <Link className="accent" href="/roadmap">See the full roadmap →</Link></p>
+      <div style={{ marginTop: 32 }}><AdSlot slot="listing-inline" /></div>
+
+      {tags.some((t) => t.apps > 0) && (
+        <section className="section" style={{ paddingBottom: 0 }}>
+          <div className="section-head"><div><span className="eyebrow">Tags</span><h2>Browse by tag</h2></div><Link href="/tags" className="link-arrow">All tags →</Link></div>
+          <TagCloud tags={tags.filter((t) => t.apps > 0)} />
+        </section>
+      )}
     </div>
   )
 }

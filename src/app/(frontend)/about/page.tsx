@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import { Avatar } from '@/components/Blocks'
 import { getPrimaryAuthor } from '@/lib/data'
@@ -20,6 +21,7 @@ export default async function AboutPage() {
     <div className="wrap">
       {a && <JsonLd data={{ '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: personLd(a) }} />}
       <header className="page-head">
+        <Breadcrumbs items={[{ name: 'About', href: '/about' }]} />
         <span className="eyebrow">Who’s behind it</span>
         <h1>{a?.name ?? 'About'}</h1>
         {a?.role && <p className="mono accent" style={{ fontSize: 16 }}>{a.role}</p>}
