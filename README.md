@@ -52,31 +52,7 @@ Any URL that doesn't exist on the new site goes **in one hop**:
 
 ## Deploy on the SAFC Stats droplet
 
-1. **DNS:** point `techieshelp.com` and `www` (A records) at the droplet.
-2. **Copy the project** to the server (for example `/opt/techieshelp`) and create `.env`:
-   ```bash
-   cp .env.example .env
-   # set PAYLOAD_SECRET (openssl rand -hex 32) and POSTGRES_PASSWORD
-   ```
-3. **Start it.** Pick the command that matches what fronts SAFC Stats:
-   ```bash
-   # Caddy
-   docker compose up -d --build
-   # then add deploy/Caddyfile.snippet to your Caddyfile and `caddy reload`
-
-   # Traefik (set TRAEFIK_NETWORK / ENTRYPOINT / CERTRESOLVER in .env to match SAFC Stats' labels)
-   docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d --build
-   ```
-   The database schema is created automatically on first start (migrations in `src/migrations`).
-4. **Create your admin user** at `https://techieshelp.com/admin`. The first visit asks you to register one.
-5. **Optional starter content** (4 tools, 6 categories, 2 articles, author profile):
-   ```bash
-   SEED_AUTHOR_NAME="Your Name" docker compose --profile seed run --rm techieshelp-seed
-   ```
-   Then edit **Authors** with your real name, photo, LinkedIn and bio. Review the two starter articles before keeping them published.
-6. **Analytics:** Settings → Analytics & Ads → paste your GA4 Measurement ID (`G-…`).
-7. **Search Console:** verify the domain (a DNS TXT record is best) and submit `https://techieshelp.com/sitemap.xml`.
-8. **Backups:** `deploy/backup.sh` (database + uploads, keeps 14 days). Add it to cron.
+Follow **[DEPLOY.md](DEPLOY.md)**: a step-by-step guide covering the snapshot, DNS, git, `.env`, build, Caddy or Traefik, admin user, analytics and backups. Techies Help runs as its own Compose project on `127.0.0.1:3100` with its own database, so SAFC Stats isn't affected.
 
 ### Turning on AdSense
 
@@ -86,9 +62,12 @@ Any URL that doesn't exist on the new site goes **in one hop**:
 
 ### Updating
 
+GitHub Actions builds the image on every push to `main` (`ghcr.io/allenwhite78/techieshelp`). On the server:
+
 ```bash
-git pull   # or copy the new files
-docker compose up -d --build   # (add the Traefik -f flags if you use them)
+cd /opt/techieshelp && git pull
+docker compose pull techieshelp && docker compose up -d   # COMPOSE_FILE in .env picks Caddy/Traefik files
+docker image prune -f
 ```
 
 If you change collections or fields, create a migration first on your dev machine: `npm run payload migrate:create <name>`.

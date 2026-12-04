@@ -12,5 +12,9 @@ export const appComponentOptions = [
   { label: 'Phishing & Email Header Analyzer', value: 'header-analyzer' },
   { label: 'Security Header & CSP Builder', value: 'security-headers' },
   { label: 'Cloud Resource Naming Generator', value: 'cloud-naming' },
+  { label: 'Microsoft 365 Licence Comparison', value: 'm365-licences' },
+  { label: 'LLM Token & API Cost Estimator', value: 'llm-cost' },
+  { label: 'M365 & Exchange PowerShell Builder', value: 'powershell-builder' },
+  { label: 'Windows Error Code & BSOD Translator', value: 'windows-errors' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

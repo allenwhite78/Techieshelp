@@ -1,0 +1,12 @@
+# Only if Caddy itself runs in a Docker container (check with: docker ps | grep -i caddy).
+# Puts Techies Help on Caddy's network so the Caddyfile can use:  reverse_proxy techieshelp:3000
+# Set CADDY_NETWORK in .env to the network the Caddy container uses (docker inspect <caddy> --format '{{json .NetworkSettings.Networks}}').
+#   docker compose -f docker-compose.yml -f docker-compose.caddy-docker.yml up -d --build
+services:
+  techieshelp:
+    networks: [default, caddy]
+
+networks:
+  caddy:
+    name: ${CADDY_NETWORK:-caddy}
+    external: true

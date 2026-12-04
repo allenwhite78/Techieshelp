@@ -257,4 +257,89 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Why is the Windows VM name limited to 15 characters?', answer: 'Azure uses the VM name as the Windows computer name by default, and Windows NetBIOS names are limited to 15 characters.' },
     ],
   },
+  'm365-license-matrix': {
+    component: 'm365-licences',
+    features: [
+      { title: 'Cheapest fit first', description: 'Tick the features you need and the plans are ranked by cost, including the cheapest add-ons to fill any gaps.' },
+      { title: 'July 2026 prices, 15 currencies', description: 'Microsoft’s July 2026 list prices with and without Teams, shown in pounds, euros, dollars and more at today’s ECB rate (or your own), with optional VAT.' },
+      { title: 'Business, Enterprise and Frontline', description: 'Handles the 300-seat Business cap and frontline-only F1/F3 plans.' },
+      { title: 'Full feature matrix', description: 'See which plan includes Intune, Entra ID P1/P2, Defender, Purview, Teams Phone and Power BI at a glance.' },
+    ],
+    howTo: [
+      { step: 'Tick what your users need', detail: 'For example desktop apps, Intune and Conditional Access (Entra ID P1).' },
+      { step: 'Enter the number of users', detail: 'Over 300 removes the Business plans.' },
+      { step: 'Choose with or without Teams, and whether they are frontline workers', detail: '' },
+      { step: 'Compare the options and copy the summary', detail: 'Share the link with whoever signs off the budget.' },
+    ],
+    faqs: [
+      { question: 'What is the cheapest Microsoft 365 plan with Intune?', answer: 'For desk-based staff it is usually Microsoft 365 Business Premium, which also includes desktop apps, Entra ID P1 and Defender for Business. Above 300 users, Microsoft 365 E3 is the usual choice. Frontline workers can use F1 or F3.' },
+      { question: 'Is Business Premium cheaper than Microsoft 365 E3?', answer: 'Yes: at July 2026 list prices Business Premium is $22 per user per month and Microsoft 365 E3 is $39, but Business Premium is capped at 300 users and lacks some E3 features such as Windows Enterprise.' },
+      { question: 'Why are there prices without Teams?', answer: 'Microsoft sells its suites with and without Teams. The no-Teams versions are cheaper and are for organisations that license Teams separately or don’t use it.' },
+      { question: 'Why might the price in pounds or euros differ from Microsoft’s?', answer: 'Microsoft sets local price lists separately and adjusts them a few times a year, so they rarely match today’s exchange rate exactly. The tool converts the US list price at the European Central Bank rate; if you have a quote, enter your own rate.' },
+      { question: 'Are these the prices I will pay?', answer: 'They are US list prices for an annual commitment. Monthly billing, other currencies, CSP partners and Enterprise Agreements all differ, and existing customers keep their price until renewal.' },
+    ],
+  },
+  'llm-cost-estimator': {
+    component: 'llm-cost',
+    features: [
+      { title: 'Compare 13 models', description: 'Current Claude, GPT and Gemini models side by side, cheapest first, with a bar chart of monthly cost.' },
+      { title: 'Caching and batch', description: 'Models prompt caching and the 50% batch discount, which often change the answer more than the model does.' },
+      { title: 'Long-context pricing', description: 'Switches to the higher rates automatically when a request goes over a model’s long-context threshold.' },
+      { title: 'Your own rates', description: 'Add negotiated, Azure, Bedrock or Vertex prices, and count tokens from a sample prompt without it leaving your browser.' },
+    ],
+    howTo: [
+      { step: 'Pick a typical workload or enter your own token counts', detail: 'Input includes the system prompt, history and any retrieved documents.' },
+      { step: 'Set requests per day and days per month', detail: '' },
+      { step: 'Set how much input is cached and whether you can use batch', detail: '' },
+      { step: 'Compare the monthly costs and export the CSV', detail: 'Then test quality on your own prompts before choosing.' },
+    ],
+    faqs: [
+      { question: 'How many tokens is a word?', answer: 'In English, a token is roughly four characters or three-quarters of a word, so 1,000 words is about 1,300 tokens. Code and other languages vary, and each provider’s tokeniser is different.' },
+      { question: 'Why are output tokens more expensive?', answer: 'Output is generated one token at a time, which uses far more compute than reading input. Output is typically four to eight times the input price, and reasoning or thinking tokens are billed as output.' },
+      { question: 'What is prompt caching?', answer: 'If the start of your prompt (such as a long system prompt or document) is the same across requests, providers can cache it and charge a small fraction of the input price for those tokens on later requests.' },
+      { question: 'When should I use the batch API?', answer: 'For work that doesn’t need an instant answer, such as overnight summaries or classification backlogs. Results come back within 24 hours at about half the price.' },
+    ],
+  },
+  'powershell-admin-builder': {
+    component: 'powershell-builder',
+    features: [
+      { title: '14 everyday tasks', description: 'Mailbox and calendar permissions, forwarding, out of office, shared mailboxes, licences, groups, leavers and reports.' },
+      { title: 'Ready to run', description: 'Includes the module install, connection with the right Graph scopes, the change, a check of the result and a disconnect.' },
+      { title: 'Safe by default', description: 'Undo any permission with one tick, and add -WhatIf for a dry run.' },
+      { title: 'Private', description: 'Addresses you type stay in your browser; the share link only includes the task.' },
+    ],
+    howTo: [
+      { step: 'Choose a task', detail: 'For example Full Access to a mailbox or assigning a licence.' },
+      { step: 'Fill in the mailbox, user and options', detail: 'Invalid addresses are highlighted.' },
+      { step: 'Tick dry run the first time', detail: '' },
+      { step: 'Copy or download the .ps1 and run it in PowerShell 7', detail: '' },
+    ],
+    faqs: [
+      { question: 'Should I use MSOnline or AzureAD PowerShell?', answer: 'No. Both modules are retired. Use Microsoft Graph PowerShell (Microsoft.Graph) for users, groups and licences, and ExchangeOnlineManagement for mailboxes.' },
+      { question: 'What is the difference between Send As and Send on Behalf?', answer: 'Send As makes the message look as if it came from the mailbox itself. Send on Behalf shows “Jane on behalf of Sales”, so recipients can see who actually sent it.' },
+      { question: 'Can a shared mailbox be used without a licence?', answer: 'Yes, as long as it is under 50 GB and has no archive or litigation hold. Users who access it need their own licence.' },
+      { question: 'Why does auto-mapping matter?', answer: 'Auto-mapping adds the mailbox to the user’s Outlook automatically. It is convenient, but for very large mailboxes or ones with many delegates it can make Outlook slow, so you can turn it off.' },
+    ],
+  },
+  'windows-error-translator': {
+    component: 'windows-errors',
+    features: [
+      { title: 'Any format', description: 'Paste a hex code, a negative decimal from a log, a Win32 number, a stop code or just words from the message.' },
+      { title: 'Decodes the structure', description: 'Splits any HRESULT or NTSTATUS into severity, facility and code, and unwraps Win32 errors hidden inside 0x8007xxxx.' },
+      { title: 'Causes and commands', description: 'Likely causes and copyable commands to check each one, from DISM to Kerberos SPNs.' },
+      { title: 'Works offline', description: 'The whole database is in the page. Nothing you type is sent anywhere.' },
+    ],
+    howTo: [
+      { step: 'Paste the error code or stop code', detail: 'For example 0x80070005, -2147024891 or DPC_WATCHDOG_VIOLATION.' },
+      { step: 'Read the meaning and likely causes', detail: '' },
+      { step: 'Copy the commands to check', detail: 'Replace the placeholders in angle brackets first.' },
+      { step: 'Not listed? Use the facility and the Microsoft Learn link', detail: '' },
+    ],
+    faqs: [
+      { question: 'What does 0x80070005 mean?', answer: 'Access is denied. 0x8007 means the error came from Win32, and 0x0005 is ERROR_ACCESS_DENIED. Check permissions, whether the process is elevated, and whether security software is blocking it.' },
+      { question: 'Why do some error codes look negative?', answer: 'HRESULTs are 32-bit values with the top bit set for failures, so programs that print them as signed integers show a negative number. -2147024891 and 0x80070005 are the same code.' },
+      { question: 'How do I find which driver caused a blue screen?', answer: 'Check the stop screen or the System event log for a named .sys file, and open the minidump in C:\\Windows\\Minidump with WinDbg and run !analyze -v.' },
+      { question: 'How can I look up a code that isn’t listed?', answer: 'On any Windows machine, run certutil -error followed by the code to print the system’s own message text.' },
+    ],
+  },
 }
