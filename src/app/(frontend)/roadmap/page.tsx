@@ -22,6 +22,7 @@ const WAVES = [
   { key: '2', name: 'Wave 2', label: 'Security & trust', goal: 'Client-side security, Microsoft 365 and timely cost tools.' },
   { key: '3', name: 'Wave 3', label: 'Decision tools', goal: 'High-value planning tools for architects and IT leads.' },
   { key: '4', name: 'Wave 4', label: 'Backlog', goal: 'Long-tail tools, prioritised by demand and feedback.' },
+  { key: '5', name: 'Wave 5', label: 'Community toolbox', goal: 'The next 38 tools across every category, built in batches.' },
 ]
 const ORDER: Record<string, number> = { live: 0, beta: 1, 'coming-soon': 2, planned: 3 }
 

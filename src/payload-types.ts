@@ -434,6 +434,12 @@ export interface App {
         | 'iam-blueprint'
         | 'ir-playbooks'
         | 'integration-advisor'
+        | 'ioc-extractor'
+        | 'mtu-mss-calculator'
+        | 'bandwidth-calculator'
+        | 'uuid-ulid-tool'
+        | 'http-reference'
+        | 'kubernetes-yaml-generator'
         | 'placeholder'
       )
     | null;
@@ -505,7 +511,7 @@ export interface App {
   /**
    * Delivery wave on the public roadmap.
    */
-  wave?: ('1' | '2' | '3' | '4') | null;
+  wave?: ('1' | '2' | '3' | '4' | '5') | null;
   /**
    * Shown on the tool page so people know whether data leaves their browser.
    */

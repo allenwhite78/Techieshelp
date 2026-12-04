@@ -56,5 +56,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'iam-blueprint': dynamic(() => import('./Iam')),
   'ir-playbooks': dynamic(() => import('./Playbooks')),
   'integration-advisor': dynamic(() => import('./Integration')),
+  'ioc-extractor': dynamic(() => import('./IocExtractor')),
+  'mtu-mss-calculator': dynamic(() => import('./MtuMss')),
+  'bandwidth-calculator': dynamic(() => import('./Bandwidth')),
+  'uuid-ulid-tool': dynamic(() => import('./UuidUlid')),
+  'http-reference': dynamic(() => import('./HttpReference')),
+  'kubernetes-yaml-generator': dynamic(() => import('./K8sYaml')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
