@@ -3,16 +3,13 @@
 #
 # Step-by-step: DEPLOY.md. Set COMPOSE_FILE in .env (Caddy host / Caddy Docker / Traefik).
 # The image is built by GitHub Actions; on the server just:  docker compose pull && docker compose up -d
-# (`docker compose build` still works for local development.)
+# Local builds only: docker compose -f docker-compose.yml -f docker-compose.build.yml build
 name: techieshelp # fixed project name: containers, network and volumes are all prefixed techieshelp_
 
 services:
   techieshelp:
     image: ${TH_IMAGE:-ghcr.io/allenwhite78/techieshelp}:${TH_TAG:-latest}
-    build:
-      context: .
-      args:
-        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://techieshelp.com}
+    pull_policy: always # never build on the server: images come from GitHub Actions
     container_name: techieshelp
     mem_limit: 384m # small droplet shared with SAFC Stats (uses ~270 MB)
     restart: unless-stopped
@@ -33,7 +30,7 @@ services:
   techieshelp-seed:
     profiles: [seed]
     image: ${TH_IMAGE:-ghcr.io/allenwhite78/techieshelp}:seed
-    build: { context: ., target: builder }
+    pull_policy: always
     env_file: .env
     environment:
       NODE_ENV: production
