@@ -4,7 +4,7 @@
  *   - creates any new categories, tags and tools
  *   - updates each tool's status, wave, processing, component and ordering
  *   - fills features / how-to / FAQs only where they are empty (admin edits win),
- *     unless SYNC_FORCE_CONTENT=1
+ *     unless SYNC_FORCE_CONTENT=1 (every tool) or SYNC_FORCE_CONTENT=slug-a,slug-b (just those)
  *   - never touches names, taglines, summaries, body text, SEO or sponsorship you edited in the admin
  *
  * On the server:  docker compose --profile seed run --rm techieshelp-seed npm run sync:tools
@@ -16,7 +16,8 @@ import { TOOL_CONTENT } from './tool-content'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[sync] ${m}`)
-const force = process.env.SYNC_FORCE_CONTENT === '1'
+const forceEnv = (process.env.SYNC_FORCE_CONTENT ?? '').trim()
+const forced = (slug: string) => forceEnv === '1' || forceEnv.split(',').map((x) => x.trim()).includes(slug)
 type Doc = { id: number; [k: string]: unknown }
 
 async function findBy(collection: 'categories' | 'tags' | 'apps', field: string, value: string): Promise<Doc | undefined> {
@@ -71,7 +72,7 @@ for (const [i, t] of TOOLS.entries()) {
   }
   const empty = (k: string) => !Array.isArray(existing[k]) || (existing[k] as unknown[]).length === 0
   const fill = content
-    ? Object.fromEntries((['features', 'howTo', 'faqs'] as const).filter((k) => force || empty(k)).map((k) => [k, content[k]]))
+    ? Object.fromEntries((['features', 'howTo', 'faqs'] as const).filter((k) => forced(t.slug) || empty(k)).map((k) => [k, content[k]]))
     : {}
   const changed = Object.entries(managed).some(([k, v]) => existing[k] !== v) || Object.keys(fill).length > 0
   if (!changed) continue

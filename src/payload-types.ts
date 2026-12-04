@@ -1267,10 +1267,21 @@ export interface Integration {
   consentMode?: ('builtin' | 'google-cmp' | 'none') | null;
   bannerText?: string | null;
   /**
-   * Search Console HTML-tag content value (if not using DNS).
+   * Search Console → Add property → URL prefix → HTML tag. Paste <meta name="google-site-verification" content="…">. (A Domain property uses a DNS TXT record instead, at your DNS host, so nothing goes here.)
    */
   googleSiteVerification?: string | null;
+  /**
+   * Optional. One per line, for other Google accounts that need to verify (an agency, a second owner) or Google Ads/Merchant Center.
+   */
+  googleSiteVerificationExtra?: string | null;
+  /**
+   * Paste <meta name="msvalidate.01" content="…">. Tip: Bing can also import your sites straight from Search Console.
+   */
   bingSiteVerification?: string | null;
+  /**
+   * Pinterest, Facebook domain verification, Yandex, Ahrefs and similar. Paste their <meta> tags, one per line, or “name: code”. Only name/content verification tags are accepted.
+   */
+  otherVerificationTags?: string | null;
   /**
    * On = your content can be cited in AI answers (GEO). Off = blocked in robots.txt.
    */
@@ -1325,7 +1336,9 @@ export interface IntegrationsSelect<T extends boolean = true> {
   consentMode?: T;
   bannerText?: T;
   googleSiteVerification?: T;
+  googleSiteVerificationExtra?: T;
   bingSiteVerification?: T;
+  otherVerificationTags?: T;
   allowAiCrawlers?: T;
   llmsIntro?: T;
   updatedAt?: T;

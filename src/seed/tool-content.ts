@@ -303,8 +303,8 @@ export const TOOL_CONTENT: Record<string, Content> = {
   'powershell-admin-builder': {
     component: 'powershell-builder',
     features: [
-      { title: '14 everyday tasks', description: 'Mailbox and calendar permissions, forwarding, out of office, shared mailboxes, licences, groups, leavers and reports.' },
-      { title: 'Ready to run', description: 'Includes the module install, connection with the right Graph scopes, the change, a check of the result and a disconnect.' },
+      { title: 'Over 120 admin tasks', description: 'Exchange, Entra ID, licences, Intune, Teams and Teams Phone, SharePoint and OneDrive, Purview, security response and usage reports, with search to find the one you need.' },
+      { title: 'Ready to run', description: 'Connects to exactly the services the task needs (Graph with least-privilege scopes, Exchange, Security & Compliance, Teams or SharePoint), makes the change, checks the result and disconnects.' },
       { title: 'Safe by default', description: 'Undo any permission with one tick, and add -WhatIf for a dry run.' },
       { title: 'Private', description: 'Addresses you type stay in your browser; the share link only includes the task.' },
     ],
@@ -317,6 +317,7 @@ export const TOOL_CONTENT: Record<string, Content> = {
     faqs: [
       { question: 'Should I use MSOnline or AzureAD PowerShell?', answer: 'No. Both modules are retired. Use Microsoft Graph PowerShell (Microsoft.Graph) for users, groups and licences, and ExchangeOnlineManagement for mailboxes.' },
       { question: 'What is the difference between Send As and Send on Behalf?', answer: 'Send As makes the message look as if it came from the mailbox itself. Send on Behalf shows “Jane on behalf of Sales”, so recipients can see who actually sent it.' },
+      { question: 'Which modules do I need?', answer: 'Microsoft.Graph for Entra ID, licences, Intune and reports; ExchangeOnlineManagement for Exchange and for Security & Compliance (Purview); MicrosoftTeams for Teams and Teams Phone; and Microsoft.Online.SharePoint.PowerShell for SharePoint and OneDrive. Each script includes the one-off Install-Module line it needs.' },
       { question: 'Can a shared mailbox be used without a licence?', answer: 'Yes, as long as it is under 50 GB and has no archive or litigation hold. Users who access it need their own licence.' },
       { question: 'Why does auto-mapping matter?', answer: 'Auto-mapping adds the mailbox to the user’s Outlook automatically. It is convenient, but for very large mailboxes or ones with many delegates it can make Outlook slow, so you can turn it off.' },
     ],

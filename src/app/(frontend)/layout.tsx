@@ -15,8 +15,22 @@ import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { siteLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 import { gtagInlineScript, validGa4Id } from '@/lib/gtag'
+import { parseMetaTags, verificationToken, verificationTokens } from '@/lib/verification'
 
 export const dynamic = 'force-dynamic'
+
+type VerificationFields = { googleSiteVerification?: string | null; googleSiteVerificationExtra?: string | null; bingSiteVerification?: string | null; otherVerificationTags?: string | null }
+
+/** Search Console, Bing and other ownership tags from the admin. Values are re-checked here in case they predate the save hook. */
+function siteVerification(i: VerificationFields): Metadata['verification'] {
+  const google = [...new Set([verificationToken(i.googleSiteVerification), ...verificationTokens(i.googleSiteVerificationExtra)].filter(Boolean))]
+  const other: Record<string, string[]> = {}
+  const bing = verificationToken(i.bingSiteVerification)
+  if (bing) other['msvalidate.01'] = [bing]
+  for (const { name, content } of parseMetaTags(i.otherVerificationTags)) (other[name] ??= []).push(content)
+  if (!google.length && !Object.keys(other).length) return undefined
+  return { google: google.length ? google : undefined, other: Object.keys(other).length ? other : undefined }
+}
 
 export async function generateMetadata(): Promise<Metadata> {
   const [s, i] = await Promise.all([getSettings(), getIntegrations()])
@@ -29,10 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: siteUrl,
       types: { 'application/rss+xml': `${siteUrl}/feed.xml` },
     },
-    verification: {
-      google: i.googleSiteVerification || undefined,
-      other: i.bingSiteVerification ? { 'msvalidate.01': i.bingSiteVerification } : undefined,
-    },
+    verification: siteVerification(i),
     other: i.adsenseEnabled && i.adsenseClientId ? { 'google-adsense-account': i.adsenseClientId } : undefined,
     icons: { icon: '/icon.svg' },
   }
