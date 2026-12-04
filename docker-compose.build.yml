@@ -1,0 +1,12 @@
+# LOCAL DEVELOPMENT ONLY: never use this on the droplet (building needs ~4 GB RAM).
+#   docker compose -f docker-compose.yml -f docker-compose.build.yml build
+services:
+  techieshelp:
+    pull_policy: build
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://techieshelp.com}
+  techieshelp-seed:
+    pull_policy: build
+    build: { context: ., target: builder }
