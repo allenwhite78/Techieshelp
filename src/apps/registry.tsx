@@ -50,5 +50,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'egress-estimator': dynamic(() => import('./Egress')),
   'reservation-breakeven': dynamic(() => import('./Reservation')),
   'vm-rightsizing': dynamic(() => import('./Rightsize')),
+  'cloud-selector': dynamic(() => import('./CloudSelector')),
+  'db-selector': dynamic(() => import('./DbSelector')),
+  'firewall-translator': dynamic(() => import('./Firewall')),
+  'iam-blueprint': dynamic(() => import('./Iam')),
+  'ir-playbooks': dynamic(() => import('./Playbooks')),
+  'integration-advisor': dynamic(() => import('./Integration')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

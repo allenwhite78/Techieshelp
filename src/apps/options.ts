@@ -41,5 +41,11 @@ export const appComponentOptions = [
   { label: 'Cloud Egress Cost Estimator', value: 'egress-estimator' },
   { label: 'Reservations & Savings Plan Break-even', value: 'reservation-breakeven' },
   { label: 'VM Consolidation & Right-sizing Calculator', value: 'vm-rightsizing' },
+  { label: 'Cloud Architecture & Service Selector', value: 'cloud-selector' },
+  { label: 'Database & Storage Decision Matrix', value: 'db-selector' },
+  { label: 'Firewall Rule & NAT Translator', value: 'firewall-translator' },
+  { label: 'Identity & Access Blueprint Generator', value: 'iam-blueprint' },
+  { label: 'Incident Response Triage Playbooks', value: 'ir-playbooks' },
+  { label: 'API & Integration Pattern Advisor', value: 'integration-advisor' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

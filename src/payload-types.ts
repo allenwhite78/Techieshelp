@@ -428,6 +428,12 @@ export interface App {
         | 'egress-estimator'
         | 'reservation-breakeven'
         | 'vm-rightsizing'
+        | 'cloud-selector'
+        | 'db-selector'
+        | 'firewall-translator'
+        | 'iam-blueprint'
+        | 'ir-playbooks'
+        | 'integration-advisor'
         | 'placeholder'
       )
     | null;

@@ -841,4 +841,121 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What is N+1?', answer: 'Enough hosts that the cluster can lose one (to failure or maintenance) and still run every VM. Larger or critical clusters often use N+2.' },
     ],
   },
+  'cloud-service-selector': {
+    component: 'cloud-selector',
+    features: [
+      { title: 'Five questions', description: 'What you’re running, state, traffic shape, how much you want to manage, and special needs.' },
+      { title: 'Ranked with reasons', description: 'The top three compute models with why they fit and what to watch out for, plus options ruled out.' },
+      { title: 'All three clouds', description: 'The matching AWS, Azure and Google Cloud services for each recommendation.' },
+      { title: 'Shareable', description: 'Your answers are in the link, so you can share the recommendation with the team.' },
+    ],
+    howTo: [
+      { step: 'Answer the questions that apply', detail: 'Results update as you go.' },
+      { step: 'Read the best fits, reasons and caveats', detail: '' },
+      { step: 'Copy the summary or share the link', detail: '' },
+    ],
+    faqs: [
+      { question: 'Serverless functions or containers?', answer: 'Functions suit short, event-driven pieces of code and cost nothing when idle. Serverless containers (Cloud Run, Azure Container Apps, App Runner) run any container image, handle longer requests and are easier to move between clouds, while still scaling to zero.' },
+      { question: 'When is Kubernetes worth it?', answer: 'When you run many services, need fine control over networking and scheduling, or want the same platform across clouds, and have people to run it. For a handful of services, serverless containers or PaaS are usually simpler and cheaper.' },
+      { question: 'Should I just lift and shift to VMs?', answer: 'It’s the fastest way to leave a data centre and a fine first step. Plan to modernise the busiest or most expensive workloads afterwards, and use reservations for steady VMs.' },
+    ],
+  },
+  'database-storage-selector': {
+    component: 'db-selector',
+    features: [
+      { title: 'Ten kinds of store', description: 'Relational, distributed SQL, document, key-value, wide-column, time-series, search, graph, warehouse and object storage.' },
+      { title: 'Reasons, not just names', description: 'Why each option fits your data, consistency, scale and query patterns, and what to watch for.' },
+      { title: 'Engines and cloud services', description: 'Open-source engines plus the managed AWS, Azure and Google Cloud equivalents.' },
+      { title: 'Shareable', description: 'Answers are kept in the link for design discussions.' },
+    ],
+    howTo: [
+      { step: 'Describe the data', detail: '' },
+      { step: 'Say how much transactions, scale and query flexibility matter', detail: '' },
+      { step: 'Compare the ranked options and copy the summary', detail: '' },
+    ],
+    faqs: [
+      { question: 'SQL or NoSQL?', answer: 'Start with a relational database unless you have a clear reason not to. Choose NoSQL for very high scale with simple, known access patterns, for flexible documents, or for global multi-region writes.' },
+      { question: 'Can PostgreSQL store JSON?', answer: 'Yes. Its JSONB type stores and indexes JSON documents efficiently, so many apps get document-style flexibility without a separate database.' },
+      { question: 'Do I need a data warehouse?', answer: 'If reporting queries slow down your application database, or you need to combine data from several systems, copy it into a warehouse or lakehouse built for analytics.' },
+    ],
+  },
+  'firewall-rule-translator': {
+    component: 'firewall-translator',
+    features: [
+      { title: 'Eight platforms', description: 'iptables, nftables, ufw, Windows Firewall (PowerShell), Cisco ASA, pfSense/pf, Azure NSG and AWS security groups.' },
+      { title: 'Port forwards too', description: 'Add a NAT port forward and get DNAT, static PAT or rdr rules to match.' },
+      { title: 'Validated input', description: 'Checks IPv4 addresses, CIDR ranges and port lists before generating anything.' },
+      { title: 'Platform quirks handled', description: 'For example, AWS security groups can’t deny, so a network ACL entry is generated instead.' },
+    ],
+    howTo: [
+      { step: 'Start from an example or set the action, direction and protocol', detail: '' },
+      { step: 'Enter source, destination and ports', detail: '' },
+      { step: 'Add a port forward if you need one', detail: '' },
+      { step: 'Pick your platform and copy the rule', detail: '' },
+    ],
+    faqs: [
+      { question: 'Are firewall rules processed in order?', answer: 'On most platforms, yes: the first matching rule wins (iptables, ASA, pf with quick, NSGs by priority). Put specific rules above general ones. Windows Firewall is different: block rules take precedence over allow rules.' },
+      { question: 'What is the difference between iptables and nftables?', answer: 'nftables is the modern replacement for iptables in the Linux kernel, with one tool for IPv4, IPv6 and bridging, sets and better performance. Most current distributions use nftables underneath, even when you type iptables commands.' },
+      { question: 'Why can’t I deny traffic in an AWS security group?', answer: 'Security groups are allow-lists: anything not allowed is denied. To block specific addresses explicitly, use a network ACL on the subnet, or AWS Network Firewall.' },
+    ],
+  },
+  'iam-blueprint-generator': {
+    component: 'iam-blueprint',
+    features: [
+      { title: 'Tailored blueprint', description: 'Recommendations for your mix of employees, partners, customers and workloads.' },
+      { title: 'The right protocol per app', description: 'SAML or OIDC for SaaS, OIDC with PKCE for SPAs and mobile, OAuth for APIs, managed identities for workloads, a proxy for legacy apps.' },
+      { title: 'Zero Trust controls', description: 'MFA strength, device-based access, risk policies, just-in-time admin and access reviews.' },
+      { title: 'Ready to document', description: 'Export the blueprint as Markdown for a design document.' },
+    ],
+    howTo: [
+      { step: 'Pick who signs in and what they sign in to', detail: '' },
+      { step: 'Set your identity provider, assurance level, devices and size', detail: '' },
+      { step: 'Read the blueprint section by section', detail: '' },
+      { step: 'Export it and adapt it to your licences', detail: '' },
+    ],
+    faqs: [
+      { question: 'SAML or OIDC?', answer: 'Use OIDC (built on OAuth 2.0) for new apps, especially mobile and single-page apps and anything calling APIs. Use SAML 2.0 where a SaaS app or older system only supports SAML; both give single sign-on.' },
+      { question: 'What is PKCE?', answer: 'Proof Key for Code Exchange: an extension to the OAuth authorization code flow that stops an intercepted code being redeemed by someone else. It’s required for public clients such as SPAs and mobile apps, and recommended for all.' },
+      { question: 'Should customers and employees share an identity tenant?', answer: 'No. Customer identity (CIAM) has different needs: self-service sign-up, social logins, branding and huge scale. Keep it in a separate tenant or service so a problem in one can’t affect the other.' },
+    ],
+  },
+  'incident-response-playbooks': {
+    component: 'ir-playbooks',
+    features: [
+      { title: 'Three common incidents', description: 'A compromised Microsoft 365 account, a phishing email, and ransomware.' },
+      { title: 'Step by step', description: 'Contain, investigate, recover and learn, with the PowerShell commands where they help.' },
+      { title: 'Automatic timeline', description: 'Ticking a step records the time; add your own notes as you go.' },
+      { title: 'Private and exportable', description: 'Everything stays in this browser; export the timeline as Markdown for the incident record.' },
+    ],
+    howTo: [
+      { step: 'Pick the playbook that matches the incident', detail: '' },
+      { step: 'Work through the steps, ticking each as you finish it', detail: '' },
+      { step: 'Add notes for calls, decisions and findings', detail: '' },
+      { step: 'Export the timeline and clear the incident when it’s closed', detail: '' },
+    ],
+    faqs: [
+      { question: 'What should I do first if I suspect ransomware?', answer: 'Isolate affected machines from the network without powering them off, protect your backups, and start your incident response plan, including calling your insurer and an incident response firm before paying anything or wiping systems.' },
+      { question: 'What do attackers do in a compromised Microsoft 365 mailbox?', answer: 'Commonly they create inbox rules to hide replies or forward mail, register their own MFA method, consent to malicious apps for persistence, and send phishing or fake invoices to the user’s contacts.' },
+      { question: 'Do I have to report a breach?', answer: 'Often. Under UK and EU GDPR, a personal data breach that risks people’s rights must be reported to the regulator within 72 hours. NIS2 requires an early warning within 24 hours for significant incidents. Take legal advice.' },
+    ],
+  },
+  'integration-pattern-advisor': {
+    component: 'integration-advisor',
+    features: [
+      { title: 'Eight styles compared', description: 'REST, GraphQL, gRPC, WebSockets/SSE, webhooks, message queues, event streaming and file transfer.' },
+      { title: 'Based on how it’s used', description: 'Who calls it, whether they wait, fan-out and replay, volume and how often needs change.' },
+      { title: 'Trade-offs included', description: 'Why each style fits and what to watch for.' },
+      { title: 'Shareable', description: 'Answers live in the link.' },
+    ],
+    howTo: [
+      { step: 'Answer the five questions', detail: '' },
+      { step: 'Read the ranked styles and their trade-offs', detail: '' },
+      { step: 'Copy the summary for your design notes', detail: '' },
+    ],
+    faqs: [
+      { question: 'REST or GraphQL?', answer: 'REST is simpler, cache-friendly and universally understood, so it’s best for public APIs. GraphQL suits front ends that need data from many sources in one round trip and change often.' },
+      { question: 'Queue or event stream?', answer: 'Use a queue (RabbitMQ, Service Bus, SQS) when each message should be processed once by one consumer. Use a stream (Kafka, Event Hubs, Kinesis) when many consumers need the same events, or you need to replay history.' },
+      { question: 'When should I use gRPC?', answer: 'For high-volume, low-latency calls between your own services, especially polyglot ones, where a strongly typed contract and streaming help. It isn’t natively usable from browsers.' },
+    ],
+  },
 }
