@@ -422,6 +422,12 @@ export interface App {
         | 'systemd-generator'
         | 'raid-calculator'
         | 'ups-estimator'
+        | 'cvss-calculator'
+        | 'backup-calculator'
+        | 'config-diff'
+        | 'egress-estimator'
+        | 'reservation-breakeven'
+        | 'vm-rightsizing'
         | 'placeholder'
       )
     | null;

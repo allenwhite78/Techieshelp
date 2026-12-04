@@ -3,6 +3,7 @@ import * as migration_20261204_104612_wave3_tool_components from './20261204_104
 import * as migration_20261204_105853_wave3b_tool_components from './20261204_105853_wave3b_tool_components';
 import * as migration_20261204_112157_wave4a_tool_components from './20261204_112157_wave4a_tool_components';
 import * as migration_20261204_113233_wave4b_tool_components from './20261204_113233_wave4b_tool_components';
+import * as migration_20261204_114230_wave4c_tool_components from './20261204_114230_wave4c_tool_components';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261204_113233_wave4b_tool_components.up,
     down: migration_20261204_113233_wave4b_tool_components.down,
-    name: '20261204_113233_wave4b_tool_components'
+    name: '20261204_113233_wave4b_tool_components',
+  },
+  {
+    up: migration_20261204_114230_wave4c_tool_components.up,
+    down: migration_20261204_114230_wave4c_tool_components.down,
+    name: '20261204_114230_wave4c_tool_components'
   },
 ];

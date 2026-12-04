@@ -722,4 +722,123 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'How often should UPS batteries be replaced?', answer: 'Sealed lead-acid batteries typically last 3–5 years, less in warm rooms. Lithium-ion batteries in newer units last 8–10 years. Run the UPS self-test regularly.' },
     ],
   },
+  'cvss-calculator': {
+    component: 'cvss-calculator',
+    features: [
+      { title: 'Exact v3.1 scores', description: 'Base and temporal scores calculated to the FIRST specification, including its rounding rule.' },
+      { title: 'Plain-English metrics', description: 'Every option explained, so the score reflects the vulnerability rather than guesswork.' },
+      { title: 'Vector strings', description: 'Paste a vector to load it, or copy the one you build. Shareable links keep the vector.' },
+      { title: 'CVSS v4.0 vectors', description: 'Build a v4.0 vector with all base and threat metrics and score it on FIRST’s calculator in one click.' },
+    ],
+    howTo: [
+      { step: 'Choose CVSS v3.1 or v4.0', detail: '' },
+      { step: 'Pick a value for each metric, or paste a vector', detail: '' },
+      { step: 'Read the score and severity', detail: '' },
+      { step: 'Copy the vector into your ticket or report', detail: '' },
+    ],
+    faqs: [
+      { question: 'What do CVSS severity ratings mean?', answer: '0 is None, 0.1–3.9 Low, 4.0–6.9 Medium, 7.0–8.9 High and 9.0–10.0 Critical.' },
+      { question: 'What changed in CVSS v4.0?', answer: 'v4.0 drops Scope, adds Attack Requirements, splits user interaction into passive and active, separates impact on the vulnerable system from impact on other systems, and adds supplemental metrics. Scores are calculated from lookup tables rather than a formula.' },
+      { question: 'Is a 9.8 always an emergency?', answer: 'Not necessarily. CVSS measures how severe a vulnerability could be, not how likely it is to be exploited in your environment. Combine it with exposure, asset value and exploitation data such as CISA’s Known Exploited Vulnerabilities list or EPSS.' },
+    ],
+  },
+  'backup-retention-calculator': {
+    component: 'backup-calculator',
+    features: [
+      { title: 'GFS or simple retention', description: 'Daily, weekly, monthly and yearly restore points, or just “keep N days”.' },
+      { title: 'Storage-aware', description: 'Models block cloning and dedupe (ReFS, XFS, appliances, cloud) as well as separate full copies.' },
+      { title: 'Transfer windows', description: 'How long the first full and each daily incremental take over your link.' },
+      { title: '3-2-1 ready', description: 'Adds an off-site copy and a year of growth.' },
+    ],
+    howTo: [
+      { step: 'Enter the data size, daily change and reduction ratio', detail: '' },
+      { step: 'Choose your retention scheme and how fulls are stored', detail: '' },
+      { step: 'Enter the link speed to the target', detail: '' },
+      { step: 'Read the storage total and backup windows', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is GFS retention?', answer: 'Grandfather-father-son: keep recent daily backups, plus weekly, monthly and yearly ones for longer. It gives many restore points without keeping every day for years.' },
+      { question: 'What is the 3-2-1 backup rule?', answer: 'Keep three copies of your data, on two different types of media, with one copy off-site. Many now add a “1” for an immutable or offline copy and a “0” for zero errors in restore tests.' },
+      { question: 'What daily change rate should I use?', answer: 'Measure it from your backup software if you can. As a guide, file servers change 1–3% a day, general VMs 2–5%, and busy databases or mail servers more.' },
+    ],
+  },
+  'config-diff': {
+    component: 'config-diff',
+    features: [
+      { title: 'Line diff', description: 'Side-by-side style highlighting with line numbers and a unified patch you can copy.' },
+      { title: 'Noise filters', description: 'Ignore whitespace, case and blank lines, or sort lines first when order doesn’t matter.' },
+      { title: 'Structural JSON and YAML', description: 'Compares data rather than text: key order and formatting are ignored and every changed path is listed.' },
+      { title: 'Private', description: 'Nothing is uploaded, stored or added to a link.' },
+    ],
+    howTo: [
+      { step: 'Paste the before and after versions', detail: '' },
+      { step: 'Choose line or structural comparison', detail: '' },
+      { step: 'Turn on the filters you need', detail: '' },
+      { step: 'Review the changes or copy the patch', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a unified diff?', answer: 'The standard patch format used by diff -u and Git: lines starting with - were removed, + were added, and a space means unchanged context. @@ headers give the line numbers.' },
+      { question: 'Why use structural comparison for YAML?', answer: 'Two YAML or JSON files can hold identical data with different key order, quoting or indentation. A structural diff compares the data itself, so you only see changes that matter.' },
+      { question: 'How do I compare large files?', answer: 'For files with thousands of differences use git diff --no-index a b, diff -u a b, or Compare-Object in PowerShell.' },
+    ],
+  },
+  'egress-cost-estimator': {
+    component: 'egress-estimator',
+    features: [
+      { title: 'AWS and Azure side by side', description: 'Internet egress tiers, cross-zone, inter-region and NAT gateway charges in one table.' },
+      { title: 'Real tiers', description: 'Applies the 100 GB free allowance and volume tiers from the providers’ price lists.' },
+      { title: 'Your currency', description: '15 currencies at today’s ECB rate.' },
+      { title: 'How to cut it', description: 'The design changes that usually make the biggest difference.' },
+    ],
+    howTo: [
+      { step: 'Estimate monthly traffic for each flow', detail: 'Your bill or flow logs will show current volumes.' },
+      { step: 'Say whether regions are on different continents', detail: '' },
+      { step: 'Compare the monthly and yearly totals', detail: '' },
+    ],
+    faqs: [
+      { question: 'Is data coming into the cloud free?', answer: 'Yes. AWS, Azure and Google Cloud don’t charge for data transfer in from the internet. You pay when data leaves, crosses regions or, on AWS, crosses availability zones.' },
+      { question: 'Does AWS charge for traffic between availability zones?', answer: 'Yes, typically $0.01 per GB in each direction, so $0.02 per GB for a round trip. Traffic within one zone over private IPs is free.' },
+      { question: 'How can I reduce egress costs?', answer: 'Serve downloads through a CDN, keep chatty services in the same zone, use private or gateway endpoints instead of NAT for cloud services, compress data, and use ExpressRoute or Direct Connect for heavy on-premises traffic.' },
+    ],
+  },
+  'reservation-breakeven': {
+    component: 'reservation-breakeven',
+    features: [
+      { title: 'Break-even usage', description: 'The share of hours you must run an instance for a commitment to beat pay-as-you-go.' },
+      { title: '1 vs 3 years', description: 'Compares on-demand, renewed 1-year and 3-year commitments over the same three years.' },
+      { title: 'Upfront payback', description: 'How many months until an upfront payment has paid for itself.' },
+      { title: 'Any cloud', description: 'Uses your own prices and discounts for AWS, Azure or Google Cloud, in your currency.' },
+    ],
+    howTo: [
+      { step: 'Enter the on-demand price and number of instances', detail: '' },
+      { step: 'Enter the 1- and 3-year discounts and upfront share', detail: '' },
+      { step: 'Set how many hours you really run them', detail: '' },
+      { step: 'Compare costs, break-even usage and payback', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the break-even point for a reservation?', answer: 'One minus the discount. A 40% discount breaks even if you’d otherwise run the instance more than 60% of the time; below that, pay-as-you-go is cheaper.' },
+      { question: 'Reserved instances or savings plans?', answer: 'Savings plans commit to an hourly spend and apply across instance types, sizes and often regions, so they survive right-sizing and migrations. Reserved instances can be slightly cheaper but lock you to more specific choices.' },
+      { question: 'Should I commit for 3 years?', answer: 'Only for a steady baseline you’re confident will exist for three years. Many teams cover 60–80% of steady usage with commitments and leave the rest on demand.' },
+    ],
+  },
+  'vm-rightsizing-calculator': {
+    component: 'vm-rightsizing',
+    features: [
+      { title: 'CPU, RAM or storage bound', description: 'Shows how many hosts each resource needs and which one drives the design.' },
+      { title: 'Right-sizing', description: 'Shrinks allocations to measured use before sizing, often saving whole hosts.' },
+      { title: 'N+x and headroom', description: 'Spare hosts for failures and maintenance, and free capacity for growth.' },
+      { title: 'Licensing cores', description: 'Windows Server and VMware core counts with their minimums.' },
+    ],
+    howTo: [
+      { step: 'Enter your VM totals from RVTools, vCenter or Azure Migrate', detail: '' },
+      { step: 'Add measured CPU and RAM use to right-size', detail: '' },
+      { step: 'Describe the new hosts, ratio, headroom and spares', detail: '' },
+      { step: 'Read the host count and licensing cores', detail: '' },
+    ],
+    faqs: [
+      { question: 'What vCPU to physical core ratio should I use?', answer: '4:1 is a common starting point for general server workloads. Use 2:1 or less for busy, latency-sensitive or database VMs, and check CPU ready time in production to tune it.' },
+      { question: 'Should I overcommit memory?', answer: 'Avoid it for production: when memory runs short, hypervisors fall back to ballooning, compression and swapping, which hurt performance. It can be acceptable for VDI or test environments.' },
+      { question: 'What is N+1?', answer: 'Enough hosts that the cluster can lose one (to failure or maintenance) and still run every VM. Larger or critical clusters often use N+2.' },
+    ],
+  },
 }

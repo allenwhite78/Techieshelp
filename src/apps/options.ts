@@ -35,5 +35,11 @@ export const appComponentOptions = [
   { label: 'systemd Unit File Generator', value: 'systemd-generator' },
   { label: 'RAID Capacity & Fault Tolerance Estimator', value: 'raid-calculator' },
   { label: 'UPS Runtime & Power Load Estimator', value: 'ups-estimator' },
+  { label: 'CVSS v4.0 / v3.1 Calculator', value: 'cvss-calculator' },
+  { label: 'Backup Retention & Bandwidth Calculator', value: 'backup-calculator' },
+  { label: 'Diff & Config Comparison', value: 'config-diff' },
+  { label: 'Cloud Egress Cost Estimator', value: 'egress-estimator' },
+  { label: 'Reservations & Savings Plan Break-even', value: 'reservation-breakeven' },
+  { label: 'VM Consolidation & Right-sizing Calculator', value: 'vm-rightsizing' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

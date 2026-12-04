@@ -44,5 +44,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'systemd-generator': dynamic(() => import('./Systemd')),
   'raid-calculator': dynamic(() => import('./Raid')),
   'ups-estimator': dynamic(() => import('./Ups')),
+  'cvss-calculator': dynamic(() => import('./Cvss')),
+  'backup-calculator': dynamic(() => import('./Backup')),
+  'config-diff': dynamic(() => import('./Diff')),
+  'egress-estimator': dynamic(() => import('./Egress')),
+  'reservation-breakeven': dynamic(() => import('./Reservation')),
+  'vm-rightsizing': dynamic(() => import('./Rightsize')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

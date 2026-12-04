@@ -676,3 +676,7 @@ mark.rx.alt { background: color-mix(in oklab, var(--violet) 32%, transparent); }
 .dropzone:hover, .dropzone:focus-within { border-color: var(--cyan); background: rgb(var(--tint) / 0.03); }
 .with-aside > * { min-width: 0; }
 .faq, .features, .prose { overflow-wrap: anywhere; }
+.diff-out > div { padding: 0 6px; }
+.diff-out .add { background: color-mix(in oklab, var(--lime) 14%, transparent); }
+.diff-out .del { background: color-mix(in oklab, var(--rose) 16%, transparent); }
+.diff-out .ln { display: inline-block; width: 3.2em; color: var(--muted); user-select: none; text-align: right; margin-right: 8px; }
