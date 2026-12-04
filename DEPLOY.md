@@ -312,6 +312,14 @@ docker image rm ghcr.io/allenwhite78/techieshelp:seed
 
 It ends with `[sync] done ✓ … created, … updated`. To refresh one tool's features, how-to and FAQs from the code after a release that rewrites them (this overwrites admin edits to those three sections and the SEO title and description, for that tool only), add `-e SYNC_FORCE_CONTENT=<tool-slug>` after `run --rm`. To roll back, set `TH_TAG=<previous commit sha>` in `.env` and run `docker compose up -d`. Every build is also tagged with its commit.
 
+**Publishing an article written in Markdown:** add the `.md` file (with front matter) to `content/articles/` in the repo, merge, pull the seed image as above, then run:
+
+```bash
+docker compose --profile seed run --rm techieshelp-seed npm run import:articles
+```
+
+New articles are created and published. Articles that already exist are skipped, so edits you make in the admin are never overwritten. Add `-e IMPORT_FORCE=<slug>` after `run --rm` to replace one from the file.
+
 ---
 
 ## If something goes wrong
