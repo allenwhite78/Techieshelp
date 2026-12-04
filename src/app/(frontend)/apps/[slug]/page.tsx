@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const app = await getApp((await params).slug)
   if (!app) return {}
   return pageMeta({
-    title: app.meta?.title || `${app.name}: ${app.tagline}`,
+    title: `${app.name}: ${app.tagline}`,
+    fullTitle: app.meta?.title,
     description: app.meta?.description || app.summary,
     path: `/apps/${app.slug}`,
     image: app.meta?.image,

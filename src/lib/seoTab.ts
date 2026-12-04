@@ -14,7 +14,7 @@ export const seoTab: Tab = {
     OverviewField({ titlePath: 'meta.title', descriptionPath: 'meta.description', imagePath: 'meta.image' }),
     MetaTitleField({ hasGenerateFn: true }),
     MetaImageField({ relationTo: 'media' }),
-    MetaDescriptionField({}),
+    MetaDescriptionField({ hasGenerateFn: true }),
     PreviewField({ hasGenerateFn: true, titlePath: 'meta.title', descriptionPath: 'meta.description' }),
   ],
 }
