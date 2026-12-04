@@ -60,7 +60,8 @@ export default function Analytics(p: Props) {
         ad_personalization: c.ads ? 'granted' : 'denied',
       })
       const loadTags = mode !== 'builtin' || c.analytics
-      if (loadTags && p.ga4Id) {
+      // GA4 is normally already in the page <head> (layout.tsx); only load it here as a fallback.
+      if (loadTags && p.ga4Id && !(w as unknown as { __thGaInline?: boolean }).__thGaInline) {
         loadScript(`https://www.googletagmanager.com/gtag/js?id=${p.ga4Id}`)
         w.gtag('js', new Date())
         w.gtag('config', p.ga4Id, { anonymize_ip: true })

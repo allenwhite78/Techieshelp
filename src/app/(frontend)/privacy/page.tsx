@@ -16,7 +16,7 @@ export default async function PrivacyPage() {
         <h2>Tools</h2>
         <p>Where possible our tools run entirely in your browser — what you type isn’t sent to us. If a tool needs a server (for example an AI-powered feature), its page says so.</p>
         <h2>Analytics</h2>
-        <p>{i.ga4MeasurementId ? 'We use Google Analytics 4 to understand which pages and tools are useful.' : 'We may use Google Analytics to understand which pages and tools are useful.'} It only loads if you allow analytics cookies. IP addresses are anonymised.</p>
+        <p>{i.ga4MeasurementId ? 'We use Google Analytics 4 to understand which pages and tools are useful.' : 'We may use Google Analytics to understand which pages and tools are useful.'} It uses Google Consent Mode: until you allow analytics cookies, no analytics cookies are set and Google only receives anonymous, cookieless signals (such as a page view without an identifier). IP addresses are anonymised.</p>
         <h2>Advertising</h2>
         <p>Direct sponsor placements are served by us and set no cookies; we count anonymous impressions and clicks. Google AdSense ads (if shown) only load with your consent, and use cookies according to Google’s policies.</p>
         <h2>Your choices</h2>
