@@ -310,7 +310,7 @@ docker compose --profile seed run --rm techieshelp-seed npm run sync:tools
 docker image rm ghcr.io/allenwhite78/techieshelp:seed
 ```
 
-It ends with `[sync] done ✓ … created, … updated`. To refresh one tool's features, how-to and FAQs from the code after a release that rewrites them (this overwrites admin edits to those three sections for that tool only), add `-e SYNC_FORCE_CONTENT=<tool-slug>` after `run --rm`. To roll back, set `TH_TAG=<previous commit sha>` in `.env` and run `docker compose up -d`. Every build is also tagged with its commit.
+It ends with `[sync] done ✓ … created, … updated`. To refresh one tool's features, how-to and FAQs from the code after a release that rewrites them (this overwrites admin edits to those three sections and the SEO title and description, for that tool only), add `-e SYNC_FORCE_CONTENT=<tool-slug>` after `run --rm`. To roll back, set `TH_TAG=<previous commit sha>` in `.env` and run `docker compose up -d`. Every build is also tagged with its commit.
 
 ---
 
