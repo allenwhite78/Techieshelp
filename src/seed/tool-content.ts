@@ -261,7 +261,7 @@ export const TOOL_CONTENT: Record<string, Content> = {
     component: 'm365-licences',
     features: [
       { title: 'Cheapest fit first', description: 'Tick the features you need and the plans are ranked by cost, including the cheapest add-ons to fill any gaps.' },
-      { title: 'July 2026 prices', description: 'US list prices from Microsoft’s July 2026 update, with and without Teams, and a dated source for every figure.' },
+      { title: 'July 2026 prices, 15 currencies', description: 'Microsoft’s July 2026 list prices with and without Teams, shown in pounds, euros, dollars and more at today’s ECB rate (or your own), with optional VAT.' },
       { title: 'Business, Enterprise and Frontline', description: 'Handles the 300-seat Business cap and frontline-only F1/F3 plans.' },
       { title: 'Full feature matrix', description: 'See which plan includes Intune, Entra ID P1/P2, Defender, Purview, Teams Phone and Power BI at a glance.' },
     ],
@@ -275,6 +275,7 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What is the cheapest Microsoft 365 plan with Intune?', answer: 'For desk-based staff it is usually Microsoft 365 Business Premium, which also includes desktop apps, Entra ID P1 and Defender for Business. Above 300 users, Microsoft 365 E3 is the usual choice. Frontline workers can use F1 or F3.' },
       { question: 'Is Business Premium cheaper than Microsoft 365 E3?', answer: 'Yes: at July 2026 list prices Business Premium is $22 per user per month and Microsoft 365 E3 is $39, but Business Premium is capped at 300 users and lacks some E3 features such as Windows Enterprise.' },
       { question: 'Why are there prices without Teams?', answer: 'Microsoft sells its suites with and without Teams. The no-Teams versions are cheaper and are for organisations that license Teams separately or don’t use it.' },
+      { question: 'Why might the price in pounds or euros differ from Microsoft’s?', answer: 'Microsoft sets local price lists separately and adjusts them a few times a year, so they rarely match today’s exchange rate exactly. The tool converts the US list price at the European Central Bank rate; if you have a quote, enter your own rate.' },
       { question: 'Are these the prices I will pay?', answer: 'They are US list prices for an annual commitment. Monthly billing, other currencies, CSP partners and Enterprise Agreements all differ, and existing customers keep their price until renewal.' },
     ],
   },

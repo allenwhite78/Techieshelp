@@ -1,8 +1,10 @@
 # Techies Help — runs alongside SAFC Stats on the same droplet, with its OWN
 # Postgres container and volumes so it can't affect SAFC Stats.
 #
-#   Caddy:   docker compose up -d --build      (+ deploy/Caddyfile.snippet)
-#   Traefik: docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d --build
+# Step-by-step: DEPLOY.md. Set COMPOSE_FILE in .env (Caddy host / Caddy Docker / Traefik),
+# then always just: docker compose build && docker compose up -d   (from this folder)
+name: techieshelp # fixed project name: containers, network and volumes are all prefixed techieshelp_
+
 services:
   techieshelp:
     build:
