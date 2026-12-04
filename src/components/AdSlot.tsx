@@ -56,7 +56,7 @@ export default async function AdSlot({ slot, appId, categoryIds, variant = 'inli
 
   if (ad.source === 'adsense') {
     return (
-      <div className={`ad ${className ?? ''}`} data-slot={slot}>
+      <div className={`ad ${className ?? ''}`} data-slot={slot} data-source="adsense" data-variant={variant}>
         <div className="ad-label"><span>Advertisement</span></div>
         <AdSenseUnit
           client={integ.adsenseClientId!}

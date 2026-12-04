@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { SiteSetting } from '@/payload-types'
+import ThemeToggle from './ThemeToggle'
 
 const NAV = [
   { href: '/apps', label: 'Tools' },
@@ -33,6 +34,7 @@ export default function SiteHeader({ settings }: { settings: SiteSetting }) {
             ))}
           </nav>
           <Link href="/search" className="btn ghost sm header-cta" aria-label="Search">⌕ Search</Link>
+          <ThemeToggle />
           <details className="mobile-nav">
             <summary aria-label="Menu">menu</summary>
             <nav className="mobile-panel" aria-label="Mobile">

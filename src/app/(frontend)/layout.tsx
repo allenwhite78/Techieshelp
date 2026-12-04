@@ -7,6 +7,7 @@ import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import Analytics from '@/components/Analytics'
 import Spotlight from '@/components/Spotlight'
+import { themeBootScript } from '@/components/ThemeToggle'
 import JsonLd from '@/components/JsonLd'
 import AdSlot from '@/components/AdSlot'
 import { getApps, getIntegrations, getSettings } from '@/lib/data'
@@ -36,13 +37,14 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark' }
+export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark light' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [settings, integ, topics, tools] = await Promise.all([getSettings(), getIntegrations(), getTopicsWithCounts(), getApps()])
   return (
-    <html lang="en-GB" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en-GB" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
       </head>
       <body>

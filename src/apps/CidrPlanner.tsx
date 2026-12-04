@@ -1,148 +1,84 @@
 'use client'
-import { useMemo, useState } from 'react'
-import { track } from '../lib/track'
+import { Fragment, useMemo } from 'react'
+import { track } from '@/lib/track'
+import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
+import {
+  PLATFORM, decodeReqs, encodeReqs, firstUsable, intToIp, lastUsable, parseCidr, plan, size, subnetInfo, toCsv, toTerraform, usable,
+  type Platform, type Req,
+} from './CidrPlanner.logic'
 
-type Platform = 'azure' | 'aws' | 'generic'
-const PLATFORM: Record<Platform, { label: string; reserved: number; minPrefix: number; note: string }> = {
-  azure: { label: 'Azure VNet', reserved: 5, minPrefix: 29, note: 'Azure reserves 5 IPs per subnet (network, gateway, 2× DNS, broadcast). Smallest subnet /29.' },
-  aws: { label: 'AWS VPC', reserved: 5, minPrefix: 28, note: 'AWS reserves 5 IPs per subnet (network, router, DNS, future use, broadcast). Smallest subnet /28.' },
-  generic: { label: 'On-prem / generic', reserved: 2, minPrefix: 30, note: 'Network and broadcast addresses reserved. Smallest subnet /30.' },
-}
+const TOOL = 'cidr-planner'
+const SAMPLE = { mode: 'plan', cidr: '10.20.0.0/16', platform: 'azure', subnets: 'snet-app:200;snet-data:60;AzureBastionSubnet:50;GatewaySubnet:20', single: '192.168.10.77/26' }
+const EMPTY = { mode: 'plan', cidr: '', platform: 'azure', subnets: 'snet-1:16', single: '' }
 
-const ipToInt = (ip: string) => ip.split('.').reduce((a, o) => (a << 8) + Number(o), 0) >>> 0
-const intToIp = (n: number) => [24, 16, 8, 0].map((s) => (n >>> s) & 255).join('.')
-const size = (prefix: number) => 2 ** (32 - prefix)
-
-function parseCidr(v: string): { base: number; prefix: number } | string {
-  const m = v.trim().match(/^(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})$/)
-  if (!m) return 'Use CIDR notation, e.g. 10.0.0.0/16'
-  if (m[1].split('.').some((o) => Number(o) > 255)) return 'Each octet must be 0–255'
-  const prefix = Number(m[2])
-  if (prefix < 8 || prefix > 30) return 'Prefix must be between /8 and /30'
-  const ip = ipToInt(m[1])
-  const base = prefix === 0 ? 0 : (ip & (~0 << (32 - prefix))) >>> 0
-  return { base, prefix }
-}
-
-type Req = { id: number; name: string; hosts: number }
-type Alloc = Req & { prefix: number; start: number; error?: string }
-
-function plan(base: number, prefix: number, reqs: Req[], p: Platform): { allocs: Alloc[]; used: number } {
-  const { reserved, minPrefix } = PLATFORM[p]
-  const sorted = [...reqs].sort((a, b) => b.hosts - a.hosts)
-  let cursor = base
-  const end = base + size(prefix)
-  const allocs: Alloc[] = []
-  for (const r of sorted) {
-    let pf = 32
-    while (pf > 0 && size(pf) - reserved < r.hosts) pf--
-    pf = Math.min(pf, minPrefix)
-    const block = size(pf)
-    const start = Math.ceil(cursor / block) * block
-    if (pf < prefix || start + block > end) {
-      allocs.push({ ...r, prefix: pf, start: -1, error: 'Does not fit in the address space' })
-      continue
-    }
-    allocs.push({ ...r, prefix: pf, start })
-    cursor = start + block
-  }
-  return { allocs: allocs.sort((a, b) => (a.start === -1 ? 1 : b.start === -1 ? -1 : a.start - b.start)), used: cursor - base }
-}
-
-export default function CidrPlanner() {
-  const [cidr, setCidr] = useState('10.20.0.0/16')
-  const [platform, setPlatform] = useState<Platform>('azure')
-  const [reqs, setReqs] = useState<Req[]>([
-    { id: 1, name: 'snet-app', hosts: 200 },
-    { id: 2, name: 'snet-data', hosts: 60 },
-    { id: 3, name: 'AzureBastionSubnet', hosts: 50 },
-    { id: 4, name: 'GatewaySubnet', hosts: 20 },
-  ])
-  const [copied, setCopied] = useState('')
-
-  const parsed = parseCidr(cidr)
-  const result = useMemo(
-    () => (typeof parsed === 'string' ? null : plan(parsed.base, parsed.prefix, reqs.filter((r) => r.hosts > 0), platform)),
-    [parsed, reqs, platform],
-  )
-
-  const update = (id: number, patch: Partial<Req>) => setReqs((rs) => rs.map((r) => (r.id === id ? { ...r, ...patch } : r)))
-  const add = () => setReqs((rs) => [...rs, { id: Date.now(), name: `snet-${rs.length + 1}`, hosts: 16 }])
-  const remove = (id: number) => setReqs((rs) => rs.filter((r) => r.id !== id))
-
-  const total = typeof parsed === 'string' ? 0 : size(parsed.prefix)
-  const pct = result && total ? Math.min(100, (result.used / total) * 100) : 0
-
-  const exportText = (kind: 'csv' | 'tf') => {
-    if (!result) return ''
-    const ok = result.allocs.filter((a) => a.start >= 0)
-    if (kind === 'csv')
-      return ['name,cidr,first_usable,last_usable,usable_hosts', ...ok.map((a) => {
-        const r = PLATFORM[platform].reserved
-        const first = a.start + (platform === 'generic' ? 1 : 4)
-        return `${a.name},${intToIp(a.start)}/${a.prefix},${intToIp(first)},${intToIp(a.start + size(a.prefix) - 2)},${size(a.prefix) - r}`
-      })].join('\n')
-    return ok
-      .map((a) =>
-        platform === 'aws'
-          ? `resource "aws_subnet" "${a.name.replace(/[^a-zA-Z0-9_]/g, '_')}" {\n  vpc_id     = aws_vpc.main.id\n  cidr_block = "${intToIp(a.start)}/${a.prefix}"\n  tags       = { Name = "${a.name}" }\n}`
-          : `resource "azurerm_subnet" "${a.name.replace(/[^a-zA-Z0-9_]/g, '_')}" {\n  name                 = "${a.name}"\n  resource_group_name  = azurerm_resource_group.main.name\n  virtual_network_name = azurerm_virtual_network.main.name\n  address_prefixes     = ["${intToIp(a.start)}/${a.prefix}"]\n}`,
-      )
-      .join('\n\n')
-  }
-
-  const copy = async (kind: 'csv' | 'tf') => {
-    await navigator.clipboard.writeText(exportText(kind))
-    setCopied(kind)
-    track('app_use', { app: 'cidr-planner', action: `export_${kind}`, platform })
-    setTimeout(() => setCopied(''), 1800)
-  }
+export default function CidrPlanner({ query }: ToolProps) {
+  const [s, set, reset] = useUrlState(SAMPLE, query)
+  const reqs = useMemo(() => decodeReqs(s.subnets), [s.subnets])
+  const platform = (s.platform in PLATFORM ? s.platform : 'azure') as Platform
+  const setReqs = (next: Req[]) => set({ subnets: encodeReqs(next) })
 
   return (
     <div className="tool">
+      <ToolBar tool={TOOL} onSample={() => reset(SAMPLE)} onClear={() => reset({ ...EMPTY, mode: s.mode })} share>
+        <Segmented
+          label="Mode"
+          value={s.mode as 'plan' | 'single'}
+          options={[{ value: 'plan', label: 'Plan subnets' }, { value: 'single', label: 'Subnet calculator' }]}
+          onChange={(mode) => { set({ mode }); track('app_use', { app: TOOL, action: `mode_${mode}` }) }}
+        />
+      </ToolBar>
+      {s.mode === 'single' ? <Single value={s.single} onChange={(single) => set({ single })} /> : <Planner cidr={s.cidr} platform={platform} reqs={reqs} setCidr={(cidr) => set({ cidr })} setPlatform={(p) => set({ platform: p })} setReqs={setReqs} />}
+    </div>
+  )
+}
+
+function Planner(p: { cidr: string; platform: Platform; reqs: Req[]; setCidr: (v: string) => void; setPlatform: (v: Platform) => void; setReqs: (r: Req[]) => void }) {
+  const parsed = parseCidr(p.cidr, 8, 30)
+  const result = useMemo(() => (typeof parsed === 'string' ? null : plan(parsed.base, parsed.prefix, p.reqs, p.platform)), [parsed, p.reqs, p.platform])
+  const total = typeof parsed === 'string' ? 0 : size(parsed.prefix)
+  const pct = result && total ? Math.min(100, (result.used / total) * 100) : 0
+  const update = (id: number, patch: Partial<Req>) => p.setReqs(p.reqs.map((r) => (r.id === id ? { ...r, ...patch } : r)))
+  const nextId = Math.max(0, ...p.reqs.map((r) => r.id)) + 1
+
+  return (
+    <>
       <div className="tool-grid">
-        <label className="field">
-          <span>Address space</span>
-          <input value={cidr} onChange={(e) => setCidr(e.target.value)} spellCheck={false} className="mono" aria-invalid={typeof parsed === 'string'} />
-          {typeof parsed === 'string' ? <small className="err">{parsed}</small> : <small>{size(parsed.prefix).toLocaleString()} addresses · {intToIp(parsed.base)} – {intToIp(parsed.base + size(parsed.prefix) - 1)}</small>}
-        </label>
-        <label className="field">
-          <span>Platform</span>
-          <div className="seg" role="radiogroup">
-            {(Object.keys(PLATFORM) as Platform[]).map((p) => (
-              <button key={p} type="button" role="radio" aria-checked={platform === p} className={platform === p ? 'on' : ''} onClick={() => { setPlatform(p); track('app_use', { app: 'cidr-planner', action: 'platform', platform: p }) }}>
-                {PLATFORM[p].label}
-              </button>
-            ))}
-          </div>
-          <small>{PLATFORM[platform].note}</small>
-        </label>
+        <Field
+          label="Address space"
+          error={p.cidr && typeof parsed === 'string' ? parsed : null}
+          hint={typeof parsed === 'string' ? 'Your VNet or VPC range, e.g. 10.20.0.0/16' : `${total.toLocaleString()} addresses · ${intToIp(parsed.base)} – ${intToIp(parsed.base + total - 1)}`}
+        >
+          {(id) => <input id={id} value={p.cidr} onChange={(e) => p.setCidr(e.target.value)} spellCheck={false} className="mono" placeholder="10.0.0.0/16" aria-invalid={Boolean(p.cidr) && typeof parsed === 'string'} />}
+        </Field>
+        <div className="field">
+          <span className="field-label">Platform</span>
+          <Segmented label="Platform" value={p.platform} options={(Object.keys(PLATFORM) as Platform[]).map((k) => ({ value: k, label: PLATFORM[k].label }))} onChange={p.setPlatform} />
+          <small>{PLATFORM[p.platform].note}</small>
+        </div>
       </div>
 
       <div className="tool-section-title">Subnets you need</div>
       <div className="req-list">
-        {reqs.map((r) => (
+        {p.reqs.map((r) => (
           <div className="req" key={r.id}>
             <input aria-label="Subnet name" value={r.name} onChange={(e) => update(r.id, { name: e.target.value })} className="mono" />
-            <input aria-label="Hosts needed" type="number" min={1} value={r.hosts} onChange={(e) => update(r.id, { hosts: Math.max(0, Number(e.target.value)) })} />
+            <input aria-label={`Hosts needed in ${r.name}`} type="number" min={1} value={r.hosts} onChange={(e) => update(r.id, { hosts: Math.max(0, Number(e.target.value)) })} />
             <span className="muted">hosts</span>
-            <button type="button" className="icon-btn" onClick={() => remove(r.id)} aria-label={`Remove ${r.name}`}>×</button>
+            <button type="button" className="icon-btn" onClick={() => p.setReqs(p.reqs.filter((x) => x.id !== r.id))} aria-label={`Remove ${r.name}`}>×</button>
           </div>
         ))}
-        <button type="button" className="btn ghost sm" onClick={add}>+ Add subnet</button>
+        <button type="button" className="btn ghost sm" onClick={() => p.setReqs([...p.reqs, { id: nextId, name: `snet-${nextId}`, hosts: 16 }])}>+ Add subnet</button>
       </div>
 
-      {result && (
+      {result && result.allocs.length > 0 && (
         <>
           <div className="usage">
             <div className="usage-bar"><span style={{ width: `${pct}%` }} /></div>
             <small>{pct.toFixed(1)}% of the address space allocated · {(total - result.used).toLocaleString()} addresses free for growth</small>
           </div>
           <div className="table-wrap">
-            <table className="result">
-              <thead>
-                <tr><th>Subnet</th><th>CIDR</th><th>Usable range</th><th>Usable</th><th>Need</th></tr>
-              </thead>
+            <table className="result" aria-live="polite">
+              <thead><tr><th>Subnet</th><th>CIDR</th><th>Usable range</th><th>Usable</th><th>Need</th></tr></thead>
               <tbody>
                 {result.allocs.map((a) =>
                   a.start < 0 ? (
@@ -151,8 +87,8 @@ export default function CidrPlanner() {
                     <tr key={a.id}>
                       <td>{a.name}</td>
                       <td className="mono accent">{intToIp(a.start)}/{a.prefix}</td>
-                      <td className="mono">{intToIp(a.start + (platform === 'generic' ? 1 : 4))} – {intToIp(a.start + size(a.prefix) - 2)}</td>
-                      <td>{(size(a.prefix) - PLATFORM[platform].reserved).toLocaleString()}</td>
+                      <td className="mono">{intToIp(firstUsable(a, p.platform))} – {intToIp(lastUsable(a))}</td>
+                      <td>{usable(a, p.platform).toLocaleString()}</td>
                       <td className="muted">{a.hosts}</td>
                     </tr>
                   ),
@@ -160,12 +96,52 @@ export default function CidrPlanner() {
               </tbody>
             </table>
           </div>
-          <div className="tool-actions">
-            <button type="button" className="btn sm" onClick={() => copy('csv')}>{copied === 'csv' ? 'Copied ✓' : 'Copy CSV'}</button>
-            {platform !== 'generic' && <button type="button" className="btn sm ghost" onClick={() => copy('tf')}>{copied === 'tf' ? 'Copied ✓' : 'Copy Terraform'}</button>}
+          <div className="tool-cols">
+            <OutputBox tool={TOOL} label="CSV" value={toCsv(result.allocs, p.platform)} filename="subnet-plan.csv" mime="text/csv" minRows={3} />
+            {p.platform !== 'generic' && (
+              <OutputBox tool={TOOL} label={`Terraform (${p.platform === 'aws' ? 'aws' : 'azurerm'})`} value={toTerraform(result.allocs, p.platform)} filename="subnets.tf" minRows={3} />
+            )}
           </div>
         </>
       )}
-    </div>
+    </>
+  )
+}
+
+function Single({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const parsed = parseCidr(value, 0, 32)
+  const info = typeof parsed === 'string' ? null : subnetInfo(parsed)
+  const rows: [string, string][] = info
+    ? [
+        ['Network address', `${info.network}/${typeof parsed === 'object' ? parsed.prefix : ''}`],
+        ['Broadcast address', info.broadcast],
+        ['Usable host range', `${info.first} – ${info.last}`],
+        ['Usable hosts', info.usableHosts.toLocaleString()],
+        ['Total addresses', info.total.toLocaleString()],
+        ['Subnet mask', info.mask],
+        ['Wildcard mask (ACLs)', info.wildcard],
+        ['Mask in binary', info.maskBinary],
+        ['Usable in Azure', info.azureUsable == null ? 'n/a (Azure subnets are /29 or larger)' : info.azureUsable.toLocaleString()],
+        ['Usable in AWS', info.awsUsable == null ? 'n/a (AWS subnets are /16 to /28)' : info.awsUsable.toLocaleString()],
+        ['Address type', info.kind],
+      ]
+    : []
+  return (
+    <>
+      <Field label="IP address with prefix" error={value && typeof parsed === 'string' ? parsed : null} hint="Any address in the network works, e.g. 192.168.10.77/26">
+        {(id) => <input id={id} value={value} onChange={(e) => onChange(e.target.value)} spellCheck={false} className="mono" placeholder="192.168.1.0/24" aria-invalid={Boolean(value) && typeof parsed === 'string'} />}
+      </Field>
+      {info && (
+        <>
+          {info.hostBitsSet && <div className="alert">That’s a host address inside the network. The network itself is <b className="mono">{info.network}/{typeof parsed === 'object' && parsed.prefix}</b>.</div>}
+          <div className="tool-cols">
+            <dl className="kv" aria-live="polite">
+              {rows.map(([k, v]) => <Fragment key={k}><dt>{k}</dt><dd>{v}</dd></Fragment>)}
+            </dl>
+            <OutputBox tool={TOOL} label="Summary" value={rows.map(([k, v]) => `${k.padEnd(22)} ${v}`).join('\n')} filename="subnet.txt" minRows={11} />
+          </div>
+        </>
+      )}
+    </>
   )
 }

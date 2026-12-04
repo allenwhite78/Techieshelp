@@ -5,14 +5,14 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
    CREATE TYPE "public"."enum_articles_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__articles_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum_apps_app_type" AS ENUM('internal', 'embed', 'external');
-  CREATE TYPE "public"."enum_apps_component" AS ENUM('cidr-planner', 'placeholder');
+  CREATE TYPE "public"."enum_apps_component" AS ENUM('cidr-planner', 'log-sanitizer', 'cron-generator', 'config-formatter', 'copy-command-builder', 'sla-calculator', 'placeholder');
   CREATE TYPE "public"."enum_apps_release_status" AS ENUM('live', 'beta', 'coming-soon', 'planned');
   CREATE TYPE "public"."enum_apps_wave" AS ENUM('1', '2', '3', '4');
   CREATE TYPE "public"."enum_apps_processing" AS ENUM('browser', 'ai');
   CREATE TYPE "public"."enum_apps_accent" AS ENUM('cyan', 'violet', 'lime', 'amber', 'rose', 'blue');
   CREATE TYPE "public"."enum_apps_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__apps_v_version_app_type" AS ENUM('internal', 'embed', 'external');
-  CREATE TYPE "public"."enum__apps_v_version_component" AS ENUM('cidr-planner', 'placeholder');
+  CREATE TYPE "public"."enum__apps_v_version_component" AS ENUM('cidr-planner', 'log-sanitizer', 'cron-generator', 'config-formatter', 'copy-command-builder', 'sla-calculator', 'placeholder');
   CREATE TYPE "public"."enum__apps_v_version_wave" AS ENUM('1', '2', '3', '4');
   CREATE TYPE "public"."enum__apps_v_version_processing" AS ENUM('browser', 'ai');
   CREATE TYPE "public"."enum__apps_v_version_accent" AS ENUM('cyan', 'violet', 'lime', 'amber', 'rose', 'blue');
