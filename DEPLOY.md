@@ -6,6 +6,8 @@ A step-by-step guide to running techieshelp.com on the same DigitalOcean droplet
 
 Allow about an hour. Each step says what you should see before you move on.
 
+**Nothing is built on the droplet.** GitHub Actions builds the image every time `main` changes (`.github/workflows/docker-image.yml`), and the server just downloads it. Building needs about 4 GB of memory, and the droplet has 1 GB shared with SAFC Stats. At runtime Techies Help uses about 270 MB, plus about 40 MB for its database. Both are capped (384 MB and 160 MB) so they can never squeeze SAFC Stats.
+
 ---
 
 ## Golden rules (read once)
@@ -14,6 +16,7 @@ Allow about an hour. Each step says what you should see before you move on.
 - Never run `docker system prune -a`, `docker volume prune` or anything with `--volumes` / `-v`. These can delete SAFC Stats data. `docker image prune -f` is safe.
 - Before you reload the proxy, always **validate** its config first (step 8). A typo in a shared Caddyfile is the one way this could take SAFC Stats offline.
 - Don't change the firewall. Techies Help needs no new open ports.
+- Don't build images on the droplet. GitHub builds them; the server only pulls.
 
 ---
 
@@ -35,7 +38,15 @@ The work is in four stacked pull requests. On GitHub, merge them **in order**: #
 1. Open the PR, click **Merge pull request**, then **Confirm**.
 2. Click **Delete branch**. GitHub then points the next PR at `main` automatically.
 
-✅ When you're done, `main` contains everything and there are no open PRs.
+Merging into `main` starts the **Build image** workflow. Watch it on the repo's **Actions** tab; it takes about 6–8 minutes the first time.
+
+When it's green, make the image downloadable:
+1. Go to your GitHub profile → **Packages** → **techieshelp** → **Package settings**.
+2. Under **Danger Zone**, click **Change visibility** and choose **Public**.
+
+The image contains only the site's code, no secrets: those live in `.env` on the server. If you'd rather keep it private, see *Private image* in step 7.
+
+✅ `main` has everything, the Actions run is green, and the **techieshelp** package exists.
 
 ---
 
@@ -71,20 +82,9 @@ docker ps --format '{{.Names}} {{.Image}}' | grep -Ei 'caddy|traefik|nginx'
 
 ---
 
-## Step 3: Add swap if memory is tight
+## Step 3: Swap and memory (already done on your droplet)
 
-Building the site needs up to about 4 GB of memory for a few minutes. If `free -h` shows less than 4 GB in total and the **Swap** line is `0B`, add a 4 GB swap file so the build can't starve SAFC Stats:
-
-```bash
-sudo fallocate -l 4G /swapfile
-sudo chmod 600 /swapfile
-sudo mkswap /swapfile
-sudo swapon /swapfile
-echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
-free -h   # Swap should now show 4.0Gi
-```
-
-Skip this step if you already have swap or 8 GB or more of memory.
+Your droplet already has 4 GB of swap. Docker's live-restore and log limits are set up, and SAFC Stats runs with 1 API worker and a capped Next.js heap. Nothing more to do here. If `free -h` shows **available** under about 350 MB before you start, tell me first.
 
 ---
 
@@ -168,7 +168,7 @@ In `nano`, set `COMPOSE_FILE` to match your option from step 2. Once it's set, e
 For **B**, also set `CADDY_NETWORK` to Caddy's network. Find it with:
 
 ```bash
-docker inspect <caddy-container> --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}'
+docker inspect safc-caddy-1 --format '{{range $k,$v := .NetworkSettings.Networks}}{{$k}} {{end}}'   # probably safc_default
 ```
 
 For **C**, copy three values from the SAFC Stats container's Traefik labels into `TRAEFIK_NETWORK`, `TRAEFIK_ENTRYPOINT` and `TRAEFIK_CERTRESOLVER`. Show the labels with:
@@ -184,19 +184,28 @@ To save and exit nano, press Ctrl+O, Enter, then Ctrl+X.
 
 ---
 
-## Step 7: Build and start Techies Help
+## Step 7: Download and start Techies Help
 
 ```bash
 cd /opt/techieshelp
-nice -n 10 docker compose build      # 5–10 minutes; "nice" keeps SAFC Stats responsive
+docker compose pull techieshelp techieshelp-db   # downloads the image GitHub built (~200 MB)
 docker compose up -d
 docker compose ps                    # techieshelp and techieshelp-db should be "running"/"healthy"
 curl -sI http://127.0.0.1:3100 | head -1
+free -h                              # "available" should still be 100 MB or more
 ```
 
 ✅ The `curl` prints `HTTP/1.1 200 OK`. The first start creates the database tables automatically, so give it about 30 seconds.
 
 If something looks wrong, check the logs: `docker compose logs -f techieshelp` (press Ctrl+C to stop watching).
+
+**Private image?** If you kept the package private, log in once before pulling. Create a GitHub *classic* personal access token with only the `read:packages` scope, then:
+
+```bash
+echo <token> | docker login ghcr.io -u allenwhite78 --password-stdin
+```
+
+**Never run `docker compose build` on this droplet.** It would use all the memory and slow SAFC Stats for a long time.
 
 ---
 
@@ -211,15 +220,15 @@ sudo caddy validate --config /etc/caddy/Caddyfile                       # must s
 sudo systemctl reload caddy
 ```
 
-### B: Caddy in Docker
+### B: Caddy in Docker (your setup: `safc-caddy-1`, part of the SAFC Stats project)
 
-1. Find the Caddyfile on the host. It's the file mounted to `/etc/caddy/Caddyfile`, which you can see with `docker inspect <caddy-container> --format '{{json .Mounts}}'`.
+1. Find the Caddyfile on the host. It's the file mounted to `/etc/caddy/Caddyfile`, probably somewhere in `/opt/safc`. Check with `docker inspect safc-caddy-1 --format '{{json .Mounts}}'`.
 2. Back it up. Then append the snippet, **changing** `reverse_proxy 127.0.0.1:3100` to `reverse_proxy techieshelp:3000`.
-3. Validate and reload:
+3. Validate and reload. Caddy reloads in place, so SAFC Stats keeps running. Don't restart the container, and don't run `docker compose` in `/opt/safc` for this:
 
 ```bash
-docker exec <caddy-container> caddy validate --config /etc/caddy/Caddyfile
-docker exec <caddy-container> caddy reload --config /etc/caddy/Caddyfile
+docker exec safc-caddy-1 caddy validate --config /etc/caddy/Caddyfile
+docker exec safc-caddy-1 caddy reload --config /etc/caddy/Caddyfile
 ```
 
 ### C: Traefik
@@ -250,7 +259,9 @@ Open https://techieshelp.com in a browser. The first HTTPS certificate can take 
 
 ```bash
 cd /opt/techieshelp
-nice -n 10 docker compose --profile seed run --rm techieshelp-seed
+docker compose --profile seed pull techieshelp-seed   # larger image (~1 GB), only needed once
+docker compose --profile seed run --rm techieshelp-seed
+docker image rm ghcr.io/allenwhite78/techieshelp:seed   # free the disk space again
 ```
 
 3. In the admin, edit **Authors** with your real name, photo and LinkedIn. Then review both articles.
@@ -279,16 +290,16 @@ This keeps 14 days of database and upload backups. It runs at 03:15, so it doesn
 
 ## Updating the site later
 
-When new work is merged to `main`:
+Merge to `main`, wait for the green tick on the **Actions** tab, then on the server:
 
 ```bash
 cd /opt/techieshelp
-git pull
-nice -n 10 docker compose build && docker compose up -d
-docker image prune -f        # removes only unused old image layers; safe for SAFC Stats
+git pull                       # picks up compose/config changes
+docker compose pull techieshelp && docker compose up -d
+docker image prune -f          # removes the previous image; safe for SAFC Stats
 ```
 
-Database changes apply automatically on start.
+Database changes apply automatically on start. To roll back, set `TH_TAG=<previous commit sha>` in `.env` and run `docker compose up -d`. Every build is also tagged with its commit.
 
 ---
 
@@ -296,10 +307,11 @@ Database changes apply automatically on start.
 
 | Symptom | Fix |
 |---|---|
-| Build stops with `exit code 137` or "Killed" | Out of memory: do step 3 (swap) and build again |
+| `docker compose pull` says *denied* or *unauthorized* | The package is private: make it public (step 1) or log in (step 7) |
+| `techieshelp` keeps restarting with exit code 137 | It hit its 384 MB cap: tell me, or raise `mem_limit` in `docker-compose.yml` if `free -h` has room |
 | `502 Bad Gateway` | The app isn't up yet. Run `docker compose ps` and `docker compose logs techieshelp` |
 | Browser certificate error | DNS isn't pointing at the droplet yet, or Cloudflare proxying is on. See step 4 |
 | `port is already allocated` | Change `127.0.0.1:3100` in `docker-compose.yml` and in the Caddy snippet to another free port, such as 3110 |
-| Admin page is blank | Hard refresh. Check `NEXT_PUBLIC_SERVER_URL=https://techieshelp.com` in `.env`, then rebuild |
+| Admin page is blank | Hard refresh. The site address is baked in at build time (GitHub repo variable `NEXT_PUBLIC_SERVER_URL`, default `https://techieshelp.com`) |
 
 **To remove Techies Help completely**, take the `techieshelp.com` blocks out of the Caddyfile, validate it and reload. Then run `cd /opt/techieshelp && docker compose down`. Without `-v` this keeps its data; add `-v` only if you really want its database gone. SAFC Stats is unaffected either way.

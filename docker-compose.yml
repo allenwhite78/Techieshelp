@@ -1,21 +1,25 @@
 # Techies Help — runs alongside SAFC Stats on the same droplet, with its OWN
 # Postgres container and volumes so it can't affect SAFC Stats.
 #
-# Step-by-step: DEPLOY.md. Set COMPOSE_FILE in .env (Caddy host / Caddy Docker / Traefik),
-# then always just: docker compose build && docker compose up -d   (from this folder)
+# Step-by-step: DEPLOY.md. Set COMPOSE_FILE in .env (Caddy host / Caddy Docker / Traefik).
+# The image is built by GitHub Actions; on the server just:  docker compose pull && docker compose up -d
+# (`docker compose build` still works for local development.)
 name: techieshelp # fixed project name: containers, network and volumes are all prefixed techieshelp_
 
 services:
   techieshelp:
+    image: ${TH_IMAGE:-ghcr.io/allenwhite78/techieshelp}:${TH_TAG:-latest}
     build:
       context: .
       args:
         NEXT_PUBLIC_SERVER_URL: ${NEXT_PUBLIC_SERVER_URL:-https://techieshelp.com}
     container_name: techieshelp
+    mem_limit: 384m # small droplet shared with SAFC Stats (uses ~270 MB)
     restart: unless-stopped
     env_file: .env
     environment:
       NODE_ENV: production
+      NODE_OPTIONS: --max-old-space-size=192
       DATABASE_URL: postgres://techieshelp:${POSTGRES_PASSWORD}@techieshelp-db:5432/techieshelp
     depends_on:
       techieshelp-db:
@@ -28,6 +32,7 @@ services:
   # One-off starter content:  docker compose --profile seed run --rm techieshelp-seed
   techieshelp-seed:
     profiles: [seed]
+    image: ${TH_IMAGE:-ghcr.io/allenwhite78/techieshelp}:seed
     build: { context: ., target: builder }
     env_file: .env
     environment:
@@ -42,6 +47,9 @@ services:
     image: postgres:16-alpine
     container_name: techieshelp-db
     restart: unless-stopped
+    mem_limit: 160m
+    # Small-server settings: the site makes few, simple queries
+    command: postgres -c shared_buffers=32MB -c max_connections=20 -c work_mem=2MB -c maintenance_work_mem=16MB -c effective_cache_size=128MB
     environment:
       POSTGRES_USER: techieshelp
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}

@@ -62,9 +62,11 @@ Follow **[DEPLOY.md](DEPLOY.md)**: a step-by-step guide covering the snapshot, D
 
 ### Updating
 
+GitHub Actions builds the image on every push to `main` (`ghcr.io/allenwhite78/techieshelp`). On the server:
+
 ```bash
 cd /opt/techieshelp && git pull
-nice -n 10 docker compose build && docker compose up -d   # COMPOSE_FILE in .env picks Caddy/Traefik files
+docker compose pull techieshelp && docker compose up -d   # COMPOSE_FILE in .env picks Caddy/Traefik files
 docker image prune -f
 ```
 
