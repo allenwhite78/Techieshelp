@@ -33,11 +33,7 @@ const author = await upsert('authors', 'slug', 'author', {
   name: process.env.SEED_AUTHOR_NAME || 'Your Name',
   slug: 'author',
   role: 'Lead Solutions Architect',
-  shortBio:
-    'Solutions architect with a background as an IT engineer and consultant on Microsoft, VMware and cloud platforms. Builds the tools on Techies Help and writes about what’s changing in tech.',
-  bio:
-    'I came up through hands-on engineering and consultancy: Exchange, Active Directory, VMware, Windows Server and the networks underneath them. Today I lead solution architecture for a large enterprise data platform on AWS.\n\nTechies Help is where I build the tools I wish I’d had, and write plainly about what’s changing in tech and what it means for the people running it.',
-  expertise: ['Solution architecture', 'AWS', 'Azure', 'Microsoft 365', 'VMware', 'Data integration'],
+  // Bio and expertise are left empty on purpose: fill them in the admin when you're ready.
 })
 
 // --- Categories, tags and every roadmap tool (see ./roadmap.ts) ---
