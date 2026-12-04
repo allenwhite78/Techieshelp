@@ -224,7 +224,8 @@ sudo systemctl reload caddy
 
 1. Find the Caddyfile on the host. It's the file mounted to `/etc/caddy/Caddyfile`, probably somewhere in `/opt/safc`. Check with `docker inspect safc-caddy-1 --format '{{json .Mounts}}'`.
 2. Back it up. Then append the snippet, **changing** `reverse_proxy 127.0.0.1:3100` to `reverse_proxy techieshelp:3000`.
-3. Validate and reload. Caddy reloads in place, so SAFC Stats keeps running. Don't restart the container, and don't run `docker compose` in `/opt/safc` for this:
+3. **If you edited the Caddyfile with `sed -i` or an editor that saves a new copy, run `docker restart safc-caddy-1` instead of reload.** Caddy mounts the single file, so it keeps seeing the old copy until it restarts (a 2-second blip for the other sites). Check with `docker exec safc-caddy-1 grep -c techieshelp /etc/caddy/Caddyfile`.
+4. Validate and reload. Caddy reloads in place, so SAFC Stats keeps running. Don't restart the container, and don't run `docker compose` in `/opt/safc` for this:
 
 ```bash
 docker exec safc-caddy-1 caddy validate --config /etc/caddy/Caddyfile
