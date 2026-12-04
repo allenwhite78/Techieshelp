@@ -403,6 +403,10 @@ export interface App {
         | 'llm-cost'
         | 'powershell-builder'
         | 'windows-errors'
+        | 'ca-planner'
+        | 'adr-generator'
+        | 'ha-dr-planner'
+        | 'well-architected'
         | 'placeholder'
       )
     | null;
@@ -1208,7 +1212,7 @@ export interface SiteSetting {
 export interface Integration {
   id: number;
   /**
-   * From Google Analytics → Admin → Data streams.
+   * From Google Analytics → Admin → Data streams. The Google tag is added to every page automatically (Consent Mode v2: no cookies until visitors accept). Don’t paste the tag code anywhere else.
    */
   ga4MeasurementId?: string | null;
   /**

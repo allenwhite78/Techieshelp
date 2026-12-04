@@ -1,7 +1,7 @@
 {
   "name": "techieshelp",
   "version": "1.0.0",
-  "description": "Techies Help — practical tools and insight for people who run technology",
+  "description": "Techies Help \u2014 practical tools and insight for people who run technology",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -14,7 +14,8 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts",
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "roadmap": "tsx scripts/roadmap-md.ts",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:tools": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-tools.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

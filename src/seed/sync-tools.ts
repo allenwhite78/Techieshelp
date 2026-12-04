@@ -1,0 +1,84 @@
+/**
+ * Bring the live site's tools in line with src/seed/roadmap.ts and tool-content.ts
+ * after a release. Safe to run any time:
+ *   - creates any new categories, tags and tools
+ *   - updates each tool's status, wave, processing, component and ordering
+ *   - fills features / how-to / FAQs only where they are empty (admin edits win),
+ *     unless SYNC_FORCE_CONTENT=1
+ *   - never touches names, taglines, summaries, body text, SEO or sponsorship you edited in the admin
+ *
+ * On the server:  docker compose --profile seed run --rm techieshelp-seed npm run sync:tools
+ */
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { CATEGORIES, TAGS, TOOLS } from './roadmap'
+import { TOOL_CONTENT } from './tool-content'
+
+const payload = await getPayload({ config })
+const log = (m: string) => payload.logger.info(`[sync] ${m}`)
+const force = process.env.SYNC_FORCE_CONTENT === '1'
+type Doc = { id: number; [k: string]: unknown }
+
+async function findBy(collection: 'categories' | 'tags' | 'apps', field: string, value: string): Promise<Doc | undefined> {
+  const r = await payload.find({ collection, where: { [field]: { equals: value } }, limit: 1, depth: 0, draft: true } as never)
+  return r.docs[0] as unknown as Doc | undefined
+}
+
+const cats: Record<string, number> = {}
+for (const [i, c] of CATEGORIES.entries()) {
+  const found = await findBy('categories', 'slug', c.slug)
+  cats[c.slug] = found?.id ?? ((await payload.create({ collection: 'categories', data: { ...c, order: (i + 1) * 10 } as never })) as unknown as Doc).id
+  if (!found) log(`created category ${c.slug}`)
+}
+const tags: Record<string, number> = {}
+for (const [slug, name, description] of TAGS) {
+  const found = await findBy('tags', 'slug', slug)
+  tags[slug] = found?.id ?? ((await payload.create({ collection: 'tags', data: { slug, name, description } as never })) as unknown as Doc).id
+  if (!found) log(`created tag ${slug}`)
+}
+
+let created = 0, updated = 0
+for (const [i, t] of TOOLS.entries()) {
+  const content = TOOL_CONTENT[t.slug]
+  const managed = {
+    status: t.status,
+    wave: t.wave,
+    processing: t.processing ?? 'browser',
+    component: content?.component ?? 'placeholder',
+    featured: t.status !== 'planned',
+    order: (t.status === 'live' ? 0 : t.status === 'coming-soon' ? 100 : 500) + Number(t.wave) * 10 + i,
+  }
+  const existing = await findBy('apps', 'slug', t.slug)
+  if (!existing) {
+    await payload.create({
+      collection: 'apps',
+      data: {
+        name: t.name, slug: t.slug, tagline: t.tagline, summary: t.summary, icon: t.icon,
+        accent: CATEGORIES.find((c) => c.slug === t.categories[0])?.accent ?? 'cyan',
+        appType: 'internal',
+        categories: t.categories.map((c) => cats[c]),
+        tags: t.tags.map((g) => tags[g]).filter(Boolean),
+        linkKeywords: t.linkKeywords ?? [],
+        audience: t.audience,
+        ...managed,
+        ...(content ? { features: content.features, howTo: content.howTo, faqs: content.faqs } : {}),
+        _status: 'published',
+      } as never,
+    })
+    created++
+    log(`created ${t.slug} (${t.status})`)
+    continue
+  }
+  const empty = (k: string) => !Array.isArray(existing[k]) || (existing[k] as unknown[]).length === 0
+  const fill = content
+    ? Object.fromEntries((['features', 'howTo', 'faqs'] as const).filter((k) => force || empty(k)).map((k) => [k, content[k]]))
+    : {}
+  const changed = Object.entries(managed).some(([k, v]) => existing[k] !== v) || Object.keys(fill).length > 0
+  if (!changed) continue
+  await payload.update({ collection: 'apps', id: existing.id, data: { ...managed, ...fill, _status: 'published' } as never })
+  updated++
+  log(`updated ${t.slug}: ${existing.status} → ${t.status}${Object.keys(fill).length ? ` (+${Object.keys(fill).join(', ')})` : ''}`)
+}
+
+log(`done ✓ ${created} created, ${updated} updated, ${TOOLS.length - created - updated} unchanged`)
+process.exit(0)
