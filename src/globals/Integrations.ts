@@ -20,7 +20,7 @@ export const Integrations: GlobalConfig = {
               name: 'ga4MeasurementId',
               label: 'GA4 Measurement ID',
               type: 'text',
-              admin: { placeholder: 'G-XXXXXXXXXX', description: 'From Google Analytics → Admin → Data streams.' },
+              admin: { placeholder: 'G-XXXXXXXXXX', description: 'From Google Analytics → Admin → Data streams. The Google tag is added to every page automatically (Consent Mode v2: no cookies until visitors accept). Don’t paste the tag code anywhere else.' },
               validate: (v: unknown) => !v || /^G-[A-Z0-9]+$/.test(String(v)) || 'Should look like G-XXXXXXXXXX',
             },
             {

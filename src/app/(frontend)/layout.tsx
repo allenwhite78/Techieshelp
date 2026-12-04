@@ -14,6 +14,7 @@ import { getApps, getIntegrations, getSettings } from '@/lib/data'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { siteLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
+import { gtagInlineScript, validGa4Id } from '@/lib/gtag'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,11 +42,19 @@ export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark li
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [settings, integ, topics, tools] = await Promise.all([getSettings(), getIntegrations(), getTopicsWithCounts(), getApps()])
+  const ga4 = validGa4Id(integ.ga4MeasurementId)
   return (
     <html lang="en-GB" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        {ga4 && (
+          <>
+            {/* Google tag (gtag.js) on every page, Consent Mode v2: no cookies until the visitor allows them */}
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} />
+            <script dangerouslySetInnerHTML={{ __html: gtagInlineScript(ga4, integ.consentMode) }} />
+          </>
+        )}
       </head>
       <body>
         <JsonLd data={siteLd(settings.siteName, settings.description ?? '')} />
