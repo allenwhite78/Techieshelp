@@ -484,4 +484,478 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is a high score the same as being compliant?', answer: 'No. Each framework also requires documentation, scoping, evidence and, for certification, an audit. Use the score to find gaps and plan work, then confirm with the standard or an auditor.' },
     ],
   },
+  'jwt-decoder': {
+    component: 'jwt-decoder',
+    features: [
+      { title: 'Offline decoding', description: 'Header and payload decoded in your browser. The token never leaves the page or goes in a link.' },
+      { title: 'Claims explained', description: 'Plain-English meanings for standard and Entra ID claims such as scp, roles, tid, oid and amr.' },
+      { title: 'Live expiry', description: 'Shows whether the token is valid, expired or not yet valid, with a ticking countdown and its lifetime.' },
+      { title: 'Risk checks', description: 'Flags alg "none", missing expiry or audience, and unusually long lifetimes.' },
+    ],
+    howTo: [
+      { step: 'Paste the token', detail: 'With or without the “Bearer ” prefix.' },
+      { step: 'Check expiry and the algorithm', detail: '' },
+      { step: 'Read the claims table', detail: 'Times are shown in your local time.' },
+      { step: 'Copy the decoded header or payload as JSON', detail: '' },
+    ],
+    faqs: [
+      { question: 'Is it safe to paste a JWT here?', answer: 'The token is decoded with JavaScript in your browser and never sent, stored or added to the link. Still treat live tokens like passwords: anyone who has one can use it until it expires.' },
+      { question: 'Does this verify the signature?', answer: 'No. It decodes the token so you can read it. Verifying needs the issuer’s public key (from its JWKS endpoint) or the shared secret, and should happen in your API.' },
+      { question: 'Why can I read the payload without a key?', answer: 'JWTs are signed, not encrypted. The payload is only Base64url-encoded, so anyone can read it. Signing stops it being changed. Never put secrets in a JWT.' },
+      { question: 'What is the difference between scp and roles?', answer: 'In Microsoft Entra ID, scp lists delegated permissions an app has on behalf of a signed-in user, while roles lists app roles or application permissions granted directly to the user or app.' },
+    ],
+  },
+  'regex-tester': {
+    component: 'regex-tester',
+    features: [
+      { title: '16 IT patterns', description: 'IPv4, CIDR, IPv6, MAC, GUID, UPN, FQDN, ISO and syslog timestamps, SIDs, paths, hashes, ARNs and Azure resource IDs.' },
+      { title: 'Live highlighting', description: 'Matches highlighted as you type, with capture and named groups in a table.' },
+      { title: 'Explained', description: 'A plain-English breakdown of each part of the pattern, plus a warning for patterns prone to catastrophic backtracking.' },
+      { title: 'Can’t hang', description: 'Runs in a background worker that’s stopped after 1.5 seconds, and your test text never goes in the share link.' },
+    ],
+    howTo: [
+      { step: 'Pick a pattern from the library, or write your own', detail: '' },
+      { step: 'Set flags', detail: 'g for every match, i to ignore case, m for line-by-line ^ and $.' },
+      { step: 'Paste some real log lines', detail: '' },
+      { step: 'Check the highlighted matches and groups, then share the pattern', detail: '' },
+    ],
+    faqs: [
+      { question: 'Which regex flavour does this use?', answer: 'JavaScript (ECMAScript). Character classes, groups, quantifiers and look-ahead work the same in PCRE, .NET, Python and most tools, but features such as possessive quantifiers, some look-behinds and inline flags vary.' },
+      { question: 'What is catastrophic backtracking?', answer: 'Patterns with nested repetition, like (a+)+, can try an exponential number of combinations on text that almost matches, freezing the program. Make repeated parts mutually exclusive or use atomic groups where your language supports them.' },
+      { question: 'How do I match a whole line?', answer: 'Use ^ and $ with the m (multi-line) flag, for example ^.*ERROR.*$ to match every line containing ERROR.' },
+    ],
+  },
+  'hash-encoding-suite': {
+    component: 'hash-suite',
+    features: [
+      { title: 'Verify downloads', description: 'Drop a file, paste the publisher’s checksum and get a clear match or mismatch. The algorithm is detected from the checksum’s length.' },
+      { title: 'Five algorithms', description: 'SHA-256, SHA-512, SHA-384, SHA-1 and MD5, computed locally with Web Crypto.' },
+      { title: 'Encoders', description: 'Base64, Base64url, URL, hex and HTML entities, both ways, UTF-8 safe.' },
+      { title: 'Never uploaded', description: 'Files are read in your browser; nothing leaves your machine.' },
+    ],
+    howTo: [
+      { step: 'Choose Check a file, Hash text or Encode / decode', detail: '' },
+      { step: 'Drop the file or type the text', detail: '' },
+      { step: 'Paste the expected checksum to compare', detail: 'The whole line from a SHA256SUMS file works too.' },
+      { step: 'Copy the result', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I check a file hash on Windows or Linux?', answer: 'On Windows: certutil -hashfile file.iso SHA256 or Get-FileHash file.iso in PowerShell. On Linux: sha256sum file.iso. On macOS: shasum -a 256 file.iso.' },
+      { question: 'Is MD5 still safe?', answer: 'For spotting accidental corruption, yes. For security, no: attackers can create different files with the same MD5 or SHA-1 hash. Use SHA-256 or stronger, and prefer signed downloads.' },
+      { question: 'Is Base64 encryption?', answer: 'No. Base64 just turns bytes into text so they can travel through systems that only handle text. Anyone can decode it.' },
+    ],
+  },
+  'timestamp-converter': {
+    component: 'timestamp-converter',
+    features: [
+      { title: 'Reads anything', description: 'Unix seconds, milliseconds, microseconds or nanoseconds, ISO 8601, Windows FILETIME and AD timestamps, .NET ticks, Excel, Apache, syslog and M/D/YYYY.' },
+      { title: 'Shows the alternatives', description: 'When a number could be more than one format, every plausible reading is offered.' },
+      { title: 'Any time zone', description: 'See the same moment in UTC and your chosen zones, with offsets and daylight saving applied.' },
+      { title: 'Converts back', description: 'Every format, ready to copy, including FILETIME for LDAP filters.' },
+    ],
+    howTo: [
+      { step: 'Paste a timestamp from a log or attribute', detail: 'Or press Now.' },
+      { step: 'Pick the right reading if there’s more than one', detail: '' },
+      { step: 'Add the time zones you work across', detail: '' },
+      { step: 'Copy the format you need', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I convert lastLogonTimestamp or pwdLastSet?', answer: 'They’re Windows FILETIME values: the number of 100-nanosecond intervals since 1 January 1601 UTC. Paste the 18-digit number here, or in PowerShell use [datetime]::FromFileTimeUtc(value).' },
+      { question: 'Is a Unix timestamp in seconds or milliseconds?', answer: 'Ten digits (e.g. 1796381769) is seconds, used by most Unix tools and APIs. Thirteen digits is milliseconds, used by JavaScript, Java and many logging systems.' },
+      { question: 'Why are my log times an hour out?', answer: 'Usually one system logs in UTC and another in local time with daylight saving. Syslog lines often have no time zone at all, so check each source’s setting and convert everything to UTC before comparing.' },
+    ],
+  },
+  'password-key-generator': {
+    component: 'password-generator',
+    features: [
+      { title: 'Four generators', description: 'Passwords, memorable passphrases, prefixed API keys and secrets, and UUIDs (v4 random or v7 time-ordered).' },
+      { title: 'Properly random', description: 'Web Crypto with rejection sampling, so every character and word is equally likely.' },
+      { title: 'Honest strength', description: 'Entropy in bits, calculated from the actual character set or word list.' },
+      { title: 'Never sent', description: 'Generated in your browser; only the options go in a share link.' },
+    ],
+    howTo: [
+      { step: 'Choose what to generate', detail: '' },
+      { step: 'Set the length, character types or number of words', detail: '' },
+      { step: 'Check the strength', detail: '70 bits or more is strong.' },
+      { step: 'Copy one, or generate again', detail: '' },
+    ],
+    faqs: [
+      { question: 'How long should a password be?', answer: 'For accounts protected by rate limiting and MFA, 14 or more random characters is plenty. For anything that could be attacked offline, such as encryption keys or password-manager master passwords, aim for 80 bits or more: about 14 random characters with symbols, or 7 random words.' },
+      { question: 'Are passphrases as strong as random passwords?', answer: 'Yes, if the words are chosen randomly. Each word from this list adds about 9 bits, so 7 words gives about 64 bits and 9 words about 83, and they’re much easier to type.' },
+      { question: 'UUID v4 or v7?', answer: 'v4 is fully random. v7 starts with a timestamp, so new IDs sort in order, which keeps database indexes efficient. Use v4 if the creation time shouldn’t be visible.' },
+    ],
+  },
+  'chmod-calculator': {
+    component: 'chmod-calculator',
+    features: [
+      { title: 'Both directions', description: 'Tick boxes, type 755, or paste -rwxr-xr-x from ls -l. Every form updates together.' },
+      { title: 'Special bits', description: 'setuid, setgid and sticky, shown the way ls shows them (s, S, t, T), with warnings.' },
+      { title: 'Ready commands', description: 'chmod in numeric and symbolic form, plus find commands for directories and files.' },
+      { title: 'umask', description: 'See the default permissions new files and folders get.' },
+    ],
+    howTo: [
+      { step: 'Tick permissions, pick a preset or paste a mode', detail: '' },
+      { step: 'Read the plain-English summary and any warnings', detail: '' },
+      { step: 'Enter the path and copy the command', detail: '' },
+      { step: 'Check your umask at the bottom', detail: '' },
+    ],
+    faqs: [
+      { question: 'What does chmod 755 mean?', answer: 'The owner can read, write and execute (7 = 4+2+1); the group and everyone else can read and execute (5 = 4+1). It’s typical for scripts and directories.' },
+      { question: 'What permissions should an SSH private key have?', answer: '600 (read and write for the owner only), with the ~/.ssh directory at 700. SSH refuses keys that other users can read.' },
+      { question: 'What does a capital S mean in ls -l?', answer: 'The setuid or setgid bit is set but execute isn’t, which is usually a mistake. A lower-case s means both are set.' },
+    ],
+  },
+  'port-lookup': {
+    component: 'port-lookup',
+    features: [
+      { title: 'Instant search', description: 'Look up by port number, range (1-1024) or keyword (ldap, database, vpn).' },
+      { title: 'Security at a glance', description: 'Each port is marked encrypted, cleartext or optional TLS, with notes on what never to expose.' },
+      { title: 'Enterprise focus', description: 'AD, Exchange, SQL, VMware, Hyper-V, Kubernetes, Docker and VPN ports, not just the basics.' },
+      { title: 'Port ranges explained', description: 'Shows whether a number is well-known, registered or ephemeral.' },
+    ],
+    howTo: [
+      { step: 'Type a port number, a range or a service name', detail: '' },
+      { step: 'Check the protocol and whether it’s encrypted', detail: '' },
+      { step: 'Read the notes before opening it on a firewall', detail: '' },
+    ],
+    faqs: [
+      { question: 'Which ports does Active Directory need?', answer: 'DNS 53, Kerberos 88 and 464, NTP 123, RPC 135 plus dynamic 49152–65535, LDAP 389 (and LDAPS 636), SMB 445, and Global Catalog 3268/3269. AD Web Services uses 9389.' },
+      { question: 'What is the difference between TCP and UDP?', answer: 'TCP sets up a connection and guarantees delivery and order, so it suits web, email and file transfer. UDP just sends packets with no guarantees, which suits DNS, VoIP, video and VPNs where speed matters more.' },
+      { question: 'How do I check whether a port is open?', answer: 'From Windows: Test-NetConnection server -Port 443. From Linux or macOS: nc -vz server 443. To see what is listening locally: ss -tulpn on Linux or netstat -ano on Windows.' },
+    ],
+  },
+  'ipv6-planner': {
+    component: 'ipv6-planner',
+    features: [
+      { title: 'Nibble-aligned', description: 'Site boundaries fall on whole hex digits, so the site number is readable in every address.' },
+      { title: 'Sites and VLANs', description: 'Splits a /48 or /56 into per-site prefixes and /64 networks, and tells you if it won’t fit.' },
+      { title: 'Address checker', description: 'Compresses and expands any address (RFC 5952) and tells you what type it is.' },
+      { title: 'CSV export', description: 'Download the plan for your IPAM or documentation.' },
+    ],
+    howTo: [
+      { step: 'Enter your allocation', detail: 'For example 2001:db8:abcd::/48.' },
+      { step: 'Enter the number of sites and VLANs per site', detail: '' },
+      { step: 'Review the site prefixes and download the CSV', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why should every LAN be a /64?', answer: 'IPv6 stateless address autoconfiguration (SLAAC) and several other features assume a 64-bit interface ID. Smaller subnets break them, and there’s no shortage of /64s.' },
+      { question: 'What does nibble-aligned mean?', answer: 'Making prefix boundaries fall on multiples of 4 bits, so each boundary is a whole hex digit. Site 3 of a /48 split into /52s then reads 2001:db8:abcd:3000::/52, which is much easier to work with.' },
+      { question: 'How much IPv6 space should an organisation get?', answer: 'Common practice is a /48 per site or organisation from a provider or RIR, which holds 65,536 /64 networks. Some ISPs give a /56 (256 networks) to small sites.' },
+    ],
+  },
+  'ldap-filter-builder': {
+    component: 'ldap-filter-builder',
+    features: [
+      { title: 'Point and click', description: 'Tick conditions such as disabled, stale, password never expires or nested group membership.' },
+      { title: 'Correct by construction', description: 'Bitwise userAccountControl rules, the in-chain rule for nested groups, FILETIME dates and RFC 4515 escaping.' },
+      { title: 'Three outputs', description: 'The raw LDAP filter, a Get-ADUser / Get-ADComputer command that exports CSV with readable dates, and ldapsearch.' },
+      { title: 'Audit presets', description: 'Stale accounts, Kerberoastable users, old operating systems, empty groups and more.' },
+    ],
+    howTo: [
+      { step: 'Pick a preset or an object type', detail: '' },
+      { step: 'Tick the conditions and fill in days, names or group DNs', detail: '' },
+      { step: 'Optionally limit to an OU', detail: '' },
+      { step: 'Copy the filter or PowerShell', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I find nested group members with LDAP?', answer: 'Use the LDAP_MATCHING_RULE_IN_CHAIN rule: (memberOf:1.2.840.113556.1.4.1941:=CN=Group,OU=…,DC=…). It walks every level of nesting.' },
+      { question: 'How do I find disabled accounts?', answer: 'Test bit 2 of userAccountControl with the bitwise AND rule: (userAccountControl:1.2.840.113556.1.4.803:=2). Put ! in front to find enabled accounts.' },
+      { question: 'Why isn’t lastLogonTimestamp exact?', answer: 'It only replicates when it changes by more than about 9–14 days, to reduce replication traffic. It’s right for finding stale accounts, but use lastLogon on each DC or sign-in logs for precise times.' },
+    ],
+  },
+  'systemd-unit-generator': {
+    component: 'systemd-generator',
+    features: [
+      { title: 'Services and timers', description: 'A long-running service, or a oneshot job with a matching timer as a modern cron replacement.' },
+      { title: 'Sensible defaults', description: 'Waits for the network, restarts on failure, runs as an unprivileged user.' },
+      { title: 'Sandboxing levels', description: 'Basic or strict hardening (ProtectSystem, NoNewPrivileges, PrivateTmp and more), explained.' },
+      { title: 'Install commands', description: 'Copy, reload, enable and check, plus how to test the schedule.' },
+    ],
+    howTo: [
+      { step: 'Choose a service or a scheduled job', detail: '' },
+      { step: 'Enter the command, user and environment', detail: '' },
+      { step: 'Pick restart and sandboxing options, or a schedule', detail: '' },
+      { step: 'Download the unit files and run the install commands', detail: '' },
+    ],
+    faqs: [
+      { question: 'Should I use a systemd timer or cron?', answer: 'Timers log to the journal, can catch up on runs missed while the machine was off (Persistent=true), add a random delay, and reuse the service’s sandboxing. Cron is simpler for one-liners.' },
+      { question: 'What does Restart=on-failure do?', answer: 'Restarts the service if it exits with an error, crashes or times out, but not if it exits cleanly or you stop it. It’s the right choice for most daemons.' },
+      { question: 'How do I check how well a service is sandboxed?', answer: 'Run systemd-analyze security name.service. It scores the exposure and lists every setting you could tighten.' },
+    ],
+  },
+  'raid-calculator': {
+    component: 'raid-calculator',
+    features: [
+      { title: 'Every common layout', description: 'RAID 0, 1, 5, 6, 10, 50 and 60, and ZFS RAID-Z1/2/3 and 3-way mirrors, side by side.' },
+      { title: 'TB and TiB', description: 'Usable capacity as sold and as your operating system will show it.' },
+      { title: 'Rebuild risk', description: 'The chance of an unrecoverable read error while rebuilding, from your drives’ rated error rate.' },
+      { title: 'Speed and tolerance', description: 'How many failures each layout survives, and rough read and write multiples.' },
+    ],
+    howTo: [
+      { step: 'Enter the number and size of drives', detail: '' },
+      { step: 'Set the drive error rate from the spec sheet', detail: '' },
+      { step: 'Compare usable space, failure tolerance and rebuild risk', detail: '' },
+    ],
+    faqs: [
+      { question: 'Is RAID 5 still safe?', answer: 'With large hard drives, it’s risky: rebuilding means reading every other drive in full, and a single unrecoverable read error during that time can lose the array. RAID 6, RAID 10 or RAID-Z2 are safer choices.' },
+      { question: 'Why does my 12 TB drive show as 10.9 TB?', answer: 'Drives are sold in decimal terabytes (10^12 bytes) but most operating systems show binary tebibytes (2^40 bytes). 12 TB is 10.9 TiB.' },
+      { question: 'Is RAID a backup?', answer: 'No. RAID keeps you running when a drive fails, but deletion, corruption, ransomware or losing the whole server affect every copy at once. You still need backups.' },
+    ],
+  },
+  'ups-runtime-estimator': {
+    component: 'ups-estimator',
+    features: [
+      { title: 'Load from your kit', description: 'List devices and quantities to get the total load.' },
+      { title: 'UPS sizing', description: 'Recommends a standard VA rating with headroom at your power factor.' },
+      { title: 'Realistic runtime', description: 'Accounts for inverter losses, usable capacity and faster drain at high load, with new and aged batteries.' },
+      { title: 'Overload warnings', description: 'Flags loads above 80% and 100% of the UPS rating.' },
+    ],
+    howTo: [
+      { step: 'List what’s plugged into the UPS', detail: 'Use measured draw where you can.' },
+      { step: 'Check the suggested UPS size', detail: '' },
+      { step: 'Enter your UPS rating and batteries', detail: '' },
+      { step: 'Read the runtime and plan your shutdown timing', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between VA and watts?', answer: 'VA (volt-amperes) is apparent power; watts is the real power your kit uses. A UPS has both ratings, and the ratio is its power factor (often 0.9). Size on watts, and don’t exceed either.' },
+      { question: 'Why does runtime drop so much at high load?', answer: 'Batteries deliver less of their energy when drained quickly (the Peukert effect), and the inverter wastes more. Halving the load usually more than doubles the runtime.' },
+      { question: 'How often should UPS batteries be replaced?', answer: 'Sealed lead-acid batteries typically last 3–5 years, less in warm rooms. Lithium-ion batteries in newer units last 8–10 years. Run the UPS self-test regularly.' },
+    ],
+  },
+  'cvss-calculator': {
+    component: 'cvss-calculator',
+    features: [
+      { title: 'Exact v3.1 scores', description: 'Base and temporal scores calculated to the FIRST specification, including its rounding rule.' },
+      { title: 'Plain-English metrics', description: 'Every option explained, so the score reflects the vulnerability rather than guesswork.' },
+      { title: 'Vector strings', description: 'Paste a vector to load it, or copy the one you build. Shareable links keep the vector.' },
+      { title: 'CVSS v4.0 vectors', description: 'Build a v4.0 vector with all base and threat metrics and score it on FIRST’s calculator in one click.' },
+    ],
+    howTo: [
+      { step: 'Choose CVSS v3.1 or v4.0', detail: '' },
+      { step: 'Pick a value for each metric, or paste a vector', detail: '' },
+      { step: 'Read the score and severity', detail: '' },
+      { step: 'Copy the vector into your ticket or report', detail: '' },
+    ],
+    faqs: [
+      { question: 'What do CVSS severity ratings mean?', answer: '0 is None, 0.1–3.9 Low, 4.0–6.9 Medium, 7.0–8.9 High and 9.0–10.0 Critical.' },
+      { question: 'What changed in CVSS v4.0?', answer: 'v4.0 drops Scope, adds Attack Requirements, splits user interaction into passive and active, separates impact on the vulnerable system from impact on other systems, and adds supplemental metrics. Scores are calculated from lookup tables rather than a formula.' },
+      { question: 'Is a 9.8 always an emergency?', answer: 'Not necessarily. CVSS measures how severe a vulnerability could be, not how likely it is to be exploited in your environment. Combine it with exposure, asset value and exploitation data such as CISA’s Known Exploited Vulnerabilities list or EPSS.' },
+    ],
+  },
+  'backup-retention-calculator': {
+    component: 'backup-calculator',
+    features: [
+      { title: 'GFS or simple retention', description: 'Daily, weekly, monthly and yearly restore points, or just “keep N days”.' },
+      { title: 'Storage-aware', description: 'Models block cloning and dedupe (ReFS, XFS, appliances, cloud) as well as separate full copies.' },
+      { title: 'Transfer windows', description: 'How long the first full and each daily incremental take over your link.' },
+      { title: '3-2-1 ready', description: 'Adds an off-site copy and a year of growth.' },
+    ],
+    howTo: [
+      { step: 'Enter the data size, daily change and reduction ratio', detail: '' },
+      { step: 'Choose your retention scheme and how fulls are stored', detail: '' },
+      { step: 'Enter the link speed to the target', detail: '' },
+      { step: 'Read the storage total and backup windows', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is GFS retention?', answer: 'Grandfather-father-son: keep recent daily backups, plus weekly, monthly and yearly ones for longer. It gives many restore points without keeping every day for years.' },
+      { question: 'What is the 3-2-1 backup rule?', answer: 'Keep three copies of your data, on two different types of media, with one copy off-site. Many now add a “1” for an immutable or offline copy and a “0” for zero errors in restore tests.' },
+      { question: 'What daily change rate should I use?', answer: 'Measure it from your backup software if you can. As a guide, file servers change 1–3% a day, general VMs 2–5%, and busy databases or mail servers more.' },
+    ],
+  },
+  'config-diff': {
+    component: 'config-diff',
+    features: [
+      { title: 'Line diff', description: 'Side-by-side style highlighting with line numbers and a unified patch you can copy.' },
+      { title: 'Noise filters', description: 'Ignore whitespace, case and blank lines, or sort lines first when order doesn’t matter.' },
+      { title: 'Structural JSON and YAML', description: 'Compares data rather than text: key order and formatting are ignored and every changed path is listed.' },
+      { title: 'Private', description: 'Nothing is uploaded, stored or added to a link.' },
+    ],
+    howTo: [
+      { step: 'Paste the before and after versions', detail: '' },
+      { step: 'Choose line or structural comparison', detail: '' },
+      { step: 'Turn on the filters you need', detail: '' },
+      { step: 'Review the changes or copy the patch', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a unified diff?', answer: 'The standard patch format used by diff -u and Git: lines starting with - were removed, + were added, and a space means unchanged context. @@ headers give the line numbers.' },
+      { question: 'Why use structural comparison for YAML?', answer: 'Two YAML or JSON files can hold identical data with different key order, quoting or indentation. A structural diff compares the data itself, so you only see changes that matter.' },
+      { question: 'How do I compare large files?', answer: 'For files with thousands of differences use git diff --no-index a b, diff -u a b, or Compare-Object in PowerShell.' },
+    ],
+  },
+  'egress-cost-estimator': {
+    component: 'egress-estimator',
+    features: [
+      { title: 'AWS and Azure side by side', description: 'Internet egress tiers, cross-zone, inter-region and NAT gateway charges in one table.' },
+      { title: 'Real tiers', description: 'Applies the 100 GB free allowance and volume tiers from the providers’ price lists.' },
+      { title: 'Your currency', description: '15 currencies at today’s ECB rate.' },
+      { title: 'How to cut it', description: 'The design changes that usually make the biggest difference.' },
+    ],
+    howTo: [
+      { step: 'Estimate monthly traffic for each flow', detail: 'Your bill or flow logs will show current volumes.' },
+      { step: 'Say whether regions are on different continents', detail: '' },
+      { step: 'Compare the monthly and yearly totals', detail: '' },
+    ],
+    faqs: [
+      { question: 'Is data coming into the cloud free?', answer: 'Yes. AWS, Azure and Google Cloud don’t charge for data transfer in from the internet. You pay when data leaves, crosses regions or, on AWS, crosses availability zones.' },
+      { question: 'Does AWS charge for traffic between availability zones?', answer: 'Yes, typically $0.01 per GB in each direction, so $0.02 per GB for a round trip. Traffic within one zone over private IPs is free.' },
+      { question: 'How can I reduce egress costs?', answer: 'Serve downloads through a CDN, keep chatty services in the same zone, use private or gateway endpoints instead of NAT for cloud services, compress data, and use ExpressRoute or Direct Connect for heavy on-premises traffic.' },
+    ],
+  },
+  'reservation-breakeven': {
+    component: 'reservation-breakeven',
+    features: [
+      { title: 'Break-even usage', description: 'The share of hours you must run an instance for a commitment to beat pay-as-you-go.' },
+      { title: '1 vs 3 years', description: 'Compares on-demand, renewed 1-year and 3-year commitments over the same three years.' },
+      { title: 'Upfront payback', description: 'How many months until an upfront payment has paid for itself.' },
+      { title: 'Any cloud', description: 'Uses your own prices and discounts for AWS, Azure or Google Cloud, in your currency.' },
+    ],
+    howTo: [
+      { step: 'Enter the on-demand price and number of instances', detail: '' },
+      { step: 'Enter the 1- and 3-year discounts and upfront share', detail: '' },
+      { step: 'Set how many hours you really run them', detail: '' },
+      { step: 'Compare costs, break-even usage and payback', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the break-even point for a reservation?', answer: 'One minus the discount. A 40% discount breaks even if you’d otherwise run the instance more than 60% of the time; below that, pay-as-you-go is cheaper.' },
+      { question: 'Reserved instances or savings plans?', answer: 'Savings plans commit to an hourly spend and apply across instance types, sizes and often regions, so they survive right-sizing and migrations. Reserved instances can be slightly cheaper but lock you to more specific choices.' },
+      { question: 'Should I commit for 3 years?', answer: 'Only for a steady baseline you’re confident will exist for three years. Many teams cover 60–80% of steady usage with commitments and leave the rest on demand.' },
+    ],
+  },
+  'vm-rightsizing-calculator': {
+    component: 'vm-rightsizing',
+    features: [
+      { title: 'CPU, RAM or storage bound', description: 'Shows how many hosts each resource needs and which one drives the design.' },
+      { title: 'Right-sizing', description: 'Shrinks allocations to measured use before sizing, often saving whole hosts.' },
+      { title: 'N+x and headroom', description: 'Spare hosts for failures and maintenance, and free capacity for growth.' },
+      { title: 'Licensing cores', description: 'Windows Server and VMware core counts with their minimums.' },
+    ],
+    howTo: [
+      { step: 'Enter your VM totals from RVTools, vCenter or Azure Migrate', detail: '' },
+      { step: 'Add measured CPU and RAM use to right-size', detail: '' },
+      { step: 'Describe the new hosts, ratio, headroom and spares', detail: '' },
+      { step: 'Read the host count and licensing cores', detail: '' },
+    ],
+    faqs: [
+      { question: 'What vCPU to physical core ratio should I use?', answer: '4:1 is a common starting point for general server workloads. Use 2:1 or less for busy, latency-sensitive or database VMs, and check CPU ready time in production to tune it.' },
+      { question: 'Should I overcommit memory?', answer: 'Avoid it for production: when memory runs short, hypervisors fall back to ballooning, compression and swapping, which hurt performance. It can be acceptable for VDI or test environments.' },
+      { question: 'What is N+1?', answer: 'Enough hosts that the cluster can lose one (to failure or maintenance) and still run every VM. Larger or critical clusters often use N+2.' },
+    ],
+  },
+  'cloud-service-selector': {
+    component: 'cloud-selector',
+    features: [
+      { title: 'Five questions', description: 'What you’re running, state, traffic shape, how much you want to manage, and special needs.' },
+      { title: 'Ranked with reasons', description: 'The top three compute models with why they fit and what to watch out for, plus options ruled out.' },
+      { title: 'All three clouds', description: 'The matching AWS, Azure and Google Cloud services for each recommendation.' },
+      { title: 'Shareable', description: 'Your answers are in the link, so you can share the recommendation with the team.' },
+    ],
+    howTo: [
+      { step: 'Answer the questions that apply', detail: 'Results update as you go.' },
+      { step: 'Read the best fits, reasons and caveats', detail: '' },
+      { step: 'Copy the summary or share the link', detail: '' },
+    ],
+    faqs: [
+      { question: 'Serverless functions or containers?', answer: 'Functions suit short, event-driven pieces of code and cost nothing when idle. Serverless containers (Cloud Run, Azure Container Apps, App Runner) run any container image, handle longer requests and are easier to move between clouds, while still scaling to zero.' },
+      { question: 'When is Kubernetes worth it?', answer: 'When you run many services, need fine control over networking and scheduling, or want the same platform across clouds, and have people to run it. For a handful of services, serverless containers or PaaS are usually simpler and cheaper.' },
+      { question: 'Should I just lift and shift to VMs?', answer: 'It’s the fastest way to leave a data centre and a fine first step. Plan to modernise the busiest or most expensive workloads afterwards, and use reservations for steady VMs.' },
+    ],
+  },
+  'database-storage-selector': {
+    component: 'db-selector',
+    features: [
+      { title: 'Ten kinds of store', description: 'Relational, distributed SQL, document, key-value, wide-column, time-series, search, graph, warehouse and object storage.' },
+      { title: 'Reasons, not just names', description: 'Why each option fits your data, consistency, scale and query patterns, and what to watch for.' },
+      { title: 'Engines and cloud services', description: 'Open-source engines plus the managed AWS, Azure and Google Cloud equivalents.' },
+      { title: 'Shareable', description: 'Answers are kept in the link for design discussions.' },
+    ],
+    howTo: [
+      { step: 'Describe the data', detail: '' },
+      { step: 'Say how much transactions, scale and query flexibility matter', detail: '' },
+      { step: 'Compare the ranked options and copy the summary', detail: '' },
+    ],
+    faqs: [
+      { question: 'SQL or NoSQL?', answer: 'Start with a relational database unless you have a clear reason not to. Choose NoSQL for very high scale with simple, known access patterns, for flexible documents, or for global multi-region writes.' },
+      { question: 'Can PostgreSQL store JSON?', answer: 'Yes. Its JSONB type stores and indexes JSON documents efficiently, so many apps get document-style flexibility without a separate database.' },
+      { question: 'Do I need a data warehouse?', answer: 'If reporting queries slow down your application database, or you need to combine data from several systems, copy it into a warehouse or lakehouse built for analytics.' },
+    ],
+  },
+  'firewall-rule-translator': {
+    component: 'firewall-translator',
+    features: [
+      { title: 'Eight platforms', description: 'iptables, nftables, ufw, Windows Firewall (PowerShell), Cisco ASA, pfSense/pf, Azure NSG and AWS security groups.' },
+      { title: 'Port forwards too', description: 'Add a NAT port forward and get DNAT, static PAT or rdr rules to match.' },
+      { title: 'Validated input', description: 'Checks IPv4 addresses, CIDR ranges and port lists before generating anything.' },
+      { title: 'Platform quirks handled', description: 'For example, AWS security groups can’t deny, so a network ACL entry is generated instead.' },
+    ],
+    howTo: [
+      { step: 'Start from an example or set the action, direction and protocol', detail: '' },
+      { step: 'Enter source, destination and ports', detail: '' },
+      { step: 'Add a port forward if you need one', detail: '' },
+      { step: 'Pick your platform and copy the rule', detail: '' },
+    ],
+    faqs: [
+      { question: 'Are firewall rules processed in order?', answer: 'On most platforms, yes: the first matching rule wins (iptables, ASA, pf with quick, NSGs by priority). Put specific rules above general ones. Windows Firewall is different: block rules take precedence over allow rules.' },
+      { question: 'What is the difference between iptables and nftables?', answer: 'nftables is the modern replacement for iptables in the Linux kernel, with one tool for IPv4, IPv6 and bridging, sets and better performance. Most current distributions use nftables underneath, even when you type iptables commands.' },
+      { question: 'Why can’t I deny traffic in an AWS security group?', answer: 'Security groups are allow-lists: anything not allowed is denied. To block specific addresses explicitly, use a network ACL on the subnet, or AWS Network Firewall.' },
+    ],
+  },
+  'iam-blueprint-generator': {
+    component: 'iam-blueprint',
+    features: [
+      { title: 'Tailored blueprint', description: 'Recommendations for your mix of employees, partners, customers and workloads.' },
+      { title: 'The right protocol per app', description: 'SAML or OIDC for SaaS, OIDC with PKCE for SPAs and mobile, OAuth for APIs, managed identities for workloads, a proxy for legacy apps.' },
+      { title: 'Zero Trust controls', description: 'MFA strength, device-based access, risk policies, just-in-time admin and access reviews.' },
+      { title: 'Ready to document', description: 'Export the blueprint as Markdown for a design document.' },
+    ],
+    howTo: [
+      { step: 'Pick who signs in and what they sign in to', detail: '' },
+      { step: 'Set your identity provider, assurance level, devices and size', detail: '' },
+      { step: 'Read the blueprint section by section', detail: '' },
+      { step: 'Export it and adapt it to your licences', detail: '' },
+    ],
+    faqs: [
+      { question: 'SAML or OIDC?', answer: 'Use OIDC (built on OAuth 2.0) for new apps, especially mobile and single-page apps and anything calling APIs. Use SAML 2.0 where a SaaS app or older system only supports SAML; both give single sign-on.' },
+      { question: 'What is PKCE?', answer: 'Proof Key for Code Exchange: an extension to the OAuth authorization code flow that stops an intercepted code being redeemed by someone else. It’s required for public clients such as SPAs and mobile apps, and recommended for all.' },
+      { question: 'Should customers and employees share an identity tenant?', answer: 'No. Customer identity (CIAM) has different needs: self-service sign-up, social logins, branding and huge scale. Keep it in a separate tenant or service so a problem in one can’t affect the other.' },
+    ],
+  },
+  'incident-response-playbooks': {
+    component: 'ir-playbooks',
+    features: [
+      { title: 'Three common incidents', description: 'A compromised Microsoft 365 account, a phishing email, and ransomware.' },
+      { title: 'Step by step', description: 'Contain, investigate, recover and learn, with the PowerShell commands where they help.' },
+      { title: 'Automatic timeline', description: 'Ticking a step records the time; add your own notes as you go.' },
+      { title: 'Private and exportable', description: 'Everything stays in this browser; export the timeline as Markdown for the incident record.' },
+    ],
+    howTo: [
+      { step: 'Pick the playbook that matches the incident', detail: '' },
+      { step: 'Work through the steps, ticking each as you finish it', detail: '' },
+      { step: 'Add notes for calls, decisions and findings', detail: '' },
+      { step: 'Export the timeline and clear the incident when it’s closed', detail: '' },
+    ],
+    faqs: [
+      { question: 'What should I do first if I suspect ransomware?', answer: 'Isolate affected machines from the network without powering them off, protect your backups, and start your incident response plan, including calling your insurer and an incident response firm before paying anything or wiping systems.' },
+      { question: 'What do attackers do in a compromised Microsoft 365 mailbox?', answer: 'Commonly they create inbox rules to hide replies or forward mail, register their own MFA method, consent to malicious apps for persistence, and send phishing or fake invoices to the user’s contacts.' },
+      { question: 'Do I have to report a breach?', answer: 'Often. Under UK and EU GDPR, a personal data breach that risks people’s rights must be reported to the regulator within 72 hours. NIS2 requires an early warning within 24 hours for significant incidents. Take legal advice.' },
+    ],
+  },
+  'integration-pattern-advisor': {
+    component: 'integration-advisor',
+    features: [
+      { title: 'Eight styles compared', description: 'REST, GraphQL, gRPC, WebSockets/SSE, webhooks, message queues, event streaming and file transfer.' },
+      { title: 'Based on how it’s used', description: 'Who calls it, whether they wait, fan-out and replay, volume and how often needs change.' },
+      { title: 'Trade-offs included', description: 'Why each style fits and what to watch for.' },
+      { title: 'Shareable', description: 'Answers live in the link.' },
+    ],
+    howTo: [
+      { step: 'Answer the five questions', detail: '' },
+      { step: 'Read the ranked styles and their trade-offs', detail: '' },
+      { step: 'Copy the summary for your design notes', detail: '' },
+    ],
+    faqs: [
+      { question: 'REST or GraphQL?', answer: 'REST is simpler, cache-friendly and universally understood, so it’s best for public APIs. GraphQL suits front ends that need data from many sources in one round trip and change often.' },
+      { question: 'Queue or event stream?', answer: 'Use a queue (RabbitMQ, Service Bus, SQS) when each message should be processed once by one consumer. Use a stream (Kafka, Event Hubs, Kinesis) when many consumers need the same events, or you need to replay history.' },
+      { question: 'When should I use gRPC?', answer: 'For high-volume, low-latency calls between your own services, especially polyglot ones, where a strongly typed contract and streaming help. It isn’t natively usable from browsers.' },
+    ],
+  },
 }
