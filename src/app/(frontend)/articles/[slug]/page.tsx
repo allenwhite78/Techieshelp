@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   if (!a) return {}
   const author = typeof a.author === 'object' ? (a.author as Author) : null
   return pageMeta({
-    title: a.meta?.title || a.title,
+    title: a.title,
+    fullTitle: a.meta?.title,
     description: a.meta?.description || a.excerpt,
     path: `/articles/${a.slug}`,
     image: a.meta?.image || a.heroImage,

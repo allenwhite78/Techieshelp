@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
+import { BRAND, TOOL_SEO } from './seed/tool-seo'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -49,7 +50,9 @@ export default buildConfig({
   sharp,
   plugins: [
     seoPlugin({
-      generateTitle: ({ doc }) => `${doc?.title ?? doc?.name ?? ''} · Techies Help`,
+      // Full titles (brand included): pages use them as-is
+      generateTitle: ({ doc }) => (doc?.slug && TOOL_SEO[doc.slug] ? TOOL_SEO[doc.slug].title : `${doc?.title ?? doc?.name ?? ''}`) + BRAND,
+      generateDescription: ({ doc }) => (doc?.slug && TOOL_SEO[doc.slug]?.description) || String(doc?.summary ?? doc?.excerpt ?? '').slice(0, 155),
       generateURL: ({ doc, collectionConfig }) =>
         `${siteUrl}/${collectionConfig?.slug === 'apps' ? 'apps' : 'articles'}/${doc?.slug ?? ''}`,
     }),

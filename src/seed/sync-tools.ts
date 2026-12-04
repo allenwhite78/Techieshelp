@@ -5,6 +5,7 @@
  *   - updates each tool's status, wave, processing, component and ordering
  *   - fills features / how-to / FAQs only where they are empty (admin edits win),
  *     unless SYNC_FORCE_CONTENT=1 (every tool) or SYNC_FORCE_CONTENT=slug-a,slug-b (just those)
+ *   - fills each tool's SEO title and meta description from tool-seo.ts where they are empty
  *   - never touches names, taglines, summaries, body text, SEO or sponsorship you edited in the admin
  *
  * On the server:  docker compose --profile seed run --rm techieshelp-seed npm run sync:tools
@@ -13,6 +14,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { CATEGORIES, TAGS, TOOLS } from './roadmap'
 import { TOOL_CONTENT } from './tool-content'
+import { BRAND, TOOL_SEO } from './tool-seo'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[sync] ${m}`)
@@ -63,6 +65,7 @@ for (const [i, t] of TOOLS.entries()) {
         audience: t.audience,
         ...managed,
         ...(content ? { features: content.features, howTo: content.howTo, faqs: content.faqs } : {}),
+        ...(TOOL_SEO[t.slug] ? { meta: { title: TOOL_SEO[t.slug].title + BRAND, description: TOOL_SEO[t.slug].description } } : {}),
         _status: 'published',
       } as never,
     })
@@ -74,11 +77,18 @@ for (const [i, t] of TOOLS.entries()) {
   const fill = content
     ? Object.fromEntries((['features', 'howTo', 'faqs'] as const).filter((k) => forced(t.slug) || empty(k)).map((k) => [k, content[k]]))
     : {}
+  // SEO title and description: fill only the empty ones, so admin edits win
+  const meta = (existing.meta ?? {}) as { title?: string | null; description?: string | null; image?: unknown }
+  const seo = TOOL_SEO[t.slug]
+  const seoFill: Record<string, string> = {}
+  if (seo && !meta.title?.trim()) seoFill.title = seo.title + BRAND
+  if (seo && !meta.description?.trim()) seoFill.description = seo.description
+  if (Object.keys(seoFill).length) (fill as Record<string, unknown>).meta = { ...meta, ...seoFill }
   const changed = Object.entries(managed).some(([k, v]) => existing[k] !== v) || Object.keys(fill).length > 0
   if (!changed) continue
   await payload.update({ collection: 'apps', id: existing.id, data: { ...managed, ...fill, _status: 'published' } as never })
   updated++
-  log(`updated ${t.slug}: ${existing.status} → ${t.status}${Object.keys(fill).length ? ` (+${Object.keys(fill).join(', ')})` : ''}`)
+  log(`updated ${t.slug}: ${existing.status} → ${t.status}${Object.keys(fill).length ? ` (+${Object.keys(fill).map((k) => (k === 'meta' ? `seo ${Object.keys(seoFill).join('+')}` : k)).join(', ')})` : ''}`)
 }
 
 log(`done ✓ ${created} created, ${updated} updated, ${TOOLS.length - created - updated} unchanged`)

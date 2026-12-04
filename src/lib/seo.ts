@@ -14,6 +14,8 @@ export const ogImage = (title: string, kicker?: string) =>
 
 export function pageMeta(opts: {
   title: string
+  /** A full title from the SEO tab: used as-is, without the site-name suffix added again. */
+  fullTitle?: string | null
   description: string
   path: string
   image?: unknown
@@ -25,8 +27,9 @@ export function pageMeta(opts: {
   noindex?: boolean
 }): Metadata {
   const img = mediaUrl(opts.image) ?? ogImage(opts.title, opts.kicker)
+  const full = opts.fullTitle?.trim()
   return {
-    title: opts.title,
+    title: full ? { absolute: full } : opts.title,
     description: opts.description,
     alternates: { canonical: absoluteUrl(opts.path) },
     robots: opts.noindex ? { index: false, follow: true } : undefined,
