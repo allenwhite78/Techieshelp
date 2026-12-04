@@ -4,7 +4,7 @@
  *   - creates any new categories, tags and tools
  *   - updates each tool's status, wave, processing, component and ordering
  *   - fills features / how-to / FAQs only where they are empty (admin edits win),
- *     unless SYNC_FORCE_CONTENT=1 (every tool) or SYNC_FORCE_CONTENT=slug-a,slug-b (just those)
+ *     unless SYNC_FORCE_CONTENT=1 (every tool) or SYNC_FORCE_CONTENT=slug-a,slug-b (just those); forcing also refreshes the SEO title and description
  *   - fills each tool's SEO title and meta description from tool-seo.ts where they are empty
  *   - never touches names, taglines, summaries, body text, SEO or sponsorship you edited in the admin
  *
@@ -81,8 +81,8 @@ for (const [i, t] of TOOLS.entries()) {
   const meta = (existing.meta ?? {}) as { title?: string | null; description?: string | null; image?: unknown }
   const seo = TOOL_SEO[t.slug]
   const seoFill: Record<string, string> = {}
-  if (seo && !meta.title?.trim()) seoFill.title = seo.title + BRAND
-  if (seo && !meta.description?.trim()) seoFill.description = seo.description
+  if (seo && (forced(t.slug) || !meta.title?.trim())) seoFill.title = seo.title + BRAND
+  if (seo && (forced(t.slug) || !meta.description?.trim())) seoFill.description = seo.description
   if (Object.keys(seoFill).length) (fill as Record<string, unknown>).meta = { ...meta, ...seoFill }
   const changed = Object.entries(managed).some(([k, v]) => existing[k] !== v) || Object.keys(fill).length > 0
   if (!changed) continue
