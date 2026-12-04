@@ -393,6 +393,12 @@ export interface App {
         | 'config-formatter'
         | 'copy-command-builder'
         | 'sla-calculator'
+        | 'overlap-checker'
+        | 'email-auth-records'
+        | 'cert-toolkit'
+        | 'header-analyzer'
+        | 'security-headers'
+        | 'cloud-naming'
         | 'placeholder'
       )
     | null;

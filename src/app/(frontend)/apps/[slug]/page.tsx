@@ -9,6 +9,8 @@ import { AppCard, ArticleCard, StatusChip } from '@/components/Cards'
 import { Faq, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips, TopicChips } from '@/components/Taxonomy'
 import TrustBadge from '@/components/TrustBadge'
+import ShareBar from '@/components/ShareBar'
+import { absoluteUrl } from '@/lib/site'
 import { appRegistry } from '@/apps/registry'
 import { getApp } from '@/lib/data'
 import { getAppsWhere, getArticlesWhere, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
@@ -157,6 +159,12 @@ export default async function AppPage({ params, searchParams }: P) {
               <h2 className="sub">Questions people ask</h2>
               <Faq items={app.faqs} />
             </>
+          )}
+          {!isSoon && (
+            <div className="share-block">
+              <p>Found this useful? Share it with your team. The link includes your current result.</p>
+              <ShareBar title={`${app.name}: ${app.tagline}`} url={absoluteUrl(`/apps/${app.slug}`)} useCurrentUrl />
+            </div>
           )}
           <p className="muted" style={{ marginTop: 32, fontSize: 14 }}>
             Last updated {formatDate(app.updatedAt)}
