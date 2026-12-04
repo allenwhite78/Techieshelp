@@ -20,5 +20,8 @@ export const appComponentOptions = [
   { label: 'ADR Generator', value: 'adr-generator' },
   { label: 'HA & DR Planner', value: 'ha-dr-planner' },
   { label: 'Well-Architected Review Checklist', value: 'well-architected' },
+  { label: 'VMware Exit Calculator', value: 'vmware-exit' },
+  { label: 'Cloud vs On-Premises TCO Estimator', value: 'tco-calc' },
+  { label: 'Compliance Readiness Mapper', value: 'compliance-mapper' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

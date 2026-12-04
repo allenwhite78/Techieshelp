@@ -423,4 +423,65 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'How often should we review a workload?', answer: 'Before go-live, after major changes and at least once a year.' },
     ],
   },
+  'vmware-exit-calculator': {
+    component: 'vmware-exit',
+    features: [
+      { title: 'Four options side by side', description: 'Staying on VMware (VCF or VVF) against Hyper-V, Proxmox VE and public cloud, over one to ten years.' },
+      { title: 'Broadcom’s core rules built in', description: 'Applies the 16-core-per-CPU minimum and, optionally, the 72-core minimum order, and shows how many cores you pay for that you don’t have.' },
+      { title: 'The whole cost', description: 'Licences, migration effort, training, hardware refresh and datacentre running costs, each with a breakdown.' },
+      { title: 'Your numbers', description: 'Every price and rate is editable, in 15 currencies, with sourced 2026 defaults.' },
+    ],
+    howTo: [
+      { step: 'Enter your hosts, CPUs, cores, VMs and storage', detail: '' },
+      { step: 'Pick VCF or VVF and enter your renewal quote if you have one', detail: '' },
+      { step: 'Adjust migration effort, cloud rates and hardware costs', detail: '' },
+      { step: 'Compare the totals and copy the summary', detail: '' },
+    ],
+    faqs: [
+      { question: 'How is VMware licensed now?', answer: 'Since Broadcom’s acquisition, VMware is sold as per-core subscriptions in two main bundles: VMware Cloud Foundation (VCF) and vSphere Foundation (VVF). Every physical core is counted, with a minimum of 16 cores per CPU, and Broadcom introduced a 72-core minimum order in April 2025.' },
+      { question: 'Do I need extra Windows licences for Hyper-V?', answer: 'Usually not. If you already license Windows Server Datacenter on every host for your Windows VMs, which you need on VMware too, that same licence covers Hyper-V and unlimited Windows VMs.' },
+      { question: 'Is Proxmox free?', answer: 'Proxmox VE is open source and free to use. The subscription, priced per CPU socket per year, buys access to the enterprise update repository and technical support.' },
+      { question: 'What does this leave out?', answer: 'Backup and monitoring licence changes, storage or network redesign, downtime during migration, and any VMware contract penalties. Add them to the training and tooling figure if they apply.' },
+    ],
+  },
+  'cloud-vs-onprem-tco': {
+    component: 'tco-calc',
+    features: [
+      { title: 'Year by year', description: 'Hardware purchases and refreshes, power, space, support, licences and staff against the cloud bill, with running totals.' },
+      { title: 'Finds the crossover', description: 'Shows the year when one option overtakes the other, which is often the real answer.' },
+      { title: 'Growth and discounts', description: 'Models yearly growth, reservation discounts, egress and support plans.' },
+      { title: 'Any currency', description: 'Enter figures in your own currency and export the projection as CSV.' },
+    ],
+    howTo: [
+      { step: 'Set the period, growth and staff cost', detail: '' },
+      { step: 'Fill in the on-premises side', detail: 'Servers, power, space, storage, licences and engineers.' },
+      { step: 'Fill in the cloud side', detail: 'Use the AWS or Azure pricing calculator for compute.' },
+      { step: 'Compare running totals and download the CSV', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is PUE?', answer: 'Power usage effectiveness: total facility power divided by IT power. A PUE of 1.6 means every 1 kW of servers needs another 0.6 kW for cooling and losses. Modern colocation is around 1.2–1.4; a typical office server room can be 2 or more.' },
+      { question: 'Is cloud always more expensive for steady workloads?', answer: 'Not always. Steady workloads on reserved instances can be close to on-premises once staff, power, space and refresh are included. The gap widens for very large, stable estates and narrows for small or spiky ones.' },
+      { question: 'Why include staff costs?', answer: 'Engineer time is often the largest line in on-premises TCO, covering hardware, firmware, patching and capacity planning. Moving to cloud changes that work rather than removing it, so estimate both sides honestly.' },
+    ],
+  },
+  'compliance-readiness-mapper': {
+    component: 'compliance-mapper',
+    features: [
+      { title: 'Answer once, six frameworks', description: '24 common controls mapped to Cyber Essentials, ISO 27001:2022, SOC 2, NIST CSF 2.0, NIS2 and GDPR.' },
+      { title: 'Clause references', description: 'Each control shows the Annex A controls, criteria, categories or articles it helps you meet.' },
+      { title: 'Readiness per framework', description: 'A score and gap count for every framework you pick.' },
+      { title: 'Export and keep private', description: 'A gap report or full control matrix as CSV. Answers stay in your browser.' },
+    ],
+    howTo: [
+      { step: 'Pick the frameworks you care about', detail: '' },
+      { step: 'Mark each control In place, Partly or Missing', detail: '' },
+      { step: 'Review readiness and gaps for each framework', detail: '' },
+      { step: 'Export the gap report or control matrix', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between Cyber Essentials and ISO 27001?', answer: 'Cyber Essentials is a UK certification covering five technical controls: firewalls, secure configuration, security updates, user access control and malware protection. ISO 27001 is an international standard for a whole information security management system, including risk management, policies, audits and 93 Annex A controls.' },
+      { question: 'Does NIS2 apply to my organisation?', answer: 'NIS2 applies to medium and large organisations in sectors the EU lists as essential or important, such as energy, transport, health, digital infrastructure and managed service providers, plus some smaller ones. Each EU country sets the details in its own law. It doesn’t apply in the UK, which has its own NIS regulations.' },
+      { question: 'Is a high score the same as being compliant?', answer: 'No. Each framework also requires documentation, scoping, evidence and, for certification, an audit. Use the score to find gaps and plan work, then confirm with the standard or an auditor.' },
+    ],
+  },
 }

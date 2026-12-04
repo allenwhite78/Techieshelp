@@ -407,6 +407,9 @@ export interface App {
         | 'adr-generator'
         | 'ha-dr-planner'
         | 'well-architected'
+        | 'vmware-exit'
+        | 'tco-calc'
+        | 'compliance-mapper'
         | 'placeholder'
       )
     | null;

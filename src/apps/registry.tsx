@@ -29,5 +29,8 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'adr-generator': dynamic(() => import('./AdrGenerator')),
   'ha-dr-planner': dynamic(() => import('./HaDrPlanner')),
   'well-architected': dynamic(() => import('./WellArchitected')),
+  'vmware-exit': dynamic(() => import('./VmwareExit')),
+  'tco-calc': dynamic(() => import('./TcoCalc')),
+  'compliance-mapper': dynamic(() => import('./Compliance')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
