@@ -484,4 +484,125 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is a high score the same as being compliant?', answer: 'No. Each framework also requires documentation, scoping, evidence and, for certification, an audit. Use the score to find gaps and plan work, then confirm with the standard or an auditor.' },
     ],
   },
+  'jwt-decoder': {
+    component: 'jwt-decoder',
+    features: [
+      { title: 'Offline decoding', description: 'Header and payload decoded in your browser. The token never leaves the page or goes in a link.' },
+      { title: 'Claims explained', description: 'Plain-English meanings for standard and Entra ID claims such as scp, roles, tid, oid and amr.' },
+      { title: 'Live expiry', description: 'Shows whether the token is valid, expired or not yet valid, with a ticking countdown and its lifetime.' },
+      { title: 'Risk checks', description: 'Flags alg "none", missing expiry or audience, and unusually long lifetimes.' },
+    ],
+    howTo: [
+      { step: 'Paste the token', detail: 'With or without the “Bearer ” prefix.' },
+      { step: 'Check expiry and the algorithm', detail: '' },
+      { step: 'Read the claims table', detail: 'Times are shown in your local time.' },
+      { step: 'Copy the decoded header or payload as JSON', detail: '' },
+    ],
+    faqs: [
+      { question: 'Is it safe to paste a JWT here?', answer: 'The token is decoded with JavaScript in your browser and never sent, stored or added to the link. Still treat live tokens like passwords: anyone who has one can use it until it expires.' },
+      { question: 'Does this verify the signature?', answer: 'No. It decodes the token so you can read it. Verifying needs the issuer’s public key (from its JWKS endpoint) or the shared secret, and should happen in your API.' },
+      { question: 'Why can I read the payload without a key?', answer: 'JWTs are signed, not encrypted. The payload is only Base64url-encoded, so anyone can read it. Signing stops it being changed. Never put secrets in a JWT.' },
+      { question: 'What is the difference between scp and roles?', answer: 'In Microsoft Entra ID, scp lists delegated permissions an app has on behalf of a signed-in user, while roles lists app roles or application permissions granted directly to the user or app.' },
+    ],
+  },
+  'regex-tester': {
+    component: 'regex-tester',
+    features: [
+      { title: '16 IT patterns', description: 'IPv4, CIDR, IPv6, MAC, GUID, UPN, FQDN, ISO and syslog timestamps, SIDs, paths, hashes, ARNs and Azure resource IDs.' },
+      { title: 'Live highlighting', description: 'Matches highlighted as you type, with capture and named groups in a table.' },
+      { title: 'Explained', description: 'A plain-English breakdown of each part of the pattern, plus a warning for patterns prone to catastrophic backtracking.' },
+      { title: 'Can’t hang', description: 'Runs in a background worker that’s stopped after 1.5 seconds, and your test text never goes in the share link.' },
+    ],
+    howTo: [
+      { step: 'Pick a pattern from the library, or write your own', detail: '' },
+      { step: 'Set flags', detail: 'g for every match, i to ignore case, m for line-by-line ^ and $.' },
+      { step: 'Paste some real log lines', detail: '' },
+      { step: 'Check the highlighted matches and groups, then share the pattern', detail: '' },
+    ],
+    faqs: [
+      { question: 'Which regex flavour does this use?', answer: 'JavaScript (ECMAScript). Character classes, groups, quantifiers and look-ahead work the same in PCRE, .NET, Python and most tools, but features such as possessive quantifiers, some look-behinds and inline flags vary.' },
+      { question: 'What is catastrophic backtracking?', answer: 'Patterns with nested repetition, like (a+)+, can try an exponential number of combinations on text that almost matches, freezing the program. Make repeated parts mutually exclusive or use atomic groups where your language supports them.' },
+      { question: 'How do I match a whole line?', answer: 'Use ^ and $ with the m (multi-line) flag, for example ^.*ERROR.*$ to match every line containing ERROR.' },
+    ],
+  },
+  'hash-encoding-suite': {
+    component: 'hash-suite',
+    features: [
+      { title: 'Verify downloads', description: 'Drop a file, paste the publisher’s checksum and get a clear match or mismatch. The algorithm is detected from the checksum’s length.' },
+      { title: 'Five algorithms', description: 'SHA-256, SHA-512, SHA-384, SHA-1 and MD5, computed locally with Web Crypto.' },
+      { title: 'Encoders', description: 'Base64, Base64url, URL, hex and HTML entities, both ways, UTF-8 safe.' },
+      { title: 'Never uploaded', description: 'Files are read in your browser; nothing leaves your machine.' },
+    ],
+    howTo: [
+      { step: 'Choose Check a file, Hash text or Encode / decode', detail: '' },
+      { step: 'Drop the file or type the text', detail: '' },
+      { step: 'Paste the expected checksum to compare', detail: 'The whole line from a SHA256SUMS file works too.' },
+      { step: 'Copy the result', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I check a file hash on Windows or Linux?', answer: 'On Windows: certutil -hashfile file.iso SHA256 or Get-FileHash file.iso in PowerShell. On Linux: sha256sum file.iso. On macOS: shasum -a 256 file.iso.' },
+      { question: 'Is MD5 still safe?', answer: 'For spotting accidental corruption, yes. For security, no: attackers can create different files with the same MD5 or SHA-1 hash. Use SHA-256 or stronger, and prefer signed downloads.' },
+      { question: 'Is Base64 encryption?', answer: 'No. Base64 just turns bytes into text so they can travel through systems that only handle text. Anyone can decode it.' },
+    ],
+  },
+  'timestamp-converter': {
+    component: 'timestamp-converter',
+    features: [
+      { title: 'Reads anything', description: 'Unix seconds, milliseconds, microseconds or nanoseconds, ISO 8601, Windows FILETIME and AD timestamps, .NET ticks, Excel, Apache, syslog and M/D/YYYY.' },
+      { title: 'Shows the alternatives', description: 'When a number could be more than one format, every plausible reading is offered.' },
+      { title: 'Any time zone', description: 'See the same moment in UTC and your chosen zones, with offsets and daylight saving applied.' },
+      { title: 'Converts back', description: 'Every format, ready to copy, including FILETIME for LDAP filters.' },
+    ],
+    howTo: [
+      { step: 'Paste a timestamp from a log or attribute', detail: 'Or press Now.' },
+      { step: 'Pick the right reading if there’s more than one', detail: '' },
+      { step: 'Add the time zones you work across', detail: '' },
+      { step: 'Copy the format you need', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I convert lastLogonTimestamp or pwdLastSet?', answer: 'They’re Windows FILETIME values: the number of 100-nanosecond intervals since 1 January 1601 UTC. Paste the 18-digit number here, or in PowerShell use [datetime]::FromFileTimeUtc(value).' },
+      { question: 'Is a Unix timestamp in seconds or milliseconds?', answer: 'Ten digits (e.g. 1796381769) is seconds, used by most Unix tools and APIs. Thirteen digits is milliseconds, used by JavaScript, Java and many logging systems.' },
+      { question: 'Why are my log times an hour out?', answer: 'Usually one system logs in UTC and another in local time with daylight saving. Syslog lines often have no time zone at all, so check each source’s setting and convert everything to UTC before comparing.' },
+    ],
+  },
+  'password-key-generator': {
+    component: 'password-generator',
+    features: [
+      { title: 'Four generators', description: 'Passwords, memorable passphrases, prefixed API keys and secrets, and UUIDs (v4 random or v7 time-ordered).' },
+      { title: 'Properly random', description: 'Web Crypto with rejection sampling, so every character and word is equally likely.' },
+      { title: 'Honest strength', description: 'Entropy in bits, calculated from the actual character set or word list.' },
+      { title: 'Never sent', description: 'Generated in your browser; only the options go in a share link.' },
+    ],
+    howTo: [
+      { step: 'Choose what to generate', detail: '' },
+      { step: 'Set the length, character types or number of words', detail: '' },
+      { step: 'Check the strength', detail: '70 bits or more is strong.' },
+      { step: 'Copy one, or generate again', detail: '' },
+    ],
+    faqs: [
+      { question: 'How long should a password be?', answer: 'For accounts protected by rate limiting and MFA, 14 or more random characters is plenty. For anything that could be attacked offline, such as encryption keys or password-manager master passwords, aim for 80 bits or more: about 14 random characters with symbols, or 7 random words.' },
+      { question: 'Are passphrases as strong as random passwords?', answer: 'Yes, if the words are chosen randomly. Each word from this list adds about 9 bits, so 7 words gives about 64 bits and 9 words about 83, and they’re much easier to type.' },
+      { question: 'UUID v4 or v7?', answer: 'v4 is fully random. v7 starts with a timestamp, so new IDs sort in order, which keeps database indexes efficient. Use v4 if the creation time shouldn’t be visible.' },
+    ],
+  },
+  'chmod-calculator': {
+    component: 'chmod-calculator',
+    features: [
+      { title: 'Both directions', description: 'Tick boxes, type 755, or paste -rwxr-xr-x from ls -l. Every form updates together.' },
+      { title: 'Special bits', description: 'setuid, setgid and sticky, shown the way ls shows them (s, S, t, T), with warnings.' },
+      { title: 'Ready commands', description: 'chmod in numeric and symbolic form, plus find commands for directories and files.' },
+      { title: 'umask', description: 'See the default permissions new files and folders get.' },
+    ],
+    howTo: [
+      { step: 'Tick permissions, pick a preset or paste a mode', detail: '' },
+      { step: 'Read the plain-English summary and any warnings', detail: '' },
+      { step: 'Enter the path and copy the command', detail: '' },
+      { step: 'Check your umask at the bottom', detail: '' },
+    ],
+    faqs: [
+      { question: 'What does chmod 755 mean?', answer: 'The owner can read, write and execute (7 = 4+2+1); the group and everyone else can read and execute (5 = 4+1). It’s typical for scripts and directories.' },
+      { question: 'What permissions should an SSH private key have?', answer: '600 (read and write for the owner only), with the ~/.ssh directory at 700. SSH refuses keys that other users can read.' },
+      { question: 'What does a capital S mean in ls -l?', answer: 'The setuid or setgid bit is set but execute isn’t, which is usually a mistake. A lower-case s means both are set.' },
+    ],
+  },
 }

@@ -32,5 +32,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'vmware-exit': dynamic(() => import('./VmwareExit')),
   'tco-calc': dynamic(() => import('./TcoCalc')),
   'compliance-mapper': dynamic(() => import('./Compliance')),
+  'jwt-decoder': dynamic(() => import('./Jwt')),
+  'regex-tester': dynamic(() => import('./Regex')),
+  'hash-suite': dynamic(() => import('./Hash')),
+  'timestamp-converter': dynamic(() => import('./Timestamp')),
+  'password-generator': dynamic(() => import('./Password')),
+  'chmod-calculator': dynamic(() => import('./Chmod')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

@@ -23,5 +23,11 @@ export const appComponentOptions = [
   { label: 'VMware Exit Calculator', value: 'vmware-exit' },
   { label: 'Cloud vs On-Premises TCO Estimator', value: 'tco-calc' },
   { label: 'Compliance Readiness Mapper', value: 'compliance-mapper' },
+  { label: 'JWT Decoder', value: 'jwt-decoder' },
+  { label: 'Regex Tester & IT Pattern Library', value: 'regex-tester' },
+  { label: 'Hash, Checksum & Encoding Suite', value: 'hash-suite' },
+  { label: 'Timestamp & Time-zone Converter', value: 'timestamp-converter' },
+  { label: 'Password & API Key Generator', value: 'password-generator' },
+  { label: 'chmod & umask Calculator', value: 'chmod-calculator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

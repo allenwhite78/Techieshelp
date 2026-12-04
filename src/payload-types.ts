@@ -410,6 +410,12 @@ export interface App {
         | 'vmware-exit'
         | 'tco-calc'
         | 'compliance-mapper'
+        | 'jwt-decoder'
+        | 'regex-tester'
+        | 'hash-suite'
+        | 'timestamp-converter'
+        | 'password-generator'
+        | 'chmod-calculator'
         | 'placeholder'
       )
     | null;
