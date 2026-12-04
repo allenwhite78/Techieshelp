@@ -47,5 +47,11 @@ export const appComponentOptions = [
   { label: 'Identity & Access Blueprint Generator', value: 'iam-blueprint' },
   { label: 'Incident Response Triage Playbooks', value: 'ir-playbooks' },
   { label: 'API & Integration Pattern Advisor', value: 'integration-advisor' },
+  { label: 'IOC Extractor & URL Defanger', value: 'ioc-extractor' },
+  { label: 'MTU & MSS Calculator', value: 'mtu-mss-calculator' },
+  { label: 'Bandwidth & Transfer Time Calculator', value: 'bandwidth-calculator' },
+  { label: 'UUID & ULID Generator and Decoder', value: 'uuid-ulid-tool' },
+  { label: 'HTTP Status Code & Header Reference', value: 'http-reference' },
+  { label: 'Kubernetes YAML Generator', value: 'kubernetes-yaml-generator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

@@ -963,4 +963,122 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'When should I use gRPC?', answer: 'For high-volume, low-latency calls between your own services, especially polyglot ones, where a strongly typed contract and streaming help. It isn’t natively usable from browsers.' },
     ],
   },
+  'ioc-extractor': {
+    component: 'ioc-extractor',
+    features: [
+      { title: 'Every common indicator', description: 'URLs, domains, IPv4 and IPv6 addresses, email addresses, MD5, SHA-1, SHA-256 and SHA-512 hashes, CVE IDs and MITRE ATT&CK technique IDs.' },
+      { title: 'Defang and refang', description: 'Reads already-defanged text (hxxp, [.], [at]) and outputs safe, non-clickable indicators for tickets and chat.' },
+      { title: 'Less noise', description: 'File names like invoice.xlsm aren’t mistaken for domains, times aren’t mistaken for IPv6, and you can ignore your own domains and private IPs.' },
+      { title: 'Private', description: 'Runs entirely in your browser. Nothing you paste is sent, stored or put in the URL.' },
+    ],
+    howTo: [
+      { step: 'Paste the email, alert, log or report', detail: '' },
+      { step: 'Ignore your own domains and, if you like, private IPs', detail: '' },
+      { step: 'Choose a grouped list, CSV or JSON', detail: 'Keep defang on for anything pasted into a ticket or chat.' },
+      { step: 'Copy or download the indicators', detail: 'Review them before adding any to a block list.' },
+    ],
+    faqs: [
+      { question: 'What does defanging mean?', answer: 'Changing an indicator so it can’t be clicked or resolved by accident, for example https://evil.com becomes hxxps[://]evil[.]com. It is the convention for sharing malicious URLs and domains in tickets, email and chat.' },
+      { question: 'Is this a threat intelligence lookup?', answer: 'No. It finds anything shaped like an indicator in the text. Check the results against your threat intelligence or tools such as VirusTotal before acting on them.' },
+      { question: 'Why are some domains missing?', answer: 'Names ending in common file extensions (.exe, .txt, .xlsm, .log) are skipped, as are domains on your ignore list. Domains inside URLs are listed separately if that option is on.' },
+    ],
+  },
+  'mtu-mss-calculator': {
+    component: 'mtu-mss-calculator',
+    features: [
+      { title: 'Every common encapsulation', description: 'PPPoE, MPLS, GRE, IP-in-IP, VXLAN, Geneve, IPsec (GCM and CBC, with NAT traversal), WireGuard and OpenVPN, stacked in any combination.' },
+      { title: 'MTU and MSS', description: 'Effective MTU, TCP MSS for IPv4 and IPv6, and the largest ping that gets through without fragmenting.' },
+      { title: 'Ready-made commands', description: 'Ping tests for Windows, Linux and macOS, plus Cisco, iptables, nftables, Juniper and Windows MTU and MSS clamping commands.' },
+      { title: 'Worst case by design', description: 'IPsec padding varies, so overheads use the worst case to avoid fragmentation and black-holed packets.' },
+    ],
+    howTo: [
+      { step: 'Set the underlying link MTU', detail: '1500 for most links, 9000 for jumbo frames.' },
+      { step: 'Tick each layer the traffic passes through', detail: 'Or pick a preset such as a site-to-site VPN.' },
+      { step: 'Read the MTU and MSS', detail: '' },
+      { step: 'Test with the ping command, then apply the clamp', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between MTU and MSS?', answer: 'MTU is the largest IP packet a link carries, including headers. MSS is the largest TCP payload, so it is the MTU minus the IP and TCP headers: 40 bytes for IPv4 and 60 for IPv6.' },
+      { question: 'Why clamp MSS rather than rely on path MTU discovery?', answer: 'Path MTU discovery needs ICMP “fragmentation needed” messages, which firewalls often block. Clamping the MSS on the tunnel makes both ends send small enough segments from the start.' },
+      { question: 'What MSS should I use for an Azure VPN?', answer: 'Microsoft recommends clamping TCP MSS to 1350 on traffic through Azure VPN gateways, which leaves room for IPsec, NAT traversal and PPPoE on most connections.' },
+    ],
+  },
+  'bandwidth-calculator': {
+    component: 'bandwidth-calculator',
+    features: [
+      { title: 'Any two give the third', description: 'Work out transfer time, the link speed you need, or how much data fits in a window.' },
+      { title: 'Realistic numbers', description: 'Allows for protocol overhead and how much of the link you can actually use.' },
+      { title: 'Bits, bytes, GB and GiB', description: 'Link speeds in Mbit/s or Gbit/s, sizes in decimal or binary units, so the maths matches your bill and your file explorer.' },
+      { title: 'Compare links', description: 'See the same transfer on 100 Mbit/s to 100 Gbit/s, and when shipping disks would be faster.' },
+    ],
+    howTo: [
+      { step: 'Choose what to work out', detail: '' },
+      { step: 'Enter the size, speed or time window', detail: '' },
+      { step: 'Adjust overhead and the usable share of the link', detail: 'Lower the share for busy or long-distance links.' },
+    ],
+    faqs: [
+      { question: 'Why is my copy slower than the link speed?', answer: 'Links are sold in bits per second (1 Gbit/s is 125 MB/s), protocols add 5–10% overhead, other traffic shares the link, and over long distances TCP throughput is limited by latency and window size. Disk speed and file counts matter too.' },
+      { question: 'What is the difference between GB and GiB?', answer: 'A GB is 1,000,000,000 bytes and a GiB is 1,073,741,824 bytes. Disk makers and cloud bills use GB and TB; Windows shows GiB and TiB but labels them GB and TB.' },
+      { question: 'When should I ship data instead?', answer: 'For one-off migrations that would take more than about a week over the network, an offline device such as Azure Data Box or AWS Snowball is often faster and cheaper.' },
+    ],
+  },
+  'uuid-ulid-tool': {
+    component: 'uuid-ulid-tool',
+    features: [
+      { title: 'v4, v7 and ULID', description: 'Random UUID v4, time-ordered UUID v7 and ULIDs, up to 1,000 at a time.' },
+      { title: 'Any format', description: 'Lowercase, uppercase, {braces} for Windows GUIDs, no hyphens, or urn:uuid:.' },
+      { title: 'Decode anything', description: 'Shows the version, variant and creation time of UUID v1, v6 and v7 and ULIDs, and spots Microsoft GUIDs, nil and max UUIDs.' },
+      { title: 'Secure and local', description: 'Generated with your browser’s secure random number generator. Nothing is sent anywhere.' },
+    ],
+    howTo: [
+      { step: 'Choose UUID v4, v7 or ULID', detail: '' },
+      { step: 'Set how many and the format', detail: '' },
+      { step: 'Copy or download them', detail: '' },
+      { step: 'Paste any ID into the decoder to see what it contains', detail: '' },
+    ],
+    faqs: [
+      { question: 'Is a GUID the same as a UUID?', answer: 'Yes. GUID is Microsoft’s name for a UUID. Windows often shows them in upper case inside braces, such as {0F8FAD5B-D9CB-469F-A165-70867728950E}.' },
+      { question: 'Should I use UUID v4 or v7?', answer: 'v7 starts with a timestamp, so new IDs sort after old ones. That keeps database indexes compact and fast. v4 is fully random, which is better when you don’t want to reveal when an ID was created.' },
+      { question: 'What is a ULID?', answer: 'A 26-character, time-ordered identifier in Crockford base32. Like UUID v7 it sorts by creation time, and it is shorter and URL-safe.' },
+    ],
+  },
+  'http-reference': {
+    component: 'http-reference',
+    features: [
+      { title: 'Every status code', description: 'All standard codes plus common IIS, Nginx and Cloudflare codes, with common causes and which side to look at.' },
+      { title: 'Headers explained', description: 'Routing, auth, caching, CORS, security and diagnostic headers, with examples and gotchas.' },
+      { title: 'Explain a response', description: 'Paste curl -I or browser developer tools output and get each status and header explained.' },
+      { title: 'Search your way', description: 'By number, by class (5xx) or by words such as “timeout” or “cors”.' },
+    ],
+    howTo: [
+      { step: 'Search for a code or header', detail: 'Or switch to “Explain a response” and paste the headers.' },
+      { step: 'Read the common causes', detail: '' },
+      { step: 'Check the side it points to', detail: 'Client, server, or the proxy and load balancer in between.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between 502 and 504?', answer: 'Both come from a proxy or load balancer. 502 means the server behind it sent a bad response or none at all (crashed, wrong port, connection reset). 504 means it waited too long for an answer.' },
+      { question: 'What is the difference between 401 and 403?', answer: '401 means you aren’t authenticated, or your credentials failed. 403 means the server knows who you are but you aren’t allowed.' },
+      { question: 'Why do I see 499 in Nginx logs?', answer: '499 is Nginx’s own code for “client closed the request”: the client or an upstream proxy gave up before the server replied, usually because the backend was slow.' },
+    ],
+  },
+  'kubernetes-yaml-generator': {
+    component: 'kubernetes-yaml-generator',
+    features: [
+      { title: 'Everything an app needs', description: 'Namespace, ConfigMap, Deployment, Service, Ingress with TLS, HorizontalPodAutoscaler and PodDisruptionBudget in one file.' },
+      { title: 'Production defaults', description: 'Readiness and liveness probes, resource requests and limits, zero-downtime rolling updates and spreading across nodes.' },
+      { title: 'Hardened', description: 'Optional restricted Pod Security Standard: non-root user, read-only root filesystem, no privilege escalation, all capabilities dropped, seccomp.' },
+      { title: 'Checked as you type', description: 'Catches invalid names, memory in “m” instead of Mi, limits below requests, an autoscaler without a CPU request and secrets in plain env vars.' },
+    ],
+    howTo: [
+      { step: 'Enter the app name, namespace, image and port', detail: '' },
+      { step: 'Set resources and health checks', detail: '' },
+      { step: 'Choose how it is exposed and scaled', detail: '' },
+      { step: 'Download the YAML and apply it with a server-side dry run first', detail: '' },
+    ],
+    faqs: [
+      { question: 'Should I set CPU limits?', answer: 'Opinions differ. CPU limits can throttle a pod even when the node has spare CPU, so many teams set CPU requests and memory limits but no CPU limit. Memory limits matter more, because one pod can otherwise exhaust a node.' },
+      { question: 'Why doesn’t the Deployment have a replicas field?', answer: 'When an autoscaler manages the Deployment, setting replicas as well makes every kubectl apply reset the count. The HorizontalPodAutoscaler’s min and max replicas take over.' },
+      { question: 'Where should passwords go?', answer: 'In a Kubernetes Secret, or better an external secrets store such as Azure Key Vault or AWS Secrets Manager via the Secrets Store CSI driver or External Secrets Operator, never in a ConfigMap.' },
+    ],
+  },
 }

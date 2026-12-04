@@ -125,6 +125,7 @@ export const Apps: CollectionConfig = {
         { label: 'Wave 2 · Security & trust', value: '2' },
         { label: 'Wave 3 · Decision tools', value: '3' },
         { label: 'Wave 4 · Backlog', value: '4' },
+        { label: 'Wave 5 · Community toolbox', value: '5' },
       ],
     },
     {

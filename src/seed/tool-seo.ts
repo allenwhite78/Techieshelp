@@ -53,4 +53,10 @@ export const TOOL_SEO: Record<string, { title: string; description: string }> = 
   'llm-cost-estimator': { title: 'LLM API Cost Calculator', description: 'Estimate monthly AI API costs for Claude, GPT and Gemini models from your tokens per request and traffic, including caching and batch pricing.' },
   'reservation-breakeven': { title: 'Reserved Instance & Savings Plan Calculator', description: 'Find the break-even point for AWS and Azure reservations and savings plans, and how much you save at your real utilisation. Free.' },
   'egress-cost-estimator': { title: 'Cloud Egress Cost Calculator', description: 'Estimate AWS and Azure data transfer costs for internet egress, cross-region, cross-zone and NAT Gateway traffic before it lands on your bill.' },
+  'ioc-extractor': { title: 'IOC Extractor & URL Defanger', description: 'Extract IPs, domains, URLs, emails, hashes, CVEs and ATT&CK IDs from any text, then defang or refang them and export to CSV or JSON. Private.' },
+  'mtu-mss-calculator': { title: 'MTU & MSS Calculator (IPsec, GRE, VXLAN)', description: 'Work out the effective MTU and TCP MSS through IPsec, GRE, VXLAN, WireGuard, PPPoE and more, with ping tests and clamping commands.' },
+  'bandwidth-calculator': { title: 'Bandwidth & Transfer Time Calculator', description: 'How long will it take to copy 2 TB over 1 Gbit/s? Work out transfer time, the speed you need or data per window, with overhead included.' },
+  'uuid-ulid-tool': { title: 'UUID v4, v7 & ULID Generator and Decoder', description: 'Generate UUID v4, v7 and ULIDs in bulk, in any GUID format, and decode any UUID or ULID to see its version and creation time.' },
+  'http-reference': { title: 'HTTP Status Codes & Headers Explained', description: 'Every HTTP status code and common header with causes and fixes, including IIS, Nginx and Cloudflare codes. Paste headers to explain them.' },
+  'kubernetes-yaml-generator': { title: 'Kubernetes YAML Generator', description: 'Generate Kubernetes Deployment, Service, Ingress, HPA and PDB YAML with probes, resource limits and a hardened security context.' },
 }
