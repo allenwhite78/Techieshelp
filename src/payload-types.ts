@@ -399,6 +399,10 @@ export interface App {
         | 'header-analyzer'
         | 'security-headers'
         | 'cloud-naming'
+        | 'm365-licences'
+        | 'llm-cost'
+        | 'powershell-builder'
+        | 'windows-errors'
         | 'placeholder'
       )
     | null;

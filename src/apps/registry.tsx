@@ -21,5 +21,9 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'header-analyzer': dynamic(() => import('./HeaderAnalyzer')),
   'security-headers': dynamic(() => import('./SecurityHeaders')),
   'cloud-naming': dynamic(() => import('./CloudNaming')),
+  'm365-licences': dynamic(() => import('./M365Licences')),
+  'llm-cost': dynamic(() => import('./LlmCost')),
+  'powershell-builder': dynamic(() => import('./PowerShellBuilder')),
+  'windows-errors': dynamic(() => import('./WinErrors')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

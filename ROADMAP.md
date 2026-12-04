@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**47 tools in 8 categories.** 12 live · 0 in development · 35 planned.
+**47 tools in 8 categories.** 16 live · 0 in development · 31 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -29,10 +29,10 @@ _Client-side security and M365 tools that build credibility, plus timely cost to
 - ✅ Live **Security Header & CSP Builder** (Security & Compliance)
 - ✅ Live **VNet / VPC Address Overlap Checker** (Networking & DNS)
 - ✅ Live **SPF, DKIM & DMARC Record Generator** (Networking & DNS)
-- 📋 Planned **M365 & Exchange PowerShell Builder** (Sysadmin & Command Builders)
-- 📋 Planned **Microsoft 365 Licence Comparison** (Microsoft 365 & Endpoint)
-- 📋 Planned **Windows Error Code & BSOD Translator** (Microsoft 365 & Endpoint)
-- 📋 Planned **LLM Token & API Cost Estimator** (Cloud & FinOps)
+- ✅ Live **M365 & Exchange PowerShell Builder** (Sysadmin & Command Builders)
+- ✅ Live **Microsoft 365 Licence Comparison** (Microsoft 365 & Endpoint)
+- ✅ Live **Windows Error Code & BSOD Translator** (Microsoft 365 & Endpoint)
+- ✅ Live **LLM Token & API Cost Estimator** (Cloud & FinOps)
 
 ### Wave 3 · Decision tools
 
@@ -129,7 +129,7 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 | **Cron & Scheduled Task Generator** <br>`/apps/cron-task-generator` | Turn a plain-English schedule into cron syntax, or into a PowerShell command that creates a Windows scheduled task, and preview the next run times. | 1 | ✅ Live |  | linux, windows, automation, powershell |
 | **chmod & umask Calculator** <br>`/apps/chmod-calculator` | An interactive permission matrix that converts between numeric (755) and symbolic (rwxr-xr-x) permissions, including setuid, setgid, sticky bit and umask. | 4 | 📋 Planned |  | linux |
 | **LDAP & AD Filter Builder** <br>`/apps/ldap-filter-builder` | Build LDAP filters for disabled accounts, nested group membership, OUs, password age and more, with matching Get-ADUser / Get-ADObject PowerShell. | 4 | 📋 Planned | Microsoft 365 & Endpoint | active-directory, powershell, identity |
-| **M365 & Exchange PowerShell Builder** <br>`/apps/powershell-admin-builder` | Pick a task such as mailbox permissions, licence assignment or calendar delegation and get the right Exchange Online, Microsoft Graph or Entra PowerShell, with connection steps. | 2 | 📋 Planned | Microsoft 365 & Endpoint | powershell, exchange, microsoft-365, identity |
+| **M365 & Exchange PowerShell Builder** <br>`/apps/powershell-admin-builder` | Pick a task such as mailbox permissions, licence assignment or calendar delegation and get the right Exchange Online, Microsoft Graph or Entra PowerShell, with connection steps. | 2 | ✅ Live | Microsoft 365 & Endpoint | powershell, exchange, microsoft-365, identity |
 | **systemd Unit File Generator** <br>`/apps/systemd-unit-generator` | Generates systemd service and timer unit files with restart policies, sandboxing options and dependencies explained. | 4 | 📋 Planned |  | linux, automation |
 
 ### ▣ Infrastructure & Capacity
@@ -163,8 +163,8 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **Microsoft 365 Licence Comparison** <br>`/apps/m365-license-matrix` | A filterable matrix that matches the features you need, such as Intune, Defender, Entra ID P1/P2 and desktop apps, to the most cost-effective Microsoft 365 plan or add-on. | 2 | 📋 Planned | Cloud & FinOps | microsoft-365, cost, identity |
-| **Windows Error Code & BSOD Translator** <br>`/apps/windows-error-translator` | A searchable lookup for Windows hex error codes, Windows Update errors and stop codes, with likely causes and the commands to check each one. An optional AI explainer covers codes that aren’t in the database. _Includes the earlier "Error Code Explainer" idea._ | 2 | 📋 Planned |  | windows, troubleshooting |
+| **Microsoft 365 Licence Comparison** <br>`/apps/m365-license-matrix` | A filterable matrix that matches the features you need, such as Intune, Defender, Entra ID P1/P2 and desktop apps, to the most cost-effective Microsoft 365 plan or add-on. | 2 | ✅ Live | Cloud & FinOps | microsoft-365, cost, identity |
+| **Windows Error Code & BSOD Translator** <br>`/apps/windows-error-translator` | A searchable lookup for Windows hex error codes, Windows Update errors and stop codes, with likely causes and the commands to check each one, and decodes the structure of any HRESULT or NTSTATUS so unknown codes still point somewhere useful. _Includes the earlier "Error Code Explainer" idea. An opt-in, labelled AI explainer for unknown codes is a possible later addition._ | 2 | ✅ Live |  | windows, troubleshooting |
 | **SLA & Downtime Calculator** <br>`/apps/sla-downtime-calculator` | Converts availability percentages into allowed downtime per day, month and year, and calculates the combined SLA of dependent services. | 1 | ✅ Live | Architecture & Design | high-availability |
 | **Conditional Access Policy Planner** <br>`/apps/conditional-access-planner` | Builds a baseline set of Microsoft Entra Conditional Access policies (MFA, legacy authentication, device compliance, risk) from your licensing and requirements, with break-glass accounts covered. | 3 | 📋 Planned | Security & Compliance | identity, microsoft-365 |
 
@@ -176,7 +176,7 @@ Cloud cost, migration and TCO tools: know the bill before you commit.
 |---|---|---|---|---|---|
 | **VMware Exit Calculator** <br>`/apps/vmware-exit-calculator` | Models your estate’s cores, VMs and storage and compares the multi-year cost and effort of staying on VMware or moving to Hyper-V, Proxmox or the public cloud. | 3 | 📋 Planned | Infrastructure & Capacity | vmware, cost, azure, aws |
 | **Cloud vs On-Premises TCO Estimator** <br>`/apps/cloud-vs-onprem-tco` | A side-by-side comparison of hardware capex, power, space and licensing against monthly cloud spend for the same workload, over three to five years. | 3 | 📋 Planned | Infrastructure & Capacity | cost, azure, aws |
-| **LLM Token & API Cost Estimator** <br>`/apps/llm-cost-estimator` | Estimates token usage and monthly cost for AI features from prompt sizes, request volumes and caching, so you can compare model options before you build. | 2 | 📋 Planned | Data & Developer Utilities | ai, cost, api |
+| **LLM Token & API Cost Estimator** <br>`/apps/llm-cost-estimator` | Estimates token usage and monthly cost for AI features from prompt sizes, request volumes and caching, so you can compare model options before you build. | 2 | ✅ Live | Data & Developer Utilities | ai, cost, api |
 | **Reservations & Savings Plan Break-even** <br>`/apps/reservation-breakeven` | Compares on-demand, reserved instance and savings plan pricing over one and three years, showing the break-even point and the risk if usage drops. | 4 | 📋 Planned |  | cost, azure, aws |
 | **Cloud Egress Cost Estimator** <br>`/apps/egress-cost-estimator` | Estimates data transfer charges between regions, zones, the internet and on-premises for AWS and Azure, which helps when designing replication and hybrid connectivity. | 4 | 📋 Planned | Networking & DNS | cost, azure, aws, networking |
 
