@@ -739,3 +739,4 @@ table.result tr.bad td { background: rgb(244 63 94 / 0.06); }
 .raci-A, .raci-AR { color: #fff; background: color-mix(in oklab, var(--accent) 70%, #000); border-color: transparent; }
 .raci-C { color: var(--text); background: rgb(var(--tint) / 0.08); }
 .raci-I { color: var(--text-2); }
+.chip.chip-wrap { white-space: normal; max-width: 100%; }
