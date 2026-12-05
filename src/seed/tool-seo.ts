@@ -59,4 +59,10 @@ export const TOOL_SEO: Record<string, { title: string; description: string }> = 
   'uuid-ulid-tool': { title: 'UUID v4, v7 & ULID Generator and Decoder', description: 'Generate UUID v4, v7 and ULIDs in bulk, in any GUID format, and decode any UUID or ULID to see its version and creation time.' },
   'http-reference': { title: 'HTTP Status Codes & Headers Explained', description: 'Every HTTP status code and common header with causes and fixes, including IIS, Nginx and Cloudflare codes. Paste headers to explain them.' },
   'kubernetes-yaml-generator': { title: 'Kubernetes YAML Generator', description: 'Generate Kubernetes Deployment, Service, Ingress, HPA and PDB YAML with probes, resource limits and a hardened security context.' },
+  'docker-compose-builder': { title: 'Docker Compose Generator', description: 'Build docker-compose.yml with presets for Postgres, Redis, Nginx and more, health-checked dependencies, volumes and a .env file. Mistakes flagged.' },
+  'dns-record-generator': { title: 'DNS Record & Zone File Generator', description: 'Create A, CNAME, MX, TXT, SRV and CAA records with Microsoft 365 and Google presets, then export a BIND zone file, Azure CLI or PowerShell.' },
+  'windows-event-id-lookup': { title: 'Windows Event ID Lookup (4625, 4740…)', description: 'What Windows event IDs like 4625, 4740 and 7045 mean and what to look for, with logon and failure codes decoded and PowerShell or KQL queries.' },
+  'logrotate-generator': { title: 'logrotate Config Generator', description: 'Generate logrotate configs for Nginx, Apache, apps and Docker logs: rotation, retention, compression, su and postrotate, with each line explained.' },
+  'linux-acl-builder': { title: 'setfacl Command Builder & ACL Explainer', description: 'Build setfacl commands for users and groups with default ACLs and masks, preview the getfacl result, and explain getfacl output line by line.' },
+  'gitignore-generator': { title: '.gitignore & .editorconfig Generator', description: 'Combine .gitignore rules for your languages, IaC tools, editors and OS without duplicates, protect secrets, and build a matching .editorconfig.' },
 }

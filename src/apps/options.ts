@@ -53,5 +53,11 @@ export const appComponentOptions = [
   { label: 'UUID & ULID Generator and Decoder', value: 'uuid-ulid-tool' },
   { label: 'HTTP Status Code & Header Reference', value: 'http-reference' },
   { label: 'Kubernetes YAML Generator', value: 'kubernetes-yaml-generator' },
+  { label: 'Docker Compose Builder', value: 'docker-compose-builder' },
+  { label: 'DNS Record & Zone File Generator', value: 'dns-record-generator' },
+  { label: 'Windows Event ID Lookup', value: 'windows-event-id-lookup' },
+  { label: 'logrotate Config Generator', value: 'logrotate-generator' },
+  { label: 'Linux ACL (setfacl) Builder', value: 'linux-acl-builder' },
+  { label: '.gitignore & .editorconfig Generator', value: 'gitignore-generator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

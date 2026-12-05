@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**85 tools in 8 categories.** 53 live · 0 in development · 32 planned.
+**85 tools in 8 categories.** 59 live · 0 in development · 26 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -130,7 +130,7 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 | **Wi-Fi Channel & Capacity Planner** <br>`/apps/wifi-planner` | Plans 2.4, 5 and 6 GHz channels without overlap, and estimates how many access points you need for the area, users and devices. | 5 | 📋 Planned |  | wifi, networking |
 | **MTU & MSS Calculator** <br>`/apps/mtu-mss-calculator` | Works out the effective MTU and the TCP MSS to clamp for IPsec, GRE, VXLAN, WireGuard, PPPoE and other encapsulations, with the commands for common devices. | 5 | ✅ Live |  | networking, troubleshooting |
 | **Bandwidth & Transfer Time Calculator** <br>`/apps/bandwidth-calculator` | Converts between data size, link speed and time, with protocol overhead and utilisation, so you can plan migrations, backups and replication windows. | 5 | ✅ Live | Infrastructure & Capacity | networking, backup |
-| **DNS Record & Zone File Generator** <br>`/apps/dns-record-generator` | Builds correct A, AAAA, CNAME, MX, TXT, SRV, CAA and other records, with Microsoft 365 and Google presets, and outputs a BIND zone file, PowerShell or Azure DNS commands. | 5 | 📋 Planned |  | dns, email-security |
+| **DNS Record & Zone File Generator** <br>`/apps/dns-record-generator` | Builds correct A, AAAA, CNAME, MX, TXT, SRV, CAA and other records, with Microsoft 365 and Google presets, and outputs a BIND zone file, PowerShell or Azure DNS commands. | 5 | ✅ Live |  | dns, email-security |
 
 ### ❯ Sysadmin & Command Builders
 
@@ -145,9 +145,9 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 | **M365 & Exchange PowerShell Builder** <br>`/apps/powershell-admin-builder` | Pick a task such as mailbox permissions, licence assignment or calendar delegation and get the right Exchange Online, Microsoft Graph or Entra PowerShell, with connection steps. | 2 | ✅ Live | Microsoft 365 & Endpoint | powershell, exchange, microsoft-365, identity |
 | **systemd Unit File Generator** <br>`/apps/systemd-unit-generator` | Generates systemd service and timer unit files with restart policies, sandboxing options and dependencies explained. | 4 | ✅ Live |  | linux, automation |
 | **Group Policy to Intune Mapper** <br>`/apps/gpo-intune-mapper` | Look up common Group Policy settings and see the matching Intune settings catalog or CSP path, with notes on what has no equivalent. | 5 | 📋 Planned | Microsoft 365 & Endpoint | intune, active-directory, windows |
-| **Windows Event ID Lookup** <br>`/apps/windows-event-id-lookup` | A searchable reference of important Windows security, system and application event IDs, with what they mean, what to look for and ready-made PowerShell to query them. | 5 | 📋 Planned | Security & Compliance | windows, troubleshooting, active-directory |
-| **logrotate Config Generator** <br>`/apps/logrotate-generator` | Generates logrotate configs with rotation schedule, size limits, compression, retention and post-rotate commands, each option explained. | 5 | 📋 Planned |  | linux, automation |
-| **Linux ACL (setfacl) Builder** <br>`/apps/linux-acl-builder` | Builds setfacl commands for users, groups, masks and default ACLs, and explains getfacl output line by line. | 5 | 📋 Planned |  | linux |
+| **Windows Event ID Lookup** <br>`/apps/windows-event-id-lookup` | A searchable reference of important Windows security, system and application event IDs, with what they mean, what to look for and ready-made PowerShell to query them. | 5 | ✅ Live | Security & Compliance | windows, troubleshooting, active-directory |
+| **logrotate Config Generator** <br>`/apps/logrotate-generator` | Generates logrotate configs with rotation schedule, size limits, compression, retention and post-rotate commands, each option explained. | 5 | ✅ Live |  | linux, automation |
+| **Linux ACL (setfacl) Builder** <br>`/apps/linux-acl-builder` | Builds setfacl commands for users, groups, masks and default ACLs, and explains getfacl output line by line. | 5 | ✅ Live |  | linux |
 
 ### ▣ Infrastructure & Capacity
 
@@ -161,7 +161,7 @@ Storage, backup, power and compute sizing calculators.
 | **VM Consolidation & Right-sizing Calculator** <br>`/apps/vm-rightsizing-calculator` | Sizes hosts for a VM estate from vCPU, RAM and storage totals, with consolidation ratios, N+1 headroom and licensing core counts. | 4 | ✅ Live | Cloud & FinOps | vmware, cost |
 | **Terraform & Bicep Snippet Generator** <br>`/apps/iac-snippet-generator` | Generates Terraform (AzureRM and AWS) and Bicep for common resources such as networks, storage, key vaults and VMs, with secure defaults and tags. | 5 | 📋 Planned | Cloud & FinOps | terraform, azure, aws, automation |
 | **Kubernetes YAML Generator** <br>`/apps/kubernetes-yaml-generator` | Builds Kubernetes manifests (Deployment, Service, Ingress, HPA, ConfigMap, PodDisruptionBudget) with probes, resource limits and a hardened security context. | 5 | ✅ Live | Data & Developer Utilities | kubernetes, automation |
-| **Docker Compose Builder** <br>`/apps/docker-compose-builder` | Builds docker-compose.yml from a form, with healthchecks, restart policies, volumes, networks and environment variables, plus presets for common stacks. | 5 | 📋 Planned | Data & Developer Utilities | docker, automation |
+| **Docker Compose Builder** <br>`/apps/docker-compose-builder` | Builds docker-compose.yml from a form, with healthchecks, restart policies, volumes, networks and environment variables, plus presets for common stacks. | 5 | ✅ Live | Data & Developer Utilities | docker, automation |
 | **Cloud VM Size Converter** <br>`/apps/vm-size-converter` | Enter vCPU, memory and workload type (or an instance name) and see the closest equivalent sizes in AWS, Azure and Google Cloud. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, gcp, cost |
 | **Storage IOPS & Throughput Calculator** <br>`/apps/storage-iops-calculator` | Converts between IOPS, throughput and block size, applies RAID write penalties, and compares cloud disk tiers for the performance you need. | 5 | 📋 Planned |  | storage, azure, aws |
 | **Server Room Power & Cooling Calculator** <br>`/apps/power-cooling-calculator` | Adds up rack equipment to give total power in watts and kVA, cooling in BTU/h and kW, and the current per phase and per PDU. | 5 | 📋 Planned |  | high-availability |
@@ -180,7 +180,7 @@ Fast, zero-tracking formatters, decoders and testers for everyday engineering.
 | **Password & API Key Generator** <br>`/apps/password-key-generator` | Generates cryptographically strong passwords, passphrases, API keys and UUIDs in your browser, with an entropy estimate. | 4 | ✅ Live | Security & Compliance | encoding, identity |
 | **Timestamp & Time-zone Converter** <br>`/apps/timestamp-converter` | Converts between Unix epoch, ISO 8601, Windows FILETIME and common log formats across time zones, which helps when lining up logs from different systems. | 4 | ✅ Live |  | troubleshooting |
 | **UUID & ULID Generator and Decoder** <br>`/apps/uuid-ulid-tool` | Generates UUID v4 and v7 and ULIDs in bulk, and decodes any UUID or ULID to show its version, variant and embedded timestamp. | 5 | ✅ Live |  | encoding |
-| **.gitignore & .editorconfig Generator** <br>`/apps/gitignore-generator` | Combines .gitignore rules for languages, frameworks, IDEs and operating systems, and builds a matching .editorconfig. | 5 | 📋 Planned |  | automation |
+| **.gitignore & .editorconfig Generator** <br>`/apps/gitignore-generator` | Combines .gitignore rules for languages, frameworks, IDEs and operating systems, and builds a matching .editorconfig. | 5 | ✅ Live |  | automation |
 | **SQL Formatter & Explainer** <br>`/apps/sql-formatter` | Formats SQL for T-SQL, PostgreSQL and MySQL, and explains the query in plain English: tables, joins, filters and common performance pitfalls. | 5 | 📋 Planned |  | databases |
 | **HTTP Status Code & Header Reference** <br>`/apps/http-reference` | A searchable reference of HTTP status codes and headers, with common causes and which side to look at, and an explainer for pasted response headers. Includes IIS, Nginx and Cloudflare codes. | 5 | ✅ Live | Networking & DNS | http, troubleshooting, api |
 

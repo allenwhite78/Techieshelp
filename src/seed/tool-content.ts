@@ -1081,4 +1081,124 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Where should passwords go?', answer: 'In a Kubernetes Secret, or better an external secrets store such as Azure Key Vault or AWS Secrets Manager via the Secrets Store CSI driver or External Secrets Operator, never in a ConfigMap.' },
     ],
   },
+  'docker-compose-builder': {
+    component: 'docker-compose-builder',
+    features: [
+      { title: 'Presets for common stacks', description: 'PostgreSQL, MySQL, Redis, MongoDB, RabbitMQ, Nginx, Adminer and your own app, each with sensible volumes and health checks.' },
+      { title: 'Current Compose Specification', description: 'No obsolete version line; depends_on waits for health checks; named volumes and networks are declared for you.' },
+      { title: 'Mistakes caught', description: 'Port clashes, databases published to the internet, missing or circular dependencies, unpinned images and plain-text passwords.' },
+      { title: '.env included', description: 'Every ${VARIABLE} you use is listed in a ready-to-fill .env file, so secrets stay out of the compose file.' },
+    ],
+    howTo: [
+      { step: 'Add services from the presets', detail: 'Or start blank.' },
+      { step: 'Set ports, environment, volumes and dependencies', detail: '' },
+      { step: 'Fix anything flagged', detail: '' },
+      { step: 'Download docker-compose.yml and .env, then run docker compose up -d', detail: '' },
+    ],
+    faqs: [
+      { question: 'Do I still need “version:” at the top?', answer: 'No. Docker Compose v2 follows the Compose Specification, which ignores the version line and warns that it is obsolete.' },
+      { question: 'Should I publish my database port?', answer: 'Usually not. Containers on the same Compose network reach each other by service name without published ports. If you need access from the host, bind to 127.0.0.1 so it isn’t exposed to the network.' },
+      { question: 'What is the difference between a named volume and a bind mount?', answer: 'A named volume (pgdata:/var/lib/postgresql/data) is managed by Docker and is the safe choice for databases. A bind mount (./config:/etc/app) maps a folder from the host, which suits config files and source code during development.' },
+    ],
+  },
+  'dns-record-generator': {
+    component: 'dns-record-generator',
+    features: [
+      { title: 'Every common record type', description: 'A, AAAA, CNAME, MX, TXT, SRV, CAA, NS and PTR, with the fields each needs.' },
+      { title: 'Presets', description: 'Microsoft 365 mail and DKIM, Intune enrolment, Google Workspace, CAA for Let’s Encrypt and DigiCert, and a “never sends mail” lockdown.' },
+      { title: 'Mistakes caught', description: 'CNAMEs at the apex or alongside other records, MX records pointing at IPs, duplicate SPF records, DMARC in the wrong place and names with the domain typed twice.' },
+      { title: 'Ready to import', description: 'A BIND zone file most DNS hosts can import, plus Azure CLI and Windows DNS PowerShell, and dig commands to check the result.' },
+    ],
+    howTo: [
+      { step: 'Enter your domain', detail: '' },
+      { step: 'Add presets or individual records', detail: 'Names are relative: use @ for the domain and www, not www.contoso.com.' },
+      { step: 'Fix anything flagged', detail: '' },
+      { step: 'Import the zone file or run the commands, then check with dig', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why can’t I put a CNAME on my root domain?', answer: 'The DNS standard doesn’t allow a CNAME alongside other records, and the zone apex always has SOA and NS records. Use an A record, or your DNS host’s ALIAS, ANAME or alias record (Azure DNS, Route 53 and Cloudflare all offer one).' },
+      { question: 'What does a CAA record do?', answer: 'It lists the certificate authorities allowed to issue certificates for your domain. Others must refuse, which makes it harder for someone to get a certificate for your domain fraudulently.' },
+      { question: 'What is a null MX record?', answer: 'An MX record with priority 0 pointing to “.” (RFC 7505). It says the domain never receives email, so senders fail immediately instead of retrying for days.' },
+    ],
+  },
+  'windows-event-id-lookup': {
+    component: 'windows-event-id-lookup',
+    features: [
+      { title: 'The events that matter', description: 'Logons, lockouts, account and group changes, Kerberos, services, scheduled tasks, crashes, disks, updates, RDP, PowerShell and Defender.' },
+      { title: 'What to look for', description: 'Each event explains what it means and the patterns that suggest an attack or a fault.' },
+      { title: 'Codes decoded', description: 'Logon types, 4625 status codes and Kerberos failure codes in plain English.' },
+      { title: 'Ready-made queries', description: 'Pick events and get PowerShell, an Event Viewer XML filter, or KQL for Microsoft Sentinel and Log Analytics.' },
+    ],
+    howTo: [
+      { step: 'Search by ID or by what happened', detail: 'e.g. 4625, lockout or “service installed”.' },
+      { step: 'Decode any status or logon type codes', detail: '' },
+      { step: 'Tick the events you want to query', detail: '' },
+      { step: 'Copy the PowerShell, XML filter or KQL', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why can’t I find 4740 on the user’s PC?', answer: 'Account lockouts for domain accounts are logged on domain controllers, specifically the one holding the PDC emulator role. Its Caller Computer Name field shows where the bad passwords came from.' },
+      { question: 'Why are some Security events missing?', answer: 'Many are only logged when the matching advanced audit policy is enabled, for example process creation (4688), directory service changes (5136) and object access (4663). Configure them through Group Policy or Intune.' },
+      { question: 'What is the difference between 4625 status and sub status?', answer: 'Status is the general reason, often 0xC000006D (bad user name or password). Sub Status is the specific cause, such as 0xC000006A (wrong password) or 0xC0000064 (user doesn’t exist).' },
+    ],
+  },
+  'logrotate-generator': {
+    component: 'logrotate-generator',
+    features: [
+      { title: 'Presets', description: 'Nginx, Apache, an app without a reload signal, Docker json-file logs and a custom syslog file.' },
+      { title: 'Every common option', description: 'Daily, weekly, monthly or size-based rotation, retention, compression, date suffixes, create or copytruncate, su and postrotate scripts.' },
+      { title: 'Explained, correctly', description: 'Optional comments explain each directive, on their own lines, because logrotate doesn’t allow comments after a directive.' },
+      { title: 'Install and test', description: 'Commands to install the file, dry-run it with --debug and force a rotation.' },
+    ],
+    howTo: [
+      { step: 'Pick a preset or enter your log paths', detail: '' },
+      { step: 'Choose how often to rotate and how many to keep', detail: '' },
+      { step: 'Choose create plus a reload, or copytruncate', detail: '' },
+      { step: 'Install it in /etc/logrotate.d and test with --debug', detail: '' },
+    ],
+    faqs: [
+      { question: 'Should I use copytruncate?', answer: 'Only when the application can’t reopen its log file. copytruncate copies the log and then empties it, and anything written in between is lost. If the app supports a reload or signal (like Nginx’s USR1), use create with a postrotate command instead.' },
+      { question: 'Why does logrotate say “insecure permissions”?', answer: 'The log folder is writable by a user other than root. Add su with the owning user and group (for example su myapp myapp) so logrotate rotates as that user.' },
+      { question: 'When does logrotate run?', answer: 'Once a day on most distributions, from a systemd timer (logrotate.timer) or /etc/cron.daily. Size limits are only checked then, so run it more often if logs grow quickly.' },
+    ],
+  },
+  'linux-acl-builder': {
+    component: 'linux-acl-builder',
+    features: [
+      { title: 'setfacl without the syntax', description: 'Add, change, remove or replace ACL entries for users, groups, the mask and others, recursively if you like.' },
+      { title: 'Inheritance done right', description: 'Optionally adds matching default ACLs so new files and folders get the same access, and uses X so files don’t become executable.' },
+      { title: 'See the result first', description: 'Previews what getfacl will show, including the recalculated mask and effective rights.' },
+      { title: 'Explain getfacl', description: 'Paste getfacl output and each line is explained in plain English.' },
+    ],
+    howTo: [
+      { step: 'Enter the path and choose add, remove or replace', detail: '' },
+      { step: 'Add users and groups with their permissions', detail: '' },
+      { step: 'Check the getfacl preview', detail: '' },
+      { step: 'Copy the commands and run them', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the ACL mask?', answer: 'The most permission any named user, named group or the owning group can get. If the mask is r-x, a user given rwx effectively only has r-x. setfacl recalculates it automatically unless you set it, and chmod on the group bits changes it.' },
+      { question: 'What is a default ACL?', answer: 'An ACL on a folder that new files and subfolders inherit. Without one, files created later only get normal permissions.' },
+      { question: 'What is the difference between x and X?', answer: 'x makes everything executable. X only adds execute to folders, and to files that already have execute for someone, which is what you want when applying access recursively.' },
+    ],
+  },
+  'gitignore-generator': {
+    component: 'gitignore-generator',
+    features: [
+      { title: 'Combine any stack', description: 'Languages and frameworks, infrastructure tools, editors and operating systems, merged into one tidy file without duplicates.' },
+      { title: 'Secrets protection', description: 'A safety section ignores .env files, keys, certificates and credential files, while keeping .env.example.' },
+      { title: '.editorconfig too', description: 'Consistent indentation, line endings and whitespace, with sensible overrides for Go, Python, PowerShell, YAML and Makefiles.' },
+      { title: 'Fix what’s already tracked', description: 'Commands to stop tracking files you’ve committed and now want ignored.' },
+    ],
+    howTo: [
+      { step: 'Tick your languages, tools, editors and operating systems', detail: '' },
+      { step: 'Add any project-specific rules', detail: '' },
+      { step: 'Set your editor preferences', detail: '' },
+      { step: 'Download both files into the root of your repository', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why is a file still tracked after I added it to .gitignore?', answer: '.gitignore only applies to files that aren’t tracked yet. Remove it from the index with git rm --cached (your local copy stays), then commit.' },
+      { question: 'I committed a secret. Is ignoring it enough?', answer: 'No. It stays in the repository history. Rotate the secret (change the password or key) straight away, then remove it from history if needed.' },
+      { question: 'What does .editorconfig do?', answer: 'It tells editors and IDEs which indentation, line endings and character set to use for each file type, so everyone on a project formats files the same way.' },
+    ],
+  },
 }

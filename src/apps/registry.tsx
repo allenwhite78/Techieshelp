@@ -62,5 +62,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'uuid-ulid-tool': dynamic(() => import('./UuidUlid')),
   'http-reference': dynamic(() => import('./HttpReference')),
   'kubernetes-yaml-generator': dynamic(() => import('./K8sYaml')),
+  'docker-compose-builder': dynamic(() => import('./DockerCompose')),
+  'dns-record-generator': dynamic(() => import('./DnsRecords')),
+  'windows-event-id-lookup': dynamic(() => import('./EventIds')),
+  'logrotate-generator': dynamic(() => import('./Logrotate')),
+  'linux-acl-builder': dynamic(() => import('./LinuxAcl')),
+  'gitignore-generator': dynamic(() => import('./Gitignore')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

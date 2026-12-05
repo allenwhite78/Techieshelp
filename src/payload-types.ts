@@ -440,6 +440,12 @@ export interface App {
         | 'uuid-ulid-tool'
         | 'http-reference'
         | 'kubernetes-yaml-generator'
+        | 'docker-compose-builder'
+        | 'dns-record-generator'
+        | 'windows-event-id-lookup'
+        | 'logrotate-generator'
+        | 'linux-acl-builder'
+        | 'gitignore-generator'
         | 'placeholder'
       )
     | null;
