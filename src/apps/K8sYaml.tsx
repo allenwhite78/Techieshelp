@@ -7,11 +7,15 @@ const TOOL = 'kubernetes-yaml-generator'
 const SAMPLE_ENV = 'LOG_LEVEL=info\nASPNETCORE_URLS=http://+:8080'
 
 export default function K8sYaml({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(DEFAULTS, query)
+  // The ingress host name is an environment detail (principle 1.4): kept out of the share link.
+  const { host: defaultHost, ...urlDefaults } = DEFAULTS
+  const [s, set, reset] = useUrlState(urlDefaults, query)
+  const [host, setHost] = useState(defaultHost)
   // Environment values may be sensitive, so they stay out of the share link.
   const [env, setEnv] = useState(SAMPLE_ENV)
   const i: Inputs = {
     ...s,
+    host,
     probe: (['http', 'tcp', 'none'].includes(s.probe) ? s.probe : 'http') as Inputs['probe'],
     service: (['none', 'ClusterIP', 'NodePort', 'LoadBalancer'].includes(s.service) ? s.service : 'ClusterIP') as Inputs['service'],
   }
@@ -19,16 +23,16 @@ export default function K8sYaml({ query }: ToolProps) {
   const errors = issues.filter((x) => x.level === 'error')
   const err = (f: string) => issues.find((x) => x.field === f && x.level === 'error')?.msg ?? null
   const yaml = errors.length ? '' : generate(i, env)
-  const text = (k: keyof Inputs, label: string, hint?: string, placeholder?: string) => (
+  const text = (k: Exclude<keyof Inputs, 'host'>, label: string, hint?: string, placeholder?: string) => (
     <Field label={label} hint={hint} error={err(k)}>{(id) => <input id={id} className="mono" value={String(s[k])} placeholder={placeholder} onChange={(e) => set({ [k]: e.target.value } as never)} spellCheck={false} />}</Field>
   )
-  const num = (k: keyof Inputs, label: string, hint?: string) => (
+  const num = (k: Exclude<keyof Inputs, 'host'>, label: string, hint?: string) => (
     <Field label={label} hint={hint} error={err(k)}>{(id) => <input id={id} className="mono" inputMode="numeric" value={String(s[k])} onChange={(e) => set({ [k]: Number(e.target.value) || 0 } as never)} />}</Field>
   )
 
   return (
     <div className="tool">
-      <ToolBar tool={TOOL} onSample={() => { reset(DEFAULTS); setEnv(SAMPLE_ENV) }} onClear={() => setEnv('')} share />
+      <ToolBar tool={TOOL} onSample={() => { reset(urlDefaults); setHost(defaultHost); setEnv(SAMPLE_ENV) }} onClear={() => setEnv('')} share />
       <div className="tool-grid">
         {text('name', 'App name', 'Used for every object and the app.kubernetes.io/name label')}
         {text('namespace', 'Namespace')}
@@ -60,7 +64,7 @@ export default function K8sYaml({ query }: ToolProps) {
       {s.ingress && (
         <>
           <div className="tool-grid">
-            {text('host', 'Host name')}
+            <Field label="Host name" hint="Not added to the share link" error={err('host')}>{(id) => <input id={id} className="mono" value={host} onChange={(e) => setHost(e.target.value)} spellCheck={false} />}</Field>
             {text('path', 'Path')}
             {text('ingressClass', 'Ingress class', 'nginx, traefik, azure-application-gateway…')}
           </div>

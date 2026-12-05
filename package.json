@@ -15,7 +15,8 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "roadmap": "tsx scripts/roadmap-md.ts",
     "test": "vitest run",
-    "sync:tools": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-tools.ts"
+    "sync:tools": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-tools.ts",
+    "import:articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-articles.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

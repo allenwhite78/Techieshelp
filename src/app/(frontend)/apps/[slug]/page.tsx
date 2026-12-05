@@ -82,7 +82,7 @@ export default async function AppPage({ params, searchParams }: P) {
           <div>
             <div style={{ display: 'flex', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
               <StatusChip status={app.status} />
-              {app.audience && <span className="chip">For {app.audience}</span>}
+              {app.audience && <span className="chip chip-wrap">For {app.audience}</span>}
             </div>
             <h1>{app.name}</h1>
           </div>
