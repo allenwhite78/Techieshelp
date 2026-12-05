@@ -1201,4 +1201,123 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What does .editorconfig do?', answer: 'It tells editors and IDEs which indentation, line endings and character set to use for each file type, so everyone on a project formats files the same way.' },
     ],
   },
+  'password-policy-checker': {
+    component: 'password-policy-checker',
+    features: [
+      { title: 'Checked against current guidance', description: 'NIST SP 800-63B-4 (2025), NCSC and Microsoft recommendations on length, complexity, expiry, blocklists, lockout, paste and security questions.' },
+      { title: 'Clear verdicts', description: 'Each rule is marked aligned, could be better or conflicts with guidance, with the reason and what to change.' },
+      { title: 'Settings to apply', description: 'Active Directory default and fine-grained password policy PowerShell, plus the Entra ID expiry and Password Protection settings.' },
+      { title: 'Policy wording', description: 'A plain-English password standard you can paste into your handbook or ISMS.' },
+    ],
+    howTo: [
+      { step: 'Enter your current password rules', detail: 'The sample is a typical older policy.' },
+      { step: 'Read the findings', detail: 'Start with anything marked as a conflict.' },
+      { step: 'Apply the settings and update your written policy', detail: '' },
+    ],
+    faqs: [
+      { question: 'Does NIST still recommend changing passwords every 90 days?', answer: 'No. NIST SP 800-63B-4 says verifiers shall not require periodic password changes, but shall force a change when there is evidence a password has been compromised. NCSC and Microsoft give the same advice.' },
+      { question: 'What minimum length does NIST require?', answer: 'At least 15 characters where the password is the only authentication factor, and at least 8 where it is one factor of multifactor authentication. Systems should accept at least 64 characters.' },
+      { question: 'Are complexity rules bad?', answer: 'NIST now says they shall not be imposed. Rules like “one capital, one number, one symbol” lead to predictable passwords such as Summer2026!. Length plus a check against breached and common passwords works better.' },
+    ],
+  },
+  'phishing-triage-checklist': {
+    component: 'phishing-triage-checklist',
+    features: [
+      { title: 'Guided questions', description: 'Sender, content, links, attachments and verification checks, with examples of what to look for.' },
+      { title: 'A verdict and its type', description: 'Likely safe, spam, suspicious, phishing or business email compromise, and whether it’s after credentials, money or a malware foothold.' },
+      { title: 'Next steps that fit', description: 'Containment first if credentials were entered or a file was opened, then purge, block, submit and warn.' },
+      { title: 'Ticket note', description: 'A ready-to-paste note with the indicators, what the user did and a checklist of actions, with the sender defanged.' },
+    ],
+    howTo: [
+      { step: 'Enter the basic details of the reported email', detail: '' },
+      { step: 'Answer the questions: Yes, No or Not sure', detail: '' },
+      { step: 'Record what the user did', detail: '' },
+      { step: 'Follow the next steps and paste the ticket note', detail: '' },
+    ],
+    faqs: [
+      { question: 'What should I do first if someone entered their password?', answer: 'Reset the password, revoke all sessions and review the account’s MFA methods straight away, then check sign-in logs, inbox rules, forwarding and app consents for signs the attacker got in.' },
+      { question: 'What is business email compromise?', answer: 'Fraud where an attacker impersonates, or takes over, a trusted person or supplier to get money or data, often by changing bank details on an invoice. There may be no link or attachment at all, which is why it gets past filters.' },
+      { question: 'Why are HTML and SVG attachments risky?', answer: 'They open in a browser and can show a convincing fake sign-in page or run script, without needing macros. They are now one of the most common phishing attachment types.' },
+    ],
+  },
+  'storage-iops-calculator': {
+    component: 'storage-iops-calculator',
+    features: [
+      { title: 'IOPS and throughput', description: 'Converts IOPS and block size to MB/s, with workload profiles for databases, file servers, VDI, backup and logs.' },
+      { title: 'RAID write penalty', description: 'Back-end IOPS for RAID 0, 1/10, 5 and 6, and the number of disks needed for performance and for capacity.' },
+      { title: 'Cloud disks', description: 'The Azure Premium SSD, Premium SSD v2, AWS gp3 and Google Hyperdisk options that meet the same IOPS and throughput.' },
+      { title: 'Honest caveats', description: 'Typical per-drive figures, plus a reminder that VM and instance limits apply too.' },
+    ],
+    howTo: [
+      { step: 'Pick a workload profile or enter the block size and read %', detail: '' },
+      { step: 'Enter the IOPS you need', detail: '' },
+      { step: 'Choose a RAID level, disk type and capacity', detail: '' },
+      { step: 'Compare with the cloud disk options', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the RAID write penalty?', answer: 'The extra disk operations each write causes: 2 for RAID 1 and 10 (two copies), 4 for RAID 5 (read data and parity, write both) and 6 for RAID 6. Writes therefore cost far more than reads on parity RAID.' },
+      { question: 'How do IOPS and throughput relate?', answer: 'Throughput is IOPS multiplied by block size. 5,000 IOPS at 8 KB is about 39 MB/s; the same IOPS at 64 KB is about 312 MB/s. Small random I/O is limited by IOPS, large sequential I/O by throughput.' },
+      { question: 'How do I measure my real IOPS?', answer: 'On Windows use Performance Monitor (Disk Transfers/sec) or diskspd; on Linux use iostat or fio. Measure at peak times rather than averages.' },
+    ],
+  },
+  'power-cooling-calculator': {
+    component: 'power-cooling-calculator',
+    features: [
+      { title: 'Add up a rack', description: 'List equipment with quantities and watts, or use typical figures for servers, storage, switches and firewalls.' },
+      { title: 'Power and heat', description: 'Watts, kVA, BTU/h, cooling kW and tons, allowing for real load, power factor and growth.' },
+      { title: 'Current and PDUs', description: 'Amps for single- or three-phase supplies, and how many PDUs you need at the 80% continuous-load limit, with A+B feeds.' },
+      { title: 'Saved locally', description: 'Your equipment list stays in your browser for next time.' },
+    ],
+    howTo: [
+      { step: 'Add the equipment in the rack', detail: 'Use measured watts where you have them.' },
+      { step: 'Set the load %, power factor and growth', detail: '' },
+      { step: 'Choose the supply and PDU rating', detail: '' },
+      { step: 'Read the power, cooling and PDU results', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I convert watts to BTU/h?', answer: 'Multiply by 3.412. Nearly all the electrical power used by IT equipment turns into heat, so a 5 kW rack needs about 17,000 BTU/h (roughly 1.4 tons) of cooling.' },
+      { question: 'Why not use the nameplate wattage?', answer: 'Power supply ratings are the maximum the PSU can deliver, not what the server draws. Typical servers draw 40–70% of nameplate, so planning on nameplate wastes power and cooling capacity.' },
+      { question: 'What is the 80% rule?', answer: 'Circuits and PDUs shouldn’t carry more than 80% of their rating continuously. With dual A and B feeds, each side must be able to carry the whole load if the other fails, so plan each at 40% or less.' },
+    ],
+  },
+  'capacity-planner': {
+    component: 'capacity-planner',
+    features: [
+      { title: 'Users to requests per second', description: 'From total users, how many are active, what they do and how spiky the peak is.' },
+      { title: 'Instances that survive failure', description: 'Instances or pods from CPU time per request, with spare capacity spread evenly across zones, and the load if a zone fails.' },
+      { title: 'Concurrency and bandwidth', description: 'Requests in flight (Little’s law) and peak bandwidth, for connection pools and network sizing.' },
+      { title: 'Autoscaling settings', description: 'Suggested minimum and maximum for VM scale sets, auto scaling groups and Kubernetes autoscalers.' },
+    ],
+    howTo: [
+      { step: 'Describe the users and how they use the app', detail: '' },
+      { step: 'Enter CPU time per request and the instance size', detail: 'From profiling or a quick load test.' },
+      { step: 'Choose zones and spares', detail: '' },
+      { step: 'Check the zone-failure result and copy the autoscaling settings', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I find CPU time per request?', answer: 'Run a load test at a steady rate and note CPU use: if one 2-vCPU instance handles 40 requests per second at 50% CPU, each request uses 2 × 1000 ms × 0.5 ÷ 40 = 25 ms of CPU.' },
+      { question: 'What is Little’s law?', answer: 'The average number of requests in the system equals the arrival rate multiplied by the average time each spends there. 500 requests per second at 120 ms means about 60 requests in flight, which guides thread and connection pool sizes.' },
+      { question: 'Why spread instances evenly across zones?', answer: 'If a zone fails you lose its share of capacity. With equal numbers per zone you can predict exactly what the survivors must carry, and size so they stay below about 90% CPU.' },
+    ],
+  },
+  'raci-matrix-builder': {
+    component: 'raci-matrix-builder',
+    features: [
+      { title: 'Click to fill', description: 'Add roles and tasks, then click cells to cycle through R, A, A/R, C and I.' },
+      { title: 'Mistakes caught', description: 'Tasks with no Accountable owner, more than one, nobody Responsible, too many Consulted, bottleneck roles and roles with nothing to do.' },
+      { title: 'Templates', description: 'Change and release, major incidents, a cloud landing zone, and joiners, movers and leavers.' },
+      { title: 'Export', description: 'Markdown for Confluence, wikis and Teams, or CSV for Excel. Saved in your browser.' },
+    ],
+    howTo: [
+      { step: 'Start from a template or blank', detail: '' },
+      { step: 'Add your roles and tasks', detail: 'Use roles rather than named people where you can.' },
+      { step: 'Click cells to assign R, A, C or I', detail: '' },
+      { step: 'Fix anything flagged, then export', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between Responsible and Accountable?', answer: 'Responsible people do the work; there can be several. The Accountable person owns the outcome, makes the final decision and signs it off; there should be exactly one per task.' },
+      { question: 'What is the difference between Consulted and Informed?', answer: 'Consulted people are asked for their input before or during the work, which is a two-way conversation. Informed people are told the result afterwards.' },
+      { question: 'Can the same person be Accountable and Responsible?', answer: 'Yes, often on smaller tasks: mark them A/R. If one role is accountable for most tasks, it is probably a bottleneck.' },
+    ],
+  },
 }

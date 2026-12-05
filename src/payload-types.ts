@@ -446,6 +446,12 @@ export interface App {
         | 'logrotate-generator'
         | 'linux-acl-builder'
         | 'gitignore-generator'
+        | 'password-policy-checker'
+        | 'phishing-triage-checklist'
+        | 'storage-iops-calculator'
+        | 'power-cooling-calculator'
+        | 'capacity-planner'
+        | 'raci-matrix-builder'
         | 'placeholder'
       )
     | null;

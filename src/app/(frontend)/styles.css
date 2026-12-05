@@ -720,3 +720,19 @@ mark.rx.alt { background: color-mix(in oklab, var(--violet) 32%, transparent); }
 .dns-extra { display: flex; gap: 4px; min-width: 70px; }
 .dns-extra input { width: 62px; }
 table.result tr.bad td { background: rgb(244 63 94 / 0.06); }
+.triage-q { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.triage-q:last-child { border-bottom: 0; }
+.triage-q > div:first-child { min-width: 0; flex: 1; }
+.triage-q .seg { flex-shrink: 0; min-width: 230px; }
+@media (max-width: 640px) { .triage-q { flex-direction: column; align-items: stretch; } }
+.raci th { vertical-align: bottom; }
+.raci th input { min-width: 132px; width: 100%; font-size: 13px; padding: 5px 7px; }
+.raci th .btn { padding: 2px 6px; margin-top: 4px; }
+.raci td:first-child input { min-width: 250px; width: 100%; }
+.raci-cell { text-align: center; }
+.raci-code { width: 44px; height: 34px; border-radius: 8px; border: 1px solid var(--line-2); background: transparent; color: var(--muted); font: 600 14px var(--mono); cursor: pointer; }
+.raci-code:hover, .raci-code:focus-visible { border-color: var(--accent); }
+.raci-R { color: var(--accent); border-color: color-mix(in oklab, var(--accent) 60%, transparent); }
+.raci-A, .raci-AR { color: #fff; background: color-mix(in oklab, var(--accent) 70%, #000); border-color: transparent; }
+.raci-C { color: var(--text); background: rgb(var(--tint) / 0.08); }
+.raci-I { color: var(--text-2); }

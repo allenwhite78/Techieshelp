@@ -59,5 +59,11 @@ export const appComponentOptions = [
   { label: 'logrotate Config Generator', value: 'logrotate-generator' },
   { label: 'Linux ACL (setfacl) Builder', value: 'linux-acl-builder' },
   { label: '.gitignore & .editorconfig Generator', value: 'gitignore-generator' },
+  { label: 'Password Policy Checker (NIST & NCSC)', value: 'password-policy-checker' },
+  { label: 'Phishing Triage Checklist', value: 'phishing-triage-checklist' },
+  { label: 'Storage IOPS & Throughput Calculator', value: 'storage-iops-calculator' },
+  { label: 'Server Room Power & Cooling Calculator', value: 'power-cooling-calculator' },
+  { label: 'Application Capacity Planner', value: 'capacity-planner' },
+  { label: 'RACI Matrix Builder', value: 'raci-matrix-builder' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

@@ -68,5 +68,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'logrotate-generator': dynamic(() => import('./Logrotate')),
   'linux-acl-builder': dynamic(() => import('./LinuxAcl')),
   'gitignore-generator': dynamic(() => import('./Gitignore')),
+  'password-policy-checker': dynamic(() => import('./PasswordPolicy')),
+  'phishing-triage-checklist': dynamic(() => import('./PhishingTriage')),
+  'storage-iops-calculator': dynamic(() => import('./StorageIops')),
+  'power-cooling-calculator': dynamic(() => import('./PowerCooling')),
+  'capacity-planner': dynamic(() => import('./CapacityPlanner')),
+  'raci-matrix-builder': dynamic(() => import('./Raci')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

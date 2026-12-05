@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**85 tools in 8 categories.** 59 live · 0 in development · 26 planned.
+**85 tools in 8 categories.** 65 live · 0 in development · 20 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -92,8 +92,8 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **Cloud Resource Naming Generator** <br>`/apps/cloud-naming-generator` | Builds a naming convention from your organisation, environment, region and workload, in line with Azure CAF and AWS tagging guidance, and generates names that fit each resource’s length and character rules. | 2 | ✅ Live | Cloud & FinOps | azure, aws, automation |
 | **Well-Architected Review Checklist** <br>`/apps/well-architected-checklist` | An interactive review covering operations, security, reliability, performance, cost and sustainability, aligned to the AWS and Azure Well-Architected frameworks, with an exportable action list. | 3 | ✅ Live | Cloud & FinOps | aws, azure, high-availability, cost |
 | **C4 & ArchiMate Diagram Generator** <br>`/apps/architecture-diagram-generator` | Describe actors, systems, containers, technology and relationships as simple text, and get C4 diagrams as Mermaid and C4-PlantUML plus ArchiMate as PlantUML, Open Group Exchange XML and draw.io, with a live preview. | 5 | 📋 Planned |  | documentation |
-| **RACI Matrix Builder** <br>`/apps/raci-matrix-builder` | Build a RACI matrix for a project or service, with checks for missing or multiple Accountables, and export it to CSV, Markdown or Excel-ready tables. | 5 | 📋 Planned |  | governance, documentation |
-| **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need, with headroom and N+1. | 5 | 📋 Planned | Infrastructure & Capacity | high-availability, cost |
+| **RACI Matrix Builder** <br>`/apps/raci-matrix-builder` | Build a RACI matrix for a project or service, with checks for missing or multiple Accountables, and export it to CSV, Markdown or Excel-ready tables. | 5 | ✅ Live |  | governance, documentation |
+| **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need, with headroom and N+1. | 5 | ✅ Live | Infrastructure & Capacity | high-availability, cost |
 | **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
 | **Risk Register & RAID Log** <br>`/apps/raid-log-generator` | Capture risks, assumptions, issues and dependencies with likelihood-impact scoring, a heat map and owners, and export to CSV or Markdown. | 5 | 📋 Planned |  | governance, documentation |
 
@@ -110,9 +110,9 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **Incident Response Triage Playbooks** <br>`/apps/incident-response-playbooks` | Interactive triage and containment checklists for ransomware, compromised Microsoft 365 accounts and phishing, with an exportable timestamped log of the actions taken. | 4 | ✅ Live | Microsoft 365 & Endpoint | incident-response, microsoft-365 |
 | **Compliance Readiness Mapper** <br>`/apps/compliance-readiness-mapper` | Answer 24 common security controls once and see your readiness for Cyber Essentials, ISO 27001, SOC 2, NIST CSF 2.0, NIS2 and GDPR, with clause references and an exportable gap list. | 3 | ✅ Live |  | compliance |
 | **Log & Config Sanitizer** <br>`/apps/log-sanitizer` | Removes or consistently masks internal IPs, MAC addresses, hostnames, usernames and email addresses from logs and configs, so you can share them with vendor support safely. Runs entirely in your browser. | 1 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
-| **Phishing Triage Checklist** <br>`/apps/phishing-triage-checklist` | Walk through sender, header, link and attachment checks for a reported email and get a verdict (safe, spam, phishing) with the next steps and a ticket note. | 5 | 📋 Planned | Microsoft 365 & Endpoint | email-security, incident-response |
+| **Phishing Triage Checklist** <br>`/apps/phishing-triage-checklist` | Walk through sender, header, link and attachment checks for a reported email and get a verdict (safe, spam, phishing) with the next steps and a ticket note. | 5 | ✅ Live | Microsoft 365 & Endpoint | email-security, incident-response |
 | **IT Security Policy Generator** <br>`/apps/security-policy-generator` | Generates editable IT policies (acceptable use, passwords and MFA, BYOD, remote working, data handling) tailored to your organisation and aligned to Cyber Essentials and ISO 27001. | 5 | 📋 Planned |  | compliance, governance |
-| **Password Policy Checker (NIST & NCSC)** <br>`/apps/password-policy-checker` | Enter your current password rules and see how they compare with NIST SP 800-63B and NCSC guidance, with what to change and the Entra ID or AD settings to do it. | 5 | 📋 Planned |  | identity, compliance |
+| **Password Policy Checker (NIST & NCSC)** <br>`/apps/password-policy-checker` | Enter your current password rules and see how they compare with NIST SP 800-63B and NCSC guidance, with what to change and the Entra ID or AD settings to do it. | 5 | ✅ Live |  | identity, compliance |
 | **IOC Extractor & URL Defanger** <br>`/apps/ioc-extractor` | Extracts indicators of compromise (IPs, domains, URLs, emails, hashes, CVEs and ATT&CK techniques) from logs, emails or reports, defangs or refangs them for safe sharing, and exports to CSV or JSON. | 5 | ✅ Live | Data & Developer Utilities | incident-response, email-security |
 
 ### ⌗ Networking & DNS
@@ -163,8 +163,8 @@ Storage, backup, power and compute sizing calculators.
 | **Kubernetes YAML Generator** <br>`/apps/kubernetes-yaml-generator` | Builds Kubernetes manifests (Deployment, Service, Ingress, HPA, ConfigMap, PodDisruptionBudget) with probes, resource limits and a hardened security context. | 5 | ✅ Live | Data & Developer Utilities | kubernetes, automation |
 | **Docker Compose Builder** <br>`/apps/docker-compose-builder` | Builds docker-compose.yml from a form, with healthchecks, restart policies, volumes, networks and environment variables, plus presets for common stacks. | 5 | ✅ Live | Data & Developer Utilities | docker, automation |
 | **Cloud VM Size Converter** <br>`/apps/vm-size-converter` | Enter vCPU, memory and workload type (or an instance name) and see the closest equivalent sizes in AWS, Azure and Google Cloud. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, gcp, cost |
-| **Storage IOPS & Throughput Calculator** <br>`/apps/storage-iops-calculator` | Converts between IOPS, throughput and block size, applies RAID write penalties, and compares cloud disk tiers for the performance you need. | 5 | 📋 Planned |  | storage, azure, aws |
-| **Server Room Power & Cooling Calculator** <br>`/apps/power-cooling-calculator` | Adds up rack equipment to give total power in watts and kVA, cooling in BTU/h and kW, and the current per phase and per PDU. | 5 | 📋 Planned |  | high-availability |
+| **Storage IOPS & Throughput Calculator** <br>`/apps/storage-iops-calculator` | Converts between IOPS, throughput and block size, applies RAID write penalties, and compares cloud disk tiers for the performance you need. | 5 | ✅ Live |  | storage, azure, aws |
+| **Server Room Power & Cooling Calculator** <br>`/apps/power-cooling-calculator` | Adds up rack equipment to give total power in watts and kVA, cooling in BTU/h and kW, and the current per phase and per PDU. | 5 | ✅ Live |  | high-availability |
 
 ### {} Data & Developer Utilities
 
