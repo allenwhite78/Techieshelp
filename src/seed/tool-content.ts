@@ -1081,4 +1081,360 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Where should passwords go?', answer: 'In a Kubernetes Secret, or better an external secrets store such as Azure Key Vault or AWS Secrets Manager via the Secrets Store CSI driver or External Secrets Operator, never in a ConfigMap.' },
     ],
   },
+  'docker-compose-builder': {
+    component: 'docker-compose-builder',
+    features: [
+      { title: 'Presets for common stacks', description: 'PostgreSQL, MySQL, Redis, MongoDB, RabbitMQ, Nginx, Adminer and your own app, each with sensible volumes and health checks.' },
+      { title: 'Current Compose Specification', description: 'No obsolete version line; depends_on waits for health checks; named volumes and networks are declared for you.' },
+      { title: 'Mistakes caught', description: 'Port clashes, databases published to the internet, missing or circular dependencies, unpinned images and plain-text passwords.' },
+      { title: '.env included', description: 'Every ${VARIABLE} you use is listed in a ready-to-fill .env file, so secrets stay out of the compose file.' },
+    ],
+    howTo: [
+      { step: 'Add services from the presets', detail: 'Or start blank.' },
+      { step: 'Set ports, environment, volumes and dependencies', detail: '' },
+      { step: 'Fix anything flagged', detail: '' },
+      { step: 'Download docker-compose.yml and .env, then run docker compose up -d', detail: '' },
+    ],
+    faqs: [
+      { question: 'Do I still need “version:” at the top?', answer: 'No. Docker Compose v2 follows the Compose Specification, which ignores the version line and warns that it is obsolete.' },
+      { question: 'Should I publish my database port?', answer: 'Usually not. Containers on the same Compose network reach each other by service name without published ports. If you need access from the host, bind to 127.0.0.1 so it isn’t exposed to the network.' },
+      { question: 'What is the difference between a named volume and a bind mount?', answer: 'A named volume (pgdata:/var/lib/postgresql/data) is managed by Docker and is the safe choice for databases. A bind mount (./config:/etc/app) maps a folder from the host, which suits config files and source code during development.' },
+    ],
+  },
+  'dns-record-generator': {
+    component: 'dns-record-generator',
+    features: [
+      { title: 'Every common record type', description: 'A, AAAA, CNAME, MX, TXT, SRV, CAA, NS and PTR, with the fields each needs.' },
+      { title: 'Presets', description: 'Microsoft 365 mail and DKIM, Intune enrolment, Google Workspace, CAA for Let’s Encrypt and DigiCert, and a “never sends mail” lockdown.' },
+      { title: 'Mistakes caught', description: 'CNAMEs at the apex or alongside other records, MX records pointing at IPs, duplicate SPF records, DMARC in the wrong place and names with the domain typed twice.' },
+      { title: 'Ready to import', description: 'A BIND zone file most DNS hosts can import, plus Azure CLI and Windows DNS PowerShell, and dig commands to check the result.' },
+    ],
+    howTo: [
+      { step: 'Enter your domain', detail: '' },
+      { step: 'Add presets or individual records', detail: 'Names are relative: use @ for the domain and www, not www.contoso.com.' },
+      { step: 'Fix anything flagged', detail: '' },
+      { step: 'Import the zone file or run the commands, then check with dig', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why can’t I put a CNAME on my root domain?', answer: 'The DNS standard doesn’t allow a CNAME alongside other records, and the zone apex always has SOA and NS records. Use an A record, or your DNS host’s ALIAS, ANAME or alias record (Azure DNS, Route 53 and Cloudflare all offer one).' },
+      { question: 'What does a CAA record do?', answer: 'It lists the certificate authorities allowed to issue certificates for your domain. Others must refuse, which makes it harder for someone to get a certificate for your domain fraudulently.' },
+      { question: 'What is a null MX record?', answer: 'An MX record with priority 0 pointing to “.” (RFC 7505). It says the domain never receives email, so senders fail immediately instead of retrying for days.' },
+    ],
+  },
+  'windows-event-id-lookup': {
+    component: 'windows-event-id-lookup',
+    features: [
+      { title: 'The events that matter', description: 'Logons, lockouts, account and group changes, Kerberos, services, scheduled tasks, crashes, disks, updates, RDP, PowerShell and Defender.' },
+      { title: 'What to look for', description: 'Each event explains what it means and the patterns that suggest an attack or a fault.' },
+      { title: 'Codes decoded', description: 'Logon types, 4625 status codes and Kerberos failure codes in plain English.' },
+      { title: 'Ready-made queries', description: 'Pick events and get PowerShell, an Event Viewer XML filter, or KQL for Microsoft Sentinel and Log Analytics.' },
+    ],
+    howTo: [
+      { step: 'Search by ID or by what happened', detail: 'e.g. 4625, lockout or “service installed”.' },
+      { step: 'Decode any status or logon type codes', detail: '' },
+      { step: 'Tick the events you want to query', detail: '' },
+      { step: 'Copy the PowerShell, XML filter or KQL', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why can’t I find 4740 on the user’s PC?', answer: 'Account lockouts for domain accounts are logged on domain controllers, specifically the one holding the PDC emulator role. Its Caller Computer Name field shows where the bad passwords came from.' },
+      { question: 'Why are some Security events missing?', answer: 'Many are only logged when the matching advanced audit policy is enabled, for example process creation (4688), directory service changes (5136) and object access (4663). Configure them through Group Policy or Intune.' },
+      { question: 'What is the difference between 4625 status and sub status?', answer: 'Status is the general reason, often 0xC000006D (bad user name or password). Sub Status is the specific cause, such as 0xC000006A (wrong password) or 0xC0000064 (user doesn’t exist).' },
+    ],
+  },
+  'logrotate-generator': {
+    component: 'logrotate-generator',
+    features: [
+      { title: 'Presets', description: 'Nginx, Apache, an app without a reload signal, Docker json-file logs and a custom syslog file.' },
+      { title: 'Every common option', description: 'Daily, weekly, monthly or size-based rotation, retention, compression, date suffixes, create or copytruncate, su and postrotate scripts.' },
+      { title: 'Explained, correctly', description: 'Optional comments explain each directive, on their own lines, because logrotate doesn’t allow comments after a directive.' },
+      { title: 'Install and test', description: 'Commands to install the file, dry-run it with --debug and force a rotation.' },
+    ],
+    howTo: [
+      { step: 'Pick a preset or enter your log paths', detail: '' },
+      { step: 'Choose how often to rotate and how many to keep', detail: '' },
+      { step: 'Choose create plus a reload, or copytruncate', detail: '' },
+      { step: 'Install it in /etc/logrotate.d and test with --debug', detail: '' },
+    ],
+    faqs: [
+      { question: 'Should I use copytruncate?', answer: 'Only when the application can’t reopen its log file. copytruncate copies the log and then empties it, and anything written in between is lost. If the app supports a reload or signal (like Nginx’s USR1), use create with a postrotate command instead.' },
+      { question: 'Why does logrotate say “insecure permissions”?', answer: 'The log folder is writable by a user other than root. Add su with the owning user and group (for example su myapp myapp) so logrotate rotates as that user.' },
+      { question: 'When does logrotate run?', answer: 'Once a day on most distributions, from a systemd timer (logrotate.timer) or /etc/cron.daily. Size limits are only checked then, so run it more often if logs grow quickly.' },
+    ],
+  },
+  'linux-acl-builder': {
+    component: 'linux-acl-builder',
+    features: [
+      { title: 'setfacl without the syntax', description: 'Add, change, remove or replace ACL entries for users, groups, the mask and others, recursively if you like.' },
+      { title: 'Inheritance done right', description: 'Optionally adds matching default ACLs so new files and folders get the same access, and uses X so files don’t become executable.' },
+      { title: 'See the result first', description: 'Previews what getfacl will show, including the recalculated mask and effective rights.' },
+      { title: 'Explain getfacl', description: 'Paste getfacl output and each line is explained in plain English.' },
+    ],
+    howTo: [
+      { step: 'Enter the path and choose add, remove or replace', detail: '' },
+      { step: 'Add users and groups with their permissions', detail: '' },
+      { step: 'Check the getfacl preview', detail: '' },
+      { step: 'Copy the commands and run them', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the ACL mask?', answer: 'The most permission any named user, named group or the owning group can get. If the mask is r-x, a user given rwx effectively only has r-x. setfacl recalculates it automatically unless you set it, and chmod on the group bits changes it.' },
+      { question: 'What is a default ACL?', answer: 'An ACL on a folder that new files and subfolders inherit. Without one, files created later only get normal permissions.' },
+      { question: 'What is the difference between x and X?', answer: 'x makes everything executable. X only adds execute to folders, and to files that already have execute for someone, which is what you want when applying access recursively.' },
+    ],
+  },
+  'gitignore-generator': {
+    component: 'gitignore-generator',
+    features: [
+      { title: 'Combine any stack', description: 'Languages and frameworks, infrastructure tools, editors and operating systems, merged into one tidy file without duplicates.' },
+      { title: 'Secrets protection', description: 'A safety section ignores .env files, keys, certificates and credential files, while keeping .env.example.' },
+      { title: '.editorconfig too', description: 'Consistent indentation, line endings and whitespace, with sensible overrides for Go, Python, PowerShell, YAML and Makefiles.' },
+      { title: 'Fix what’s already tracked', description: 'Commands to stop tracking files you’ve committed and now want ignored.' },
+    ],
+    howTo: [
+      { step: 'Tick your languages, tools, editors and operating systems', detail: '' },
+      { step: 'Add any project-specific rules', detail: '' },
+      { step: 'Set your editor preferences', detail: '' },
+      { step: 'Download both files into the root of your repository', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why is a file still tracked after I added it to .gitignore?', answer: '.gitignore only applies to files that aren’t tracked yet. Remove it from the index with git rm --cached (your local copy stays), then commit.' },
+      { question: 'I committed a secret. Is ignoring it enough?', answer: 'No. It stays in the repository history. Rotate the secret (change the password or key) straight away, then remove it from history if needed.' },
+      { question: 'What does .editorconfig do?', answer: 'It tells editors and IDEs which indentation, line endings and character set to use for each file type, so everyone on a project formats files the same way.' },
+    ],
+  },
+  'password-policy-checker': {
+    component: 'password-policy-checker',
+    features: [
+      { title: 'Checked against current guidance', description: 'NIST SP 800-63B-4 (2025), NCSC and Microsoft recommendations on length, complexity, expiry, blocklists, lockout, paste and security questions.' },
+      { title: 'Clear verdicts', description: 'Each rule is marked aligned, could be better or conflicts with guidance, with the reason and what to change.' },
+      { title: 'Settings to apply', description: 'Active Directory default and fine-grained password policy PowerShell, plus the Entra ID expiry and Password Protection settings.' },
+      { title: 'Policy wording', description: 'A plain-English password standard you can paste into your handbook or ISMS.' },
+    ],
+    howTo: [
+      { step: 'Enter your current password rules', detail: 'The sample is a typical older policy.' },
+      { step: 'Read the findings', detail: 'Start with anything marked as a conflict.' },
+      { step: 'Apply the settings and update your written policy', detail: '' },
+    ],
+    faqs: [
+      { question: 'Does NIST still recommend changing passwords every 90 days?', answer: 'No. NIST SP 800-63B-4 says verifiers shall not require periodic password changes, but shall force a change when there is evidence a password has been compromised. NCSC and Microsoft give the same advice.' },
+      { question: 'What minimum length does NIST require?', answer: 'At least 15 characters where the password is the only authentication factor, and at least 8 where it is one factor of multifactor authentication. Systems should accept at least 64 characters.' },
+      { question: 'Are complexity rules bad?', answer: 'NIST now says they shall not be imposed. Rules like “one capital, one number, one symbol” lead to predictable passwords such as Summer2026!. Length plus a check against breached and common passwords works better.' },
+    ],
+  },
+  'phishing-triage-checklist': {
+    component: 'phishing-triage-checklist',
+    features: [
+      { title: 'Guided questions', description: 'Sender, content, links, attachments and verification checks, with examples of what to look for.' },
+      { title: 'A verdict and its type', description: 'Likely safe, spam, suspicious, phishing or business email compromise, and whether it’s after credentials, money or a malware foothold.' },
+      { title: 'Next steps that fit', description: 'Containment first if credentials were entered or a file was opened, then purge, block, submit and warn.' },
+      { title: 'Ticket note', description: 'A ready-to-paste note with the indicators, what the user did and a checklist of actions, with the sender defanged.' },
+    ],
+    howTo: [
+      { step: 'Enter the basic details of the reported email', detail: '' },
+      { step: 'Answer the questions: Yes, No or Not sure', detail: '' },
+      { step: 'Record what the user did', detail: '' },
+      { step: 'Follow the next steps and paste the ticket note', detail: '' },
+    ],
+    faqs: [
+      { question: 'What should I do first if someone entered their password?', answer: 'Reset the password, revoke all sessions and review the account’s MFA methods straight away, then check sign-in logs, inbox rules, forwarding and app consents for signs the attacker got in.' },
+      { question: 'What is business email compromise?', answer: 'Fraud where an attacker impersonates, or takes over, a trusted person or supplier to get money or data, often by changing bank details on an invoice. There may be no link or attachment at all, which is why it gets past filters.' },
+      { question: 'Why are HTML and SVG attachments risky?', answer: 'They open in a browser and can show a convincing fake sign-in page or run script, without needing macros. They are now one of the most common phishing attachment types.' },
+    ],
+  },
+  'storage-iops-calculator': {
+    component: 'storage-iops-calculator',
+    features: [
+      { title: 'IOPS and throughput', description: 'Converts IOPS and block size to MB/s, with workload profiles for databases, file servers, VDI, backup and logs.' },
+      { title: 'RAID write penalty', description: 'Back-end IOPS for RAID 0, 1/10, 5 and 6, and the number of disks needed for performance and for capacity.' },
+      { title: 'Cloud disks', description: 'The Azure Premium SSD, Premium SSD v2, AWS gp3 and Google Hyperdisk options that meet the same IOPS and throughput.' },
+      { title: 'Honest caveats', description: 'Typical per-drive figures, plus a reminder that VM and instance limits apply too.' },
+    ],
+    howTo: [
+      { step: 'Pick a workload profile or enter the block size and read %', detail: '' },
+      { step: 'Enter the IOPS you need', detail: '' },
+      { step: 'Choose a RAID level, disk type and capacity', detail: '' },
+      { step: 'Compare with the cloud disk options', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the RAID write penalty?', answer: 'The extra disk operations each write causes: 2 for RAID 1 and 10 (two copies), 4 for RAID 5 (read data and parity, write both) and 6 for RAID 6. Writes therefore cost far more than reads on parity RAID.' },
+      { question: 'How do IOPS and throughput relate?', answer: 'Throughput is IOPS multiplied by block size. 5,000 IOPS at 8 KB is about 39 MB/s; the same IOPS at 64 KB is about 312 MB/s. Small random I/O is limited by IOPS, large sequential I/O by throughput.' },
+      { question: 'How do I measure my real IOPS?', answer: 'On Windows use Performance Monitor (Disk Transfers/sec) or diskspd; on Linux use iostat or fio. Measure at peak times rather than averages.' },
+    ],
+  },
+  'power-cooling-calculator': {
+    component: 'power-cooling-calculator',
+    features: [
+      { title: 'Add up a rack', description: 'List equipment with quantities and watts, or use typical figures for servers, storage, switches and firewalls.' },
+      { title: 'Power and heat', description: 'Watts, kVA, BTU/h, cooling kW and tons, allowing for real load, power factor and growth.' },
+      { title: 'Current and PDUs', description: 'Amps for single- or three-phase supplies, and how many PDUs you need at the 80% continuous-load limit, with A+B feeds.' },
+      { title: 'Saved locally', description: 'Your equipment list stays in your browser for next time.' },
+    ],
+    howTo: [
+      { step: 'Add the equipment in the rack', detail: 'Use measured watts where you have them.' },
+      { step: 'Set the load %, power factor and growth', detail: '' },
+      { step: 'Choose the supply and PDU rating', detail: '' },
+      { step: 'Read the power, cooling and PDU results', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I convert watts to BTU/h?', answer: 'Multiply by 3.412. Nearly all the electrical power used by IT equipment turns into heat, so a 5 kW rack needs about 17,000 BTU/h (roughly 1.4 tons) of cooling.' },
+      { question: 'Why not use the nameplate wattage?', answer: 'Power supply ratings are the maximum the PSU can deliver, not what the server draws. Typical servers draw 40–70% of nameplate, so planning on nameplate wastes power and cooling capacity.' },
+      { question: 'What is the 80% rule?', answer: 'Circuits and PDUs shouldn’t carry more than 80% of their rating continuously. With dual A and B feeds, each side must be able to carry the whole load if the other fails, so plan each at 40% or less.' },
+    ],
+  },
+  'capacity-planner': {
+    component: 'capacity-planner',
+    features: [
+      { title: 'Users to requests per second', description: 'From total users, how many are active, what they do and how spiky the peak is.' },
+      { title: 'Instances that survive failure', description: 'Instances or pods from CPU time per request, with spare capacity spread evenly across zones, and the load if a zone fails.' },
+      { title: 'Concurrency and bandwidth', description: 'Requests in flight (Little’s law) and peak bandwidth, for connection pools and network sizing.' },
+      { title: 'Autoscaling settings', description: 'Suggested minimum and maximum for VM scale sets, auto scaling groups and Kubernetes autoscalers.' },
+    ],
+    howTo: [
+      { step: 'Describe the users and how they use the app', detail: '' },
+      { step: 'Enter CPU time per request and the instance size', detail: 'From profiling or a quick load test.' },
+      { step: 'Choose zones and spares', detail: '' },
+      { step: 'Check the zone-failure result and copy the autoscaling settings', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I find CPU time per request?', answer: 'Run a load test at a steady rate and note CPU use: if one 2-vCPU instance handles 40 requests per second at 50% CPU, each request uses 2 × 1000 ms × 0.5 ÷ 40 = 25 ms of CPU.' },
+      { question: 'What is Little’s law?', answer: 'The average number of requests in the system equals the arrival rate multiplied by the average time each spends there. 500 requests per second at 120 ms means about 60 requests in flight, which guides thread and connection pool sizes.' },
+      { question: 'Why spread instances evenly across zones?', answer: 'If a zone fails you lose its share of capacity. With equal numbers per zone you can predict exactly what the survivors must carry, and size so they stay below about 90% CPU.' },
+    ],
+  },
+  'raci-matrix-builder': {
+    component: 'raci-matrix-builder',
+    features: [
+      { title: 'Click to fill', description: 'Add roles and tasks, then click cells to cycle through R, A, A/R, C and I.' },
+      { title: 'Mistakes caught', description: 'Tasks with no Accountable owner, more than one, nobody Responsible, too many Consulted, bottleneck roles and roles with nothing to do.' },
+      { title: 'Templates', description: 'Change and release, major incidents, a cloud landing zone, and joiners, movers and leavers.' },
+      { title: 'Export', description: 'Markdown for Confluence, wikis and Teams, or CSV for Excel. Saved in your browser.' },
+    ],
+    howTo: [
+      { step: 'Start from a template or blank', detail: '' },
+      { step: 'Add your roles and tasks', detail: 'Use roles rather than named people where you can.' },
+      { step: 'Click cells to assign R, A, C or I', detail: '' },
+      { step: 'Fix anything flagged, then export', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the difference between Responsible and Accountable?', answer: 'Responsible people do the work; there can be several. The Accountable person owns the outcome, makes the final decision and signs it off; there should be exactly one per task.' },
+      { question: 'What is the difference between Consulted and Informed?', answer: 'Consulted people are asked for their input before or during the work, which is a two-way conversation. Informed people are told the result afterwards.' },
+      { question: 'Can the same person be Accountable and Responsible?', answer: 'Yes, often on smaller tasks: mark them A/R. If one role is accountable for most tasks, it is probably a bottleneck.' },
+    ],
+  },
+  'iac-snippet-generator': {
+    component: 'iac-snippet-generator',
+    features: [
+      { title: 'Three outputs', description: 'Terraform for Azure (AzureRM 4.x), Bicep, and Terraform for AWS (provider 6.x), from the same choices.' },
+      { title: 'Common building blocks', description: 'Networks and subnets, storage accounts or S3 buckets, key vaults or KMS keys, Log Analytics or CloudWatch, and a Linux VM or EC2 instance.' },
+      { title: 'Secure by default', description: 'No public blob or bucket access, TLS 1.2, versioning and soft delete, RBAC key vaults with purge protection, IMDSv2, SSH keys and no public IPs.' },
+      { title: 'Names and tags done for you', description: 'CAF-style names that fit each resource’s length rules, unique suffixes for global names, and owner and cost centre tags on everything.' },
+    ],
+    howTo: [
+      { step: 'Pick Terraform for Azure, Bicep or Terraform for AWS', detail: '' },
+      { step: 'Enter the workload, environment, region and tags', detail: '' },
+      { step: 'Tick the resources you need and set the address space', detail: 'Subnets are carved out with cidrsubnet() or cidrSubnet().' },
+      { step: 'Copy or download the code, then plan and review it', detail: 'Run terraform plan or az deployment group what-if before applying.' },
+    ],
+    faqs: [
+      { question: 'Should I use Terraform or Bicep for Azure?', answer: 'Bicep is Azure-only, needs no state file and supports new Azure features on day one. Terraform works across clouds and SaaS providers and has a larger module ecosystem, but you manage state. Teams that are all-in on Azure often pick Bicep; multi-cloud teams pick Terraform.' },
+      { question: 'Why does the storage account have shared key access turned off?', answer: 'Account keys give full access to everything in the account and are easy to leak. With shared keys off, apps must use Entra ID and RBAC. Turn it back on only if an app or tool still needs keys or SAS tokens signed with them.' },
+      { question: 'Why is the VM not given a public IP?', answer: 'Public SSH and RDP are among the most attacked services on the internet. Reach the VM through Azure Bastion, AWS Session Manager or a VPN instead. The AWS output already sets up the Session Manager role.' },
+    ],
+  },
+  'intune-compliance-baseline': {
+    component: 'intune-compliance-baseline',
+    features: [
+      { title: 'Four platforms', description: 'Windows 10/11, macOS, iOS/iPadOS and Android Enterprise work profile compliance policies.' },
+      { title: 'Basic, Standard or Strict', description: 'Encryption and screen lock for BYOD, through Secure Boot, antivirus and minimum OS versions, to TPM and Defender for Endpoint risk scores.' },
+      { title: 'Graph-ready output', description: 'JSON bodies with the correct Microsoft Graph types and a PowerShell script that creates the policies and can assign them to a group.' },
+      { title: 'Plain-English summary', description: 'A Markdown summary of every setting for your change request or documentation.' },
+    ],
+    howTo: [
+      { step: 'Choose a baseline level and platforms', detail: '' },
+      { step: 'Set minimum OS versions and a grace period', detail: 'The grace period gives users time to fix an issue before access is blocked.' },
+      { step: 'Run the PowerShell script or import the JSON', detail: 'Then require a compliant device in Conditional Access, starting in report-only mode.' },
+    ],
+    faqs: [
+      { question: 'Does a compliance policy block access on its own?', answer: 'No. A compliance policy marks a device compliant or not. Conditional Access uses that status to allow or block access to Microsoft 365 and other apps.' },
+      { question: 'What happens to devices with no compliance policy?', answer: 'By default they are marked compliant. Change “Mark devices with no compliance policy assigned as” to Not compliant in the Intune compliance policy settings, after your policies are assigned.' },
+      { question: 'Should Windows compliance require a password?', answer: 'Usually not. Windows Hello for Business and a device configuration profile handle sign-in better, and a password rule in compliance can mark Hello users non-compliant. This tool leaves the Windows password rule out.' },
+    ],
+  },
+  'copilot-readiness-checklist': {
+    component: 'copilot-readiness-checklist',
+    features: [
+      { title: '25 readiness checks', description: 'Licensing and prerequisites, identity and access, oversharing and permissions, data protection, and adoption and governance.' },
+      { title: 'Weighted score and verdict', description: 'Blockers count most. See whether you are ready for a pilot, a wider rollout, or neither yet.' },
+      { title: 'Prioritised action plan', description: 'Blockers first, then high and medium actions, each with what to change and why it matters for Copilot.' },
+      { title: 'Private by design', description: 'Your answers stay in your browser. Export a Markdown report for your project or steering group.' },
+    ],
+    howTo: [
+      { step: 'Answer each question: Yes, Partly, No or Not sure', detail: '' },
+      { step: 'Check the score for each area and the verdict', detail: '' },
+      { step: 'Work through the action plan and export the report', detail: '' },
+    ],
+    faqs: [
+      { question: 'Can Copilot see data users don’t have access to?', answer: 'No. Microsoft 365 Copilot only uses content the signed-in user can already open. The risk is that many users can open far more than they should, through sites shared with everyone or organisation-wide links, and Copilot makes that content easy to find.' },
+      { question: 'What is the biggest Copilot readiness risk?', answer: 'Oversharing in SharePoint and OneDrive. Find and fix sites and files shared with “Everyone” or “Everyone except external users” before rollout, using the SharePoint Advanced Management reports.' },
+      { question: 'Do we need sensitivity labels before Copilot?', answer: 'They are not required, but they are strongly recommended. Copilot respects labels and encryption, and DLP for Copilot can stop it using your most sensitive labelled content.' },
+    ],
+  },
+  'm365-governance-generator': {
+    component: 'm365-governance-generator',
+    features: [
+      { title: 'Naming policy builder', description: 'Prefix and suffix with Entra attributes such as [Department], a live example name, the 53-character check and blocked words.' },
+      { title: 'Creation, guests and expiry', description: 'Who can create Teams and groups, guest access and ownership, expiry for inactive groups and minimum owners.' },
+      { title: 'SharePoint sharing', description: 'External sharing level, default link type and guest access expiry, with safe defaults if you allow links that need no sign-in.' },
+      { title: 'Policy and script', description: 'A plain-English governance policy for staff and a PowerShell script (Microsoft Graph and SharePoint Online) that applies the settings.' },
+    ],
+    howTo: [
+      { step: 'Build the naming policy and blocked words list', detail: '' },
+      { step: 'Choose who can create groups, guest access and expiry', detail: '' },
+      { step: 'Set SharePoint and OneDrive sharing', detail: '' },
+      { step: 'Publish the policy and run the script', detail: 'Test with a non-admin account: admins are exempt from the naming policy.' },
+    ],
+    faqs: [
+      { question: 'What licence does the group naming policy need?', answer: 'Microsoft Entra ID P1 for the users who create, edit or are members of Microsoft 365 groups covered by the policy. The same applies to group expiry and restricting group creation.' },
+      { question: 'Does restricting group creation stop people creating Teams?', answer: 'Yes. Creating a Team creates a Microsoft 365 group, so only members of the allowed security group (and admins) can create Teams, Planner plans and SharePoint team sites.' },
+      { question: 'What happens when a group expires?', answer: 'Owners get renewal emails 30, 15 and 1 days before. Groups with recent activity renew automatically. Expired groups are soft-deleted and can be restored within 30 days.' },
+    ],
+  },
+  'tag-strategy-builder': {
+    component: 'tag-strategy-builder',
+    features: [
+      { title: 'Ready-made tag sets', description: 'Minimum, standard and full presets covering cost centre, owner, environment, application, data classification and more.' },
+      { title: 'One standard, every cloud', description: 'Choose a key convention and see the exact key for Azure, AWS and Google Cloud labels, with each cloud’s rules checked.' },
+      { title: 'Enforcement as code', description: 'Azure Policy definitions and an initiative (require, inherit from resource group, allowed values), an AWS tag policy and an SCP.' },
+      { title: 'Practical advice', description: 'Warnings for too many required tags, missing owner or cost tags, and values Google Cloud will change.' },
+    ],
+    howTo: [
+      { step: 'Start from a preset and edit the tags', detail: 'Add allowed values where you want a fixed list.' },
+      { step: 'Choose a key convention, clouds and enforcement', detail: 'Start with Audit and move to Deny once existing resources are fixed.' },
+      { step: 'Export the standard and the policies', detail: 'Then activate the tags for cost allocation in each cloud’s billing.' },
+    ],
+    faqs: [
+      { question: 'How many tags should be required?', answer: 'Four to six. Cost centre, owner, environment and application cover cost allocation and accountability. More required tags tend to fill up with junk values.' },
+      { question: 'Are cloud tags case-sensitive?', answer: 'Azure tag names are not case-sensitive but values are. AWS keys and values are case-sensitive. Google Cloud labels must be lower-case. Pick one convention and enforce it.' },
+      { question: 'Why inherit tags from the resource group?', answer: 'It means people only have to tag the resource group, and every resource in it gets the cost centre and owner automatically, which makes cost reports far more complete.' },
+    ],
+  },
+  'budget-alert-generator': {
+    component: 'budget-alert-generator',
+    features: [
+      { title: 'Azure, AWS and Google Cloud', description: 'Subscription or resource group budgets, AWS account or organisation budgets, and GCP billing account or project budgets.' },
+      { title: 'CLI, Terraform or Bicep', description: 'Azure REST via az, AWS CLI and gcloud scripts, Terraform for all three clouds, and Bicep for Azure.' },
+      { title: 'Actual and forecast alerts', description: 'Sensible 50%, 80% and 100% actual alerts plus a 100% forecast alert, with the amount each one fires at.' },
+      { title: 'Limits checked', description: 'Warns when you exceed the alerts per budget or email subscribers each cloud allows.' },
+    ],
+    howTo: [
+      { step: 'Choose the cloud and output format', detail: '' },
+      { step: 'Enter the budget amount, period and start month', detail: '' },
+      { step: 'Adjust the thresholds and add alert emails', detail: 'Use a team mailbox so alerts survive staff changes.' },
+      { step: 'Run the script or add the code to your repo', detail: '' },
+    ],
+    faqs: [
+      { question: 'Do cloud budgets stop spending when they are reached?', answer: 'No. Budgets send alerts. To stop spend you need automation, such as an Azure action group that runs a runbook or an AWS Budgets action that applies an IAM or SCP policy.' },
+      { question: 'What is a forecast alert?', answer: 'It fires when the cloud predicts you will go over the threshold by the end of the period, based on spend so far. It gives the earliest warning of an overspend.' },
+      { question: 'Why does the AWS budget use USD?', answer: 'AWS Budgets uses your billing currency, which is USD for most accounts. The amount you enter must be in that currency.' },
+    ],
+  },
 }
