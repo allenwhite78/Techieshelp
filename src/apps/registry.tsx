@@ -84,5 +84,13 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'ssh-config-builder': dynamic(() => import('./SshConfig')),
   'fstab-mount-builder': dynamic(() => import('./Fstab')),
   'powershell-bash-translator': dynamic(() => import('./PsBash')),
+  'nfr-builder': dynamic(() => import('./Nfr')),
+  'tech-debt-register': dynamic(() => import('./TechDebt')),
+  'architecture-principles': dynamic(() => import('./Principles')),
+  'hld-generator': dynamic(() => import('./Hld')),
+  'rack-elevation-planner': dynamic(() => import('./Rack')),
+  'link-budget-calculator': dynamic(() => import('./LinkBudget')),
+  'ansible-snippet-generator': dynamic(() => import('./Ansible')),
+  'load-balancer-health-check-planner': dynamic(() => import('./HealthCheck')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

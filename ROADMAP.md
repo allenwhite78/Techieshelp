@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 75 live · 0 in development · 49 planned.
+**124 tools in 8 categories.** 83 live · 0 in development · 41 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -123,10 +123,10 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 _Another 39 everyday tools across every category, built in five batches._
 
 - ✅ Live **Weighted Decision Matrix** (Architecture & Design)
-- 📋 Planned **Non-Functional Requirements Builder** (Architecture & Design)
-- 📋 Planned **Tech Debt Register & Prioritiser** (Architecture & Design)
-- 📋 Planned **Architecture Principles Generator** (Architecture & Design)
-- 📋 Planned **Solution Design (HLD) Generator** (Architecture & Design)
+- ✅ Live **Non-Functional Requirements Builder** (Architecture & Design)
+- ✅ Live **Tech Debt Register & Prioritiser** (Architecture & Design)
+- ✅ Live **Architecture Principles Generator** (Architecture & Design)
+- ✅ Live **Solution Design (HLD) Generator** (Architecture & Design)
 - ✅ Live **Secrets Scanner** (Security & Compliance)
 - ✅ Live **TLS Configuration Generator** (Security & Compliance)
 - 📋 Planned **Vendor Security Questionnaire Builder** (Security & Compliance)
@@ -142,10 +142,10 @@ _Another 39 everyday tools across every category, built in five batches._
 - ✅ Live **SSH Config & Key Builder** (Sysadmin & Command Builders)
 - ✅ Live **PowerShell ↔ Bash Translator** (Sysadmin & Command Builders)
 - ✅ Live **fstab & Mount Builder** (Sysadmin & Command Builders)
-- 📋 Planned **Rack Elevation Planner** (Infrastructure & Capacity)
-- 📋 Planned **Fibre & Copper Link Budget Calculator** (Infrastructure & Capacity)
-- 📋 Planned **Ansible Playbook Generator** (Infrastructure & Capacity)
-- 📋 Planned **Load Balancer Health Check Planner** (Infrastructure & Capacity)
+- ✅ Live **Rack Elevation Planner** (Infrastructure & Capacity)
+- ✅ Live **Fibre & Copper Link Budget Calculator** (Infrastructure & Capacity)
+- ✅ Live **Ansible Playbook Generator** (Infrastructure & Capacity)
+- ✅ Live **Load Balancer Health Check Planner** (Infrastructure & Capacity)
 - 📋 Planned **CI/CD Pipeline YAML Generator** (Data & Developer Utilities)
 - ✅ Live **Data Size & Number Base Converter** (Data & Developer Utilities)
 - 📋 Planned **jq & JSONPath Playground** (Data & Developer Utilities)
@@ -184,10 +184,10 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
 | **Risk Register & RAID Log** <br>`/apps/raid-log-generator` | Capture risks, assumptions, issues and dependencies with likelihood-impact scoring, a heat map and owners, and export to CSV or Markdown. | 5 | 📋 Planned |  | governance, documentation |
 | **Weighted Decision Matrix** <br>`/apps/decision-matrix` | Score options against weighted criteria for build-vs-buy or vendor selection, see the ranking and how sensitive it is to the weights, and export the result. | 6 | ✅ Live |  | governance, documentation |
-| **Non-Functional Requirements Builder** <br>`/apps/nfr-builder` | Pick quality attributes such as availability, performance, security, scalability and recoverability, set targets, and get measurable non-functional requirement statements with acceptance tests. | 6 | 📋 Planned |  | documentation, high-availability |
-| **Tech Debt Register & Prioritiser** <br>`/apps/tech-debt-register` | Record technical debt items, score their impact, risk and effort, and get a ranked backlog with quick wins highlighted. Kept in your browser, exportable to CSV and Markdown. | 6 | 📋 Planned |  | governance |
-| **Architecture Principles Generator** <br>`/apps/architecture-principles` | Choose from a library of common architecture principles or write your own, and get them in TOGAF format (statement, rationale, implications) ready for a wiki or design authority pack. | 6 | 📋 Planned |  | governance, documentation |
-| **Solution Design (HLD) Generator** <br>`/apps/hld-generator` | Fill in a short form about the solution and get a structured high-level design document in Markdown, with every section a design authority expects and prompts for what is still missing. | 6 | 📋 Planned |  | documentation |
+| **Non-Functional Requirements Builder** <br>`/apps/nfr-builder` | Pick quality attributes such as availability, performance, security, scalability and recoverability, set targets, and get measurable non-functional requirement statements with acceptance tests. | 6 | ✅ Live |  | documentation, high-availability |
+| **Tech Debt Register & Prioritiser** <br>`/apps/tech-debt-register` | Record technical debt items, score their impact, risk and effort, and get a ranked backlog with quick wins highlighted. Kept in your browser, exportable to CSV and Markdown. | 6 | ✅ Live |  | governance |
+| **Architecture Principles Generator** <br>`/apps/architecture-principles` | Choose from a library of common architecture principles or write your own, and get them in TOGAF format (statement, rationale, implications) ready for a wiki or design authority pack. | 6 | ✅ Live |  | governance, documentation |
+| **Solution Design (HLD) Generator** <br>`/apps/hld-generator` | Fill in a short form about the solution and get a structured high-level design document in Markdown, with every section a design authority expects and prompts for what is still missing. | 6 | ✅ Live |  | documentation |
 
 ### ⛨ Security & Compliance
 
@@ -272,10 +272,10 @@ Storage, backup, power and compute sizing calculators.
 | **Cloud VM Size Converter** <br>`/apps/vm-size-converter` | Enter vCPU, memory and workload type (or an instance name) and see the closest equivalent sizes in AWS, Azure and Google Cloud. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, gcp, cost |
 | **Storage IOPS & Throughput Calculator** <br>`/apps/storage-iops-calculator` | Converts between IOPS, throughput and block size, applies RAID write penalties, and compares cloud disk tiers for the performance you need. | 5 | 📋 Planned |  | storage, azure, aws |
 | **Server Room Power & Cooling Calculator** <br>`/apps/power-cooling-calculator` | Adds up rack equipment to give total power in watts and kVA, cooling in BTU/h and kW, and the current per phase and per PDU. | 5 | 📋 Planned |  | high-availability |
-| **Rack Elevation Planner** <br>`/apps/rack-elevation-planner` | Place equipment in a rack by U position and see free space, power draw per feed, weight and heat output, with warnings for overloads and a printable elevation. | 6 | 📋 Planned |  | high-availability |
-| **Fibre & Copper Link Budget Calculator** <br>`/apps/link-budget-calculator` | Calculates fibre link loss from length, connectors and splices against common optics (SR, LR, ER, BiDi), shows the margin, and lists copper Ethernet distance limits by category. | 6 | 📋 Planned | Networking & DNS | networking |
-| **Ansible Playbook Generator** <br>`/apps/ansible-snippet-generator` | Pick common tasks such as users, packages, services, files, firewall rules and cron jobs and get an idempotent Ansible playbook using the right modules, with an inventory example. | 6 | 📋 Planned | Sysadmin & Command Builders | automation, linux |
-| **Load Balancer Health Check Planner** <br>`/apps/load-balancer-health-check-planner` | Works out how fast an unhealthy backend is removed and restored from your probe interval and thresholds, and gives matching settings for Azure, AWS, HAProxy, Nginx and F5. | 6 | 📋 Planned | Networking & DNS | high-availability, azure, aws |
+| **Rack Elevation Planner** <br>`/apps/rack-elevation-planner` | Place equipment in a rack by U position and see free space, power draw per feed, weight and heat output, with warnings for overloads and a printable elevation. | 6 | ✅ Live |  | high-availability |
+| **Fibre & Copper Link Budget Calculator** <br>`/apps/link-budget-calculator` | Calculates fibre link loss from length, connectors and splices against common optics (SR, LR, ER, BiDi), shows the margin, and lists copper Ethernet distance limits by category. | 6 | ✅ Live | Networking & DNS | networking |
+| **Ansible Playbook Generator** <br>`/apps/ansible-snippet-generator` | Pick common tasks such as users, packages, services, files, firewall rules and cron jobs and get an idempotent Ansible playbook using the right modules, with an inventory example. | 6 | ✅ Live | Sysadmin & Command Builders | automation, linux |
+| **Load Balancer Health Check Planner** <br>`/apps/load-balancer-health-check-planner` | Works out how fast an unhealthy backend is removed and restored from your probe interval and thresholds, and gives matching settings for Azure, AWS, HAProxy, Nginx and F5. | 6 | ✅ Live | Networking & DNS | high-availability, azure, aws |
 
 ### {} Data & Developer Utilities
 

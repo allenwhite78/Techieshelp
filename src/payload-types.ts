@@ -462,6 +462,14 @@ export interface App {
         | 'ssh-config-builder'
         | 'fstab-mount-builder'
         | 'powershell-bash-translator'
+        | 'nfr-builder'
+        | 'tech-debt-register'
+        | 'architecture-principles'
+        | 'hld-generator'
+        | 'rack-elevation-planner'
+        | 'link-budget-calculator'
+        | 'ansible-snippet-generator'
+        | 'load-balancer-health-check-planner'
         | 'placeholder'
       )
     | null;

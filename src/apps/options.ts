@@ -75,5 +75,13 @@ export const appComponentOptions = [
   { label: 'SSH Config & Key Builder', value: 'ssh-config-builder' },
   { label: 'fstab & Mount Builder', value: 'fstab-mount-builder' },
   { label: 'PowerShell ↔ Bash Translator', value: 'powershell-bash-translator' },
+  { label: 'Non-Functional Requirements Builder', value: 'nfr-builder' },
+  { label: 'Tech Debt Register & Prioritiser', value: 'tech-debt-register' },
+  { label: 'Architecture Principles Generator', value: 'architecture-principles' },
+  { label: 'Solution Design (HLD) Generator', value: 'hld-generator' },
+  { label: 'Rack Elevation Planner', value: 'rack-elevation-planner' },
+  { label: 'Fibre & Copper Link Budget Calculator', value: 'link-budget-calculator' },
+  { label: 'Ansible Playbook Generator', value: 'ansible-snippet-generator' },
+  { label: 'Load Balancer Health Check Planner', value: 'load-balancer-health-check-planner' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

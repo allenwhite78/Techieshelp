@@ -1513,4 +1513,161 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Can I use Bash on Windows or PowerShell on Linux?', answer: 'Yes. WSL runs Linux and Bash on Windows, and PowerShell 7 runs natively on Linux and macOS.' },
     ],
   },
+  'nfr-builder': {
+    component: 'nfr-builder',
+    features: [
+      { title: 'Eleven quality attributes', description: 'Availability, performance, scalability, recoverability, security, data, observability, maintainability, accessibility, support and cost.' },
+      { title: 'Measurable statements', description: 'Each requirement has a number, how it will be measured and an acceptance test, with IDs such as NFR-AV-01.' },
+      { title: 'Vague wording checker', description: 'Paste existing requirements to flag words like fast, scalable and user-friendly that can’t be tested.' },
+      { title: 'Export', description: 'Markdown for a design document, or CSV for Excel and Jira import.' },
+    ],
+    howTo: [
+      { step: 'Tick the quality attributes that matter for the system', detail: '' },
+      { step: 'Set the targets, such as availability, response times, RPO and RTO', detail: '' },
+      { step: 'Review the generated requirements and export them', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a non-functional requirement?', answer: 'A requirement about how well a system works rather than what it does: availability, performance, security, recoverability, accessibility and so on.' },
+      { question: 'What makes an NFR good?', answer: 'It’s measurable and testable: a number, the conditions it applies under, how it’s measured and how you’ll prove it before go-live. “The system must be fast” fails all four.' },
+      { question: 'How much downtime does 99.9% allow?', answer: 'About 43 minutes a month, or 8.8 hours a year. 99.99% allows about 4.4 minutes a month.' },
+    ],
+  },
+  'tech-debt-register': {
+    component: 'tech-debt-register',
+    features: [
+      { title: 'Simple scoring', description: 'Score each item for impact, risk and effort from 1 to 5; priority is (impact + risk) ÷ effort.' },
+      { title: 'Four categories', description: 'Quick wins, major projects, fill-ins and items to reconsider, each with advice on what to do.' },
+      { title: 'Ranked backlog', description: 'A prioritised list you can take to sprint planning or a steering group.' },
+      { title: 'Private and exportable', description: 'Saved in this browser only, and exports to Markdown or CSV for Excel and Jira.' },
+    ],
+    howTo: [
+      { step: 'Add each debt item with the system it affects', detail: '' },
+      { step: 'Score impact, risk and effort with the owning team', detail: '' },
+      { step: 'Work through the ranked list, starting with quick wins', detail: '' },
+      { step: 'Export the register for your backlog or report', detail: '' },
+    ],
+    faqs: [
+      { question: 'How should technical debt be prioritised?', answer: 'By the value of fixing it (how much it slows delivery and how much risk it carries) divided by the effort to fix it. Quick wins, high value and low effort, go first.' },
+      { question: 'What counts as technical debt?', answer: 'Anything that makes change slower or riskier than it should be: unsupported versions, missing tests, manual deployments, duplicated code, hard-coded secrets and shortcuts taken to hit a deadline.' },
+      { question: 'Should we fix every item?', answer: 'No. Low-value, high-effort items are often better accepted and documented, or retired with the system they belong to.' },
+    ],
+  },
+  'architecture-principles': {
+    component: 'architecture-principles',
+    features: [
+      { title: 'Principle library', description: 'Twenty common principles across business, data, application, technology and security, each with a statement, rationale and implications.' },
+      { title: 'Edit and add your own', description: 'Reword any principle, reorder the list and write organisation-specific ones.' },
+      { title: 'Quality checks', description: 'Warns when a list is too long to remember or a principle has no implications.' },
+      { title: 'TOGAF format', description: 'Markdown ready for a wiki, Confluence or a design authority pack.' },
+    ],
+    howTo: [
+      { step: 'Pick principles from the library', detail: '' },
+      { step: 'Adapt the wording and implications to your organisation', detail: '' },
+      { step: 'Order them and copy the Markdown', detail: '' },
+    ],
+    faqs: [
+      { question: 'What are architecture principles?', answer: 'Short, durable rules that guide technology decisions, such as “reuse before buy before build” or “data has one system of record”. TOGAF describes each with a statement, rationale and implications.' },
+      { question: 'How many principles should we have?', answer: 'Usually 8 to 12. More than 15 and people stop remembering or applying them.' },
+      { question: 'How do we use them?', answer: 'Reference them in design reviews and decision records: each option should be checked against them, and any exception recorded with a reason.' },
+    ],
+  },
+  'hld-generator': {
+    component: 'hld-generator',
+    features: [
+      { title: 'Every section reviewers expect', description: 'Overview, scope, stakeholders, requirements, solution, integrations, data, security, infrastructure, operations, costs, decisions and risks.' },
+      { title: 'Completeness tracking', description: 'Shows which essential sections are still empty, and turns them into TODO prompts in the document.' },
+      { title: 'Tables from simple lines', description: 'Write “component – responsibility – technology” and get a table.' },
+      { title: 'Markdown output', description: 'Paste into Confluence, SharePoint, a Git repo or Word. Saved in this browser only.' },
+    ],
+    howTo: [
+      { step: 'Fill in the solution name, owner and status', detail: '' },
+      { step: 'Work through the sections; leave unknowns blank', detail: '' },
+      { step: 'Check the completeness bar and the TODOs', detail: '' },
+      { step: 'Download the Markdown and add your diagrams', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a high-level design?', answer: 'A document describing a solution’s structure, components, integrations, data, security and operations at a level that lets stakeholders and a design authority approve it before detailed design and build.' },
+      { question: 'What’s the difference between an HLD and an LLD?', answer: 'The HLD covers what the solution is and how the parts fit together. The low-level design specifies the detail needed to build it: configurations, schemas, interfaces and settings.' },
+      { question: 'Is my design stored anywhere?', answer: 'Only in your browser’s local storage. Nothing is sent to our server, and Clear removes it.' },
+    ],
+  },
+  'rack-elevation-planner': {
+    component: 'rack-elevation-planner',
+    features: [
+      { title: 'Elevation view', description: 'Place equipment by U position and see the rack from the front, with gaps and overlaps clear.' },
+      { title: 'Power per feed', description: 'Load on A and B feeds in normal running and when one feed fails, against the circuit limit.' },
+      { title: 'Weight and heat', description: 'Total weight against the rack rating, heat output in BTU/h and a UPS size in kVA.' },
+      { title: 'Practical warnings', description: 'Single-fed devices, top-heavy racks and failover overloads, plus a CSV schedule to export.' },
+    ],
+    howTo: [
+      { step: 'Set the rack height, weight rating and power feeds', detail: '' },
+      { step: 'Add each device with its height, position, power and weight', detail: '' },
+      { step: 'Fix any overlaps and check the power and weight results', detail: '' },
+      { step: 'Export the schedule', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I convert watts to BTU/h?', answer: 'Multiply by 3.412. A 5 kW rack gives off about 17,000 BTU/h of heat that the cooling must remove.' },
+      { question: 'Why check power with one feed failed?', answer: 'Dual-corded equipment splits its load across both feeds. If one fails, the other carries everything; if that exceeds its breaker, the whole rack goes down.' },
+      { question: 'Should I plan with PSU ratings?', answer: 'No. A server’s PSU rating is a maximum it rarely reaches. Use measured or vendor-typical power, then add headroom.' },
+    ],
+  },
+  'link-budget-calculator': {
+    component: 'link-budget-calculator',
+    features: [
+      { title: 'Common optics', description: '1G, 10G, 25G, 40G and 100G SR and LR optics, plus 10GBASE-ER, with their reach and loss limits on OM3, OM4, OM5 and OS2.' },
+      { title: 'Loss breakdown', description: 'Cable, connector and splice loss added up and compared with what the optic allows.' },
+      { title: 'Clear verdict', description: 'Works, marginal or over budget, with what to change.' },
+      { title: 'Copper limits', description: 'Cat5e, Cat6, Cat6A and Cat8 speeds and distances.' },
+    ],
+    howTo: [
+      { step: 'Choose the optic and fibre type', detail: '' },
+      { step: 'Enter the length, connector pairs and splices', detail: '' },
+      { step: 'Check the margin and reach', detail: '' },
+    ],
+    faqs: [
+      { question: 'How far does 10GBASE-SR go?', answer: 'About 300 m on OM3 and 400 m on OM4 multimode fibre. For longer runs use 10GBASE-LR on single-mode fibre (10 km).' },
+      { question: 'How much loss does a connector add?', answer: 'Standards allow up to 0.75 dB per mated pair; clean, good-quality connectors are usually 0.3–0.5 dB. Short-reach optics have little budget, so each patch panel matters.' },
+      { question: 'Can I use a single-mode optic on multimode fibre?', answer: 'No, apart from special conditioning patch cords for some older LX links. Match the optic to the fibre type.' },
+    ],
+  },
+  'ansible-snippet-generator': {
+    component: 'ansible-snippet-generator',
+    features: [
+      { title: 'Common baseline tasks', description: 'Updates, packages, users and SSH keys, time zone, sysctl, firewall, cron jobs, config templates, services and reboots.' },
+      { title: 'Idempotent modules', description: 'Uses the right Ansible modules rather than shell commands, so running it again changes nothing.' },
+      { title: 'Debian or RHEL', description: 'apt and ufw for Debian and Ubuntu, dnf and firewalld for RHEL, Rocky and Alma.' },
+      { title: 'Safety checks', description: 'Warns if the firewall would block SSH and lock Ansible out.' },
+    ],
+    howTo: [
+      { step: 'Choose the OS family and inventory group', detail: '' },
+      { step: 'Fill in packages, users, ports and other tasks', detail: '' },
+      { step: 'Copy site.yml and inventory.ini', detail: '' },
+      { step: 'Run with --check --diff first, then for real', detail: '' },
+    ],
+    faqs: [
+      { question: 'What does idempotent mean in Ansible?', answer: 'Running the playbook again leaves the system unchanged if it’s already in the desired state. Modules such as apt and user check first; raw shell commands usually don’t.' },
+      { question: 'Why do I need ansible-galaxy collection install?', answer: 'Modules such as ufw, timezone, sysctl and authorized_key live in the community.general and ansible.posix collections, which aren’t in ansible-core.' },
+      { question: 'How do I test without changing anything?', answer: 'Run ansible-playbook with --check --diff to see what would change.' },
+    ],
+  },
+  'load-balancer-health-check-planner': {
+    component: 'load-balancer-health-check-planner',
+    features: [
+      { title: 'Failover timing', description: 'How long a failed backend keeps receiving traffic, and how long a recovered one takes to come back.' },
+      { title: 'Seven platforms', description: 'Azure Load Balancer, Application Gateway, AWS ALB and NLB, HAProxy, Nginx and F5 BIG-IP.' },
+      { title: 'Platform limits checked', description: 'Interval, timeout and threshold ranges for each platform, plus flapping and probe-path warnings.' },
+      { title: 'Ready-to-run settings', description: 'Azure CLI, AWS CLI, HAProxy, Nginx and tmsh configuration.' },
+    ],
+    howTo: [
+      { step: 'Choose the load balancer and the probe protocol, port and path', detail: '' },
+      { step: 'Set the interval, timeout and thresholds', detail: '' },
+      { step: 'Check the detection time and warnings', detail: '' },
+      { step: 'Copy the configuration', detail: '' },
+    ],
+    faqs: [
+      { question: 'How quickly does a load balancer remove a failed server?', answer: 'Roughly interval × unhealthy threshold, plus the timeout. With a 10-second interval and a threshold of 3, that’s 25–35 seconds.' },
+      { question: 'Why not check every second with a threshold of 1?', answer: 'One slow response would remove a healthy server, causing flapping, and frequent probes add load on every backend.' },
+      { question: 'What should a health endpoint check?', answer: 'That the instance can serve requests, quickly and without authentication. Don’t fail it for a shared dependency, or every backend goes unhealthy at once.' },
+    ],
+  },
 }
