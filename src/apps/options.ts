@@ -110,5 +110,11 @@ export const appComponentOptions = [
   { label: 'Vendor Security Questionnaire Builder', value: 'vendor-security-questionnaire' },
   { label: 'DPIA Screening Wizard', value: 'dpia-screening' },
   { label: 'Joiner, Mover & Leaver Checklist', value: 'jml-access-checklist' },
+  { label: 'Risk Register & RAID Log', value: 'raid-log-generator' },
+  { label: 'Migration Wave Planner', value: 'migration-wave-planner' },
+  { label: 'Cloud VM Size Converter', value: 'vm-size-converter' },
+  { label: 'Idle Cloud Resource Finder', value: 'idle-resource-finder' },
+  { label: 'Kubernetes Cost per Namespace', value: 'k8s-cost-estimator' },
+  { label: 'SaaS Licence & Spend Tracker', value: 'saas-spend-tracker' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

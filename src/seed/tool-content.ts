@@ -2198,4 +2198,123 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'How do we stop movers keeping old access?', answer: 'Grant access through role-based groups and remove the old groups on the move date, then have the new manager review what’s left.' },
     ],
   },
+  'raid-log-generator': {
+    component: 'raid-log-generator',
+    features: [
+      { title: 'Risks, assumptions, issues and dependencies', description: 'One log for all four, numbered R01, A01, I01 and D01, with owners, actions, due dates and status.' },
+      { title: '5×5 scoring and heat map', description: 'Likelihood × impact gives low, medium, high or critical, and a heat map shows where your open risks sit.' },
+      { title: 'Checks that keep it honest', description: 'Flags items with no owner, high risks with no mitigation, overdue actions and accepted critical risks.' },
+      { title: 'Export for the board pack', description: 'Markdown for Confluence, Teams or wikis, and CSV for Excel, sorted highest risk first.' },
+    ],
+    howTo: [
+      { step: 'Load the sample or add your own items', detail: 'Use + Risk, + Assumption, + Issue and + Dependency.' },
+      { step: 'Score each risk and give it an owner and an action', detail: 'Issues have already happened, so they score on impact alone.' },
+      { step: 'Fix anything the checks flag', detail: '' },
+      { step: 'Export it for your project board and review it every meeting', detail: 'Close items rather than deleting them, so the history stays.' },
+    ],
+    faqs: [
+      { question: 'What is a RAID log?', answer: 'A project control document that tracks Risks (things that might happen), Assumptions (things treated as true without proof), Issues (things that have happened) and Dependencies (things you need from others). Some teams use D for Decisions instead.' },
+      { question: 'What is the difference between a risk and an issue?', answer: 'A risk might happen in the future; an issue is happening now. When a risk happens it becomes an issue, and you move from mitigation to resolution.' },
+      { question: 'How do you score a risk on a 5×5 matrix?', answer: 'Rate likelihood and impact from 1 to 5 and multiply them. On this scale 1–3 is low, 4–6 medium, 8–12 high and 15–25 critical. Agree the descriptions for each level with your sponsor so scores mean the same thing to everyone.' },
+    ],
+  },
+  'migration-wave-planner': {
+    component: 'migration-wave-planner',
+    features: [
+      { title: 'The 7 Rs for every app', description: 'Retire, retain, rehost, relocate, replatform, refactor or repurchase, with a short guide to each and a “help me choose” question set.' },
+      { title: 'Move groups from dependencies', description: 'Applications that depend on each other, in either direction, are kept in the same wave so nothing is split across the network.' },
+      { title: 'Waves from pilot to critical', description: 'An optional pilot of a simple, low-risk group, then waves packed from least to most critical, with relative effort per wave.' },
+      { title: 'Checks and exports', description: 'Flags missing or retired dependencies and apps that move away from systems that stay. Export the plan to Markdown or the inventory to CSV.' },
+    ],
+    howTo: [
+      { step: 'List your applications', detail: 'Or load the sample to see how it works.' },
+      { step: 'Choose a strategy, criticality and complexity for each', detail: 'Use “Help me choose” if you are unsure of the strategy.' },
+      { step: 'Add dependencies and set how many apps fit in a wave', detail: '' },
+      { step: 'Review the waves and checks, then export the plan', detail: '' },
+    ],
+    faqs: [
+      { question: 'What are the 7 Rs of cloud migration?', answer: 'Retire, retain, rehost (lift and shift), relocate (move a VMware estate as is), replatform (lift and reshape onto managed services), refactor (re-architect) and repurchase (replace with SaaS). AWS popularised the list; Microsoft’s Cloud Adoption Framework uses similar terms.' },
+      { question: 'Why keep dependent applications in the same wave?', answer: 'If an application moves to the cloud while a system it calls stays on premises, every call crosses the WAN or VPN. That adds latency and new failure points, and is a common reason migrations get rolled back.' },
+      { question: 'What should go in the first migration wave?', answer: 'A pilot: a simple, low-criticality application with few dependencies. It proves the landing zone, tooling, runbooks and cut-over process before anything important moves.' },
+    ],
+  },
+  'vm-size-converter': {
+    component: 'vm-size-converter',
+    features: [
+      { title: 'Three clouds side by side', description: 'The closest AWS, Azure and Google Cloud sizes for any vCPU and memory, smallest that fits first.' },
+      { title: 'Convert an instance name', description: 'Type m5.xlarge, Standard_D8s_v3 or n2-highmem-4 to see what it is and its equivalents. Older generations are worked out from the naming scheme.' },
+      { title: 'Workload and processor', description: 'Filter to general purpose, compute or memory optimised, x86 or Arm, and include burstable sizes if you want them.' },
+      { title: 'Shareable', description: 'Copy a link to the comparison for a design review or migration plan.' },
+    ],
+    howTo: [
+      { step: 'Enter vCPU and memory, or an instance name', detail: '' },
+      { step: 'Choose the workload type and processor if you know them', detail: 'The GiB-per-vCPU ratio hints at the right family.' },
+      { step: 'Compare the closest sizes in each cloud', detail: 'Then check price and regional availability in each provider’s calculator.' },
+    ],
+    faqs: [
+      { question: 'What is the Azure equivalent of an AWS m5.xlarge?', answer: 'An m5.xlarge has 4 vCPU and 16 GiB. The general purpose Azure equivalent is a Standard_D4s_v5 (4 vCPU, 16 GiB), and in Google Cloud an e2-standard-4 or n2-standard-4.' },
+      { question: 'Is a vCPU the same in every cloud?', answer: 'No. On Intel and AMD sizes a vCPU is usually one hyper-thread, half a physical core. On Arm sizes such as AWS Graviton, Azure Dpsv5 and Google T2A, a vCPU is a full core, so they often need fewer vCPUs for the same work.' },
+      { question: 'Should I size cloud VMs from my current servers?', answer: 'Use current specs as a starting point, but size from measured CPU and memory use. On-premises servers are often oversized, and right-sizing during migration is one of the biggest cost savings.' },
+    ],
+  },
+  'idle-resource-finder': {
+    component: 'idle-resource-finder',
+    features: [
+      { title: 'Azure, AWS and Google Cloud', description: 'Azure CLI and Az PowerShell, AWS CLI and AWS Tools for PowerShell, and gcloud for Bash or PowerShell.' },
+      { title: 'The usual suspects', description: 'Unattached disks, unused public IPs, stopped VMs, old snapshots and images, orphaned network interfaces, empty resource groups and App Service plans with no apps.' },
+      { title: 'Read-only and safe', description: 'The scripts only list resources, so they run with reader permissions and change nothing.' },
+      { title: 'Every AWS region', description: 'Optionally loops through all enabled regions, where forgotten resources often hide.' },
+    ],
+    howTo: [
+      { step: 'Choose your cloud and shell', detail: '' },
+      { step: 'Tick what to look for and how old a snapshot must be', detail: '' },
+      { step: 'Run the script in Cloud Shell or your terminal', detail: 'Run it per subscription, account or project.' },
+      { step: 'Check each result with its owner before deleting anything', detail: '' },
+    ],
+    faqs: [
+      { question: 'Do stopped VMs cost money?', answer: 'Their disks and reserved IP addresses still cost money. In Azure, a VM that is “Stopped” rather than “Stopped (deallocated)” is also still billed for compute, so deallocate it from the portal or with az vm deallocate.' },
+      { question: 'Are unattached disks billed?', answer: 'Yes. Azure managed disks, AWS EBS volumes and Google persistent disks are billed for their provisioned size whether or not a VM uses them, and they are often left behind when a VM is deleted.' },
+      { question: 'Do public IP addresses cost money when unused?', answer: 'Yes. AWS charges for every public IPv4 address, Azure charges for Standard public IPs whether or not they are associated, and Google charges for reserved static addresses that are not in use.' },
+    ],
+  },
+  'k8s-cost-estimator': {
+    component: 'k8s-cost-estimator',
+    features: [
+      { title: 'Cost per namespace', description: 'Splits node and control plane cost by each namespace’s CPU and memory requests, with a per-core and per-GiB rate.' },
+      { title: 'Shared services handled fairly', description: 'kube-system, monitoring and ingress costs can be charged to the namespaces that use the platform.' },
+      { title: 'Idle capacity made visible', description: 'Show unrequested capacity as its own line, or spread it across namespaces for full recovery.' },
+      { title: 'Paste from your cluster', description: 'A kubectl and jq command sums requests per namespace; paste the output in. Export the result to CSV.' },
+    ],
+    howTo: [
+      { step: 'Enter your node pools and their price per node per hour', detail: 'Include reservations or savings plans in the price.' },
+      { step: 'Add namespaces, or paste the output of the kubectl command', detail: '' },
+      { step: 'Choose how to treat shared services and idle capacity', detail: '' },
+      { step: 'Review the split and export it for showback or chargeback', detail: '' },
+    ],
+    faqs: [
+      { question: 'Should Kubernetes costs be split by requests or usage?', answer: 'Requests are the usual basis, because the scheduler reserves requested CPU and memory on a node whether it is used or not. Usage-based splits reward teams that over-request. Many tools charge the higher of the two.' },
+      { question: 'What is idle capacity in a Kubernetes cluster?', answer: 'Node CPU and memory that no pod has requested. You pay for it anyway. Showing it separately highlights over-provisioned node pools; spreading it recovers the full bill.' },
+      { question: 'How do you split cost between CPU and memory?', answer: 'Cloud providers price VMs as a bundle, so you choose a ratio. Around 60–70% CPU and 30–40% memory matches the per-vCPU and per-GiB prices of most general purpose instances.' },
+    ],
+  },
+  'saas-spend-tracker': {
+    component: 'saas-spend-tracker',
+    features: [
+      { title: 'Spend at a glance', description: 'Annual cost of every subscription, and how much goes on seats nobody uses.' },
+      { title: 'Renewals and notice deadlines', description: 'Everything renewing in the next 120 days, with the date you must give notice by, so you can cut seats or cancel in time.' },
+      { title: 'Overlapping tools', description: 'Spots categories with more than one tool, such as two project management or collaboration apps.' },
+      { title: 'Private', description: 'Your subscriptions stay in your browser. Export to CSV for finance.' },
+    ],
+    howTo: [
+      { step: 'Add your subscriptions', detail: 'Seats paid for, seats used, price per seat and how it is billed.' },
+      { step: 'Add renewal dates and notice periods', detail: 'They are in the contract or the billing page.' },
+      { step: 'Work through renewals, unused seats and overlaps', detail: '' },
+      { step: 'Export the list for finance', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I find unused SaaS licences?', answer: 'Compare seats paid for with active users in each tool’s admin console, usually over the last 30 or 90 days. Microsoft 365, Google Workspace, Slack and Zoom all report this. Single sign-on logs help for tools without good reporting.' },
+      { question: 'Why do SaaS notice periods matter?', answer: 'Many annual contracts renew automatically unless you give notice 30–90 days before the renewal date. Miss it and you are committed to another year at the same seat count.' },
+      { question: 'What is SaaS sprawl?', answer: 'When teams buy their own tools, an organisation ends up paying for several apps that do the same job, often with unused seats in each. Consolidating overlapping tools is usually the quickest saving.' },
+    ],
+  },
 }

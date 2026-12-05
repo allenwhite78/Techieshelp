@@ -119,5 +119,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'vendor-security-questionnaire': dynamic(() => import('./VendorSaq')),
   'dpia-screening': dynamic(() => import('./Dpia')),
   'jml-access-checklist': dynamic(() => import('./Jml')),
+  'raid-log-generator': dynamic(() => import('./RaidLog')),
+  'migration-wave-planner': dynamic(() => import('./MigrationWaves')),
+  'vm-size-converter': dynamic(() => import('./VmSizes')),
+  'idle-resource-finder': dynamic(() => import('./IdleResources')),
+  'k8s-cost-estimator': dynamic(() => import('./K8sCost')),
+  'saas-spend-tracker': dynamic(() => import('./SaasSpend')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
