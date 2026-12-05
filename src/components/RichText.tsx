@@ -65,6 +65,27 @@ const converters =
         return <Tag id={slugify(nodeText(node as never))}>{nodesToJSX({ nodes: node.children })}</Tag>
       },
 
+      // Tables use the site's .prose table styles rather than Lexical's inline borders
+      table: ({ node, nodesToJSX }) => (
+        <div className="table-scroll">
+          <table>
+            <tbody>{nodesToJSX({ nodes: node.children })}</tbody>
+          </table>
+        </div>
+      ),
+      tablerow: ({ node, nodesToJSX }) => <tr>{nodesToJSX({ nodes: node.children })}</tr>,
+      tablecell: ({ node, nodesToJSX }) => {
+        const n = node as { headerState?: number; colSpan?: number; rowSpan?: number; children: never[] }
+        const Tag = (n.headerState ?? 0) > 0 ? 'th' : 'td'
+        // Cells hold a paragraph; render its contents directly so cells don't get paragraph margins
+        const kids = n.children.flatMap((c: { type?: string; children?: never[] }) => (c.type === 'paragraph' ? (c.children ?? []) : [c])) as never[]
+        return (
+          <Tag colSpan={n.colSpan && n.colSpan > 1 ? n.colSpan : undefined} rowSpan={n.rowSpan && n.rowSpan > 1 ? n.rowSpan : undefined}>
+            {nodesToJSX({ nodes: kids, parent: node as never })}
+          </Tag>
+        )
+      },
+
       blocks: {
         code: ({ node }: { node: { fields: unknown } }) => {
           const f = node.fields as { code: string; language?: string; filename?: string }
