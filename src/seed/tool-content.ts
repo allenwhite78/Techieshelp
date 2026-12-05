@@ -1435,6 +1435,765 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Do cloud budgets stop spending when they are reached?', answer: 'No. Budgets send alerts. To stop spend you need automation, such as an Azure action group that runs a runbook or an AWS Budgets action that applies an IAM or SCP policy.' },
       { question: 'What is a forecast alert?', answer: 'It fires when the cloud predicts you will go over the threshold by the end of the period, based on spend so far. It gives the earliest warning of an overspend.' },
       { question: 'Why does the AWS budget use USD?', answer: 'AWS Budgets uses your billing currency, which is USD for most accounts. The amount you enter must be in that currency.' },
+  'data-size-converter': {
+    component: 'data-size-converter',
+    features: [
+      { title: 'Decimal and binary side by side', description: 'See any size in kB, MB, GB, TB and PB alongside KiB, MiB, GiB, TiB and PiB, so you know exactly which one a vendor or tool means.' },
+      { title: 'Bits and bytes', description: 'Type 100 Mbps or 1 Gbit and get bytes; a lower-case b always means bits, as in network speeds.' },
+      { title: 'Why the drive looks smaller', description: 'Shows what Windows will display for a drive, which explains the “missing” space on a 1 TB disk.' },
+      { title: 'Number bases and IPv4', description: 'Convert between decimal, hex, binary and octal up to 128 bits, and between IPv4 addresses and integers, including signed 32-bit values.' },
+    ],
+    howTo: [
+      { step: 'Type a size with its unit, such as 1 TB, 500 GiB or 100 Mbps', detail: '' },
+      { step: 'Read the decimal and binary tables', detail: 'Decimal units are powers of 1,000; binary units are powers of 1,024.' },
+      { step: 'Enter a number or IPv4 address to convert between bases', detail: 'Prefix hex with 0x, binary with 0b and octal with 0o, or pick the base.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between GB and GiB?', answer: 'A GB (gigabyte) is 1,000,000,000 bytes. A GiB (gibibyte) is 1,073,741,824 bytes (1,024³). Storage vendors and network speeds use decimal units; operating systems and many tools calculate in binary.' },
+      { question: 'Why does my 1 TB drive show as 931 GB?', answer: 'The drive holds 10¹² bytes. Windows divides by 1,024 at each step but still labels the result “GB”, so 10¹² bytes shows as about 931 GB. Nothing is missing.' },
+      { question: 'Is Mb the same as MB?', answer: 'No. Mb (lower-case b) is megabits and MB is megabytes; there are 8 bits in a byte. A 100 Mbps connection moves at most 12.5 MB per second.' },
+    ],
+  },
+  'dev-test-shutdown-savings': {
+    component: 'dev-test-shutdown-savings',
+    features: [
+      { title: 'Savings in money and hours', description: 'Monthly and annual savings from running non-production VMs only in working hours, with disk costs that keep charging shown separately.' },
+      { title: 'Your hours and time zone', description: 'Set start and end times, weekdays or every day, and the time zone the schedule runs in.' },
+      { title: 'Ready-made schedules', description: 'Commands for Azure auto-shutdown, AWS EventBridge Scheduler and a Google Cloud instance schedule policy.' },
+      { title: 'Shareable estimate', description: 'Copy a link to the exact calculation for a business case or a FinOps ticket.' },
+    ],
+    howTo: [
+      { step: 'Enter the number of non-production VMs and their hourly compute price', detail: 'Use pay-as-you-go prices; reserved capacity doesn’t benefit from shutdowns.' },
+      { step: 'Add the monthly disk cost per VM', detail: 'Disks are charged whether the VM runs or not.' },
+      { step: 'Set the working hours, days and time zone', detail: '' },
+      { step: 'Pick your cloud and copy the schedule commands', detail: '' },
+    ],
+    faqs: [
+      { question: 'How much can scheduling dev/test VMs save?', answer: 'Running 12 hours a day on weekdays means a VM is on for 60 of 168 hours a week, which cuts its compute cost by about 64%. Disks, IPs and licences billed monthly still charge.' },
+      { question: 'Does stopping an Azure VM stop billing?', answer: 'Only when it is deallocated. Shutting down from inside the operating system leaves it “Stopped” and still billed for compute. Azure auto-shutdown and Start/Stop VMs deallocate.' },
+      { question: 'Should I schedule VMs covered by reserved instances?', answer: 'No. Reservations and savings plans are paid whether the VM runs or not, so schedule pay-as-you-go VMs and keep commitments for always-on workloads.' },
+    ],
+  },
+  'latency-throughput-calculator': {
+    component: 'latency-throughput-calculator',
+    features: [
+      { title: 'RTT from distance', description: 'Estimate round-trip time from the distance between sites, with common routes such as London to New York or Singapore, or enter a measured ping.' },
+      { title: 'What limits one TCP stream', description: 'Compares the link speed with the TCP window limit and the packet loss limit, and tells you which one is holding you back.' },
+      { title: 'Bandwidth-delay product', description: 'Shows the TCP window needed to fill the link and how many parallel streams you need instead.' },
+      { title: 'Transfer times', description: 'How long a migration or backup copy takes with one stream versus at full link speed.' },
+    ],
+    howTo: [
+      { step: 'Pick a route or enter the distance (or your measured RTT)', detail: '' },
+      { step: 'Enter the link speed, TCP window and packet loss', detail: 'Use 64 KB to see the effect of no window scaling, or several MB for modern defaults.' },
+      { step: 'Read which limit applies and how many streams you need', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why is my file copy slow on a fast WAN link?', answer: 'A single TCP stream can only have one window of data in flight per round trip. Over long distances the window divided by the RTT is often far below the link speed, so use parallel streams or a larger window.' },
+      { question: 'What is the bandwidth-delay product?', answer: 'Link speed multiplied by round-trip time: the amount of data that must be in flight to keep the link full. 1 Gbps at 80 ms needs 10 MB in flight.' },
+      { question: 'How does packet loss affect throughput?', answer: 'TCP halves its sending rate on loss, so throughput falls roughly with the square root of the loss rate (the Mathis formula). Even 0.1% loss badly hurts long-distance transfers.' },
+    ],
+  },
+  'route-summarisation-calculator': {
+    component: 'route-summarisation-calculator',
+    features: [
+      { title: 'Exact summary', description: 'The smallest set of CIDR blocks that covers exactly your networks, with no extra address space.' },
+      { title: 'Single supernet', description: 'One covering network, with how many addresses outside your list it would attract.' },
+      { title: 'Clean-up checks', description: 'Fixes host bits, flags invalid lines and lists routes already covered by a larger one.' },
+      { title: 'Router-ready output', description: 'As CIDR, Cisco static routes, a prefix list or Linux ip route commands. Your ranges stay in this browser.' },
+    ],
+    howTo: [
+      { step: 'Paste your IPv4 networks, one per line', detail: '' },
+      { step: 'Check the exact summary and the single supernet', detail: '' },
+      { step: 'Choose an output format and copy the routes', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is route summarisation?', answer: 'Combining several contiguous networks into fewer, larger prefixes so routers carry fewer routes. Four /24s that start on a /22 boundary can be advertised as one /22.' },
+      { question: 'Why can’t 10.0.1.0/24 and 10.0.2.0/24 become a /23?', answer: 'A /23 must start on an even third octet. 10.0.1.0 isn’t aligned, so the only /23s nearby are 10.0.0.0/23 and 10.0.2.0/23, each of which includes space that isn’t yours.' },
+      { question: 'Is it safe to advertise the single supernet?', answer: 'Only if you own the extra addresses it covers and they aren’t used elsewhere. Otherwise traffic for them will be drawn towards you; use the exact summary instead.' },
+    ],
+  },
+  'dscp-qos-reference': {
+    component: 'dscp-qos-reference',
+    features: [
+      { title: 'Convert any marking', description: 'DSCP number or name, ToS byte, IP precedence and CoS in one place, with binary and hex.' },
+      { title: 'Every standard code point', description: 'CS, AF, EF, LE and VOICE-ADMIT with their RFC 4594 service classes and typical uses.' },
+      { title: 'Teams QoS', description: 'Microsoft’s recommended ports and markings for Teams audio, video and screen sharing.' },
+      { title: 'Marking commands', description: 'Examples for Windows QoS policies, Cisco IOS policy maps and Linux iptables or nftables, plus a tcpdump check.' },
+    ],
+    howTo: [
+      { step: 'Type a value such as 46, EF, AF41 or tos 184', detail: '' },
+      { step: 'Read the conversions and the class it belongs to', detail: '' },
+      { step: 'Copy the marking example for your platform', detail: '' },
+    ],
+    faqs: [
+      { question: 'What DSCP value should voice use?', answer: 'EF (46) for voice media, with call signalling on CS3 (24). Microsoft recommends EF for Teams audio, AF41 (34) for video and AF21 (18) for screen sharing.' },
+      { question: 'How do I convert DSCP to a ToS byte?', answer: 'Multiply by 4 (shift left two bits): DSCP 46 is ToS 184 (0xB8). The last two bits of the ToS byte are used for ECN.' },
+      { question: 'Does DSCP work over the internet?', answer: 'Usually not: most providers ignore or reset markings. QoS is effective on your LAN, Wi-Fi and private WAN where every device trusts and queues on the markings.' },
+    ],
+  },
+  'semver-range-tester': {
+    component: 'semver-range-tester',
+    features: [
+      { title: 'Every npm range form', description: 'Caret, tilde, x-ranges, hyphen ranges, comparators and || alternatives, following node-semver’s rules.' },
+      { title: 'Plain-English meaning', description: 'Each range expanded to its comparators and explained, such as “at least 1.2.3 and below 2.0.0”.' },
+      { title: 'Test a list of versions', description: 'See which versions match and which is the highest, with pre-releases handled the way npm does.' },
+      { title: 'Shareable', description: 'Copy a link to a range and version list for a code review or a dependency discussion.' },
+    ],
+    howTo: [
+      { step: 'Enter a range, or pick an example', detail: '' },
+      { step: 'Paste the versions you want to test', detail: '' },
+      { step: 'Tick “include pre-releases” to see how betas behave', detail: '' },
+    ],
+    faqs: [
+      { question: 'What does ^1.2.3 mean?', answer: 'Any version from 1.2.3 up to, but not including, 2.0.0. The caret allows changes that don’t change the left-most non-zero number.' },
+      { question: 'Why does ^0.2.3 not allow 0.3.0?', answer: 'For versions below 1.0.0, the minor number is treated as breaking, so ^0.2.3 means at least 0.2.3 and below 0.3.0.' },
+      { question: 'Why doesn’t ^1.2.3 match 1.5.0-beta?', answer: 'Pre-releases only match a range that names a pre-release on the same major.minor.patch, so ranges don’t pull in betas by accident. npm’s --include-prerelease flag changes this.' },
+    ],
+  },
+  'decision-matrix': {
+    component: 'decision-matrix',
+    features: [
+      { title: 'Weighted scoring', description: 'Weight your criteria, score each option from 0 to 5 and get a weighted percentage and ranking.' },
+      { title: 'Why it wins', description: 'Names the criteria that contribute most to the winner and flags near ties.' },
+      { title: 'Sensitivity check', description: 'Shows whether removing or doubling any single weight would change the winner, so you know how robust the decision is.' },
+      { title: 'Export', description: 'Markdown for an ADR, wiki or Confluence page, and CSV for Excel. The matrix is saved in this browser only.' },
+    ],
+    howTo: [
+      { step: 'Name the decision and list your criteria', detail: 'Set the weights before you score, so they reflect what matters.' },
+      { step: 'Add the options and score each one from 0 to 5', detail: '' },
+      { step: 'Check the ranking, the margin and the sensitivity table', detail: '' },
+      { step: 'Export the matrix to Markdown or CSV', detail: '' },
+    ],
+    faqs: [
+      { question: 'How is the weighted score calculated?', answer: 'Each score is multiplied by its criterion’s weight, the results are added up and divided by the maximum possible (the sum of the weights × 5), giving a percentage.' },
+      { question: 'What counts as a near tie?', answer: 'Less than 5 percentage points between first and second place. At that point the scores are within the margin of judgement, so decide on the criteria that matter most or gather more evidence.' },
+      { question: 'Is my data stored anywhere?', answer: 'Only in your browser’s local storage, so you can come back to it. Nothing is sent to our server, and Clear removes it.' },
+    ],
+  },
+  'tls-config-generator': {
+    component: 'tls-config-generator',
+    features: [
+      { title: 'Three compatibility levels', description: 'Modern (TLS 1.3 only), intermediate (TLS 1.2 and 1.3, recommended) and old, following Mozilla’s Server Side TLS guidelines.' },
+      { title: 'Six servers', description: 'Nginx, Apache, HAProxy, Caddy, Traefik and IIS, including the Schannel registry settings and cipher suite order for Windows.' },
+      { title: 'HSTS and stapling', description: 'Optional Strict-Transport-Security with preload, and OCSP stapling where your CA still supports it.' },
+      { title: 'Test commands', description: 'openssl, nmap and curl commands to confirm the protocols, ciphers and headers after you deploy.' },
+    ],
+    howTo: [
+      { step: 'Choose a compatibility level', detail: 'Intermediate suits almost every public website.' },
+      { step: 'Choose your server and enter the domain', detail: '' },
+      { step: 'Decide on HSTS and stapling', detail: '' },
+      { step: 'Copy the configuration, reload the server and run the tests', detail: '' },
+    ],
+    faqs: [
+      { question: 'Which TLS versions should I enable?', answer: 'TLS 1.2 and TLS 1.3 for most sites. TLS 1.0 and 1.1 are deprecated (RFC 8996) and fail PCI DSS; only keep them on a separate endpoint for clients that can’t be upgraded.' },
+      { question: 'Why are there no cipher suites in the modern profile?', answer: 'TLS 1.3 has a short fixed list of secure cipher suites, so there’s nothing to configure. The cipher list only applies to TLS 1.2 and older.' },
+      { question: 'Should I turn on HSTS preload?', answer: 'Only when every subdomain serves HTTPS and you’re sure it will stay that way. Removal from browsers’ preload lists can take months.' },
+    ],
+  },
+  'secrets-scanner': {
+    component: 'secrets-scanner',
+    features: [
+      { title: 'Known secret formats', description: 'AWS, Azure storage and Entra client secrets, GitHub, GitLab, Slack, Google, Stripe, SendGrid, npm and AI provider keys, private keys and JWTs.' },
+      { title: 'Passwords in config', description: 'Finds passwords in connection strings and URLs, and secrets assigned to variables, while ignoring placeholders such as ${VAR} or changeme.' },
+      { title: 'Redacted copy', description: 'A copy with every finding replaced by a labelled marker, safe to paste into a ticket or send to a vendor.' },
+      { title: 'Never leaves your browser', description: 'Scanning happens on this page. Nothing is uploaded, stored or put in the URL.' },
+    ],
+    howTo: [
+      { step: 'Paste code, config, a diff or a log, or open a file', detail: '' },
+      { step: 'Review the findings, highest severity first', detail: '' },
+      { step: 'Rotate anything real, then copy the redacted version if you need to share it', detail: '' },
+    ],
+    faqs: [
+      { question: 'I found a secret in a Git repository. Is deleting it enough?', answer: 'No. It stays in the history and in any clones or forks. Revoke or rotate it first, then remove it from history with git filter-repo or BFG if needed.' },
+      { question: 'Does this catch every secret?', answer: 'No scanner can. It finds known key formats and obvious assignments. Use it alongside a pre-commit hook such as gitleaks and push protection in GitHub or GitLab.' },
+      { question: 'Is it safe to paste real secrets here?', answer: 'The scan runs entirely in your browser and nothing is sent or stored. Even so, treat any secret you’ve had to search for as exposed and rotate it.' },
+    ],
+  },
+  'packet-capture-filter-builder': {
+    component: 'packet-capture-filter-builder',
+    features: [
+      { title: 'One set of choices, five outputs', description: 'tcpdump, Wireshark capture filters, Wireshark display filters, tshark and Windows pktmon from the same hosts, ports and protocol.' },
+      { title: 'Direction and flags', description: 'Source or destination hosts and ports, port ranges, SYN-only for connection attempts and RST-only for refused connections.' },
+      { title: 'Plain-English summary', description: 'Explains what the filter will and won’t capture before you run it.' },
+      { title: 'Kept private', description: 'Host names and addresses stay in this browser rather than a share link.' },
+    ],
+    howTo: [
+      { step: 'Pick a protocol and enter hosts, ports or a network', detail: '' },
+      { step: 'Choose directions and any TCP flags', detail: '' },
+      { step: 'Copy the command for your platform and reproduce the problem', detail: '' },
+    ],
+    faqs: [
+      { question: 'What’s the difference between a capture filter and a display filter?', answer: 'A capture filter (BPF, as used by tcpdump) decides what gets recorded. A display filter in Wireshark only hides packets that were already captured, and uses different syntax such as ip.addr == 192.0.2.1.' },
+      { question: 'How do I capture on Windows without installing Wireshark?', answer: 'Use pktmon, built into Windows 10 2004 and later and Windows Server 2022. Capture, stop, then convert the .etl file to pcapng with pktmon etl2pcap and open it in Wireshark anywhere.' },
+      { question: 'Why exclude port 22?', answer: 'If you’re connected over SSH, your own session generates packets that get captured and printed, which generates more packets. Excluding port 22 stops the capture flooding.' },
+    ],
+  },
+  'vpn-tunnel-builder': {
+    component: 'vpn-tunnel-builder',
+    features: [
+      { title: 'Both ends from one form', description: 'Azure VPN Gateway, AWS Site-to-Site VPN, FortiGate, Palo Alto, Cisco IOS-XE, strongSwan and pfSense, with matching phase 1 and phase 2 settings.' },
+      { title: 'Mismatch checks', description: 'Catches settings one end doesn’t support, such as DH groups, fixed lifetimes, PFS rules and overlapping networks, before you configure anything.' },
+      { title: 'Security guidance', description: 'Warns about IKEv1, SHA-1, DH group 14 and missing PFS, and recommends stronger options.' },
+      { title: 'Pre-shared key generator', description: 'Creates a strong random key in your browser. Your IPs and networks stay on this device.' },
+    ],
+    howTo: [
+      { step: 'Choose the platform at each end and enter public IPs and networks', detail: '' },
+      { step: 'Pick the phase 1 and phase 2 settings', detail: 'IKEv2, AES-256-GCM and DH group 20 work almost everywhere.' },
+      { step: 'Fix any red checks, then copy each end’s configuration', detail: '' },
+      { step: 'Send the agreed settings to the other team and the key separately', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why won’t my site-to-site VPN come up?', answer: 'Usually a mismatch: encryption, integrity, DH group, lifetime, PFS or the traffic selectors (networks) must agree exactly on both ends. Check phase 1 first, then phase 2.' },
+      { question: 'What settings should I use?', answer: 'IKEv2 with AES-256-GCM, SHA-384 (PRF), DH group 20 or 19, and PFS with the same group. Lifetimes of 28,800 seconds for phase 1 and 3,600 for phase 2 suit most platforms.' },
+      { question: 'Can the networks at each end overlap?', answer: 'No. Routing can’t tell which side an address belongs to. Re-address one side or use NAT on the tunnel.' },
+    ],
+  },
+  'reverse-proxy-generator': {
+    component: 'reverse-proxy-generator',
+    features: [
+      { title: 'Six proxies', description: 'Nginx, Apache, Caddy, Traefik labels for Docker Compose, HAProxy and IIS with URL Rewrite and ARR.' },
+      { title: 'The settings people forget', description: 'Forwarded headers, WebSocket upgrades, upload limits, timeouts and HTTP to HTTPS redirects.' },
+      { title: 'Security built in', description: 'Optional security headers, HSTS and an IP allow list for admin tools.' },
+      { title: 'Install and test commands', description: 'Enable the site, get a certificate, check the syntax and reload.' },
+    ],
+    howTo: [
+      { step: 'Choose your proxy', detail: '' },
+      { step: 'Enter the public domain and the backend address', detail: '' },
+      { step: 'Set the path, upload limit, timeout and options', detail: '' },
+      { step: 'Copy the config and run the install commands', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why does my app think every request comes from 127.0.0.1?', answer: 'The proxy makes the connection. Pass X-Forwarded-For and X-Forwarded-Proto, and configure the app to trust them from the proxy’s address only.' },
+      { question: 'Why do uploads fail with 413 Request Entity Too Large?', answer: 'Nginx limits request bodies to 1 MB by default. Raise client_max_body_size (or the equivalent setting in other proxies).' },
+      { question: 'Why do WebSockets disconnect behind the proxy?', answer: 'The proxy must pass the Upgrade and Connection headers and use HTTP/1.1, and its read timeout must be longer than the gap between messages.' },
+    ],
+  },
+  'sudoers-builder': {
+    component: 'sudoers-builder',
+    features: [
+      { title: 'Least-privilege rules', description: 'Who, which commands, as which user and on which hosts, with or without a password, written in correct sudoers syntax.' },
+      { title: 'Privilege escalation checks', description: 'Warns about editors, pagers, interpreters and tools that can open a root shell, wildcards, relative paths and scripts in writable folders.' },
+      { title: 'Plain-English explanations', description: 'Each rule is explained in a comment and on screen.' },
+      { title: 'Safe install', description: 'Commands to install the file with the right permissions and check it with visudo before you log out.' },
+    ],
+    howTo: [
+      { step: 'Name the file and add a rule for each user or group', detail: '' },
+      { step: 'List the exact commands with full paths', detail: '' },
+      { step: 'Fix errors and review the warnings', detail: '' },
+      { step: 'Install with the commands shown and test with sudo -l', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why is allowing vim or less through sudo dangerous?', answer: 'Both can run shell commands (:!bash in vim, !bash in less), and the shell runs as root. The same applies to many tools, including find, awk, python, tar and docker.' },
+      { question: 'Why is my file in /etc/sudoers.d ignored?', answer: 'sudo skips files whose names contain a dot or end in ~, and the file must be owned by root with mode 0440.' },
+      { question: 'Should I use NOPASSWD?', answer: 'For automation that needs it, yes, but only with a short list of fixed commands. For people, asking for their password limits the damage if their session is hijacked.' },
+    ],
+  },
+  'ssh-config-builder': {
+    component: 'ssh-config-builder',
+    features: [
+      { title: 'Readable ~/.ssh/config', description: 'Aliases, users, ports, keys, ProxyJump through bastions and local port forwards, with sensible defaults in the right order.' },
+      { title: 'Modern keys', description: 'The ssh-keygen command for Ed25519, Ed25519 on a FIDO2 security key, ECDSA or RSA, and how to install it.' },
+      { title: 'Restricted authorized_keys', description: 'Limit a key by source address, force a command, allow only specific forwarding and set an expiry date.' },
+      { title: 'Private by design', description: 'Your hosts and users stay in this browser.' },
+    ],
+    howTo: [
+      { step: 'Add your hosts and any jump hosts', detail: '' },
+      { step: 'Copy the config into ~/.ssh/config', detail: '' },
+      { step: 'Create a key if you need one', detail: '' },
+      { step: 'Build a restricted authorized_keys line for automation keys', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is ProxyJump?', answer: 'It connects through a bastion host to reach servers that aren’t directly reachable, without copying your private key to the bastion. ssh web1 then works in one step.' },
+      { question: 'Why do I get “Too many authentication failures”?', answer: 'Your agent offers every key it holds and the server gives up. IdentitiesOnly yes makes SSH offer only the key named for that host.' },
+      { question: 'Which key type should I use?', answer: 'Ed25519 for almost everything. Use an Ed25519 security key (ed25519-sk) for extra protection, and RSA 4096 only for old systems that don’t support Ed25519.' },
+    ],
+  },
+  'fstab-mount-builder': {
+    component: 'fstab-mount-builder',
+    features: [
+      { title: 'Four mount types', description: 'Local disks by UUID, NFS, SMB/CIFS shares from Windows servers and NAS devices, and Azure Files.' },
+      { title: 'Boot-safe options', description: 'nofail, _netdev and systemd automount so a missing share doesn’t stop the server booting.' },
+      { title: 'Credentials kept out of fstab', description: 'Creates a root-only credentials file for SMB rather than putting the password in /etc/fstab.' },
+      { title: 'Set-up and test commands', description: 'Packages, folders, the fstab entry and findmnt --verify, plus a one-off mount command.' },
+    ],
+    howTo: [
+      { step: 'Choose what you’re mounting', detail: '' },
+      { step: 'Enter the source and mount point', detail: '' },
+      { step: 'Choose the options and copy the fstab line', detail: '' },
+      { step: 'Run the set-up commands and verify before rebooting', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why use a UUID instead of /dev/sdb1?', answer: 'Device names can change between boots when disks are added or detected in a different order. The filesystem UUID never changes.' },
+      { question: 'What does nofail do?', answer: 'If the device or share isn’t available at boot, the system carries on instead of dropping into emergency mode. Use it for everything except the root filesystem.' },
+      { question: 'How do I mount a Windows share without the password in fstab?', answer: 'Put the username and password in a credentials file owned by root with mode 600, and reference it with credentials= in the fstab options.' },
+    ],
+  },
+  'powershell-bash-translator': {
+    component: 'powershell-bash-translator',
+    features: [
+      { title: 'Side-by-side commands', description: 'Over 80 everyday tasks with the PowerShell and Bash way to do each one.' },
+      { title: 'Grouped by job', description: 'Files, text, processes, services, networking, system and scripting.' },
+      { title: 'Search both ways', description: 'Search by task, cmdlet or Linux command, such as Get-Content, grep or “listening ports”.' },
+      { title: 'Notes on the differences', description: 'Where behaviour differs, such as default case sensitivity, file encodings and objects versus text.' },
+    ],
+    howTo: [
+      { step: 'Search for a task or a command you know', detail: '' },
+      { step: 'Filter by category if needed', detail: '' },
+      { step: 'Read the equivalent on the other side and any notes', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the PowerShell equivalent of grep?', answer: 'Select-String. For example, Select-String -Path *.log -Pattern error. It’s case-insensitive by default, unlike grep.' },
+      { question: 'What is the PowerShell equivalent of tail -f?', answer: 'Get-Content app.log -Wait -Tail 50.' },
+      { question: 'Can I use Bash on Windows or PowerShell on Linux?', answer: 'Yes. WSL runs Linux and Bash on Windows, and PowerShell 7 runs natively on Linux and macOS.' },
+    ],
+  },
+  'nfr-builder': {
+    component: 'nfr-builder',
+    features: [
+      { title: 'Eleven quality attributes', description: 'Availability, performance, scalability, recoverability, security, data, observability, maintainability, accessibility, support and cost.' },
+      { title: 'Measurable statements', description: 'Each requirement has a number, how it will be measured and an acceptance test, with IDs such as NFR-AV-01.' },
+      { title: 'Vague wording checker', description: 'Paste existing requirements to flag words like fast, scalable and user-friendly that can’t be tested.' },
+      { title: 'Export', description: 'Markdown for a design document, or CSV for Excel and Jira import.' },
+    ],
+    howTo: [
+      { step: 'Tick the quality attributes that matter for the system', detail: '' },
+      { step: 'Set the targets, such as availability, response times, RPO and RTO', detail: '' },
+      { step: 'Review the generated requirements and export them', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a non-functional requirement?', answer: 'A requirement about how well a system works rather than what it does: availability, performance, security, recoverability, accessibility and so on.' },
+      { question: 'What makes an NFR good?', answer: 'It’s measurable and testable: a number, the conditions it applies under, how it’s measured and how you’ll prove it before go-live. “The system must be fast” fails all four.' },
+      { question: 'How much downtime does 99.9% allow?', answer: 'About 43 minutes a month, or 8.8 hours a year. 99.99% allows about 4.4 minutes a month.' },
+    ],
+  },
+  'tech-debt-register': {
+    component: 'tech-debt-register',
+    features: [
+      { title: 'Simple scoring', description: 'Score each item for impact, risk and effort from 1 to 5; priority is (impact + risk) ÷ effort.' },
+      { title: 'Four categories', description: 'Quick wins, major projects, fill-ins and items to reconsider, each with advice on what to do.' },
+      { title: 'Ranked backlog', description: 'A prioritised list you can take to sprint planning or a steering group.' },
+      { title: 'Private and exportable', description: 'Saved in this browser only, and exports to Markdown or CSV for Excel and Jira.' },
+    ],
+    howTo: [
+      { step: 'Add each debt item with the system it affects', detail: '' },
+      { step: 'Score impact, risk and effort with the owning team', detail: '' },
+      { step: 'Work through the ranked list, starting with quick wins', detail: '' },
+      { step: 'Export the register for your backlog or report', detail: '' },
+    ],
+    faqs: [
+      { question: 'How should technical debt be prioritised?', answer: 'By the value of fixing it (how much it slows delivery and how much risk it carries) divided by the effort to fix it. Quick wins, high value and low effort, go first.' },
+      { question: 'What counts as technical debt?', answer: 'Anything that makes change slower or riskier than it should be: unsupported versions, missing tests, manual deployments, duplicated code, hard-coded secrets and shortcuts taken to hit a deadline.' },
+      { question: 'Should we fix every item?', answer: 'No. Low-value, high-effort items are often better accepted and documented, or retired with the system they belong to.' },
+    ],
+  },
+  'architecture-principles': {
+    component: 'architecture-principles',
+    features: [
+      { title: 'Principle library', description: 'Twenty common principles across business, data, application, technology and security, each with a statement, rationale and implications.' },
+      { title: 'Edit and add your own', description: 'Reword any principle, reorder the list and write organisation-specific ones.' },
+      { title: 'Quality checks', description: 'Warns when a list is too long to remember or a principle has no implications.' },
+      { title: 'TOGAF format', description: 'Markdown ready for a wiki, Confluence or a design authority pack.' },
+    ],
+    howTo: [
+      { step: 'Pick principles from the library', detail: '' },
+      { step: 'Adapt the wording and implications to your organisation', detail: '' },
+      { step: 'Order them and copy the Markdown', detail: '' },
+    ],
+    faqs: [
+      { question: 'What are architecture principles?', answer: 'Short, durable rules that guide technology decisions, such as “reuse before buy before build” or “data has one system of record”. TOGAF describes each with a statement, rationale and implications.' },
+      { question: 'How many principles should we have?', answer: 'Usually 8 to 12. More than 15 and people stop remembering or applying them.' },
+      { question: 'How do we use them?', answer: 'Reference them in design reviews and decision records: each option should be checked against them, and any exception recorded with a reason.' },
+    ],
+  },
+  'hld-generator': {
+    component: 'hld-generator',
+    features: [
+      { title: 'Every section reviewers expect', description: 'Overview, scope, stakeholders, requirements, solution, integrations, data, security, infrastructure, operations, costs, decisions and risks.' },
+      { title: 'Completeness tracking', description: 'Shows which essential sections are still empty, and turns them into TODO prompts in the document.' },
+      { title: 'Tables from simple lines', description: 'Write “component – responsibility – technology” and get a table.' },
+      { title: 'Markdown output', description: 'Paste into Confluence, SharePoint, a Git repo or Word. Saved in this browser only.' },
+    ],
+    howTo: [
+      { step: 'Fill in the solution name, owner and status', detail: '' },
+      { step: 'Work through the sections; leave unknowns blank', detail: '' },
+      { step: 'Check the completeness bar and the TODOs', detail: '' },
+      { step: 'Download the Markdown and add your diagrams', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a high-level design?', answer: 'A document describing a solution’s structure, components, integrations, data, security and operations at a level that lets stakeholders and a design authority approve it before detailed design and build.' },
+      { question: 'What’s the difference between an HLD and an LLD?', answer: 'The HLD covers what the solution is and how the parts fit together. The low-level design specifies the detail needed to build it: configurations, schemas, interfaces and settings.' },
+      { question: 'Is my design stored anywhere?', answer: 'Only in your browser’s local storage. Nothing is sent to our server, and Clear removes it.' },
+    ],
+  },
+  'rack-elevation-planner': {
+    component: 'rack-elevation-planner',
+    features: [
+      { title: 'Elevation view', description: 'Place equipment by U position and see the rack from the front, with gaps and overlaps clear.' },
+      { title: 'Power per feed', description: 'Load on A and B feeds in normal running and when one feed fails, against the circuit limit.' },
+      { title: 'Weight and heat', description: 'Total weight against the rack rating, heat output in BTU/h and a UPS size in kVA.' },
+      { title: 'Practical warnings', description: 'Single-fed devices, top-heavy racks and failover overloads, plus a CSV schedule to export.' },
+    ],
+    howTo: [
+      { step: 'Set the rack height, weight rating and power feeds', detail: '' },
+      { step: 'Add each device with its height, position, power and weight', detail: '' },
+      { step: 'Fix any overlaps and check the power and weight results', detail: '' },
+      { step: 'Export the schedule', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I convert watts to BTU/h?', answer: 'Multiply by 3.412. A 5 kW rack gives off about 17,000 BTU/h of heat that the cooling must remove.' },
+      { question: 'Why check power with one feed failed?', answer: 'Dual-corded equipment splits its load across both feeds. If one fails, the other carries everything; if that exceeds its breaker, the whole rack goes down.' },
+      { question: 'Should I plan with PSU ratings?', answer: 'No. A server’s PSU rating is a maximum it rarely reaches. Use measured or vendor-typical power, then add headroom.' },
+    ],
+  },
+  'link-budget-calculator': {
+    component: 'link-budget-calculator',
+    features: [
+      { title: 'Common optics', description: '1G, 10G, 25G, 40G and 100G SR and LR optics, plus 10GBASE-ER, with their reach and loss limits on OM3, OM4, OM5 and OS2.' },
+      { title: 'Loss breakdown', description: 'Cable, connector and splice loss added up and compared with what the optic allows.' },
+      { title: 'Clear verdict', description: 'Works, marginal or over budget, with what to change.' },
+      { title: 'Copper limits', description: 'Cat5e, Cat6, Cat6A and Cat8 speeds and distances.' },
+    ],
+    howTo: [
+      { step: 'Choose the optic and fibre type', detail: '' },
+      { step: 'Enter the length, connector pairs and splices', detail: '' },
+      { step: 'Check the margin and reach', detail: '' },
+    ],
+    faqs: [
+      { question: 'How far does 10GBASE-SR go?', answer: 'About 300 m on OM3 and 400 m on OM4 multimode fibre. For longer runs use 10GBASE-LR on single-mode fibre (10 km).' },
+      { question: 'How much loss does a connector add?', answer: 'Standards allow up to 0.75 dB per mated pair; clean, good-quality connectors are usually 0.3–0.5 dB. Short-reach optics have little budget, so each patch panel matters.' },
+      { question: 'Can I use a single-mode optic on multimode fibre?', answer: 'No, apart from special conditioning patch cords for some older LX links. Match the optic to the fibre type.' },
+    ],
+  },
+  'ansible-snippet-generator': {
+    component: 'ansible-snippet-generator',
+    features: [
+      { title: 'Common baseline tasks', description: 'Updates, packages, users and SSH keys, time zone, sysctl, firewall, cron jobs, config templates, services and reboots.' },
+      { title: 'Idempotent modules', description: 'Uses the right Ansible modules rather than shell commands, so running it again changes nothing.' },
+      { title: 'Debian or RHEL', description: 'apt and ufw for Debian and Ubuntu, dnf and firewalld for RHEL, Rocky and Alma.' },
+      { title: 'Safety checks', description: 'Warns if the firewall would block SSH and lock Ansible out.' },
+    ],
+    howTo: [
+      { step: 'Choose the OS family and inventory group', detail: '' },
+      { step: 'Fill in packages, users, ports and other tasks', detail: '' },
+      { step: 'Copy site.yml and inventory.ini', detail: '' },
+      { step: 'Run with --check --diff first, then for real', detail: '' },
+    ],
+    faqs: [
+      { question: 'What does idempotent mean in Ansible?', answer: 'Running the playbook again leaves the system unchanged if it’s already in the desired state. Modules such as apt and user check first; raw shell commands usually don’t.' },
+      { question: 'Why do I need ansible-galaxy collection install?', answer: 'Modules such as ufw, timezone, sysctl and authorized_key live in the community.general and ansible.posix collections, which aren’t in ansible-core.' },
+      { question: 'How do I test without changing anything?', answer: 'Run ansible-playbook with --check --diff to see what would change.' },
+    ],
+  },
+  'load-balancer-health-check-planner': {
+    component: 'load-balancer-health-check-planner',
+    features: [
+      { title: 'Failover timing', description: 'How long a failed backend keeps receiving traffic, and how long a recovered one takes to come back.' },
+      { title: 'Seven platforms', description: 'Azure Load Balancer, Application Gateway, AWS ALB and NLB, HAProxy, Nginx and F5 BIG-IP.' },
+      { title: 'Platform limits checked', description: 'Interval, timeout and threshold ranges for each platform, plus flapping and probe-path warnings.' },
+      { title: 'Ready-to-run settings', description: 'Azure CLI, AWS CLI, HAProxy, Nginx and tmsh configuration.' },
+    ],
+    howTo: [
+      { step: 'Choose the load balancer and the probe protocol, port and path', detail: '' },
+      { step: 'Set the interval, timeout and thresholds', detail: '' },
+      { step: 'Check the detection time and warnings', detail: '' },
+      { step: 'Copy the configuration', detail: '' },
+    ],
+    faqs: [
+      { question: 'How quickly does a load balancer remove a failed server?', answer: 'Roughly interval × unhealthy threshold, plus the timeout. With a 10-second interval and a threshold of 3, that’s 25–35 seconds.' },
+      { question: 'Why not check every second with a threshold of 1?', answer: 'One slow response would remove a healthy server, causing flapping, and frequent probes add load on every backend.' },
+      { question: 'What should a health endpoint check?', answer: 'That the instance can serve requests, quickly and without authentication. Don’t fail it for a shared dependency, or every backend goes unhealthy at once.' },
+    ],
+  },
+  'cicd-pipeline-generator': {
+    component: 'cicd-pipeline-generator',
+    features: [
+      { title: 'GitHub Actions and Azure Pipelines', description: 'The same build, from one form, for either platform.' },
+      { title: 'Six stacks', description: 'Node.js, .NET, Python, Go, Docker images and Terraform, with install, lint, test and build steps.' },
+      { title: 'Secure defaults', description: 'Read-only token, pull requests never deploy, cancel superseded runs, and Dependabot to keep actions current.' },
+      { title: 'Staged deployments', description: 'Staging then production through environments, ready for approvals.' },
+    ],
+    howTo: [
+      { step: 'Choose GitHub Actions or Azure Pipelines and your stack', detail: '' },
+      { step: 'Set the version, branch and folder', detail: '' },
+      { step: 'Pick lint, tests, caching and deployment', detail: '' },
+      { step: 'Commit the YAML and replace the deploy placeholders', detail: '' },
+    ],
+    faqs: [
+      { question: 'Where does the workflow file go?', answer: 'GitHub Actions: .github/workflows/ci.yml. Azure Pipelines: azure-pipelines.yml in the repository root, then create a pipeline that points at it.' },
+      { question: 'How do I add an approval before production?', answer: 'In GitHub, add required reviewers to the production environment. In Azure DevOps, add an approval check to the production environment.' },
+      { question: 'Should I pin actions to a SHA?', answer: 'For the strongest supply-chain protection, yes: pin each action to a full commit SHA and let Dependabot raise updates. Major version tags like @v4 are convenient but can be moved.' },
+    ],
+  },
+  'jq-playground': {
+    component: 'jq-playground',
+    features: [
+      { title: 'Live jq', description: 'Paths, iteration, select, map, group_by, sort_by, unique, keys, to_entries, test, split, join, if/else and object construction.' },
+      { title: 'JSONPath too', description: 'Wildcards, slices, deep scan and filters such as $.value[?(@.location == \'ukwest\')].' },
+      { title: 'Cloud CLI examples', description: 'Common queries for az, aws and kubectl JSON output, ready to adapt.' },
+      { title: 'Command line', description: 'The matching jq command with -r and -c, and nothing leaves your browser.' },
+    ],
+    howTo: [
+      { step: 'Paste JSON or use the sample', detail: '' },
+      { step: 'Type a jq filter or JSONPath, or pick an example', detail: '' },
+      { step: 'Refine until the result is right, then copy the command', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I filter an array by a field in jq?', answer: 'Iterate and select: .items[] | select(.status == "Running"). Wrap it in [ ] to get an array back.' },
+      { question: 'What does -r do?', answer: 'Prints strings without quotes, which is what you want when feeding the output to another command.' },
+      { question: 'Is this the full jq language?', answer: 'It covers the parts people use most. Variables, reduce, paths(f) and string interpolation need the real jq.' },
+    ],
+  },
+  'dockerfile-generator': {
+    component: 'dockerfile-generator',
+    features: [
+      { title: 'Multi-stage Dockerfiles', description: 'Node.js, Python, .NET, Go, Java and static sites, with build tools left out of the final image.' },
+      { title: 'Secure by default', description: 'Non-root users, pinned versions, optional distroless or chiseled images and a .dockerignore that keeps secrets out.' },
+      { title: 'Fast rebuilds', description: 'Dependencies installed before source is copied, plus BuildKit cache mounts.' },
+      { title: 'Linter', description: 'Paste a Dockerfile to catch :latest, root users, secrets in ENV, ADD misuse, shell-form CMD and cache-busting layers.' },
+    ],
+    howTo: [
+      { step: 'Choose your stack, version and port', detail: '' },
+      { step: 'Copy the Dockerfile and .dockerignore', detail: '' },
+      { step: 'Or switch to “Check my Dockerfile” and paste yours', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why use a multi-stage build?', answer: 'Compilers, SDKs and build caches stay in the build stage. The final image only has what runs, so it’s smaller, faster to pull and has fewer vulnerabilities.' },
+      { question: 'Why shouldn’t containers run as root?', answer: 'If the app is compromised, root in the container makes escaping to the host and changing files much easier. Add a user and a USER line.' },
+      { question: 'Why use the JSON form of CMD?', answer: 'Shell form runs your app under /bin/sh, which doesn’t pass on SIGTERM, so containers are killed instead of shutting down cleanly.' },
+    ],
+  },
+  'entra-role-finder': {
+    component: 'entra-role-finder',
+    features: [
+      { title: 'Task first', description: 'Search for what the admin needs to do and get the least-privileged Entra or Microsoft 365 role.' },
+      { title: 'Alternatives and notes', description: 'Other roles that work, and where a workload’s own RBAC (Intune, Purview, Azure) is narrower.' },
+      { title: 'Privileged roles marked', description: 'Shows which roles Microsoft treats as privileged and what each one can do.' },
+      { title: 'PIM command', description: 'Graph PowerShell to make someone eligible for the role rather than permanently assigned.' },
+    ],
+    howTo: [
+      { step: 'Describe the task, such as “reset MFA” or “read sign-in logs”', detail: '' },
+      { step: 'Read the least-privileged role and alternatives', detail: '' },
+      { step: 'Click a role to see its scope and the PIM assignment command', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why not just use Global Administrator?', answer: 'Global Administrator can do everything, so a compromised account or a mistake affects the whole tenant. Microsoft recommends fewer than five Global Administrators.' },
+      { question: 'Which role can reset passwords?', answer: 'Password Administrator, Helpdesk Administrator or User Administrator for non-admins. Resetting an admin’s password needs Privileged Authentication Administrator.' },
+      { question: 'What is PIM?', answer: 'Privileged Identity Management (Entra ID P2) makes roles eligible rather than permanent: people activate them for a limited time, with MFA, justification and optional approval.' },
+    ],
+  },
+  'graph-permission-finder': {
+    component: 'graph-permission-finder',
+    features: [
+      { title: 'Least-privileged permissions', description: 'For about 50 common Graph calls across users, groups, mail, calendars, files, Teams, identity, devices and security.' },
+      { title: 'Delegated or application', description: 'Switch between signed-in-user and app-only permissions, with admin consent shown.' },
+      { title: 'PowerShell equivalents', description: 'The Microsoft Graph PowerShell cmdlet for each call, and a Connect-MgGraph line with exactly the scopes needed.' },
+      { title: 'Gotchas', description: 'Notes on Sites.Selected, RBAC for Applications, licences and calls apps can’t make.' },
+    ],
+    howTo: [
+      { step: 'Search for a task, endpoint or cmdlet', detail: '' },
+      { step: 'Choose delegated or application permissions', detail: '' },
+      { step: 'Request only the permissions listed, and copy the connect command', detail: '' },
+    ],
+    faqs: [
+      { question: 'What’s the difference between delegated and application permissions?', answer: 'Delegated permissions act as the signed-in user and can only do what they can. Application permissions let the app act as itself across the whole tenant, so they always need admin consent.' },
+      { question: 'How do I limit an app to some SharePoint sites?', answer: 'Grant Sites.Selected, then give the app access to specific sites. Without that step Sites.Selected grants nothing.' },
+      { question: 'How do I limit an app to some mailboxes?', answer: 'Use Exchange RBAC for Applications (or the older application access policies) to scope Mail and Calendar application permissions to a group of mailboxes.' },
+    ],
+  },
+  'purview-label-planner': {
+    component: 'purview-label-planner',
+    features: [
+      { title: 'Sensitivity labels', description: 'A taxonomy with sub-labels, tooltips, encryption, footers and watermarks, in priority order.' },
+      { title: 'Retention labels', description: 'Retention periods, start points, deletion or disposition review, and record labels.' },
+      { title: 'Checks', description: 'Warns about too many top-level labels, missing tooltips, encrypted Public labels, nesting and unclear encryption audiences.' },
+      { title: 'Plan and PowerShell', description: 'A Markdown plan for sign-off and Security & Compliance PowerShell to create and publish the labels.' },
+    ],
+    howTo: [
+      { step: 'Start from the sample taxonomy and adapt the labels', detail: '' },
+      { step: 'Add retention labels for your record types', detail: '' },
+      { step: 'Fix the warnings and export the plan for approval', detail: '' },
+      { step: 'Run the PowerShell against a pilot first', detail: '' },
+    ],
+    faqs: [
+      { question: 'How many sensitivity labels should we have?', answer: 'Microsoft recommends no more than five top-level labels, with sub-labels where needed. Fewer, clearer labels get used correctly.' },
+      { question: 'What’s the difference between sensitivity and retention labels?', answer: 'Sensitivity labels protect content (encryption, marking, DLP). Retention labels control how long it’s kept and what happens afterwards.' },
+      { question: 'What does a record label do?', answer: 'It stops content being edited or deleted until the retention period ends, so you can prove it hasn’t changed.' },
+    ],
+  },
+  'mailbox-type-chooser': {
+    component: 'mailbox-type-chooser',
+    features: [
+      { title: 'Nine quick questions', description: 'How the team uses email, calendars, files, chat and permissions, and who manages membership.' },
+      { title: 'All six options compared', description: 'Shared mailbox, Microsoft 365 group, distribution list, mail-enabled security group, dynamic distribution group and Team.' },
+      { title: 'Reasons, pros and cons', description: 'Why the recommendation fits, with cost and complexity for every option.' },
+      { title: 'Create command', description: 'Exchange Online or Teams PowerShell to create the recommended object.' },
+    ],
+    howTo: [
+      { step: 'Tick what the team needs', detail: '' },
+      { step: 'Read the recommendation and compare the alternatives', detail: '' },
+      { step: 'Copy the PowerShell to create it', detail: '' },
+    ],
+    faqs: [
+      { question: 'When should I use a shared mailbox?', answer: 'When a team works from one inbox and replies as the shared address, such as support@ or accounts@. Shared mailboxes under 50 GB don’t need a licence.' },
+      { question: 'Shared mailbox or Microsoft 365 group?', answer: 'A shared mailbox is best for handling inbound email together. A Microsoft 365 group adds files, a SharePoint site and Planner, and owners can manage membership.' },
+      { question: 'When is a distribution list enough?', answer: 'When the address only needs to reach everyone’s own inbox and nobody replies as the group.' },
+    ],
+  },
+  'windows11-readiness': {
+    component: 'windows11-readiness',
+    features: [
+      { title: 'One device or a whole fleet', description: 'Check a single PC, or paste a hardware inventory CSV to check hundreds at once.' },
+      { title: 'Every requirement', description: 'Supported Intel, AMD and Qualcomm processors, TPM 2.0, Secure Boot, UEFI, RAM and storage.' },
+      { title: 'Clear reasons', description: 'Ready, not supported or needs a check, with what fails and how to fix the fixable ones.' },
+      { title: 'Autopilot checklist', description: 'Licensing, enrolment, profiles, ESP and network prerequisites for Windows Autopilot.' },
+    ],
+    howTo: [
+      { step: 'Enter one device’s details, or run the PowerShell to collect them', detail: '' },
+      { step: 'For a fleet, paste a CSV export from Intune, ConfigMgr or your asset tool', detail: '' },
+      { step: 'Export the results and work through the Autopilot checklist', detail: '' },
+    ],
+    faqs: [
+      { question: 'What are the Windows 11 requirements?', answer: 'A supported 64-bit processor (roughly Intel 8th generation, AMD Ryzen 2000 (Zen+) and newer), TPM 2.0, UEFI with Secure Boot capability, 4 GB RAM and 64 GB storage.' },
+      { question: 'My PC has no TPM. Is it really unsupported?', answer: 'Often a firmware TPM (Intel PTT or AMD fTPM) is just switched off. Turn it on in the UEFI settings and check again with tpm.msc.' },
+      { question: 'What happens to PCs that can’t upgrade?', answer: 'Windows 10 reached end of support on 14 October 2025. Unsupported PCs need Extended Security Updates, replacing, or a move to Windows 365 or Azure Virtual Desktop.' },
+    ],
+  },
+  'hybrid-benefit-calculator': {
+    component: 'hybrid-benefit-calculator',
+    features: [
+      { title: 'Licences needed', description: 'Windows Server and SQL Server core licences required for your Azure VMs, using the per-VM minimums.' },
+      { title: 'Coverage and shortfall', description: 'Compares what you own with Software Assurance against what you need, including Enterprise cores covering SQL Standard at 1:4.' },
+      { title: 'Savings', description: 'Monthly and annual savings with your current licences, and the maximum if fully covered.' },
+      { title: 'Turn it on', description: 'Azure CLI and Resource Graph queries to find and enable Hybrid Benefit on existing VMs.' },
+    ],
+    howTo: [
+      { step: 'List your Windows and SQL Server VM groups with vCPUs and hours', detail: '' },
+      { step: 'Enter the licences you own with Software Assurance', detail: '' },
+      { step: 'Check or adjust the licence rates for your region', detail: '' },
+      { step: 'Review the shortfall and savings, then enable it on eligible VMs', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is Azure Hybrid Benefit?', answer: 'It lets you use Windows Server and SQL Server licences you already own with Software Assurance (or qualifying subscriptions) in Azure, so you pay only for the base compute.' },
+      { question: 'How many licences does a VM need?', answer: 'Windows Server needs at least 8 core licences per VM, then one per vCPU. SQL Server needs at least 4 core licences per VM.' },
+      { question: 'Can I use the same licences on-premises and in Azure?', answer: 'Windows Server Datacenter licences can be used in both at once. Standard licences must move, except for a 180-day dual-use period during migration.' },
+    ],
+  },
+  'storage-lifecycle-savings': {
+    component: 'storage-lifecycle-savings',
+    features: [
+      { title: 'Azure Blob and Amazon S3', description: 'Hot, cool, cold and archive tiers with example prices you can change for your region.' },
+      { title: 'Savings from your data’s age', description: 'Split your data by age and see where it lands under the policy and what it saves.' },
+      { title: 'Retrieval and minimum days', description: 'Includes retrieval charges and warns when tier moves would trigger early-deletion fees.' },
+      { title: 'Lifecycle policy JSON', description: 'Ready-to-apply Azure management policy or S3 lifecycle configuration, with the CLI command.' },
+    ],
+    howTo: [
+      { step: 'Choose Azure or AWS and enter how much data you store', detail: '' },
+      { step: 'Estimate how old the data is and how much is read back', detail: '' },
+      { step: 'Set when data moves tier and when it’s deleted', detail: '' },
+      { step: 'Apply the generated policy', detail: '' },
+    ],
+    faqs: [
+      { question: 'When should data move to a cooler tier?', answer: 'When it’s rarely read. Cool and Standard-IA suit data read less than monthly; cold and Glacier Instant Retrieval suit data read a few times a year; archive suits data you almost never read.' },
+      { question: 'What is an early-deletion charge?', answer: 'Cooler tiers have minimum storage periods (30, 90 or 180 days). Moving or deleting data sooner charges the remaining days.' },
+      { question: 'Why can archived data take hours to read?', answer: 'Azure Archive and S3 Glacier Deep Archive are offline. Data must be rehydrated or restored first, which takes up to 15 hours (Azure) or 12–48 hours (S3).' },
+    ],
+  },
+  'spot-savings-estimator': {
+    component: 'spot-savings-estimator',
+    features: [
+      { title: 'Suitability per workload', description: 'Rates batch, CI, web, container, stateful and database workloads for spot, with the reasons.' },
+      { title: 'Savings after interruptions', description: 'Spot discount minus the cost of work lost to evictions, reduced when jobs checkpoint.' },
+      { title: 'Only where it fits', description: 'Totals savings for suitable workloads, and shows what you’d risk by including the rest.' },
+      { title: 'Set-up commands', description: 'Azure Spot VMs, AKS spot node pools, AWS mixed-instance Auto Scaling groups and GCP Spot VMs.' },
+    ],
+    howTo: [
+      { step: 'List workloads with their type, instances, on-demand price and hours', detail: '' },
+      { step: 'Set the spot discount and expected interruptions', detail: '' },
+      { step: 'Review suitability and net savings', detail: '' },
+      { step: 'Copy the set-up commands for suitable workloads', detail: '' },
+    ],
+    faqs: [
+      { question: 'What are spot instances?', answer: 'Spare cloud capacity sold at a large discount (often 60–90%) that the provider can reclaim with as little as 30 seconds’ notice.' },
+      { question: 'Which workloads suit spot?', answer: 'Anything that can be interrupted and retried: batch jobs, CI builds, dev and test, and scale-out stateless tiers mixed with on-demand capacity. Not databases or single-instance production apps.' },
+      { question: 'How do I reduce interruptions?', answer: 'Use several instance types and zones, the price-capacity-optimised allocation strategy, and handle the eviction notice to drain work cleanly.' },
+    ],
+  },
+  'unit-economics-calculator': {
+    component: 'unit-economics-calculator',
+    features: [
+      { title: 'Cost per business unit', description: 'Cloud cost per customer, order, transaction or GB, split into fixed and variable parts.' },
+      { title: 'Growth projection', description: 'How the unit cost changes as volume grows or shrinks over the coming months.' },
+      { title: 'Target and break-even', description: 'The volume needed to hit a target unit cost, or a warning when only cost cuts will get there.' },
+      { title: 'Plain-English insights', description: 'Where to focus: fixed platform costs or per-request efficiency. Kept in this browser only.' },
+    ],
+    howTo: [
+      { step: 'Name your business unit and enter this month’s volume', detail: '' },
+      { step: 'List cost lines and how much of each is fixed', detail: '' },
+      { step: 'Set growth and an optional target', detail: '' },
+      { step: 'Read the unit cost, projection and insights', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is cloud unit economics?', answer: 'Cloud cost expressed per unit of business value, such as per customer or per order, so you can tell whether spending is efficient as the business grows.' },
+      { question: 'Which unit should I use?', answer: 'One that drives cost and that the business already tracks: active customers for SaaS, orders for e-commerce, transactions for payments, GB for data platforms.' },
+      { question: 'Why does unit cost fall as we grow?', answer: 'Fixed costs such as baseline servers, licences and support are shared across more units. Variable costs per unit stay roughly the same unless you improve efficiency.' },
+    ],
+  },
+  'vendor-security-questionnaire': {
+    component: 'vendor-security-questionnaire',
+    features: [
+      { title: 'Risk-based tiers', description: 'Answer five questions about the supplier and get a tier from 1 (low) to 3 (high), with the reasons.' },
+      { title: 'Only relevant questions', description: 'Data protection questions only when they hold data, access questions only when they connect, PCI only for card data.' },
+      { title: 'Mapped to standards', description: 'Each question references ISO 27001:2022 Annex A and, where relevant, Cyber Essentials.' },
+      { title: 'Ready to send', description: 'A Markdown questionnaire or a CSV with answer and rating columns.' },
+    ],
+    howTo: [
+      { step: 'Describe the supplier, the data and access involved and how critical they are', detail: '' },
+      { step: 'Check the tier and the selected questions', detail: '' },
+      { step: 'Export the questionnaire and send it with a request for certificates', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a supplier security questionnaire?', answer: 'A set of questions that checks how a supplier protects your data and systems before you contract, often called a security assessment questionnaire or third-party risk assessment.' },
+      { question: 'Do I need a questionnaire if they have ISO 27001?', answer: 'Check the certificate’s scope covers the service you’re buying. A current ISO 27001 or SOC 2 report answers most questions, so focus on gaps such as data location and breach notification.' },
+      { question: 'How often should suppliers be reassessed?', answer: 'High and medium risk suppliers annually and after major changes; low risk suppliers every two years.' },
+    ],
+  },
+  'dpia-screening': {
+    component: 'dpia-screening',
+    features: [
+      { title: 'Three sets of tests', description: 'UK GDPR Article 35(3), the ICO’s list of high-risk processing and the EDPB’s nine criteria.' },
+      { title: 'Clear outcome', description: 'Required, likely or not required, with the reasons that led there.' },
+      { title: 'Examples for each test', description: 'Everyday IT examples such as employee monitoring, telematics and AI analysis.' },
+      { title: 'A record to keep', description: 'A dated screening record listing every criterion considered and the next steps.' },
+    ],
+    howTo: [
+      { step: 'Name the project and who screened it', detail: '' },
+      { step: 'Tick every criterion that applies', detail: '' },
+      { step: 'Read the outcome and save the screening record with the project', detail: '' },
+    ],
+    faqs: [
+      { question: 'When is a DPIA required?', answer: 'Under UK GDPR, when processing is likely to result in a high risk to people. It’s mandatory for the three Article 35(3) cases and for the processing on the ICO’s list, and likely when two or more EDPB criteria apply.' },
+      { question: 'Does employee monitoring need a DPIA?', answer: 'Usually yes: systematic monitoring of employees, who are considered vulnerable because of the power imbalance, meets two EDPB criteria.' },
+      { question: 'What if a DPIA isn’t required?', answer: 'Keep the screening record to show you considered it, and screen again if the purpose, data or technology changes.' },
+    ],
+  },
+  'jml-access-checklist': {
+    component: 'jml-access-checklist',
+    features: [
+      { title: 'Joiner, mover and leaver', description: 'Step-by-step checklists with an owner and timing for each step, sized to the role and systems.' },
+      { title: 'Immediate leavers', description: 'A tighter sequence for urgent or hostile departures that cuts access at the right moment.' },
+      { title: 'Microsoft 365 done properly', description: 'Mailbox to shared, manager access, OneDrive handover, licence removal and device retirement.' },
+      { title: 'PowerShell included', description: 'Microsoft Graph and Exchange Online commands for each stage.' },
+    ],
+    howTo: [
+      { step: 'Choose joiner, mover or leaver', detail: '' },
+      { step: 'Enter the user, manager, role type and the systems they use', detail: '' },
+      { step: 'Copy the checklist into the ticket', detail: '' },
+      { step: 'Review and run the PowerShell', detail: '' },
+    ],
+    faqs: [
+      { question: 'What should happen first when someone leaves?', answer: 'Block sign-in and revoke sessions, then reset the password and remove MFA methods. Disabling the account alone doesn’t end existing sessions straight away.' },
+      { question: 'What happens to a leaver’s mailbox?', answer: 'Convert it to a shared mailbox (no licence needed under 50 GB), give the manager access and set an automatic reply, then remove the licence.' },
+      { question: 'How do we stop movers keeping old access?', answer: 'Grant access through role-based groups and remove the old groups on the move date, then have the new manager review what’s left.' },
     ],
   },
 }

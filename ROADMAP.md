@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**85 tools in 8 categories.** 71 live · 0 in development · 14 planned.
+**124 tools in 8 categories.** 110 live · 0 in development · 14 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -75,6 +75,93 @@ _Useful long-tail tools, prioritised by search demand and feedback._
 - ✅ Live **Reservations & Savings Plan Break-even** (Cloud & FinOps)
 - ✅ Live **Cloud Egress Cost Estimator** (Cloud & FinOps)
 
+### Wave 5 · Community toolbox
+
+_The next 38 tools across every category, from the December 2026 backlog review._
+
+- 📋 Planned **C4 & ArchiMate Diagram Generator** (Architecture & Design)
+- ✅ Live **RACI Matrix Builder** (Architecture & Design)
+- ✅ Live **Application Capacity Planner** (Architecture & Design)
+- 📋 Planned **Migration Wave Planner** (Architecture & Design)
+- 📋 Planned **Risk Register & RAID Log** (Architecture & Design)
+- ✅ Live **Phishing Triage Checklist** (Security & Compliance)
+- 📋 Planned **IT Security Policy Generator** (Security & Compliance)
+- ✅ Live **Password Policy Checker (NIST & NCSC)** (Security & Compliance)
+- ✅ Live **IOC Extractor & URL Defanger** (Security & Compliance)
+- 📋 Planned **Wi-Fi Channel & Capacity Planner** (Networking & DNS)
+- ✅ Live **MTU & MSS Calculator** (Networking & DNS)
+- ✅ Live **Bandwidth & Transfer Time Calculator** (Networking & DNS)
+- ✅ Live **DNS Record & Zone File Generator** (Networking & DNS)
+- 📋 Planned **Group Policy to Intune Mapper** (Sysadmin & Command Builders)
+- ✅ Live **Windows Event ID Lookup** (Sysadmin & Command Builders)
+- ✅ Live **logrotate Config Generator** (Sysadmin & Command Builders)
+- ✅ Live **Linux ACL (setfacl) Builder** (Sysadmin & Command Builders)
+- ✅ Live **Terraform & Bicep Snippet Generator** (Infrastructure & Capacity)
+- ✅ Live **Kubernetes YAML Generator** (Infrastructure & Capacity)
+- ✅ Live **Docker Compose Builder** (Infrastructure & Capacity)
+- 📋 Planned **Cloud VM Size Converter** (Infrastructure & Capacity)
+- ✅ Live **Storage IOPS & Throughput Calculator** (Infrastructure & Capacity)
+- ✅ Live **Server Room Power & Cooling Calculator** (Infrastructure & Capacity)
+- ✅ Live **UUID & ULID Generator and Decoder** (Data & Developer Utilities)
+- ✅ Live **.gitignore & .editorconfig Generator** (Data & Developer Utilities)
+- 📋 Planned **SQL Formatter & Explainer** (Data & Developer Utilities)
+- ✅ Live **HTTP Status Code & Header Reference** (Data & Developer Utilities)
+- 📋 Planned **Teams Policy Comparer** (Microsoft 365 & Endpoint)
+- 📋 Planned **SharePoint Permission Planner** (Microsoft 365 & Endpoint)
+- 📋 Planned **Email Delivery Troubleshooter** (Microsoft 365 & Endpoint)
+- ✅ Live **Intune Compliance Baseline Generator** (Microsoft 365 & Endpoint)
+- ✅ Live **Microsoft 365 Copilot Readiness Checklist** (Microsoft 365 & Endpoint)
+- ✅ Live **M365 Naming & Governance Policy Generator** (Microsoft 365 & Endpoint)
+- ✅ Live **Cloud Tagging Strategy Builder** (Cloud & FinOps)
+- 📋 Planned **Idle Cloud Resource Finder** (Cloud & FinOps)
+- 📋 Planned **Kubernetes Cost per Namespace Estimator** (Cloud & FinOps)
+- ✅ Live **Cloud Budget & Alert Generator** (Cloud & FinOps)
+- 📋 Planned **SaaS Licence & Spend Tracker** (Cloud & FinOps)
+
+### Wave 6 · Engineer's toolbox
+
+_Another 39 everyday tools across every category, built in five batches._
+
+- ✅ Live **Weighted Decision Matrix** (Architecture & Design)
+- ✅ Live **Non-Functional Requirements Builder** (Architecture & Design)
+- ✅ Live **Tech Debt Register & Prioritiser** (Architecture & Design)
+- ✅ Live **Architecture Principles Generator** (Architecture & Design)
+- ✅ Live **Solution Design (HLD) Generator** (Architecture & Design)
+- ✅ Live **Secrets Scanner** (Security & Compliance)
+- ✅ Live **TLS Configuration Generator** (Security & Compliance)
+- ✅ Live **Vendor Security Questionnaire Builder** (Security & Compliance)
+- ✅ Live **DPIA Screening Wizard** (Security & Compliance)
+- ✅ Live **Joiner, Mover & Leaver Checklist** (Security & Compliance)
+- ✅ Live **IPsec VPN Tunnel Config Builder** (Networking & DNS)
+- ✅ Live **Packet Capture Filter Builder** (Networking & DNS)
+- ✅ Live **Latency & TCP Throughput Calculator** (Networking & DNS)
+- ✅ Live **Route Summarisation Calculator** (Networking & DNS)
+- ✅ Live **QoS & DSCP Reference** (Networking & DNS)
+- ✅ Live **Reverse Proxy Config Generator** (Sysadmin & Command Builders)
+- ✅ Live **sudoers Builder** (Sysadmin & Command Builders)
+- ✅ Live **SSH Config & Key Builder** (Sysadmin & Command Builders)
+- ✅ Live **PowerShell ↔ Bash Translator** (Sysadmin & Command Builders)
+- ✅ Live **fstab & Mount Builder** (Sysadmin & Command Builders)
+- ✅ Live **Rack Elevation Planner** (Infrastructure & Capacity)
+- ✅ Live **Fibre & Copper Link Budget Calculator** (Infrastructure & Capacity)
+- ✅ Live **Ansible Playbook Generator** (Infrastructure & Capacity)
+- ✅ Live **Load Balancer Health Check Planner** (Infrastructure & Capacity)
+- ✅ Live **CI/CD Pipeline YAML Generator** (Data & Developer Utilities)
+- ✅ Live **Data Size & Number Base Converter** (Data & Developer Utilities)
+- ✅ Live **jq & JSONPath Playground** (Data & Developer Utilities)
+- ✅ Live **Semver Range Tester** (Data & Developer Utilities)
+- ✅ Live **Dockerfile Generator & Linter** (Data & Developer Utilities)
+- ✅ Live **Entra Admin Role Finder** (Microsoft 365 & Endpoint)
+- ✅ Live **Microsoft Graph Permission Finder** (Microsoft 365 & Endpoint)
+- ✅ Live **Retention & Sensitivity Label Planner** (Microsoft 365 & Endpoint)
+- ✅ Live **Shared Mailbox vs Group vs DL Chooser** (Microsoft 365 & Endpoint)
+- ✅ Live **Windows 11 & Autopilot Readiness Checker** (Microsoft 365 & Endpoint)
+- ✅ Live **Dev/Test Shutdown Savings Calculator** (Cloud & FinOps)
+- ✅ Live **Azure Hybrid Benefit Calculator** (Cloud & FinOps)
+- ✅ Live **Storage Lifecycle Tiering Savings** (Cloud & FinOps)
+- ✅ Live **Spot & Preemptible Savings Estimator** (Cloud & FinOps)
+- ✅ Live **Cloud Unit Economics Calculator** (Cloud & FinOps)
+
 ## By category
 
 ### △ Architecture & Design
@@ -96,6 +183,11 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need, with headroom and N+1. | 5 | ✅ Live | Infrastructure & Capacity | high-availability, cost |
 | **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
 | **Risk Register & RAID Log** <br>`/apps/raid-log-generator` | Capture risks, assumptions, issues and dependencies with likelihood-impact scoring, a heat map and owners, and export to CSV or Markdown. | 5 | 📋 Planned |  | governance, documentation |
+| **Weighted Decision Matrix** <br>`/apps/decision-matrix` | Score options against weighted criteria for build-vs-buy or vendor selection, see the ranking and how sensitive it is to the weights, and export the result. | 6 | ✅ Live |  | governance, documentation |
+| **Non-Functional Requirements Builder** <br>`/apps/nfr-builder` | Pick quality attributes such as availability, performance, security, scalability and recoverability, set targets, and get measurable non-functional requirement statements with acceptance tests. | 6 | ✅ Live |  | documentation, high-availability |
+| **Tech Debt Register & Prioritiser** <br>`/apps/tech-debt-register` | Record technical debt items, score their impact, risk and effort, and get a ranked backlog with quick wins highlighted. Kept in your browser, exportable to CSV and Markdown. | 6 | ✅ Live |  | governance |
+| **Architecture Principles Generator** <br>`/apps/architecture-principles` | Choose from a library of common architecture principles or write your own, and get them in TOGAF format (statement, rationale, implications) ready for a wiki or design authority pack. | 6 | ✅ Live |  | governance, documentation |
+| **Solution Design (HLD) Generator** <br>`/apps/hld-generator` | Fill in a short form about the solution and get a structured high-level design document in Markdown, with every section a design authority expects and prompts for what is still missing. | 6 | ✅ Live |  | documentation |
 
 ### ⛨ Security & Compliance
 
@@ -114,6 +206,11 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **IT Security Policy Generator** <br>`/apps/security-policy-generator` | Generates editable IT policies (acceptable use, passwords and MFA, BYOD, remote working, data handling) tailored to your organisation and aligned to Cyber Essentials and ISO 27001. | 5 | 📋 Planned |  | compliance, governance |
 | **Password Policy Checker (NIST & NCSC)** <br>`/apps/password-policy-checker` | Enter your current password rules and see how they compare with NIST SP 800-63B and NCSC guidance, with what to change and the Entra ID or AD settings to do it. | 5 | ✅ Live |  | identity, compliance |
 | **IOC Extractor & URL Defanger** <br>`/apps/ioc-extractor` | Extracts indicators of compromise (IPs, domains, URLs, emails, hashes, CVEs and ATT&CK techniques) from logs, emails or reports, defangs or refangs them for safe sharing, and exports to CSV or JSON. | 5 | ✅ Live | Data & Developer Utilities | incident-response, email-security |
+| **Secrets Scanner** <br>`/apps/secrets-scanner` | Paste code, config or logs and find AWS keys, Azure connection strings, GitHub and Slack tokens, private keys and passwords, with a redacted copy to share. Runs entirely in your browser. | 6 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
+| **TLS Configuration Generator** <br>`/apps/tls-config-generator` | Generates TLS protocol and cipher suite settings for Nginx, Apache, Caddy, HAProxy and IIS at modern, intermediate or legacy compatibility levels, with HSTS and OCSP stapling. | 6 | ✅ Live | Networking & DNS | certificates, http |
+| **Vendor Security Questionnaire Builder** <br>`/apps/vendor-security-questionnaire` | Answer a few questions about a supplier (data, access, criticality) and get a security questionnaire sized to its risk tier, mapped to ISO 27001 and Cyber Essentials, ready to send. | 6 | ✅ Live |  | compliance, governance |
+| **DPIA Screening Wizard** <br>`/apps/dpia-screening` | Answers the UK GDPR screening questions for a project and tells you whether a full DPIA is required, likely or not needed, with the reasons and a record you can keep. | 6 | ✅ Live |  | compliance, governance |
+| **Joiner, Mover & Leaver Checklist** <br>`/apps/jml-access-checklist` | Builds joiner, mover and leaver checklists for a role, covering accounts, licences, groups, devices, shared mailboxes and access reviews, with the matching Entra and Exchange PowerShell. | 6 | ✅ Live | Microsoft 365 & Endpoint | identity, microsoft-365, governance |
 
 ### ⌗ Networking & DNS
 
@@ -131,6 +228,11 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 | **MTU & MSS Calculator** <br>`/apps/mtu-mss-calculator` | Works out the effective MTU and the TCP MSS to clamp for IPsec, GRE, VXLAN, WireGuard, PPPoE and other encapsulations, with the commands for common devices. | 5 | ✅ Live |  | networking, troubleshooting |
 | **Bandwidth & Transfer Time Calculator** <br>`/apps/bandwidth-calculator` | Converts between data size, link speed and time, with protocol overhead and utilisation, so you can plan migrations, backups and replication windows. | 5 | ✅ Live | Infrastructure & Capacity | networking, backup |
 | **DNS Record & Zone File Generator** <br>`/apps/dns-record-generator` | Builds correct A, AAAA, CNAME, MX, TXT, SRV, CAA and other records, with Microsoft 365 and Google presets, and outputs a BIND zone file, PowerShell or Azure DNS commands. | 5 | ✅ Live |  | dns, email-security |
+| **IPsec VPN Tunnel Config Builder** <br>`/apps/vpn-tunnel-builder` | Choose the two ends of a site-to-site VPN (Azure, AWS, Fortinet, Palo Alto, Cisco, pfSense, strongSwan) and get matching IKE and IPsec settings and config for each, with mismatch checks. | 6 | ✅ Live |  | networking, firewall, azure, aws |
+| **Packet Capture Filter Builder** <br>`/apps/packet-capture-filter-builder` | Pick hosts, ports, protocols and flags and get tcpdump (BPF) capture filters, Wireshark display filters and Windows pktmon commands, with each part explained. | 6 | ✅ Live |  | networking, troubleshooting |
+| **Latency & TCP Throughput Calculator** <br>`/apps/latency-throughput-calculator` | Estimates round-trip time from distance, then the TCP throughput a single stream can reach for that RTT, window size and packet loss, with the bandwidth-delay product and how many streams you need. | 6 | ✅ Live |  | networking, troubleshooting |
+| **Route Summarisation Calculator** <br>`/apps/route-summarisation-calculator` | Paste a list of IPv4 networks and get the minimal set of summary routes that covers them exactly, plus the single supernet with any extra address space it would include. | 6 | ✅ Live |  | networking, subnetting |
+| **QoS & DSCP Reference** <br>`/apps/dscp-qos-reference` | A converter and reference for DSCP, ToS and CoS markings and per-hop behaviours, with recommended classes for voice, video and Teams and marking examples for Windows, Cisco and Linux. | 6 | ✅ Live |  | networking, teams |
 
 ### ❯ Sysadmin & Command Builders
 
@@ -148,6 +250,11 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 | **Windows Event ID Lookup** <br>`/apps/windows-event-id-lookup` | A searchable reference of important Windows security, system and application event IDs, with what they mean, what to look for and ready-made PowerShell to query them. | 5 | ✅ Live | Security & Compliance | windows, troubleshooting, active-directory |
 | **logrotate Config Generator** <br>`/apps/logrotate-generator` | Generates logrotate configs with rotation schedule, size limits, compression, retention and post-rotate commands, each option explained. | 5 | ✅ Live |  | linux, automation |
 | **Linux ACL (setfacl) Builder** <br>`/apps/linux-acl-builder` | Builds setfacl commands for users, groups, masks and default ACLs, and explains getfacl output line by line. | 5 | ✅ Live |  | linux |
+| **Reverse Proxy Config Generator** <br>`/apps/reverse-proxy-generator` | Generates reverse proxy config for Nginx, Apache, Caddy and Traefik labels, with TLS, forwarded headers, WebSockets, timeouts, upload limits and security headers. | 6 | ✅ Live | Networking & DNS | linux, http, certificates |
+| **sudoers Builder** <br>`/apps/sudoers-builder` | Builds sudoers rules from who, which hosts, which commands and as which user, warns about rules that give away root, and explains every line in plain English. | 6 | ✅ Live | Security & Compliance | linux |
+| **SSH Config & Key Builder** <br>`/apps/ssh-config-builder` | Builds ~/.ssh/config entries with jump hosts, keys and keep-alives, the ssh-keygen command for a modern key, and authorized_keys lines with from=, command= and no-forwarding restrictions. | 6 | ✅ Live | Security & Compliance | linux |
+| **PowerShell ↔ Bash Translator** <br>`/apps/powershell-bash-translator` | A searchable side-by-side reference of equivalent PowerShell and Bash commands for files, text, processes, networking, services and users, with notes on where they behave differently. | 6 | ✅ Live | Data & Developer Utilities | powershell, linux, windows |
+| **fstab & Mount Builder** <br>`/apps/fstab-mount-builder` | Builds /etc/fstab lines and mount commands for local disks, NFS, SMB/CIFS and Azure Files, with the right options, a credentials file and nofail so a missing share doesn’t stop the boot. | 6 | ✅ Live | Infrastructure & Capacity | linux, storage |
 
 ### ▣ Infrastructure & Capacity
 
@@ -165,6 +272,10 @@ Storage, backup, power and compute sizing calculators.
 | **Cloud VM Size Converter** <br>`/apps/vm-size-converter` | Enter vCPU, memory and workload type (or an instance name) and see the closest equivalent sizes in AWS, Azure and Google Cloud. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, gcp, cost |
 | **Storage IOPS & Throughput Calculator** <br>`/apps/storage-iops-calculator` | Converts between IOPS, throughput and block size, applies RAID write penalties, and compares cloud disk tiers for the performance you need. | 5 | ✅ Live |  | storage, azure, aws |
 | **Server Room Power & Cooling Calculator** <br>`/apps/power-cooling-calculator` | Adds up rack equipment to give total power in watts and kVA, cooling in BTU/h and kW, and the current per phase and per PDU. | 5 | ✅ Live |  | high-availability |
+| **Rack Elevation Planner** <br>`/apps/rack-elevation-planner` | Place equipment in a rack by U position and see free space, power draw per feed, weight and heat output, with warnings for overloads and a printable elevation. | 6 | ✅ Live |  | high-availability |
+| **Fibre & Copper Link Budget Calculator** <br>`/apps/link-budget-calculator` | Calculates fibre link loss from length, connectors and splices against common optics (SR, LR, ER, BiDi), shows the margin, and lists copper Ethernet distance limits by category. | 6 | ✅ Live | Networking & DNS | networking |
+| **Ansible Playbook Generator** <br>`/apps/ansible-snippet-generator` | Pick common tasks such as users, packages, services, files, firewall rules and cron jobs and get an idempotent Ansible playbook using the right modules, with an inventory example. | 6 | ✅ Live | Sysadmin & Command Builders | automation, linux |
+| **Load Balancer Health Check Planner** <br>`/apps/load-balancer-health-check-planner` | Works out how fast an unhealthy backend is removed and restored from your probe interval and thresholds, and gives matching settings for Azure, AWS, HAProxy, Nginx and F5. | 6 | ✅ Live | Networking & DNS | high-availability, azure, aws |
 
 ### {} Data & Developer Utilities
 
@@ -183,6 +294,11 @@ Fast, zero-tracking formatters, decoders and testers for everyday engineering.
 | **.gitignore & .editorconfig Generator** <br>`/apps/gitignore-generator` | Combines .gitignore rules for languages, frameworks, IDEs and operating systems, and builds a matching .editorconfig. | 5 | ✅ Live |  | automation |
 | **SQL Formatter & Explainer** <br>`/apps/sql-formatter` | Formats SQL for T-SQL, PostgreSQL and MySQL, and explains the query in plain English: tables, joins, filters and common performance pitfalls. | 5 | 📋 Planned |  | databases |
 | **HTTP Status Code & Header Reference** <br>`/apps/http-reference` | A searchable reference of HTTP status codes and headers, with common causes and which side to look at, and an explainer for pasted response headers. Includes IIS, Nginx and Cloudflare codes. | 5 | ✅ Live | Networking & DNS | http, troubleshooting, api |
+| **CI/CD Pipeline YAML Generator** <br>`/apps/cicd-pipeline-generator` | Generates GitHub Actions and Azure DevOps pipeline YAML for Node, .NET, Python, Go, Docker and Terraform, with caching, tests, environments and pinned actions. | 6 | ✅ Live | Infrastructure & Capacity | automation |
+| **Data Size & Number Base Converter** <br>`/apps/data-size-converter` | Converts between decimal and binary data sizes (KB/KiB to PB/PiB) and bits and bytes, and between decimal, hex, binary and octal, including IPv4 addresses to integers. | 6 | ✅ Live | Infrastructure & Capacity | storage, encoding |
+| **jq & JSONPath Playground** <br>`/apps/jq-playground` | Run jq-style filters and JSONPath queries against pasted JSON and see the result live, with a library of common queries for AWS CLI, Azure CLI and kubectl output. | 6 | ✅ Live |  | json-yaml, api |
+| **Semver Range Tester** <br>`/apps/semver-range-tester` | Test npm-style version ranges (^, ~, x, hyphen and comparator sets) against a list of versions, see which match, and get a plain-English explanation of the range. | 6 | ✅ Live |  | automation |
+| **Dockerfile Generator & Linter** <br>`/apps/dockerfile-generator` | Generates multi-stage Dockerfiles for Node, Python, .NET, Go and Java with a non-root user and healthcheck, and lints a pasted Dockerfile against common best practices. | 6 | ✅ Live | Infrastructure & Capacity | docker |
 
 ### ⊞ Microsoft 365 & Endpoint
 
@@ -200,6 +316,11 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 | **Intune Compliance Baseline Generator** <br>`/apps/intune-compliance-baseline` | Generates Intune compliance policies for Windows, macOS, iOS and Android from a few choices, as JSON and a Graph PowerShell script. | 5 | ✅ Live | Security & Compliance | intune, compliance |
 | **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | ✅ Live | Security & Compliance | microsoft-365, ai, governance |
 | **M365 Naming & Governance Policy Generator** <br>`/apps/m365-governance-generator` | Builds a governance policy for Teams, Microsoft 365 groups and SharePoint: naming conventions, who can create, guest access, expiry and retention, with the settings to apply them. | 5 | ✅ Live |  | governance, teams, sharepoint |
+| **Entra Admin Role Finder** <br>`/apps/entra-role-finder` | Search for an admin task such as resetting passwords, managing Intune or reading audit logs and get the least-privileged Microsoft Entra and Microsoft 365 roles that can do it, instead of Global Administrator. | 6 | ✅ Live | Security & Compliance | identity, microsoft-365 |
+| **Microsoft Graph Permission Finder** <br>`/apps/graph-permission-finder` | Look up common Microsoft Graph API calls and see the least-privileged delegated and application permissions, whether admin consent is needed, and the PowerShell cmdlet equivalent. | 6 | ✅ Live | Data & Developer Utilities | microsoft-365, api, identity |
+| **Retention & Sensitivity Label Planner** <br>`/apps/purview-label-planner` | Plans a Microsoft Purview sensitivity label taxonomy and retention labels from your classification scheme and record types, with protection settings and the PowerShell to create them. | 6 | ✅ Live | Security & Compliance | microsoft-365, compliance, governance |
+| **Shared Mailbox vs Group vs DL Chooser** <br>`/apps/mailbox-type-chooser` | Answer a few questions about how a team uses email, files and chat and get the right choice of shared mailbox, Microsoft 365 group, distribution list, mail-enabled security group or Team, with the reasons. | 6 | ✅ Live |  | exchange, microsoft-365, teams |
+| **Windows 11 & Autopilot Readiness Checker** <br>`/apps/windows11-readiness` | Checks device specs against Windows 11 requirements (CPU, TPM 2.0, Secure Boot, RAM), paste a hardware inventory CSV to check a fleet, and work through an Autopilot readiness checklist. | 6 | ✅ Live | Infrastructure & Capacity | windows, intune |
 
 ### ☁ Cloud & FinOps
 
@@ -217,6 +338,11 @@ Cloud cost, migration and TCO tools: know the bill before you commit.
 | **Kubernetes Cost per Namespace Estimator** <br>`/apps/k8s-cost-estimator` | Splits node costs across namespaces from their CPU and memory requests or usage, including idle capacity and shared services. | 5 | 📋 Planned | Infrastructure & Capacity | kubernetes, cost |
 | **Cloud Budget & Alert Generator** <br>`/apps/budget-alert-generator` | Creates budgets and threshold alerts for Azure, AWS and GCP as CLI commands, Terraform or Bicep, with sensible forecast and actual thresholds. | 5 | ✅ Live |  | cost, azure, aws, automation |
 | **SaaS Licence & Spend Tracker** <br>`/apps/saas-spend-tracker` | List your SaaS subscriptions, seats and renewal dates, and see overlapping tools, unused seats and upcoming renewals. Kept in your browser. | 5 | 📋 Planned |  | cost, microsoft-365 |
+| **Dev/Test Shutdown Savings Calculator** <br>`/apps/dev-test-shutdown-savings` | Estimates the saving from running non-production VMs only during working hours, by schedule and time zone, with the auto-shutdown setup for Azure, AWS and GCP. | 6 | ✅ Live |  | cost, azure, aws, automation |
+| **Azure Hybrid Benefit Calculator** <br>`/apps/hybrid-benefit-calculator` | Estimates Azure Hybrid Benefit savings for Windows Server and SQL Server from your VMs and licences with Software Assurance, including core licensing rules and the dual-use period. | 6 | ✅ Live | Microsoft 365 & Endpoint | azure, cost, windows |
+| **Storage Lifecycle Tiering Savings** <br>`/apps/storage-lifecycle-savings` | Models moving data between hot, cool, cold and archive tiers in S3 and Azure Blob by age, including retrieval and early-deletion charges, and generates the lifecycle policy JSON. | 6 | ✅ Live | Infrastructure & Capacity | storage, cost, azure, aws |
+| **Spot & Preemptible Savings Estimator** <br>`/apps/spot-savings-estimator` | Estimates savings from spot and preemptible VMs for a workload mix, factors in interruption rates and rework, and rates each workload’s suitability with the reasons. | 6 | ✅ Live |  | cost, azure, aws, gcp |
+| **Cloud Unit Economics Calculator** <br>`/apps/unit-economics-calculator` | Turns your cloud bill and business volumes into unit costs (per customer, per transaction, per GB), splits fixed and variable spend, and projects the unit cost as you grow. | 6 | ✅ Live |  | cost |
 
 ## How to ship a tool
 

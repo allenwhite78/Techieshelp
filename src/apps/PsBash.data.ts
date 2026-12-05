@@ -1,0 +1,107 @@
+/** Equivalent PowerShell and Bash commands, grouped by task. `note` explains where they behave differently. */
+
+export type Entry = { cat: string; task: string; ps: string; bash: string; note?: string }
+
+export const ENTRIES: Entry[] = [
+  // Files and folders
+  { cat: 'Files', task: 'List files, including hidden', ps: 'Get-ChildItem -Force', bash: 'ls -la', note: 'PowerShell aliases ls and dir to Get-ChildItem, but the flags differ.' },
+  { cat: 'Files', task: 'List files recursively', ps: 'Get-ChildItem -Recurse -File', bash: 'find . -type f' },
+  { cat: 'Files', task: 'Find files by name', ps: 'Get-ChildItem -Recurse -Filter *.log', bash: "find . -name '*.log'" },
+  { cat: 'Files', task: 'Find files changed in the last day', ps: 'Get-ChildItem -Recurse | Where-Object LastWriteTime -gt (Get-Date).AddDays(-1)', bash: 'find . -mtime -1' },
+  { cat: 'Files', task: 'Find files bigger than 100 MB', ps: 'Get-ChildItem -Recurse -File | Where-Object Length -gt 100MB', bash: 'find . -type f -size +100M' },
+  { cat: 'Files', task: 'Change directory', ps: 'Set-Location C:\\Temp', bash: 'cd /tmp' },
+  { cat: 'Files', task: 'Current directory', ps: 'Get-Location', bash: 'pwd' },
+  { cat: 'Files', task: 'Create a folder (and parents)', ps: 'New-Item -ItemType Directory -Force -Path a\\b\\c', bash: 'mkdir -p a/b/c' },
+  { cat: 'Files', task: 'Create an empty file', ps: 'New-Item -ItemType File notes.txt', bash: 'touch notes.txt', note: 'touch also updates the timestamp of an existing file; New-Item fails if it exists.' },
+  { cat: 'Files', task: 'Copy a folder', ps: 'Copy-Item -Recurse src dest', bash: 'cp -r src dest' },
+  { cat: 'Files', task: 'Move or rename', ps: 'Move-Item old.txt new.txt', bash: 'mv old.txt new.txt' },
+  { cat: 'Files', task: 'Delete a folder and its contents', ps: 'Remove-Item -Recurse -Force .\\build', bash: 'rm -rf ./build' },
+  { cat: 'Files', task: 'Folder size', ps: '(Get-ChildItem -Recurse -File | Measure-Object Length -Sum).Sum / 1GB', bash: 'du -sh .' },
+  { cat: 'Files', task: 'Disk free space', ps: 'Get-PSDrive -PSProvider FileSystem', bash: 'df -h' },
+  { cat: 'Files', task: 'File hash', ps: 'Get-FileHash file.iso -Algorithm SHA256', bash: 'sha256sum file.iso' },
+  { cat: 'Files', task: 'Make a symbolic link', ps: 'New-Item -ItemType SymbolicLink -Path link -Target target', bash: 'ln -s target link' },
+  { cat: 'Files', task: 'Zip a folder', ps: 'Compress-Archive -Path .\\logs -DestinationPath logs.zip', bash: 'zip -r logs.zip logs  # or: tar czf logs.tgz logs' },
+  { cat: 'Files', task: 'Unzip', ps: 'Expand-Archive logs.zip -DestinationPath .\\logs', bash: 'unzip logs.zip -d logs' },
+  { cat: 'Files', task: 'File permissions', ps: 'Get-Acl file.txt | Format-List', bash: 'ls -l file.txt; getfacl file.txt' },
+  // Text
+  { cat: 'Text', task: 'Show a file', ps: 'Get-Content file.txt', bash: 'cat file.txt' },
+  { cat: 'Text', task: 'First 20 lines', ps: 'Get-Content file.txt -TotalCount 20', bash: 'head -n 20 file.txt' },
+  { cat: 'Text', task: 'Last 20 lines', ps: 'Get-Content file.txt -Tail 20', bash: 'tail -n 20 file.txt' },
+  { cat: 'Text', task: 'Follow a log', ps: 'Get-Content app.log -Wait -Tail 50', bash: 'tail -f -n 50 app.log' },
+  { cat: 'Text', task: 'Search text in files', ps: "Select-String -Path *.log -Pattern 'error'", bash: "grep -n 'error' *.log" },
+  { cat: 'Text', task: 'Search recursively, case-insensitive', ps: "Get-ChildItem -Recurse -File | Select-String -Pattern 'timeout'", bash: "grep -rni 'timeout' .", note: 'Select-String is case-insensitive by default; add -CaseSensitive to match grep.' },
+  { cat: 'Text', task: 'Lines that don’t match', ps: "Select-String -Path app.log -Pattern 'DEBUG' -NotMatch", bash: "grep -v 'DEBUG' app.log" },
+  { cat: 'Text', task: 'Count lines', ps: '(Get-Content file.txt).Count', bash: 'wc -l file.txt' },
+  { cat: 'Text', task: 'Replace text in a file', ps: "(Get-Content f.txt) -replace 'old','new' | Set-Content f.txt", bash: "sed -i 's/old/new/g' f.txt", note: 'macOS sed needs -i \'\'.' },
+  { cat: 'Text', task: 'Sort and remove duplicates', ps: 'Get-Content list.txt | Sort-Object -Unique', bash: 'sort -u list.txt' },
+  { cat: 'Text', task: 'Count unique values', ps: 'Get-Content ips.txt | Group-Object | Sort-Object Count -Descending', bash: 'sort ips.txt | uniq -c | sort -rn' },
+  { cat: 'Text', task: 'Pick a column (CSV)', ps: 'Import-Csv users.csv | Select-Object -ExpandProperty Email', bash: 'cut -d, -f3 users.csv' },
+  { cat: 'Text', task: 'Write to a file', ps: "'hello' | Out-File out.txt", bash: 'echo hello > out.txt', note: 'Windows PowerShell 5.1 writes UTF-16 with Out-File and >; use -Encoding utf8 or PowerShell 7.' },
+  { cat: 'Text', task: 'Append to a file', ps: "'hello' | Add-Content out.txt", bash: 'echo hello >> out.txt' },
+  { cat: 'Text', task: 'Read JSON', ps: "(Get-Content data.json | ConvertFrom-Json).items", bash: "jq '.items' data.json" },
+  { cat: 'Text', task: 'Compare two files', ps: 'Compare-Object (Get-Content a.txt) (Get-Content b.txt)', bash: 'diff a.txt b.txt' },
+  // Processes
+  { cat: 'Processes', task: 'List processes', ps: 'Get-Process', bash: 'ps aux' },
+  { cat: 'Processes', task: 'Top CPU processes', ps: 'Get-Process | Sort-Object CPU -Descending | Select-Object -First 10', bash: 'ps aux --sort=-%cpu | head -n 11' },
+  { cat: 'Processes', task: 'Find a process by name', ps: 'Get-Process -Name nginx', bash: 'pgrep -a nginx' },
+  { cat: 'Processes', task: 'Kill a process', ps: 'Stop-Process -Name notepad -Force', bash: 'pkill notepad  # or kill -9 <pid>' },
+  { cat: 'Processes', task: 'Run in the background', ps: 'Start-Job { .\\long-task.ps1 }', bash: './long-task.sh &' },
+  { cat: 'Processes', task: 'Time a command', ps: 'Measure-Command { .\\script.ps1 }', bash: 'time ./script.sh' },
+  { cat: 'Processes', task: 'Exit code of the last command', ps: '$LASTEXITCODE   # or $? for success', bash: 'echo $?' },
+  // Services
+  { cat: 'Services', task: 'List services', ps: 'Get-Service', bash: 'systemctl list-units --type=service' },
+  { cat: 'Services', task: 'Service status', ps: 'Get-Service -Name Spooler', bash: 'systemctl status cups' },
+  { cat: 'Services', task: 'Restart a service', ps: 'Restart-Service -Name Spooler', bash: 'sudo systemctl restart cups' },
+  { cat: 'Services', task: 'Start at boot', ps: 'Set-Service -Name Spooler -StartupType Automatic', bash: 'sudo systemctl enable cups' },
+  { cat: 'Services', task: 'Service logs', ps: "Get-WinEvent -LogName System -MaxEvents 50 | Where-Object ProviderName -eq 'Service Control Manager'", bash: 'journalctl -u cups -n 50' },
+  { cat: 'Services', task: 'Scheduled tasks / cron jobs', ps: 'Get-ScheduledTask', bash: 'crontab -l; systemctl list-timers' },
+  // Networking
+  { cat: 'Network', task: 'IP addresses', ps: 'Get-NetIPAddress -AddressFamily IPv4', bash: 'ip -4 addr' },
+  { cat: 'Network', task: 'Routing table', ps: 'Get-NetRoute', bash: 'ip route' },
+  { cat: 'Network', task: 'Test a TCP port', ps: 'Test-NetConnection web01 -Port 443', bash: 'nc -zv web01 443' },
+  { cat: 'Network', task: 'Ping', ps: 'Test-Connection 8.8.8.8 -Count 4', bash: 'ping -c 4 8.8.8.8' },
+  { cat: 'Network', task: 'Trace route', ps: 'Test-NetConnection 8.8.8.8 -TraceRoute', bash: 'traceroute 8.8.8.8' },
+  { cat: 'Network', task: 'DNS lookup', ps: 'Resolve-DnsName example.com -Type MX', bash: 'dig example.com MX +short' },
+  { cat: 'Network', task: 'Listening ports and processes', ps: 'Get-NetTCPConnection -State Listen | Select-Object LocalPort,OwningProcess', bash: 'sudo ss -tlnp' },
+  { cat: 'Network', task: 'Download a file', ps: 'Invoke-WebRequest https://example.com/f.zip -OutFile f.zip', bash: 'curl -LO https://example.com/f.zip' },
+  { cat: 'Network', task: 'Call a REST API', ps: 'Invoke-RestMethod https://api.example.com/items', bash: 'curl -s https://api.example.com/items | jq' },
+  { cat: 'Network', task: 'Flush the DNS cache', ps: 'Clear-DnsClientCache', bash: 'sudo resolvectl flush-caches' },
+  { cat: 'Network', task: 'Firewall rules', ps: 'Get-NetFirewallRule -Enabled True', bash: 'sudo ufw status  # or nft list ruleset' },
+  // Users and system
+  { cat: 'System', task: 'Who am I', ps: 'whoami; [Security.Principal.WindowsIdentity]::GetCurrent().Groups', bash: 'whoami; id' },
+  { cat: 'System', task: 'Local users', ps: 'Get-LocalUser', bash: 'getent passwd' },
+  { cat: 'System', task: 'Add a local user', ps: 'New-LocalUser -Name alice -Password (Read-Host -AsSecureString)', bash: 'sudo useradd -m alice && sudo passwd alice' },
+  { cat: 'System', task: 'Add a user to a group', ps: 'Add-LocalGroupMember -Group Administrators -Member alice', bash: 'sudo usermod -aG sudo alice' },
+  { cat: 'System', task: 'Run as administrator / root', ps: 'Start-Process pwsh -Verb RunAs', bash: 'sudo -i' },
+  { cat: 'System', task: 'Environment variable', ps: '$env:PATH', bash: 'echo $PATH' },
+  { cat: 'System', task: 'Set an environment variable', ps: "$env:APP_ENV = 'prod'", bash: 'export APP_ENV=prod' },
+  { cat: 'System', task: 'OS version', ps: 'Get-ComputerInfo -Property OsName,OsVersion', bash: 'cat /etc/os-release; uname -r' },
+  { cat: 'System', task: 'Uptime', ps: '(Get-Date) - (Get-CimInstance Win32_OperatingSystem).LastBootUpTime', bash: 'uptime -p' },
+  { cat: 'System', task: 'Memory usage', ps: 'Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory,TotalVisibleMemorySize', bash: 'free -h' },
+  { cat: 'System', task: 'Installed software', ps: 'Get-Package   # or winget list', bash: 'dpkg -l  # or rpm -qa' },
+  { cat: 'System', task: 'Install a package', ps: 'winget install Git.Git', bash: 'sudo apt install git' },
+  { cat: 'System', task: 'Recent system errors', ps: 'Get-WinEvent -FilterHashtable @{LogName="System"; Level=2} -MaxEvents 20', bash: 'journalctl -p err -b' },
+  { cat: 'System', task: 'Reboot', ps: 'Restart-Computer', bash: 'sudo reboot' },
+  { cat: 'System', task: 'Command help', ps: 'Get-Help Get-ChildItem -Examples', bash: 'man find  # or find --help' },
+  { cat: 'System', task: 'Command history', ps: 'Get-History; Get-Content (Get-PSReadLineOption).HistorySavePath', bash: 'history' },
+  { cat: 'System', task: 'Where is a command', ps: 'Get-Command git', bash: 'which git  # or command -v git' },
+  // Scripting
+  { cat: 'Scripting', task: 'Variable', ps: "$name = 'web01'", bash: "name='web01'", note: 'Bash variables have no spaces around =.' },
+  { cat: 'Scripting', task: 'If', ps: 'if ($count -gt 5) { "big" } else { "small" }', bash: 'if [ "$count" -gt 5 ]; then echo big; else echo small; fi' },
+  { cat: 'Scripting', task: 'Loop over items', ps: "foreach ($s in 'web01','web02') { Test-Connection $s -Count 1 }", bash: 'for s in web01 web02; do ping -c 1 "$s"; done' },
+  { cat: 'Scripting', task: 'Loop over lines of a file', ps: 'Get-Content servers.txt | ForEach-Object { $_ }', bash: 'while read -r line; do echo "$line"; done < servers.txt' },
+  { cat: 'Scripting', task: 'Function', ps: 'function Get-Greeting($n) { "Hello $n" }', bash: 'greet() { echo "Hello $1"; }' },
+  { cat: 'Scripting', task: 'Stop on errors', ps: "$ErrorActionPreference = 'Stop'", bash: 'set -euo pipefail' },
+  { cat: 'Scripting', task: 'Try / catch', ps: 'try { Get-Item nope } catch { Write-Warning $_ }', bash: 'if ! ls nope; then echo "warning" >&2; fi' },
+  { cat: 'Scripting', task: 'Command substitution', ps: '$now = Get-Date -Format s', bash: 'now=$(date -Iseconds)' },
+  { cat: 'Scripting', task: 'Date in a file name', ps: "Get-Date -Format 'yyyyMMdd-HHmm'", bash: 'date +%Y%m%d-%H%M' },
+  { cat: 'Scripting', task: 'Arguments to a script', ps: 'param([string]$Server)   # or $args[0]', bash: '"$1"   # all: "$@"' },
+  { cat: 'Scripting', task: 'Pipe objects vs text', ps: 'Get-Process | Where-Object WorkingSet -gt 500MB | Select-Object Name', bash: "ps -eo comm,rss | awk '$2 > 512000 {print $1}'", note: 'PowerShell pipes objects with properties; Bash pipes text you parse with awk, cut or grep.' },
+]
+
+export const CATS = [...new Set(ENTRIES.map((e) => e.cat))]
+
+export function search(q: string, cat: string): Entry[] {
+  const t = q.trim().toLowerCase()
+  return ENTRIES.filter((e) => (cat === 'all' || e.cat === cat) && (!t || `${e.task} ${e.ps} ${e.bash} ${e.note ?? ''}`.toLowerCase().includes(t)))
+}

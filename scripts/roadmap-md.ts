@@ -13,7 +13,7 @@ lines.push(`**${TOOLS.length} tools in ${CATEGORIES.length} categories.** ${ship
 lines.push('Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.', '')
 
 lines.push('## Delivery waves', '')
-for (const w of ['1', '2', '3', '4'] as Wave[]) {
+for (const w of Object.keys(WAVES) as Wave[]) {
   const list = TOOLS.filter((t) => t.wave === w)
   lines.push(`### ${WAVES[w].name}`, '', `_${WAVES[w].goal}_`, '')
   for (const t of list) lines.push(`- ${STATUS[t.status]} **${t.name}** (${cat(t.categories[0])})`)
