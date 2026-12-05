@@ -100,5 +100,12 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'purview-label-planner': dynamic(() => import('./Purview')),
   'mailbox-type-chooser': dynamic(() => import('./MailboxChooser')),
   'windows11-readiness': dynamic(() => import('./Win11')),
+  'hybrid-benefit-calculator': dynamic(() => import('./HybridBenefit')),
+  'storage-lifecycle-savings': dynamic(() => import('./StorageTiering')),
+  'spot-savings-estimator': dynamic(() => import('./SpotSavings')),
+  'unit-economics-calculator': dynamic(() => import('./UnitEconomics')),
+  'vendor-security-questionnaire': dynamic(() => import('./VendorSaq')),
+  'dpia-screening': dynamic(() => import('./Dpia')),
+  'jml-access-checklist': dynamic(() => import('./Jml')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

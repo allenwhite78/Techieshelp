@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 91 live · 0 in development · 33 planned.
+**124 tools in 8 categories.** 98 live · 0 in development · 26 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -129,9 +129,9 @@ _Another 39 everyday tools across every category, built in five batches._
 - ✅ Live **Solution Design (HLD) Generator** (Architecture & Design)
 - ✅ Live **Secrets Scanner** (Security & Compliance)
 - ✅ Live **TLS Configuration Generator** (Security & Compliance)
-- 📋 Planned **Vendor Security Questionnaire Builder** (Security & Compliance)
-- 📋 Planned **DPIA Screening Wizard** (Security & Compliance)
-- 📋 Planned **Joiner, Mover & Leaver Checklist** (Security & Compliance)
+- ✅ Live **Vendor Security Questionnaire Builder** (Security & Compliance)
+- ✅ Live **DPIA Screening Wizard** (Security & Compliance)
+- ✅ Live **Joiner, Mover & Leaver Checklist** (Security & Compliance)
 - ✅ Live **IPsec VPN Tunnel Config Builder** (Networking & DNS)
 - ✅ Live **Packet Capture Filter Builder** (Networking & DNS)
 - ✅ Live **Latency & TCP Throughput Calculator** (Networking & DNS)
@@ -157,10 +157,10 @@ _Another 39 everyday tools across every category, built in five batches._
 - ✅ Live **Shared Mailbox vs Group vs DL Chooser** (Microsoft 365 & Endpoint)
 - ✅ Live **Windows 11 & Autopilot Readiness Checker** (Microsoft 365 & Endpoint)
 - ✅ Live **Dev/Test Shutdown Savings Calculator** (Cloud & FinOps)
-- 📋 Planned **Azure Hybrid Benefit Calculator** (Cloud & FinOps)
-- 📋 Planned **Storage Lifecycle Tiering Savings** (Cloud & FinOps)
-- 📋 Planned **Spot & Preemptible Savings Estimator** (Cloud & FinOps)
-- 📋 Planned **Cloud Unit Economics Calculator** (Cloud & FinOps)
+- ✅ Live **Azure Hybrid Benefit Calculator** (Cloud & FinOps)
+- ✅ Live **Storage Lifecycle Tiering Savings** (Cloud & FinOps)
+- ✅ Live **Spot & Preemptible Savings Estimator** (Cloud & FinOps)
+- ✅ Live **Cloud Unit Economics Calculator** (Cloud & FinOps)
 
 ## By category
 
@@ -208,9 +208,9 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **IOC Extractor & URL Defanger** <br>`/apps/ioc-extractor` | Extracts indicators of compromise (IPs, domains, URLs, emails, hashes, CVEs and ATT&CK techniques) from logs, emails or reports, defangs or refangs them for safe sharing, and exports to CSV or JSON. | 5 | ✅ Live | Data & Developer Utilities | incident-response, email-security |
 | **Secrets Scanner** <br>`/apps/secrets-scanner` | Paste code, config or logs and find AWS keys, Azure connection strings, GitHub and Slack tokens, private keys and passwords, with a redacted copy to share. Runs entirely in your browser. | 6 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
 | **TLS Configuration Generator** <br>`/apps/tls-config-generator` | Generates TLS protocol and cipher suite settings for Nginx, Apache, Caddy, HAProxy and IIS at modern, intermediate or legacy compatibility levels, with HSTS and OCSP stapling. | 6 | ✅ Live | Networking & DNS | certificates, http |
-| **Vendor Security Questionnaire Builder** <br>`/apps/vendor-security-questionnaire` | Answer a few questions about a supplier (data, access, criticality) and get a security questionnaire sized to its risk tier, mapped to ISO 27001 and Cyber Essentials, ready to send. | 6 | 📋 Planned |  | compliance, governance |
-| **DPIA Screening Wizard** <br>`/apps/dpia-screening` | Answers the UK GDPR screening questions for a project and tells you whether a full DPIA is required, likely or not needed, with the reasons and a record you can keep. | 6 | 📋 Planned |  | compliance, governance |
-| **Joiner, Mover & Leaver Checklist** <br>`/apps/jml-access-checklist` | Builds joiner, mover and leaver checklists for a role, covering accounts, licences, groups, devices, shared mailboxes and access reviews, with the matching Entra and Exchange PowerShell. | 6 | 📋 Planned | Microsoft 365 & Endpoint | identity, microsoft-365, governance |
+| **Vendor Security Questionnaire Builder** <br>`/apps/vendor-security-questionnaire` | Answer a few questions about a supplier (data, access, criticality) and get a security questionnaire sized to its risk tier, mapped to ISO 27001 and Cyber Essentials, ready to send. | 6 | ✅ Live |  | compliance, governance |
+| **DPIA Screening Wizard** <br>`/apps/dpia-screening` | Answers the UK GDPR screening questions for a project and tells you whether a full DPIA is required, likely or not needed, with the reasons and a record you can keep. | 6 | ✅ Live |  | compliance, governance |
+| **Joiner, Mover & Leaver Checklist** <br>`/apps/jml-access-checklist` | Builds joiner, mover and leaver checklists for a role, covering accounts, licences, groups, devices, shared mailboxes and access reviews, with the matching Entra and Exchange PowerShell. | 6 | ✅ Live | Microsoft 365 & Endpoint | identity, microsoft-365, governance |
 
 ### ⌗ Networking & DNS
 
@@ -339,10 +339,10 @@ Cloud cost, migration and TCO tools: know the bill before you commit.
 | **Cloud Budget & Alert Generator** <br>`/apps/budget-alert-generator` | Creates budgets and threshold alerts for Azure, AWS and GCP as CLI commands, Terraform or Bicep, with sensible forecast and actual thresholds. | 5 | 📋 Planned |  | cost, azure, aws, automation |
 | **SaaS Licence & Spend Tracker** <br>`/apps/saas-spend-tracker` | List your SaaS subscriptions, seats and renewal dates, and see overlapping tools, unused seats and upcoming renewals. Kept in your browser. | 5 | 📋 Planned |  | cost, microsoft-365 |
 | **Dev/Test Shutdown Savings Calculator** <br>`/apps/dev-test-shutdown-savings` | Estimates the saving from running non-production VMs only during working hours, by schedule and time zone, with the auto-shutdown setup for Azure, AWS and GCP. | 6 | ✅ Live |  | cost, azure, aws, automation |
-| **Azure Hybrid Benefit Calculator** <br>`/apps/hybrid-benefit-calculator` | Estimates Azure Hybrid Benefit savings for Windows Server and SQL Server from your VMs and licences with Software Assurance, including core licensing rules and the dual-use period. | 6 | 📋 Planned | Microsoft 365 & Endpoint | azure, cost, windows |
-| **Storage Lifecycle Tiering Savings** <br>`/apps/storage-lifecycle-savings` | Models moving data between hot, cool, cold and archive tiers in S3 and Azure Blob by age, including retrieval and early-deletion charges, and generates the lifecycle policy JSON. | 6 | 📋 Planned | Infrastructure & Capacity | storage, cost, azure, aws |
-| **Spot & Preemptible Savings Estimator** <br>`/apps/spot-savings-estimator` | Estimates savings from spot and preemptible VMs for a workload mix, factors in interruption rates and rework, and rates each workload’s suitability with the reasons. | 6 | 📋 Planned |  | cost, azure, aws, gcp |
-| **Cloud Unit Economics Calculator** <br>`/apps/unit-economics-calculator` | Turns your cloud bill and business volumes into unit costs (per customer, per transaction, per GB), splits fixed and variable spend, and projects the unit cost as you grow. | 6 | 📋 Planned |  | cost |
+| **Azure Hybrid Benefit Calculator** <br>`/apps/hybrid-benefit-calculator` | Estimates Azure Hybrid Benefit savings for Windows Server and SQL Server from your VMs and licences with Software Assurance, including core licensing rules and the dual-use period. | 6 | ✅ Live | Microsoft 365 & Endpoint | azure, cost, windows |
+| **Storage Lifecycle Tiering Savings** <br>`/apps/storage-lifecycle-savings` | Models moving data between hot, cool, cold and archive tiers in S3 and Azure Blob by age, including retrieval and early-deletion charges, and generates the lifecycle policy JSON. | 6 | ✅ Live | Infrastructure & Capacity | storage, cost, azure, aws |
+| **Spot & Preemptible Savings Estimator** <br>`/apps/spot-savings-estimator` | Estimates savings from spot and preemptible VMs for a workload mix, factors in interruption rates and rework, and rates each workload’s suitability with the reasons. | 6 | ✅ Live |  | cost, azure, aws, gcp |
+| **Cloud Unit Economics Calculator** <br>`/apps/unit-economics-calculator` | Turns your cloud bill and business volumes into unit costs (per customer, per transaction, per GB), splits fixed and variable spend, and projects the unit cost as you grow. | 6 | ✅ Live |  | cost |
 
 ## How to ship a tool
 

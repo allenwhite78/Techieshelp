@@ -1824,4 +1824,142 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What happens to PCs that can’t upgrade?', answer: 'Windows 10 reached end of support on 14 October 2025. Unsupported PCs need Extended Security Updates, replacing, or a move to Windows 365 or Azure Virtual Desktop.' },
     ],
   },
+  'hybrid-benefit-calculator': {
+    component: 'hybrid-benefit-calculator',
+    features: [
+      { title: 'Licences needed', description: 'Windows Server and SQL Server core licences required for your Azure VMs, using the per-VM minimums.' },
+      { title: 'Coverage and shortfall', description: 'Compares what you own with Software Assurance against what you need, including Enterprise cores covering SQL Standard at 1:4.' },
+      { title: 'Savings', description: 'Monthly and annual savings with your current licences, and the maximum if fully covered.' },
+      { title: 'Turn it on', description: 'Azure CLI and Resource Graph queries to find and enable Hybrid Benefit on existing VMs.' },
+    ],
+    howTo: [
+      { step: 'List your Windows and SQL Server VM groups with vCPUs and hours', detail: '' },
+      { step: 'Enter the licences you own with Software Assurance', detail: '' },
+      { step: 'Check or adjust the licence rates for your region', detail: '' },
+      { step: 'Review the shortfall and savings, then enable it on eligible VMs', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is Azure Hybrid Benefit?', answer: 'It lets you use Windows Server and SQL Server licences you already own with Software Assurance (or qualifying subscriptions) in Azure, so you pay only for the base compute.' },
+      { question: 'How many licences does a VM need?', answer: 'Windows Server needs at least 8 core licences per VM, then one per vCPU. SQL Server needs at least 4 core licences per VM.' },
+      { question: 'Can I use the same licences on-premises and in Azure?', answer: 'Windows Server Datacenter licences can be used in both at once. Standard licences must move, except for a 180-day dual-use period during migration.' },
+    ],
+  },
+  'storage-lifecycle-savings': {
+    component: 'storage-lifecycle-savings',
+    features: [
+      { title: 'Azure Blob and Amazon S3', description: 'Hot, cool, cold and archive tiers with example prices you can change for your region.' },
+      { title: 'Savings from your data’s age', description: 'Split your data by age and see where it lands under the policy and what it saves.' },
+      { title: 'Retrieval and minimum days', description: 'Includes retrieval charges and warns when tier moves would trigger early-deletion fees.' },
+      { title: 'Lifecycle policy JSON', description: 'Ready-to-apply Azure management policy or S3 lifecycle configuration, with the CLI command.' },
+    ],
+    howTo: [
+      { step: 'Choose Azure or AWS and enter how much data you store', detail: '' },
+      { step: 'Estimate how old the data is and how much is read back', detail: '' },
+      { step: 'Set when data moves tier and when it’s deleted', detail: '' },
+      { step: 'Apply the generated policy', detail: '' },
+    ],
+    faqs: [
+      { question: 'When should data move to a cooler tier?', answer: 'When it’s rarely read. Cool and Standard-IA suit data read less than monthly; cold and Glacier Instant Retrieval suit data read a few times a year; archive suits data you almost never read.' },
+      { question: 'What is an early-deletion charge?', answer: 'Cooler tiers have minimum storage periods (30, 90 or 180 days). Moving or deleting data sooner charges the remaining days.' },
+      { question: 'Why can archived data take hours to read?', answer: 'Azure Archive and S3 Glacier Deep Archive are offline. Data must be rehydrated or restored first, which takes up to 15 hours (Azure) or 12–48 hours (S3).' },
+    ],
+  },
+  'spot-savings-estimator': {
+    component: 'spot-savings-estimator',
+    features: [
+      { title: 'Suitability per workload', description: 'Rates batch, CI, web, container, stateful and database workloads for spot, with the reasons.' },
+      { title: 'Savings after interruptions', description: 'Spot discount minus the cost of work lost to evictions, reduced when jobs checkpoint.' },
+      { title: 'Only where it fits', description: 'Totals savings for suitable workloads, and shows what you’d risk by including the rest.' },
+      { title: 'Set-up commands', description: 'Azure Spot VMs, AKS spot node pools, AWS mixed-instance Auto Scaling groups and GCP Spot VMs.' },
+    ],
+    howTo: [
+      { step: 'List workloads with their type, instances, on-demand price and hours', detail: '' },
+      { step: 'Set the spot discount and expected interruptions', detail: '' },
+      { step: 'Review suitability and net savings', detail: '' },
+      { step: 'Copy the set-up commands for suitable workloads', detail: '' },
+    ],
+    faqs: [
+      { question: 'What are spot instances?', answer: 'Spare cloud capacity sold at a large discount (often 60–90%) that the provider can reclaim with as little as 30 seconds’ notice.' },
+      { question: 'Which workloads suit spot?', answer: 'Anything that can be interrupted and retried: batch jobs, CI builds, dev and test, and scale-out stateless tiers mixed with on-demand capacity. Not databases or single-instance production apps.' },
+      { question: 'How do I reduce interruptions?', answer: 'Use several instance types and zones, the price-capacity-optimised allocation strategy, and handle the eviction notice to drain work cleanly.' },
+    ],
+  },
+  'unit-economics-calculator': {
+    component: 'unit-economics-calculator',
+    features: [
+      { title: 'Cost per business unit', description: 'Cloud cost per customer, order, transaction or GB, split into fixed and variable parts.' },
+      { title: 'Growth projection', description: 'How the unit cost changes as volume grows or shrinks over the coming months.' },
+      { title: 'Target and break-even', description: 'The volume needed to hit a target unit cost, or a warning when only cost cuts will get there.' },
+      { title: 'Plain-English insights', description: 'Where to focus: fixed platform costs or per-request efficiency. Kept in this browser only.' },
+    ],
+    howTo: [
+      { step: 'Name your business unit and enter this month’s volume', detail: '' },
+      { step: 'List cost lines and how much of each is fixed', detail: '' },
+      { step: 'Set growth and an optional target', detail: '' },
+      { step: 'Read the unit cost, projection and insights', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is cloud unit economics?', answer: 'Cloud cost expressed per unit of business value, such as per customer or per order, so you can tell whether spending is efficient as the business grows.' },
+      { question: 'Which unit should I use?', answer: 'One that drives cost and that the business already tracks: active customers for SaaS, orders for e-commerce, transactions for payments, GB for data platforms.' },
+      { question: 'Why does unit cost fall as we grow?', answer: 'Fixed costs such as baseline servers, licences and support are shared across more units. Variable costs per unit stay roughly the same unless you improve efficiency.' },
+    ],
+  },
+  'vendor-security-questionnaire': {
+    component: 'vendor-security-questionnaire',
+    features: [
+      { title: 'Risk-based tiers', description: 'Answer five questions about the supplier and get a tier from 1 (low) to 3 (high), with the reasons.' },
+      { title: 'Only relevant questions', description: 'Data protection questions only when they hold data, access questions only when they connect, PCI only for card data.' },
+      { title: 'Mapped to standards', description: 'Each question references ISO 27001:2022 Annex A and, where relevant, Cyber Essentials.' },
+      { title: 'Ready to send', description: 'A Markdown questionnaire or a CSV with answer and rating columns.' },
+    ],
+    howTo: [
+      { step: 'Describe the supplier, the data and access involved and how critical they are', detail: '' },
+      { step: 'Check the tier and the selected questions', detail: '' },
+      { step: 'Export the questionnaire and send it with a request for certificates', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is a supplier security questionnaire?', answer: 'A set of questions that checks how a supplier protects your data and systems before you contract, often called a security assessment questionnaire or third-party risk assessment.' },
+      { question: 'Do I need a questionnaire if they have ISO 27001?', answer: 'Check the certificate’s scope covers the service you’re buying. A current ISO 27001 or SOC 2 report answers most questions, so focus on gaps such as data location and breach notification.' },
+      { question: 'How often should suppliers be reassessed?', answer: 'High and medium risk suppliers annually and after major changes; low risk suppliers every two years.' },
+    ],
+  },
+  'dpia-screening': {
+    component: 'dpia-screening',
+    features: [
+      { title: 'Three sets of tests', description: 'UK GDPR Article 35(3), the ICO’s list of high-risk processing and the EDPB’s nine criteria.' },
+      { title: 'Clear outcome', description: 'Required, likely or not required, with the reasons that led there.' },
+      { title: 'Examples for each test', description: 'Everyday IT examples such as employee monitoring, telematics and AI analysis.' },
+      { title: 'A record to keep', description: 'A dated screening record listing every criterion considered and the next steps.' },
+    ],
+    howTo: [
+      { step: 'Name the project and who screened it', detail: '' },
+      { step: 'Tick every criterion that applies', detail: '' },
+      { step: 'Read the outcome and save the screening record with the project', detail: '' },
+    ],
+    faqs: [
+      { question: 'When is a DPIA required?', answer: 'Under UK GDPR, when processing is likely to result in a high risk to people. It’s mandatory for the three Article 35(3) cases and for the processing on the ICO’s list, and likely when two or more EDPB criteria apply.' },
+      { question: 'Does employee monitoring need a DPIA?', answer: 'Usually yes: systematic monitoring of employees, who are considered vulnerable because of the power imbalance, meets two EDPB criteria.' },
+      { question: 'What if a DPIA isn’t required?', answer: 'Keep the screening record to show you considered it, and screen again if the purpose, data or technology changes.' },
+    ],
+  },
+  'jml-access-checklist': {
+    component: 'jml-access-checklist',
+    features: [
+      { title: 'Joiner, mover and leaver', description: 'Step-by-step checklists with an owner and timing for each step, sized to the role and systems.' },
+      { title: 'Immediate leavers', description: 'A tighter sequence for urgent or hostile departures that cuts access at the right moment.' },
+      { title: 'Microsoft 365 done properly', description: 'Mailbox to shared, manager access, OneDrive handover, licence removal and device retirement.' },
+      { title: 'PowerShell included', description: 'Microsoft Graph and Exchange Online commands for each stage.' },
+    ],
+    howTo: [
+      { step: 'Choose joiner, mover or leaver', detail: '' },
+      { step: 'Enter the user, manager, role type and the systems they use', detail: '' },
+      { step: 'Copy the checklist into the ticket', detail: '' },
+      { step: 'Review and run the PowerShell', detail: '' },
+    ],
+    faqs: [
+      { question: 'What should happen first when someone leaves?', answer: 'Block sign-in and revoke sessions, then reset the password and remove MFA methods. Disabling the account alone doesn’t end existing sessions straight away.' },
+      { question: 'What happens to a leaver’s mailbox?', answer: 'Convert it to a shared mailbox (no licence needed under 50 GB), give the manager access and set an automatic reply, then remove the licence.' },
+      { question: 'How do we stop movers keeping old access?', answer: 'Grant access through role-based groups and remove the old groups on the move date, then have the new manager review what’s left.' },
+    ],
+  },
 }

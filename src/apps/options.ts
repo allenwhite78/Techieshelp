@@ -91,5 +91,12 @@ export const appComponentOptions = [
   { label: 'Retention & Sensitivity Label Planner', value: 'purview-label-planner' },
   { label: 'Shared Mailbox vs Group vs DL Chooser', value: 'mailbox-type-chooser' },
   { label: 'Windows 11 & Autopilot Readiness Checker', value: 'windows11-readiness' },
+  { label: 'Azure Hybrid Benefit Calculator', value: 'hybrid-benefit-calculator' },
+  { label: 'Storage Lifecycle Tiering Savings', value: 'storage-lifecycle-savings' },
+  { label: 'Spot & Preemptible Savings Estimator', value: 'spot-savings-estimator' },
+  { label: 'Cloud Unit Economics Calculator', value: 'unit-economics-calculator' },
+  { label: 'Vendor Security Questionnaire Builder', value: 'vendor-security-questionnaire' },
+  { label: 'DPIA Screening Wizard', value: 'dpia-screening' },
+  { label: 'Joiner, Mover & Leaver Checklist', value: 'jml-access-checklist' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

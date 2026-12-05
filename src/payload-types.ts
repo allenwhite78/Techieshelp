@@ -478,6 +478,13 @@ export interface App {
         | 'purview-label-planner'
         | 'mailbox-type-chooser'
         | 'windows11-readiness'
+        | 'hybrid-benefit-calculator'
+        | 'storage-lifecycle-savings'
+        | 'spot-savings-estimator'
+        | 'unit-economics-calculator'
+        | 'vendor-security-questionnaire'
+        | 'dpia-screening'
+        | 'jml-access-checklist'
         | 'placeholder'
       )
     | null;
