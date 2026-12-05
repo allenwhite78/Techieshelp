@@ -1435,6 +1435,8 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Do cloud budgets stop spending when they are reached?', answer: 'No. Budgets send alerts. To stop spend you need automation, such as an Azure action group that runs a runbook or an AWS Budgets action that applies an IAM or SCP policy.' },
       { question: 'What is a forecast alert?', answer: 'It fires when the cloud predicts you will go over the threshold by the end of the period, based on spend so far. It gives the earliest warning of an overspend.' },
       { question: 'Why does the AWS budget use USD?', answer: 'AWS Budgets uses your billing currency, which is USD for most accounts. The amount you enter must be in that currency.' },
+    ],
+  },
   'data-size-converter': {
     component: 'data-size-converter',
     features: [
