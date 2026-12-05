@@ -452,6 +452,12 @@ export interface App {
         | 'power-cooling-calculator'
         | 'capacity-planner'
         | 'raci-matrix-builder'
+        | 'iac-snippet-generator'
+        | 'intune-compliance-baseline'
+        | 'copilot-readiness-checklist'
+        | 'm365-governance-generator'
+        | 'tag-strategy-builder'
+        | 'budget-alert-generator'
         | 'placeholder'
       )
     | null;

@@ -65,5 +65,11 @@ export const appComponentOptions = [
   { label: 'Server Room Power & Cooling Calculator', value: 'power-cooling-calculator' },
   { label: 'Application Capacity Planner', value: 'capacity-planner' },
   { label: 'RACI Matrix Builder', value: 'raci-matrix-builder' },
+  { label: 'Terraform & Bicep Snippet Generator', value: 'iac-snippet-generator' },
+  { label: 'Intune Compliance Baseline Generator', value: 'intune-compliance-baseline' },
+  { label: 'M365 Copilot Readiness Checklist', value: 'copilot-readiness-checklist' },
+  { label: 'M365 Naming & Governance Generator', value: 'm365-governance-generator' },
+  { label: 'Cloud Tagging Strategy Builder', value: 'tag-strategy-builder' },
+  { label: 'Cloud Budget & Alert Generator', value: 'budget-alert-generator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

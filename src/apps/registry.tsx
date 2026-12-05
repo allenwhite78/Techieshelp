@@ -74,5 +74,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'power-cooling-calculator': dynamic(() => import('./PowerCooling')),
   'capacity-planner': dynamic(() => import('./CapacityPlanner')),
   'raci-matrix-builder': dynamic(() => import('./Raci')),
+  'iac-snippet-generator': dynamic(() => import('./IacSnippets')),
+  'intune-compliance-baseline': dynamic(() => import('./IntuneCompliance')),
+  'copilot-readiness-checklist': dynamic(() => import('./CopilotReadiness')),
+  'm365-governance-generator': dynamic(() => import('./M365Governance')),
+  'tag-strategy-builder': dynamic(() => import('./TagStrategy')),
+  'budget-alert-generator': dynamic(() => import('./BudgetAlerts')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

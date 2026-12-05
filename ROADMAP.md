@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**85 tools in 8 categories.** 65 live · 0 in development · 20 planned.
+**85 tools in 8 categories.** 71 live · 0 in development · 14 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -159,7 +159,7 @@ Storage, backup, power and compute sizing calculators.
 | **Backup Retention & Bandwidth Calculator** <br>`/apps/backup-retention-calculator` | Estimates backup storage and transfer windows from data volume, daily change rate, compression and retention policy (GFS or simple). | 4 | ✅ Live | Cloud & FinOps | backup, storage, cost |
 | **UPS Runtime & Power Load Estimator** <br>`/apps/ups-runtime-estimator` | Converts equipment load (W/VA) and battery ratings into estimated runtime during an outage, and suggests a UPS size with headroom. | 4 | ✅ Live |  | high-availability |
 | **VM Consolidation & Right-sizing Calculator** <br>`/apps/vm-rightsizing-calculator` | Sizes hosts for a VM estate from vCPU, RAM and storage totals, with consolidation ratios, N+1 headroom and licensing core counts. | 4 | ✅ Live | Cloud & FinOps | vmware, cost |
-| **Terraform & Bicep Snippet Generator** <br>`/apps/iac-snippet-generator` | Generates Terraform (AzureRM and AWS) and Bicep for common resources such as networks, storage, key vaults and VMs, with secure defaults and tags. | 5 | 📋 Planned | Cloud & FinOps | terraform, azure, aws, automation |
+| **Terraform & Bicep Snippet Generator** <br>`/apps/iac-snippet-generator` | Generates Terraform (AzureRM and AWS) and Bicep for common resources such as networks, storage, key vaults and VMs, with secure defaults and tags. | 5 | ✅ Live | Cloud & FinOps | terraform, azure, aws, automation |
 | **Kubernetes YAML Generator** <br>`/apps/kubernetes-yaml-generator` | Builds Kubernetes manifests (Deployment, Service, Ingress, HPA, ConfigMap, PodDisruptionBudget) with probes, resource limits and a hardened security context. | 5 | ✅ Live | Data & Developer Utilities | kubernetes, automation |
 | **Docker Compose Builder** <br>`/apps/docker-compose-builder` | Builds docker-compose.yml from a form, with healthchecks, restart policies, volumes, networks and environment variables, plus presets for common stacks. | 5 | ✅ Live | Data & Developer Utilities | docker, automation |
 | **Cloud VM Size Converter** <br>`/apps/vm-size-converter` | Enter vCPU, memory and workload type (or an instance name) and see the closest equivalent sizes in AWS, Azure and Google Cloud. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, gcp, cost |
@@ -197,9 +197,9 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 | **Teams Policy Comparer** <br>`/apps/teams-policy-comparer` | Paste the output of Get-CsTeamsMeetingPolicy (or messaging and calling policies) and compare policies side by side, with each setting explained. | 5 | 📋 Planned |  | teams, microsoft-365, powershell |
 | **SharePoint Permission Planner** <br>`/apps/sharepoint-permission-planner` | Plan SharePoint sites, libraries and permission levels, spot broken inheritance and over-sharing risks, and export the plan with PnP PowerShell. | 5 | 📋 Planned |  | sharepoint, governance |
 | **Email Delivery Troubleshooter** <br>`/apps/mail-flow-troubleshooter` | A guided troubleshooter for bounces, spam foldering and spoofing, that decodes NDR codes and checks MX, SPF, DKIM and DMARC for a domain (opt-in DNS lookup). | 5 | 📋 Planned | Networking & DNS | email-security, dns, exchange |
-| **Intune Compliance Baseline Generator** <br>`/apps/intune-compliance-baseline` | Generates Intune compliance policies for Windows, macOS, iOS and Android from a few choices, as JSON and a Graph PowerShell script. | 5 | 📋 Planned | Security & Compliance | intune, compliance |
-| **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | 📋 Planned | Security & Compliance | microsoft-365, ai, governance |
-| **M365 Naming & Governance Policy Generator** <br>`/apps/m365-governance-generator` | Builds a governance policy for Teams, Microsoft 365 groups and SharePoint: naming conventions, who can create, guest access, expiry and retention, with the settings to apply them. | 5 | 📋 Planned |  | governance, teams, sharepoint |
+| **Intune Compliance Baseline Generator** <br>`/apps/intune-compliance-baseline` | Generates Intune compliance policies for Windows, macOS, iOS and Android from a few choices, as JSON and a Graph PowerShell script. | 5 | ✅ Live | Security & Compliance | intune, compliance |
+| **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | ✅ Live | Security & Compliance | microsoft-365, ai, governance |
+| **M365 Naming & Governance Policy Generator** <br>`/apps/m365-governance-generator` | Builds a governance policy for Teams, Microsoft 365 groups and SharePoint: naming conventions, who can create, guest access, expiry and retention, with the settings to apply them. | 5 | ✅ Live |  | governance, teams, sharepoint |
 
 ### ☁ Cloud & FinOps
 
@@ -212,10 +212,10 @@ Cloud cost, migration and TCO tools: know the bill before you commit.
 | **LLM Token & API Cost Estimator** <br>`/apps/llm-cost-estimator` | Estimates token usage and monthly cost for AI features from prompt sizes, request volumes and caching, so you can compare model options before you build. | 2 | ✅ Live | Data & Developer Utilities | ai, cost, api |
 | **Reservations & Savings Plan Break-even** <br>`/apps/reservation-breakeven` | Compares on-demand, reserved instance and savings plan pricing over one and three years, showing the break-even point and the risk if usage drops. | 4 | ✅ Live |  | cost, azure, aws |
 | **Cloud Egress Cost Estimator** <br>`/apps/egress-cost-estimator` | Estimates data transfer charges between regions, zones, the internet and on-premises for AWS and Azure, which helps when designing replication and hybrid connectivity. | 4 | ✅ Live | Networking & DNS | cost, azure, aws, networking |
-| **Cloud Tagging Strategy Builder** <br>`/apps/tag-strategy-builder` | Designs a tagging standard for cost allocation and ownership, and generates Azure Policy and AWS tag policy definitions to enforce it. | 5 | 📋 Planned |  | cost, azure, aws, governance |
+| **Cloud Tagging Strategy Builder** <br>`/apps/tag-strategy-builder` | Designs a tagging standard for cost allocation and ownership, and generates Azure Policy and AWS tag policy definitions to enforce it. | 5 | ✅ Live |  | cost, azure, aws, governance |
 | **Idle Cloud Resource Finder** <br>`/apps/idle-resource-finder` | Generates read-only CLI and PowerShell scripts that find unattached disks, idle IPs, stopped VMs, old snapshots and empty resource groups in AWS, Azure and GCP. | 5 | 📋 Planned |  | cost, azure, aws, gcp |
 | **Kubernetes Cost per Namespace Estimator** <br>`/apps/k8s-cost-estimator` | Splits node costs across namespaces from their CPU and memory requests or usage, including idle capacity and shared services. | 5 | 📋 Planned | Infrastructure & Capacity | kubernetes, cost |
-| **Cloud Budget & Alert Generator** <br>`/apps/budget-alert-generator` | Creates budgets and threshold alerts for Azure, AWS and GCP as CLI commands, Terraform or Bicep, with sensible forecast and actual thresholds. | 5 | 📋 Planned |  | cost, azure, aws, automation |
+| **Cloud Budget & Alert Generator** <br>`/apps/budget-alert-generator` | Creates budgets and threshold alerts for Azure, AWS and GCP as CLI commands, Terraform or Bicep, with sensible forecast and actual thresholds. | 5 | ✅ Live |  | cost, azure, aws, automation |
 | **SaaS Licence & Spend Tracker** <br>`/apps/saas-spend-tracker` | List your SaaS subscriptions, seats and renewal dates, and see overlapping tools, unused seats and upcoming renewals. Kept in your browser. | 5 | 📋 Planned |  | cost, microsoft-365 |
 
 ## How to ship a tool

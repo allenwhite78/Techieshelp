@@ -1320,4 +1320,121 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Can the same person be Accountable and Responsible?', answer: 'Yes, often on smaller tasks: mark them A/R. If one role is accountable for most tasks, it is probably a bottleneck.' },
     ],
   },
+  'iac-snippet-generator': {
+    component: 'iac-snippet-generator',
+    features: [
+      { title: 'Three outputs', description: 'Terraform for Azure (AzureRM 4.x), Bicep, and Terraform for AWS (provider 6.x), from the same choices.' },
+      { title: 'Common building blocks', description: 'Networks and subnets, storage accounts or S3 buckets, key vaults or KMS keys, Log Analytics or CloudWatch, and a Linux VM or EC2 instance.' },
+      { title: 'Secure by default', description: 'No public blob or bucket access, TLS 1.2, versioning and soft delete, RBAC key vaults with purge protection, IMDSv2, SSH keys and no public IPs.' },
+      { title: 'Names and tags done for you', description: 'CAF-style names that fit each resource’s length rules, unique suffixes for global names, and owner and cost centre tags on everything.' },
+    ],
+    howTo: [
+      { step: 'Pick Terraform for Azure, Bicep or Terraform for AWS', detail: '' },
+      { step: 'Enter the workload, environment, region and tags', detail: '' },
+      { step: 'Tick the resources you need and set the address space', detail: 'Subnets are carved out with cidrsubnet() or cidrSubnet().' },
+      { step: 'Copy or download the code, then plan and review it', detail: 'Run terraform plan or az deployment group what-if before applying.' },
+    ],
+    faqs: [
+      { question: 'Should I use Terraform or Bicep for Azure?', answer: 'Bicep is Azure-only, needs no state file and supports new Azure features on day one. Terraform works across clouds and SaaS providers and has a larger module ecosystem, but you manage state. Teams that are all-in on Azure often pick Bicep; multi-cloud teams pick Terraform.' },
+      { question: 'Why does the storage account have shared key access turned off?', answer: 'Account keys give full access to everything in the account and are easy to leak. With shared keys off, apps must use Entra ID and RBAC. Turn it back on only if an app or tool still needs keys or SAS tokens signed with them.' },
+      { question: 'Why is the VM not given a public IP?', answer: 'Public SSH and RDP are among the most attacked services on the internet. Reach the VM through Azure Bastion, AWS Session Manager or a VPN instead. The AWS output already sets up the Session Manager role.' },
+    ],
+  },
+  'intune-compliance-baseline': {
+    component: 'intune-compliance-baseline',
+    features: [
+      { title: 'Four platforms', description: 'Windows 10/11, macOS, iOS/iPadOS and Android Enterprise work profile compliance policies.' },
+      { title: 'Basic, Standard or Strict', description: 'Encryption and screen lock for BYOD, through Secure Boot, antivirus and minimum OS versions, to TPM and Defender for Endpoint risk scores.' },
+      { title: 'Graph-ready output', description: 'JSON bodies with the correct Microsoft Graph types and a PowerShell script that creates the policies and can assign them to a group.' },
+      { title: 'Plain-English summary', description: 'A Markdown summary of every setting for your change request or documentation.' },
+    ],
+    howTo: [
+      { step: 'Choose a baseline level and platforms', detail: '' },
+      { step: 'Set minimum OS versions and a grace period', detail: 'The grace period gives users time to fix an issue before access is blocked.' },
+      { step: 'Run the PowerShell script or import the JSON', detail: 'Then require a compliant device in Conditional Access, starting in report-only mode.' },
+    ],
+    faqs: [
+      { question: 'Does a compliance policy block access on its own?', answer: 'No. A compliance policy marks a device compliant or not. Conditional Access uses that status to allow or block access to Microsoft 365 and other apps.' },
+      { question: 'What happens to devices with no compliance policy?', answer: 'By default they are marked compliant. Change “Mark devices with no compliance policy assigned as” to Not compliant in the Intune compliance policy settings, after your policies are assigned.' },
+      { question: 'Should Windows compliance require a password?', answer: 'Usually not. Windows Hello for Business and a device configuration profile handle sign-in better, and a password rule in compliance can mark Hello users non-compliant. This tool leaves the Windows password rule out.' },
+    ],
+  },
+  'copilot-readiness-checklist': {
+    component: 'copilot-readiness-checklist',
+    features: [
+      { title: '25 readiness checks', description: 'Licensing and prerequisites, identity and access, oversharing and permissions, data protection, and adoption and governance.' },
+      { title: 'Weighted score and verdict', description: 'Blockers count most. See whether you are ready for a pilot, a wider rollout, or neither yet.' },
+      { title: 'Prioritised action plan', description: 'Blockers first, then high and medium actions, each with what to change and why it matters for Copilot.' },
+      { title: 'Private by design', description: 'Your answers stay in your browser. Export a Markdown report for your project or steering group.' },
+    ],
+    howTo: [
+      { step: 'Answer each question: Yes, Partly, No or Not sure', detail: '' },
+      { step: 'Check the score for each area and the verdict', detail: '' },
+      { step: 'Work through the action plan and export the report', detail: '' },
+    ],
+    faqs: [
+      { question: 'Can Copilot see data users don’t have access to?', answer: 'No. Microsoft 365 Copilot only uses content the signed-in user can already open. The risk is that many users can open far more than they should, through sites shared with everyone or organisation-wide links, and Copilot makes that content easy to find.' },
+      { question: 'What is the biggest Copilot readiness risk?', answer: 'Oversharing in SharePoint and OneDrive. Find and fix sites and files shared with “Everyone” or “Everyone except external users” before rollout, using the SharePoint Advanced Management reports.' },
+      { question: 'Do we need sensitivity labels before Copilot?', answer: 'They are not required, but they are strongly recommended. Copilot respects labels and encryption, and DLP for Copilot can stop it using your most sensitive labelled content.' },
+    ],
+  },
+  'm365-governance-generator': {
+    component: 'm365-governance-generator',
+    features: [
+      { title: 'Naming policy builder', description: 'Prefix and suffix with Entra attributes such as [Department], a live example name, the 53-character check and blocked words.' },
+      { title: 'Creation, guests and expiry', description: 'Who can create Teams and groups, guest access and ownership, expiry for inactive groups and minimum owners.' },
+      { title: 'SharePoint sharing', description: 'External sharing level, default link type and guest access expiry, with safe defaults if you allow links that need no sign-in.' },
+      { title: 'Policy and script', description: 'A plain-English governance policy for staff and a PowerShell script (Microsoft Graph and SharePoint Online) that applies the settings.' },
+    ],
+    howTo: [
+      { step: 'Build the naming policy and blocked words list', detail: '' },
+      { step: 'Choose who can create groups, guest access and expiry', detail: '' },
+      { step: 'Set SharePoint and OneDrive sharing', detail: '' },
+      { step: 'Publish the policy and run the script', detail: 'Test with a non-admin account: admins are exempt from the naming policy.' },
+    ],
+    faqs: [
+      { question: 'What licence does the group naming policy need?', answer: 'Microsoft Entra ID P1 for the users who create, edit or are members of Microsoft 365 groups covered by the policy. The same applies to group expiry and restricting group creation.' },
+      { question: 'Does restricting group creation stop people creating Teams?', answer: 'Yes. Creating a Team creates a Microsoft 365 group, so only members of the allowed security group (and admins) can create Teams, Planner plans and SharePoint team sites.' },
+      { question: 'What happens when a group expires?', answer: 'Owners get renewal emails 30, 15 and 1 days before. Groups with recent activity renew automatically. Expired groups are soft-deleted and can be restored within 30 days.' },
+    ],
+  },
+  'tag-strategy-builder': {
+    component: 'tag-strategy-builder',
+    features: [
+      { title: 'Ready-made tag sets', description: 'Minimum, standard and full presets covering cost centre, owner, environment, application, data classification and more.' },
+      { title: 'One standard, every cloud', description: 'Choose a key convention and see the exact key for Azure, AWS and Google Cloud labels, with each cloud’s rules checked.' },
+      { title: 'Enforcement as code', description: 'Azure Policy definitions and an initiative (require, inherit from resource group, allowed values), an AWS tag policy and an SCP.' },
+      { title: 'Practical advice', description: 'Warnings for too many required tags, missing owner or cost tags, and values Google Cloud will change.' },
+    ],
+    howTo: [
+      { step: 'Start from a preset and edit the tags', detail: 'Add allowed values where you want a fixed list.' },
+      { step: 'Choose a key convention, clouds and enforcement', detail: 'Start with Audit and move to Deny once existing resources are fixed.' },
+      { step: 'Export the standard and the policies', detail: 'Then activate the tags for cost allocation in each cloud’s billing.' },
+    ],
+    faqs: [
+      { question: 'How many tags should be required?', answer: 'Four to six. Cost centre, owner, environment and application cover cost allocation and accountability. More required tags tend to fill up with junk values.' },
+      { question: 'Are cloud tags case-sensitive?', answer: 'Azure tag names are not case-sensitive but values are. AWS keys and values are case-sensitive. Google Cloud labels must be lower-case. Pick one convention and enforce it.' },
+      { question: 'Why inherit tags from the resource group?', answer: 'It means people only have to tag the resource group, and every resource in it gets the cost centre and owner automatically, which makes cost reports far more complete.' },
+    ],
+  },
+  'budget-alert-generator': {
+    component: 'budget-alert-generator',
+    features: [
+      { title: 'Azure, AWS and Google Cloud', description: 'Subscription or resource group budgets, AWS account or organisation budgets, and GCP billing account or project budgets.' },
+      { title: 'CLI, Terraform or Bicep', description: 'Azure REST via az, AWS CLI and gcloud scripts, Terraform for all three clouds, and Bicep for Azure.' },
+      { title: 'Actual and forecast alerts', description: 'Sensible 50%, 80% and 100% actual alerts plus a 100% forecast alert, with the amount each one fires at.' },
+      { title: 'Limits checked', description: 'Warns when you exceed the alerts per budget or email subscribers each cloud allows.' },
+    ],
+    howTo: [
+      { step: 'Choose the cloud and output format', detail: '' },
+      { step: 'Enter the budget amount, period and start month', detail: '' },
+      { step: 'Adjust the thresholds and add alert emails', detail: 'Use a team mailbox so alerts survive staff changes.' },
+      { step: 'Run the script or add the code to your repo', detail: '' },
+    ],
+    faqs: [
+      { question: 'Do cloud budgets stop spending when they are reached?', answer: 'No. Budgets send alerts. To stop spend you need automation, such as an Azure action group that runs a runbook or an AWS Budgets action that applies an IAM or SCP policy.' },
+      { question: 'What is a forecast alert?', answer: 'It fires when the cloud predicts you will go over the threshold by the end of the period, based on spend so far. It gives the earliest warning of an overspend.' },
+      { question: 'Why does the AWS budget use USD?', answer: 'AWS Budgets uses your billing currency, which is USD for most accounts. The amount you enter must be in that currency.' },
+    ],
+  },
 }
