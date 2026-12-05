@@ -446,6 +446,14 @@ export interface App {
         | 'logrotate-generator'
         | 'linux-acl-builder'
         | 'gitignore-generator'
+        | 'data-size-converter'
+        | 'dev-test-shutdown-savings'
+        | 'latency-throughput-calculator'
+        | 'route-summarisation-calculator'
+        | 'dscp-qos-reference'
+        | 'semver-range-tester'
+        | 'decision-matrix'
+        | 'tls-config-generator'
         | 'placeholder'
       )
     | null;
@@ -517,7 +525,7 @@ export interface App {
   /**
    * Delivery wave on the public roadmap.
    */
-  wave?: ('1' | '2' | '3' | '4' | '5') | null;
+  wave?: ('1' | '2' | '3' | '4' | '5' | '6') | null;
   /**
    * Shown on the tool page so people know whether data leaves their browser.
    */

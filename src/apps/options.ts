@@ -59,5 +59,13 @@ export const appComponentOptions = [
   { label: 'logrotate Config Generator', value: 'logrotate-generator' },
   { label: 'Linux ACL (setfacl) Builder', value: 'linux-acl-builder' },
   { label: '.gitignore & .editorconfig Generator', value: 'gitignore-generator' },
+  { label: 'Data Size & Number Base Converter', value: 'data-size-converter' },
+  { label: 'Dev/Test Shutdown Savings Calculator', value: 'dev-test-shutdown-savings' },
+  { label: 'Latency & TCP Throughput Calculator', value: 'latency-throughput-calculator' },
+  { label: 'Route Summarisation Calculator', value: 'route-summarisation-calculator' },
+  { label: 'QoS & DSCP Reference', value: 'dscp-qos-reference' },
+  { label: 'Semver Range Tester', value: 'semver-range-tester' },
+  { label: 'Weighted Decision Matrix', value: 'decision-matrix' },
+  { label: 'TLS Configuration Generator', value: 'tls-config-generator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

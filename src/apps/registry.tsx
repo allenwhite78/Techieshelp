@@ -68,5 +68,13 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'logrotate-generator': dynamic(() => import('./Logrotate')),
   'linux-acl-builder': dynamic(() => import('./LinuxAcl')),
   'gitignore-generator': dynamic(() => import('./Gitignore')),
+  'data-size-converter': dynamic(() => import('./DataSize')),
+  'dev-test-shutdown-savings': dynamic(() => import('./ShutdownSavings')),
+  'latency-throughput-calculator': dynamic(() => import('./Latency')),
+  'route-summarisation-calculator': dynamic(() => import('./RouteSummary')),
+  'dscp-qos-reference': dynamic(() => import('./Dscp')),
+  'semver-range-tester': dynamic(() => import('./Semver')),
+  'decision-matrix': dynamic(() => import('./DecisionMatrix')),
+  'tls-config-generator': dynamic(() => import('./TlsConfig')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

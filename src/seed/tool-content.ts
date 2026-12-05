@@ -1201,4 +1201,159 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What does .editorconfig do?', answer: 'It tells editors and IDEs which indentation, line endings and character set to use for each file type, so everyone on a project formats files the same way.' },
     ],
   },
+  'data-size-converter': {
+    component: 'data-size-converter',
+    features: [
+      { title: 'Decimal and binary side by side', description: 'See any size in kB, MB, GB, TB and PB alongside KiB, MiB, GiB, TiB and PiB, so you know exactly which one a vendor or tool means.' },
+      { title: 'Bits and bytes', description: 'Type 100 Mbps or 1 Gbit and get bytes; a lower-case b always means bits, as in network speeds.' },
+      { title: 'Why the drive looks smaller', description: 'Shows what Windows will display for a drive, which explains the “missing” space on a 1 TB disk.' },
+      { title: 'Number bases and IPv4', description: 'Convert between decimal, hex, binary and octal up to 128 bits, and between IPv4 addresses and integers, including signed 32-bit values.' },
+    ],
+    howTo: [
+      { step: 'Type a size with its unit, such as 1 TB, 500 GiB or 100 Mbps', detail: '' },
+      { step: 'Read the decimal and binary tables', detail: 'Decimal units are powers of 1,000; binary units are powers of 1,024.' },
+      { step: 'Enter a number or IPv4 address to convert between bases', detail: 'Prefix hex with 0x, binary with 0b and octal with 0o, or pick the base.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between GB and GiB?', answer: 'A GB (gigabyte) is 1,000,000,000 bytes. A GiB (gibibyte) is 1,073,741,824 bytes (1,024³). Storage vendors and network speeds use decimal units; operating systems and many tools calculate in binary.' },
+      { question: 'Why does my 1 TB drive show as 931 GB?', answer: 'The drive holds 10¹² bytes. Windows divides by 1,024 at each step but still labels the result “GB”, so 10¹² bytes shows as about 931 GB. Nothing is missing.' },
+      { question: 'Is Mb the same as MB?', answer: 'No. Mb (lower-case b) is megabits and MB is megabytes; there are 8 bits in a byte. A 100 Mbps connection moves at most 12.5 MB per second.' },
+    ],
+  },
+  'dev-test-shutdown-savings': {
+    component: 'dev-test-shutdown-savings',
+    features: [
+      { title: 'Savings in money and hours', description: 'Monthly and annual savings from running non-production VMs only in working hours, with disk costs that keep charging shown separately.' },
+      { title: 'Your hours and time zone', description: 'Set start and end times, weekdays or every day, and the time zone the schedule runs in.' },
+      { title: 'Ready-made schedules', description: 'Commands for Azure auto-shutdown, AWS EventBridge Scheduler and a Google Cloud instance schedule policy.' },
+      { title: 'Shareable estimate', description: 'Copy a link to the exact calculation for a business case or a FinOps ticket.' },
+    ],
+    howTo: [
+      { step: 'Enter the number of non-production VMs and their hourly compute price', detail: 'Use pay-as-you-go prices; reserved capacity doesn’t benefit from shutdowns.' },
+      { step: 'Add the monthly disk cost per VM', detail: 'Disks are charged whether the VM runs or not.' },
+      { step: 'Set the working hours, days and time zone', detail: '' },
+      { step: 'Pick your cloud and copy the schedule commands', detail: '' },
+    ],
+    faqs: [
+      { question: 'How much can scheduling dev/test VMs save?', answer: 'Running 12 hours a day on weekdays means a VM is on for 60 of 168 hours a week, which cuts its compute cost by about 64%. Disks, IPs and licences billed monthly still charge.' },
+      { question: 'Does stopping an Azure VM stop billing?', answer: 'Only when it is deallocated. Shutting down from inside the operating system leaves it “Stopped” and still billed for compute. Azure auto-shutdown and Start/Stop VMs deallocate.' },
+      { question: 'Should I schedule VMs covered by reserved instances?', answer: 'No. Reservations and savings plans are paid whether the VM runs or not, so schedule pay-as-you-go VMs and keep commitments for always-on workloads.' },
+    ],
+  },
+  'latency-throughput-calculator': {
+    component: 'latency-throughput-calculator',
+    features: [
+      { title: 'RTT from distance', description: 'Estimate round-trip time from the distance between sites, with common routes such as London to New York or Singapore, or enter a measured ping.' },
+      { title: 'What limits one TCP stream', description: 'Compares the link speed with the TCP window limit and the packet loss limit, and tells you which one is holding you back.' },
+      { title: 'Bandwidth-delay product', description: 'Shows the TCP window needed to fill the link and how many parallel streams you need instead.' },
+      { title: 'Transfer times', description: 'How long a migration or backup copy takes with one stream versus at full link speed.' },
+    ],
+    howTo: [
+      { step: 'Pick a route or enter the distance (or your measured RTT)', detail: '' },
+      { step: 'Enter the link speed, TCP window and packet loss', detail: 'Use 64 KB to see the effect of no window scaling, or several MB for modern defaults.' },
+      { step: 'Read which limit applies and how many streams you need', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why is my file copy slow on a fast WAN link?', answer: 'A single TCP stream can only have one window of data in flight per round trip. Over long distances the window divided by the RTT is often far below the link speed, so use parallel streams or a larger window.' },
+      { question: 'What is the bandwidth-delay product?', answer: 'Link speed multiplied by round-trip time: the amount of data that must be in flight to keep the link full. 1 Gbps at 80 ms needs 10 MB in flight.' },
+      { question: 'How does packet loss affect throughput?', answer: 'TCP halves its sending rate on loss, so throughput falls roughly with the square root of the loss rate (the Mathis formula). Even 0.1% loss badly hurts long-distance transfers.' },
+    ],
+  },
+  'route-summarisation-calculator': {
+    component: 'route-summarisation-calculator',
+    features: [
+      { title: 'Exact summary', description: 'The smallest set of CIDR blocks that covers exactly your networks, with no extra address space.' },
+      { title: 'Single supernet', description: 'One covering network, with how many addresses outside your list it would attract.' },
+      { title: 'Clean-up checks', description: 'Fixes host bits, flags invalid lines and lists routes already covered by a larger one.' },
+      { title: 'Router-ready output', description: 'As CIDR, Cisco static routes, a prefix list or Linux ip route commands. Your ranges stay in this browser.' },
+    ],
+    howTo: [
+      { step: 'Paste your IPv4 networks, one per line', detail: '' },
+      { step: 'Check the exact summary and the single supernet', detail: '' },
+      { step: 'Choose an output format and copy the routes', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is route summarisation?', answer: 'Combining several contiguous networks into fewer, larger prefixes so routers carry fewer routes. Four /24s that start on a /22 boundary can be advertised as one /22.' },
+      { question: 'Why can’t 10.0.1.0/24 and 10.0.2.0/24 become a /23?', answer: 'A /23 must start on an even third octet. 10.0.1.0 isn’t aligned, so the only /23s nearby are 10.0.0.0/23 and 10.0.2.0/23, each of which includes space that isn’t yours.' },
+      { question: 'Is it safe to advertise the single supernet?', answer: 'Only if you own the extra addresses it covers and they aren’t used elsewhere. Otherwise traffic for them will be drawn towards you; use the exact summary instead.' },
+    ],
+  },
+  'dscp-qos-reference': {
+    component: 'dscp-qos-reference',
+    features: [
+      { title: 'Convert any marking', description: 'DSCP number or name, ToS byte, IP precedence and CoS in one place, with binary and hex.' },
+      { title: 'Every standard code point', description: 'CS, AF, EF, LE and VOICE-ADMIT with their RFC 4594 service classes and typical uses.' },
+      { title: 'Teams QoS', description: 'Microsoft’s recommended ports and markings for Teams audio, video and screen sharing.' },
+      { title: 'Marking commands', description: 'Examples for Windows QoS policies, Cisco IOS policy maps and Linux iptables or nftables, plus a tcpdump check.' },
+    ],
+    howTo: [
+      { step: 'Type a value such as 46, EF, AF41 or tos 184', detail: '' },
+      { step: 'Read the conversions and the class it belongs to', detail: '' },
+      { step: 'Copy the marking example for your platform', detail: '' },
+    ],
+    faqs: [
+      { question: 'What DSCP value should voice use?', answer: 'EF (46) for voice media, with call signalling on CS3 (24). Microsoft recommends EF for Teams audio, AF41 (34) for video and AF21 (18) for screen sharing.' },
+      { question: 'How do I convert DSCP to a ToS byte?', answer: 'Multiply by 4 (shift left two bits): DSCP 46 is ToS 184 (0xB8). The last two bits of the ToS byte are used for ECN.' },
+      { question: 'Does DSCP work over the internet?', answer: 'Usually not: most providers ignore or reset markings. QoS is effective on your LAN, Wi-Fi and private WAN where every device trusts and queues on the markings.' },
+    ],
+  },
+  'semver-range-tester': {
+    component: 'semver-range-tester',
+    features: [
+      { title: 'Every npm range form', description: 'Caret, tilde, x-ranges, hyphen ranges, comparators and || alternatives, following node-semver’s rules.' },
+      { title: 'Plain-English meaning', description: 'Each range expanded to its comparators and explained, such as “at least 1.2.3 and below 2.0.0”.' },
+      { title: 'Test a list of versions', description: 'See which versions match and which is the highest, with pre-releases handled the way npm does.' },
+      { title: 'Shareable', description: 'Copy a link to a range and version list for a code review or a dependency discussion.' },
+    ],
+    howTo: [
+      { step: 'Enter a range, or pick an example', detail: '' },
+      { step: 'Paste the versions you want to test', detail: '' },
+      { step: 'Tick “include pre-releases” to see how betas behave', detail: '' },
+    ],
+    faqs: [
+      { question: 'What does ^1.2.3 mean?', answer: 'Any version from 1.2.3 up to, but not including, 2.0.0. The caret allows changes that don’t change the left-most non-zero number.' },
+      { question: 'Why does ^0.2.3 not allow 0.3.0?', answer: 'For versions below 1.0.0, the minor number is treated as breaking, so ^0.2.3 means at least 0.2.3 and below 0.3.0.' },
+      { question: 'Why doesn’t ^1.2.3 match 1.5.0-beta?', answer: 'Pre-releases only match a range that names a pre-release on the same major.minor.patch, so ranges don’t pull in betas by accident. npm’s --include-prerelease flag changes this.' },
+    ],
+  },
+  'decision-matrix': {
+    component: 'decision-matrix',
+    features: [
+      { title: 'Weighted scoring', description: 'Weight your criteria, score each option from 0 to 5 and get a weighted percentage and ranking.' },
+      { title: 'Why it wins', description: 'Names the criteria that contribute most to the winner and flags near ties.' },
+      { title: 'Sensitivity check', description: 'Shows whether removing or doubling any single weight would change the winner, so you know how robust the decision is.' },
+      { title: 'Export', description: 'Markdown for an ADR, wiki or Confluence page, and CSV for Excel. The matrix is saved in this browser only.' },
+    ],
+    howTo: [
+      { step: 'Name the decision and list your criteria', detail: 'Set the weights before you score, so they reflect what matters.' },
+      { step: 'Add the options and score each one from 0 to 5', detail: '' },
+      { step: 'Check the ranking, the margin and the sensitivity table', detail: '' },
+      { step: 'Export the matrix to Markdown or CSV', detail: '' },
+    ],
+    faqs: [
+      { question: 'How is the weighted score calculated?', answer: 'Each score is multiplied by its criterion’s weight, the results are added up and divided by the maximum possible (the sum of the weights × 5), giving a percentage.' },
+      { question: 'What counts as a near tie?', answer: 'Less than 5 percentage points between first and second place. At that point the scores are within the margin of judgement, so decide on the criteria that matter most or gather more evidence.' },
+      { question: 'Is my data stored anywhere?', answer: 'Only in your browser’s local storage, so you can come back to it. Nothing is sent to our server, and Clear removes it.' },
+    ],
+  },
+  'tls-config-generator': {
+    component: 'tls-config-generator',
+    features: [
+      { title: 'Three compatibility levels', description: 'Modern (TLS 1.3 only), intermediate (TLS 1.2 and 1.3, recommended) and old, following Mozilla’s Server Side TLS guidelines.' },
+      { title: 'Six servers', description: 'Nginx, Apache, HAProxy, Caddy, Traefik and IIS, including the Schannel registry settings and cipher suite order for Windows.' },
+      { title: 'HSTS and stapling', description: 'Optional Strict-Transport-Security with preload, and OCSP stapling where your CA still supports it.' },
+      { title: 'Test commands', description: 'openssl, nmap and curl commands to confirm the protocols, ciphers and headers after you deploy.' },
+    ],
+    howTo: [
+      { step: 'Choose a compatibility level', detail: 'Intermediate suits almost every public website.' },
+      { step: 'Choose your server and enter the domain', detail: '' },
+      { step: 'Decide on HSTS and stapling', detail: '' },
+      { step: 'Copy the configuration, reload the server and run the tests', detail: '' },
+    ],
+    faqs: [
+      { question: 'Which TLS versions should I enable?', answer: 'TLS 1.2 and TLS 1.3 for most sites. TLS 1.0 and 1.1 are deprecated (RFC 8996) and fail PCI DSS; only keep them on a separate endpoint for clients that can’t be upgraded.' },
+      { question: 'Why are there no cipher suites in the modern profile?', answer: 'TLS 1.3 has a short fixed list of secure cipher suites, so there’s nothing to configure. The cipher list only applies to TLS 1.2 and older.' },
+      { question: 'Should I turn on HSTS preload?', answer: 'Only when every subdomain serves HTTPS and you’re sure it will stay that way. Removal from browsers’ preload lists can take months.' },
+    ],
+  },
 }
