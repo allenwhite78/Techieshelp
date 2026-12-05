@@ -470,6 +470,14 @@ export interface App {
         | 'link-budget-calculator'
         | 'ansible-snippet-generator'
         | 'load-balancer-health-check-planner'
+        | 'cicd-pipeline-generator'
+        | 'jq-playground'
+        | 'dockerfile-generator'
+        | 'entra-role-finder'
+        | 'graph-permission-finder'
+        | 'purview-label-planner'
+        | 'mailbox-type-chooser'
+        | 'windows11-readiness'
         | 'placeholder'
       )
     | null;

@@ -92,5 +92,13 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'link-budget-calculator': dynamic(() => import('./LinkBudget')),
   'ansible-snippet-generator': dynamic(() => import('./Ansible')),
   'load-balancer-health-check-planner': dynamic(() => import('./HealthCheck')),
+  'cicd-pipeline-generator': dynamic(() => import('./Cicd')),
+  'jq-playground': dynamic(() => import('./Jq')),
+  'dockerfile-generator': dynamic(() => import('./Dockerfile')),
+  'entra-role-finder': dynamic(() => import('./EntraRoles')),
+  'graph-permission-finder': dynamic(() => import('./GraphPerms')),
+  'purview-label-planner': dynamic(() => import('./Purview')),
+  'mailbox-type-chooser': dynamic(() => import('./MailboxChooser')),
+  'windows11-readiness': dynamic(() => import('./Win11')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

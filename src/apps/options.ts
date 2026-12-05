@@ -83,5 +83,13 @@ export const appComponentOptions = [
   { label: 'Fibre & Copper Link Budget Calculator', value: 'link-budget-calculator' },
   { label: 'Ansible Playbook Generator', value: 'ansible-snippet-generator' },
   { label: 'Load Balancer Health Check Planner', value: 'load-balancer-health-check-planner' },
+  { label: 'CI/CD Pipeline YAML Generator', value: 'cicd-pipeline-generator' },
+  { label: 'jq & JSONPath Playground', value: 'jq-playground' },
+  { label: 'Dockerfile Generator & Linter', value: 'dockerfile-generator' },
+  { label: 'Entra Admin Role Finder', value: 'entra-role-finder' },
+  { label: 'Microsoft Graph Permission Finder', value: 'graph-permission-finder' },
+  { label: 'Retention & Sensitivity Label Planner', value: 'purview-label-planner' },
+  { label: 'Shared Mailbox vs Group vs DL Chooser', value: 'mailbox-type-chooser' },
+  { label: 'Windows 11 & Autopilot Readiness Checker', value: 'windows11-readiness' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

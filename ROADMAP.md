@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 83 live · 0 in development · 41 planned.
+**124 tools in 8 categories.** 91 live · 0 in development · 33 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -146,16 +146,16 @@ _Another 39 everyday tools across every category, built in five batches._
 - ✅ Live **Fibre & Copper Link Budget Calculator** (Infrastructure & Capacity)
 - ✅ Live **Ansible Playbook Generator** (Infrastructure & Capacity)
 - ✅ Live **Load Balancer Health Check Planner** (Infrastructure & Capacity)
-- 📋 Planned **CI/CD Pipeline YAML Generator** (Data & Developer Utilities)
+- ✅ Live **CI/CD Pipeline YAML Generator** (Data & Developer Utilities)
 - ✅ Live **Data Size & Number Base Converter** (Data & Developer Utilities)
-- 📋 Planned **jq & JSONPath Playground** (Data & Developer Utilities)
+- ✅ Live **jq & JSONPath Playground** (Data & Developer Utilities)
 - ✅ Live **Semver Range Tester** (Data & Developer Utilities)
-- 📋 Planned **Dockerfile Generator & Linter** (Data & Developer Utilities)
-- 📋 Planned **Entra Admin Role Finder** (Microsoft 365 & Endpoint)
-- 📋 Planned **Microsoft Graph Permission Finder** (Microsoft 365 & Endpoint)
-- 📋 Planned **Retention & Sensitivity Label Planner** (Microsoft 365 & Endpoint)
-- 📋 Planned **Shared Mailbox vs Group vs DL Chooser** (Microsoft 365 & Endpoint)
-- 📋 Planned **Windows 11 & Autopilot Readiness Checker** (Microsoft 365 & Endpoint)
+- ✅ Live **Dockerfile Generator & Linter** (Data & Developer Utilities)
+- ✅ Live **Entra Admin Role Finder** (Microsoft 365 & Endpoint)
+- ✅ Live **Microsoft Graph Permission Finder** (Microsoft 365 & Endpoint)
+- ✅ Live **Retention & Sensitivity Label Planner** (Microsoft 365 & Endpoint)
+- ✅ Live **Shared Mailbox vs Group vs DL Chooser** (Microsoft 365 & Endpoint)
+- ✅ Live **Windows 11 & Autopilot Readiness Checker** (Microsoft 365 & Endpoint)
 - ✅ Live **Dev/Test Shutdown Savings Calculator** (Cloud & FinOps)
 - 📋 Planned **Azure Hybrid Benefit Calculator** (Cloud & FinOps)
 - 📋 Planned **Storage Lifecycle Tiering Savings** (Cloud & FinOps)
@@ -294,11 +294,11 @@ Fast, zero-tracking formatters, decoders and testers for everyday engineering.
 | **.gitignore & .editorconfig Generator** <br>`/apps/gitignore-generator` | Combines .gitignore rules for languages, frameworks, IDEs and operating systems, and builds a matching .editorconfig. | 5 | ✅ Live |  | automation |
 | **SQL Formatter & Explainer** <br>`/apps/sql-formatter` | Formats SQL for T-SQL, PostgreSQL and MySQL, and explains the query in plain English: tables, joins, filters and common performance pitfalls. | 5 | 📋 Planned |  | databases |
 | **HTTP Status Code & Header Reference** <br>`/apps/http-reference` | A searchable reference of HTTP status codes and headers, with common causes and which side to look at, and an explainer for pasted response headers. Includes IIS, Nginx and Cloudflare codes. | 5 | ✅ Live | Networking & DNS | http, troubleshooting, api |
-| **CI/CD Pipeline YAML Generator** <br>`/apps/cicd-pipeline-generator` | Generates GitHub Actions and Azure DevOps pipeline YAML for Node, .NET, Python, Go, Docker and Terraform, with caching, tests, environments and pinned actions. | 6 | 📋 Planned | Infrastructure & Capacity | automation |
+| **CI/CD Pipeline YAML Generator** <br>`/apps/cicd-pipeline-generator` | Generates GitHub Actions and Azure DevOps pipeline YAML for Node, .NET, Python, Go, Docker and Terraform, with caching, tests, environments and pinned actions. | 6 | ✅ Live | Infrastructure & Capacity | automation |
 | **Data Size & Number Base Converter** <br>`/apps/data-size-converter` | Converts between decimal and binary data sizes (KB/KiB to PB/PiB) and bits and bytes, and between decimal, hex, binary and octal, including IPv4 addresses to integers. | 6 | ✅ Live | Infrastructure & Capacity | storage, encoding |
-| **jq & JSONPath Playground** <br>`/apps/jq-playground` | Run jq-style filters and JSONPath queries against pasted JSON and see the result live, with a library of common queries for AWS CLI, Azure CLI and kubectl output. | 6 | 📋 Planned |  | json-yaml, api |
+| **jq & JSONPath Playground** <br>`/apps/jq-playground` | Run jq-style filters and JSONPath queries against pasted JSON and see the result live, with a library of common queries for AWS CLI, Azure CLI and kubectl output. | 6 | ✅ Live |  | json-yaml, api |
 | **Semver Range Tester** <br>`/apps/semver-range-tester` | Test npm-style version ranges (^, ~, x, hyphen and comparator sets) against a list of versions, see which match, and get a plain-English explanation of the range. | 6 | ✅ Live |  | automation |
-| **Dockerfile Generator & Linter** <br>`/apps/dockerfile-generator` | Generates multi-stage Dockerfiles for Node, Python, .NET, Go and Java with a non-root user and healthcheck, and lints a pasted Dockerfile against common best practices. | 6 | 📋 Planned | Infrastructure & Capacity | docker |
+| **Dockerfile Generator & Linter** <br>`/apps/dockerfile-generator` | Generates multi-stage Dockerfiles for Node, Python, .NET, Go and Java with a non-root user and healthcheck, and lints a pasted Dockerfile against common best practices. | 6 | ✅ Live | Infrastructure & Capacity | docker |
 
 ### ⊞ Microsoft 365 & Endpoint
 
@@ -316,11 +316,11 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 | **Intune Compliance Baseline Generator** <br>`/apps/intune-compliance-baseline` | Generates Intune compliance policies for Windows, macOS, iOS and Android from a few choices, as JSON and a Graph PowerShell script. | 5 | 📋 Planned | Security & Compliance | intune, compliance |
 | **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | 📋 Planned | Security & Compliance | microsoft-365, ai, governance |
 | **M365 Naming & Governance Policy Generator** <br>`/apps/m365-governance-generator` | Builds a governance policy for Teams, Microsoft 365 groups and SharePoint: naming conventions, who can create, guest access, expiry and retention, with the settings to apply them. | 5 | 📋 Planned |  | governance, teams, sharepoint |
-| **Entra Admin Role Finder** <br>`/apps/entra-role-finder` | Search for an admin task such as resetting passwords, managing Intune or reading audit logs and get the least-privileged Microsoft Entra and Microsoft 365 roles that can do it, instead of Global Administrator. | 6 | 📋 Planned | Security & Compliance | identity, microsoft-365 |
-| **Microsoft Graph Permission Finder** <br>`/apps/graph-permission-finder` | Look up common Microsoft Graph API calls and see the least-privileged delegated and application permissions, whether admin consent is needed, and the PowerShell cmdlet equivalent. | 6 | 📋 Planned | Data & Developer Utilities | microsoft-365, api, identity |
-| **Retention & Sensitivity Label Planner** <br>`/apps/purview-label-planner` | Plans a Microsoft Purview sensitivity label taxonomy and retention labels from your classification scheme and record types, with protection settings and the PowerShell to create them. | 6 | 📋 Planned | Security & Compliance | microsoft-365, compliance, governance |
-| **Shared Mailbox vs Group vs DL Chooser** <br>`/apps/mailbox-type-chooser` | Answer a few questions about how a team uses email, files and chat and get the right choice of shared mailbox, Microsoft 365 group, distribution list, mail-enabled security group or Team, with the reasons. | 6 | 📋 Planned |  | exchange, microsoft-365, teams |
-| **Windows 11 & Autopilot Readiness Checker** <br>`/apps/windows11-readiness` | Checks device specs against Windows 11 requirements (CPU, TPM 2.0, Secure Boot, RAM), paste a hardware inventory CSV to check a fleet, and work through an Autopilot readiness checklist. | 6 | 📋 Planned | Infrastructure & Capacity | windows, intune |
+| **Entra Admin Role Finder** <br>`/apps/entra-role-finder` | Search for an admin task such as resetting passwords, managing Intune or reading audit logs and get the least-privileged Microsoft Entra and Microsoft 365 roles that can do it, instead of Global Administrator. | 6 | ✅ Live | Security & Compliance | identity, microsoft-365 |
+| **Microsoft Graph Permission Finder** <br>`/apps/graph-permission-finder` | Look up common Microsoft Graph API calls and see the least-privileged delegated and application permissions, whether admin consent is needed, and the PowerShell cmdlet equivalent. | 6 | ✅ Live | Data & Developer Utilities | microsoft-365, api, identity |
+| **Retention & Sensitivity Label Planner** <br>`/apps/purview-label-planner` | Plans a Microsoft Purview sensitivity label taxonomy and retention labels from your classification scheme and record types, with protection settings and the PowerShell to create them. | 6 | ✅ Live | Security & Compliance | microsoft-365, compliance, governance |
+| **Shared Mailbox vs Group vs DL Chooser** <br>`/apps/mailbox-type-chooser` | Answer a few questions about how a team uses email, files and chat and get the right choice of shared mailbox, Microsoft 365 group, distribution list, mail-enabled security group or Team, with the reasons. | 6 | ✅ Live |  | exchange, microsoft-365, teams |
+| **Windows 11 & Autopilot Readiness Checker** <br>`/apps/windows11-readiness` | Checks device specs against Windows 11 requirements (CPU, TPM 2.0, Secure Boot, RAM), paste a hardware inventory CSV to check a fleet, and work through an Autopilot readiness checklist. | 6 | ✅ Live | Infrastructure & Capacity | windows, intune |
 
 ### ☁ Cloud & FinOps
 

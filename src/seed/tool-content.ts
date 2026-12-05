@@ -1670,4 +1670,158 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What should a health endpoint check?', answer: 'That the instance can serve requests, quickly and without authentication. Don’t fail it for a shared dependency, or every backend goes unhealthy at once.' },
     ],
   },
+  'cicd-pipeline-generator': {
+    component: 'cicd-pipeline-generator',
+    features: [
+      { title: 'GitHub Actions and Azure Pipelines', description: 'The same build, from one form, for either platform.' },
+      { title: 'Six stacks', description: 'Node.js, .NET, Python, Go, Docker images and Terraform, with install, lint, test and build steps.' },
+      { title: 'Secure defaults', description: 'Read-only token, pull requests never deploy, cancel superseded runs, and Dependabot to keep actions current.' },
+      { title: 'Staged deployments', description: 'Staging then production through environments, ready for approvals.' },
+    ],
+    howTo: [
+      { step: 'Choose GitHub Actions or Azure Pipelines and your stack', detail: '' },
+      { step: 'Set the version, branch and folder', detail: '' },
+      { step: 'Pick lint, tests, caching and deployment', detail: '' },
+      { step: 'Commit the YAML and replace the deploy placeholders', detail: '' },
+    ],
+    faqs: [
+      { question: 'Where does the workflow file go?', answer: 'GitHub Actions: .github/workflows/ci.yml. Azure Pipelines: azure-pipelines.yml in the repository root, then create a pipeline that points at it.' },
+      { question: 'How do I add an approval before production?', answer: 'In GitHub, add required reviewers to the production environment. In Azure DevOps, add an approval check to the production environment.' },
+      { question: 'Should I pin actions to a SHA?', answer: 'For the strongest supply-chain protection, yes: pin each action to a full commit SHA and let Dependabot raise updates. Major version tags like @v4 are convenient but can be moved.' },
+    ],
+  },
+  'jq-playground': {
+    component: 'jq-playground',
+    features: [
+      { title: 'Live jq', description: 'Paths, iteration, select, map, group_by, sort_by, unique, keys, to_entries, test, split, join, if/else and object construction.' },
+      { title: 'JSONPath too', description: 'Wildcards, slices, deep scan and filters such as $.value[?(@.location == \'ukwest\')].' },
+      { title: 'Cloud CLI examples', description: 'Common queries for az, aws and kubectl JSON output, ready to adapt.' },
+      { title: 'Command line', description: 'The matching jq command with -r and -c, and nothing leaves your browser.' },
+    ],
+    howTo: [
+      { step: 'Paste JSON or use the sample', detail: '' },
+      { step: 'Type a jq filter or JSONPath, or pick an example', detail: '' },
+      { step: 'Refine until the result is right, then copy the command', detail: '' },
+    ],
+    faqs: [
+      { question: 'How do I filter an array by a field in jq?', answer: 'Iterate and select: .items[] | select(.status == "Running"). Wrap it in [ ] to get an array back.' },
+      { question: 'What does -r do?', answer: 'Prints strings without quotes, which is what you want when feeding the output to another command.' },
+      { question: 'Is this the full jq language?', answer: 'It covers the parts people use most. Variables, reduce, paths(f) and string interpolation need the real jq.' },
+    ],
+  },
+  'dockerfile-generator': {
+    component: 'dockerfile-generator',
+    features: [
+      { title: 'Multi-stage Dockerfiles', description: 'Node.js, Python, .NET, Go, Java and static sites, with build tools left out of the final image.' },
+      { title: 'Secure by default', description: 'Non-root users, pinned versions, optional distroless or chiseled images and a .dockerignore that keeps secrets out.' },
+      { title: 'Fast rebuilds', description: 'Dependencies installed before source is copied, plus BuildKit cache mounts.' },
+      { title: 'Linter', description: 'Paste a Dockerfile to catch :latest, root users, secrets in ENV, ADD misuse, shell-form CMD and cache-busting layers.' },
+    ],
+    howTo: [
+      { step: 'Choose your stack, version and port', detail: '' },
+      { step: 'Copy the Dockerfile and .dockerignore', detail: '' },
+      { step: 'Or switch to “Check my Dockerfile” and paste yours', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why use a multi-stage build?', answer: 'Compilers, SDKs and build caches stay in the build stage. The final image only has what runs, so it’s smaller, faster to pull and has fewer vulnerabilities.' },
+      { question: 'Why shouldn’t containers run as root?', answer: 'If the app is compromised, root in the container makes escaping to the host and changing files much easier. Add a user and a USER line.' },
+      { question: 'Why use the JSON form of CMD?', answer: 'Shell form runs your app under /bin/sh, which doesn’t pass on SIGTERM, so containers are killed instead of shutting down cleanly.' },
+    ],
+  },
+  'entra-role-finder': {
+    component: 'entra-role-finder',
+    features: [
+      { title: 'Task first', description: 'Search for what the admin needs to do and get the least-privileged Entra or Microsoft 365 role.' },
+      { title: 'Alternatives and notes', description: 'Other roles that work, and where a workload’s own RBAC (Intune, Purview, Azure) is narrower.' },
+      { title: 'Privileged roles marked', description: 'Shows which roles Microsoft treats as privileged and what each one can do.' },
+      { title: 'PIM command', description: 'Graph PowerShell to make someone eligible for the role rather than permanently assigned.' },
+    ],
+    howTo: [
+      { step: 'Describe the task, such as “reset MFA” or “read sign-in logs”', detail: '' },
+      { step: 'Read the least-privileged role and alternatives', detail: '' },
+      { step: 'Click a role to see its scope and the PIM assignment command', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why not just use Global Administrator?', answer: 'Global Administrator can do everything, so a compromised account or a mistake affects the whole tenant. Microsoft recommends fewer than five Global Administrators.' },
+      { question: 'Which role can reset passwords?', answer: 'Password Administrator, Helpdesk Administrator or User Administrator for non-admins. Resetting an admin’s password needs Privileged Authentication Administrator.' },
+      { question: 'What is PIM?', answer: 'Privileged Identity Management (Entra ID P2) makes roles eligible rather than permanent: people activate them for a limited time, with MFA, justification and optional approval.' },
+    ],
+  },
+  'graph-permission-finder': {
+    component: 'graph-permission-finder',
+    features: [
+      { title: 'Least-privileged permissions', description: 'For about 50 common Graph calls across users, groups, mail, calendars, files, Teams, identity, devices and security.' },
+      { title: 'Delegated or application', description: 'Switch between signed-in-user and app-only permissions, with admin consent shown.' },
+      { title: 'PowerShell equivalents', description: 'The Microsoft Graph PowerShell cmdlet for each call, and a Connect-MgGraph line with exactly the scopes needed.' },
+      { title: 'Gotchas', description: 'Notes on Sites.Selected, RBAC for Applications, licences and calls apps can’t make.' },
+    ],
+    howTo: [
+      { step: 'Search for a task, endpoint or cmdlet', detail: '' },
+      { step: 'Choose delegated or application permissions', detail: '' },
+      { step: 'Request only the permissions listed, and copy the connect command', detail: '' },
+    ],
+    faqs: [
+      { question: 'What’s the difference between delegated and application permissions?', answer: 'Delegated permissions act as the signed-in user and can only do what they can. Application permissions let the app act as itself across the whole tenant, so they always need admin consent.' },
+      { question: 'How do I limit an app to some SharePoint sites?', answer: 'Grant Sites.Selected, then give the app access to specific sites. Without that step Sites.Selected grants nothing.' },
+      { question: 'How do I limit an app to some mailboxes?', answer: 'Use Exchange RBAC for Applications (or the older application access policies) to scope Mail and Calendar application permissions to a group of mailboxes.' },
+    ],
+  },
+  'purview-label-planner': {
+    component: 'purview-label-planner',
+    features: [
+      { title: 'Sensitivity labels', description: 'A taxonomy with sub-labels, tooltips, encryption, footers and watermarks, in priority order.' },
+      { title: 'Retention labels', description: 'Retention periods, start points, deletion or disposition review, and record labels.' },
+      { title: 'Checks', description: 'Warns about too many top-level labels, missing tooltips, encrypted Public labels, nesting and unclear encryption audiences.' },
+      { title: 'Plan and PowerShell', description: 'A Markdown plan for sign-off and Security & Compliance PowerShell to create and publish the labels.' },
+    ],
+    howTo: [
+      { step: 'Start from the sample taxonomy and adapt the labels', detail: '' },
+      { step: 'Add retention labels for your record types', detail: '' },
+      { step: 'Fix the warnings and export the plan for approval', detail: '' },
+      { step: 'Run the PowerShell against a pilot first', detail: '' },
+    ],
+    faqs: [
+      { question: 'How many sensitivity labels should we have?', answer: 'Microsoft recommends no more than five top-level labels, with sub-labels where needed. Fewer, clearer labels get used correctly.' },
+      { question: 'What’s the difference between sensitivity and retention labels?', answer: 'Sensitivity labels protect content (encryption, marking, DLP). Retention labels control how long it’s kept and what happens afterwards.' },
+      { question: 'What does a record label do?', answer: 'It stops content being edited or deleted until the retention period ends, so you can prove it hasn’t changed.' },
+    ],
+  },
+  'mailbox-type-chooser': {
+    component: 'mailbox-type-chooser',
+    features: [
+      { title: 'Nine quick questions', description: 'How the team uses email, calendars, files, chat and permissions, and who manages membership.' },
+      { title: 'All six options compared', description: 'Shared mailbox, Microsoft 365 group, distribution list, mail-enabled security group, dynamic distribution group and Team.' },
+      { title: 'Reasons, pros and cons', description: 'Why the recommendation fits, with cost and complexity for every option.' },
+      { title: 'Create command', description: 'Exchange Online or Teams PowerShell to create the recommended object.' },
+    ],
+    howTo: [
+      { step: 'Tick what the team needs', detail: '' },
+      { step: 'Read the recommendation and compare the alternatives', detail: '' },
+      { step: 'Copy the PowerShell to create it', detail: '' },
+    ],
+    faqs: [
+      { question: 'When should I use a shared mailbox?', answer: 'When a team works from one inbox and replies as the shared address, such as support@ or accounts@. Shared mailboxes under 50 GB don’t need a licence.' },
+      { question: 'Shared mailbox or Microsoft 365 group?', answer: 'A shared mailbox is best for handling inbound email together. A Microsoft 365 group adds files, a SharePoint site and Planner, and owners can manage membership.' },
+      { question: 'When is a distribution list enough?', answer: 'When the address only needs to reach everyone’s own inbox and nobody replies as the group.' },
+    ],
+  },
+  'windows11-readiness': {
+    component: 'windows11-readiness',
+    features: [
+      { title: 'One device or a whole fleet', description: 'Check a single PC, or paste a hardware inventory CSV to check hundreds at once.' },
+      { title: 'Every requirement', description: 'Supported Intel, AMD and Qualcomm processors, TPM 2.0, Secure Boot, UEFI, RAM and storage.' },
+      { title: 'Clear reasons', description: 'Ready, not supported or needs a check, with what fails and how to fix the fixable ones.' },
+      { title: 'Autopilot checklist', description: 'Licensing, enrolment, profiles, ESP and network prerequisites for Windows Autopilot.' },
+    ],
+    howTo: [
+      { step: 'Enter one device’s details, or run the PowerShell to collect them', detail: '' },
+      { step: 'For a fleet, paste a CSV export from Intune, ConfigMgr or your asset tool', detail: '' },
+      { step: 'Export the results and work through the Autopilot checklist', detail: '' },
+    ],
+    faqs: [
+      { question: 'What are the Windows 11 requirements?', answer: 'A supported 64-bit processor (roughly Intel 8th generation, AMD Ryzen 2000 (Zen+) and newer), TPM 2.0, UEFI with Secure Boot capability, 4 GB RAM and 64 GB storage.' },
+      { question: 'My PC has no TPM. Is it really unsupported?', answer: 'Often a firmware TPM (Intel PTT or AMD fTPM) is just switched off. Turn it on in the UEFI settings and check again with tpm.msc.' },
+      { question: 'What happens to PCs that can’t upgrade?', answer: 'Windows 10 reached end of support on 14 October 2025. Unsupported PCs need Extended Security Updates, replacing, or a move to Windows 365 or Azure Virtual Desktop.' },
+    ],
+  },
 }

@@ -1,0 +1,130 @@
+/**
+ * Admin tasks and the least-privileged Microsoft Entra / Microsoft 365 roles that can do them.
+ * Based on Microsoft's "Least privileged roles by task" guidance, last checked Dec 2026. Always confirm in the docs.
+ */
+
+export type Role = { name: string; privileged: boolean; scope: string }
+export type Task = { area: string; task: string; least: string; alternatives: string[]; note?: string }
+
+export const ROLES: Record<string, Role> = {
+  'Global Administrator': { name: 'Global Administrator', privileged: true, scope: 'Everything. Keep to 2–4 break-glass and emergency accounts.' },
+  'Global Reader': { name: 'Global Reader', privileged: false, scope: 'Read everything a Global Administrator can see, change nothing.' },
+  'Privileged Role Administrator': { name: 'Privileged Role Administrator', privileged: true, scope: 'Assign roles and manage PIM; grant consent to any permission.' },
+  'Privileged Authentication Administrator': { name: 'Privileged Authentication Administrator', privileged: true, scope: 'Reset passwords and MFA for any user, including admins.' },
+  'Authentication Administrator': { name: 'Authentication Administrator', privileged: true, scope: 'Reset MFA methods and passwords for non-admin users.' },
+  'Authentication Policy Administrator': { name: 'Authentication Policy Administrator', privileged: false, scope: 'Tenant authentication methods policy and MFA settings.' },
+  'Password Administrator': { name: 'Password Administrator', privileged: true, scope: 'Reset passwords for non-admins and other Password Administrators.' },
+  'Helpdesk Administrator': { name: 'Helpdesk Administrator', privileged: true, scope: 'Reset passwords and sign users out for non-admins and limited admins; manage service requests.' },
+  'User Administrator': { name: 'User Administrator', privileged: true, scope: 'Create and manage users and groups, reset passwords for limited admins.' },
+  'Groups Administrator': { name: 'Groups Administrator', privileged: false, scope: 'Create and manage groups and group settings (not role-assignable groups).' },
+  'License Administrator': { name: 'License Administrator', privileged: false, scope: 'Assign and remove licences on users and groups.' },
+  'Conditional Access Administrator': { name: 'Conditional Access Administrator', privileged: true, scope: 'Create and manage Conditional Access policies and named locations.' },
+  'Security Administrator': { name: 'Security Administrator', privileged: true, scope: 'Security settings across Entra, Defender and Purview; Identity Protection.' },
+  'Security Operator': { name: 'Security Operator', privileged: true, scope: 'Investigate and respond to alerts and incidents.' },
+  'Security Reader': { name: 'Security Reader', privileged: true, scope: 'Read security reports, settings and alerts.' },
+  'Reports Reader': { name: 'Reports Reader', privileged: false, scope: 'Read usage reports, sign-in and audit logs.' },
+  'Application Administrator': { name: 'Application Administrator', privileged: true, scope: 'All app registrations and enterprise apps, including Application Proxy.' },
+  'Cloud Application Administrator': { name: 'Cloud Application Administrator', privileged: true, scope: 'App registrations and enterprise apps, without Application Proxy.' },
+  'Application Developer': { name: 'Application Developer', privileged: true, scope: 'Create app registrations when users can’t.' },
+  'Exchange Administrator': { name: 'Exchange Administrator', privileged: false, scope: 'All of Exchange Online.' },
+  'Exchange Recipient Administrator': { name: 'Exchange Recipient Administrator', privileged: false, scope: 'Mailboxes, contacts, groups and mailbox permissions.' },
+  'SharePoint Administrator': { name: 'SharePoint Administrator', privileged: false, scope: 'SharePoint and OneDrive settings and sites.' },
+  'Teams Administrator': { name: 'Teams Administrator', privileged: false, scope: 'Teams settings, policies, teams and Microsoft 365 groups.' },
+  'Teams Communications Administrator': { name: 'Teams Communications Administrator', privileged: false, scope: 'Calling and meeting features, phone numbers and voice routing.' },
+  'Teams Communications Support Engineer': { name: 'Teams Communications Support Engineer', privileged: false, scope: 'Troubleshoot call quality with full call details.' },
+  'Teams Devices Administrator': { name: 'Teams Devices Administrator', privileged: false, scope: 'Teams Rooms, phones and displays.' },
+  'Intune Administrator': { name: 'Intune Administrator', privileged: true, scope: 'All of Intune, including Autopilot.' },
+  'Cloud Device Administrator': { name: 'Cloud Device Administrator', privileged: true, scope: 'Enable, disable and delete devices in Entra ID; read BitLocker keys.' },
+  'Compliance Administrator': { name: 'Compliance Administrator', privileged: false, scope: 'Purview compliance: DLP, retention, sensitivity labels, insider risk settings.' },
+  'Compliance Data Administrator': { name: 'Compliance Data Administrator', privileged: false, scope: 'Track data and apply compliance controls.' },
+  'Billing Administrator': { name: 'Billing Administrator', privileged: false, scope: 'Purchases, subscriptions, invoices and payment methods.' },
+  'Domain Name Administrator': { name: 'Domain Name Administrator', privileged: true, scope: 'Add, verify and remove custom domains.' },
+  'Guest Inviter': { name: 'Guest Inviter', privileged: false, scope: 'Invite guests when users can’t.' },
+  'Hybrid Identity Administrator': { name: 'Hybrid Identity Administrator', privileged: true, scope: 'Entra Connect, Cloud Sync, pass-through auth and federation.' },
+  'Service Support Administrator': { name: 'Service Support Administrator', privileged: false, scope: 'Open and track Microsoft support requests; read service health.' },
+  'Message Center Reader': { name: 'Message Center Reader', privileged: false, scope: 'Read Message Center posts.' },
+  'Attack Simulation Administrator': { name: 'Attack Simulation Administrator', privileged: false, scope: 'Create and manage phishing simulations and training.' },
+  'Power Platform Administrator': { name: 'Power Platform Administrator', privileged: false, scope: 'Power Apps, Power Automate, Dataverse environments and DLP.' },
+  'Fabric Administrator': { name: 'Fabric Administrator', privileged: false, scope: 'Microsoft Fabric and Power BI tenant settings.' },
+  'AI Administrator': { name: 'AI Administrator', privileged: false, scope: 'Microsoft 365 Copilot settings, agents and AI features.' },
+  'Printer Administrator': { name: 'Printer Administrator', privileged: false, scope: 'Universal Print printers and connectors.' },
+  'Lifecycle Workflows Administrator': { name: 'Lifecycle Workflows Administrator', privileged: false, scope: 'Joiner, mover and leaver workflows in Entra ID Governance.' },
+  'Knowledge Administrator': { name: 'Knowledge Administrator', privileged: false, scope: 'Knowledge and learning settings, topics.' },
+}
+
+export const TASKS: Task[] = [
+  { area: 'Users', task: 'Reset a user’s password (non-admin)', least: 'Password Administrator', alternatives: ['Helpdesk Administrator', 'User Administrator'] },
+  { area: 'Users', task: 'Reset an admin’s password', least: 'Privileged Authentication Administrator', alternatives: [], note: 'User and Helpdesk Administrators can only reset limited admins.' },
+  { area: 'Users', task: 'Create, edit and delete users', least: 'User Administrator', alternatives: [] },
+  { area: 'Users', task: 'Restore a deleted user', least: 'User Administrator', alternatives: [] },
+  { area: 'Users', task: 'Sign a user out of all sessions', least: 'Helpdesk Administrator', alternatives: ['User Administrator'] },
+  { area: 'Users', task: 'Invite guest users', least: 'Guest Inviter', alternatives: ['User Administrator'], note: 'Members can invite guests by default unless external collaboration settings restrict it.' },
+  { area: 'Groups', task: 'Create and manage security and Microsoft 365 groups', least: 'Groups Administrator', alternatives: ['User Administrator'] },
+  { area: 'Groups', task: 'Manage role-assignable groups', least: 'Privileged Role Administrator', alternatives: [] },
+  { area: 'Licences', task: 'Assign or remove licences', least: 'License Administrator', alternatives: ['User Administrator'] },
+  { area: 'Licences', task: 'Buy licences and manage subscriptions', least: 'Billing Administrator', alternatives: [] },
+  { area: 'Authentication', task: 'Reset or require re-registration of MFA (non-admin)', least: 'Authentication Administrator', alternatives: ['Privileged Authentication Administrator'] },
+  { area: 'Authentication', task: 'Reset MFA for an admin', least: 'Privileged Authentication Administrator', alternatives: [] },
+  { area: 'Authentication', task: 'Configure the authentication methods policy (passkeys, Authenticator, SMS)', least: 'Authentication Policy Administrator', alternatives: [] },
+  { area: 'Authentication', task: 'Create a Temporary Access Pass for a user', least: 'Authentication Administrator', alternatives: ['Privileged Authentication Administrator'] },
+  { area: 'Conditional Access', task: 'Create and edit Conditional Access policies', least: 'Conditional Access Administrator', alternatives: ['Security Administrator'] },
+  { area: 'Conditional Access', task: 'Read Conditional Access policies', least: 'Security Reader', alternatives: ['Global Reader'] },
+  { area: 'Logs and reports', task: 'Read sign-in and audit logs', least: 'Reports Reader', alternatives: ['Security Reader', 'Global Reader'] },
+  { area: 'Logs and reports', task: 'Read Microsoft 365 usage reports', least: 'Reports Reader', alternatives: ['Global Reader'] },
+  { area: 'Logs and reports', task: 'Search the unified audit log', least: 'Compliance Administrator', alternatives: [], note: 'In Purview, the Audit Logs or View-Only Audit Logs role (Audit Reader role group) is narrower.' },
+  { area: 'Logs and reports', task: 'Read everything for an audit, change nothing', least: 'Global Reader', alternatives: [] },
+  { area: 'Applications', task: 'Register a new application', least: 'Application Developer', alternatives: ['Cloud Application Administrator'], note: 'Only needed if “Users can register applications” is off.' },
+  { area: 'Applications', task: 'Manage enterprise apps, SSO and app secrets', least: 'Cloud Application Administrator', alternatives: ['Application Administrator'] },
+  { area: 'Applications', task: 'Configure Application Proxy', least: 'Application Administrator', alternatives: [] },
+  { area: 'Applications', task: 'Grant admin consent for delegated permissions', least: 'Cloud Application Administrator', alternatives: ['Application Administrator'], note: 'Microsoft Graph application permissions need Privileged Role Administrator.' },
+  { area: 'Applications', task: 'Grant consent to Microsoft Graph application permissions', least: 'Privileged Role Administrator', alternatives: ['Global Administrator'] },
+  { area: 'Roles', task: 'Assign admin roles or configure PIM', least: 'Privileged Role Administrator', alternatives: [] },
+  { area: 'Devices', task: 'Read a BitLocker recovery key', least: 'Cloud Device Administrator', alternatives: ['Intune Administrator'], note: 'Intune RBAC roles such as Help Desk Operator can also be scoped to see keys.' },
+  { area: 'Devices', task: 'Enable, disable or delete a device in Entra ID', least: 'Cloud Device Administrator', alternatives: ['Intune Administrator'] },
+  { area: 'Devices', task: 'Manage Intune policies, apps and devices', least: 'Intune Administrator', alternatives: [], note: 'Prefer Intune RBAC roles (Policy and Profile Manager, Help Desk Operator, Read Only Operator) scoped to groups.' },
+  { area: 'Devices', task: 'Register Autopilot devices and profiles', least: 'Intune Administrator', alternatives: [], note: 'Or a custom Intune role with Enrollment programs permissions.' },
+  { area: 'Exchange', task: 'Create mailboxes and manage mailbox permissions', least: 'Exchange Recipient Administrator', alternatives: ['Exchange Administrator'] },
+  { area: 'Exchange', task: 'Manage mail flow rules and connectors', least: 'Exchange Administrator', alternatives: [] },
+  { area: 'Exchange', task: 'Release quarantined email', least: 'Security Operator', alternatives: ['Security Administrator'] },
+  { area: 'SharePoint', task: 'Manage SharePoint and OneDrive settings and sites', least: 'SharePoint Administrator', alternatives: [] },
+  { area: 'Teams', task: 'Manage Teams policies and settings', least: 'Teams Administrator', alternatives: [] },
+  { area: 'Teams', task: 'Assign phone numbers and manage voice routing', least: 'Teams Communications Administrator', alternatives: ['Teams Administrator'] },
+  { area: 'Teams', task: 'Troubleshoot call quality', least: 'Teams Communications Support Engineer', alternatives: ['Teams Communications Administrator'] },
+  { area: 'Teams', task: 'Manage Teams Rooms and phones', least: 'Teams Devices Administrator', alternatives: ['Teams Administrator'] },
+  { area: 'Security', task: 'Investigate and respond to Defender incidents', least: 'Security Operator', alternatives: ['Security Administrator'] },
+  { area: 'Security', task: 'Configure Defender and Identity Protection policies', least: 'Security Administrator', alternatives: [] },
+  { area: 'Security', task: 'Run phishing simulations and training', least: 'Attack Simulation Administrator', alternatives: ['Security Administrator'] },
+  { area: 'Compliance', task: 'Create DLP, retention and sensitivity label policies', least: 'Compliance Administrator', alternatives: ['Compliance Data Administrator'] },
+  { area: 'Compliance', task: 'Run eDiscovery searches', least: 'Compliance Administrator', alternatives: [], note: 'Better: the eDiscovery Manager role group in Purview, which isn’t an Entra role.' },
+  { area: 'Tenant', task: 'Add and verify a custom domain', least: 'Domain Name Administrator', alternatives: [] },
+  { area: 'Tenant', task: 'Manage Entra Connect or Cloud Sync', least: 'Hybrid Identity Administrator', alternatives: [] },
+  { area: 'Tenant', task: 'Open a Microsoft support ticket and read service health', least: 'Service Support Administrator', alternatives: ['Helpdesk Administrator'] },
+  { area: 'Tenant', task: 'Read Message Center posts', least: 'Message Center Reader', alternatives: ['Global Reader'] },
+  { area: 'Tenant', task: 'Manage Microsoft 365 Copilot and agent settings', least: 'AI Administrator', alternatives: [] },
+  { area: 'Tenant', task: 'Manage Power Platform environments and DLP', least: 'Power Platform Administrator', alternatives: [] },
+  { area: 'Tenant', task: 'Manage Power BI / Fabric tenant settings', least: 'Fabric Administrator', alternatives: [] },
+  { area: 'Tenant', task: 'Manage Universal Print printers', least: 'Printer Administrator', alternatives: [] },
+  { area: 'Governance', task: 'Build joiner, mover and leaver workflows', least: 'Lifecycle Workflows Administrator', alternatives: [] },
+  { area: 'Azure', task: 'Manage Azure subscriptions and resources', least: '(Azure RBAC, not an Entra role)', alternatives: [], note: 'Azure uses its own roles: Reader, Contributor, Owner, User Access Administrator, scoped to a subscription or resource group.' },
+]
+
+export function search(q: string, area: string): Task[] {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean)
+  return TASKS.filter((t) => (area === 'all' || t.area === area) && words.every((w) => `${t.area} ${t.task} ${t.least} ${t.alternatives.join(' ')} ${t.note ?? ''}`.toLowerCase().includes(w)))
+}
+
+export const AREAS = [...new Set(TASKS.map((t) => t.area))]
+
+export function pimCommand(role: string, upn: string): string {
+  return [
+    'Connect-MgGraph -Scopes "RoleManagement.ReadWrite.Directory"',
+    `$role = Get-MgRoleManagementDirectoryRoleDefinition -Filter "displayName eq '${role.replace(/'/g, "''")}'"`,
+    `$user = Get-MgUser -UserId "${upn}"`,
+    '# Eligible (just-in-time via PIM) rather than permanent:',
+    'New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest -BodyParameter @{',
+    '  Action = "adminAssign"; Justification = "Least-privileged role for the task"',
+    '  RoleDefinitionId = $role.Id; PrincipalId = $user.Id; DirectoryScopeId = "/"',
+    '  ScheduleInfo = @{ StartDateTime = (Get-Date); Expiration = @{ Type = "afterDuration"; Duration = "P180D" } }',
+    '}',
+  ].join('\n')
+}
