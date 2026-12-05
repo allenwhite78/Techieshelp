@@ -67,5 +67,13 @@ export const appComponentOptions = [
   { label: 'Semver Range Tester', value: 'semver-range-tester' },
   { label: 'Weighted Decision Matrix', value: 'decision-matrix' },
   { label: 'TLS Configuration Generator', value: 'tls-config-generator' },
+  { label: 'Secrets Scanner', value: 'secrets-scanner' },
+  { label: 'Packet Capture Filter Builder', value: 'packet-capture-filter-builder' },
+  { label: 'IPsec VPN Tunnel Config Builder', value: 'vpn-tunnel-builder' },
+  { label: 'Reverse Proxy Config Generator', value: 'reverse-proxy-generator' },
+  { label: 'sudoers Builder', value: 'sudoers-builder' },
+  { label: 'SSH Config & Key Builder', value: 'ssh-config-builder' },
+  { label: 'fstab & Mount Builder', value: 'fstab-mount-builder' },
+  { label: 'PowerShell ↔ Bash Translator', value: 'powershell-bash-translator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

@@ -1356,4 +1356,161 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Should I turn on HSTS preload?', answer: 'Only when every subdomain serves HTTPS and you’re sure it will stay that way. Removal from browsers’ preload lists can take months.' },
     ],
   },
+  'secrets-scanner': {
+    component: 'secrets-scanner',
+    features: [
+      { title: 'Known secret formats', description: 'AWS, Azure storage and Entra client secrets, GitHub, GitLab, Slack, Google, Stripe, SendGrid, npm and AI provider keys, private keys and JWTs.' },
+      { title: 'Passwords in config', description: 'Finds passwords in connection strings and URLs, and secrets assigned to variables, while ignoring placeholders such as ${VAR} or changeme.' },
+      { title: 'Redacted copy', description: 'A copy with every finding replaced by a labelled marker, safe to paste into a ticket or send to a vendor.' },
+      { title: 'Never leaves your browser', description: 'Scanning happens on this page. Nothing is uploaded, stored or put in the URL.' },
+    ],
+    howTo: [
+      { step: 'Paste code, config, a diff or a log, or open a file', detail: '' },
+      { step: 'Review the findings, highest severity first', detail: '' },
+      { step: 'Rotate anything real, then copy the redacted version if you need to share it', detail: '' },
+    ],
+    faqs: [
+      { question: 'I found a secret in a Git repository. Is deleting it enough?', answer: 'No. It stays in the history and in any clones or forks. Revoke or rotate it first, then remove it from history with git filter-repo or BFG if needed.' },
+      { question: 'Does this catch every secret?', answer: 'No scanner can. It finds known key formats and obvious assignments. Use it alongside a pre-commit hook such as gitleaks and push protection in GitHub or GitLab.' },
+      { question: 'Is it safe to paste real secrets here?', answer: 'The scan runs entirely in your browser and nothing is sent or stored. Even so, treat any secret you’ve had to search for as exposed and rotate it.' },
+    ],
+  },
+  'packet-capture-filter-builder': {
+    component: 'packet-capture-filter-builder',
+    features: [
+      { title: 'One set of choices, five outputs', description: 'tcpdump, Wireshark capture filters, Wireshark display filters, tshark and Windows pktmon from the same hosts, ports and protocol.' },
+      { title: 'Direction and flags', description: 'Source or destination hosts and ports, port ranges, SYN-only for connection attempts and RST-only for refused connections.' },
+      { title: 'Plain-English summary', description: 'Explains what the filter will and won’t capture before you run it.' },
+      { title: 'Kept private', description: 'Host names and addresses stay in this browser rather than a share link.' },
+    ],
+    howTo: [
+      { step: 'Pick a protocol and enter hosts, ports or a network', detail: '' },
+      { step: 'Choose directions and any TCP flags', detail: '' },
+      { step: 'Copy the command for your platform and reproduce the problem', detail: '' },
+    ],
+    faqs: [
+      { question: 'What’s the difference between a capture filter and a display filter?', answer: 'A capture filter (BPF, as used by tcpdump) decides what gets recorded. A display filter in Wireshark only hides packets that were already captured, and uses different syntax such as ip.addr == 192.0.2.1.' },
+      { question: 'How do I capture on Windows without installing Wireshark?', answer: 'Use pktmon, built into Windows 10 2004 and later and Windows Server 2022. Capture, stop, then convert the .etl file to pcapng with pktmon etl2pcap and open it in Wireshark anywhere.' },
+      { question: 'Why exclude port 22?', answer: 'If you’re connected over SSH, your own session generates packets that get captured and printed, which generates more packets. Excluding port 22 stops the capture flooding.' },
+    ],
+  },
+  'vpn-tunnel-builder': {
+    component: 'vpn-tunnel-builder',
+    features: [
+      { title: 'Both ends from one form', description: 'Azure VPN Gateway, AWS Site-to-Site VPN, FortiGate, Palo Alto, Cisco IOS-XE, strongSwan and pfSense, with matching phase 1 and phase 2 settings.' },
+      { title: 'Mismatch checks', description: 'Catches settings one end doesn’t support, such as DH groups, fixed lifetimes, PFS rules and overlapping networks, before you configure anything.' },
+      { title: 'Security guidance', description: 'Warns about IKEv1, SHA-1, DH group 14 and missing PFS, and recommends stronger options.' },
+      { title: 'Pre-shared key generator', description: 'Creates a strong random key in your browser. Your IPs and networks stay on this device.' },
+    ],
+    howTo: [
+      { step: 'Choose the platform at each end and enter public IPs and networks', detail: '' },
+      { step: 'Pick the phase 1 and phase 2 settings', detail: 'IKEv2, AES-256-GCM and DH group 20 work almost everywhere.' },
+      { step: 'Fix any red checks, then copy each end’s configuration', detail: '' },
+      { step: 'Send the agreed settings to the other team and the key separately', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why won’t my site-to-site VPN come up?', answer: 'Usually a mismatch: encryption, integrity, DH group, lifetime, PFS or the traffic selectors (networks) must agree exactly on both ends. Check phase 1 first, then phase 2.' },
+      { question: 'What settings should I use?', answer: 'IKEv2 with AES-256-GCM, SHA-384 (PRF), DH group 20 or 19, and PFS with the same group. Lifetimes of 28,800 seconds for phase 1 and 3,600 for phase 2 suit most platforms.' },
+      { question: 'Can the networks at each end overlap?', answer: 'No. Routing can’t tell which side an address belongs to. Re-address one side or use NAT on the tunnel.' },
+    ],
+  },
+  'reverse-proxy-generator': {
+    component: 'reverse-proxy-generator',
+    features: [
+      { title: 'Six proxies', description: 'Nginx, Apache, Caddy, Traefik labels for Docker Compose, HAProxy and IIS with URL Rewrite and ARR.' },
+      { title: 'The settings people forget', description: 'Forwarded headers, WebSocket upgrades, upload limits, timeouts and HTTP to HTTPS redirects.' },
+      { title: 'Security built in', description: 'Optional security headers, HSTS and an IP allow list for admin tools.' },
+      { title: 'Install and test commands', description: 'Enable the site, get a certificate, check the syntax and reload.' },
+    ],
+    howTo: [
+      { step: 'Choose your proxy', detail: '' },
+      { step: 'Enter the public domain and the backend address', detail: '' },
+      { step: 'Set the path, upload limit, timeout and options', detail: '' },
+      { step: 'Copy the config and run the install commands', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why does my app think every request comes from 127.0.0.1?', answer: 'The proxy makes the connection. Pass X-Forwarded-For and X-Forwarded-Proto, and configure the app to trust them from the proxy’s address only.' },
+      { question: 'Why do uploads fail with 413 Request Entity Too Large?', answer: 'Nginx limits request bodies to 1 MB by default. Raise client_max_body_size (or the equivalent setting in other proxies).' },
+      { question: 'Why do WebSockets disconnect behind the proxy?', answer: 'The proxy must pass the Upgrade and Connection headers and use HTTP/1.1, and its read timeout must be longer than the gap between messages.' },
+    ],
+  },
+  'sudoers-builder': {
+    component: 'sudoers-builder',
+    features: [
+      { title: 'Least-privilege rules', description: 'Who, which commands, as which user and on which hosts, with or without a password, written in correct sudoers syntax.' },
+      { title: 'Privilege escalation checks', description: 'Warns about editors, pagers, interpreters and tools that can open a root shell, wildcards, relative paths and scripts in writable folders.' },
+      { title: 'Plain-English explanations', description: 'Each rule is explained in a comment and on screen.' },
+      { title: 'Safe install', description: 'Commands to install the file with the right permissions and check it with visudo before you log out.' },
+    ],
+    howTo: [
+      { step: 'Name the file and add a rule for each user or group', detail: '' },
+      { step: 'List the exact commands with full paths', detail: '' },
+      { step: 'Fix errors and review the warnings', detail: '' },
+      { step: 'Install with the commands shown and test with sudo -l', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why is allowing vim or less through sudo dangerous?', answer: 'Both can run shell commands (:!bash in vim, !bash in less), and the shell runs as root. The same applies to many tools, including find, awk, python, tar and docker.' },
+      { question: 'Why is my file in /etc/sudoers.d ignored?', answer: 'sudo skips files whose names contain a dot or end in ~, and the file must be owned by root with mode 0440.' },
+      { question: 'Should I use NOPASSWD?', answer: 'For automation that needs it, yes, but only with a short list of fixed commands. For people, asking for their password limits the damage if their session is hijacked.' },
+    ],
+  },
+  'ssh-config-builder': {
+    component: 'ssh-config-builder',
+    features: [
+      { title: 'Readable ~/.ssh/config', description: 'Aliases, users, ports, keys, ProxyJump through bastions and local port forwards, with sensible defaults in the right order.' },
+      { title: 'Modern keys', description: 'The ssh-keygen command for Ed25519, Ed25519 on a FIDO2 security key, ECDSA or RSA, and how to install it.' },
+      { title: 'Restricted authorized_keys', description: 'Limit a key by source address, force a command, allow only specific forwarding and set an expiry date.' },
+      { title: 'Private by design', description: 'Your hosts and users stay in this browser.' },
+    ],
+    howTo: [
+      { step: 'Add your hosts and any jump hosts', detail: '' },
+      { step: 'Copy the config into ~/.ssh/config', detail: '' },
+      { step: 'Create a key if you need one', detail: '' },
+      { step: 'Build a restricted authorized_keys line for automation keys', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is ProxyJump?', answer: 'It connects through a bastion host to reach servers that aren’t directly reachable, without copying your private key to the bastion. ssh web1 then works in one step.' },
+      { question: 'Why do I get “Too many authentication failures”?', answer: 'Your agent offers every key it holds and the server gives up. IdentitiesOnly yes makes SSH offer only the key named for that host.' },
+      { question: 'Which key type should I use?', answer: 'Ed25519 for almost everything. Use an Ed25519 security key (ed25519-sk) for extra protection, and RSA 4096 only for old systems that don’t support Ed25519.' },
+    ],
+  },
+  'fstab-mount-builder': {
+    component: 'fstab-mount-builder',
+    features: [
+      { title: 'Four mount types', description: 'Local disks by UUID, NFS, SMB/CIFS shares from Windows servers and NAS devices, and Azure Files.' },
+      { title: 'Boot-safe options', description: 'nofail, _netdev and systemd automount so a missing share doesn’t stop the server booting.' },
+      { title: 'Credentials kept out of fstab', description: 'Creates a root-only credentials file for SMB rather than putting the password in /etc/fstab.' },
+      { title: 'Set-up and test commands', description: 'Packages, folders, the fstab entry and findmnt --verify, plus a one-off mount command.' },
+    ],
+    howTo: [
+      { step: 'Choose what you’re mounting', detail: '' },
+      { step: 'Enter the source and mount point', detail: '' },
+      { step: 'Choose the options and copy the fstab line', detail: '' },
+      { step: 'Run the set-up commands and verify before rebooting', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why use a UUID instead of /dev/sdb1?', answer: 'Device names can change between boots when disks are added or detected in a different order. The filesystem UUID never changes.' },
+      { question: 'What does nofail do?', answer: 'If the device or share isn’t available at boot, the system carries on instead of dropping into emergency mode. Use it for everything except the root filesystem.' },
+      { question: 'How do I mount a Windows share without the password in fstab?', answer: 'Put the username and password in a credentials file owned by root with mode 600, and reference it with credentials= in the fstab options.' },
+    ],
+  },
+  'powershell-bash-translator': {
+    component: 'powershell-bash-translator',
+    features: [
+      { title: 'Side-by-side commands', description: 'Over 80 everyday tasks with the PowerShell and Bash way to do each one.' },
+      { title: 'Grouped by job', description: 'Files, text, processes, services, networking, system and scripting.' },
+      { title: 'Search both ways', description: 'Search by task, cmdlet or Linux command, such as Get-Content, grep or “listening ports”.' },
+      { title: 'Notes on the differences', description: 'Where behaviour differs, such as default case sensitivity, file encodings and objects versus text.' },
+    ],
+    howTo: [
+      { step: 'Search for a task or a command you know', detail: '' },
+      { step: 'Filter by category if needed', detail: '' },
+      { step: 'Read the equivalent on the other side and any notes', detail: '' },
+    ],
+    faqs: [
+      { question: 'What is the PowerShell equivalent of grep?', answer: 'Select-String. For example, Select-String -Path *.log -Pattern error. It’s case-insensitive by default, unlike grep.' },
+      { question: 'What is the PowerShell equivalent of tail -f?', answer: 'Get-Content app.log -Wait -Tail 50.' },
+      { question: 'Can I use Bash on Windows or PowerShell on Linux?', answer: 'Yes. WSL runs Linux and Bash on Windows, and PowerShell 7 runs natively on Linux and macOS.' },
+    ],
+  },
 }

@@ -454,6 +454,14 @@ export interface App {
         | 'semver-range-tester'
         | 'decision-matrix'
         | 'tls-config-generator'
+        | 'secrets-scanner'
+        | 'packet-capture-filter-builder'
+        | 'vpn-tunnel-builder'
+        | 'reverse-proxy-generator'
+        | 'sudoers-builder'
+        | 'ssh-config-builder'
+        | 'fstab-mount-builder'
+        | 'powershell-bash-translator'
         | 'placeholder'
       )
     | null;

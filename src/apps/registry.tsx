@@ -76,5 +76,13 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'semver-range-tester': dynamic(() => import('./Semver')),
   'decision-matrix': dynamic(() => import('./DecisionMatrix')),
   'tls-config-generator': dynamic(() => import('./TlsConfig')),
+  'secrets-scanner': dynamic(() => import('./SecretsScanner')),
+  'packet-capture-filter-builder': dynamic(() => import('./PacketFilter')),
+  'vpn-tunnel-builder': dynamic(() => import('./VpnTunnel')),
+  'reverse-proxy-generator': dynamic(() => import('./ReverseProxy')),
+  'sudoers-builder': dynamic(() => import('./Sudoers')),
+  'ssh-config-builder': dynamic(() => import('./SshConfig')),
+  'fstab-mount-builder': dynamic(() => import('./Fstab')),
+  'powershell-bash-translator': dynamic(() => import('./PsBash')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

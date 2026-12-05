@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 67 live · 0 in development · 57 planned.
+**124 tools in 8 categories.** 75 live · 0 in development · 49 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -127,21 +127,21 @@ _Another 39 everyday tools across every category, built in five batches._
 - 📋 Planned **Tech Debt Register & Prioritiser** (Architecture & Design)
 - 📋 Planned **Architecture Principles Generator** (Architecture & Design)
 - 📋 Planned **Solution Design (HLD) Generator** (Architecture & Design)
-- 📋 Planned **Secrets Scanner** (Security & Compliance)
+- ✅ Live **Secrets Scanner** (Security & Compliance)
 - ✅ Live **TLS Configuration Generator** (Security & Compliance)
 - 📋 Planned **Vendor Security Questionnaire Builder** (Security & Compliance)
 - 📋 Planned **DPIA Screening Wizard** (Security & Compliance)
 - 📋 Planned **Joiner, Mover & Leaver Checklist** (Security & Compliance)
-- 📋 Planned **IPsec VPN Tunnel Config Builder** (Networking & DNS)
-- 📋 Planned **Packet Capture Filter Builder** (Networking & DNS)
+- ✅ Live **IPsec VPN Tunnel Config Builder** (Networking & DNS)
+- ✅ Live **Packet Capture Filter Builder** (Networking & DNS)
 - ✅ Live **Latency & TCP Throughput Calculator** (Networking & DNS)
 - ✅ Live **Route Summarisation Calculator** (Networking & DNS)
 - ✅ Live **QoS & DSCP Reference** (Networking & DNS)
-- 📋 Planned **Reverse Proxy Config Generator** (Sysadmin & Command Builders)
-- 📋 Planned **sudoers Builder** (Sysadmin & Command Builders)
-- 📋 Planned **SSH Config & Key Builder** (Sysadmin & Command Builders)
-- 📋 Planned **PowerShell ↔ Bash Translator** (Sysadmin & Command Builders)
-- 📋 Planned **fstab & Mount Builder** (Sysadmin & Command Builders)
+- ✅ Live **Reverse Proxy Config Generator** (Sysadmin & Command Builders)
+- ✅ Live **sudoers Builder** (Sysadmin & Command Builders)
+- ✅ Live **SSH Config & Key Builder** (Sysadmin & Command Builders)
+- ✅ Live **PowerShell ↔ Bash Translator** (Sysadmin & Command Builders)
+- ✅ Live **fstab & Mount Builder** (Sysadmin & Command Builders)
 - 📋 Planned **Rack Elevation Planner** (Infrastructure & Capacity)
 - 📋 Planned **Fibre & Copper Link Budget Calculator** (Infrastructure & Capacity)
 - 📋 Planned **Ansible Playbook Generator** (Infrastructure & Capacity)
@@ -206,7 +206,7 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **IT Security Policy Generator** <br>`/apps/security-policy-generator` | Generates editable IT policies (acceptable use, passwords and MFA, BYOD, remote working, data handling) tailored to your organisation and aligned to Cyber Essentials and ISO 27001. | 5 | 📋 Planned |  | compliance, governance |
 | **Password Policy Checker (NIST & NCSC)** <br>`/apps/password-policy-checker` | Enter your current password rules and see how they compare with NIST SP 800-63B and NCSC guidance, with what to change and the Entra ID or AD settings to do it. | 5 | 📋 Planned |  | identity, compliance |
 | **IOC Extractor & URL Defanger** <br>`/apps/ioc-extractor` | Extracts indicators of compromise (IPs, domains, URLs, emails, hashes, CVEs and ATT&CK techniques) from logs, emails or reports, defangs or refangs them for safe sharing, and exports to CSV or JSON. | 5 | ✅ Live | Data & Developer Utilities | incident-response, email-security |
-| **Secrets Scanner** <br>`/apps/secrets-scanner` | Paste code, config or logs and find AWS keys, Azure connection strings, GitHub and Slack tokens, private keys and passwords, with a redacted copy to share. Runs entirely in your browser. | 6 | 📋 Planned | Data & Developer Utilities | troubleshooting, compliance |
+| **Secrets Scanner** <br>`/apps/secrets-scanner` | Paste code, config or logs and find AWS keys, Azure connection strings, GitHub and Slack tokens, private keys and passwords, with a redacted copy to share. Runs entirely in your browser. | 6 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
 | **TLS Configuration Generator** <br>`/apps/tls-config-generator` | Generates TLS protocol and cipher suite settings for Nginx, Apache, Caddy, HAProxy and IIS at modern, intermediate or legacy compatibility levels, with HSTS and OCSP stapling. | 6 | ✅ Live | Networking & DNS | certificates, http |
 | **Vendor Security Questionnaire Builder** <br>`/apps/vendor-security-questionnaire` | Answer a few questions about a supplier (data, access, criticality) and get a security questionnaire sized to its risk tier, mapped to ISO 27001 and Cyber Essentials, ready to send. | 6 | 📋 Planned |  | compliance, governance |
 | **DPIA Screening Wizard** <br>`/apps/dpia-screening` | Answers the UK GDPR screening questions for a project and tells you whether a full DPIA is required, likely or not needed, with the reasons and a record you can keep. | 6 | 📋 Planned |  | compliance, governance |
@@ -228,8 +228,8 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 | **MTU & MSS Calculator** <br>`/apps/mtu-mss-calculator` | Works out the effective MTU and the TCP MSS to clamp for IPsec, GRE, VXLAN, WireGuard, PPPoE and other encapsulations, with the commands for common devices. | 5 | ✅ Live |  | networking, troubleshooting |
 | **Bandwidth & Transfer Time Calculator** <br>`/apps/bandwidth-calculator` | Converts between data size, link speed and time, with protocol overhead and utilisation, so you can plan migrations, backups and replication windows. | 5 | ✅ Live | Infrastructure & Capacity | networking, backup |
 | **DNS Record & Zone File Generator** <br>`/apps/dns-record-generator` | Builds correct A, AAAA, CNAME, MX, TXT, SRV, CAA and other records, with Microsoft 365 and Google presets, and outputs a BIND zone file, PowerShell or Azure DNS commands. | 5 | ✅ Live |  | dns, email-security |
-| **IPsec VPN Tunnel Config Builder** <br>`/apps/vpn-tunnel-builder` | Choose the two ends of a site-to-site VPN (Azure, AWS, Fortinet, Palo Alto, Cisco, pfSense, strongSwan) and get matching IKE and IPsec settings and config for each, with mismatch checks. | 6 | 📋 Planned |  | networking, firewall, azure, aws |
-| **Packet Capture Filter Builder** <br>`/apps/packet-capture-filter-builder` | Pick hosts, ports, protocols and flags and get tcpdump (BPF) capture filters, Wireshark display filters and Windows pktmon commands, with each part explained. | 6 | 📋 Planned |  | networking, troubleshooting |
+| **IPsec VPN Tunnel Config Builder** <br>`/apps/vpn-tunnel-builder` | Choose the two ends of a site-to-site VPN (Azure, AWS, Fortinet, Palo Alto, Cisco, pfSense, strongSwan) and get matching IKE and IPsec settings and config for each, with mismatch checks. | 6 | ✅ Live |  | networking, firewall, azure, aws |
+| **Packet Capture Filter Builder** <br>`/apps/packet-capture-filter-builder` | Pick hosts, ports, protocols and flags and get tcpdump (BPF) capture filters, Wireshark display filters and Windows pktmon commands, with each part explained. | 6 | ✅ Live |  | networking, troubleshooting |
 | **Latency & TCP Throughput Calculator** <br>`/apps/latency-throughput-calculator` | Estimates round-trip time from distance, then the TCP throughput a single stream can reach for that RTT, window size and packet loss, with the bandwidth-delay product and how many streams you need. | 6 | ✅ Live |  | networking, troubleshooting |
 | **Route Summarisation Calculator** <br>`/apps/route-summarisation-calculator` | Paste a list of IPv4 networks and get the minimal set of summary routes that covers them exactly, plus the single supernet with any extra address space it would include. | 6 | ✅ Live |  | networking, subnetting |
 | **QoS & DSCP Reference** <br>`/apps/dscp-qos-reference` | A converter and reference for DSCP, ToS and CoS markings and per-hop behaviours, with recommended classes for voice, video and Teams and marking examples for Windows, Cisco and Linux. | 6 | ✅ Live |  | networking, teams |
@@ -250,11 +250,11 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 | **Windows Event ID Lookup** <br>`/apps/windows-event-id-lookup` | A searchable reference of important Windows security, system and application event IDs, with what they mean, what to look for and ready-made PowerShell to query them. | 5 | ✅ Live | Security & Compliance | windows, troubleshooting, active-directory |
 | **logrotate Config Generator** <br>`/apps/logrotate-generator` | Generates logrotate configs with rotation schedule, size limits, compression, retention and post-rotate commands, each option explained. | 5 | ✅ Live |  | linux, automation |
 | **Linux ACL (setfacl) Builder** <br>`/apps/linux-acl-builder` | Builds setfacl commands for users, groups, masks and default ACLs, and explains getfacl output line by line. | 5 | ✅ Live |  | linux |
-| **Reverse Proxy Config Generator** <br>`/apps/reverse-proxy-generator` | Generates reverse proxy config for Nginx, Apache, Caddy and Traefik labels, with TLS, forwarded headers, WebSockets, timeouts, upload limits and security headers. | 6 | 📋 Planned | Networking & DNS | linux, http, certificates |
-| **sudoers Builder** <br>`/apps/sudoers-builder` | Builds sudoers rules from who, which hosts, which commands and as which user, warns about rules that give away root, and explains every line in plain English. | 6 | 📋 Planned | Security & Compliance | linux |
-| **SSH Config & Key Builder** <br>`/apps/ssh-config-builder` | Builds ~/.ssh/config entries with jump hosts, keys and keep-alives, the ssh-keygen command for a modern key, and authorized_keys lines with from=, command= and no-forwarding restrictions. | 6 | 📋 Planned | Security & Compliance | linux |
-| **PowerShell ↔ Bash Translator** <br>`/apps/powershell-bash-translator` | A searchable side-by-side reference of equivalent PowerShell and Bash commands for files, text, processes, networking, services and users, with notes on where they behave differently. | 6 | 📋 Planned | Data & Developer Utilities | powershell, linux, windows |
-| **fstab & Mount Builder** <br>`/apps/fstab-mount-builder` | Builds /etc/fstab lines and mount commands for local disks, NFS, SMB/CIFS and Azure Files, with the right options, a credentials file and nofail so a missing share doesn’t stop the boot. | 6 | 📋 Planned | Infrastructure & Capacity | linux, storage |
+| **Reverse Proxy Config Generator** <br>`/apps/reverse-proxy-generator` | Generates reverse proxy config for Nginx, Apache, Caddy and Traefik labels, with TLS, forwarded headers, WebSockets, timeouts, upload limits and security headers. | 6 | ✅ Live | Networking & DNS | linux, http, certificates |
+| **sudoers Builder** <br>`/apps/sudoers-builder` | Builds sudoers rules from who, which hosts, which commands and as which user, warns about rules that give away root, and explains every line in plain English. | 6 | ✅ Live | Security & Compliance | linux |
+| **SSH Config & Key Builder** <br>`/apps/ssh-config-builder` | Builds ~/.ssh/config entries with jump hosts, keys and keep-alives, the ssh-keygen command for a modern key, and authorized_keys lines with from=, command= and no-forwarding restrictions. | 6 | ✅ Live | Security & Compliance | linux |
+| **PowerShell ↔ Bash Translator** <br>`/apps/powershell-bash-translator` | A searchable side-by-side reference of equivalent PowerShell and Bash commands for files, text, processes, networking, services and users, with notes on where they behave differently. | 6 | ✅ Live | Data & Developer Utilities | powershell, linux, windows |
+| **fstab & Mount Builder** <br>`/apps/fstab-mount-builder` | Builds /etc/fstab lines and mount commands for local disks, NFS, SMB/CIFS and Azure Files, with the right options, a credentials file and nofail so a missing share doesn’t stop the boot. | 6 | ✅ Live | Infrastructure & Capacity | linux, storage |
 
 ### ▣ Infrastructure & Capacity
 
