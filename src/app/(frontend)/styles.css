@@ -1079,3 +1079,12 @@ table.result.mb-table td { white-space: normal; }
 .pl-list li button small { color: var(--muted); font-size: 12px; }
 .pl-list li button.on, .pl-list li button:hover { border-color: var(--line); background: rgb(var(--tint) / 0.04); }
 @media (max-width: 800px) { .pl-layout { grid-template-columns: 1fr; } .pl-list ul { max-height: 280px; } }
+/* Home Assistant, ESPHome, OT segmentation rows */
+.ha-summary { border-left: 3px solid var(--violet); padding: 6px 12px; font-size: 14px; background: rgb(var(--tint) / 0.03); border-radius: 0 8px 8px 0; }
+.ha-list { display: grid; gap: 6px; margin: 6px 0 10px; }
+.ha-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 6px; }
+.ha-row > input, .ha-row > select { flex: 1 1 160px; min-width: 0; padding: 6px 9px; font-size: 14px; }
+.ha-row > select:first-child { flex: 0 1 230px; }
+.ha-for { display: flex; gap: 4px; align-items: center; font-size: 13px; color: var(--muted); white-space: nowrap; }
+.ha-for input[type="number"] { width: 70px; padding: 5px 6px; }
+.ot-matrix th, .ot-matrix td { font-size: 12px; white-space: nowrap; }

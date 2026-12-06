@@ -3188,4 +3188,124 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is it legal to run these tests?', answer: 'On systems you own or are authorised to test, yes. Don’t run them against other people’s services without permission.' },
     ],
   },
+  'rf-link-budget': {
+    component: 'rf-link-budget',
+    features: [
+      { title: 'Full link budget', description: 'EIRP, maximum allowable path loss, received power and fade margin from transmit power, antenna gains, cable losses and receiver sensitivity.' },
+      { title: 'Realistic range', description: 'Log-distance path loss for open, suburban, urban, office and factory environments, plus losses for glass, plasterboard, brick and concrete.' },
+      { title: 'Radio presets', description: 'LoRa spreading factors, Bluetooth LE PHYs, Zigbee and Thread, and Wi-Fi rates with typical sensitivities and UK/EU power limits.' },
+      { title: 'Fresnel zone', description: 'Shows the first Fresnel zone radius so you know how high antennas need to be for long line-of-sight links.' },
+    ],
+    howTo: [
+      { step: 'Choose the radio', detail: 'Presets fill in frequency, power and sensitivity; edit them to your datasheet.' },
+      { step: 'Add antennas and losses', detail: 'Gains in dBi and cable and connector losses on each side.' },
+      { step: 'Describe the path', detail: 'Environment, distance and the walls in the way.' },
+      { step: 'Read margin and range', detail: 'Aim for at least 10 dB of margin, then confirm on site.' },
+    ],
+    faqs: [
+      { question: 'What is a good fade margin?', answer: 'At least 10 dB for fixed links, and 15–20 dB where people, vehicles, weather or foliage change the path. Less than that and the link drops out intermittently.' },
+      { question: 'Why does 868 MHz reach further than 2.4 GHz?', answer: 'Path loss rises with frequency, and lower frequencies pass through walls and foliage better. LoRa also has very sensitive receivers, which adds tens of decibels to the budget.' },
+      { question: 'What is EIRP?', answer: 'Effective isotropic radiated power: transmit power plus antenna gain minus cable losses. Regulators cap it, for example 25 mW ERP (about 16 dBm EIRP) in the main EU868 LoRa band and 100 mW EIRP at 2.4 GHz.' },
+    ],
+  },
+  'iot-platform-cost': {
+    component: 'iot-platform-cost',
+    features: [
+      { title: 'Both platforms side by side', description: 'Azure IoT Hub units and tiers against AWS IoT Core pay-per-use connectivity, messaging, shadow and rules charges.' },
+      { title: 'Billing blocks done right', description: 'IoT Hub counts messages in 4 KB blocks (0.5 KB on Free) and AWS in 5 KB blocks, including commands and twin or shadow operations.' },
+      { title: 'Cheapest tier picked', description: 'Finds the cheapest IoT Hub tier and unit count that fits, and explains why Basic or Free don’t.' },
+      { title: 'Scale table', description: 'Monthly cost on each platform from 100 to 500,000 devices.' },
+    ],
+    howTo: [
+      { step: 'Describe the fleet', detail: 'Devices, messages per day, message size, commands and twin operations.' },
+      { step: 'Check the assumptions', detail: 'Rules processing, actions, Basic Ingest and editable prices.' },
+      { step: 'Compare', detail: 'Monthly and per-device cost, with the breakdown for each platform.' },
+      { step: 'Optimise', detail: 'Follow the tips on batching, message size and connection time.' },
+    ],
+    faqs: [
+      { question: 'Is Azure IoT Hub or AWS IoT Core cheaper?', answer: 'It depends on the pattern. IoT Hub’s unit pricing suits steady, predictable traffic; IoT Core’s pay-per-use suits small or spiky fleets, but connectivity and rules charges add up for large always-on fleets.' },
+      { question: 'What happens if I exceed the IoT Hub daily quota?', answer: 'Messages over the daily quota are throttled and rejected until the next day, so size units with headroom or add units before busy periods.' },
+      { question: 'What is AWS IoT Basic Ingest?', answer: 'Publishing to a special $aws/rules topic sends messages straight to the rules engine without a messaging charge. Rules and action charges still apply.' },
+    ],
+  },
+  'home-assistant-yaml': {
+    component: 'home-assistant-yaml',
+    features: [
+      { title: 'Current syntax', description: 'Automations use triggers, conditions and actions with the action: key introduced in Home Assistant 2024.' },
+      { title: 'Build from a form', description: 'State, numeric, time, sun, time pattern, MQTT and start-up triggers; state, numeric, time and sun conditions; lights, switches, notifications, climate, scenes and delays.' },
+      { title: 'Template sensors and helpers', description: 'Template sensors with units, device and state classes, plus toggles, numbers, dropdowns and timers.' },
+      { title: 'Catches common mistakes', description: 'Invalid entity IDs, self-triggering loops, numeric triggers without limits and the wrong mode for motion lights.' },
+    ],
+    howTo: [
+      { step: 'Start from an example or blank', detail: 'Motion lights, door alerts, heating and humidity are included.' },
+      { step: 'Add triggers, conditions and actions', detail: 'Use your real entity IDs from Developer Tools → States.' },
+      { step: 'Fix the checks', detail: 'Especially loops and modes.' },
+      { step: 'Paste into Home Assistant', detail: 'automations.yaml, or the automation editor’s YAML view.' },
+    ],
+    faqs: [
+      { question: 'Why does my old automation YAML look different?', answer: 'Home Assistant 2024.10 renamed trigger, condition and action to plural keys and uses trigger: and action: instead of platform: and service:. Old YAML still works, but new examples use the new style.' },
+      { question: 'Which mode should a motion light use?', answer: 'restart, so each new motion resets the off timer. single ignores new motion while the delay runs, so the light turns off while you’re still there.' },
+      { question: 'Why use | float(0) in templates?', answer: 'Sensors can be unavailable or unknown. Converting with a default stops the template erroring and the sensor going unavailable.' },
+    ],
+  },
+  'esphome-builder': {
+    component: 'esphome-builder',
+    features: [
+      { title: 'Ready-to-flash config', description: 'ESP32, ESP32-C3, ESP32-S3 and ESP8266 boards with Wi-Fi, encrypted API, OTA, fallback hotspot and optional web server.' },
+      { title: 'Common components', description: 'DHT22, BME280, DS18B20, PIR, door contacts, buttons, relays, dimmable LEDs, analogue voltage, Wi-Fi signal and uptime.' },
+      { title: 'Pin checks per chip', description: 'Flash pins, strapping pins, input-only pins, USB pins, ADC2 conflicts with Wi-Fi and duplicate pins.' },
+      { title: 'Secrets kept separate', description: 'Every password and key is a !secret reference, with a secrets.yaml template and a key generated in your browser.' },
+    ],
+    howTo: [
+      { step: 'Choose the board', detail: 'And a device name, which becomes its hostname.' },
+      { step: 'Add sensors and outputs', detail: 'Enter GPIO numbers from your wiring.' },
+      { step: 'Fix pin warnings', detail: 'Move anything on flash, strapping or ADC2 pins.' },
+      { step: 'Copy both files', detail: 'The device YAML and secrets.yaml into your ESPHome folder.' },
+    ],
+    faqs: [
+      { question: 'Which ESP32 pins should I avoid?', answer: 'On the classic ESP32, GPIO6–11 are wired to flash; GPIO0, 2, 5, 12 and 15 affect booting; GPIO34–39 are input-only; and ADC2 pins can’t read analogue values while Wi-Fi is on.' },
+      { question: 'Why use !secret in ESPHome?', answer: 'It keeps Wi-Fi passwords, API keys and OTA passwords in secrets.yaml, so you can share or version your device configs without exposing them.' },
+      { question: 'Should I use Arduino or ESP-IDF?', answer: 'ESP-IDF is the recommended framework for ESP32 chips in current ESPHome releases. Use Arduino only if a component you need requires it.' },
+    ],
+  },
+  'iot-provisioning-helper': {
+    component: 'iot-provisioning-helper',
+    features: [
+      { title: 'Device certificates', description: 'OpenSSL commands for a root CA and per-device EC or RSA certificates with the device ID as the common name.' },
+      { title: 'Azure and AWS CLI', description: 'Create device identities in IoT Hub, or things, certificates and least-privilege policies in AWS IoT Core, for a list of devices.' },
+      { title: 'SAS tokens and DPS keys in the browser', description: 'Generate IoT Hub SAS tokens and DPS group-enrollment device keys with WebCrypto: keys never leave the page.' },
+      { title: 'Connection settings', description: 'Hostnames, ports, client IDs, usernames and topics for MQTT on each platform.' },
+    ],
+    howTo: [
+      { step: 'Choose platform and authentication', detail: 'X.509 via your CA, self-signed or AWS-generated certificates, or symmetric keys.' },
+      { step: 'List your devices', detail: 'IDs become certificate names and thing or device IDs.' },
+      { step: 'Run the commands', detail: 'Certificates first, then the CLI to register devices.' },
+      { step: 'Configure devices', detail: 'Using the connection settings, SAS token or derived keys.' },
+    ],
+    faqs: [
+      { question: 'X.509 certificates or symmetric keys?', answer: 'X.509 certificates, ideally with keys generated and stored in a secure element, are stronger and scale better. Symmetric keys are simpler for prototypes but every device holds a shared secret.' },
+      { question: 'What is a SAS token?', answer: 'A time-limited signature Azure IoT Hub accepts as an MQTT password. It is an HMAC-SHA256 of the resource URI and expiry, signed with the device key.' },
+      { question: 'Why does the AWS policy use the thing name?', answer: 'The ${iot:Connection.Thing.ThingName} variable limits each device to its own topics and shadow, so a compromised device can’t publish as another.' },
+    ],
+  },
+  'ot-segmentation-planner': {
+    component: 'ot-segmentation-planner',
+    features: [
+      { title: 'Purdue and IEC 62443', description: 'Place zones on Purdue levels 0 to 5 with the industrial DMZ, and set a target security level for each zone.' },
+      { title: 'Flows checked', description: 'Flags direct IT-to-OT flows, skipped levels, unauthenticated industrial protocols leaving control networks, remote access and safety system connections.' },
+      { title: 'Diagram and matrix', description: 'A level diagram with colour-coded conduits, and an allowed-flow matrix between zones.' },
+      { title: 'Firewall outline and document', description: 'Per-conduit allow rules with logging and a default deny, plus a zones and conduits document.' },
+    ],
+    howTo: [
+      { step: 'Define zones', detail: 'Group assets with similar function and risk; mark safety systems.' },
+      { step: 'Add assets', detail: 'PLCs, HMIs, historians, jump hosts and IT systems in their zones.' },
+      { step: 'List the flows', detail: 'Every connection needed, with protocol and purpose.' },
+      { step: 'Fix findings and export', detail: 'Route through the DMZ, replace insecure protocols, then export rules.' },
+    ],
+    faqs: [
+      { question: 'What is the Purdue model?', answer: 'A reference model that layers industrial networks from field devices (level 0) through control, supervision and site operations up to enterprise IT, with an industrial DMZ between OT and IT.' },
+      { question: 'What are zones and conduits in IEC 62443?', answer: 'Zones group assets with the same security requirements; conduits are the controlled communication paths between them. Each zone gets a target security level and each conduit the controls to match.' },
+      { question: 'Why can’t IT talk directly to PLCs?', answer: 'Industrial protocols such as Modbus and S7 have no authentication, so anything that can reach a PLC can control it. Data should flow out via historians or gateways in the DMZ instead.' },
+    ],
+  },
 }
