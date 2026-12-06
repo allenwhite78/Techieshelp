@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 122 live · 0 in development · 2 planned.
+**124 tools in 8 categories.** 123 live · 0 in development · 1 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -108,7 +108,7 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 - ✅ Live **HTTP Status Code & Header Reference** (Data & Developer Utilities)
 - ✅ Live **Teams Policy Comparer** (Microsoft 365 & Endpoint)
 - ✅ Live **SharePoint Permission Planner** (Microsoft 365 & Endpoint)
-- 📋 Planned **Email Delivery Troubleshooter** (Microsoft 365 & Endpoint)
+- ✅ Live **Email Delivery Troubleshooter** (Microsoft 365 & Endpoint)
 - ✅ Live **Intune Compliance Baseline Generator** (Microsoft 365 & Endpoint)
 - ✅ Live **Microsoft 365 Copilot Readiness Checklist** (Microsoft 365 & Endpoint)
 - ✅ Live **M365 Naming & Governance Policy Generator** (Microsoft 365 & Endpoint)
@@ -312,7 +312,7 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 | **Conditional Access Policy Planner** <br>`/apps/conditional-access-planner` | Builds a baseline set of Microsoft Entra Conditional Access policies (MFA, legacy authentication, device compliance, risk) from your licensing and requirements, with break-glass accounts covered. | 3 | ✅ Live | Security & Compliance | identity, microsoft-365 |
 | **Teams Policy Comparer** <br>`/apps/teams-policy-comparer` | Paste the output of Get-CsTeamsMeetingPolicy (or messaging and calling policies) and compare policies side by side, with each setting explained. | 5 | ✅ Live |  | teams, microsoft-365, powershell |
 | **SharePoint Permission Planner** <br>`/apps/sharepoint-permission-planner` | Plan SharePoint sites, libraries and permission levels, spot broken inheritance and over-sharing risks, and export the plan with PnP PowerShell. | 5 | ✅ Live |  | sharepoint, governance |
-| **Email Delivery Troubleshooter** <br>`/apps/mail-flow-troubleshooter` | A guided troubleshooter for bounces, spam foldering and spoofing, that decodes NDR codes and checks MX, SPF, DKIM and DMARC for a domain (opt-in DNS lookup). | 5 | 📋 Planned | Networking & DNS | email-security, dns, exchange |
+| **Email Delivery Troubleshooter** <br>`/apps/mail-flow-troubleshooter` | A guided troubleshooter for bounces, spam foldering and spoofing, that decodes NDR codes and checks MX, SPF, DKIM and DMARC for a domain (opt-in DNS lookup). | 5 | ✅ Live | Networking & DNS | email-security, dns, exchange |
 | **Intune Compliance Baseline Generator** <br>`/apps/intune-compliance-baseline` | Generates Intune compliance policies for Windows, macOS, iOS and Android from a few choices, as JSON and a Graph PowerShell script. | 5 | ✅ Live | Security & Compliance | intune, compliance |
 | **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | ✅ Live | Security & Compliance | microsoft-365, ai, governance |
 | **M365 Naming & Governance Policy Generator** <br>`/apps/m365-governance-generator` | Builds a governance policy for Teams, Microsoft 365 groups and SharePoint: naming conventions, who can create, guest access, expiry and retention, with the settings to apply them. | 5 | ✅ Live |  | governance, teams, sharepoint |
