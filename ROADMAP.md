@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 116 live · 0 in development · 8 planned.
+**124 tools in 8 categories.** 122 live · 0 in development · 2 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -85,14 +85,14 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 - ✅ Live **Migration Wave Planner** (Architecture & Design)
 - ✅ Live **Risk Register & RAID Log** (Architecture & Design)
 - ✅ Live **Phishing Triage Checklist** (Security & Compliance)
-- 📋 Planned **IT Security Policy Generator** (Security & Compliance)
+- ✅ Live **IT Security Policy Generator** (Security & Compliance)
 - ✅ Live **Password Policy Checker (NIST & NCSC)** (Security & Compliance)
 - ✅ Live **IOC Extractor & URL Defanger** (Security & Compliance)
-- 📋 Planned **Wi-Fi Channel & Capacity Planner** (Networking & DNS)
+- ✅ Live **Wi-Fi Channel & Capacity Planner** (Networking & DNS)
 - ✅ Live **MTU & MSS Calculator** (Networking & DNS)
 - ✅ Live **Bandwidth & Transfer Time Calculator** (Networking & DNS)
 - ✅ Live **DNS Record & Zone File Generator** (Networking & DNS)
-- 📋 Planned **Group Policy to Intune Mapper** (Sysadmin & Command Builders)
+- ✅ Live **Group Policy to Intune Mapper** (Sysadmin & Command Builders)
 - ✅ Live **Windows Event ID Lookup** (Sysadmin & Command Builders)
 - ✅ Live **logrotate Config Generator** (Sysadmin & Command Builders)
 - ✅ Live **Linux ACL (setfacl) Builder** (Sysadmin & Command Builders)
@@ -104,10 +104,10 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 - ✅ Live **Server Room Power & Cooling Calculator** (Infrastructure & Capacity)
 - ✅ Live **UUID & ULID Generator and Decoder** (Data & Developer Utilities)
 - ✅ Live **.gitignore & .editorconfig Generator** (Data & Developer Utilities)
-- 📋 Planned **SQL Formatter & Explainer** (Data & Developer Utilities)
+- ✅ Live **SQL Formatter & Explainer** (Data & Developer Utilities)
 - ✅ Live **HTTP Status Code & Header Reference** (Data & Developer Utilities)
-- 📋 Planned **Teams Policy Comparer** (Microsoft 365 & Endpoint)
-- 📋 Planned **SharePoint Permission Planner** (Microsoft 365 & Endpoint)
+- ✅ Live **Teams Policy Comparer** (Microsoft 365 & Endpoint)
+- ✅ Live **SharePoint Permission Planner** (Microsoft 365 & Endpoint)
 - 📋 Planned **Email Delivery Troubleshooter** (Microsoft 365 & Endpoint)
 - ✅ Live **Intune Compliance Baseline Generator** (Microsoft 365 & Endpoint)
 - ✅ Live **Microsoft 365 Copilot Readiness Checklist** (Microsoft 365 & Endpoint)
@@ -203,7 +203,7 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **Compliance Readiness Mapper** <br>`/apps/compliance-readiness-mapper` | Answer 24 common security controls once and see your readiness for Cyber Essentials, ISO 27001, SOC 2, NIST CSF 2.0, NIS2 and GDPR, with clause references and an exportable gap list. | 3 | ✅ Live |  | compliance |
 | **Log & Config Sanitizer** <br>`/apps/log-sanitizer` | Removes or consistently masks internal IPs, MAC addresses, hostnames, usernames and email addresses from logs and configs, so you can share them with vendor support safely. Runs entirely in your browser. | 1 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
 | **Phishing Triage Checklist** <br>`/apps/phishing-triage-checklist` | Walk through sender, header, link and attachment checks for a reported email and get a verdict (safe, spam, phishing) with the next steps and a ticket note. | 5 | ✅ Live | Microsoft 365 & Endpoint | email-security, incident-response |
-| **IT Security Policy Generator** <br>`/apps/security-policy-generator` | Generates editable IT policies (acceptable use, passwords and MFA, BYOD, remote working, data handling) tailored to your organisation and aligned to Cyber Essentials and ISO 27001. | 5 | 📋 Planned |  | compliance, governance |
+| **IT Security Policy Generator** <br>`/apps/security-policy-generator` | Generates editable IT policies (acceptable use, passwords and MFA, BYOD, remote working, data handling) tailored to your organisation and aligned to Cyber Essentials and ISO 27001. | 5 | ✅ Live |  | compliance, governance |
 | **Password Policy Checker (NIST & NCSC)** <br>`/apps/password-policy-checker` | Enter your current password rules and see how they compare with NIST SP 800-63B and NCSC guidance, with what to change and the Entra ID or AD settings to do it. | 5 | ✅ Live |  | identity, compliance |
 | **IOC Extractor & URL Defanger** <br>`/apps/ioc-extractor` | Extracts indicators of compromise (IPs, domains, URLs, emails, hashes, CVEs and ATT&CK techniques) from logs, emails or reports, defangs or refangs them for safe sharing, and exports to CSV or JSON. | 5 | ✅ Live | Data & Developer Utilities | incident-response, email-security |
 | **Secrets Scanner** <br>`/apps/secrets-scanner` | Paste code, config or logs and find AWS keys, Azure connection strings, GitHub and Slack tokens, private keys and passwords, with a redacted copy to share. Runs entirely in your browser. | 6 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
@@ -224,7 +224,7 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 | **Firewall Rule & NAT Translator** <br>`/apps/firewall-rule-translator` | Fill in one rule (and an optional port forward) and get the syntax for iptables, nftables, ufw, Windows Firewall, Cisco ASA, pfSense, Azure NSGs and AWS security groups. | 4 | ✅ Live | Security & Compliance | firewall |
 | **Port & Protocol Lookup** <br>`/apps/port-lookup` | A fast, searchable directory of TCP and UDP ports, the services that use them, and whether the protocol is encrypted. | 4 | ✅ Live |  | firewall, troubleshooting |
 | **IPv6 Address Planner** <br>`/apps/ipv6-planner` | Plans IPv6 subnets from a /48 or /56 allocation by site, VLAN and function, with nibble-aligned boundaries and readable addressing. | 4 | ✅ Live |  | subnetting, networking |
-| **Wi-Fi Channel & Capacity Planner** <br>`/apps/wifi-planner` | Plans 2.4, 5 and 6 GHz channels without overlap, and estimates how many access points you need for the area, users and devices. | 5 | 📋 Planned |  | wifi, networking |
+| **Wi-Fi Channel & Capacity Planner** <br>`/apps/wifi-planner` | Plans 2.4, 5 and 6 GHz channels without overlap, and estimates how many access points you need for the area, users and devices. | 5 | ✅ Live |  | wifi, networking |
 | **MTU & MSS Calculator** <br>`/apps/mtu-mss-calculator` | Works out the effective MTU and the TCP MSS to clamp for IPsec, GRE, VXLAN, WireGuard, PPPoE and other encapsulations, with the commands for common devices. | 5 | ✅ Live |  | networking, troubleshooting |
 | **Bandwidth & Transfer Time Calculator** <br>`/apps/bandwidth-calculator` | Converts between data size, link speed and time, with protocol overhead and utilisation, so you can plan migrations, backups and replication windows. | 5 | ✅ Live | Infrastructure & Capacity | networking, backup |
 | **DNS Record & Zone File Generator** <br>`/apps/dns-record-generator` | Builds correct A, AAAA, CNAME, MX, TXT, SRV, CAA and other records, with Microsoft 365 and Google presets, and outputs a BIND zone file, PowerShell or Azure DNS commands. | 5 | ✅ Live |  | dns, email-security |
@@ -246,7 +246,7 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 | **LDAP & AD Filter Builder** <br>`/apps/ldap-filter-builder` | Build LDAP filters for disabled accounts, nested group membership, OUs, password age and more, with matching Get-ADUser / Get-ADObject PowerShell. | 4 | ✅ Live | Microsoft 365 & Endpoint | active-directory, powershell, identity |
 | **M365 & Exchange PowerShell Builder** <br>`/apps/powershell-admin-builder` | Pick a task such as mailbox permissions, licence assignment or calendar delegation and get the right Exchange Online, Microsoft Graph or Entra PowerShell, with connection steps. | 2 | ✅ Live | Microsoft 365 & Endpoint | powershell, exchange, microsoft-365, identity |
 | **systemd Unit File Generator** <br>`/apps/systemd-unit-generator` | Generates systemd service and timer unit files with restart policies, sandboxing options and dependencies explained. | 4 | ✅ Live |  | linux, automation |
-| **Group Policy to Intune Mapper** <br>`/apps/gpo-intune-mapper` | Look up common Group Policy settings and see the matching Intune settings catalog or CSP path, with notes on what has no equivalent. | 5 | 📋 Planned | Microsoft 365 & Endpoint | intune, active-directory, windows |
+| **Group Policy to Intune Mapper** <br>`/apps/gpo-intune-mapper` | Look up common Group Policy settings and see the matching Intune settings catalog or CSP path, with notes on what has no equivalent. | 5 | ✅ Live | Microsoft 365 & Endpoint | intune, active-directory, windows |
 | **Windows Event ID Lookup** <br>`/apps/windows-event-id-lookup` | A searchable reference of important Windows security, system and application event IDs, with what they mean, what to look for and ready-made PowerShell to query them. | 5 | ✅ Live | Security & Compliance | windows, troubleshooting, active-directory |
 | **logrotate Config Generator** <br>`/apps/logrotate-generator` | Generates logrotate configs with rotation schedule, size limits, compression, retention and post-rotate commands, each option explained. | 5 | ✅ Live |  | linux, automation |
 | **Linux ACL (setfacl) Builder** <br>`/apps/linux-acl-builder` | Builds setfacl commands for users, groups, masks and default ACLs, and explains getfacl output line by line. | 5 | ✅ Live |  | linux |
@@ -292,7 +292,7 @@ Fast, zero-tracking formatters, decoders and testers for everyday engineering.
 | **Timestamp & Time-zone Converter** <br>`/apps/timestamp-converter` | Converts between Unix epoch, ISO 8601, Windows FILETIME and common log formats across time zones, which helps when lining up logs from different systems. | 4 | ✅ Live |  | troubleshooting |
 | **UUID & ULID Generator and Decoder** <br>`/apps/uuid-ulid-tool` | Generates UUID v4 and v7 and ULIDs in bulk, and decodes any UUID or ULID to show its version, variant and embedded timestamp. | 5 | ✅ Live |  | encoding |
 | **.gitignore & .editorconfig Generator** <br>`/apps/gitignore-generator` | Combines .gitignore rules for languages, frameworks, IDEs and operating systems, and builds a matching .editorconfig. | 5 | ✅ Live |  | automation |
-| **SQL Formatter & Explainer** <br>`/apps/sql-formatter` | Formats SQL for T-SQL, PostgreSQL and MySQL, and explains the query in plain English: tables, joins, filters and common performance pitfalls. | 5 | 📋 Planned |  | databases |
+| **SQL Formatter & Explainer** <br>`/apps/sql-formatter` | Formats SQL for T-SQL, PostgreSQL and MySQL, and explains the query in plain English: tables, joins, filters and common performance pitfalls. | 5 | ✅ Live |  | databases |
 | **HTTP Status Code & Header Reference** <br>`/apps/http-reference` | A searchable reference of HTTP status codes and headers, with common causes and which side to look at, and an explainer for pasted response headers. Includes IIS, Nginx and Cloudflare codes. | 5 | ✅ Live | Networking & DNS | http, troubleshooting, api |
 | **CI/CD Pipeline YAML Generator** <br>`/apps/cicd-pipeline-generator` | Generates GitHub Actions and Azure DevOps pipeline YAML for Node, .NET, Python, Go, Docker and Terraform, with caching, tests, environments and pinned actions. | 6 | ✅ Live | Infrastructure & Capacity | automation |
 | **Data Size & Number Base Converter** <br>`/apps/data-size-converter` | Converts between decimal and binary data sizes (KB/KiB to PB/PiB) and bits and bytes, and between decimal, hex, binary and octal, including IPv4 addresses to integers. | 6 | ✅ Live | Infrastructure & Capacity | storage, encoding |
@@ -310,8 +310,8 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 | **Windows Error Code & BSOD Translator** <br>`/apps/windows-error-translator` | A searchable lookup for Windows hex error codes, Windows Update errors and stop codes, with likely causes and the commands to check each one, and decodes the structure of any HRESULT or NTSTATUS so unknown codes still point somewhere useful. _Includes the earlier "Error Code Explainer" idea. An opt-in, labelled AI explainer for unknown codes is a possible later addition._ | 2 | ✅ Live |  | windows, troubleshooting |
 | **SLA & Downtime Calculator** <br>`/apps/sla-downtime-calculator` | Converts availability percentages into allowed downtime per day, month and year, and calculates the combined SLA of dependent services. | 1 | ✅ Live | Architecture & Design | high-availability |
 | **Conditional Access Policy Planner** <br>`/apps/conditional-access-planner` | Builds a baseline set of Microsoft Entra Conditional Access policies (MFA, legacy authentication, device compliance, risk) from your licensing and requirements, with break-glass accounts covered. | 3 | ✅ Live | Security & Compliance | identity, microsoft-365 |
-| **Teams Policy Comparer** <br>`/apps/teams-policy-comparer` | Paste the output of Get-CsTeamsMeetingPolicy (or messaging and calling policies) and compare policies side by side, with each setting explained. | 5 | 📋 Planned |  | teams, microsoft-365, powershell |
-| **SharePoint Permission Planner** <br>`/apps/sharepoint-permission-planner` | Plan SharePoint sites, libraries and permission levels, spot broken inheritance and over-sharing risks, and export the plan with PnP PowerShell. | 5 | 📋 Planned |  | sharepoint, governance |
+| **Teams Policy Comparer** <br>`/apps/teams-policy-comparer` | Paste the output of Get-CsTeamsMeetingPolicy (or messaging and calling policies) and compare policies side by side, with each setting explained. | 5 | ✅ Live |  | teams, microsoft-365, powershell |
+| **SharePoint Permission Planner** <br>`/apps/sharepoint-permission-planner` | Plan SharePoint sites, libraries and permission levels, spot broken inheritance and over-sharing risks, and export the plan with PnP PowerShell. | 5 | ✅ Live |  | sharepoint, governance |
 | **Email Delivery Troubleshooter** <br>`/apps/mail-flow-troubleshooter` | A guided troubleshooter for bounces, spam foldering and spoofing, that decodes NDR codes and checks MX, SPF, DKIM and DMARC for a domain (opt-in DNS lookup). | 5 | 📋 Planned | Networking & DNS | email-security, dns, exchange |
 | **Intune Compliance Baseline Generator** <br>`/apps/intune-compliance-baseline` | Generates Intune compliance policies for Windows, macOS, iOS and Android from a few choices, as JSON and a Graph PowerShell script. | 5 | ✅ Live | Security & Compliance | intune, compliance |
 | **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | ✅ Live | Security & Compliance | microsoft-365, ai, governance |

@@ -2317,4 +2317,124 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What is SaaS sprawl?', answer: 'When teams buy their own tools, an organisation ends up paying for several apps that do the same job, often with unused seats in each. Consolidating overlapping tools is usually the quickest saving.' },
     ],
   },
+  'security-policy-generator': {
+    component: 'security-policy-generator',
+    features: [
+      { title: '16 policies from one set of answers', description: 'Information security, acceptable use, passwords and MFA, access control, data classification, devices and BYOD, remote working, patching, malware, network, backup, incidents, logging, suppliers, clear desk and training.' },
+      { title: 'Mapped to ISO 27001 and Cyber Essentials', description: 'Every clause references its ISO/IEC 27001:2022 Annex A controls and the Cyber Essentials control it supports, with a coverage report and a CSV mapping.' },
+      { title: 'Checks your settings', description: 'Flags anything that would fail Cyber Essentials (MFA, password length, lockout, 14-day patching, admin accounts, PINs) and weak spots such as SMS codes, forced password expiry or no immutable backup.' },
+      { title: 'Edit clause by clause', description: 'Turn individual clauses off, add your own requirements, and export one policy or the whole pack as Markdown with version, owner and review dates.' },
+    ],
+    howTo: [
+      { step: 'Enter your organisation details', detail: 'Owner, approver, contact and review cycle go into every policy.' },
+      { step: 'Answer the sign-in, device, operations and data questions', detail: 'The clauses are written from your answers.' },
+      { step: 'Fix anything the checks flag', detail: 'Red items would fail Cyber Essentials.' },
+      { step: 'Review each policy, untick clauses that don’t apply and export', detail: 'Paste into Word or your policy system, or keep the Markdown in Git.' },
+    ],
+    faqs: [
+      { question: 'What policies does a small business need for Cyber Essentials?', answer: 'Cyber Essentials checks technical controls rather than documents, but you need to describe and follow them: firewalls, secure configuration, security updates, user access control and malware protection. An acceptable use policy, a password and MFA policy, a device policy and a patching policy cover most of it.' },
+      { question: 'Do these policies make us ISO 27001 compliant?', answer: 'No. They cover the policy side of many Annex A controls, which is a good start for the statement of applicability, but ISO 27001 also needs risk assessment, an ISMS, evidence that controls operate, internal audits and management review.' },
+      { question: 'Should passwords expire every 90 days?', answer: 'No. NCSC and NIST SP 800-63B advise against forced expiry because it leads to predictable passwords. Use long passwords, block common ones, add MFA, and change passwords only when they may have been compromised.' },
+    ],
+  },
+  'gpo-intune-mapper': {
+    component: 'gpo-intune-mapper',
+    features: [
+      { title: 'Paste a GPO report', description: 'Reads Get-GPOReport XML for one GPO or the whole domain: Administrative Templates, security options, account policies, user rights, audit settings, firewall and Group Policy Preferences.' },
+      { title: 'Where each setting goes in Intune', description: 'Settings catalog, Endpoint security policy, another profile type, a script or remediation, or a cloud replacement, with the Policy CSP path where one exists.' },
+      { title: 'Migration advice, not just mapping', description: 'Notes on behaviour changes (lockout triggers BitLocker recovery), settings to drop (WSUS, Internet Explorer, roaming profiles) and conflicts between GPOs.' },
+      { title: 'Searchable reference', description: 'Browse more than 150 common settings by area, name, registry value or Se* right. Export the report as Markdown or CSV.' },
+    ],
+    howTo: [
+      { step: 'Export your GPOs with Get-GPOReport -ReportType Xml', detail: 'One GPO, or -All for the domain.' },
+      { step: 'Paste the XML or open the file', detail: 'It stays in the page; nothing is uploaded.' },
+      { step: 'Work through the settings by approach', detail: 'Start with Settings catalog and Endpoint security, then scripts and replacements.' },
+      { step: 'Resolve conflicts and export the migration report', detail: '' },
+    ],
+    faqs: [
+      { question: 'Can Intune use Group Policy settings?', answer: 'Not directly. Intune uses configuration service providers (CSPs). Most security settings and Administrative Templates have a Settings catalog equivalent with the same name, and Intune can ingest third-party ADMX files.' },
+      { question: 'What happens to Group Policy Preferences like drive maps and printers?', answer: 'They have no Intune policy equivalent. Move file shares to SharePoint or Teams where you can, use Universal Print for printers, and use platform scripts or Remediations for anything that remains.' },
+      { question: 'Should I copy every GPO setting into Intune?', answer: 'No. Many settings exist for on-premises features that cloud-managed devices don’t use, and Windows defaults are much more secure than they were. Start from the Intune security baselines and add only the settings you still need.' },
+    ],
+  },
+  'teams-policy-comparer': {
+    component: 'teams-policy-comparer',
+    features: [
+      { title: 'Side-by-side comparison', description: 'Paste the output of Get-CsTeamsMeetingPolicy, Get-CsTeamsMessagingPolicy or Get-CsTeamsCallingPolicy and see every policy in a column, with differences highlighted.' },
+      { title: 'Every setting explained', description: 'Plain-English descriptions of over 100 meeting, messaging and calling settings, and what each value means.' },
+      { title: 'Security and privacy checks', description: 'Flags lobby bypass for everyone, anonymous meeting starts, external screen control, recordings that never expire and unrestricted GIFs.' },
+      { title: 'PowerShell to fix it', description: 'Make one policy match another, or copy a policy to a new one, with a readable splatted script.' },
+    ],
+    howTo: [
+      { step: 'Run Get-CsTeamsMeetingPolicy | Format-List', detail: 'Or the messaging or calling equivalents, or ConvertTo-Json.' },
+      { step: 'Paste the output', detail: 'The policy type is detected automatically.' },
+      { step: 'Review the differences and findings', detail: '' },
+      { step: 'Generate a script to align or copy policies', detail: 'Review it, then run it in the MicrosoftTeams module.' },
+    ],
+    faqs: [
+      { question: 'What is the most important Teams meeting policy setting for security?', answer: 'Who can bypass the lobby (AutoAdmittedUsers). If it’s set to Everyone, anyone with the link joins straight in. People in the organisation, excluding guests, is a good default.' },
+      { question: 'Why are my Teams policy changes not working?', answer: 'Policy changes can take several hours to reach users, and users only get the policy assigned to them directly, through a group (by rank) or the Global default. Check the effective policy with Get-CsOnlineUser.' },
+      { question: 'Do Teams policies apply to guests?', answer: 'Meeting policies of the organiser control the meeting, so guests are affected by your organisers’ settings. Guests’ own messaging and calling abilities are set in the tenant’s guest access settings.' },
+    ],
+  },
+  'sharepoint-permission-planner': {
+    component: 'sharepoint-permission-planner',
+    features: [
+      { title: 'Plan sites, libraries and folders', description: 'Team sites, communication sites and team sites without a group, with owners, members, visitors and unique permissions where you really need them.' },
+      { title: 'See who can reach what', description: 'An effective-access matrix shows every person and group against every location, with inherited and unique permissions marked.' },
+      { title: 'Oversharing checks', description: 'Flags Everyone except external users on sensitive content, guests on highly confidential sites, sharing beyond the site’s classification, direct user grants, folder-level and nested permissions, and single-owner sites.' },
+      { title: 'PnP PowerShell', description: 'Creates the sites, sets sharing, adds people and applies library and folder permissions. Also exports the plan and a permission matrix.' },
+    ],
+    howTo: [
+      { step: 'Start from a template or a blank site', detail: 'Department, project with a partner, intranet or HR confidential.' },
+      { step: 'Set the type, classification, sharing and site groups', detail: '' },
+      { step: 'Add libraries and folders, and give unique permissions only where needed', detail: 'The matrix shows the effect straight away.' },
+      { step: 'Fix the findings and export the PnP script', detail: 'Test it on a non-production site first.' },
+    ],
+    faqs: [
+      { question: 'Should I break permission inheritance in SharePoint?', answer: 'As little as possible. Each break makes access harder to see and review. Give access at site level through the Owners, Members and Visitors groups, and create a separate site for content that needs different access, rather than breaking inheritance on folders.' },
+      { question: 'What is Everyone except external users?', answer: 'A built-in claim that includes every internal account in your tenant. Granting it access makes content available to the whole organisation, including through search and Microsoft 365 Copilot, so use it only for content meant for everyone.' },
+      { question: 'What is the difference between Edit and Contribute?', answer: 'Both let people add, change and delete documents. Edit also lets them create and delete lists and libraries. Contribute is safer for most users.' },
+    ],
+  },
+  'sql-formatter': {
+    component: 'sql-formatter',
+    features: [
+      { title: 'Three dialects', description: 'SQL Server (T-SQL), PostgreSQL and MySQL, with each dialect’s quoting, comments, variables and syntax.' },
+      { title: 'Readable formatting', description: 'Clauses, columns, joins, conditions, CASE expressions and subqueries on their own lines; keyword case, indent and comma style options; or minify to one line.' },
+      { title: 'Plain-English explanation', description: 'What the query reads, which tables it joins and how, what it filters, groups, sorts and limits.' },
+      { title: 'Safety and performance checks', description: 'Catches UPDATE or DELETE without WHERE, = NULL, NOT IN traps, missing join conditions, SELECT *, non-sargable filters, leading wildcards, NOLOCK, large OFFSETs and dialect mix-ups.' },
+    ],
+    howTo: [
+      { step: 'Choose the dialect and paste your SQL', detail: 'It stays in the page.' },
+      { step: 'Pick the formatting style', detail: 'Keyword case, indent and comma position.' },
+      { step: 'Copy the formatted query and read the explanation', detail: '' },
+      { step: 'Work through the checks, then confirm with the execution plan', detail: '' },
+    ],
+    faqs: [
+      { question: 'Why is WHERE column = NULL wrong?', answer: 'NULL means unknown, so comparing anything with NULL using = or <> gives unknown, not true, and no rows match. Use IS NULL or IS NOT NULL.' },
+      { question: 'What is a non-sargable query?', answer: 'A condition the database can’t use an index for, usually because the column is wrapped in a function, such as WHERE YEAR(order_date) = 2026. Rewrite it as a range on the bare column: order_date >= \'2026-01-01\' AND order_date < \'2027-01-01\'.' },
+      { question: 'Why avoid NOT IN with a subquery?', answer: 'If the subquery returns a NULL, NOT IN returns no rows at all. NOT EXISTS doesn’t have this problem and is usually just as fast.' },
+    ],
+  },
+  'wifi-planner': {
+    component: 'wifi-planner',
+    features: [
+      { title: 'How many access points', description: 'Works out APs for coverage, for capacity (peak demand against realistic throughput per radio) and for client count, and tells you which one drives the design.' },
+      { title: 'Channel plans for UK, EU and US', description: 'Non-overlapping 2.4, 5 and 6 GHz channels at each width, with DFS, UK 5.8 GHz channels, weather radar channels and 6 GHz preferred scanning channels.' },
+      { title: 'Channel assignment across floors', description: 'Assigns channels so neighbouring APs, including those directly above and below, avoid sharing, and turns off spare 2.4 GHz radios in dense layouts.' },
+      { title: 'Design notes', description: 'Warnings about wide channels in busy spaces, Wi-Fi 6 vs 6E vs 7 capabilities, WPA3 on 6 GHz and older 2.4 GHz-only devices. Export the AP list as CSV.' },
+    ],
+    howTo: [
+      { step: 'Choose your region, AP generation and environment', detail: '' },
+      { step: 'Enter the floor area, people and devices', detail: 'Peak concurrency and per-device demand drive capacity.' },
+      { step: 'Pick bands and channel widths', detail: '40 MHz at 5 GHz and 80 MHz at 6 GHz suit most offices.' },
+      { step: 'Review the AP count and channel plan, then export', detail: 'Confirm with a predictive design and site survey.' },
+    ],
+    faqs: [
+      { question: 'What channel width should I use for 5 GHz?', answer: '40 MHz for most offices: it balances speed against the number of non-overlapping channels. Use 20 MHz in very dense spaces such as lecture halls, and 80 MHz only where there are few APs or plenty of DFS channels.' },
+      { question: 'Which 2.4 GHz channels should I use?', answer: 'Only 1, 6 and 11 don’t overlap at 20 MHz. Never use 40 MHz at 2.4 GHz in a business, and consider turning some 2.4 GHz radios off where APs are close together.' },
+      { question: 'Can I use 6 GHz Wi-Fi in the UK?', answer: 'Yes. Ofcom allows the lower 6 GHz band (5925–6425 MHz) for indoor low-power Wi-Fi, which gives six 80 MHz channels. It needs Wi-Fi 6E or Wi-Fi 7 access points and clients, and WPA3.' },
+    ],
+  },
 }

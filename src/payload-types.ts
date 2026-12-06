@@ -503,6 +503,12 @@ export interface App {
         | 'idle-resource-finder'
         | 'k8s-cost-estimator'
         | 'saas-spend-tracker'
+        | 'security-policy-generator'
+        | 'gpo-intune-mapper'
+        | 'teams-policy-comparer'
+        | 'sharepoint-permission-planner'
+        | 'sql-formatter'
+        | 'wifi-planner'
         | 'placeholder'
       )
     | null;
