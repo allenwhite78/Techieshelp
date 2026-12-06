@@ -523,6 +523,12 @@ export interface App {
         | 'change-risk-assessment'
         | 'log-query-translator'
         | 'it-budget-planner'
+        | 'modbus-decoder'
+        | 'mqtt-topic-designer'
+        | 'agent-instructions-builder'
+        | 'mcp-config-builder'
+        | 'postmortem-generator'
+        | 'alert-rule-builder'
         | 'placeholder'
       )
     | null;

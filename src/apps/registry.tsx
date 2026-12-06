@@ -145,5 +145,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'change-risk-assessment': dynamic(() => import('./ChangeRisk')),
   'log-query-translator': dynamic(() => import('./LogQuery')),
   'it-budget-planner': dynamic(() => import('./ItBudget')),
+  'modbus-decoder': dynamic(() => import('./Modbus')),
+  'mqtt-topic-designer': dynamic(() => import('./MqttTopics')),
+  'agent-instructions-builder': dynamic(() => import('./AgentInstructions')),
+  'mcp-config-builder': dynamic(() => import('./McpConfig')),
+  'postmortem-generator': dynamic(() => import('./Postmortem')),
+  'alert-rule-builder': dynamic(() => import('./AlertRule')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
