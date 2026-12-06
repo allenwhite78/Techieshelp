@@ -81,7 +81,7 @@ export function checks(s: Spec): { level: 'warn' | 'info' | 'ok'; text: string }
   if (!s.review.includes('people') && !s.prohibited.includes('decisions')) out.push({ level: 'warn', text: 'Nothing requires human review of decisions about people. UK GDPR Article 22 restricts solely automated decisions with significant effects.' })
   if (!s.prohibited.includes('secrets')) out.push({ level: 'warn', text: 'Credentials are not explicitly banned from prompts. Add it: it is the most common real leak.' })
   if (!s.contact) out.push({ level: 'warn', text: 'No contact for reporting incidents or asking questions.' })
-  if (s.training === 'none') out.push({ level: 'warn', text: 'No training requirement. The EU AI Act expects AI literacy from staff who use AI (Article 4, in force since February 2025) if you operate in the EU, and policies without training are rarely followed.' })
+  if (s.training === 'none') out.push({ level: 'warn', text: 'No training requirement. If you operate in the EU, the AI Act requires providers and deployers to take measures supporting their staff’s AI literacy (Article 4, as amended in 2026), and policies without training are rarely followed.' })
   if (s.agents === 'review') out.push({ level: 'info', text: 'Staff may set up AI agents that act on systems. Require least-privilege accounts and keep humans approving actions that change data or send messages.' })
   if (!out.some((o) => o.level === 'warn')) out.push({ level: 'ok', text: 'The main risks are covered. Have HR and legal review the wording before you publish it.' })
   return out

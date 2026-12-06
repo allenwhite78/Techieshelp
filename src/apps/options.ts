@@ -153,5 +153,11 @@ export const appComponentOptions = [
   { label: 'Query Cost Estimator', value: 'query-cost-estimator' },
   { label: 'Incident Comms Builder', value: 'incident-comms-builder' },
   { label: 'Day Rate Converter', value: 'day-rate-salary-converter' },
+  { label: 'AI Model Selector', value: 'ai-model-selector' },
+  { label: 'IT Prompt Library', value: 'it-prompt-library' },
+  { label: 'Tool Schema Builder', value: 'tool-schema-builder' },
+  { label: 'EU AI Act Classifier', value: 'eu-ai-act-classifier' },
+  { label: 'AI Vendor Questionnaire', value: 'ai-vendor-questionnaire' },
+  { label: 'Prompt Injection Tests', value: 'prompt-injection-tests' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

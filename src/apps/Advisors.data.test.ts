@@ -4,12 +4,13 @@ import * as cloud from './CloudSelector.data'
 import * as db from './DbSelector.data'
 import * as integ from './Integration.data'
 import * as iot from './IotProtocol.data'
+import * as aim from './AiModel.data'
 
 const top = (m: typeof cloud, a: Record<string, string[]>) => rank(m.CANDIDATES, m.QUESTIONS, a)[0].candidate.id
 
 describe('advisor data', () => {
   it('every effect points at a real candidate', () => {
-    for (const m of [cloud, db, integ, iot] as (typeof cloud)[]) {
+    for (const m of [cloud, db, integ, iot, aim] as (typeof cloud)[]) {
       const ids = new Set(m.CANDIDATES.map((c) => c.id))
       for (const q of m.QUESTIONS) for (const c of q.choices) for (const e of c.effects) expect(ids.has(e.c), `${q.id}/${c.v} → ${e.c}`).toBe(true)
     }
@@ -44,5 +45,16 @@ describe('advisor data', () => {
     expect(t({ power: ['mains'], downlink: ['realtime'], market: ['building'] })).toBe('ethernet')
     expect(t({ range: ['wide'], power: ['years'], data: ['tiny'], market: ['outdoor'], infra: ['carrier'] })).toBe('nbiot')
     expect(new Set(iot.SPECS.map((x) => x.id))).toEqual(new Set(iot.CANDIDATES.map((c) => c.id)))
+  })
+  it('AI model selector gives sensible answers', () => {
+    const t = (a: Record<string, string[]>) => top(aim as unknown as typeof cloud, a)
+    expect(t({ task: ['staff'], team: ['none'] })).toBe('buy')
+    expect(t({ task: ['docs'], data: ['regulated'], hosting: ['ourcloud'] })).toBe('rag')
+    expect(t({ task: ['reason'], data: ['public'], volume: ['low'] })).toBe('frontier')
+    expect(t({ task: ['product'], data: ['regulated'], hosting: ['ourcloud'] })).toBe('cloud')
+    expect(t({ task: ['extract'], volume: ['high'], latency: ['instant'] })).toBe('small')
+    expect(t({ task: ['product'], data: ['airgap'], hosting: ['onprem'], team: ['ml'] })).toBe('selfhost')
+    expect(t({ task: ['product'], hosting: ['offline'] })).toBe('device')
+    expect(t({ task: ['numbers'] })).toBe('classic')
   })
 })

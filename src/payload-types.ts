@@ -540,6 +540,12 @@ export interface App {
         | 'query-cost-estimator'
         | 'incident-comms-builder'
         | 'day-rate-salary-converter'
+        | 'ai-model-selector'
+        | 'it-prompt-library'
+        | 'tool-schema-builder'
+        | 'eu-ai-act-classifier'
+        | 'ai-vendor-questionnaire'
+        | 'prompt-injection-tests'
         | 'placeholder'
       )
     | null;
