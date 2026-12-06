@@ -12,7 +12,7 @@ import type { App } from '@/payload-types'
 
 export const metadata: Metadata = pageMeta({
   title: 'Tool roadmap',
-  description: 'Every tool live, in development and planned on Techies Help, by category and delivery wave: architecture, security, networking, sysadmin, infrastructure, developer utilities, Microsoft 365 and cloud cost.',
+  description: 'Every tool live, in development and planned on Techies Help, by category and delivery wave: architecture, security, networking, sysadmin, infrastructure, developer utilities, Microsoft 365, cloud cost, AI, IoT, data, service management, SRE and IT leadership.',
   path: '/roadmap',
   kicker: 'Roadmap',
 })
@@ -24,6 +24,9 @@ const WAVES = [
   { key: '4', name: 'Wave 4', label: 'Backlog', goal: 'Long-tail tools, prioritised by demand and feedback.' },
   { key: '5', name: 'Wave 5', label: 'Community toolbox', goal: 'The next 38 tools across every category, built in batches.' },
   { key: '6', name: 'Wave 6', label: "Engineer's toolbox", goal: 'Another 39 everyday tools across every category, built in batches.' },
+  { key: '7', name: 'Wave 7', label: 'New frontiers: quick wins', goal: 'Six new categories (AI, IoT, data, service management, SRE and leadership), each launched with practical calculators and builders.' },
+  { key: '8', name: 'Wave 8', label: 'New frontiers: depth', goal: 'Decision tools, generators and planners for the new categories.' },
+  { key: '9', name: 'Wave 9', label: 'Flagships', goal: 'AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial and Web Bluetooth.' },
 ]
 const ORDER: Record<string, number> = { live: 0, beta: 1, 'coming-soon': 2, planned: 3 }
 

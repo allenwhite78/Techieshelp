@@ -311,7 +311,7 @@ export function fromSheets(sheets: Record<string, string[][]>): Landscape {
 
 // ---------- CSV ----------
 
-export function csvParse(text: string): string[][] {
+export function csvParse(text: string, delim = ','): string[][] {
   const t = text.replace(/^﻿/, '')
   const rows: string[][] = []
   let row: string[] = [], cell = '', q = false
@@ -320,7 +320,7 @@ export function csvParse(text: string): string[][] {
     if (q) {
       if (ch === '"' && t[i + 1] === '"') { cell += '"'; i++ } else if (ch === '"') q = false; else cell += ch
     } else if (ch === '"') q = true
-    else if (ch === ',') { row.push(cell); cell = '' }
+    else if (ch === delim) { row.push(cell); cell = '' }
     else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = '' }
     else cell += ch
   }

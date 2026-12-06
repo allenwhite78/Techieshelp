@@ -28,7 +28,7 @@ export default function SiteFooter({ settings, showCookieButton, topics, tools }
           <nav aria-label="Topics">
             <h4>Topics</h4>
             <ul>
-              {topics.slice(0, 8).map((c) => <li key={c.id}><Link href={`/topics/${c.slug}`}>{c.name}</Link></li>)}
+              {topics.map((c) => <li key={c.id}><Link href={`/topics/${c.slug}`}>{c.name}</Link></li>)}
               <li><Link href="/tags">All tags →</Link></li>
             </ul>
           </nav>

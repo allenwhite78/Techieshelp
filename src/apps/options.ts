@@ -124,5 +124,11 @@ export const appComponentOptions = [
   { label: 'Wi-Fi Channel & Capacity Planner', value: 'wifi-planner' },
   { label: 'Email Delivery Troubleshooter', value: 'mail-flow-troubleshooter' },
   { label: 'C4 & ArchiMate Diagram Generator', value: 'architecture-diagram-generator' },
+  { label: 'LLM VRAM & GPU Calculator', value: 'llm-vram-calculator' },
+  { label: 'LoRaWAN Airtime & Duty-Cycle Calculator', value: 'lorawan-airtime' },
+  { label: 'Schema Converter', value: 'schema-converter' },
+  { label: 'Incident Priority Matrix', value: 'incident-priority-matrix' },
+  { label: 'SLO & Error Budget Calculator', value: 'slo-error-budget' },
+  { label: 'Business Case Builder', value: 'business-case-builder' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

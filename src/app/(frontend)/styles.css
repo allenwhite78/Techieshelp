@@ -862,3 +862,54 @@ table.result.mf-table td { white-space: normal; overflow-wrap: anywhere; }
 .ad-canvas.fit svg { width: 100%; height: auto; }
 .ad-canvas [data-id] { cursor: pointer; }
 .ad-downloads { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }
+
+/* LLM VRAM calculator */
+.vram-bar { position: relative; display: flex; height: 26px; border-radius: 8px; overflow: visible; background: rgb(var(--tint) / 0.05); border: 1px solid var(--line); margin: 14px 0 6px; }
+.vram-bar span { height: 100%; }
+.vram-bar span:first-child { border-radius: 7px 0 0 7px; }
+.vram-bar .w, .vram-legend .w { background: var(--violet); }
+.vram-bar .k, .vram-legend .k { background: var(--cyan); }
+.vram-bar .o, .vram-legend .o { background: var(--amber); }
+.vram-bar .cap { position: absolute; top: -5px; bottom: -5px; width: 0; border-left: 2.5px dashed var(--text); }
+.vram-legend { font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.vram-legend span { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: -8px; vertical-align: -1px; }
+.vram-legend .cap-key { border-left: 2.5px dashed var(--text); border-radius: 0; width: 3px; }
+.vram-warn { font-size: 15px; color: var(--amber); padding-left: 20px; }
+button.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-align: left; }
+button.linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tool .bad { color: var(--rose); }
+table.result.lora-table td { white-space: normal; }
+table.result.sc-table td { white-space: normal; overflow-wrap: anywhere; }
+table.result.sc-table select { min-width: 120px; padding: 4px 8px; }
+
+/* Incident priority matrix */
+.ip-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 12px; }
+@media (max-width: 860px) { .ip-layout { grid-template-columns: 1fr; } }
+.ip-form { display: grid; gap: 8px; }
+table.result.ip-matrix th { font-size: 13px; }
+table.result.ip-matrix td { padding: 4px; }
+.ip-cell { display: block; width: 100%; padding: 10px 0; border-radius: 8px; border: 1px solid color-mix(in oklab, var(--pc) 50%, transparent); background: color-mix(in oklab, var(--pc) 16%, transparent); color: inherit; font: 700 15px var(--mono); text-align: center; }
+button.ip-cell { cursor: pointer; }
+td.hit .ip-cell { background: var(--pc); color: #111; box-shadow: 0 0 0 3px color-mix(in oklab, var(--pc) 35%, transparent); }
+.ip-verdict { margin: 16px 0; }
+.ip-verdict ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
+table.result.ip-targets input[type="number"] { width: 90px; }
+table.result.ip-targets td { white-space: nowrap; }
+.slo-bar { position: relative; height: 18px; border-radius: 9px; background: rgb(var(--tint) / 0.06); border: 1px solid var(--line); margin: 12px 0; }
+.slo-bar span { display: block; height: 100%; border-radius: 9px; }
+.slo-bar i { position: absolute; top: -5px; bottom: -5px; border-left: 2.5px dashed var(--text); }
+
+/* Business case builder */
+.bc-options { display: grid; gap: 14px; }
+.bc-option { border: 1px solid var(--line); border-left: 4px solid var(--oc); border-radius: 12px; padding: 12px 16px; background: rgb(var(--tint) / 0.02); }
+.bc-option.pref { box-shadow: 0 0 0 1px var(--oc); }
+.bc-head { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+.bc-head input[aria-label$="name"] { font-weight: 700; flex: 1; min-width: 0; }
+.bc-pref { display: flex; gap: 6px; align-items: center; font-size: 14px; white-space: nowrap; }
+.bc-res { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 4px; }
+.bc-res b { color: var(--text); font-weight: 600; }
+.bc-chart { width: 100%; height: auto; color: var(--text); }
+.bc-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; color: var(--muted); }
+.bc-key i { display: inline-block; width: 14px; height: 3px; margin-right: 6px; vertical-align: middle; }
+.bc-tool textarea { min-height: 0; height: auto; font-family: inherit; }
+.bc-chart { max-width: 760px; display: block; }

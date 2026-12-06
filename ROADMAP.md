@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 124 live · 0 in development · 0 planned.
+**191 tools in 14 categories.** 130 live · 0 in development · 61 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -162,6 +162,88 @@ _Another 39 everyday tools across every category, built in five batches._
 - ✅ Live **Spot & Preemptible Savings Estimator** (Cloud & FinOps)
 - ✅ Live **Cloud Unit Economics Calculator** (Cloud & FinOps)
 
+### Wave 7 · New frontiers: quick wins
+
+_Six new categories (AI, IoT, data, service management, SRE and leadership), each launched with practical calculators and builders._
+
+- ✅ Live **LLM VRAM & GPU Calculator** (AI & Automation)
+- 📋 Planned **RAG Sizing & Cost Planner** (AI & Automation)
+- 📋 Planned **Token Counter & Context Visualiser** (AI & Automation)
+- 📋 Planned **AI ROI Calculator** (AI & Automation)
+- 📋 Planned **Agent Instructions Builder** (AI & Automation)
+- 📋 Planned **MCP Server Config Builder** (AI & Automation)
+- 📋 Planned **AI Acceptable Use Policy Generator** (AI & Automation)
+- 📋 Planned **Safe-to-Paste Redactor** (AI & Automation)
+- 📋 Planned **IoT Battery Life Calculator** (IoT & Edge)
+- ✅ Live **LoRaWAN Airtime & Duty-Cycle Calculator** (IoT & Edge)
+- 📋 Planned **Sensor Data Volume Calculator** (IoT & Edge)
+- 📋 Planned **IoT Wireless Protocol Selector** (IoT & Edge)
+- 📋 Planned **MQTT Topic & ACL Designer** (IoT & Edge)
+- 📋 Planned **Modbus Register Decoder** (IoT & Edge)
+- 📋 Planned **UK PSTI & ETSI EN 303 645 Readiness** (IoT & Edge)
+- 📋 Planned **Data Contract Generator** (Data & Integration)
+- ✅ Live **Schema Converter** (Data & Integration)
+- 📋 Planned **Query Scan Cost Estimator** (Data & Integration)
+- 📋 Planned **File Format Comparer** (Data & Integration)
+- ✅ Live **Incident Priority Matrix** (Service Management & Operations)
+- 📋 Planned **Major Incident Comms Builder** (Service Management & Operations)
+- 📋 Planned **Change Risk Assessment** (Service Management & Operations)
+- 📋 Planned **Blameless Postmortem Generator** (Service Management & Operations)
+- ✅ Live **SLO & Error Budget Calculator** (SRE & Observability)
+- 📋 Planned **Log Query Translator** (SRE & Observability)
+- 📋 Planned **Alert Rule Builder** (SRE & Observability)
+- 📋 Planned **IT Budget Planner** (IT Leadership & Careers)
+- ✅ Live **Business Case Builder** (IT Leadership & Careers)
+- 📋 Planned **Contractor Day Rate ↔ Salary Converter** (IT Leadership & Careers)
+
+### Wave 8 · New frontiers: depth
+
+_The rest of the new categories: decision tools, generators and planners._
+
+- 📋 Planned **AI Model Selector** (AI & Automation)
+- 📋 Planned **IT Prompt Library** (AI & Automation)
+- 📋 Planned **Tool Definition & JSON Schema Builder** (AI & Automation)
+- 📋 Planned **EU AI Act Risk Classifier** (AI & Automation)
+- 📋 Planned **AI Vendor Security Questionnaire** (AI & Automation)
+- 📋 Planned **Prompt Injection Test Pack** (AI & Automation)
+- 📋 Planned **RF Link Budget & Range Estimator** (IoT & Edge)
+- 📋 Planned **IoT Hub & IoT Core Cost Estimator** (IoT & Edge)
+- 📋 Planned **Home Assistant YAML Generator** (IoT & Edge)
+- 📋 Planned **ESPHome Config Builder** (IoT & Edge)
+- 📋 Planned **IoT Device Provisioning Helper** (IoT & Edge)
+- 📋 Planned **OT Network Segmentation Planner** (IoT & Edge)
+- 📋 Planned **Data Lake Partitioning Planner** (Data & Integration)
+- 📋 Planned **Data Integration Pattern Advisor** (Data & Integration)
+- 📋 Planned **Data Quality Rule Builder** (Data & Integration)
+- 📋 Planned **Data Product Canvas** (Data & Integration)
+- 📋 Planned **Data Retention & Deletion Planner** (Data & Integration)
+- 📋 Planned **Integration Retry & Error Handling Builder** (Data & Integration)
+- 📋 Planned **On-Call Rota Planner** (Service Management & Operations)
+- 📋 Planned **Knowledge Article Builder** (Service Management & Operations)
+- 📋 Planned **SLA & OLA Builder** (Service Management & Operations)
+- 📋 Planned **Root Cause Worksheet** (Service Management & Operations)
+- 📋 Planned **Service Catalogue Entry Builder** (Service Management & Operations)
+- 📋 Planned **Observability Cost Estimator** (SRE & Observability)
+- 📋 Planned **Golden Signals Dashboard Generator** (SRE & Observability)
+- 📋 Planned **Synthetic Check Planner** (SRE & Observability)
+- 📋 Planned **Toil & Automation ROI Calculator** (SRE & Observability)
+- 📋 Planned **IT Strategy on a Page** (IT Leadership & Careers)
+- 📋 Planned **Certification Path Planner** (IT Leadership & Careers)
+- 📋 Planned **Team Skills Matrix** (IT Leadership & Careers)
+- 📋 Planned **IT Interview Question Bank** (IT Leadership & Careers)
+- 📋 Planned **Contract Renewal Calendar** (IT Leadership & Careers)
+
+### Wave 9 · Flagships
+
+_AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial and Web Bluetooth._
+
+- 📋 Planned **Local Log & Error Explainer** (AI & Automation)
+- 📋 Planned **Local Speech-to-Text** (AI & Automation)
+- 📋 Planned **Semantic Search Playground** (AI & Automation)
+- 📋 Planned **Local PII Detector** (AI & Automation)
+- 📋 Planned **Web Serial Terminal** (IoT & Edge)
+- 📋 Planned **Web Bluetooth BLE Explorer** (IoT & Edge)
+
 ## By category
 
 ### △ Architecture & Design
@@ -183,9 +265,9 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need, with headroom and N+1. | 5 | ✅ Live | Infrastructure & Capacity | high-availability, cost |
 | **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | ✅ Live | Cloud & FinOps | azure, aws, cost |
 | **Risk Register & RAID Log** <br>`/apps/raid-log-generator` | Capture risks, assumptions, issues and dependencies with likelihood-impact scoring, a heat map and owners, and export to CSV or Markdown. | 5 | ✅ Live |  | governance, documentation |
-| **Weighted Decision Matrix** <br>`/apps/decision-matrix` | Score options against weighted criteria for build-vs-buy or vendor selection, see the ranking and how sensitive it is to the weights, and export the result. | 6 | ✅ Live |  | governance, documentation |
+| **Weighted Decision Matrix** <br>`/apps/decision-matrix` | Score options against weighted criteria for build-vs-buy or vendor selection, see the ranking and how sensitive it is to the weights, and export the result. | 6 | ✅ Live | IT Leadership & Careers | governance, documentation |
 | **Non-Functional Requirements Builder** <br>`/apps/nfr-builder` | Pick quality attributes such as availability, performance, security, scalability and recoverability, set targets, and get measurable non-functional requirement statements with acceptance tests. | 6 | ✅ Live |  | documentation, high-availability |
-| **Tech Debt Register & Prioritiser** <br>`/apps/tech-debt-register` | Record technical debt items, score their impact, risk and effort, and get a ranked backlog with quick wins highlighted. Kept in your browser, exportable to CSV and Markdown. | 6 | ✅ Live |  | governance |
+| **Tech Debt Register & Prioritiser** <br>`/apps/tech-debt-register` | Record technical debt items, score their impact, risk and effort, and get a ranked backlog with quick wins highlighted. Kept in your browser, exportable to CSV and Markdown. | 6 | ✅ Live | IT Leadership & Careers | governance |
 | **Architecture Principles Generator** <br>`/apps/architecture-principles` | Choose from a library of common architecture principles or write your own, and get them in TOGAF format (statement, rationale, implications) ready for a wiki or design authority pack. | 6 | ✅ Live |  | governance, documentation |
 | **Solution Design (HLD) Generator** <br>`/apps/hld-generator` | Fill in a short form about the solution and get a structured high-level design document in Markdown, with every section a design authority expects and prompts for what is still missing. | 6 | ✅ Live |  | documentation |
 
@@ -199,7 +281,7 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **SSL/TLS Certificate & CSR Toolkit** <br>`/apps/ssl-certificate-csr-toolkit` | Decode PEM certificates and CSRs to check Subject Alternative Names, key strength and expiry, and build a complete SAN list and CSR config for multi-name services. _Includes the earlier "Certificate SAN Builder" idea._ | 2 | ✅ Live | Networking & DNS | certificates, exchange |
 | **Security Header & CSP Builder** <br>`/apps/security-header-builder` | Generates Content-Security-Policy, HSTS, Permissions-Policy and related headers, with ready-to-paste config for Nginx, Apache, Caddy, Cloudflare and IIS. | 2 | ✅ Live | Networking & DNS | certificates |
 | **CVSS v4.0 / v3.1 Calculator** <br>`/apps/cvss-calculator` | An interactive CVSS v4.0 and v3.1 calculator that produces the severity rating and vector string, with plain-English explanations of each metric. | 4 | ✅ Live |  | incident-response, compliance |
-| **Incident Response Triage Playbooks** <br>`/apps/incident-response-playbooks` | Interactive triage and containment checklists for ransomware, compromised Microsoft 365 accounts and phishing, with an exportable timestamped log of the actions taken. | 4 | ✅ Live | Microsoft 365 & Endpoint | incident-response, microsoft-365 |
+| **Incident Response Triage Playbooks** <br>`/apps/incident-response-playbooks` | Interactive triage and containment checklists for ransomware, compromised Microsoft 365 accounts and phishing, with an exportable timestamped log of the actions taken. | 4 | ✅ Live | Microsoft 365 & Endpoint, Service Management & Operations | incident-response, microsoft-365, incident-management |
 | **Compliance Readiness Mapper** <br>`/apps/compliance-readiness-mapper` | Answer 24 common security controls once and see your readiness for Cyber Essentials, ISO 27001, SOC 2, NIST CSF 2.0, NIS2 and GDPR, with clause references and an exportable gap list. | 3 | ✅ Live |  | compliance |
 | **Log & Config Sanitizer** <br>`/apps/log-sanitizer` | Removes or consistently masks internal IPs, MAC addresses, hostnames, usernames and email addresses from logs and configs, so you can share them with vendor support safely. Runs entirely in your browser. | 1 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
 | **Phishing Triage Checklist** <br>`/apps/phishing-triage-checklist` | Walk through sender, header, link and attachment checks for a reported email and get a verdict (safe, spam, phishing) with the next steps and a ticket note. | 5 | ✅ Live | Microsoft 365 & Endpoint | email-security, incident-response |
@@ -308,13 +390,13 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 |---|---|---|---|---|---|
 | **Microsoft 365 Licence Comparison** <br>`/apps/m365-license-matrix` | A filterable matrix that matches the features you need, such as Intune, Defender, Entra ID P1/P2 and desktop apps, to the most cost-effective Microsoft 365 plan or add-on. | 2 | ✅ Live | Cloud & FinOps | microsoft-365, cost, identity |
 | **Windows Error Code & BSOD Translator** <br>`/apps/windows-error-translator` | A searchable lookup for Windows hex error codes, Windows Update errors and stop codes, with likely causes and the commands to check each one, and decodes the structure of any HRESULT or NTSTATUS so unknown codes still point somewhere useful. _Includes the earlier "Error Code Explainer" idea. An opt-in, labelled AI explainer for unknown codes is a possible later addition._ | 2 | ✅ Live |  | windows, troubleshooting |
-| **SLA & Downtime Calculator** <br>`/apps/sla-downtime-calculator` | Converts availability percentages into allowed downtime per day, month and year, and calculates the combined SLA of dependent services. | 1 | ✅ Live | Architecture & Design | high-availability |
+| **SLA & Downtime Calculator** <br>`/apps/sla-downtime-calculator` | Converts availability percentages into allowed downtime per day, month and year, and calculates the combined SLA of dependent services. | 1 | ✅ Live | Architecture & Design, SRE & Observability | high-availability, slo |
 | **Conditional Access Policy Planner** <br>`/apps/conditional-access-planner` | Builds a baseline set of Microsoft Entra Conditional Access policies (MFA, legacy authentication, device compliance, risk) from your licensing and requirements, with break-glass accounts covered. | 3 | ✅ Live | Security & Compliance | identity, microsoft-365 |
 | **Teams Policy Comparer** <br>`/apps/teams-policy-comparer` | Paste the output of Get-CsTeamsMeetingPolicy (or messaging and calling policies) and compare policies side by side, with each setting explained. | 5 | ✅ Live |  | teams, microsoft-365, powershell |
 | **SharePoint Permission Planner** <br>`/apps/sharepoint-permission-planner` | Plan SharePoint sites, libraries and permission levels, spot broken inheritance and over-sharing risks, and export the plan with PnP PowerShell. | 5 | ✅ Live |  | sharepoint, governance |
 | **Email Delivery Troubleshooter** <br>`/apps/mail-flow-troubleshooter` | A guided troubleshooter for bounces, spam foldering and spoofing, that decodes NDR codes and checks MX, SPF, DKIM and DMARC for a domain (opt-in DNS lookup). | 5 | ✅ Live | Networking & DNS | email-security, dns, exchange |
 | **Intune Compliance Baseline Generator** <br>`/apps/intune-compliance-baseline` | Generates Intune compliance policies for Windows, macOS, iOS and Android from a few choices, as JSON and a Graph PowerShell script. | 5 | ✅ Live | Security & Compliance | intune, compliance |
-| **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | ✅ Live | Security & Compliance | microsoft-365, ai, governance |
+| **Microsoft 365 Copilot Readiness Checklist** <br>`/apps/copilot-readiness-checklist` | A readiness assessment for Microsoft 365 Copilot covering licensing, oversharing, sensitivity labels, DLP and adoption, with a prioritised action plan. | 5 | ✅ Live | Security & Compliance, AI & Automation | microsoft-365, ai, governance |
 | **M365 Naming & Governance Policy Generator** <br>`/apps/m365-governance-generator` | Builds a governance policy for Teams, Microsoft 365 groups and SharePoint: naming conventions, who can create, guest access, expiry and retention, with the settings to apply them. | 5 | ✅ Live |  | governance, teams, sharepoint |
 | **Entra Admin Role Finder** <br>`/apps/entra-role-finder` | Search for an admin task such as resetting passwords, managing Intune or reading audit logs and get the least-privileged Microsoft Entra and Microsoft 365 roles that can do it, instead of Global Administrator. | 6 | ✅ Live | Security & Compliance | identity, microsoft-365 |
 | **Microsoft Graph Permission Finder** <br>`/apps/graph-permission-finder` | Look up common Microsoft Graph API calls and see the least-privileged delegated and application permissions, whether admin consent is needed, and the PowerShell cmdlet equivalent. | 6 | ✅ Live | Data & Developer Utilities | microsoft-365, api, identity |
@@ -330,7 +412,7 @@ Cloud cost, migration and TCO tools: know the bill before you commit.
 |---|---|---|---|---|---|
 | **VMware Exit Calculator** <br>`/apps/vmware-exit-calculator` | Models your estate’s cores, VMs and storage and compares the multi-year cost and effort of staying on VMware or moving to Hyper-V, Proxmox or the public cloud. | 3 | ✅ Live | Infrastructure & Capacity | vmware, cost, azure, aws |
 | **Cloud vs On-Premises TCO Estimator** <br>`/apps/cloud-vs-onprem-tco` | A side-by-side comparison of hardware capex, power, space and licensing against monthly cloud spend for the same workload, over three to five years. | 3 | ✅ Live | Infrastructure & Capacity | cost, azure, aws |
-| **LLM Token & API Cost Estimator** <br>`/apps/llm-cost-estimator` | Estimates token usage and monthly cost for AI features from prompt sizes, request volumes and caching, so you can compare model options before you build. | 2 | ✅ Live | Data & Developer Utilities | ai, cost, api |
+| **LLM Token & API Cost Estimator** <br>`/apps/llm-cost-estimator` | Estimates token usage and monthly cost for AI features from prompt sizes, request volumes and caching, so you can compare model options before you build. | 2 | ✅ Live | Data & Developer Utilities, AI & Automation | ai, cost, api, llm |
 | **Reservations & Savings Plan Break-even** <br>`/apps/reservation-breakeven` | Compares on-demand, reserved instance and savings plan pricing over one and three years, showing the break-even point and the risk if usage drops. | 4 | ✅ Live |  | cost, azure, aws |
 | **Cloud Egress Cost Estimator** <br>`/apps/egress-cost-estimator` | Estimates data transfer charges between regions, zones, the internet and on-premises for AWS and Azure, which helps when designing replication and hybrid connectivity. | 4 | ✅ Live | Networking & DNS | cost, azure, aws, networking |
 | **Cloud Tagging Strategy Builder** <br>`/apps/tag-strategy-builder` | Designs a tagging standard for cost allocation and ownership, and generates Azure Policy and AWS tag policy definitions to enforce it. | 5 | ✅ Live |  | cost, azure, aws, governance |
@@ -342,7 +424,116 @@ Cloud cost, migration and TCO tools: know the bill before you commit.
 | **Azure Hybrid Benefit Calculator** <br>`/apps/hybrid-benefit-calculator` | Estimates Azure Hybrid Benefit savings for Windows Server and SQL Server from your VMs and licences with Software Assurance, including core licensing rules and the dual-use period. | 6 | ✅ Live | Microsoft 365 & Endpoint | azure, cost, windows |
 | **Storage Lifecycle Tiering Savings** <br>`/apps/storage-lifecycle-savings` | Models moving data between hot, cool, cold and archive tiers in S3 and Azure Blob by age, including retrieval and early-deletion charges, and generates the lifecycle policy JSON. | 6 | ✅ Live | Infrastructure & Capacity | storage, cost, azure, aws |
 | **Spot & Preemptible Savings Estimator** <br>`/apps/spot-savings-estimator` | Estimates savings from spot and preemptible VMs for a workload mix, factors in interruption rates and rework, and rates each workload’s suitability with the reasons. | 6 | ✅ Live |  | cost, azure, aws, gcp |
-| **Cloud Unit Economics Calculator** <br>`/apps/unit-economics-calculator` | Turns your cloud bill and business volumes into unit costs (per customer, per transaction, per GB), splits fixed and variable spend, and projects the unit cost as you grow. | 6 | ✅ Live |  | cost |
+| **Cloud Unit Economics Calculator** <br>`/apps/unit-economics-calculator` | Turns your cloud bill and business volumes into unit costs (per customer, per transaction, per GB), splits fixed and variable spend, and projects the unit cost as you grow. | 6 | ✅ Live | IT Leadership & Careers | cost |
+
+### ✦ AI & Automation
+
+Plan, build and govern AI safely: sizing, costs, prompts, agent configs and policies, plus local AI that runs on your own GPU.
+
+| Tool | What it does | Wave | Status | Also in | Tags |
+|---|---|---|---|---|---|
+| **LLM VRAM & GPU Calculator** <br>`/apps/llm-vram-calculator` | Model size × quantisation × context length and batch gives memory for weights, KV cache and overhead, which GPUs and Apple silicon fit, and rough tokens per second. | 7 | ✅ Live | Infrastructure & Capacity | llm, local-ai |
+| **RAG Sizing & Cost Planner** <br>`/apps/rag-planner` | Plan a retrieval-augmented generation system: pages, chunk size and overlap, embeddings, vector storage and query costs across common models and stores. | 7 | 📋 Planned | Data & Integration | rag, llm, cost |
+| **Token Counter & Context Visualiser** <br>`/apps/token-counter` | Paste a prompt and documents to see an approximate token count per model family and how much of each context window it fills. | 7 | 📋 Planned | Data & Developer Utilities | llm, prompts |
+| **AI Model Selector** <br>`/apps/ai-model-selector` | Task type, data sensitivity, latency, budget and hosting preference give suitable model classes and deployment options, with trade-offs. | 8 | 📋 Planned | Architecture & Design | llm, ai-governance |
+| **AI ROI Calculator** <br>`/apps/ai-roi-calculator` | Users × adoption × hours saved × loaded cost against licence and enablement costs, with payback period and sensitivity. | 7 | 📋 Planned | IT Leadership & Careers | ai, cost, budgeting |
+| **Agent Instructions Builder** <br>`/apps/agent-instructions-builder` | A form that writes CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules: stack, commands, conventions, rules, and test and review steps. | 7 | 📋 Planned | Data & Developer Utilities | llm, prompts, documentation |
+| **MCP Server Config Builder** <br>`/apps/mcp-config-builder` | Pick MCP servers and get the JSON for each client, with notes on what each server can access and how to keep secrets in environment variables. | 7 | 📋 Planned | Data & Developer Utilities | llm, json-yaml |
+| **IT Prompt Library** <br>`/apps/it-prompt-library` | Searchable prompt templates for incident summaries, change requests, KB articles, log triage, RCAs and user comms, with fill-in fields. | 8 | 📋 Planned | Service Management & Operations | prompts, llm |
+| **Tool Definition & JSON Schema Builder** <br>`/apps/tool-schema-builder` | Design tool parameters visually and get JSON Schema plus tool definitions in OpenAI, Anthropic and Gemini formats, with validation of a sample call. | 8 | 📋 Planned | Data & Developer Utilities | llm, json-yaml, api |
+| **AI Acceptable Use Policy Generator** <br>`/apps/ai-acceptable-use-policy` | Approved tools, data rules, human review, disclosure and IP rules give an editable AI acceptable use policy aligned to ISO 42001 themes. | 7 | 📋 Planned | Security & Compliance | ai-governance, governance, compliance |
+| **EU AI Act Risk Classifier** <br>`/apps/eu-ai-act-classifier` | Answer questions about a use case to see whether it is prohibited, high-risk, limited or minimal risk, with the obligations and dates that apply. | 8 | 📋 Planned | Security & Compliance | ai-governance, compliance |
+| **AI Vendor Security Questionnaire** <br>`/apps/ai-vendor-questionnaire` | Vendor security questions extended for AI: training on your data, retention, hosting region, sub-processors, evaluation and incidents. | 8 | 📋 Planned | Security & Compliance | ai-governance, compliance |
+| **Prompt Injection Test Pack** <br>`/apps/prompt-injection-tests` | A checklist and categorised test prompts (direct, indirect, exfiltration, tool misuse) to run against your own AI feature, with mitigations. | 8 | 📋 Planned | Security & Compliance | llm, ai-governance |
+| **Safe-to-Paste Redactor** <br>`/apps/ai-paste-redactor` | Strips secrets, IPs, hostnames, emails, names and IDs with consistent placeholders, and keeps a reversible mapping in the page. | 7 | 📋 Planned | Security & Compliance | llm, ai-governance |
+| **Local Log & Error Explainer** <br>`/apps/local-log-explainer` | A small language model running on your GPU summarises a pasted log or error and suggests next steps. Nothing leaves your device. | 9 | 📋 Planned | Sysadmin & Command Builders | local-ai, troubleshooting |
+| **Local Speech-to-Text** <br>`/apps/local-speech-to-text` | Whisper running in your browser turns recordings into timestamped transcripts, then optional incident notes or action lists. | 9 | 📋 Planned |  | local-ai |
+| **Semantic Search Playground** <br>`/apps/semantic-search-playground` | Paste documents, chunk and embed them locally, then search and see similarity scores, nearest chunks and a 2D projection. | 9 | 📋 Planned | Data & Integration | rag, local-ai |
+| **Local PII Detector** <br>`/apps/local-pii-detector` | A named-entity model running on your device finds people, organisations and locations to highlight and redact. | 9 | 📋 Planned | Security & Compliance | local-ai, compliance |
+
+### ⌁ IoT & Edge
+
+Battery, radio and data calculators, device config builders and security checks for IoT, smart buildings and OT.
+
+| Tool | What it does | Wave | Status | Also in | Tags |
+|---|---|---|---|---|---|
+| **IoT Battery Life Calculator** <br>`/apps/iot-battery-calculator` | Sleep, active and transmit currents and intervals, cell capacity, self-discharge and derating give average current and months of life. | 7 | 📋 Planned |  | iot |
+| **LoRaWAN Airtime & Duty-Cycle Calculator** <br>`/apps/lorawan-airtime` | Spreading factor, bandwidth, coding rate and payload give time on air, maximum messages per hour under EU868 duty cycle, and the TTN fair-use limit. | 7 | ✅ Live | Networking & DNS | lorawan |
+| **RF Link Budget & Range Estimator** <br>`/apps/rf-link-budget` | Transmit power, antenna gains, losses and sensitivity give path loss, margin and estimated range for LoRa, Wi-Fi, BLE and Zigbee. | 8 | 📋 Planned | Networking & DNS | lorawan, wifi |
+| **Sensor Data Volume Calculator** <br>`/apps/iot-data-volume` | Devices × sample rate × payload × protocol overhead give bandwidth, monthly data and time-series storage with retention and downsampling. | 7 | 📋 Planned | Data & Integration | mqtt, storage |
+| **IoT Hub & IoT Core Cost Estimator** <br>`/apps/iot-platform-cost` | Compare Azure IoT Hub tiers and AWS IoT Core connectivity, messaging and rules costs for your fleet, with editable example prices. | 8 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
+| **IoT Wireless Protocol Selector** <br>`/apps/iot-protocol-selector` | Range, power, data rate, ecosystem and cost give the wireless options that fit, with reasons and trade-offs. | 7 | 📋 Planned | Networking & DNS | lorawan, mqtt |
+| **MQTT Topic & ACL Designer** <br>`/apps/mqtt-topic-designer` | Design an MQTT topic hierarchy with naming checks and get a Mosquitto ACL file, an AWS IoT policy and example subscriptions. | 7 | 📋 Planned |  | mqtt, iot |
+| **Home Assistant YAML Generator** <br>`/apps/home-assistant-yaml` | Build Home Assistant automations, template sensors and helpers from a form and get valid YAML. | 8 | 📋 Planned |  | home-assistant, json-yaml |
+| **ESPHome Config Builder** <br>`/apps/esphome-builder` | Board, Wi-Fi, API and OTA plus common sensors and outputs give an ESPHome YAML config, with pin checks and secrets kept as references. | 8 | 📋 Planned |  | home-assistant, json-yaml |
+| **IoT Device Provisioning Helper** <br>`/apps/iot-provisioning-helper` | OpenSSL commands for device certificates, Azure IoT Hub connection string and SAS formats, and AWS IoT thing and policy commands. | 8 | 📋 Planned | Security & Compliance | certificates, azure, aws |
+| **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Convert hex registers to and from int16, uint16, int32, float32 and float64 in every byte and word order, plus Modbus RTU CRC and frames. | 7 | 📋 Planned | Data & Developer Utilities | ot, encoding |
+| **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Place assets into Purdue and IEC 62443 zones, define conduits, and get an allowed-flow matrix and firewall rule outline. | 8 | 📋 Planned | Security & Compliance | ot, firewall, networking |
+| **UK PSTI & ETSI EN 303 645 Readiness** <br>`/apps/psti-readiness` | Check the three PSTI requirements and the wider ETSI EN 303 645 provisions, and get a gap list and statement of compliance outline. | 7 | 📋 Planned | Security & Compliance | compliance, iot |
+| **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
+| **Web Bluetooth BLE Explorer** <br>`/apps/ble-explorer` | Scan, connect, list services and characteristics with known names, read, write and subscribe to notifications. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
+
+### ⛁ Data & Integration
+
+Schemas, data contracts, pipeline patterns and query cost tools for data engineers and integration teams.
+
+| Tool | What it does | Wave | Status | Also in | Tags |
+|---|---|---|---|---|---|
+| **Data Contract Generator** <br>`/apps/data-contract-generator` | Dataset, owner, schema, freshness and quality rules, and classification give a data contract in YAML (Open Data Contract Standard style) and Markdown. | 7 | 📋 Planned |  | data-engineering, governance |
+| **Schema Converter** <br>`/apps/schema-converter` | Infer a schema from sample JSON or CSV and get SQL DDL for four databases, Avro, Glue, JSON Schema, Pydantic and TypeScript types. | 7 | ✅ Live | Data & Developer Utilities | data-engineering, sql, json-yaml |
+| **Query Scan Cost Estimator** <br>`/apps/query-cost-estimator` | Data scanned × frequency gives monthly cost for Athena, BigQuery on-demand and Redshift Spectrum, and the effect of partitioning, compression and columnar formats. | 7 | 📋 Planned | Cloud & FinOps | sql, cost |
+| **Data Lake Partitioning Planner** <br>`/apps/partitioning-planner` | Volume, query patterns and cardinality give partition keys, path layout, file-size targets and Iceberg or Delta notes. | 8 | 📋 Planned |  | data-engineering, storage |
+| **Data Integration Pattern Advisor** <br>`/apps/data-pattern-advisor` | Latency, volume, source type and change capture needs give the integration patterns that fit, with trade-offs and tooling examples. | 8 | 📋 Planned | Architecture & Design | data-engineering, api |
+| **Data Quality Rule Builder** <br>`/apps/data-quality-rules` | Define columns and checks and get dbt tests, a Great Expectations suite and plain SQL checks. | 8 | 📋 Planned |  | data-engineering, sql |
+| **Data Product Canvas** <br>`/apps/data-product-canvas` | Purpose, consumers, inputs, outputs, SLOs, ownership, governance and cost as a one-page canvas. | 8 | 📋 Planned | Architecture & Design | data-engineering, documentation |
+| **Data Retention & Deletion Planner** <br>`/apps/data-retention-planner` | Data categories, legal bases and retention periods give a retention schedule, deletion and anonymisation jobs, and UK GDPR notes. | 8 | 📋 Planned | Security & Compliance | compliance, governance |
+| **Integration Retry & Error Handling Builder** <br>`/apps/integration-retry-builder` | Retry policy, dead-letter handling and idempotency give a timeline plus config for Step Functions, Azure Functions, Logic Apps and code. | 8 | 📋 Planned | Data & Developer Utilities | api, automation |
+| **File Format Comparer** <br>`/apps/file-format-comparer` | Rows, columns and types give estimated size and scan cost for each format and compression codec. | 7 | 📋 Planned |  | data-engineering, storage, cost |
+
+### ⚑ Service Management & Operations
+
+Incident, change, problem and knowledge tools that follow ITIL practice without the paperwork.
+
+| Tool | What it does | Wave | Status | Also in | Tags |
+|---|---|---|---|---|---|
+| **Incident Priority Matrix** <br>`/apps/incident-priority-matrix` | Configure impact and urgency levels and targets to get a P1–P5 priority grid with response and resolution times, then classify incidents. | 7 | ✅ Live |  | itsm, incident-management |
+| **Major Incident Comms Builder** <br>`/apps/incident-comms-builder` | Initial, update and resolution messages for staff, customers and executives, plus a status page entry, with a consistent structure and cadence. | 7 | 📋 Planned | SRE & Observability | incident-management |
+| **Change Risk Assessment** <br>`/apps/change-risk-assessment` | Questions on impact, complexity, testing, backout and timing give a risk score, change type and CAB summary. | 7 | 📋 Planned |  | itsm |
+| **Blameless Postmortem Generator** <br>`/apps/postmortem-generator` | Timeline, impact, contributing factors, what went well and actions with owners give a blameless postmortem document. | 7 | 📋 Planned | SRE & Observability | incident-management, documentation |
+| **On-Call Rota Planner** <br>`/apps/oncall-rota-planner` | People, rotation length, handover time and bank holidays give a rota calendar, fairness stats and an ICS file. | 8 | 📋 Planned | SRE & Observability | incident-management |
+| **Knowledge Article Builder** <br>`/apps/kb-article-builder` | Symptoms, cause, resolution, environment and keywords give a clear knowledge article with a readability check. | 8 | 📋 Planned |  | itsm, documentation |
+| **SLA & OLA Builder** <br>`/apps/sla-ola-builder` | Service hours, availability, response and resolution targets, exclusions and reporting give an SLA and supporting OLAs. | 8 | 📋 Planned |  | itsm, documentation |
+| **Root Cause Worksheet** <br>`/apps/root-cause-worksheet` | Work through 5 Whys and Ishikawa categories to get a structured problem record with actions. | 8 | 📋 Planned |  | itsm, incident-management |
+| **Service Catalogue Entry Builder** <br>`/apps/service-catalogue-entry` | Service description, eligibility, approvals, fulfilment time, cost and support model give a catalogue entry and request form fields. | 8 | 📋 Planned |  | itsm, documentation |
+
+### ◷ SRE & Observability
+
+SLOs, error budgets, alert rules, log queries and monitoring costs.
+
+| Tool | What it does | Wave | Status | Also in | Tags |
+|---|---|---|---|---|---|
+| **SLO & Error Budget Calculator** <br>`/apps/slo-error-budget` | An SLO target and window give the error budget in time and requests, what is left, and multi-window multi-burn-rate alert thresholds. | 7 | ✅ Live |  | slo, observability |
+| **Log Query Translator** <br>`/apps/log-query-translator` | Build a query once and get KQL, Splunk SPL, LogQL, CloudWatch Logs Insights and Elastic ES|QL. | 7 | 📋 Planned | Security & Compliance | observability, troubleshooting |
+| **Alert Rule Builder** <br>`/apps/alert-rule-builder` | Metric, threshold, window, severity and routing give Prometheus rules, CloudWatch alarms and Azure Monitor alerts with runbook links. | 7 | 📋 Planned |  | observability, slo |
+| **Observability Cost Estimator** <br>`/apps/observability-cost` | Hosts, log volume, metric series, traces and retention give monthly cost across common platforms, with reduction tips. | 8 | 📋 Planned | Cloud & FinOps | observability, cost |
+| **Golden Signals Dashboard Generator** <br>`/apps/golden-signals-dashboard` | Service, metrics source and labels give a Grafana dashboard with the four golden signals. | 8 | 📋 Planned |  | observability |
+| **Synthetic Check Planner** <br>`/apps/synthetic-check-planner` | Endpoints, locations and frequency give a check plan, monthly run counts and cost, and example configs. | 8 | 📋 Planned |  | observability |
+| **Toil & Automation ROI Calculator** <br>`/apps/toil-roi-calculator` | Task frequency, minutes per run and error rate against automation effort give payback, hours saved and a prioritised list. | 8 | 📋 Planned | IT Leadership & Careers | automation |
+
+### ♟ IT Leadership & Careers
+
+Budgets, business cases, strategy, skills and careers for IT leads and engineers.
+
+| Tool | What it does | Wave | Status | Also in | Tags |
+|---|---|---|---|---|---|
+| **IT Budget Planner** <br>`/apps/it-budget-planner` | Build an IT budget by category with run and change, capex and opex, per-head and per-device costs and renewals, with indicative benchmarks. | 7 | 📋 Planned |  | budgeting, cost |
+| **Business Case Builder** <br>`/apps/business-case-builder` | Costs, benefits, risks and options give NPV, payback and ROI and a business case in Markdown. | 7 | ✅ Live |  | budgeting, documentation |
+| **IT Strategy on a Page** <br>`/apps/it-strategy-on-a-page` | Vision, principles, objectives, initiatives, measures and risks as a one-page strategy. | 8 | 📋 Planned | Architecture & Design | governance, documentation |
+| **Contractor Day Rate ↔ Salary Converter** <br>`/apps/day-rate-salary-converter` | UK day rates inside and outside IR35, umbrella vs limited company, compared with an equivalent permanent salary. Editable tax assumptions. | 7 | 📋 Planned |  | careers |
+| **Certification Path Planner** <br>`/apps/cert-path-planner` | Role and current skills give suggested certification paths with order, study hours and renewal rules. | 8 | 📋 Planned |  | careers |
+| **Team Skills Matrix** <br>`/apps/skills-matrix` | People × skills with levels give a heat map, single points of failure and training priorities. | 8 | 📋 Planned |  | careers, governance |
+| **IT Interview Question Bank** <br>`/apps/interview-question-bank` | Questions by role and level, with what a good answer covers. | 8 | 📋 Planned |  | careers |
+| **Contract Renewal Calendar** <br>`/apps/contract-renewal-calendar` | Contracts, notice periods and renewal dates give a timeline, notice-by alerts and an ICS calendar. | 8 | 📋 Planned | Cloud & FinOps | budgeting, cost |
 
 ## How to ship a tool
 
