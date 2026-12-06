@@ -151,5 +151,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'mcp-config-builder': dynamic(() => import('./McpConfig')),
   'postmortem-generator': dynamic(() => import('./Postmortem')),
   'alert-rule-builder': dynamic(() => import('./AlertRule')),
+  'token-counter': dynamic(() => import('./TokenCounter')),
+  'ai-roi-calculator': dynamic(() => import('./AiRoi')),
+  'ai-acceptable-use-policy': dynamic(() => import('./AiPolicy')),
+  'ai-paste-redactor': dynamic(() => import('./Redactor')),
+  'iot-data-volume': dynamic(() => import('./IotData')),
+  'iot-protocol-selector': dynamic(() => import('./IotProtocol')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

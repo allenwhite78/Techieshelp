@@ -529,6 +529,12 @@ export interface App {
         | 'mcp-config-builder'
         | 'postmortem-generator'
         | 'alert-rule-builder'
+        | 'token-counter'
+        | 'ai-roi-calculator'
+        | 'ai-acceptable-use-policy'
+        | 'ai-paste-redactor'
+        | 'iot-data-volume'
+        | 'iot-protocol-selector'
         | 'placeholder'
       )
     | null;

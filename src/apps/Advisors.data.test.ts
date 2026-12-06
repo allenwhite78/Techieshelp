@@ -3,12 +3,13 @@ import { rank } from './kit/advisor'
 import * as cloud from './CloudSelector.data'
 import * as db from './DbSelector.data'
 import * as integ from './Integration.data'
+import * as iot from './IotProtocol.data'
 
 const top = (m: typeof cloud, a: Record<string, string[]>) => rank(m.CANDIDATES, m.QUESTIONS, a)[0].candidate.id
 
 describe('advisor data', () => {
   it('every effect points at a real candidate', () => {
-    for (const m of [cloud, db, integ]) {
+    for (const m of [cloud, db, integ, iot] as (typeof cloud)[]) {
       const ids = new Set(m.CANDIDATES.map((c) => c.id))
       for (const q of m.QUESTIONS) for (const c of q.choices) for (const e of c.effects) expect(ids.has(e.c), `${q.id}/${c.v} → ${e.c}`).toBe(true)
     }
@@ -32,5 +33,16 @@ describe('advisor data', () => {
     expect(top(integ, { timing: ['async'], fanout: ['replay'] })).toBe('stream')
     expect(top(integ, { who: ['frontend'], timing: ['push'] })).toBe('realtime')
     expect(top(integ, { who: ['systems'], volume: ['bulk'], timing: ['async'] })).toBe('batch')
+  })
+  it('IoT protocol selector gives sensible answers', () => {
+    const t = (a: Record<string, string[]>) => top(iot as unknown as typeof cloud, a)
+    expect(t({ range: ['site'], power: ['years'], data: ['tiny'], infra: ['own'], fees: ['no'] })).toBe('lorawan')
+    expect(t({ range: ['room'], power: ['years'], infra: ['phone'], market: ['wearable'] })).toBe('ble')
+    expect(t({ range: ['building'], power: ['years'], market: ['home'] })).toBe('thread')
+    expect(t({ range: ['wide'], market: ['assets'], power: ['recharge'] })).toBe('ltem')
+    expect(t({ range: ['building'], power: ['mains'], data: ['media'], infra: ['existing'] })).toBe('wifi')
+    expect(t({ power: ['mains'], downlink: ['realtime'], market: ['building'] })).toBe('ethernet')
+    expect(t({ range: ['wide'], power: ['years'], data: ['tiny'], market: ['outdoor'], infra: ['carrier'] })).toBe('nbiot')
+    expect(new Set(iot.SPECS.map((x) => x.id))).toEqual(new Set(iot.CANDIDATES.map((c) => c.id)))
   })
 })

@@ -2837,4 +2837,129 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'How do I alert before a disk fills?', answer: 'Use a prediction rather than a fixed threshold, for example predict_linear(node_filesystem_avail_bytes[6h], 24*3600) < 0 in Prometheus, which fires when the disk will be full within a day at the current rate.' },
     ],
   },
+  'token-counter': {
+    component: 'token-counter',
+    features: [
+      { title: 'Count every part', description: 'Paste a system prompt, documents and the question separately and see an estimated token count for each, with the likely range.' },
+      { title: 'See the window fill up', description: 'A bar shows each part, extra input and the space reserved for the answer against a 32K to 2M token context window.' },
+      { title: 'Which windows fit', description: 'One table shows how much of each common window size the prompt uses, and flags tight or failing fits.' },
+      { title: 'Cost per call', description: 'Enter input and output prices per million tokens to see the cost of one call and of a day’s or month’s traffic.' },
+      { title: 'How the text splits', description: 'An approximate token split shows why numbers, symbols and long or capitalised words cost more.' },
+    ],
+    howTo: [
+      { step: 'Choose the model family', detail: 'Tokenizers differ, so the same text gives different counts for GPT, Claude, Gemini and Llama.' },
+      { step: 'Paste each part', detail: 'Add a part for each document so you can see which one is taking the space.' },
+      { step: 'Reserve room for the answer', detail: 'Output and reasoning tokens share the window on most models.' },
+      { step: 'Check the fit and cost', detail: 'If it is tight, trim, summarise or retrieve only the relevant chunks.' },
+    ],
+    faqs: [
+      { question: 'How many words is a token?', answer: 'For English, a token is about three quarters of a word, or around four characters. Code, numbers, other languages and unusual words use more tokens per word.' },
+      { question: 'Why does my count differ from the provider’s?', answer: 'This tool estimates without downloading a tokenizer, so it is usually within about 15% for English prose and code. For an exact count use the provider’s own tool, such as tiktoken for OpenAI or the count tokens endpoint for Claude and Gemini.' },
+      { question: 'Should I fill the whole context window?', answer: 'It works, but models find details less reliably in very long prompts and every token costs money. Sending only the relevant parts usually gives better and cheaper answers.' },
+    ],
+  },
+  'ai-roi-calculator': {
+    component: 'ai-roi-calculator',
+    features: [
+      { title: 'Month-by-month model', description: 'Adoption ramps up over the months you choose, with one-off costs up front and running costs spread across the year.' },
+      { title: 'Break-even in minutes a day', description: 'See how many minutes each active user must save every working day to cover the licence and running costs.' },
+      { title: 'What-if grid', description: 'Net value for six levels of hours saved against four adoption rates, so you can see where the case breaks.' },
+      { title: 'What matters most', description: 'A sensitivity chart shows which inputs move the answer most, so you know what to measure in a pilot.' },
+      { title: 'Current licence prices', description: 'Example list prices for Microsoft 365 Copilot, ChatGPT Business and GitHub Copilot, which you can edit.' },
+    ],
+    howTo: [
+      { step: 'Pick the product', detail: 'Or enter your own price per user per month.' },
+      { step: 'Estimate use and time saved', detail: 'Use pilot data where you can: active users, hours saved and how much of that time becomes useful work.' },
+      { step: 'Add the other costs', detail: 'Training, data access clean-up and governance usually cost more than people expect.' },
+      { step: 'Test the assumptions', detail: 'Use the grid and sensitivity chart before you take the case to finance.' },
+    ],
+    faqs: [
+      { question: 'How many hours does Copilot save?', answer: 'It varies widely by role and how well people are trained. Many organisations measure around one to two hours a week for regular users; treat higher figures with caution until a pilot confirms them.' },
+      { question: 'Why count only part of the time saved?', answer: 'Saved minutes only become value if they go into useful work. Unless freed time is redeployed and measured, finance teams treat it as a soft benefit, so 30–60% is a more defensible figure than 100%.' },
+      { question: 'Should we license everyone?', answer: 'Usually not at first. Licences for people who rarely use the tool raise the real cost per active user, so start with a pilot, check usage reports and expand to regular users.' },
+    ],
+  },
+  'ai-acceptable-use-policy': {
+    component: 'ai-acceptable-use-policy',
+    features: [
+      { title: 'Approved tools register', description: 'List each AI tool as approved, limited or not allowed, with the most sensitive data it may hold and whether personal data is allowed.' },
+      { title: 'Clear data rules', description: 'The policy shows which tools can take Public, Internal, Confidential and Restricted information, so staff can check in seconds.' },
+      { title: 'Review, disclosure and bans', description: 'Choose what needs human review, when AI use must be disclosed, what is not allowed and how agents may be used.' },
+      { title: 'Gap checks', description: 'Warns about missing contacts, credentials not being banned, unreviewed decisions about people and restricted data in AI tools.' },
+      { title: 'Four outputs', description: 'A full policy, a one-page staff summary, a tool register as CSV and a map to ISO/IEC 42001 Annex A themes.' },
+    ],
+    howTo: [
+      { step: 'Choose a stance', detail: 'Cautious, balanced or open sets sensible defaults you can change.' },
+      { step: 'List your tools', detail: 'Include the ones people already use, and mark the ones you want to stop.' },
+      { step: 'Set the rules', detail: 'Human review, disclosure, prohibited uses, agents and training.' },
+      { step: 'Fix the gaps and export', detail: 'Download the policy and one-pager, and have HR and legal review them.' },
+    ],
+    faqs: [
+      { question: 'Do we need an AI acceptable use policy?', answer: 'If staff use AI tools for work, yes. Without one people make their own rules, often pasting company data into consumer tools. A short policy with approved tools and clear data rules prevents most problems.' },
+      { question: 'Should we just ban AI tools?', answer: 'Bans tend to push use onto personal accounts where you have no control. Approving at least one tool with suitable data terms, and saying clearly what can go into it, is safer.' },
+      { question: 'Is this ISO 42001 compliant?', answer: 'It supports the policy-related themes of ISO/IEC 42001 Annex A, but certification needs a full AI management system with risk and impact assessments, objectives, internal audits and management review.' },
+    ],
+  },
+  'ai-paste-redactor': {
+    component: 'ai-paste-redactor',
+    features: [
+      { title: 'Secrets and identifiers', description: 'Finds passwords, API keys, tokens, private keys, connection strings, IPs, hostnames, emails, usernames, GUIDs, SIDs and MAC addresses.' },
+      { title: 'Consistent placeholders', description: 'The same value always gets the same placeholder, so the AI can still follow which server talks to which.' },
+      { title: 'Keeps the shape', description: 'Optionally swap in realistic fake values such as 10.99.0.1 and host1.example.internal instead of tags.' },
+      { title: 'Cloud names done right', description: 'Hides only your tenant in names like contoso.blob.core.windows.net, so the AI still knows the service.' },
+      { title: 'Put it back', description: 'Paste the AI’s reply and the placeholders are swapped back to your real values in the page.' },
+    ],
+    howTo: [
+      { step: 'Paste the text', detail: 'A log, config, error or email. It stays in the page and isn’t saved.' },
+      { step: 'Add your terms and domains', detail: 'Names, company and server names the patterns can’t know. These are remembered in your browser.' },
+      { step: 'Read the result', detail: 'Check the highlighted text and add anything that was missed, then copy it.' },
+      { step: 'Restore the answer', detail: 'Paste the reply to get the real names and addresses back.' },
+    ],
+    faqs: [
+      { question: 'Is it safe to paste logs into ChatGPT or Copilot?', answer: 'It depends on your organisation’s policy and the tool’s data terms. Removing secrets and identifying details first reduces the risk either way, and secrets should never go into any AI tool.' },
+      { question: 'Does this tool send my text anywhere?', answer: 'No. All matching happens in your browser. The text, the cleaned version and the mapping disappear when you close the page.' },
+      { question: 'Can it catch every name?', answer: 'No. Pattern matching finds structured data well, but names and internal terms vary. The tool suggests capitalised names and hostname-like codes it left behind, and you can add your own terms.' },
+    ],
+  },
+  'iot-data-volume': {
+    component: 'iot-data-volume',
+    features: [
+      { title: 'Every byte on the wire', description: 'Payload, MQTT or CoAP headers, TLS or DTLS, IP and TCP or UDP, and ACKs for each message, shown as a bar.' },
+      { title: 'Keep-alives and reconnects', description: 'Counts MQTT pings when the link is idle and the TLS handshake every time a device reconnects.' },
+      { title: 'Protocols and batching compared', description: 'The same fleet over MQTT, HTTPS, CoAP and LoRaWAN, and the effect of batching readings per message.' },
+      { title: 'Storage with roll-ups', description: 'Raw, one-minute and hourly retention in a time-series database, Parquet, a relational table or raw JSON.' },
+      { title: 'Billing meters', description: 'Shows how many Azure IoT Hub (4 KB) and AWS IoT Core (5 KB) message units each message uses.' },
+    ],
+    howTo: [
+      { step: 'Describe the fleet', detail: 'Devices, how often they read, how many values and the payload format.' },
+      { step: 'Choose the connection', detail: 'Protocol, QoS, topic length, keep-alive and how often devices reconnect.' },
+      { step: 'Read the result', detail: 'Data per device and fleet a month, bandwidth and how much is useful data.' },
+      { step: 'Plan storage', detail: 'Set retention for raw data and roll-ups to see the steady-state size.' },
+    ],
+    faqs: [
+      { question: 'How much data does an MQTT sensor use?', answer: 'Less than people expect for the payload, but more for overhead. A small reading every minute over MQTT with TLS is usually tens of megabytes a month once TCP, TLS, ACKs and reconnects are counted.' },
+      { question: 'Why is so little of the traffic my data?', answer: 'Each message carries fixed headers and acknowledgements, so small messages are mostly overhead. Batching readings, using CBOR or binary, and keeping connections open all improve this.' },
+      { question: 'How much storage does time-series data need?', answer: 'Compressed time-series databases store regular sensor values in a few bytes each. Keeping raw data for weeks and roll-ups for years is usually far smaller than keeping everything raw.' },
+    ],
+  },
+  'iot-protocol-selector': {
+    component: 'iot-protocol-selector',
+    features: [
+      { title: 'Eleven options compared', description: 'Wi-Fi, Wi-Fi HaLow, Bluetooth LE, Zigbee, Thread, Z-Wave, LoRaWAN, NB-IoT, LTE-M, LTE Cat 1 and wired Ethernet.' },
+      { title: 'Reasons, not just a name', description: 'Each recommendation explains what counts for and against it given your range, power, data and infrastructure.' },
+      { title: 'Ruled out clearly', description: 'Options that can’t meet a hard requirement, such as video over LoRaWAN, are excluded with the reason.' },
+      { title: 'Side-by-side specs', description: 'Typical range, data rate, power, topology, radio band and IP support for each technology.' },
+    ],
+    howTo: [
+      { step: 'Answer the questions', detail: 'Range, power source, data, response time, infrastructure, product type and fees.' },
+      { step: 'Read the top matches', detail: 'With the reasons for and the things to watch.' },
+      { step: 'Check the specs table', detail: 'Compare the shortlist on range, data rate and power.' },
+      { step: 'Size it', detail: 'Use the data volume and battery calculators for the option you choose.' },
+    ],
+    faqs: [
+      { question: 'LoRaWAN or NB-IoT?', answer: 'Both suit small, infrequent messages on a battery. LoRaWAN has no SIM fees and lets you run your own gateways; NB-IoT uses a mobile network, gets deep indoor coverage without gateways, but needs a SIM plan and operator support.' },
+      { question: 'Thread or Zigbee for a smart home product?', answer: 'For new consumer products, Thread with Matter works across the big smart home platforms without a vendor hub. Zigbee is mature and cheap but joins Matter only through a bridge.' },
+      { question: 'Can I still use 2G or 3G modules in the UK?', answer: 'Not for new designs. UK 3G networks have been switched off and 2G will close by 2033, so use LTE-M, NB-IoT or LTE Cat 1 instead.' },
+    ],
+  },
 }

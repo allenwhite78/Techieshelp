@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 142 live · 0 in development · 49 planned.
+**191 tools in 14 categories.** 148 live · 0 in development · 43 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -168,16 +168,16 @@ _Six new categories (AI, IoT, data, service management, SRE and leadership), eac
 
 - ✅ Live **LLM VRAM & GPU Calculator** (AI & Automation)
 - ✅ Live **RAG Sizing & Cost Planner** (AI & Automation)
-- 📋 Planned **Token Counter & Context Visualiser** (AI & Automation)
-- 📋 Planned **AI ROI Calculator** (AI & Automation)
+- ✅ Live **Token Counter & Context Visualiser** (AI & Automation)
+- ✅ Live **AI ROI Calculator** (AI & Automation)
 - ✅ Live **Agent Instructions Builder** (AI & Automation)
 - ✅ Live **MCP Server Config Builder** (AI & Automation)
-- 📋 Planned **AI Acceptable Use Policy Generator** (AI & Automation)
-- 📋 Planned **Safe-to-Paste Redactor** (AI & Automation)
+- ✅ Live **AI Acceptable Use Policy Generator** (AI & Automation)
+- ✅ Live **Safe-to-Paste Redactor** (AI & Automation)
 - ✅ Live **IoT Battery Life Calculator** (IoT & Edge)
 - ✅ Live **LoRaWAN Airtime & Duty-Cycle Calculator** (IoT & Edge)
-- 📋 Planned **Sensor Data Volume Calculator** (IoT & Edge)
-- 📋 Planned **IoT Wireless Protocol Selector** (IoT & Edge)
+- ✅ Live **Sensor Data Volume Calculator** (IoT & Edge)
+- ✅ Live **IoT Wireless Protocol Selector** (IoT & Edge)
 - ✅ Live **MQTT Topic & ACL Designer** (IoT & Edge)
 - ✅ Live **Modbus Register Decoder** (IoT & Edge)
 - 📋 Planned **UK PSTI & ETSI EN 303 645 Readiness** (IoT & Edge)
@@ -434,18 +434,18 @@ Plan, build and govern AI safely: sizing, costs, prompts, agent configs and poli
 |---|---|---|---|---|---|
 | **LLM VRAM & GPU Calculator** <br>`/apps/llm-vram-calculator` | Model size × quantisation × context length and batch gives memory for weights, KV cache and overhead, which GPUs and Apple silicon fit, and rough tokens per second. | 7 | ✅ Live | Infrastructure & Capacity | llm, local-ai |
 | **RAG Sizing & Cost Planner** <br>`/apps/rag-planner` | Plan a retrieval-augmented generation system: pages, chunk size and overlap, embeddings, vector storage and query costs across common models and stores. | 7 | ✅ Live | Data & Integration | rag, llm, cost |
-| **Token Counter & Context Visualiser** <br>`/apps/token-counter` | Paste a prompt and documents to see an approximate token count per model family and how much of each context window it fills. | 7 | 📋 Planned | Data & Developer Utilities | llm, prompts |
+| **Token Counter & Context Visualiser** <br>`/apps/token-counter` | Paste a prompt and documents to see an approximate token count per model family and how much of each context window it fills. | 7 | ✅ Live | Data & Developer Utilities | llm, prompts |
 | **AI Model Selector** <br>`/apps/ai-model-selector` | Task type, data sensitivity, latency, budget and hosting preference give suitable model classes and deployment options, with trade-offs. | 8 | 📋 Planned | Architecture & Design | llm, ai-governance |
-| **AI ROI Calculator** <br>`/apps/ai-roi-calculator` | Users × adoption × hours saved × loaded cost against licence and enablement costs, with payback period and sensitivity. | 7 | 📋 Planned | IT Leadership & Careers | ai, cost, budgeting |
+| **AI ROI Calculator** <br>`/apps/ai-roi-calculator` | Users × adoption × hours saved × loaded cost against licence and enablement costs, with payback period and sensitivity. | 7 | ✅ Live | IT Leadership & Careers | ai, cost, budgeting |
 | **Agent Instructions Builder** <br>`/apps/agent-instructions-builder` | A form that writes CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules: stack, commands, conventions, rules, and test and review steps. | 7 | ✅ Live | Data & Developer Utilities | llm, prompts, documentation |
 | **MCP Server Config Builder** <br>`/apps/mcp-config-builder` | Pick MCP servers and get the JSON for each client, with notes on what each server can access and how to keep secrets in environment variables. | 7 | ✅ Live | Data & Developer Utilities | llm, json-yaml |
 | **IT Prompt Library** <br>`/apps/it-prompt-library` | Searchable prompt templates for incident summaries, change requests, KB articles, log triage, RCAs and user comms, with fill-in fields. | 8 | 📋 Planned | Service Management & Operations | prompts, llm |
 | **Tool Definition & JSON Schema Builder** <br>`/apps/tool-schema-builder` | Design tool parameters visually and get JSON Schema plus tool definitions in OpenAI, Anthropic and Gemini formats, with validation of a sample call. | 8 | 📋 Planned | Data & Developer Utilities | llm, json-yaml, api |
-| **AI Acceptable Use Policy Generator** <br>`/apps/ai-acceptable-use-policy` | Approved tools, data rules, human review, disclosure and IP rules give an editable AI acceptable use policy aligned to ISO 42001 themes. | 7 | 📋 Planned | Security & Compliance | ai-governance, governance, compliance |
+| **AI Acceptable Use Policy Generator** <br>`/apps/ai-acceptable-use-policy` | Approved tools, data rules, human review, disclosure and IP rules give an editable AI acceptable use policy aligned to ISO 42001 themes. | 7 | ✅ Live | Security & Compliance | ai-governance, governance, compliance |
 | **EU AI Act Risk Classifier** <br>`/apps/eu-ai-act-classifier` | Answer questions about a use case to see whether it is prohibited, high-risk, limited or minimal risk, with the obligations and dates that apply. | 8 | 📋 Planned | Security & Compliance | ai-governance, compliance |
 | **AI Vendor Security Questionnaire** <br>`/apps/ai-vendor-questionnaire` | Vendor security questions extended for AI: training on your data, retention, hosting region, sub-processors, evaluation and incidents. | 8 | 📋 Planned | Security & Compliance | ai-governance, compliance |
 | **Prompt Injection Test Pack** <br>`/apps/prompt-injection-tests` | A checklist and categorised test prompts (direct, indirect, exfiltration, tool misuse) to run against your own AI feature, with mitigations. | 8 | 📋 Planned | Security & Compliance | llm, ai-governance |
-| **Safe-to-Paste Redactor** <br>`/apps/ai-paste-redactor` | Strips secrets, IPs, hostnames, emails, names and IDs with consistent placeholders, and keeps a reversible mapping in the page. | 7 | 📋 Planned | Security & Compliance | llm, ai-governance |
+| **Safe-to-Paste Redactor** <br>`/apps/ai-paste-redactor` | Strips secrets, IPs, hostnames, emails, names and IDs with consistent placeholders, and keeps a reversible mapping in the page. | 7 | ✅ Live | Security & Compliance | llm, ai-governance |
 | **Local Log & Error Explainer** <br>`/apps/local-log-explainer` | A small language model running on your GPU summarises a pasted log or error and suggests next steps. Nothing leaves your device. | 9 | 📋 Planned | Sysadmin & Command Builders | local-ai, troubleshooting |
 | **Local Speech-to-Text** <br>`/apps/local-speech-to-text` | Whisper running in your browser turns recordings into timestamped transcripts, then optional incident notes or action lists. | 9 | 📋 Planned |  | local-ai |
 | **Semantic Search Playground** <br>`/apps/semantic-search-playground` | Paste documents, chunk and embed them locally, then search and see similarity scores, nearest chunks and a 2D projection. | 9 | 📋 Planned | Data & Integration | rag, local-ai |
@@ -460,9 +460,9 @@ Battery, radio and data calculators, device config builders and security checks 
 | **IoT Battery Life Calculator** <br>`/apps/iot-battery-calculator` | Sleep, active and transmit currents and intervals, cell capacity, self-discharge and derating give average current and months of life. | 7 | ✅ Live |  | iot |
 | **LoRaWAN Airtime & Duty-Cycle Calculator** <br>`/apps/lorawan-airtime` | Spreading factor, bandwidth, coding rate and payload give time on air, maximum messages per hour under EU868 duty cycle, and the TTN fair-use limit. | 7 | ✅ Live | Networking & DNS | lorawan |
 | **RF Link Budget & Range Estimator** <br>`/apps/rf-link-budget` | Transmit power, antenna gains, losses and sensitivity give path loss, margin and estimated range for LoRa, Wi-Fi, BLE and Zigbee. | 8 | 📋 Planned | Networking & DNS | lorawan, wifi |
-| **Sensor Data Volume Calculator** <br>`/apps/iot-data-volume` | Devices × sample rate × payload × protocol overhead give bandwidth, monthly data and time-series storage with retention and downsampling. | 7 | 📋 Planned | Data & Integration | mqtt, storage |
+| **Sensor Data Volume Calculator** <br>`/apps/iot-data-volume` | Devices × sample rate × payload × protocol overhead give bandwidth, monthly data and time-series storage with retention and downsampling. | 7 | ✅ Live | Data & Integration | mqtt, storage |
 | **IoT Hub & IoT Core Cost Estimator** <br>`/apps/iot-platform-cost` | Compare Azure IoT Hub tiers and AWS IoT Core connectivity, messaging and rules costs for your fleet, with editable example prices. | 8 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
-| **IoT Wireless Protocol Selector** <br>`/apps/iot-protocol-selector` | Range, power, data rate, ecosystem and cost give the wireless options that fit, with reasons and trade-offs. | 7 | 📋 Planned | Networking & DNS | lorawan, mqtt |
+| **IoT Wireless Protocol Selector** <br>`/apps/iot-protocol-selector` | Range, power, data rate, ecosystem and cost give the wireless options that fit, with reasons and trade-offs. | 7 | ✅ Live | Networking & DNS | lorawan, mqtt |
 | **MQTT Topic & ACL Designer** <br>`/apps/mqtt-topic-designer` | Design an MQTT topic hierarchy with naming checks and get a Mosquitto ACL file, an AWS IoT policy and example subscriptions. | 7 | ✅ Live |  | mqtt, iot |
 | **Home Assistant YAML Generator** <br>`/apps/home-assistant-yaml` | Build Home Assistant automations, template sensors and helpers from a form and get valid YAML. | 8 | 📋 Planned |  | home-assistant, json-yaml |
 | **ESPHome Config Builder** <br>`/apps/esphome-builder` | Board, Wi-Fi, API and OTA plus common sensors and outputs give an ESPHome YAML config, with pin checks and secrets kept as references. | 8 | 📋 Planned |  | home-assistant, json-yaml |

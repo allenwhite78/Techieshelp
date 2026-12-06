@@ -142,5 +142,11 @@ export const appComponentOptions = [
   { label: 'MCP Server Config Builder', value: 'mcp-config-builder' },
   { label: 'Blameless Postmortem Generator', value: 'postmortem-generator' },
   { label: 'Alert Rule Builder', value: 'alert-rule-builder' },
+  { label: 'Token Counter', value: 'token-counter' },
+  { label: 'AI ROI Calculator', value: 'ai-roi-calculator' },
+  { label: 'AI Acceptable Use Policy', value: 'ai-acceptable-use-policy' },
+  { label: 'Safe-to-Paste Redactor', value: 'ai-paste-redactor' },
+  { label: 'Sensor Data Volume', value: 'iot-data-volume' },
+  { label: 'IoT Protocol Selector', value: 'iot-protocol-selector' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]
