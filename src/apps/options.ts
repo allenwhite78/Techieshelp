@@ -130,5 +130,11 @@ export const appComponentOptions = [
   { label: 'Incident Priority Matrix', value: 'incident-priority-matrix' },
   { label: 'SLO & Error Budget Calculator', value: 'slo-error-budget' },
   { label: 'Business Case Builder', value: 'business-case-builder' },
+  { label: 'IoT Battery Life Calculator', value: 'iot-battery-calculator' },
+  { label: 'RAG Sizing & Cost Planner', value: 'rag-planner' },
+  { label: 'File Format Comparer', value: 'file-format-comparer' },
+  { label: 'Change Risk Assessment', value: 'change-risk-assessment' },
+  { label: 'Log Query Translator', value: 'log-query-translator' },
+  { label: 'IT Budget Planner', value: 'it-budget-planner' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

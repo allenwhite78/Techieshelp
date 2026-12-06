@@ -517,6 +517,12 @@ export interface App {
         | 'incident-priority-matrix'
         | 'slo-error-budget'
         | 'business-case-builder'
+        | 'iot-battery-calculator'
+        | 'rag-planner'
+        | 'file-format-comparer'
+        | 'change-risk-assessment'
+        | 'log-query-translator'
+        | 'it-budget-planner'
         | 'placeholder'
       )
     | null;
