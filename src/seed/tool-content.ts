@@ -2962,4 +2962,108 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Can I still use 2G or 3G modules in the UK?', answer: 'Not for new designs. UK 3G networks have been switched off and 2G will close by 2033, so use LTE-M, NB-IoT or LTE Cat 1 instead.' },
     ],
   },
+  'psti-readiness': {
+    component: 'psti-readiness',
+    features: [
+      { title: 'Is it in scope?', description: 'Checks your product type against the Schedule 3 exceptions, including computers, medical devices, EV charge points, smart meters and vehicles.' },
+      { title: 'The three legal requirements', description: 'Passwords, vulnerability reporting and the defined support period, broken into the specific conditions in the 2023 Regulations.' },
+      { title: 'Statement of compliance', description: 'Generates a statement with every Schedule 4 item, including the standard version if you rely on ETSI EN 303 645.' },
+      { title: 'Reporting page and security.txt', description: 'A vulnerability reporting page with acknowledgement and update times, and an RFC 9116 security.txt file.' },
+      { title: 'Wider ETSI provisions', description: 'Self-assess updates, secret storage, secure communication, attack surface, data protection and resilience as good practice.' },
+    ],
+    howTo: [
+      { step: 'Check scope', detail: 'Pick the product type and your role: manufacturer, importer or distributor.' },
+      { step: 'Fill in the product details', detail: 'Brand, model, batch, manufacturer, security contact and support end date.' },
+      { step: 'Mark each requirement', detail: 'Done, partly, no or not applicable; the gap list updates as you go.' },
+      { step: 'Export', detail: 'Download the gap list, statement of compliance, reporting page and security.txt.' },
+    ],
+    faqs: [
+      { question: 'What does the UK PSTI law require?', answer: 'Since 29 April 2024, consumer connectable products sold in the UK must not have universal default passwords, must have a published way to report security issues, and must state how long they will get security updates. A statement of compliance must accompany the product.' },
+      { question: 'Can a password be printed on a label?', answer: 'Yes, if it is unique to each device and not derived from public information or identifiers such as the serial number or MAC address, unless it is generated with a keyed hash or encryption.' },
+      { question: 'Does PSTI apply to importers and retailers?', answer: 'Yes. Importers and distributors must not sell products without a statement of compliance and must act on compliance failures they find, including telling the manufacturer and the regulator.' },
+    ],
+  },
+  'data-contract-generator': {
+    component: 'data-contract-generator',
+    features: [
+      { title: 'ODCS v3 YAML', description: 'A contract in the Open Data Contract Standard structure with schema, classifications, quality rules, service levels and team.' },
+      { title: 'Import columns', description: 'Paste sample JSON or CSV, or a CREATE TABLE statement, to get columns, types, keys and likely personal data.' },
+      { title: 'Quality rules as SQL', description: 'Row counts, nulls, uniqueness, allowed values, ranges and freshness become SQL checks for your platform.' },
+      { title: 'dbt tests too', description: 'A schema.yml with an enforced model contract, not_null, unique and accepted_values tests.' },
+      { title: 'Checks', description: 'Flags missing owners and keys, personal data classified too low and promises with no check behind them.' },
+    ],
+    howTo: [
+      { step: 'Describe the dataset', detail: 'Name, purpose, how to use it and known limitations.' },
+      { step: 'Set ownership and service levels', detail: 'Owner, platform, location, freshness, schedule and retention.' },
+      { step: 'Add columns and rules', detail: 'Import them, then set keys, classifications and quality checks.' },
+      { step: 'Export', detail: 'ODCS YAML for tooling, Markdown for people, SQL and dbt tests to enforce it.' },
+    ],
+    faqs: [
+      { question: 'What is a data contract?', answer: 'An agreement between the producer and consumers of a dataset about its schema, meaning, quality and service levels, written so that both people and tools can check it.' },
+      { question: 'What is ODCS?', answer: 'The Open Data Contract Standard, a YAML format for data contracts maintained under the Linux Foundation’s Bitol project. Version 3 covers schema, quality, service levels, roles and support.' },
+      { question: 'What counts as a breaking change?', answer: 'Removing or renaming a column, changing its type or meaning, or loosening a promise such as freshness. These need a new major version and notice to consumers; adding an optional column is a minor change.' },
+    ],
+  },
+  'query-cost-estimator': {
+    component: 'query-cost-estimator',
+    features: [
+      { title: 'Whole workload', description: 'Add tables and the queries that run against them each day to see the monthly bill, not just one query.' },
+      { title: 'Three engines', description: 'Amazon Athena, BigQuery on-demand and Redshift Spectrum, with each one’s pricing unit, minimums and free tier.' },
+      { title: 'Format and partition aware', description: 'Row formats are read whole, columnar formats read only the columns used, and date partitions skip unused days.' },
+      { title: 'Ranked savings', description: 'Shows what converting to Parquet, partitioning, naming columns or caching frequent queries would save, with one-click apply.' },
+    ],
+    howTo: [
+      { step: 'Add your tables', detail: 'Size as stored, format, number of columns and whether they are partitioned by date.' },
+      { step: 'Add the regular queries', detail: 'Which table, how many columns, how many days of data and how often they run.' },
+      { step: 'Compare engines', detail: 'See monthly scan cost on each engine and the most expensive queries.' },
+      { step: 'Apply the savings', detail: 'Try each improvement and see the total with all of them.' },
+    ],
+    faqs: [
+      { question: 'How is Athena priced?', answer: 'SQL queries are charged per terabyte of data scanned, at $5 per TB in most regions, rounded up to the nearest megabyte with a 10 MB minimum per query. Compressed, columnar and partitioned data scans less.' },
+      { question: 'Why doesn’t file format change my BigQuery bill?', answer: 'BigQuery on-demand charges for the logical (uncompressed) bytes of the columns a query reads from its native storage. Selecting fewer columns and filtering on partitioned columns reduce it; compression doesn’t.' },
+      { question: 'Does SELECT * cost more?', answer: 'On columnar formats and BigQuery, yes: you pay for every column. On CSV or JSON in Athena the whole file is read either way, so converting to Parquet matters first.' },
+    ],
+  },
+  'incident-comms-builder': {
+    component: 'incident-comms-builder',
+    features: [
+      { title: 'One set of facts, six audiences', description: 'Status page, customer email, SMS, service desk script, internal channel and executive update, all consistent.' },
+      { title: 'Every stage', description: 'Investigating, identified, monitoring and resolved, with the cause and fix time only shared once you know them.' },
+      { title: 'Plain-language checks', description: 'Flags technical jargon, blame, speculation, early fix times, missing next-update times and long SMS messages.' },
+      { title: 'Update cadence', description: 'Recommended update frequency and audience for each severity, with the next update time worked out.' },
+      { title: 'Templates in advance', description: 'Generate all four stages for an audience to prepare messages before you need them.' },
+    ],
+    howTo: [
+      { step: 'Set the stage and severity', detail: 'The next update time follows the severity’s cadence.' },
+      { step: 'Describe it in plain words', detail: 'What customers can’t do, who is affected and what they can do meanwhile.' },
+      { step: 'Fix any warnings', detail: 'Remove jargon and blame, and don’t give a fix time too early.' },
+      { step: 'Copy each message', detail: 'Switch audience to get the version for each channel.' },
+    ],
+    faqs: [
+      { question: 'How often should we update during an outage?', answer: 'For a major incident, every 30 minutes even if nothing has changed. Saying when the next update will come is what stops people chasing you.' },
+      { question: 'Should we say what caused the incident?', answer: 'Only once you’re confident, and in plain terms. Early guesses are often wrong and are hard to take back.' },
+      { question: 'Should we apologise in incident updates?', answer: 'Yes, for anything that disrupts customers. A short, sincere apology is expected; just avoid blaming people or suppliers in public.' },
+    ],
+  },
+  'day-rate-salary-converter': {
+    component: 'day-rate-salary-converter',
+    features: [
+      { title: 'Three ways to contract', description: 'Take-home through a limited company outside IR35, an umbrella company inside IR35, and as a sole trader.' },
+      { title: '2026/27 tax rates', description: 'Income tax with the personal allowance taper, new dividend rates, employee and employer NI, corporation tax marginal relief and Class 4.' },
+      { title: 'Equivalent salary', description: 'The permanent salary that gives the same take-home once employer pension and benefits are counted.' },
+      { title: 'Rate for a salary', description: 'Enter a salary to see the day rate you need in each setup.' },
+      { title: 'Full breakdown', description: 'Every tax, fee and expense, plus take-home at nearby rates.' },
+    ],
+    howTo: [
+      { step: 'Enter the day rate and days', detail: 'Billed days after holidays, sickness and gaps, usually 200–220.' },
+      { step: 'Adjust company settings', detail: 'Director’s salary, expenses, pension and how much profit you draw.' },
+      { step: 'Set the perm comparison', detail: 'Employer pension and benefits you’d get in a permanent job.' },
+      { step: 'Compare', detail: 'Take-home, tax and the equivalent salary for each route.' },
+    ],
+    faqs: [
+      { question: 'What day rate equals a £75,000 salary?', answer: 'It depends on IR35 status, days billed and benefits. With 220 billed days, a 5% employer pension and £1,500 of benefits in the permanent job, it’s about £410 a day through a limited company outside IR35 and about £440 through an umbrella inside IR35, using 2026/27 rates. Use the calculator for your own figures.' },
+      { question: 'Why is inside IR35 take-home so much lower?', answer: 'Through an umbrella you pay employer NI and the apprenticeship levy out of the assignment rate, as well as income tax and employee NI, and you can’t use corporation tax or dividends.' },
+      { question: 'Is a limited company always better outside IR35?', answer: 'Not always. If you draw all profit as dividends, corporation tax plus higher dividend rates can cost more than a sole trader pays. The advantage comes from leaving profit in the company or paying pension contributions.' },
+    ],
+  },
 }

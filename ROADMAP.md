@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 148 live · 0 in development · 43 planned.
+**191 tools in 14 categories.** 153 live · 0 in development · 38 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -180,13 +180,13 @@ _Six new categories (AI, IoT, data, service management, SRE and leadership), eac
 - ✅ Live **IoT Wireless Protocol Selector** (IoT & Edge)
 - ✅ Live **MQTT Topic & ACL Designer** (IoT & Edge)
 - ✅ Live **Modbus Register Decoder** (IoT & Edge)
-- 📋 Planned **UK PSTI & ETSI EN 303 645 Readiness** (IoT & Edge)
-- 📋 Planned **Data Contract Generator** (Data & Integration)
+- ✅ Live **UK PSTI & ETSI EN 303 645 Readiness** (IoT & Edge)
+- ✅ Live **Data Contract Generator** (Data & Integration)
 - ✅ Live **Schema Converter** (Data & Integration)
-- 📋 Planned **Query Scan Cost Estimator** (Data & Integration)
+- ✅ Live **Query Scan Cost Estimator** (Data & Integration)
 - ✅ Live **File Format Comparer** (Data & Integration)
 - ✅ Live **Incident Priority Matrix** (Service Management & Operations)
-- 📋 Planned **Major Incident Comms Builder** (Service Management & Operations)
+- ✅ Live **Major Incident Comms Builder** (Service Management & Operations)
 - ✅ Live **Change Risk Assessment** (Service Management & Operations)
 - ✅ Live **Blameless Postmortem Generator** (Service Management & Operations)
 - ✅ Live **SLO & Error Budget Calculator** (SRE & Observability)
@@ -194,7 +194,7 @@ _Six new categories (AI, IoT, data, service management, SRE and leadership), eac
 - ✅ Live **Alert Rule Builder** (SRE & Observability)
 - ✅ Live **IT Budget Planner** (IT Leadership & Careers)
 - ✅ Live **Business Case Builder** (IT Leadership & Careers)
-- 📋 Planned **Contractor Day Rate ↔ Salary Converter** (IT Leadership & Careers)
+- ✅ Live **Contractor Day Rate ↔ Salary Converter** (IT Leadership & Careers)
 
 ### Wave 8 · New frontiers: depth
 
@@ -469,7 +469,7 @@ Battery, radio and data calculators, device config builders and security checks 
 | **IoT Device Provisioning Helper** <br>`/apps/iot-provisioning-helper` | OpenSSL commands for device certificates, Azure IoT Hub connection string and SAS formats, and AWS IoT thing and policy commands. | 8 | 📋 Planned | Security & Compliance | certificates, azure, aws |
 | **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Convert hex registers to and from int16, uint16, int32, float32 and float64 in every byte and word order, plus Modbus RTU CRC and frames. | 7 | ✅ Live | Data & Developer Utilities | ot, encoding |
 | **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Place assets into Purdue and IEC 62443 zones, define conduits, and get an allowed-flow matrix and firewall rule outline. | 8 | 📋 Planned | Security & Compliance | ot, firewall, networking |
-| **UK PSTI & ETSI EN 303 645 Readiness** <br>`/apps/psti-readiness` | Check the three PSTI requirements and the wider ETSI EN 303 645 provisions, and get a gap list and statement of compliance outline. | 7 | 📋 Planned | Security & Compliance | compliance, iot |
+| **UK PSTI & ETSI EN 303 645 Readiness** <br>`/apps/psti-readiness` | Check the three PSTI requirements and the wider ETSI EN 303 645 provisions, and get a gap list and statement of compliance outline. | 7 | ✅ Live | Security & Compliance | compliance, iot |
 | **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
 | **Web Bluetooth BLE Explorer** <br>`/apps/ble-explorer` | Scan, connect, list services and characteristics with known names, read, write and subscribe to notifications. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
 
@@ -479,9 +479,9 @@ Schemas, data contracts, pipeline patterns and query cost tools for data enginee
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **Data Contract Generator** <br>`/apps/data-contract-generator` | Dataset, owner, schema, freshness and quality rules, and classification give a data contract in YAML (Open Data Contract Standard style) and Markdown. | 7 | 📋 Planned |  | data-engineering, governance |
+| **Data Contract Generator** <br>`/apps/data-contract-generator` | Dataset, owner, schema, freshness and quality rules, and classification give a data contract in YAML (Open Data Contract Standard style) and Markdown. | 7 | ✅ Live |  | data-engineering, governance |
 | **Schema Converter** <br>`/apps/schema-converter` | Infer a schema from sample JSON or CSV and get SQL DDL for four databases, Avro, Glue, JSON Schema, Pydantic and TypeScript types. | 7 | ✅ Live | Data & Developer Utilities | data-engineering, sql, json-yaml |
-| **Query Scan Cost Estimator** <br>`/apps/query-cost-estimator` | Data scanned × frequency gives monthly cost for Athena, BigQuery on-demand and Redshift Spectrum, and the effect of partitioning, compression and columnar formats. | 7 | 📋 Planned | Cloud & FinOps | sql, cost |
+| **Query Scan Cost Estimator** <br>`/apps/query-cost-estimator` | Data scanned × frequency gives monthly cost for Athena, BigQuery on-demand and Redshift Spectrum, and the effect of partitioning, compression and columnar formats. | 7 | ✅ Live | Cloud & FinOps | sql, cost |
 | **Data Lake Partitioning Planner** <br>`/apps/partitioning-planner` | Volume, query patterns and cardinality give partition keys, path layout, file-size targets and Iceberg or Delta notes. | 8 | 📋 Planned |  | data-engineering, storage |
 | **Data Integration Pattern Advisor** <br>`/apps/data-pattern-advisor` | Latency, volume, source type and change capture needs give the integration patterns that fit, with trade-offs and tooling examples. | 8 | 📋 Planned | Architecture & Design | data-engineering, api |
 | **Data Quality Rule Builder** <br>`/apps/data-quality-rules` | Define columns and checks and get dbt tests, a Great Expectations suite and plain SQL checks. | 8 | 📋 Planned |  | data-engineering, sql |
@@ -497,7 +497,7 @@ Incident, change, problem and knowledge tools that follow ITIL practice without 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
 | **Incident Priority Matrix** <br>`/apps/incident-priority-matrix` | Configure impact and urgency levels and targets to get a P1–P5 priority grid with response and resolution times, then classify incidents. | 7 | ✅ Live |  | itsm, incident-management |
-| **Major Incident Comms Builder** <br>`/apps/incident-comms-builder` | Initial, update and resolution messages for staff, customers and executives, plus a status page entry, with a consistent structure and cadence. | 7 | 📋 Planned | SRE & Observability | incident-management |
+| **Major Incident Comms Builder** <br>`/apps/incident-comms-builder` | Initial, update and resolution messages for staff, customers and executives, plus a status page entry, with a consistent structure and cadence. | 7 | ✅ Live | SRE & Observability | incident-management |
 | **Change Risk Assessment** <br>`/apps/change-risk-assessment` | Questions on impact, complexity, testing, backout and timing give a risk score, change type and CAB summary. | 7 | ✅ Live |  | itsm |
 | **Blameless Postmortem Generator** <br>`/apps/postmortem-generator` | Timeline, impact, contributing factors, what went well and actions with owners give a blameless postmortem document. | 7 | ✅ Live | SRE & Observability | incident-management, documentation |
 | **On-Call Rota Planner** <br>`/apps/oncall-rota-planner` | People, rotation length, handover time and bank holidays give a rota calendar, fairness stats and an ICS file. | 8 | 📋 Planned | SRE & Observability | incident-management |
@@ -529,7 +529,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **IT Budget Planner** <br>`/apps/it-budget-planner` | Build an IT budget by category with run and change, capex and opex, per-head and per-device costs and renewals, with indicative benchmarks. | 7 | ✅ Live |  | budgeting, cost |
 | **Business Case Builder** <br>`/apps/business-case-builder` | Costs, benefits, risks and options give NPV, payback and ROI and a business case in Markdown. | 7 | ✅ Live |  | budgeting, documentation |
 | **IT Strategy on a Page** <br>`/apps/it-strategy-on-a-page` | Vision, principles, objectives, initiatives, measures and risks as a one-page strategy. | 8 | 📋 Planned | Architecture & Design | governance, documentation |
-| **Contractor Day Rate ↔ Salary Converter** <br>`/apps/day-rate-salary-converter` | UK day rates inside and outside IR35, umbrella vs limited company, compared with an equivalent permanent salary. Editable tax assumptions. | 7 | 📋 Planned |  | careers |
+| **Contractor Day Rate ↔ Salary Converter** <br>`/apps/day-rate-salary-converter` | UK day rates inside and outside IR35, umbrella vs limited company, compared with an equivalent permanent salary. Editable tax assumptions. | 7 | ✅ Live |  | careers |
 | **Certification Path Planner** <br>`/apps/cert-path-planner` | Role and current skills give suggested certification paths with order, study hours and renewal rules. | 8 | 📋 Planned |  | careers |
 | **Team Skills Matrix** <br>`/apps/skills-matrix` | People × skills with levels give a heat map, single points of failure and training priorities. | 8 | 📋 Planned |  | careers, governance |
 | **IT Interview Question Bank** <br>`/apps/interview-question-bank` | Questions by role and level, with what a good answer covers. | 8 | 📋 Planned |  | careers |

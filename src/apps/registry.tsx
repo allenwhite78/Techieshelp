@@ -157,5 +157,10 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'ai-paste-redactor': dynamic(() => import('./Redactor')),
   'iot-data-volume': dynamic(() => import('./IotData')),
   'iot-protocol-selector': dynamic(() => import('./IotProtocol')),
+  'psti-readiness': dynamic(() => import('./Psti')),
+  'data-contract-generator': dynamic(() => import('./DataContract')),
+  'query-cost-estimator': dynamic(() => import('./QueryCost')),
+  'incident-comms-builder': dynamic(() => import('./IncidentComms')),
+  'day-rate-salary-converter': dynamic(() => import('./DayRate')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
