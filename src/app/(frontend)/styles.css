@@ -835,3 +835,30 @@ table.result.gpo-table td, table.result.gpo-table th, table.result.tp-table td, 
 .mf-tree li { overflow-wrap: anywhere; }
 .mf-tree li.bad code { color: var(--rose); }
 table.result.mf-table td { white-space: normal; overflow-wrap: anywhere; }
+
+/* C4 & ArchiMate diagram generator */
+.ad-input { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; align-items: start; }
+@media (max-width: 860px) { .ad-input { grid-template-columns: 1fr; } }
+.ad-input textarea { min-height: 320px; font-size: 13px; line-height: 1.5; tab-size: 2; }
+.ad-side { display: grid; gap: 12px; }
+.ad-drop { border: 1.5px dashed var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 6px; justify-items: start; background: rgb(var(--tint) / 0.02); font-size: 14px; }
+.ad-quick { border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+.ad-quick .field { margin: 0; }
+.ad-quick-row { display: flex; gap: 8px; margin-top: 6px; }
+.ad-quick-row select { flex: 1; min-width: 0; }
+.ad-templates { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 14px; }
+.ad-syntax { display: inline; }
+.ad-syntax summary { display: inline; cursor: pointer; color: var(--accent); }
+.ad-syntax pre { white-space: pre-wrap; font-size: 12px; margin: 8px 0 0; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+.ad-msg { font-size: 14px; margin: 8px 0; overflow-wrap: anywhere; }
+.ad-issues { margin: 0; padding: 10px 16px 12px 34px; display: grid; gap: 4px; font-size: 14.5px; }
+.ad-issues .err { color: var(--rose); }
+.ad-issues .warn { color: var(--amber); }
+.ad-controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; margin: 8px 0; }
+.ad-canvas { background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; overflow: auto; max-height: 78vh; color-scheme: light; transition: opacity 0.2s; }
+.ad-canvas.busy { opacity: 0.85; }
+.ad-canvas svg { display: block; }
+.ad-canvas.fit { max-height: none; }
+.ad-canvas.fit svg { width: 100%; height: auto; }
+.ad-canvas [data-id] { cursor: pointer; }
+.ad-downloads { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 4px; }

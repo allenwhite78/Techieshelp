@@ -123,5 +123,6 @@ export const appComponentOptions = [
   { label: 'SQL Formatter & Explainer', value: 'sql-formatter' },
   { label: 'Wi-Fi Channel & Capacity Planner', value: 'wifi-planner' },
   { label: 'Email Delivery Troubleshooter', value: 'mail-flow-troubleshooter' },
+  { label: 'C4 & ArchiMate Diagram Generator', value: 'architecture-diagram-generator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

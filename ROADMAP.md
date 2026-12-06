@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 123 live · 0 in development · 1 planned.
+**124 tools in 8 categories.** 124 live · 0 in development · 0 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -79,7 +79,7 @@ _Useful long-tail tools, prioritised by search demand and feedback._
 
 _The next 38 tools across every category, from the December 2026 backlog review._
 
-- 📋 Planned **C4 & ArchiMate Diagram Generator** (Architecture & Design)
+- ✅ Live **C4 & ArchiMate Diagram Generator** (Architecture & Design)
 - ✅ Live **RACI Matrix Builder** (Architecture & Design)
 - ✅ Live **Application Capacity Planner** (Architecture & Design)
 - ✅ Live **Migration Wave Planner** (Architecture & Design)
@@ -178,7 +178,7 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **Architecture Decision Record (ADR) Generator** <br>`/apps/adr-generator` | A structured form for context, options, decision and consequences that outputs a clean Markdown ADR for Git repos, Confluence or SharePoint. | 3 | ✅ Live |  | documentation |
 | **Cloud Resource Naming Generator** <br>`/apps/cloud-naming-generator` | Builds a naming convention from your organisation, environment, region and workload, in line with Azure CAF and AWS tagging guidance, and generates names that fit each resource’s length and character rules. | 2 | ✅ Live | Cloud & FinOps | azure, aws, automation |
 | **Well-Architected Review Checklist** <br>`/apps/well-architected-checklist` | An interactive review covering operations, security, reliability, performance, cost and sustainability, aligned to the AWS and Azure Well-Architected frameworks, with an exportable action list. | 3 | ✅ Live | Cloud & FinOps | aws, azure, high-availability, cost |
-| **C4 & ArchiMate Diagram Generator** <br>`/apps/architecture-diagram-generator` | Describe actors, systems, containers, technology and relationships as simple text, and get C4 diagrams as Mermaid and C4-PlantUML plus ArchiMate as PlantUML, Open Group Exchange XML and draw.io, with a live preview. | 5 | 📋 Planned |  | documentation |
+| **C4 & ArchiMate Diagram Generator** <br>`/apps/architecture-diagram-generator` | Describe a landscape once as simple text, or import a Chalkimate Excel or JSON file, and get an ArchiMate 3.2 view in the real notation with auto-layout and routed lines, plus C4, PlantUML, Archi Exchange XML and draw.io exports. | 5 | ✅ Live |  | documentation |
 | **RACI Matrix Builder** <br>`/apps/raci-matrix-builder` | Build a RACI matrix for a project or service, with checks for missing or multiple Accountables, and export it to CSV, Markdown or Excel-ready tables. | 5 | ✅ Live |  | governance, documentation |
 | **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need, with headroom and N+1. | 5 | ✅ Live | Infrastructure & Capacity | high-availability, cost |
 | **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | ✅ Live | Cloud & FinOps | azure, aws, cost |

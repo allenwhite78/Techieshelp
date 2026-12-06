@@ -2457,4 +2457,24 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is my domain sent anywhere?', answer: 'Only if you run the domain check. Your browser then asks Cloudflare or Google public DNS (your choice) for the domain’s records over HTTPS. Bounce messages you paste are never sent anywhere.' },
     ],
   },
+  'architecture-diagram-generator': {
+    component: 'architecture-diagram-generator',
+    features: [
+      { title: 'Real ArchiMate notation', description: 'Every element is drawn with its ArchiMate 3.2 shape, corner icon and layer colour, and every relationship with the right line style and ends: dashed flows, open serving arrows, hollow realization triangles, composition diamonds and the rest.' },
+      { title: 'Laid out and routed for you', description: 'Business actors on top, capability groups in rows, technology below and a legend of only the types you used. Lines are routed round boxes on a fine grid, with few bends and even spacing, in a background worker so large landscapes don’t freeze the page.' },
+      { title: 'Opens in the tools architects use', description: 'Export Open Group Exchange XML with positions and bendpoints for Archi, BiZZdesign and Sparx, draw.io files for diagrams.net and Confluence, PlantUML ArchiMate, Mermaid C4 and C4-PlantUML, plus SVG and PNG.' },
+      { title: 'Works with Chalkimate files', description: 'Import and export the Chalkimate landscape as Excel, CSV or JSON, so the same file works here and in the Chalkimate desktop app. Landscapes stay in your browser; share links carry the model compressed after the #.' },
+    ],
+    howTo: [
+      { step: 'Load the sample or describe your landscape', detail: 'Groups, systems and their functions, actors, technology and relationships, one line each. Or import a Chalkimate Excel, CSV or JSON file.' },
+      { step: 'Fix anything flagged', detail: 'Unknown IDs, duplicates and relationships that ArchiMate doesn’t allow are listed with the reason.' },
+      { step: 'Pick the ArchiMate view or the coloured systems map', detail: 'Click a box to highlight its lines.' },
+      { step: 'Export', detail: 'Download SVG or PNG, or the Exchange XML, draw.io, PlantUML or C4 files to keep editing elsewhere.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between C4 and ArchiMate?', answer: 'C4 is a lightweight way to draw software architecture at four zoom levels (context, containers, components and code), aimed at developers. ArchiMate is The Open Group’s full enterprise architecture language, covering business, application and technology layers with a formal set of elements and relationships. This tool keeps one model and outputs both.' },
+      { question: 'Can I edit the diagram in Archi afterwards?', answer: 'Yes. Download the Exchange XML and use File › Import › Open Exchange XML Model in Archi. Elements, relationships and the view come across with the same positions and line bendpoints, and you can carry on editing there.' },
+      { question: 'Is my landscape uploaded anywhere?', answer: 'No. Everything is drawn in your browser and the text is saved in this browser only. A share link puts the compressed model after the # in the URL, which browsers never send to the server.' },
+    ],
+  },
 }

@@ -510,6 +510,7 @@ export interface App {
         | 'sql-formatter'
         | 'wifi-planner'
         | 'mail-flow-troubleshooter'
+        | 'architecture-diagram-generator'
         | 'placeholder'
       )
     | null;
