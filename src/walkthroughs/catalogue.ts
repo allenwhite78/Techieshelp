@@ -111,12 +111,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('kubernetes-service-request', 'Kubernetes: pod scheduling and a Service request', 'cloud-infrastructure', 'network', 'beta'),
     intro: 'Two everyday Kubernetes events in one walkthrough: the scheduler placing a new pod on a node, and a request finding its way from the cluster edge through a Service to one ready pod. It shows where readiness probes, endpoints and kube-proxy fit, and why clients never need to know which pod answered.',
   },
-  W('container-build-deploy', 'Container build → registry → deploy', 'cloud-infrastructure', 'c4'),
-  W('blue-green-vs-canary', 'Blue/green vs canary deployment', 'cloud-infrastructure'),
-  W('backup-3-2-1-restore', 'Backup 3-2-1 and a restore', 'cloud-infrastructure'),
-  W('dr-failover-failback', 'Disaster recovery failover and failback', 'cloud-infrastructure'),
-  W('request-through-all-layers', 'One request through all ArchiMate layers', 'archimate', 'archimate'),
-  W('capability-to-application-map', 'Capability map to application mapping', 'archimate', 'archimate'),
+  {
+    ...W('container-build-deploy', 'Container build → registry → deploy', 'cloud-infrastructure', 'c4', 'beta'),
+    intro: 'Between a developer’s commit and a running container sits a supply chain: build, test, scan, sign, publish and deploy. This walkthrough follows one change through that chain in C4 notation and explains why images are deployed by digest, signed, and built once then promoted unchanged.',
+  },
+  {
+    ...W('blue-green-vs-canary', 'Blue/green vs canary deployment', 'cloud-infrastructure', 'network', 'beta'),
+    intro: 'Blue/green and canary are the two common ways to ship a new version without downtime. This walkthrough runs both on the same app: a full switch between two environments with instant rollback, then a canary that sends 5% of traffic to the new version, compares it with the old one and ramps up.',
+  },
+  {
+    ...W('backup-3-2-1-restore', 'Backup 3-2-1 and a restore', 'cloud-infrastructure', 'network', 'beta'),
+    intro: 'The 3-2-1 rule is the foundation of backup design, and ransomware has added a fourth requirement: one copy nobody can delete. This walkthrough follows nightly backups to disk and immutable cloud storage, an attack that wipes the local copies, and the restore that follows, with RPO and RTO explained along the way.',
+  },
+  {
+    ...W('dr-failover-failback', 'Disaster recovery failover and failback', 'cloud-infrastructure', 'network', 'beta'),
+    intro: 'Disaster recovery is two journeys: failing over when a region goes down, and failing back once it returns. This walkthrough follows a warm-standby design through replication, a regional outage, promoting the replica, redirecting users and the careful reverse replication that a safe failback needs.',
+  },
+  {
+    ...W('request-through-all-layers', 'One request through all ArchiMate layers', 'archimate', 'archimate', 'beta'),
+    intro: 'The fastest way to understand ArchiMate’s layers is to follow one request through them. This walkthrough traces a customer order from a business service through a process, an application service and component, down to the technology that hosts it, then reads the model bottom-up to show what an outage would affect.',
+  },
+  {
+    ...W('capability-to-application-map', 'Capability map to application mapping', 'archimate', 'archimate', 'beta'),
+    intro: 'A capability map shows what the business does; mapping applications onto it shows how well IT supports each part. This walkthrough builds a small capability map in ArchiMate, links applications with Realization relationships, finds an overlap and a gap, and turns the result into a heat map and roadmap.',
+  },
   W('value-stream', 'Value stream walkthrough', 'archimate', 'archimate'),
   W('baseline-to-target-architecture', 'Baseline → transition → target architecture', 'archimate', 'archimate'),
   W('motivation-chain', 'Motivation chain: stakeholder to requirement', 'archimate', 'archimate'),

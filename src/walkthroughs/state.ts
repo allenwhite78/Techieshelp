@@ -44,7 +44,7 @@ export function applyStep(scene: Scene, p: Persist, step: Step, si: number): Per
     const key = `${si}-${ai}`
     switch (a.do) {
       case 'show': case 'hide':
-        for (const id of ids(a.target)) { n.visible[id] = a.do === 'show'; if (isEdge(scene, id)) n.drawn[id] = a.do === 'show' }
+        for (const id of ids(a.target)) { n.visible[id] = a.do === 'show'; if (isEdge(scene, id)) n.drawn[id] = a.do === 'show'; if (a.do === 'hide') delete n.sticky[id] }
         break
       case 'draw': n.visible[a.edge] = true; n.drawn[a.edge] = true; break
       case 'label': n.labels[a.edge] = { text: a.text, key, pos: a.pos }; break
@@ -212,7 +212,7 @@ export function frameAt(scene: Scene, n: number, t: number, opts: { reduced?: bo
     for (const e of scene.edges) if (keep.has(e.from) && keep.has(e.to)) keep.add(e.id)
     for (const id of Object.keys(opacity)) if (!keep.has(id)) opacity[id] *= 1 - 0.72 * d.p
   }
-  return { step: n, t, opacity, draw, over, highlights, packets, badges: badges.filter((b) => b.opacity > 0.001), labels: labels.filter((l) => l.opacity > 0.001), view }
+  return { step: n, t, opacity, draw, over, highlights, packets, badges: badges.map((b) => ({ ...b, opacity: b.opacity * (opacity[b.target] ?? 1) })).filter((b) => b.opacity > 0.001), labels: labels.filter((l) => l.opacity > 0.001), view }
 }
 
 function inside(child: Node, parent: Node): boolean {
