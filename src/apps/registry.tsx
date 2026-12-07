@@ -162,5 +162,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'query-cost-estimator': dynamic(() => import('./QueryCost')),
   'incident-comms-builder': dynamic(() => import('./IncidentComms')),
   'day-rate-salary-converter': dynamic(() => import('./DayRate')),
+  'ai-model-selector': dynamic(() => import('./AiModel')),
+  'it-prompt-library': dynamic(() => import('./PromptLib')),
+  'tool-schema-builder': dynamic(() => import('./ToolSchema')),
+  'eu-ai-act-classifier': dynamic(() => import('./AiAct')),
+  'ai-vendor-questionnaire': dynamic(() => import('./AiVendor')),
+  'prompt-injection-tests': dynamic(() => import('./PromptInjection')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

@@ -17,7 +17,7 @@ faqs:
   - question: "How often should we review it?"
     answer: "At least yearly, and whenever you approve a new tool or the law changes. AI products change quickly, so a six-month review is sensible at first."
   - question: "Does the EU AI Act apply to us?"
-    answer: "If you provide or use AI systems in the EU, some obligations apply, including AI literacy for staff, which has applied since February 2025. UK organisations serving EU customers should check with their legal advisers."
+    answer: "If you provide or use AI systems in the EU, some obligations apply, including taking measures to support staff AI literacy (since February 2025, softened slightly by the 2026 Digital Omnibus). UK organisations serving EU customers should check with their legal advisers."
 ---
 
 # Writing an AI Acceptable Use Policy People Will Follow

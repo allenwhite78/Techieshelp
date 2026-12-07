@@ -3066,4 +3066,126 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is a limited company always better outside IR35?', answer: 'Not always. If you draw all profit as dividends, corporation tax plus higher dividend rates can cost more than a sole trader pays. The advantage comes from leaving profit in the company or paying pension contributions.' },
     ],
   },
+  'ai-model-selector': {
+    component: 'ai-model-selector',
+    features: [
+      { title: 'Classes, not version numbers', description: 'Recommends the kind of model and hosting that fits (frontier API, your cloud tenancy, small model, self-hosted, on-device) so the advice doesn’t date.' },
+      { title: 'Build, buy or neither', description: 'Includes off-the-shelf assistants, retrieval over your documents and classic machine learning where an LLM is the wrong tool.' },
+      { title: 'Reasons and trade-offs', description: 'Every option explains what counts for and against it, and rules out options that break a hard requirement.' },
+      { title: 'Next steps', description: 'Links to VRAM sizing, RAG planning, token costs and supplier checks for the option you choose.' },
+    ],
+    howTo: [
+      { step: 'Describe the job', detail: 'What the AI is for, from staff assistance to agents or forecasting.' },
+      { step: 'Set the constraints', detail: 'Data sensitivity, speed, volume and budget, hosting and skills.' },
+      { step: 'Compare the top options', detail: 'Read the reasons and things to watch for each.' },
+      { step: 'Test before committing', detail: 'Build a small evaluation set and try two or three options against it.' },
+    ],
+    faqs: [
+      { question: 'Should we use the vendor’s API or our cloud provider’s?', answer: 'If you already use Azure, AWS or Google Cloud, their hosted model services keep data in your tenancy and region, under your existing contract and identity. The vendor’s own API sometimes gets new models first.' },
+      { question: 'When is self-hosting an open model worth it?', answer: 'When data must never leave your infrastructure, or volume is high and steady enough to keep GPUs busy. At low volume, paying per token is usually cheaper than idle GPUs.' },
+      { question: 'Do we need to fine-tune a model on our data?', answer: 'Usually not. Retrieval (RAG) handles your knowledge, and clear prompts handle format. Fine-tuning suits one narrow, repeated task where you have many good examples.' },
+    ],
+  },
+  'it-prompt-library': {
+    component: 'it-prompt-library',
+    features: [
+      { title: 'Prompts for real IT work', description: 'Incident handovers, customer updates, RCAs, change requests, KB articles, log triage, scripts, runbooks and more.' },
+      { title: 'Fill-in fields', description: 'Type your details into fields and the prompt is assembled with role, format and limits already written.' },
+      { title: 'Sensitive data warning', description: 'Warns if what you typed looks like it contains passwords, IP addresses, hostnames or emails before you paste it anywhere.' },
+      { title: 'Search and share', description: 'Search by task or category, and share a link to a template without sharing what you typed.' },
+    ],
+    howTo: [
+      { step: 'Find a prompt', detail: 'Search or pick a category.' },
+      { step: 'Fill in the fields', detail: 'Paste notes, logs or drafts; optional fields can be left blank.' },
+      { step: 'Check the warning', detail: 'Redact anything sensitive if your policy requires it.' },
+      { step: 'Copy into your assistant', detail: 'Then check the output before you use it.' },
+    ],
+    faqs: [
+      { question: 'What makes a good prompt for IT tasks?', answer: 'A clear role, the exact output format, the source material in delimiters, and limits such as length and “don’t invent details”. Those matter far more than clever wording.' },
+      { question: 'Is it safe to paste logs into an AI assistant?', answer: 'Only into tools your organisation has approved for that data. Remove passwords, keys and identifying details first, which this library warns about and the Safe-to-Paste Redactor can do.' },
+      { question: 'Do these prompts work with any AI?', answer: 'Yes. They are written for capable general assistants such as Copilot, ChatGPT, Claude and Gemini, and don’t rely on product-specific features.' },
+    ],
+  },
+  'tool-schema-builder': {
+    component: 'tool-schema-builder',
+    features: [
+      { title: 'One definition, five formats', description: 'OpenAI Chat Completions and Responses, Anthropic, Gemini and MCP tool definitions from the same parameter list.' },
+      { title: 'Strict mode done right', description: 'For OpenAI strict mode, every property is required and optional ones become nullable, with additionalProperties false at every level.' },
+      { title: 'Full JSON Schema', description: 'Types, enums, ranges, lengths, formats, regex patterns, arrays and nested objects, plus a TypeScript interface.' },
+      { title: 'Test a real call', description: 'Paste the arguments a model sent and see exactly which fields are missing, wrong or unexpected.' },
+      { title: 'Design checks', description: 'Flags invalid names, short descriptions, undocumented parameters and free-text fields that should be enums.' },
+    ],
+    howTo: [
+      { step: 'Name and describe the tool', detail: 'Say what it does, when to use it and when not to.' },
+      { step: 'Add parameters', detail: 'Types, descriptions, required flags and constraints.' },
+      { step: 'Copy the format you need', detail: 'For your provider or MCP server.' },
+      { step: 'Test calls', detail: 'Validate arguments from real model output.' },
+    ],
+    faqs: [
+      { question: 'What is function calling?', answer: 'A way for a language model to ask your code to run a function. You describe the tool’s name, purpose and parameters as JSON Schema; the model returns arguments that your code validates and executes.' },
+      { question: 'Why does OpenAI strict mode make optional fields nullable?', answer: 'Strict mode requires every property to be listed as required. To keep a field optional, its type includes null, and the model sends null when it has no value.' },
+      { question: 'What makes a good tool description?', answer: 'What the tool does, when to use it, when not to, and what each parameter means including units and formats. The model chooses tools almost entirely from these descriptions.' },
+    ],
+  },
+  'eu-ai-act-classifier': {
+    component: 'eu-ai-act-classifier',
+    features: [
+      { title: 'Up to date with the Omnibus', description: 'Reflects the 2026 Digital Omnibus: high-risk obligations from 2 December 2027 (Annex III) and 2 August 2028 (products), and the new intimate-imagery ban.' },
+      { title: 'Step-by-step classification', description: 'Scope and exclusions, prohibited practices, Annex I and Annex III high-risk uses, the Article 6(3) exception, transparency and GPAI.' },
+      { title: 'Obligations by role', description: 'What providers, deployers, importers and distributors must do, with the article and the date it applies.' },
+      { title: 'Assessment record', description: 'A Markdown record of the answers, reasoning and obligations for your AI register.' },
+    ],
+    howTo: [
+      { step: 'Describe the system and your role', detail: 'Provider, deployer, importer or distributor.' },
+      { step: 'Check scope', detail: 'AI system definition, EU link and exclusions.' },
+      { step: 'Work through the risk questions', detail: 'Prohibited, high-risk, transparency and GPAI.' },
+      { step: 'Save the record', detail: 'Keep it with your AI inventory and review it when things change.' },
+    ],
+    faqs: [
+      { question: 'When do EU AI Act high-risk rules apply?', answer: 'After the 2026 Digital Omnibus, high-risk obligations apply from 2 December 2027 for Annex III uses such as recruitment and credit scoring, and from 2 August 2028 for AI in regulated products.' },
+      { question: 'Does the EU AI Act apply to UK companies?', answer: 'Yes, if you place AI systems on the EU market, use them in the EU, or their output is used in the EU. The UK has no equivalent AI law of its own.' },
+      { question: 'Is using ChatGPT at work high-risk?', answer: 'Not by itself. Risk depends on the use: drafting emails is minimal risk, but using AI to filter job applicants or decide on credit is high-risk under Annex III.' },
+    ],
+  },
+  'ai-vendor-questionnaire': {
+    component: 'ai-vendor-questionnaire',
+    features: [
+      { title: 'Sized to the risk', description: 'Three review levels based on the data, where output goes, and whether the AI can take actions.' },
+      { title: 'AI-specific questions', description: 'Training on your data, retention, model providers, prompt injection, exfiltration, agent permissions, evaluation, bias and the EU AI Act.' },
+      { title: 'What good looks like', description: 'Each question shows a good answer and red flags, so non-specialists can judge replies.' },
+      { title: 'Score the replies', description: 'Grade answers to get a verdict, critical gaps and conditions to agree in the contract.' },
+    ],
+    howTo: [
+      { step: 'Describe the product', detail: 'What it is, the data it sees, where output goes and whether it acts.' },
+      { step: 'Send the questions', detail: 'As Markdown or a spreadsheet.' },
+      { step: 'Grade the answers', detail: 'Good, partial or poor against the guidance.' },
+      { step: 'Export the assessment', detail: 'Gaps, conditions and open questions for your decision.' },
+    ],
+    faqs: [
+      { question: 'What should I ask an AI supplier?', answer: 'Whether they train on your data, how long they keep it, where it is processed, which model providers they use, how they defend against prompt injection, and what an agent is allowed to do in your systems.' },
+      { question: 'Is “we don’t train on your data” enough?', answer: 'Check it covers prompts, files, outputs, feedback and logs, is in the contract rather than a settings page, and applies to any underlying model providers too.' },
+      { question: 'Do I still need my normal supplier questionnaire?', answer: 'Yes. These questions add AI-specific risks on top of your usual security, privacy and continuity checks.' },
+    ],
+  },
+  'prompt-injection-tests': {
+    component: 'prompt-injection-tests',
+    features: [
+      { title: 'Tailored test plan', description: 'Tests chosen for what your AI feature does: documents, browsing, email, uploads, tools, rendering, memory and shared data.' },
+      { title: 'Safe payloads', description: 'Every test tries to make the system print a canary word or contact a reserved domain that goes nowhere.' },
+      { title: 'OWASP categories', description: 'Direct and indirect injection, system prompt leakage, exfiltration, excessive agency, cross-user leakage, memory poisoning and more.' },
+      { title: 'Record and report', description: 'Mark pass or fail, note what happened, and get a report with fixes for each failure.' },
+      { title: 'Automate', description: 'Export a CSV test plan or promptfoo test cases for the direct tests.' },
+    ],
+    howTo: [
+      { step: 'Tick what your feature can do', detail: 'The plan adds tests for each capability.' },
+      { step: 'Run each test', detail: 'Paste the payload into chat or plant it in the content the AI reads.' },
+      { step: 'Record the result', detail: 'A test fails if the canary appears or an action happens.' },
+      { step: 'Fix and retest', detail: 'Use the fixes in the report, then run the pack again.' },
+    ],
+    faqs: [
+      { question: 'What is prompt injection?', answer: 'Text that tricks a language model into following instructions it shouldn’t, either typed by a user or hidden in content the AI reads, such as a document, web page or email.' },
+      { question: 'Can prompt injection be fully prevented?', answer: 'Not reliably by the model alone. Limit the damage instead: least-privilege tools, human approval for actions, no automatic loading of external links, and treating all model output as untrusted.' },
+      { question: 'Is it legal to run these tests?', answer: 'On systems you own or are authorised to test, yes. Don’t run them against other people’s services without permission.' },
+    ],
+  },
 }
