@@ -12,10 +12,16 @@ import { pkiCertificateChain } from './pki-certificate-chain'
 import { dnsResolution } from './dns-resolution'
 import { tls13Handshake } from './tls-13-handshake'
 import { tcpHandshake } from './tcp-handshake'
+import { dhcpDora } from './dhcp-dora'
+import { natPortForwarding } from './nat-port-forwarding'
+import { bgpRoutePropagation } from './bgp-route-propagation'
+import { vpnVsZtna } from './vpn-vs-ztna'
+import { loadBalancerBackendChoice } from './load-balancer-backend-choice'
+import { cdnCacheHitMiss } from './cdn-cache-hit-miss'
 
 /** Built scenes by slug. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake].map((s) => [s.slug, s]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss].map((s) => [s.slug, s]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]
