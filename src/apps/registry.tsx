@@ -197,5 +197,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'web-serial-terminal': dynamic(() => import('./SerialTerm')),
   'ble-explorer': dynamic(() => import('./BleExplorer')),
   'semantic-search-playground': dynamic(() => import('./SemanticSearch')),
+  'local-pii-detector': dynamic(() => import('./PiiDetector')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

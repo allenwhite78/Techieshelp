@@ -26,6 +26,7 @@ import * as migration_20261207_104500_wave8f_tools from './20261207_104500_wave8
 import * as migration_20261207_110304_wave9_serial from './20261207_110304_wave9_serial';
 import * as migration_20261207_140928_wave9_ble from './20261207_140928_wave9_ble';
 import * as migration_20261207_142832_wave9_semantic from './20261207_142832_wave9_semantic';
+import * as migration_20261207_143442_wave9_pii from './20261207_143442_wave9_pii';
 
 export const migrations = [
   {
@@ -166,6 +167,11 @@ export const migrations = [
   {
     up: migration_20261207_142832_wave9_semantic.up,
     down: migration_20261207_142832_wave9_semantic.down,
-    name: '20261207_142832_wave9_semantic'
+    name: '20261207_142832_wave9_semantic',
+  },
+  {
+    up: migration_20261207_143442_wave9_pii.up,
+    down: migration_20261207_143442_wave9_pii.down,
+    name: '20261207_143442_wave9_pii'
   },
 ];

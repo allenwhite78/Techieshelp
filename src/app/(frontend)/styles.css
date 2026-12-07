@@ -1264,3 +1264,5 @@ td .st-dot + input { width: calc(100% - 18px); }
 .ss-head .muted { color: var(--muted); font-size: 12px; margin-left: 6px; }
 .ss-score { font-family: var(--mono, monospace); font-size: 12px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
 .ss-legend span { margin-right: 12px; }
+.pii-preview { font-family: inherit; font-size: 14px; }
+.pii-tag { font-size: 9px; font-weight: 700; letter-spacing: .04em; margin-left: 3px; color: var(--rc); vertical-align: super; }

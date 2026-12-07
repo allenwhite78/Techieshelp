@@ -575,6 +575,7 @@ export interface App {
         | 'web-serial-terminal'
         | 'ble-explorer'
         | 'semantic-search-playground'
+        | 'local-pii-detector'
         | 'placeholder'
       )
     | null;

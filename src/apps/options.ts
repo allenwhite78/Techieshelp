@@ -188,5 +188,6 @@ export const appComponentOptions = [
   { label: 'Web Serial Terminal', value: 'web-serial-terminal' },
   { label: 'Web Bluetooth BLE Explorer', value: 'ble-explorer' },
   { label: 'Semantic Search Playground', value: 'semantic-search-playground' },
+  { label: 'Local PII Detector', value: 'local-pii-detector' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]
