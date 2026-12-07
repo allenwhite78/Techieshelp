@@ -3728,4 +3728,24 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is my data sent anywhere?', answer: 'No. Data travels between this page and your device only. The log stays in the page unless you save it.' },
     ],
   },
+  'ble-explorer': {
+    component: 'ble-explorer',
+    features: [
+      { title: 'A BLE explorer in the browser', description: 'Scan, connect and browse a Bluetooth LE device’s services and characteristics from Chrome or Edge, with no app to install.' },
+      { title: 'Names and decoded values', description: 'Assigned-number names for common services and characteristics, and decoded battery, temperature, humidity, pressure, heart rate and device information values.' },
+      { title: 'Read, write and subscribe', description: 'Read values, write hex, text or numbers with or without response, and subscribe to notifications with a timestamped log.' },
+      { title: 'Export the GATT profile', description: 'Save the device’s services, characteristics, properties and last values as JSON for documentation or firmware work.' },
+    ],
+    howTo: [
+      { step: 'Wake the device', detail: 'Make sure it’s advertising and not connected to a phone app.' },
+      { step: 'Scan and connect', detail: 'Optionally filter by name, and add any custom service UUIDs.' },
+      { step: 'Explore', detail: 'Read characteristics, subscribe to notifications and write values.' },
+      { step: 'Export', detail: 'Save the GATT profile as JSON.' },
+    ],
+    faqs: [
+      { question: 'Which browsers support Web Bluetooth?', answer: 'Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Linux needs a browser flag. Firefox and Safari don’t support it, and nor does any browser on iPhone or iPad.' },
+      { question: 'Why can’t I see my custom service?', answer: 'Browsers only let a page use services listed before connecting. Add its UUID under Extra services and connect again.' },
+      { question: 'Why are some devices or services missing?', answer: 'Browsers block some services, such as keyboards and mice (HID), for security, and devices already connected to another app may not appear.' },
+    ],
+  },
 }

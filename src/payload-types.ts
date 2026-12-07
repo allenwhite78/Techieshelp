@@ -573,6 +573,7 @@ export interface App {
         | 'interview-question-bank'
         | 'contract-renewal-calendar'
         | 'web-serial-terminal'
+        | 'ble-explorer'
         | 'placeholder'
       )
     | null;
