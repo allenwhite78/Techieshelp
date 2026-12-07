@@ -35,7 +35,7 @@ export default async function AdvertisePage() {
           <span className="eyebrow">Content</span>
           <h3>Partner article</h3>
           <p>A useful, technical piece written with you, published permanently, labelled as sponsored and promoted on the homepage.</p>
-          <ul><li>Editorial review, no fluff</li><li>rel="sponsored" links</li><li>Featured placement for 2 weeks</li></ul>
+          <ul><li>Editorial review, no fluff</li><li><code>{'rel="sponsored"'}</code> links</li><li>Featured placement for 2 weeks</li></ul>
         </div>
         <div className="card" data-accent="amber">
           <span className="eyebrow">Display</span>
@@ -51,7 +51,7 @@ export default async function AdvertisePage() {
           <div><b>Always labelled</b><span>Every paid placement says so. Partner articles carry a disclosure at the top.</span></div>
           <div><b>No editorial control</b><span>Sponsors can’t buy opinions, reviews or rankings. Tools give the same results with or without a sponsor.</span></div>
           <div><b>Relevant only</b><span>We only accept sponsors that IT professionals would genuinely find useful.</span></div>
-          <div><b>Search-engine compliant</b><span>Paid links use rel="sponsored", in line with Google’s guidelines.</span></div>
+          <div><b>Search-engine compliant</b><span>Paid links use <code>{'rel="sponsored"'}</code>, in line with Google’s guidelines.</span></div>
         </div>
       </section>
 

@@ -18,3 +18,16 @@ describe('gtag', () => {
     expect(gtagInlineScript('G-ABCDEF', 'none')).toContain("analytics_storage:'granted'")
   })
 })
+
+describe('tool pages in analytics', () => {
+  it('sends only the path for /apps/ pages, so shared tool state never reaches GA4', () => {
+    const s = gtagInlineScript('G-P9DEHFQQNG', 'builtin')
+    const cfg = s.slice(s.indexOf("gtag('config'"))
+    const calls: unknown[][] = []
+    const run = (pathname: string) => new Function('gtag', 'location', cfg)((...a: unknown[]) => calls.push(a), { pathname, origin: 'https://techieshelp.com' })
+    run('/apps/subnet-calculator')
+    expect(calls[0][2]).toEqual({ anonymize_ip: true, page_location: 'https://techieshelp.com/apps/subnet-calculator' })
+    run('/articles/x')
+    expect(calls[1][2]).toEqual({ anonymize_ip: true })
+  })
+})

@@ -17,7 +17,6 @@ export default function AiVendor(_: ToolProps) {
   const setP = (q: Partial<Profile>) => setSt({ ...st, p: { ...p, ...q } })
   const t = tier(p)
   const a = assess(p, st.scores)
-  let area = ''
   return (
     <div className="tool">
       <ToolBar tool={TOOL} onSample={() => setSt({ p: SAMPLE, scores: { train: 'good', retain: 'partial', region: 'good', models: 'partial', certs: 'good', injection: 'poor', incident: 'good' }, notes: { injection: 'Relies on model training only; no approval step for email actions' } })} onClear={clear} />
@@ -43,7 +42,7 @@ export default function AiVendor(_: ToolProps) {
       <p className="muted" style={{ fontSize: 14 }}>Send these to the supplier, then grade each reply against “good looks like”.</p>
       <div className="av-list">
         {a.qs.map((q, i) => {
-          const head = q.area !== area ? (area = q.area) : null
+          const head = q.area !== a.qs[i - 1]?.area ? q.area : null
           return (
             <div key={q.id}>
               {head && <h4 className="av-area">{head}</h4>}

@@ -36,14 +36,37 @@ export function toQueryString<S extends Shape>(state: S, defaults: S, version = 
   return q.toString()
 }
 
+/** Shared state lives in the URL fragment (#…): browsers never send it to the server, so it stays out of access logs and analytics. */
+export function readHash(): Query {
+  if (typeof window === 'undefined') return {}
+  const h = window.location.hash.slice(1)
+  if (!h || !h.includes('=')) return {} // a plain #anchor, not tool state
+  try { return Object.fromEntries(new URLSearchParams(h)) } catch { return {} }
+}
+
+/** Whether a shared link set this key (new #hash links or old ?query links). Client-side only for the hash. */
+export const urlHas = (query: Query | undefined, key: string) => query?.[key] !== undefined || readHash()[key] !== undefined
+
 /**
- * Tool state mirrored into the URL so a calculation can be shared as a link (principle 5.4).
- * ONLY for non-sensitive tools. Server-renders the shared state because the page passes `query` in.
+ * Tool state mirrored into the URL fragment so a calculation can be shared as a link (principle 5.4).
+ * ONLY for non-sensitive tools. Old ?query links still load (the page passes `query` in) and are
+ * rewritten to the #fragment form so the values stop travelling to the server.
  */
 export function useUrlState<S extends Shape>(defaults: S, query: Query = {}, version = '1') {
   const [state, setState] = useState<S>(() => readQuery(defaults, query))
   const first = useRef(true)
   const defaultsRef = useRef(defaults)
+
+  // Apply #fragment state after hydration (the server can't see it), and move old ?query state into the fragment.
+  useEffect(() => {
+    const h = readHash()
+    const keys = Object.keys(defaultsRef.current)
+    if (keys.some((k) => h[k] !== undefined)) setState(readQuery(defaultsRef.current, { ...query, ...h }))
+    else if (window.location.search && keys.some((k) => query[k] !== undefined)) {
+      const qs = toQueryString(readQuery(defaultsRef.current, query), defaultsRef.current, version)
+      window.history.replaceState(window.history.state, '', `${window.location.pathname}${qs ? `#${qs}` : ''}`)
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once on mount
 
   useEffect(() => {
     if (first.current) {
@@ -52,7 +75,7 @@ export function useUrlState<S extends Shape>(defaults: S, query: Query = {}, ver
     }
     const id = setTimeout(() => {
       const qs = toQueryString(state, defaultsRef.current, version)
-      const url = `${window.location.pathname}${qs ? `?${qs}` : ''}`
+      const url = `${window.location.pathname}${qs ? `#${qs}` : ''}`
       window.history.replaceState(window.history.state, '', url)
     }, 300)
     return () => clearTimeout(id)

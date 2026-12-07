@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { parseAllDocuments } from 'yaml'
 import { DEFAULTS, check, generate, parseEnv } from './K8sYaml.logic'
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- test reads deep into parsed YAML
 const docs = (y: string) => parseAllDocuments(y).map((d) => d.toJS() as Record<string, any>)
 
 describe('Kubernetes YAML generator', () => {

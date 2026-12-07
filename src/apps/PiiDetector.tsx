@@ -26,7 +26,7 @@ export default function PiiDetector(_: ToolProps) {
   const deb = useDebounced(text, 150)
 
   const pattern = useMemo(() => patternFindings(deb), [deb])
-  const modelFound = model && model.for === deb ? model.found : []
+  const modelFound = useMemo(() => (model && model.for === deb ? model.found : []), [model, deb])
   const stale = !!model && model.for !== deb
   const found = useMemo(() => combine(deb, modelFound, pattern, { kinds: st.kinds, minScore: st.minScore, allow: lines(st.allow), always: lines(st.always) }), [deb, modelFound, pattern, st])
   const red = useMemo(() => redactText(deb, found, st.style), [deb, found, st.style])

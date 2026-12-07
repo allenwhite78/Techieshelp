@@ -21,12 +21,12 @@ export default function CaPlanner({ query }: ToolProps) {
   const [importText, setImportText] = useState('')
   const [importMsg, setImportMsg] = useState<string | null>(null)
 
-  const settings: Settings = {
+  const settings: Settings = useMemo(() => ({
     ...o,
     licence: (['none', 'p1', 'p2'].includes(o.licence) ? o.licence : 'p1') as Licence,
     state: (['enabled', 'disabled', 'enabledForReportingButNotEnforced'].includes(o.state) ? o.state : 'enabledForReportingButNotEnforced') as PolicyState,
-  }
-  const selected = o.t.split(',').filter(Boolean)
+  }), [o])
+  const selected = useMemo(() => o.t.split(',').filter(Boolean), [o.t])
   const toggle = (k: string, on: boolean) => set({ t: (on ? [...selected, k] : selected.filter((x) => x !== k)).join(',') })
   const allLocations = useMemo(() => [...draft.locations, ...autoLocations(settings, selected)], [draft.locations, settings, selected])
   const built = useMemo(() => buildSet(settings, selected, draft.custom, allLocations), [settings, selected, draft.custom, allLocations])

@@ -47,7 +47,7 @@ export default function SecurityHeaders({ query }: ToolProps) {
           </div>
           {s.csp && (
             <>
-              <p className="note" style={{ margin: 0 }}>'self' is always included. Add the external origins each kind of resource loads from.</p>
+              <p className="note" style={{ margin: 0 }}><code>{"'self'"}</code> is always included. Add the external origins each kind of resource loads from.</p>
               <div className="tool-grid">
                 <Field label="Scripts (script-src)">{(id) => <input id={id} className="mono" value={s.scriptSrc} onChange={(e) => set({ scriptSrc: e.target.value })} placeholder="https://cdn.example.com" />}</Field>
                 <Field label="Styles (style-src)">{(id) => <input id={id} className="mono" value={s.styleSrc} onChange={(e) => set({ styleSrc: e.target.value })} />}</Field>

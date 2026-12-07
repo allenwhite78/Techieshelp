@@ -28,7 +28,7 @@ export default function Ldap({ query }: ToolProps) {
   })
   const active = conds.filter((c) => available.some((a) => a.key === c.key))
   // Dates are taken from midnight UTC today so the server and browser render the same filter.
-  const today = Math.floor(Date.now() / 86400000) * 86400000
+  const [today] = useState(() => Math.floor(Date.now() / 86400000) * 86400000)
   const filter = buildFilter(type, active, s.mode === 'or' ? 'or' : 'and', today)
 
   return (

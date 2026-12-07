@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { Check, Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
+import { Check, Field, OutputBox, ToolBar, urlHas, useUrlState, type ToolProps } from './kit'
 import { CURRENCIES, guessCurrency } from './kit/fx'
 import { formatMoney, isCurrency } from '@/lib/currency'
 import { DEFAULTS, crossover, project, type Inputs } from './TcoCalc.logic'
@@ -17,7 +17,7 @@ export default function TcoCalc({ query }: ToolProps) {
   const cur = isCurrency(s.cur) ? s.cur : 'GBP'
   const money = (v: number) => formatMoney(v, cur, 0)
   useEffect(() => {
-    if (!query?.cur) { const g = guessCurrency(); if (g !== 'GBP') set({ cur: g }) }
+    if (!urlHas(query, 'cur')) { const g = guessCurrency(); if (g !== 'GBP') set({ cur: g }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const u = (k: keyof Inputs) => (v: number) => set({ [k]: v } as Partial<typeof STATE>)

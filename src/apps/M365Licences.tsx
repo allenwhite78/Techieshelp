@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { Check, Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
+import { Check, Field, OutputBox, ToolBar, urlHas, useUrlState, type ToolProps } from './kit'
 import { CURRENCIES, guessCurrency, useFxRates } from './kit/fx'
 import { formatMoney, fromUsd, isCurrency, usdRate } from '@/lib/currency'
 import { FEATURES, LAST_CHECKED, PLANS, SOURCES, compare, featureLabel, planPrice, type FeatureKey } from './M365Licences.logic'
@@ -22,7 +22,7 @@ export default function M365Licences({ query }: ToolProps) {
   const autoRate = usdRate(cur, rates)
   // First visit with no currency in the link: pick one from the browser language.
   useEffect(() => {
-    if (!query?.cur) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) }
+    if (!urlHas(query, 'cur')) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const need = s.need.split(',').filter(Boolean) as FeatureKey[]

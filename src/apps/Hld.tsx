@@ -11,7 +11,6 @@ export default function Hld(_: ToolProps) {
   const [h, setH, clear] = useLocalDraft<HldT>('hld-generator', SAMPLE)
   const set = (p: Partial<HldT>) => setH((x) => ({ ...x, ...p }))
   const c = completeness(h)
-  let section = ''
 
   return (
     <div className="tool">
@@ -26,9 +25,8 @@ export default function Hld(_: ToolProps) {
         <div className="usage-bar"><span style={{ width: `${c.pct}%` }} /></div>
         <small>{c.done} of {c.total} essential sections complete{c.missing.length ? `. Still needed: ${c.missing.join(', ')}.` : '. Ready for review.'}</small>
       </div>
-      {FIELDS.map((f) => {
-        const head = f.section !== section ? <h3 className="tool-section-title">{f.section}</h3> : null
-        section = f.section
+      {FIELDS.map((f, i) => {
+        const head = f.section !== FIELDS[i - 1]?.section ? <h3 className="tool-section-title">{f.section}</h3> : null
         return (
           <div key={f.key}>
             {head}

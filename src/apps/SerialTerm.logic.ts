@@ -35,7 +35,7 @@ export function encodeInput(text: string, mode: 'text' | 'hex', ending: Ending, 
 
 export type Line = { t: number; text: string; dir: 'rx' | 'tx' | 'info' }
 
-// eslint-disable-next-line no-control-regex
+ 
 const ANSI = /\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07]*\x07/g
 export const stripAnsi = (s: string) => s.replace(ANSI, '')
 

@@ -19,14 +19,13 @@ export default function Terminal({ lines }: { lines: TermLine[] }) {
     return () => clearInterval(id)
   }, [full])
 
-  let start = 0
+  const starts = lines.map((_, i) => lines.slice(0, i).reduce((a, l) => a + l.t.length + 1, 0))
   return (
     <div className="terminal">
       <div className="terminal-bar" aria-hidden="true"><i /><i /><i /></div>
       <div className="terminal-body">
         {lines.map((l, idx) => {
-          const s = start
-          start += l.t.length + 1
+          const s = starts[idx]
           const shown = l.t.slice(0, Math.max(0, n - s))
           const active = n >= s && n < s + l.t.length + 1
           const last = idx === lines.length - 1 && n >= full

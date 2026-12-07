@@ -24,6 +24,7 @@ export function gtagInlineScript(id: string, consentMode: 'builtin' | 'google-cm
       ? "try{var c=JSON.parse(localStorage.getItem('th-consent-v1')||'null');if(c){var a=c.analytics?'granted':'denied',d=c.ads?'granted':'denied';gtag('consent','update',{analytics_storage:a,ad_storage:d,ad_user_data:d,ad_personalization:d});}}catch(e){}"
       : '',
     "gtag('js',new Date());",
-    `gtag('config','${id}',{anonymize_ip:true});`,
+    // Tool pages: report the path only, never a query string or fragment that could hold inputs (principle 1.4).
+    `gtag('config','${id}',Object.assign({anonymize_ip:true},/^\\/apps\\//.test(location.pathname)?{page_location:location.origin+location.pathname}:{}));`,
   ].join('')
 }

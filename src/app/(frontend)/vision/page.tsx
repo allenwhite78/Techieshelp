@@ -40,7 +40,7 @@ export default async function VisionPage() {
           <div><b>Tools first</b><span>Every tool solves one real job, runs in your browser, and doesn’t ask you to sign up.</span></div>
           <div><b>Written by someone who’s done it</b><span>Guides and analysis come from hands-on engineering and architecture work, not from rewriting press releases.</span></div>
           <div><b>Free at the core, forever</b><span>The tools stay free. Sponsorship and advertising pay for hosting and development.</span></div>
-          <div><b>Sponsorship is always labelled</b><span>Paid placements and partner articles are clearly marked and use proper rel="sponsored" links. Sponsors never get editorial control.</span></div>
+          <div><b>Sponsorship is always labelled</b><span>Paid placements and partner articles are clearly marked and use proper <code>{'rel="sponsored"'}</code> links. Sponsors never get editorial control.</span></div>
           <div><b>Privacy-respecting</b><span>Tools process data in your browser where possible. Analytics and ads only load with your consent.</span></div>
           <div><b>Built in the open</b><span>The roadmap below is public. Suggest a tool you wish existed.</span></div>
         </div>
