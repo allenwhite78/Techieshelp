@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**124 tools in 8 categories.** 110 live · 0 in development · 14 planned.
+**124 tools in 8 categories.** 116 live · 0 in development · 8 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -82,8 +82,8 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 - 📋 Planned **C4 & ArchiMate Diagram Generator** (Architecture & Design)
 - ✅ Live **RACI Matrix Builder** (Architecture & Design)
 - ✅ Live **Application Capacity Planner** (Architecture & Design)
-- 📋 Planned **Migration Wave Planner** (Architecture & Design)
-- 📋 Planned **Risk Register & RAID Log** (Architecture & Design)
+- ✅ Live **Migration Wave Planner** (Architecture & Design)
+- ✅ Live **Risk Register & RAID Log** (Architecture & Design)
 - ✅ Live **Phishing Triage Checklist** (Security & Compliance)
 - 📋 Planned **IT Security Policy Generator** (Security & Compliance)
 - ✅ Live **Password Policy Checker (NIST & NCSC)** (Security & Compliance)
@@ -99,7 +99,7 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 - ✅ Live **Terraform & Bicep Snippet Generator** (Infrastructure & Capacity)
 - ✅ Live **Kubernetes YAML Generator** (Infrastructure & Capacity)
 - ✅ Live **Docker Compose Builder** (Infrastructure & Capacity)
-- 📋 Planned **Cloud VM Size Converter** (Infrastructure & Capacity)
+- ✅ Live **Cloud VM Size Converter** (Infrastructure & Capacity)
 - ✅ Live **Storage IOPS & Throughput Calculator** (Infrastructure & Capacity)
 - ✅ Live **Server Room Power & Cooling Calculator** (Infrastructure & Capacity)
 - ✅ Live **UUID & ULID Generator and Decoder** (Data & Developer Utilities)
@@ -113,10 +113,10 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 - ✅ Live **Microsoft 365 Copilot Readiness Checklist** (Microsoft 365 & Endpoint)
 - ✅ Live **M365 Naming & Governance Policy Generator** (Microsoft 365 & Endpoint)
 - ✅ Live **Cloud Tagging Strategy Builder** (Cloud & FinOps)
-- 📋 Planned **Idle Cloud Resource Finder** (Cloud & FinOps)
-- 📋 Planned **Kubernetes Cost per Namespace Estimator** (Cloud & FinOps)
+- ✅ Live **Idle Cloud Resource Finder** (Cloud & FinOps)
+- ✅ Live **Kubernetes Cost per Namespace Estimator** (Cloud & FinOps)
 - ✅ Live **Cloud Budget & Alert Generator** (Cloud & FinOps)
-- 📋 Planned **SaaS Licence & Spend Tracker** (Cloud & FinOps)
+- ✅ Live **SaaS Licence & Spend Tracker** (Cloud & FinOps)
 
 ### Wave 6 · Engineer's toolbox
 
@@ -181,8 +181,8 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **C4 & ArchiMate Diagram Generator** <br>`/apps/architecture-diagram-generator` | Describe actors, systems, containers, technology and relationships as simple text, and get C4 diagrams as Mermaid and C4-PlantUML plus ArchiMate as PlantUML, Open Group Exchange XML and draw.io, with a live preview. | 5 | 📋 Planned |  | documentation |
 | **RACI Matrix Builder** <br>`/apps/raci-matrix-builder` | Build a RACI matrix for a project or service, with checks for missing or multiple Accountables, and export it to CSV, Markdown or Excel-ready tables. | 5 | ✅ Live |  | governance, documentation |
 | **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need, with headroom and N+1. | 5 | ✅ Live | Infrastructure & Capacity | high-availability, cost |
-| **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
-| **Risk Register & RAID Log** <br>`/apps/raid-log-generator` | Capture risks, assumptions, issues and dependencies with likelihood-impact scoring, a heat map and owners, and export to CSV or Markdown. | 5 | 📋 Planned |  | governance, documentation |
+| **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | ✅ Live | Cloud & FinOps | azure, aws, cost |
+| **Risk Register & RAID Log** <br>`/apps/raid-log-generator` | Capture risks, assumptions, issues and dependencies with likelihood-impact scoring, a heat map and owners, and export to CSV or Markdown. | 5 | ✅ Live |  | governance, documentation |
 | **Weighted Decision Matrix** <br>`/apps/decision-matrix` | Score options against weighted criteria for build-vs-buy or vendor selection, see the ranking and how sensitive it is to the weights, and export the result. | 6 | ✅ Live |  | governance, documentation |
 | **Non-Functional Requirements Builder** <br>`/apps/nfr-builder` | Pick quality attributes such as availability, performance, security, scalability and recoverability, set targets, and get measurable non-functional requirement statements with acceptance tests. | 6 | ✅ Live |  | documentation, high-availability |
 | **Tech Debt Register & Prioritiser** <br>`/apps/tech-debt-register` | Record technical debt items, score their impact, risk and effort, and get a ranked backlog with quick wins highlighted. Kept in your browser, exportable to CSV and Markdown. | 6 | ✅ Live |  | governance |
@@ -269,7 +269,7 @@ Storage, backup, power and compute sizing calculators.
 | **Terraform & Bicep Snippet Generator** <br>`/apps/iac-snippet-generator` | Generates Terraform (AzureRM and AWS) and Bicep for common resources such as networks, storage, key vaults and VMs, with secure defaults and tags. | 5 | ✅ Live | Cloud & FinOps | terraform, azure, aws, automation |
 | **Kubernetes YAML Generator** <br>`/apps/kubernetes-yaml-generator` | Builds Kubernetes manifests (Deployment, Service, Ingress, HPA, ConfigMap, PodDisruptionBudget) with probes, resource limits and a hardened security context. | 5 | ✅ Live | Data & Developer Utilities | kubernetes, automation |
 | **Docker Compose Builder** <br>`/apps/docker-compose-builder` | Builds docker-compose.yml from a form, with healthchecks, restart policies, volumes, networks and environment variables, plus presets for common stacks. | 5 | ✅ Live | Data & Developer Utilities | docker, automation |
-| **Cloud VM Size Converter** <br>`/apps/vm-size-converter` | Enter vCPU, memory and workload type (or an instance name) and see the closest equivalent sizes in AWS, Azure and Google Cloud. | 5 | 📋 Planned | Cloud & FinOps | azure, aws, gcp, cost |
+| **Cloud VM Size Converter** <br>`/apps/vm-size-converter` | Enter vCPU, memory and workload type (or an instance name) and see the closest equivalent sizes in AWS, Azure and Google Cloud. | 5 | ✅ Live | Cloud & FinOps | azure, aws, gcp, cost |
 | **Storage IOPS & Throughput Calculator** <br>`/apps/storage-iops-calculator` | Converts between IOPS, throughput and block size, applies RAID write penalties, and compares cloud disk tiers for the performance you need. | 5 | ✅ Live |  | storage, azure, aws |
 | **Server Room Power & Cooling Calculator** <br>`/apps/power-cooling-calculator` | Adds up rack equipment to give total power in watts and kVA, cooling in BTU/h and kW, and the current per phase and per PDU. | 5 | ✅ Live |  | high-availability |
 | **Rack Elevation Planner** <br>`/apps/rack-elevation-planner` | Place equipment in a rack by U position and see free space, power draw per feed, weight and heat output, with warnings for overloads and a printable elevation. | 6 | ✅ Live |  | high-availability |
@@ -334,10 +334,10 @@ Cloud cost, migration and TCO tools: know the bill before you commit.
 | **Reservations & Savings Plan Break-even** <br>`/apps/reservation-breakeven` | Compares on-demand, reserved instance and savings plan pricing over one and three years, showing the break-even point and the risk if usage drops. | 4 | ✅ Live |  | cost, azure, aws |
 | **Cloud Egress Cost Estimator** <br>`/apps/egress-cost-estimator` | Estimates data transfer charges between regions, zones, the internet and on-premises for AWS and Azure, which helps when designing replication and hybrid connectivity. | 4 | ✅ Live | Networking & DNS | cost, azure, aws, networking |
 | **Cloud Tagging Strategy Builder** <br>`/apps/tag-strategy-builder` | Designs a tagging standard for cost allocation and ownership, and generates Azure Policy and AWS tag policy definitions to enforce it. | 5 | ✅ Live |  | cost, azure, aws, governance |
-| **Idle Cloud Resource Finder** <br>`/apps/idle-resource-finder` | Generates read-only CLI and PowerShell scripts that find unattached disks, idle IPs, stopped VMs, old snapshots and empty resource groups in AWS, Azure and GCP. | 5 | 📋 Planned |  | cost, azure, aws, gcp |
-| **Kubernetes Cost per Namespace Estimator** <br>`/apps/k8s-cost-estimator` | Splits node costs across namespaces from their CPU and memory requests or usage, including idle capacity and shared services. | 5 | 📋 Planned | Infrastructure & Capacity | kubernetes, cost |
+| **Idle Cloud Resource Finder** <br>`/apps/idle-resource-finder` | Generates read-only CLI and PowerShell scripts that find unattached disks, idle IPs, stopped VMs, old snapshots and empty resource groups in AWS, Azure and GCP. | 5 | ✅ Live |  | cost, azure, aws, gcp |
+| **Kubernetes Cost per Namespace Estimator** <br>`/apps/k8s-cost-estimator` | Splits node costs across namespaces from their CPU and memory requests or usage, including idle capacity and shared services. | 5 | ✅ Live | Infrastructure & Capacity | kubernetes, cost |
 | **Cloud Budget & Alert Generator** <br>`/apps/budget-alert-generator` | Creates budgets and threshold alerts for Azure, AWS and GCP as CLI commands, Terraform or Bicep, with sensible forecast and actual thresholds. | 5 | ✅ Live |  | cost, azure, aws, automation |
-| **SaaS Licence & Spend Tracker** <br>`/apps/saas-spend-tracker` | List your SaaS subscriptions, seats and renewal dates, and see overlapping tools, unused seats and upcoming renewals. Kept in your browser. | 5 | 📋 Planned |  | cost, microsoft-365 |
+| **SaaS Licence & Spend Tracker** <br>`/apps/saas-spend-tracker` | List your SaaS subscriptions, seats and renewal dates, and see overlapping tools, unused seats and upcoming renewals. Kept in your browser. | 5 | ✅ Live |  | cost, microsoft-365 |
 | **Dev/Test Shutdown Savings Calculator** <br>`/apps/dev-test-shutdown-savings` | Estimates the saving from running non-production VMs only during working hours, by schedule and time zone, with the auto-shutdown setup for Azure, AWS and GCP. | 6 | ✅ Live |  | cost, azure, aws, automation |
 | **Azure Hybrid Benefit Calculator** <br>`/apps/hybrid-benefit-calculator` | Estimates Azure Hybrid Benefit savings for Windows Server and SQL Server from your VMs and licences with Software Assurance, including core licensing rules and the dual-use period. | 6 | ✅ Live | Microsoft 365 & Endpoint | azure, cost, windows |
 | **Storage Lifecycle Tiering Savings** <br>`/apps/storage-lifecycle-savings` | Models moving data between hot, cool, cold and archive tiers in S3 and Azure Blob by age, including retrieval and early-deletion charges, and generates the lifecycle policy JSON. | 6 | ✅ Live | Infrastructure & Capacity | storage, cost, azure, aws |

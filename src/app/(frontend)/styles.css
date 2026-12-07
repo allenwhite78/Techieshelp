@@ -740,3 +740,20 @@ table.result tr.bad td { background: rgb(244 63 94 / 0.06); }
 .raci-C { color: var(--text); background: rgb(var(--tint) / 0.08); }
 .raci-I { color: var(--text-2); }
 .chip.chip-wrap { white-space: normal; max-width: 100%; }
+
+/* RAID log */
+.raid-heat { display: flex; gap: 8px; align-items: stretch; margin: 8px 0 18px; overflow-x: auto; }
+.raid-heat-y { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: center; }
+.raid-heat-grid { display: grid; gap: 4px; }
+.raid-heat-row { display: grid; grid-template-columns: 92px repeat(5, minmax(52px, 1fr)); gap: 4px; align-items: center; }
+.raid-heat-label { font-size: 12px; color: var(--text-2); text-align: right; padding-right: 6px; }
+.raid-heat-cell { height: 40px; border-radius: 6px; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; color: var(--text); border: 1px solid var(--line); }
+.raid-heat-x { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.2; }
+.raid-score { display: inline-block; padding: 2px 8px; border-radius: 999px; font-family: var(--mono); font-size: 12px; white-space: nowrap; color: var(--text); }
+.raid-table td { vertical-align: top; }
+.raid-table select { min-width: 120px; }
+.raid-table input[type="date"] { min-width: 140px; }
+.raid-table td:nth-child(4) input { min-width: 130px; }
+.mw-table select { min-width: 110px; }
+.mw-table td { vertical-align: top; }
+.raid-table td:nth-child(2) select { min-width: 150px; }

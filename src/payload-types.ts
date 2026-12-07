@@ -497,6 +497,12 @@ export interface App {
         | 'vendor-security-questionnaire'
         | 'dpia-screening'
         | 'jml-access-checklist'
+        | 'raid-log-generator'
+        | 'migration-wave-planner'
+        | 'vm-size-converter'
+        | 'idle-resource-finder'
+        | 'k8s-cost-estimator'
+        | 'saas-spend-tracker'
         | 'placeholder'
       )
     | null;
