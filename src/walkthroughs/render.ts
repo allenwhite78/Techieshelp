@@ -126,11 +126,14 @@ function nodeShape(n: Node, b: Box, th: Theme, canvasH = 2000): El {
     const body: El[] = []
     if (kind === 'person') body.push({ t: 'circle', a: { cx: r1(b.x + b.w / 2), cy: r1(b.y + 18), r: 18, fill, stroke: '#073B6F' } })
     const top = kind === 'person' ? b.y + 30 : b.y
-    body.push(kind === 'database'
-      ? { t: 'path', a: { d: `M${b.x} ${top + 10}a${b.w / 2} 10 0 0 0 ${b.w} 0V${b.y + b.h - 10}a${b.w / 2} 10 0 0 1 ${-b.w} 0Z`, fill, stroke: '#2E6295' } }
-      : { t: 'rect', a: { x: r1(b.x), y: r1(top), width: r1(b.w), height: r1(b.y + b.h - top), rx: kind === 'person' ? 22 : 10, fill, stroke: '#2E6295' } })
-    body.push(textLines(wrap(n.label, b.w - 16, 13, 2, true), b.x + b.w / 2, top + 26, 13, ink, { weight: 700 }))
-    if (n.sublabel) body.push(textLines([`[${n.sublabel}]`], b.x + b.w / 2, top + 48, 10.5, ink))
+    if (kind === 'database') {
+      // A cylinder: the whole lid is drawn, then the front edge of the lid over it.
+      body.push({ t: 'path', a: { d: `M${b.x} ${top + 12}a${b.w / 2} 12 0 0 1 ${b.w} 0V${b.y + b.h - 12}a${b.w / 2} 12 0 0 1 ${-b.w} 0Z`, fill, stroke: '#2E6295' } })
+      body.push({ t: 'path', a: { d: `M${b.x} ${top + 12}a${b.w / 2} 12 0 0 0 ${b.w} 0`, fill: 'none', stroke: '#2E6295' } })
+    } else body.push({ t: 'rect', a: { x: r1(b.x), y: r1(top), width: r1(b.w), height: r1(b.y + b.h - top), rx: kind === 'person' ? 22 : 10, fill, stroke: '#2E6295' } })
+    const ty = top + (kind === 'database' ? 42 : 26)
+    body.push(textLines(wrap(n.label, b.w - 16, 13, 2, true), b.x + b.w / 2, ty, 13, ink, { weight: 700 }))
+    if (n.sublabel) body.push(textLines([`[${n.sublabel}]`], b.x + b.w / 2, ty + 22, 10.5, ink))
     return g({}, body)
   }
   // Sequence lifeline: a header box and a dashed line down the canvas.
