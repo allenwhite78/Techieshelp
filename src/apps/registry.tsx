@@ -185,5 +185,9 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'sla-ola-builder': dynamic(() => import('./SlaOla')),
   'root-cause-worksheet': dynamic(() => import('./Rca')),
   'service-catalogue-entry': dynamic(() => import('./Catalogue')),
+  'observability-cost': dynamic(() => import('./ObsCost')),
+  'golden-signals-dashboard': dynamic(() => import('./GoldenSignals')),
+  'synthetic-check-planner': dynamic(() => import('./Synthetic')),
+  'toil-roi-calculator': dynamic(() => import('./Toil')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

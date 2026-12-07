@@ -3528,4 +3528,84 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Can I use this with ServiceNow?', answer: 'Yes. The variable list maps each question to a ServiceNow variable type so you can build the catalog item quickly. The JSON Schema suits other portals and form builders.' },
     ],
   },
+  'observability-cost': {
+    component: 'observability-cost',
+    features: [
+      { title: 'Five platforms side by side', description: 'Datadog, New Relic, Grafana Cloud, Amazon CloudWatch and Azure Monitor priced from the same hosts, logs, metrics, traces and users.' },
+      { title: 'Line-by-line breakdown', description: 'Hosts, log ingest and indexing, custom metrics, spans and users per platform, with free allowances applied.' },
+      { title: 'Ways to spend less', description: 'Flags high log volume per host, indexing everything, high-cardinality metrics, generous trace sampling and long hot retention.' },
+      { title: 'Editable prices', description: 'Every rate is a list price you can change to your own contract, last checked December 2026.' },
+    ],
+    howTo: [
+      { step: 'Describe the estate', detail: 'Hosts, instrumented hosts and people who need full access.' },
+      { step: 'Add telemetry volumes', detail: 'Logs a day, how much must be searchable, metric series and traces.' },
+      { step: 'Compare', detail: 'Open each platform for its breakdown and notes.' },
+      { step: 'Cut the bill', detail: 'Act on the reduction tips and see the effect immediately.' },
+    ],
+    faqs: [
+      { question: 'What drives observability cost?', answer: 'Usually logs: volume ingested and how much you index for search. Then custom metrics with high-cardinality labels, and traces kept without sampling.' },
+      { question: 'How accurate is the estimate?', answer: 'Good enough to compare platforms and spot the expensive part. Real bills depend on discounts, commitments, regions and add-ons such as RUM and security products.' },
+      { question: 'How do I cut log costs?', answer: 'Drop noisy logs at the source or pipeline, index only what you search, archive the rest to object storage, and keep hot retention short.' },
+    ],
+  },
+  'golden-signals-dashboard': {
+    component: 'golden-signals-dashboard',
+    features: [
+      { title: 'Four golden signals', description: 'Latency percentiles, traffic, error rate and saturation as tested PromQL for OpenTelemetry, Prometheus client or ingress-nginx metrics.' },
+      { title: 'Grafana dashboard', description: 'An importable dashboard with stat panels, thresholds from your targets and a data source picker.' },
+      { title: 'Burn-rate alerts', description: 'Prometheus rules with multi-window, multi-burn-rate SLO alerts (14.4× and 6×), plus latency, error and no-traffic alerts.' },
+      { title: 'Sanity checks', description: 'Warns when the rate window is too short for the scrape interval and when selectors match everything.' },
+    ],
+    howTo: [
+      { step: 'Pick the metric source', detail: 'OpenTelemetry, Prometheus client naming or ingress-nginx.' },
+      { step: 'Identify the service', detail: 'The label and value that select it, and the namespace for saturation.' },
+      { step: 'Set targets', detail: 'p95 latency, error rate and the availability SLO.' },
+      { step: 'Import', detail: 'Paste the JSON into Grafana and the rules into Prometheus or Grafana Alerting.' },
+    ],
+    faqs: [
+      { question: 'What are the four golden signals?', answer: 'Latency, traffic, errors and saturation, from Google’s Site Reliability Engineering book. Watching these four catches most user-facing problems.' },
+      { question: 'What is a burn-rate alert?', answer: 'An alert on how fast you’re using your error budget. Paging when you burn 14.4 times faster than sustainable over an hour, and 6 times over six hours, catches real problems quickly without paging for blips.' },
+      { question: 'Why does the rate window matter?', answer: 'rate() needs several samples in the window. With a 30-second scrape, a 1-minute window has only two, so graphs and alerts become patchy. Use at least four scrape intervals.' },
+    ],
+  },
+  'synthetic-check-planner': {
+    component: 'synthetic-check-planner',
+    features: [
+      { title: 'Plan every check', description: 'HTTP, browser journeys, TLS certificates, DNS and TCP with frequency, locations and what to expect.' },
+      { title: 'Runs, detection time and cost', description: 'Monthly runs counted the way vendors bill them, worst-case time to alert, and cost on Datadog, Grafana Cloud, New Relic, CloudWatch, Azure and self-hosted.' },
+      { title: 'Configs to start from', description: 'Prometheus blackbox_exporter modules, scrape config and alerts; a k6 script with a browser journey; and Datadog Terraform.' },
+      { title: 'Coverage checks', description: 'Warns about single locations, slow critical checks, credentials in URLs, missing certificate checks and no user journey.' },
+    ],
+    howTo: [
+      { step: 'List what users depend on', detail: 'Pages, APIs, sign-in journeys, certificates and DNS.' },
+      { step: 'Set frequency and locations', detail: 'Critical checks every minute from two or three places.' },
+      { step: 'Compare cost and detection', detail: 'Balance how fast you hear about outages against runs a month.' },
+      { step: 'Export a config', detail: 'Start from blackbox_exporter, k6 or Terraform.' },
+    ],
+    faqs: [
+      { question: 'What is synthetic monitoring?', answer: 'Running scripted requests or browser journeys against your service on a schedule, from outside, so you find outages before users report them.' },
+      { question: 'How many locations should a check run from?', answer: 'Two or three for anything that pages, alerting when most fail. One location turns that probe’s own network problems into false alarms.' },
+      { question: 'Why are browser checks so expensive?', answer: 'Each run starts a real browser and loads the full page, so vendors charge roughly ten to a hundred times more than an HTTP check. Run them every 5 to 15 minutes and pair them with frequent HTTP checks.' },
+    ],
+  },
+  'toil-roi-calculator': {
+    component: 'toil-roi-calculator',
+    features: [
+      { title: 'Real cost of manual work', description: 'Time per run, mistakes and the time to fix them, and the cost of being interrupted, per task and for the team.' },
+      { title: 'Payback and priorities', description: 'Build effort, coverage and upkeep give hours saved, payback, net value after one and three years, and a ranked list.' },
+      { title: 'Toil budget', description: 'Shows toil as a share of team capacity against the 50% ceiling from Google’s SRE book.' },
+      { title: 'Business case', description: 'A Markdown summary with a payback chart, ready for a manager or a planning meeting, plus CSV.' },
+    ],
+    howTo: [
+      { step: 'Set the hourly cost and team', detail: 'Use salary plus on-costs, and team size and hours.' },
+      { step: 'List manual tasks', detail: 'How often, how long, error rate and whether they interrupt other work.' },
+      { step: 'Estimate automation', detail: 'Build hours, how much it covers and monthly upkeep.' },
+      { step: 'Prioritise', detail: 'Start with the quick wins and export the business case.' },
+    ],
+    faqs: [
+      { question: 'What is toil?', answer: 'Manual, repetitive, automatable work that scales with the service and has no lasting value, as defined in Google’s SRE book. It’s different from overhead like meetings.' },
+      { question: 'When is automation not worth it?', answer: 'When it would take years to pay back in time saved. Automate those only for consistency, risk or audit reasons, or simplify the process instead.' },
+      { question: 'Why count interruptions?', answer: 'Being pulled off focused work costs more than the task itself. Counting a fixed context-switch cost per interrupting task makes small, frequent jobs look as expensive as they are.' },
+    ],
+  },
 }
