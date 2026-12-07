@@ -63,12 +63,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('tcp-handshake', 'TCP three-way handshake and teardown', 'networking', 'sequence', 'beta'),
     intro: 'Almost every connection an admin troubleshoots starts with three TCP packets. This sequence diagram follows a connection from SYN to TIME_WAIT with real sequence and acknowledgement numbers, shows the state each side is in, and explains how to tell a refused connection from a firewall drop.',
   },
-  W('dhcp-dora', 'DHCP DORA', 'networking', 'sequence'),
-  W('nat-port-forwarding', 'NAT and port forwarding', 'networking'),
-  W('bgp-route-propagation', 'BGP route propagation and a route leak', 'networking'),
-  W('vpn-vs-ztna', 'Site-to-site VPN vs ZTNA', 'networking'),
-  W('load-balancer-backend-choice', 'How a load balancer chooses a backend', 'networking'),
-  W('cdn-cache-hit-miss', 'CDN cache hit vs miss', 'networking'),
+  {
+    ...W('dhcp-dora', 'DHCP DORA', 'networking', 'sequence', 'beta'),
+    intro: 'Every device that joins a network without a fixed address uses DHCP, usually in four messages: Discover, Offer, Request and Acknowledge. This sequence diagram follows a PC on a branch VLAN through a router’s DHCP relay to a central server, then covers lease renewal and what a 169.254 address tells you.',
+  },
+  {
+    ...W('nat-port-forwarding', 'NAT and port forwarding', 'networking', 'network', 'beta'),
+    intro: 'NAT is why a whole office can share one public IP address, and why a server behind it can’t be reached until you add a port forward. This walkthrough follows an outbound connection through the router’s translation table, shows an unsolicited inbound packet being dropped, then adds a port forward and explains the exposure it creates.',
+  },
+  {
+    ...W('bgp-route-propagation', 'BGP route propagation and a route leak', 'networking', 'network', 'beta'),
+    intro: 'BGP is how the internet’s networks tell each other where addresses live. This walkthrough follows one prefix as it is announced from its owner through two transit providers, shows how business relationships decide which routes are passed on and preferred, then replays a classic route leak and the controls that prevent it.',
+  },
+  {
+    ...W('vpn-vs-ztna', 'Site-to-site VPN vs ZTNA', 'networking', 'network', 'beta'),
+    intro: 'A site-to-site VPN and zero trust network access both encrypt traffic, but one joins whole networks and the other gives one person one application. This walkthrough puts them side by side: an IPsec tunnel between offices with network-wide reach, and a ZTNA broker with an outbound-only connector granting a single app.',
+  },
+  {
+    ...W('load-balancer-backend-choice', 'How a load balancer chooses a backend', 'networking', 'network', 'beta'),
+    intro: 'A load balancer makes several servers look like one. This walkthrough shows how it keeps track of which servers are healthy, how round robin and least connections pick a backend, what sticky sessions cost, the difference between layer 4 and layer 7, and how to drain a server for maintenance without dropping anyone.',
+  },
+  {
+    ...W('cdn-cache-hit-miss', 'CDN cache hit vs miss', 'networking', 'network', 'beta'),
+    intro: 'A content delivery network answers from a cache near the user whenever it can. This walkthrough follows a first request as a cache miss all the way to the origin, a second as an instant hit, then revalidation with a 304, content that must never be cached and how to deploy changes safely.',
+  },
   W('mail-flow-spf-dkim-dmarc', 'Mail flow with SPF, DKIM and DMARC checks', 'email', 'archimate'),
   W('exchange-hybrid-mail-routing', 'Exchange hybrid mail routing', 'email', 'archimate'),
   W('azure-hub-spoke-packet-path', 'Azure hub-and-spoke packet path', 'cloud-infrastructure'),
