@@ -6,10 +6,16 @@ import { samlSingleSignOn } from './saml-single-sign-on'
 import { openidConnectTokens } from './openid-connect-tokens'
 import { conditionalAccessEvaluation } from './conditional-access-evaluation'
 import { mfaNumberMatching } from './mfa-number-matching'
+import { zeroTrustRequestPath } from './zero-trust-request-path'
+import { ransomwareKillChain } from './ransomware-kill-chain'
+import { pkiCertificateChain } from './pki-certificate-chain'
+import { dnsResolution } from './dns-resolution'
+import { tls13Handshake } from './tls-13-handshake'
+import { tcpHandshake } from './tcp-handshake'
 
 /** Built scenes by slug. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching].map((s) => [s.slug, s]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake].map((s) => [s.slug, s]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]

@@ -164,9 +164,9 @@ export function frameAt(scene: Scene, n: number, t: number, opts: { reduced?: bo
       case 'dim': dim = { except: new Set(a.except), p: ease(p) }; break
       case 'badge':
         if (!a.sticky || !before.sticky[a.target] || before.sticky[a.target].key !== key) {
-          const i = badges.findIndex((b) => b.target === a.target)
-          const b = { key, target: a.target, text: a.text, tone: a.tone, opacity: p }
-          if (i >= 0) { badges[i].opacity = 1 - p; badges.push(b) } else badges.push(b)
+          // A new badge replaces every earlier one on the same box, including one set earlier in this step.
+          for (const old of badges) if (old.target === a.target) old.opacity = Math.min(old.opacity, 1 - p)
+          badges.push({ key, target: a.target, text: a.text, tone: a.tone, opacity: p })
         }
         break
       case 'label': {
