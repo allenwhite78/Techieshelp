@@ -567,6 +567,11 @@ export interface App {
         | 'golden-signals-dashboard'
         | 'synthetic-check-planner'
         | 'toil-roi-calculator'
+        | 'it-strategy-on-a-page'
+        | 'cert-path-planner'
+        | 'skills-matrix'
+        | 'interview-question-bank'
+        | 'contract-renewal-calendar'
         | 'placeholder'
       )
     | null;

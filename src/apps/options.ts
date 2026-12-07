@@ -180,5 +180,10 @@ export const appComponentOptions = [
   { label: 'Golden Signals Dashboard', value: 'golden-signals-dashboard' },
   { label: 'Synthetic Check Planner', value: 'synthetic-check-planner' },
   { label: 'Toil & Automation ROI Calculator', value: 'toil-roi-calculator' },
+  { label: 'IT Strategy on a Page', value: 'it-strategy-on-a-page' },
+  { label: 'Certification Path Planner', value: 'cert-path-planner' },
+  { label: 'Skills Matrix', value: 'skills-matrix' },
+  { label: 'Interview Question Bank', value: 'interview-question-bank' },
+  { label: 'Contract Renewal Calendar', value: 'contract-renewal-calendar' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

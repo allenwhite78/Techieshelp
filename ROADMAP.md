@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 180 live · 0 in development · 11 planned.
+**191 tools in 14 categories.** 185 live · 0 in development · 6 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -227,11 +227,11 @@ _The rest of the new categories: decision tools, generators and planners._
 - ✅ Live **Golden Signals Dashboard Generator** (SRE & Observability)
 - ✅ Live **Synthetic Check Planner** (SRE & Observability)
 - ✅ Live **Toil & Automation ROI Calculator** (SRE & Observability)
-- 📋 Planned **IT Strategy on a Page** (IT Leadership & Careers)
-- 📋 Planned **Certification Path Planner** (IT Leadership & Careers)
-- 📋 Planned **Team Skills Matrix** (IT Leadership & Careers)
-- 📋 Planned **IT Interview Question Bank** (IT Leadership & Careers)
-- 📋 Planned **Contract Renewal Calendar** (IT Leadership & Careers)
+- ✅ Live **IT Strategy on a Page** (IT Leadership & Careers)
+- ✅ Live **Certification Path Planner** (IT Leadership & Careers)
+- ✅ Live **Team Skills Matrix** (IT Leadership & Careers)
+- ✅ Live **IT Interview Question Bank** (IT Leadership & Careers)
+- ✅ Live **Contract Renewal Calendar** (IT Leadership & Careers)
 
 ### Wave 9 · Flagships
 
@@ -528,12 +528,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 |---|---|---|---|---|---|
 | **IT Budget Planner** <br>`/apps/it-budget-planner` | Build an IT budget by category with run and change, capex and opex, per-head and per-device costs and renewals, with indicative benchmarks. | 7 | ✅ Live |  | budgeting, cost |
 | **Business Case Builder** <br>`/apps/business-case-builder` | Costs, benefits, risks and options give NPV, payback and ROI and a business case in Markdown. | 7 | ✅ Live |  | budgeting, documentation |
-| **IT Strategy on a Page** <br>`/apps/it-strategy-on-a-page` | Vision, principles, objectives, initiatives, measures and risks as a one-page strategy. | 8 | 📋 Planned | Architecture & Design | governance, documentation |
+| **IT Strategy on a Page** <br>`/apps/it-strategy-on-a-page` | Vision, principles, objectives, initiatives, measures and risks as a one-page strategy. | 8 | ✅ Live | Architecture & Design | governance, documentation |
 | **Contractor Day Rate ↔ Salary Converter** <br>`/apps/day-rate-salary-converter` | UK day rates inside and outside IR35, umbrella vs limited company, compared with an equivalent permanent salary. Editable tax assumptions. | 7 | ✅ Live |  | careers |
-| **Certification Path Planner** <br>`/apps/cert-path-planner` | Role and current skills give suggested certification paths with order, study hours and renewal rules. | 8 | 📋 Planned |  | careers |
-| **Team Skills Matrix** <br>`/apps/skills-matrix` | People × skills with levels give a heat map, single points of failure and training priorities. | 8 | 📋 Planned |  | careers, governance |
-| **IT Interview Question Bank** <br>`/apps/interview-question-bank` | Questions by role and level, with what a good answer covers. | 8 | 📋 Planned |  | careers |
-| **Contract Renewal Calendar** <br>`/apps/contract-renewal-calendar` | Contracts, notice periods and renewal dates give a timeline, notice-by alerts and an ICS calendar. | 8 | 📋 Planned | Cloud & FinOps | budgeting, cost |
+| **Certification Path Planner** <br>`/apps/cert-path-planner` | Role and current skills give suggested certification paths with order, study hours and renewal rules. | 8 | ✅ Live |  | careers |
+| **Team Skills Matrix** <br>`/apps/skills-matrix` | People × skills with levels give a heat map, single points of failure and training priorities. | 8 | ✅ Live |  | careers, governance |
+| **IT Interview Question Bank** <br>`/apps/interview-question-bank` | Questions by role and level, with what a good answer covers. | 8 | ✅ Live |  | careers |
+| **Contract Renewal Calendar** <br>`/apps/contract-renewal-calendar` | Contracts, notice periods and renewal dates give a timeline, notice-by alerts and an ICS calendar. | 8 | ✅ Live | Cloud & FinOps | budgeting, cost |
 
 ## How to ship a tool
 

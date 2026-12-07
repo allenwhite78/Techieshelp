@@ -22,6 +22,7 @@ import * as migration_20261206_230558_wave8b_tools from './20261206_230558_wave8
 import * as migration_20261207_092305_wave8c_tools from './20261207_092305_wave8c_tools';
 import * as migration_20261207_095423_wave8d_tools from './20261207_095423_wave8d_tools';
 import * as migration_20261207_101908_wave8e_tools from './20261207_101908_wave8e_tools';
+import * as migration_20261207_104500_wave8f_tools from './20261207_104500_wave8f_tools';
 
 export const migrations = [
   {
@@ -142,6 +143,11 @@ export const migrations = [
   {
     up: migration_20261207_101908_wave8e_tools.up,
     down: migration_20261207_101908_wave8e_tools.down,
-    name: '20261207_101908_wave8e_tools'
+    name: '20261207_101908_wave8e_tools',
+  },
+  {
+    up: migration_20261207_104500_wave8f_tools.up,
+    down: migration_20261207_104500_wave8f_tools.down,
+    name: '20261207_104500_wave8f_tools'
   },
 ];
