@@ -176,5 +176,9 @@ export const appComponentOptions = [
   { label: 'SLA & OLA Builder', value: 'sla-ola-builder' },
   { label: 'Root Cause Worksheet', value: 'root-cause-worksheet' },
   { label: 'Service Catalogue Entry', value: 'service-catalogue-entry' },
+  { label: 'Observability Cost Estimator', value: 'observability-cost' },
+  { label: 'Golden Signals Dashboard', value: 'golden-signals-dashboard' },
+  { label: 'Synthetic Check Planner', value: 'synthetic-check-planner' },
+  { label: 'Toil & Automation ROI Calculator', value: 'toil-roi-calculator' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

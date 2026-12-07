@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 176 live · 0 in development · 15 planned.
+**191 tools in 14 categories.** 180 live · 0 in development · 11 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -223,10 +223,10 @@ _The rest of the new categories: decision tools, generators and planners._
 - ✅ Live **SLA & OLA Builder** (Service Management & Operations)
 - ✅ Live **Root Cause Worksheet** (Service Management & Operations)
 - ✅ Live **Service Catalogue Entry Builder** (Service Management & Operations)
-- 📋 Planned **Observability Cost Estimator** (SRE & Observability)
-- 📋 Planned **Golden Signals Dashboard Generator** (SRE & Observability)
-- 📋 Planned **Synthetic Check Planner** (SRE & Observability)
-- 📋 Planned **Toil & Automation ROI Calculator** (SRE & Observability)
+- ✅ Live **Observability Cost Estimator** (SRE & Observability)
+- ✅ Live **Golden Signals Dashboard Generator** (SRE & Observability)
+- ✅ Live **Synthetic Check Planner** (SRE & Observability)
+- ✅ Live **Toil & Automation ROI Calculator** (SRE & Observability)
 - 📋 Planned **IT Strategy on a Page** (IT Leadership & Careers)
 - 📋 Planned **Certification Path Planner** (IT Leadership & Careers)
 - 📋 Planned **Team Skills Matrix** (IT Leadership & Careers)
@@ -515,10 +515,10 @@ SLOs, error budgets, alert rules, log queries and monitoring costs.
 | **SLO & Error Budget Calculator** <br>`/apps/slo-error-budget` | An SLO target and window give the error budget in time and requests, what is left, and multi-window multi-burn-rate alert thresholds. | 7 | ✅ Live |  | slo, observability |
 | **Log Query Translator** <br>`/apps/log-query-translator` | Build a query once and get KQL, Splunk SPL, LogQL, CloudWatch Logs Insights and Elastic ES|QL. | 7 | ✅ Live | Security & Compliance | observability, troubleshooting |
 | **Alert Rule Builder** <br>`/apps/alert-rule-builder` | Metric, threshold, window, severity and routing give Prometheus rules, CloudWatch alarms and Azure Monitor alerts with runbook links. | 7 | ✅ Live |  | observability, slo |
-| **Observability Cost Estimator** <br>`/apps/observability-cost` | Hosts, log volume, metric series, traces and retention give monthly cost across common platforms, with reduction tips. | 8 | 📋 Planned | Cloud & FinOps | observability, cost |
-| **Golden Signals Dashboard Generator** <br>`/apps/golden-signals-dashboard` | Service, metrics source and labels give a Grafana dashboard with the four golden signals. | 8 | 📋 Planned |  | observability |
-| **Synthetic Check Planner** <br>`/apps/synthetic-check-planner` | Endpoints, locations and frequency give a check plan, monthly run counts and cost, and example configs. | 8 | 📋 Planned |  | observability |
-| **Toil & Automation ROI Calculator** <br>`/apps/toil-roi-calculator` | Task frequency, minutes per run and error rate against automation effort give payback, hours saved and a prioritised list. | 8 | 📋 Planned | IT Leadership & Careers | automation |
+| **Observability Cost Estimator** <br>`/apps/observability-cost` | Hosts, log volume, metric series, traces and retention give monthly cost across common platforms, with reduction tips. | 8 | ✅ Live | Cloud & FinOps | observability, cost |
+| **Golden Signals Dashboard Generator** <br>`/apps/golden-signals-dashboard` | Service, metrics source and labels give a Grafana dashboard with the four golden signals. | 8 | ✅ Live |  | observability |
+| **Synthetic Check Planner** <br>`/apps/synthetic-check-planner` | Endpoints, locations and frequency give a check plan, monthly run counts and cost, and example configs. | 8 | ✅ Live |  | observability |
+| **Toil & Automation ROI Calculator** <br>`/apps/toil-roi-calculator` | Task frequency, minutes per run and error rate against automation effort give payback, hours saved and a prioritised list. | 8 | ✅ Live | IT Leadership & Careers | automation |
 
 ### ♟ IT Leadership & Careers
 

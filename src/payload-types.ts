@@ -563,6 +563,10 @@ export interface App {
         | 'sla-ola-builder'
         | 'root-cause-worksheet'
         | 'service-catalogue-entry'
+        | 'observability-cost'
+        | 'golden-signals-dashboard'
+        | 'synthetic-check-planner'
+        | 'toil-roi-calculator'
         | 'placeholder'
       )
     | null;
