@@ -39,12 +39,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('mfa-number-matching', 'MFA push with number matching', 'identity-security', 'sequence', 'beta'),
     intro: 'Number matching changed Microsoft Authenticator push approvals from a single tap to typing a number shown on the sign-in screen. This sequence diagram follows one MFA approval through Entra ID, the phone’s push service and the Authenticator app, and explains what number matching stops and what it doesn’t.',
   },
-  W('zero-trust-request-path', 'Zero Trust request path', 'identity-security', 'archimate'),
-  W('ransomware-kill-chain', 'Ransomware kill chain and where each control stops it', 'identity-security', 'archimate'),
-  W('pki-certificate-chain', 'PKI and certificate chain validation', 'identity-security', 'network'),
-  W('dns-resolution', 'DNS resolution: recursive vs iterative, caching and TTL', 'networking'),
-  W('tls-13-handshake', 'TLS 1.3 handshake', 'networking', 'sequence'),
-  W('tcp-handshake', 'TCP three-way handshake and teardown', 'networking', 'sequence'),
+  {
+    ...W('zero-trust-request-path', 'Zero Trust request path', 'identity-security', 'archimate', 'beta'),
+    intro: 'Zero Trust replaces “inside the network means trusted” with a decision on every request. This walkthrough follows one request through the NIST SP 800-207 model: an enforcement point in front of the resource, a policy engine fed by identity, device and threat signals, and a session that can be cut the moment something changes. It is drawn in ArchiMate notation, with the control and data planes as groupings.',
+  },
+  {
+    ...W('ransomware-kill-chain', 'Ransomware kill chain and where each control stops it', 'identity-security', 'archimate', 'beta'),
+    intro: 'Human-operated ransomware is a series of steps, and encryption is the last one. This walkthrough lays out six stages of a typical intrusion and adds the control that breaks the chain at each one, from MFA and patching at the door to immutable backups and a tested restore at the end. It is drawn in ArchiMate notation, with stages as Technology Processes and controls as Requirements.',
+  },
+  {
+    ...W('pki-certificate-chain', 'PKI and certificate chain validation', 'identity-security', 'network', 'beta'),
+    intro: 'Every padlock in a browser rests on a chain of certificates. This walkthrough shows how a client builds the path from a website’s certificate through an intermediate CA to a trusted root, and every check it makes on the way: signatures, names, dates, CA constraints and revocation. It ends with the errors you are most likely to meet and what causes them.',
+  },
+  {
+    ...W('dns-resolution', 'DNS resolution: recursive vs iterative, caching and TTL', 'networking', 'network', 'beta'),
+    intro: 'A single DNS lookup can involve four servers, or none at all if the answer is cached. This walkthrough follows a name from PC01 to its recursive resolver and down through the root, .com and authoritative servers, then shows how caching and TTLs make repeat lookups instant and why record changes take time to spread.',
+  },
+  {
+    ...W('tls-13-handshake', 'TLS 1.3 handshake', 'networking', 'sequence', 'beta'),
+    intro: 'TLS 1.3 sets up an encrypted, authenticated connection in a single round trip. This sequence diagram follows each handshake message, shows where the keys come from, when encryption starts and how the server proves it owns its certificate, then covers resumption and the replay risk of 0-RTT.',
+  },
+  {
+    ...W('tcp-handshake', 'TCP three-way handshake and teardown', 'networking', 'sequence', 'beta'),
+    intro: 'Almost every connection an admin troubleshoots starts with three TCP packets. This sequence diagram follows a connection from SYN to TIME_WAIT with real sequence and acknowledgement numbers, shows the state each side is in, and explains how to tell a refused connection from a firewall drop.',
+  },
   W('dhcp-dora', 'DHCP DORA', 'networking', 'sequence'),
   W('nat-port-forwarding', 'NAT and port forwarding', 'networking'),
   W('bgp-route-propagation', 'BGP route propagation and a route leak', 'networking'),
