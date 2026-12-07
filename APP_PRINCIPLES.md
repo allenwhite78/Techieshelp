@@ -18,7 +18,7 @@ Our users are IT professionals, often mid-ticket, mid-outage or mid-deployment, 
 
 **1.3 The trust badge.** Every tool header shows the execution badge (`components/TrustBadge.tsx`). For browser-only tools it reads 🔒 *Runs in your browser. Your data never leaves this device.* It's driven by the tool's *Processing* setting, so it can't drift from the truth.
 
-**1.4 Analytics and servers never see inputs.** GA4 may record page views and anonymous usage events (`app_use` with an action name like `export_csv`, `load_sample`). Never put typed or pasted values, file names, IPs, hostnames or results into event parameters, query strings or logs. Tool pages report only their path to GA4 (`src/lib/gtag.ts`), and shareable tool state lives in the URL fragment, which browsers never send to the server (5.4).
+**1.4 Analytics and servers never see inputs.** GA4 may record page views and anonymous usage events (`app_use` with an action name like `export_csv`, `load_sample`). Never put typed or pasted values, file names, IPs, hostnames or results into event parameters or logs. Tool pages report only their path to GA4 (`src/lib/gtag.ts`), so shared settings in a link never reach analytics. Environment details (IPs, ranges, hostnames, domains, user names, paths) may appear in a URL only in the fragment, which browsers never send to the server (5.4).
 
 **1.5 Sensitive input never leaves the page.** Logs, headers, certificates, tokens, keys, configs, documents and recordings live in page state only: never in the URL (not even the fragment), `localStorage` or analytics. Settings that describe the user’s own environment, such as their terms, allow lists or domains, may be remembered in this browser with `useLocalDraft`, with a visible “Forget” button. Secrets never are. URL sharing (5.4) is only for non-sensitive calculators.
 
@@ -99,7 +99,11 @@ Applies to the HA/DR Planner, Service Selector, Compliance Mapper, M365 Licence 
 
 **5.3 Pure logic, tested.** Calculation and parsing functions are pure (input in, result out) and covered by unit tests with edge cases (empty input, maximum sizes, malformed input, boundary values like /0, /31, /32).
 
-**5.4 URL state sharing (where safe).** Non-sensitive calculators (subnet, RAID, SLA, cron, chmod, TCO) keep their inputs in the URL fragment with `useUrlState`, so an engineer can share an exact calculation on Slack or Teams. The format is short and versioned (`#v=1&cidr=10.0.0.0/16&p=azure`). The fragment is never sent to the server or recorded by analytics, so sharing doesn’t break 1.4. Old `?query` links still load and are rewritten to the fragment. Never do this for sensitive inputs (1.5).
+**5.4 URL state sharing (where safe).** Non-sensitive tools share an exact calculation as a link with `useUrlState`, in a short, versioned format:
+- **Generic calculators** (RAID, SLA, cron, chmod, TCO) use the query string (`?v=1&level=6&disks=8`). It is server-rendered, so a shared link shows the result immediately.
+- **Tools whose inputs describe an environment** (CIDR planner, overlap checker, firewall, LDAP, ACL, DNS and email records) pass `'hash'` and use the fragment (`#v=1&cidr=10.0.0.0/16`). It never reaches the server or analytics (1.4). Old `?query` links still load and are rewritten.
+
+Never do this for sensitive inputs (1.5).
 
 **5.5 Consistent events.** Use `track()` from `src/lib/track.ts` with the standard events only: `app_use` with `action` set to one of `load_sample`, `copy`, `download`, `export_<format>`, `share_link`, `run`, or a tool-specific *name* (never a value).
 
@@ -142,7 +146,7 @@ Copy this into the pull request for each tool.
 **Code**
 - [ ] Single component in `src/apps/`, registered, with content in the CMS (5.1–5.2)
 - [ ] Pure logic with unit tests for edge cases (5.3)
-- [ ] URL fragment sharing (`useUrlState`) for non-sensitive calculators (5.4)
+- [ ] Share links with `useUrlState` for non-sensitive tools, `'hash'` mode if inputs describe an environment (5.4)
 - [ ] Only standard `track()` events (5.5)
 - [ ] Within the performance budget (5.6)
 

@@ -17,7 +17,7 @@ const SAMPLE = {
 const CLEAR = { ...SAMPLE, rSrc: '', rDst: '', rXd: '', rXf: '', rLog: '', sSrc: '', sDst: '', sEx: '', rMode: 'copy', rDry: false, sDry: false }
 
 export default function CopyCommandBuilder({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(SAMPLE, query)
+  const [s, set, reset] = useUrlState(SAMPLE, query, '1', 'hash')
   const isRobo = s.tool !== 'rsync'
 
   const robo: RoboOpts = {

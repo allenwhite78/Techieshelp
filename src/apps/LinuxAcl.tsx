@@ -15,7 +15,7 @@ const decode = (s: string): Entry[] => s.split(',').filter(Boolean).map((x) => {
 const encode = (es: Entry[]) => es.map((e) => `${e.kind}:${e.name}:${e.perm.r ? 'r' : ''}${e.perm.w ? 'w' : ''}${e.perm.X ? 'X' : e.perm.x ? 'x' : ''}${e.isDefault ? ':d' : ''}`).join(',')
 
 export default function LinuxAcl({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(DEFAULTS, query)
+  const [s, set, reset] = useUrlState(DEFAULTS, query, '1', 'hash')
   const [pasted, setPasted] = useState('')
   const entries = decode(s.e)
   const o = { path: s.path, recursive: s.recursive, action: (['modify', 'remove', 'set'].includes(s.action) ? s.action : 'modify') as 'modify' | 'remove' | 'set', withDefaults: s.withDefaults, dirs: s.dirs }

@@ -2,7 +2,7 @@
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { track } from '@/lib/track'
 
-export { useUrlState, readQuery, readHash, urlHas, toQueryString, type Query } from './url-state'
+export { useUrlState, readQuery, readHash, urlHas, toQueryString, type Query, type UrlMode } from './url-state'
 
 /** Props every coded tool receives. `query` is the page's search params (for shared links). */
 export type ToolProps = { query?: Record<string, string | string[] | undefined>; slug?: string }

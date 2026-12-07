@@ -5,7 +5,7 @@ import { DEFAULTS, PRESETS, check, commands, generate, type Inputs } from './Log
 const TOOL = 'logrotate-generator'
 
 export default function Logrotate({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState({ ...DEFAULTS, explain: true as boolean }, query)
+  const [s, set, reset] = useUrlState({ ...DEFAULTS, explain: true as boolean }, query, '1', 'hash')
   const i: Inputs = {
     ...s,
     frequency: (['daily', 'weekly', 'monthly', 'size'].includes(s.frequency) ? s.frequency : 'daily') as Inputs['frequency'],

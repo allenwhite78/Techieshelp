@@ -17,7 +17,7 @@ const SAMPLE = {
 const STRICT = { ...SAMPLE, scriptSrc: '', styleSrc: '', imgSrc: 'data:', fontSrc: '', connectSrc: '', unsafeInlineStyles: false, cspReportOnly: false }
 
 export default function SecurityHeaders({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(SAMPLE, query)
+  const [s, set, reset] = useUrlState(SAMPLE, query, '1', 'hash')
   const o = s as unknown as HeaderOpts
   const { headers, warnings } = buildHeaders(o)
   const server = (SERVERS.find((x) => x.key === s.server) ?? SERVERS[0])

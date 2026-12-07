@@ -6,7 +6,7 @@ const TOOL = 'ipv6-planner'
 const SAMPLE = { prefix: '2001:db8:abcd::/48', sites: 12, vlans: 20, addr: '2001:0db8:0000:0000:0000:ff00:0042:8329' }
 
 export default function Ipv6({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(SAMPLE, query)
+  const [s, set, reset] = useUrlState(SAMPLE, query, '1', 'hash')
   const p = parsePrefix(s.prefix)
   const ok = !('error' in p)
   const pl = ok ? plan(p as Prefix, Math.max(1, s.sites), Math.max(1, s.vlans)) : null

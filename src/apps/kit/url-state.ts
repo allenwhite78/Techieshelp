@@ -47,24 +47,33 @@ export function readHash(): Query {
 /** Whether a shared link set this key (new #hash links or old ?query links). Client-side only for the hash. */
 export const urlHas = (query: Query | undefined, key: string) => query?.[key] !== undefined || readHash()[key] !== undefined
 
+export type UrlMode = 'query' | 'hash'
+
 /**
- * Tool state mirrored into the URL fragment so a calculation can be shared as a link (principle 5.4).
- * ONLY for non-sensitive tools. Old ?query links still load (the page passes `query` in) and are
- * rewritten to the #fragment form so the values stop travelling to the server.
+ * Tool state mirrored into the URL so a calculation can be shared as a link (principle 5.4).
+ * ONLY for non-sensitive tools.
+ * - 'query' (default) for generic calculators: ?v=1&… is server-rendered, so a shared link shows the result straight away.
+ * - 'hash' for tools whose inputs describe someone's environment (address ranges, host, user and path names):
+ *   #v=1&… never leaves the browser, so it stays out of server logs and analytics. Old ?query links still load
+ *   and are rewritten to the fragment.
  */
-export function useUrlState<S extends Shape>(defaults: S, query: Query = {}, version = '1') {
+export function useUrlState<S extends Shape>(defaults: S, query: Query = {}, version = '1', mode: UrlMode = 'query') {
   const [state, setState] = useState<S>(() => readQuery(defaults, query))
   const first = useRef(true)
   const defaultsRef = useRef(defaults)
+  const write = useCallback((qs: string) => {
+    const sep = mode === 'hash' ? '#' : '?'
+    window.history.replaceState(window.history.state, '', `${window.location.pathname}${qs ? `${sep}${qs}` : ''}`)
+  }, [mode])
 
-  // Apply #fragment state after hydration (the server can't see it), and move old ?query state into the fragment.
+  // A #fragment link can only be read after hydration (the server never sees it). In hash mode, also move
+  // values from an old ?query link into the fragment.
   useEffect(() => {
     const h = readHash()
     const keys = Object.keys(defaultsRef.current)
     if (keys.some((k) => h[k] !== undefined)) setState(readQuery(defaultsRef.current, { ...query, ...h }))
-    else if (window.location.search && keys.some((k) => query[k] !== undefined)) {
-      const qs = toQueryString(readQuery(defaultsRef.current, query), defaultsRef.current, version)
-      window.history.replaceState(window.history.state, '', `${window.location.pathname}${qs ? `#${qs}` : ''}`)
+    else if (mode === 'hash' && window.location.search && keys.some((k) => query[k] !== undefined)) {
+      write(toQueryString(readQuery(defaultsRef.current, query), defaultsRef.current, version))
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once on mount
 
@@ -73,13 +82,9 @@ export function useUrlState<S extends Shape>(defaults: S, query: Query = {}, ver
       first.current = false
       return
     }
-    const id = setTimeout(() => {
-      const qs = toQueryString(state, defaultsRef.current, version)
-      const url = `${window.location.pathname}${qs ? `#${qs}` : ''}`
-      window.history.replaceState(window.history.state, '', url)
-    }, 300)
+    const id = setTimeout(() => write(toQueryString(state, defaultsRef.current, version)), 300)
     return () => clearTimeout(id)
-  }, [state, version])
+  }, [state, version, write])
 
   const update = useCallback((patch: Partial<S>) => setState((s) => ({ ...s, ...patch })), [])
   const reset = useCallback((to?: Partial<S>) => setState({ ...defaultsRef.current, ...(to ?? {}) }), [])

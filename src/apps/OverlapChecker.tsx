@@ -10,7 +10,7 @@ const START = { ranges: SAMPLE, defaults: true, want: 16 }
 const KIND = { identical: 'is identical to', contains: 'contains', inside: 'overlaps' } as const
 
 export default function OverlapChecker({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(START, query)
+  const [s, set, reset] = useUrlState(START, query, '1', 'hash')
   const text = useDebounced(s.ranges, 120)
   const { ranges, errors } = useMemo(() => parseRanges(text), [text])
   const defaults: Range[] = useMemo(

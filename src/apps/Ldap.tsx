@@ -16,7 +16,7 @@ const PRESETS: { label: string; type: ObjectType; conds: Selected[] }[] = [
 ]
 
 export default function Ldap({ query }: ToolProps) {
-  const [s, set] = useUrlState({ type: 'user', mode: 'and', base: '' }, query)
+  const [s, set] = useUrlState({ type: 'user', mode: 'and', base: '' }, query, '1', 'hash')
   const type = (['user', 'computer', 'group', 'contact', 'any'].includes(s.type) ? s.type : 'user') as ObjectType
   // Conditions may include internal DNs, so they stay out of the URL.
   const [conds, setConds] = useState<Selected[]>(PRESETS[0].conds)
