@@ -3608,4 +3608,104 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Why count interruptions?', answer: 'Being pulled off focused work costs more than the task itself. Counting a fixed context-switch cost per interrupting task makes small, frequent jobs look as expensive as they are.' },
     ],
   },
+  'it-strategy-on-a-page': {
+    component: 'it-strategy-on-a-page',
+    features: [
+      { title: 'The whole strategy on one page', description: 'Vision, business drivers, principles, measurable objectives, initiatives, risks and a “stop doing” list.' },
+      { title: 'Quarterly roadmap', description: 'Initiatives drawn by quarter and coloured by the objective they deliver, with a count of how many run at once.' },
+      { title: 'Strategy checks', description: 'Flags vague visions, principles that rule nothing out, objectives without measures, orphaned work and too much in flight.' },
+      { title: 'Print-ready', description: 'An A4 landscape page to print or save as PDF, plus Markdown for a wiki or board paper.' },
+    ],
+    howTo: [
+      { step: 'Start from the business', detail: 'Write the vision and what the organisation needs from technology.' },
+      { step: 'Set a few objectives', detail: 'Four or five, each with a measure, target and date.' },
+      { step: 'Plan the work', detail: 'Initiatives by quarter, each linked to an objective with an owner and cost.' },
+      { step: 'Check and export', detail: 'Fix the warnings, add risks and what you’ll stop, then print the page.' },
+    ],
+    faqs: [
+      { question: 'What should an IT strategy include?', answer: 'What the organisation needs, a short vision, guiding principles, a few measurable objectives, the initiatives that deliver them with owners and costs, the main risks, and what you’ll stop doing.' },
+      { question: 'How many objectives is too many?', answer: 'More than five. Each should be measurable and have work behind it; otherwise it’s a wish, not an objective.' },
+      { question: 'Why a stop-doing list?', answer: 'Teams rarely have spare capacity. Saying what you’ll stop makes room for the new work and shows the strategy is real.' },
+    ],
+  },
+  'cert-path-planner': {
+    component: 'cert-path-planner',
+    features: [
+      { title: 'Paths for twelve IT roles', description: 'Ordered certification paths from Microsoft, AWS, CompTIA, ISC2, ISACA, Cisco, the Linux Foundation, HashiCorp, Google Cloud and PeopleCert.' },
+      { title: 'Current exam codes', description: 'Reflects 2026 changes such as SC-500, AI-103, AZ-802, SOA-C03, SAP-C03 and DVA-C03, with retired exams removed.' },
+      { title: 'Dated plan and cost', description: 'Study hours and your weekly time give target exam dates, total hours and approximate fees, with prerequisites put first.' },
+      { title: 'Renewal calendar', description: 'Renewal dates and rules for what you hold and plan to get, exported to your calendar with reminders.' },
+    ],
+    howTo: [
+      { step: 'Pick the role', detail: 'Choose the role you’re working towards.' },
+      { step: 'Add what you hold', detail: 'With the date earned or last renewed, so renewals are right.' },
+      { step: 'Set your time', detail: 'Hours a week and a start date.' },
+      { step: 'Adjust and export', detail: 'Skip or add certifications, then download the plan and calendar.' },
+    ],
+    faqs: [
+      { question: 'Do Microsoft certifications expire?', answer: 'Role-based associate, expert and specialty certifications last a year and are renewed free with an online assessment in the six months before expiry. Fundamentals certifications don’t expire.' },
+      { question: 'How long are AWS certifications valid?', answer: 'Three years. You recertify by passing the current version of the exam, or a higher-level exam that covers it.' },
+      { question: 'Which certification should I start with?', answer: 'For most people, a fundamentals or associate exam in the platform they use at work. Hands-on experience alongside matters more than the order.' },
+    ],
+  },
+  'skills-matrix': {
+    component: 'skills-matrix',
+    features: [
+      { title: 'Click-to-rate heat map', description: 'People by skills at five levels from None to Expert, with critical skills marked.' },
+      { title: 'Single points of failure', description: 'Shows skills only one person can do, skills nobody can, and people who are the sole cover for several things.' },
+      { title: 'Training priorities', description: 'Suggests who to train next on each under-covered skill and who could mentor them.' },
+      { title: 'Paste from a spreadsheet', description: 'Import an existing matrix from Excel or CSV and export it back, plus a Markdown report.' },
+    ],
+    howTo: [
+      { step: 'Add people and skills', detail: 'Or paste your existing matrix.' },
+      { step: 'Rate each cell', detail: 'Click to step through the levels; mark critical skills.' },
+      { step: 'Set the target', detail: 'How many people should be able to work alone on each skill.' },
+      { step: 'Act on the gaps', detail: 'Use the training priorities and export the report.' },
+    ],
+    faqs: [
+      { question: 'What is a skills matrix used for?', answer: 'Seeing where the team is strong, where it depends on one person, and where training or hiring would reduce risk most.' },
+      { question: 'How many people should cover each skill?', answer: 'At least two who can work alone on anything critical, so holidays, illness or a resignation don’t leave you stuck.' },
+      { question: 'Should people rate themselves?', answer: 'Self-assessment followed by a conversation with their manager is fairer and more accurate than either alone.' },
+    ],
+  },
+  'interview-question-bank': {
+    component: 'interview-question-bank',
+    features: [
+      { title: 'Questions for eight IT roles', description: 'Technical, scenario and behavioural questions for service desk, sysadmin, cloud, network, security, DevOps, data and IT leadership roles.' },
+      { title: 'What a good answer covers', description: 'Every question comes with the points a strong answer includes and, where useful, warning signs.' },
+      { title: 'Balanced and timed', description: 'Suggests a mix that fits your slot and warns when you’ve planned too much or missed a type.' },
+      { title: 'Fair questions', description: 'Screens your own questions for topics UK employers shouldn’t ask about, and exports an interview pack and score sheet.' },
+    ],
+    howTo: [
+      { step: 'Choose role and level', detail: 'Junior, mid or senior.' },
+      { step: 'Pick questions', detail: 'Or press Suggest a balanced set, then adjust.' },
+      { step: 'Add your own', detail: 'With what a good answer covers, so scoring is consistent.' },
+      { step: 'Export', detail: 'Download the interview pack and the score sheet.' },
+    ],
+    faqs: [
+      { question: 'Why use the same questions for every candidate?', answer: 'Structured interviews, with the same core questions and agreed scoring, predict job performance better and are fairer than unstructured conversations.' },
+      { question: 'What shouldn’t I ask in an interview?', answer: 'In the UK, avoid questions about age, marriage, children or family plans, religion, nationality, sexual orientation and union membership. Health questions are restricted before a job offer.' },
+      { question: 'How should I score answers?', answer: 'Against the points listed for each question, on a simple 1 to 4 scale. Interviewers score separately before discussing.' },
+    ],
+  },
+  'contract-renewal-calendar': {
+    component: 'contract-renewal-calendar',
+    features: [
+      { title: 'Never miss a notice deadline', description: 'Works out each contract’s current term, rolling through automatic renewals, its notice deadline and when to start reviewing.' },
+      { title: 'What needs action', description: 'Flags contracts where notice is due within 30 days, ones that just auto-renewed, and ones that have ended.' },
+      { title: 'Spend and uplift', description: 'Annual spend, spend up for decision in the next year, next year’s cost with price uplifts, and overlapping contracts.' },
+      { title: 'Calendar reminders', description: 'An ICS file with a review reminder and a notice-deadline reminder for every contract, plus a CSV register.' },
+    ],
+    howTo: [
+      { step: 'Add contracts', detail: 'Or paste them from a spreadsheet.' },
+      { step: 'Enter the terms', detail: 'Start date, term, auto-renewal, notice period, value and uplift.' },
+      { step: 'Review the timeline', detail: 'See what’s due and act on the warnings.' },
+      { step: 'Subscribe the reminders', detail: 'Import the ICS into a shared calendar.' },
+    ],
+    faqs: [
+      { question: 'What is a notice period?', answer: 'How long before the end of the term you must tell the supplier you’re leaving or renegotiating. Miss it and an auto-renewing contract usually rolls over for another term.' },
+      { question: 'When should I start reviewing a renewal?', answer: 'About three months before the notice deadline, to leave time to check usage, compare alternatives and negotiate.' },
+      { question: 'Is my contract data uploaded?', answer: 'No. Everything runs in your browser and is kept only on this device.' },
+    ],
+  },
 }

@@ -1163,3 +1163,52 @@ td.nowrap { white-space: nowrap; }
 .gs-card { border: 1px solid var(--line-2); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; font-size: 14px; }
 .gs-card span { color: var(--muted); font-size: 13px; }
 @media (max-width: 700px) { .gs-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Certification path */
+.cp-steps { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; counter-reset: cp; }
+.cp-step { border: 1px solid var(--line-2); border-left: 4px solid #6b8cc7; border-radius: 8px; padding: 10px 12px; counter-increment: cp; }
+.cp-step.lvl1 { border-left-color: #3fa86b; } .cp-step.lvl3 { border-left-color: #d9a441; } .cp-step.lvl4 { border-left-color: #e5534b; }
+.cp-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.cp-head::before { content: counter(cp) '.'; color: var(--muted); }
+.cp-head .muted { color: var(--muted); font-size: 13px; }
+.cp-skip { margin-left: auto; font-size: 13px; }
+.cp-meta { font-size: 13px; margin-top: 4px; }
+.cp-note { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* Skills matrix */
+.sk-grid th input { width: 90px; padding: 4px 6px; font-size: 13px; }
+.sk-grid td input:not([type="checkbox"]) { min-width: 200px; padding: 4px 6px; font-size: 13px; }
+.sk-grid th .linkish { margin-left: 4px; font-size: 12px; }
+.sk-cell { width: 36px; height: 30px; border-radius: 6px; border: 1px solid var(--line-2); font-weight: 600; cursor: pointer; color: #111; }
+.sk-cell.l0, .sk-chip.l0 { background: transparent; color: var(--muted); }
+.sk-cell.l1, .sk-chip.l1 { background: #e9eef6; }
+.sk-cell.l2, .sk-chip.l2 { background: #bcd0ee; }
+.sk-cell.l3, .sk-chip.l3 { background: #6fa8dc; }
+.sk-cell.l4, .sk-chip.l4 { background: #2f6fb3; color: #fff; }
+.sk-chip { display: inline-block; padding: 1px 8px; border-radius: 10px; margin: 0 4px; font-size: 12px; color: #111; border: 1px solid var(--line-2); }
+.sk-train { padding-left: 20px; } .sk-train li { margin-bottom: 4px; }
+
+/* Interview question bank */
+.iq-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.iq-list > li { border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; }
+.iq-list > li.on { border-color: #6b8cc7; }
+.iq-head { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.iq-head input { margin-top: 4px; }
+.iq-head span:first-of-type { flex: 1; }
+.iq-tag { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.iq-more { font-size: 13px; margin-left: 26px; }
+.iq-good { margin: 6px 0 0 26px; font-size: 14px; }
+.iq-good ul { margin: 0; padding-left: 18px; }
+.iq-custom { border: 1px dashed var(--line-2); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+@media (max-width: 600px) { .iq-head { flex-wrap: wrap; } .iq-tag { width: 100%; padding-left: 26px; } }
+.rn-edit td:nth-child(2) input { min-width: 180px; } .rn-edit td:nth-child(5) input { min-width: 130px; }
+
+/* IT strategy */
+.st-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+td .st-dot + input { width: calc(100% - 18px); }
+.st-road { border-collapse: collapse; font-size: 13px; }
+.st-road th { font-weight: 500; font-size: 11px; color: var(--muted); padding: 2px 4px; white-space: nowrap; }
+.st-road td { padding: 3px 2px; border-top: 1px solid var(--line); min-width: 44px; }
+.st-road td:first-child { white-space: nowrap; padding-right: 10px; min-width: 200px; }
+.st-bar { display: block; height: 12px; border-radius: 3px; }
+.st-load td { color: var(--muted); text-align: center; } .st-load td:first-child { text-align: left; }

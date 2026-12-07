@@ -189,5 +189,10 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'golden-signals-dashboard': dynamic(() => import('./GoldenSignals')),
   'synthetic-check-planner': dynamic(() => import('./Synthetic')),
   'toil-roi-calculator': dynamic(() => import('./Toil')),
+  'it-strategy-on-a-page': dynamic(() => import('./Strategy')),
+  'cert-path-planner': dynamic(() => import('./CertPath')),
+  'skills-matrix': dynamic(() => import('./Skills')),
+  'interview-question-bank': dynamic(() => import('./Interview')),
+  'contract-renewal-calendar': dynamic(() => import('./Renewals')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
