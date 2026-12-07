@@ -576,6 +576,7 @@ export interface App {
         | 'ble-explorer'
         | 'semantic-search-playground'
         | 'local-pii-detector'
+        | 'local-log-explainer'
         | 'placeholder'
       )
     | null;

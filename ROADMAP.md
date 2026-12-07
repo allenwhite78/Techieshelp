@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 189 live · 0 in development · 2 planned.
+**191 tools in 14 categories.** 190 live · 0 in development · 1 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -237,7 +237,7 @@ _The rest of the new categories: decision tools, generators and planners._
 
 _AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial and Web Bluetooth._
 
-- 📋 Planned **Local Log & Error Explainer** (AI & Automation)
+- 🧪 Beta **Local Log & Error Explainer** (AI & Automation)
 - 📋 Planned **Local Speech-to-Text** (AI & Automation)
 - 🧪 Beta **Semantic Search Playground** (AI & Automation)
 - 🧪 Beta **Local PII Detector** (AI & Automation)
@@ -446,7 +446,7 @@ Plan, build and govern AI safely: sizing, costs, prompts, agent configs and poli
 | **AI Vendor Security Questionnaire** <br>`/apps/ai-vendor-questionnaire` | Vendor security questions extended for AI: training on your data, retention, hosting region, sub-processors, evaluation and incidents. | 8 | ✅ Live | Security & Compliance | ai-governance, compliance |
 | **Prompt Injection Test Pack** <br>`/apps/prompt-injection-tests` | A checklist and categorised test prompts (direct, indirect, exfiltration, tool misuse) to run against your own AI feature, with mitigations. | 8 | ✅ Live | Security & Compliance | llm, ai-governance |
 | **Safe-to-Paste Redactor** <br>`/apps/ai-paste-redactor` | Strips secrets, IPs, hostnames, emails, names and IDs with consistent placeholders, and keeps a reversible mapping in the page. | 7 | ✅ Live | Security & Compliance | llm, ai-governance |
-| **Local Log & Error Explainer** <br>`/apps/local-log-explainer` | A small language model running on your GPU summarises a pasted log or error and suggests next steps. Nothing leaves your device. | 9 | 📋 Planned | Sysadmin & Command Builders | local-ai, troubleshooting |
+| **Local Log & Error Explainer** <br>`/apps/local-log-explainer` | A small language model running on your GPU summarises a pasted log or error and suggests next steps. Nothing leaves your device. | 9 | 🧪 Beta | Sysadmin & Command Builders | local-ai, troubleshooting |
 | **Local Speech-to-Text** <br>`/apps/local-speech-to-text` | Whisper running in your browser turns recordings into timestamped transcripts, then optional incident notes or action lists. | 9 | 📋 Planned |  | local-ai |
 | **Semantic Search Playground** <br>`/apps/semantic-search-playground` | Paste documents, chunk and embed them locally, then search and see similarity scores, nearest chunks and a 2D projection. | 9 | 🧪 Beta | Data & Integration | rag, local-ai |
 | **Local PII Detector** <br>`/apps/local-pii-detector` | A named-entity model running on your device finds people, organisations and locations to highlight and redact. | 9 | 🧪 Beta | Security & Compliance | local-ai, compliance |

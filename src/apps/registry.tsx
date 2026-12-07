@@ -198,5 +198,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'ble-explorer': dynamic(() => import('./BleExplorer')),
   'semantic-search-playground': dynamic(() => import('./SemanticSearch')),
   'local-pii-detector': dynamic(() => import('./PiiDetector')),
+  'local-log-explainer': dynamic(() => import('./LogExplainer')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
