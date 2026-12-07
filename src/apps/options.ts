@@ -165,5 +165,11 @@ export const appComponentOptions = [
   { label: 'ESPHome Builder', value: 'esphome-builder' },
   { label: 'IoT Provisioning', value: 'iot-provisioning-helper' },
   { label: 'OT Segmentation', value: 'ot-segmentation-planner' },
+  { label: 'Data Lake Partitioning Planner', value: 'partitioning-planner' },
+  { label: 'Data Integration Pattern Advisor', value: 'data-pattern-advisor' },
+  { label: 'Data Quality Rule Builder', value: 'data-quality-rules' },
+  { label: 'Data Product Canvas', value: 'data-product-canvas' },
+  { label: 'Data Retention & Deletion Planner', value: 'data-retention-planner' },
+  { label: 'Integration Retry & Error Handling Builder', value: 'integration-retry-builder' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

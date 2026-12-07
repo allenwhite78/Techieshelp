@@ -1,0 +1,65 @@
+import { describe, expect, it } from 'vitest'
+import { CATEGORIES, EMPTY, SAMPLE, azureLifecycle, checks, csv, human, markdown, s3Lifecycle, schedule, sql, where } from './Retention.logic'
+
+describe('retention planner', () => {
+  it('has a sane catalogue', () => {
+    expect(new Set(CATEGORIES.map((c) => c.id)).size).toBe(CATEGORIES.length)
+    for (const c of CATEGORIES) { expect(c.months).toBeGreaterThan(0); expect(c.source.length).toBeGreaterThan(5) }
+    expect(CATEGORIES.find((c) => c.id === 'nmw')!.months).toBe(72)
+    expect(CATEGORIES.find((c) => c.id === 'holiday')!.basis).toBe('statutory')
+  })
+  it('works out locations and periods', () => {
+    expect(where('hr.employees')).toBe('table')
+    expect(where('s3://b/p/')).toBe('s3')
+    expect(where('https://acct.blob.core.windows.net/c/x/')).toBe('azure')
+    expect(where('abfss://c@acct.dfs.core.windows.net/x')).toBe('azure')
+    expect(where('SharePoint HR site')).toBe('other')
+    expect(human(72)).toBe('6 years')
+    expect(human(1)).toBe('1 month')
+    const s = schedule(SAMPLE)
+    expect(s.find((r) => r.dataset.name === 'Applicants')!.months).toBe(12)
+    expect(s.find((r) => r.dataset.name === 'Payroll history')!.months).toBe(72)
+  })
+  it('writes SQL per dialect with holds and anonymisation', () => {
+    const q = sql(SAMPLE)
+    expect(q).toContain("DELETE FROM hr.employees WHERE left_on < CURRENT_DATE - INTERVAL '73 months' AND COALESCE(legal_hold, FALSE) = FALSE;")
+    expect(q).toContain('UPDATE sales.customers SET first_name = NULL, last_name = NULL, email = NULL, phone = NULL, address_line1 = NULL, postcode = NULL, anonymised_at = CURRENT_TIMESTAMP')
+    expect(q).toContain("pay_date < CURRENT_DATE - INTERVAL '85 months'") // 72 + 1 grace + 12 tax year
+    expect(q).not.toContain('web-events')
+    expect(sql({ ...SAMPLE, dialect: 'bigquery' })).toContain('DATE_SUB(CURRENT_DATE(), INTERVAL 73 MONTH)')
+    expect(sql({ ...SAMPLE, dialect: 'snowflake' })).toContain('DATEADD(month, -73, CURRENT_DATE())')
+    expect(sql(EMPTY)).toContain('No database tables')
+  })
+  it('writes lifecycle rules', () => {
+    const s3 = s3Lifecycle(SAMPLE)
+    expect(s3).toHaveLength(1)
+    const j = JSON.parse(s3[0].json)
+    expect(s3[0].bucket).toBe('contoso-datalake')
+    expect(j.Rules[0]).toMatchObject({ Status: 'Enabled', Filter: { Prefix: 'raw/web-events/' }, Expiration: { Days: 427 + 30 } })
+    const az = azureLifecycle(SAMPLE)
+    const a = JSON.parse(az[0].json)
+    expect(az[0].account).toBe('contosocctv')
+    expect(a.rules[0].definition.filters.prefixMatch).toEqual(['exports/'])
+    expect(a.rules[0].definition.actions.baseBlob.delete.daysAfterModificationGreaterThan).toBe(31 + 30)
+    expect(a.rules[0].type).toBe('Lifecycle')
+  })
+  it('checks periods against the law and practice', () => {
+    const t = checks(SAMPLE).map((a) => a.text).join('\n')
+    expect(t).toMatch(/Holiday bookings: 3 years is shorter than the legal minimum of 6 years/)
+    expect(t).toMatch(/No backup entry/)
+    const bad = checks({ ...EMPTY, datasets: [{ name: 'X', category: 'marketing', location: 's3://b/x/', dateColumn: '', months: 120, action: 'anonymise', personalColumns: 'email', reason: '' }] }).map((a) => a.text).join('\n')
+    expect(bad).toMatch(/well beyond the usual 2 years/)
+    expect(bad).toMatch(/lifecycle rules count from when a file was written/)
+    expect(bad).toMatch(/pseudonymised, not anonymous/)
+    expect(bad).toMatch(/No owner/)
+    expect(checks(EMPTY)[0].level).toBe('info')
+  })
+  it('exports schedule as CSV and Markdown', () => {
+    const c = csv(SAMPLE).split('\n')
+    expect(c[0]).toBe('Dataset,Record type,Location,Keep for,Starting,Then,Basis,Source,Reason for a different period')
+    expect(c).toHaveLength(SAMPLE.datasets.length + 2)
+    const m = markdown(SAMPLE)
+    expect(m).toContain('# Data retention schedule: Contoso Ltd')
+    expect(m).toContain('| Leavers’ HR files | Personnel files, contracts and training | 6 years | after employment ends | delete | practice |')
+  })
+})

@@ -3308,4 +3308,124 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Why can’t IT talk directly to PLCs?', answer: 'Industrial protocols such as Modbus and S7 have no authentication, so anything that can reach a PLC can control it. Data should flow out via historians or gateways in the DMZ instead.' },
     ],
   },
+  'partitioning-planner': {
+    component: 'partitioning-planner',
+    features: [
+      { title: 'Grain from your data', description: 'Daily volume, retention and query filters decide between hourly, daily, monthly or yearly partitions, aiming for files of 128 MB to 1 GB.' },
+      { title: 'Second key, or cluster instead', description: 'Checks whether a second column such as region has few enough values to partition on, or should be clustered or sorted inside files instead.' },
+      { title: 'Small-files warning', description: 'Shows how big each load writes and how many files a partition holds, so you can see when you need compaction.' },
+      { title: 'Ready-to-run DDL', description: 'Athena tables with partition projection, Iceberg tables for Athena and Spark, and Delta Lake with liquid clustering.' },
+    ],
+    howTo: [
+      { step: 'Choose the table format', detail: 'Hive-style folders, Apache Iceberg or Delta Lake.' },
+      { step: 'Describe the data', detail: 'Gigabytes a day, how long you keep it and how many loads run a day.' },
+      { step: 'Describe the queries', detail: 'How many days a typical query reads, and how often it filters on date and on a second column.' },
+      { step: 'Copy the layout and DDL', detail: 'Use the folder layout and create statement, and act on the small-file and pruning checks.' },
+    ],
+    faqs: [
+      { question: 'How big should Parquet files be?', answer: 'Aim for 128 MB to 1 GB. Smaller files mean more requests and slower planning; much larger files reduce parallelism. Compaction jobs merge small files from frequent loads.' },
+      { question: 'When should I partition by more than date?', answer: 'Only when queries usually filter on the second column and it has a small, stable set of values, such as a handful of regions. High-cardinality columns like customer ID should be clustered or sorted, not partitioned.' },
+      { question: 'Do Iceberg and Delta still need partitions?', answer: 'Iceberg uses hidden partitioning, so queries on the timestamp prune without a separate date column. Delta’s liquid clustering can replace partitions for most tables. Both still benefit from sensible file sizes.' },
+    ],
+  },
+  'data-pattern-advisor': {
+    component: 'data-pattern-advisor',
+    features: [
+      { title: 'Ten patterns compared', description: 'Batch ETL/ELT, incremental watermarks, log-based CDC, event streaming, API-led iPaaS, webhooks, file transfer, federation, zero-copy sharing and reverse ETL.' },
+      { title: 'Reasons, not just a ranking', description: 'Each answer shows why a pattern fits or is ruled out, such as needing deletes or a fragile source database.' },
+      { title: 'Real tooling examples', description: 'AWS, Azure, Google and independent tools for each pattern, including Debezium, Fivetran, SnapLogic, Kafka and Snowflake sharing.' },
+      { title: 'Watch-outs', description: 'The operational traps of each pattern, from missed deletes to consumer lag and API rate limits.' },
+    ],
+    howTo: [
+      { step: 'Say where the data goes', detail: 'Into your platform, back out to apps, between apps or to a partner.' },
+      { step: 'Describe the source', detail: 'Database, SaaS app, event producer, files or another platform.' },
+      { step: 'Set freshness and volume', detail: 'Daily, hourly, minutes, seconds or live, and how much data.' },
+      { step: 'Compare the top patterns', detail: 'Read the reasons and watch-outs, then pick per source.' },
+    ],
+    faqs: [
+      { question: 'When is CDC better than incremental loads?', answer: 'When you need deletes, every intermediate change or minutes-level freshness, or when the source can’t take repeated queries. Incremental loads by updated timestamp are simpler but miss hard deletes.' },
+      { question: 'Do I need streaming for real-time dashboards?', answer: 'Not always. CDC or micro-batches every few minutes are often enough. Streaming earns its complexity when many consumers need events within seconds.' },
+      { question: 'What is reverse ETL?', answer: 'Syncing modelled data from the warehouse back into operational tools like CRM or marketing platforms, so teams act on the same numbers the analysts use.' },
+    ],
+  },
+  'data-quality-rules': {
+    component: 'data-quality-rules',
+    features: [
+      { title: 'Write rules once', description: 'A short rule per column (not_null, unique, accepted values, ranges, regex, length, freshness, references, row count) compiled to four formats.' },
+      { title: 'dbt, GX, Soda and SQL', description: 'dbt tests with the arguments block, a Great Expectations 1.x suite, SodaCL checks and a SQL script for PostgreSQL, Snowflake, BigQuery or SQL Server.' },
+      { title: 'Suggest from a sample', description: 'Paste CSV or JSON rows to get suggested rules for keys, allowed values, ranges, codes and freshness.' },
+      { title: 'Test before you ship', description: 'Runs the rules on the sample and shows failing rows and examples, so you catch rules that are wrong as well as data that is.' },
+    ],
+    howTo: [
+      { step: 'Name the table', detail: 'It becomes the dbt model, Soda dataset and SQL table name.' },
+      { step: 'Write or suggest rules', detail: 'Type column: check, check, or paste a sample and press Suggest.' },
+      { step: 'Check the results', detail: 'See which rules fail on the sample and read the checks for missing coverage.' },
+      { step: 'Copy the output', detail: 'Choose dbt, Great Expectations, SodaCL or SQL and download it.' },
+    ],
+    faqs: [
+      { question: 'Which data quality checks matter most?', answer: 'A unique, not-null key; a row-count check so empty loads fail; a freshness check so stale data fails; and accepted values or ranges on the columns people filter and sum on.' },
+      { question: 'Do unique tests catch nulls?', answer: 'No. dbt, Great Expectations, Soda and SQL GROUP BY all ignore nulls when checking uniqueness, so pair unique with not_null on keys.' },
+      { question: 'Is my sample data uploaded?', answer: 'No. The sample is parsed and tested in your browser and isn’t saved; the rules are kept only in this browser.' },
+    ],
+  },
+  'data-product-canvas': {
+    component: 'data-product-canvas',
+    features: [
+      { title: 'Twelve blocks on one page', description: 'Purpose, consumers, use cases, input and output ports, data model, service levels, governance, ownership, success measures, cost and limitations.' },
+      { title: 'Checks that matter', description: 'Flags missing owners, products with no consumers, output ports without contracts, personal data without retention and overdue reviews.' },
+      { title: 'Open standard export', description: 'Writes an Open Data Product Standard (ODPS) YAML descriptor with ports, team, support and custom properties.' },
+      { title: 'Print it', description: 'Download an A3 landscape canvas to print or save as PDF for workshops and design reviews.' },
+    ],
+    howTo: [
+      { step: 'Describe the product', detail: 'Name, domain, type, status and the problem it solves.' },
+      { step: 'Name consumers and ports', detail: 'Who uses it, the sources it reads and how consumers get the data.' },
+      { step: 'Set promises and rules', detail: 'Freshness, availability, quality rules, classification, retention and access.' },
+      { step: 'Export', detail: 'Copy Markdown for a wiki, ODPS YAML for a catalogue, or the printable canvas.' },
+    ],
+    faqs: [
+      { question: 'What makes data a data product?', answer: 'A named owner, known consumers, a stable interface with a contract, published service levels and someone who supports it. Without consumers it’s a dataset.' },
+      { question: 'What is the difference between ODPS and ODCS?', answer: 'Both are Bitol standards under the Linux Foundation. ODCS describes one data contract: schema, quality and service levels. ODPS describes the product: its ports, team and support, with each port pointing to a contract.' },
+      { question: 'Source-aligned or aggregate?', answer: 'Source-aligned products publish one system’s data in a usable form. Aggregate products combine several sources, like Customer 360. Consumer-aligned products are shaped for one use case.' },
+    ],
+  },
+  'data-retention-planner': {
+    component: 'data-retention-planner',
+    features: [
+      { title: 'UK periods with sources', description: 'HR, payroll, finance, customer, security and health and safety records with statutory minimums or common practice and where each comes from, including the 2026 holiday records duty.' },
+      { title: 'Spots periods that are too short or long', description: 'Warns when a period is below the legal minimum, or far above common practice without a recorded reason.' },
+      { title: 'Deletion you can run', description: 'Deletion, anonymisation and archive SQL with legal-hold checks for PostgreSQL, Snowflake, SQL Server and BigQuery.' },
+      { title: 'Storage lifecycle rules', description: 'S3 lifecycle configurations and Azure Storage lifecycle policies for files, with version and snapshot clean-up.' },
+    ],
+    howTo: [
+      { step: 'List your datasets', detail: 'Name, record type, where it lives and the date column retention counts from.' },
+      { step: 'Accept or adjust periods', detail: 'Leave Keep blank for the default, or set your own and record why.' },
+      { step: 'Choose what happens', detail: 'Delete, anonymise (listing the personal columns), archive or review.' },
+      { step: 'Export', detail: 'Schedule as Markdown or CSV, SQL jobs and lifecycle rules.' },
+    ],
+    faqs: [
+      { question: 'How long should I keep employee records in the UK?', answer: 'Payroll records at least 3 years from the end of the tax year, minimum wage and holiday records 6 years, right to work copies 2 years after employment ends, and most personnel files 6 years after someone leaves because of the limitation period.' },
+      { question: 'Does UK GDPR set retention periods?', answer: 'No. It requires you to keep personal data no longer than necessary and to justify your periods. Other laws set minimums for specific records.' },
+      { question: 'What about backups?', answer: 'Deleted data survives in backups until they expire. Keep backup retention short, say so in your privacy notice, and re-apply deletions if you restore.' },
+    ],
+  },
+  'integration-retry-builder': {
+    component: 'integration-retry-builder',
+    features: [
+      { title: 'See the retry timeline', description: 'Every attempt’s earliest and latest start under your backoff and jitter, against how long the caller will wait.' },
+      { title: 'Retry storms and multiplication', description: 'Estimates the first retry wave when many callers fail together, and how layered retries multiply calls.' },
+      { title: 'Config for seven platforms', description: 'Step Functions Retry and Catch, Azure Functions and Logic Apps retry policies, tenacity, Polly v8, TypeScript, and SQS, Service Bus and SnapLogic settings.' },
+      { title: 'Safety checks', description: 'Warns about retrying non-idempotent calls, missing jitter, ignored Retry-After, missing timeouts and no dead-letter queue.' },
+    ],
+    howTo: [
+      { step: 'Set the policy', detail: 'Attempts, first wait, multiplier, cap, jitter and per-attempt timeout.' },
+      { step: 'Choose what to retry', detail: 'Timeouts, connection errors and the 4xx and 5xx codes worth retrying.' },
+      { step: 'Describe the call', detail: 'Is it idempotent, how many layers retry it and how many callers would fail together.' },
+      { step: 'Copy the config', detail: 'Pick your platform and paste the generated policy.' },
+    ],
+    faqs: [
+      { question: 'What is jitter and why does it matter?', answer: 'Jitter randomises each wait. Without it, every client that failed at the same time retries at the same time, hammering a service that is trying to recover. Full jitter spreads retries evenly.' },
+      { question: 'Which HTTP errors should be retried?', answer: 'Timeouts, connection errors, 408, 429, 502, 503 and 504. Not 400, 401, 403, 404, 409 or 422, which fail the same way every time.' },
+      { question: 'Is it safe to retry a POST?', answer: 'Only if the server de-duplicates it. Send an idempotency key that stays the same across attempts, because a timeout doesn’t tell you whether the first call succeeded.' },
+    ],
+  },
 }
