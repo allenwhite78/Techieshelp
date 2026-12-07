@@ -133,5 +133,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'wifi-planner': dynamic(() => import('./WifiPlanner')),
   'mail-flow-troubleshooter': dynamic(() => import('./MailFlow')),
   'architecture-diagram-generator': dynamic(() => import('./ArchitectureDiagram')),
+  'llm-vram-calculator': dynamic(() => import('./LlmVram')),
+  'lorawan-airtime': dynamic(() => import('./LoraAirtime')),
+  'schema-converter': dynamic(() => import('./SchemaConvert')),
+  'incident-priority-matrix': dynamic(() => import('./IncidentPriority')),
+  'slo-error-budget': dynamic(() => import('./SloBudget')),
+  'business-case-builder': dynamic(() => import('./BusinessCase')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

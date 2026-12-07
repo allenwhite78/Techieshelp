@@ -2477,4 +2477,124 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is my landscape uploaded anywhere?', answer: 'No. Everything is drawn in your browser and the text is saved in this browser only. A share link puts the compressed model after the # in the URL, which browsers never send to the server.' },
     ],
   },
+  'llm-vram-calculator': {
+    component: 'llm-vram-calculator',
+    features: [
+      { title: 'Weights, KV cache and overhead', description: 'Memory is split into the model weights, the KV cache (which grows with context and concurrent users) and runtime overhead, so you can see what to cut.' },
+      { title: 'Every quantisation side by side', description: 'FP16, FP8, GGUF Q8 to Q2 and 4-bit GPU formats compared on your hardware, with what each costs in quality.' },
+      { title: 'GPUs and Macs', description: 'Consumer and data centre NVIDIA cards, Radeon and Apple silicon (with the macOS GPU memory limit), including how many cards you need.' },
+      { title: 'Speed and context limits', description: 'Rough tokens per second from memory bandwidth, and the longest context that fits.' },
+    ],
+    howTo: [
+      { step: 'Pick a model and quantisation', detail: 'Or enter the parameters and architecture of any model from its config.json.' },
+      { step: 'Set the context length and concurrent sequences', detail: 'Long contexts and several users at once grow the KV cache fast.' },
+      { step: 'Choose your GPU or Mac', detail: 'The verdict shows whether it fits, the headroom and the expected speed.' },
+      { step: 'Compare alternatives', detail: 'Use the quantisation and hardware tables to find the cheapest setup that works.' },
+    ],
+    faqs: [
+      { question: 'How much VRAM do I need for an 8B model?', answer: 'About 6.5 GB at 4-bit (Q4_K_M) with an 8K context, about 10 GB at 8-bit and about 18 GB at FP16. A 12 GB card runs it comfortably at 4 or 8 bits.' },
+      { question: 'What is the KV cache?', answer: 'The attention keys and values the model keeps for every token in the context, so it doesn’t recompute them. It grows linearly with context length and the number of concurrent sequences, and at long contexts it can be bigger than the model itself.' },
+      { question: 'Why is the speed only an estimate?', answer: 'Generating text is limited by how fast the GPU can read the weights for each token, so bandwidth sets the ceiling. Real speed depends on the runtime, drivers, batch size and settings, so expect ±20%.' },
+    ],
+  },
+  'lorawan-airtime': {
+    component: 'lorawan-airtime',
+    features: [
+      { title: 'Exact time on air', description: 'The Semtech LoRa formula for every data rate, including preamble, header, CRC, coding rate and low data rate optimisation.' },
+      { title: 'Regional rules', description: 'EU868 duty cycle, US915 dwell time and maximum payloads per data rate for EU868, US915, AU915, AS923 and IN865.' },
+      { title: 'TTN fair use', description: 'Checks your send interval against The Things Network’s 30 seconds of uplink airtime per device per day.' },
+      { title: 'A recommendation', description: 'The slowest, longest-range data rate that still meets every limit, with advice on payload size and confirmed uplinks.' },
+    ],
+    howTo: [
+      { step: 'Choose your region', detail: 'The data rates, payload limits and duty cycle follow the LoRaWAN regional parameters.' },
+      { step: 'Enter the payload and how often you send', detail: 'The 13 bytes of LoRaWAN overhead are added for you.' },
+      { step: 'Read the table', detail: 'Each data rate shows time on air, duty-cycle gap and fair-use allowance.' },
+      { step: 'Design for the worst case', detail: 'Devices far from a gateway use SF11–SF12, so make sure your plan still works there.' },
+    ],
+    faqs: [
+      { question: 'What is the LoRaWAN duty cycle in Europe?', answer: 'Most EU868 channels allow a device to transmit 1% of the time, so a message with 1 second of airtime must be followed by 99 seconds of silence on that sub-band. Some sub-bands allow 0.1% or 10%.' },
+      { question: 'How often can I send on The Things Network?', answer: 'The fair use policy allows 30 seconds of uplink airtime per device per day and 10 downlinks. At SF7 with a 12-byte payload that is nearly 500 messages a day; at SF12 it’s about 20.' },
+      { question: 'Why does spreading factor matter so much?', answer: 'Each step up in spreading factor roughly doubles the time on air but gains about 2.5 dB of sensitivity, so range improves at the cost of airtime and battery.' },
+    ],
+  },
+  'schema-converter': {
+    component: 'schema-converter',
+    features: [
+      { title: 'Infers types from your data', description: 'Integers, big integers, decimals, dates, timestamps, UUIDs, booleans, nested objects and arrays, with nullability, uniqueness and maximum lengths.' },
+      { title: 'Seven outputs', description: 'DDL for PostgreSQL, SQL Server, Snowflake and BigQuery, plus Avro, Parquet/Glue, JSON Schema, Pydantic models and TypeScript interfaces.' },
+      { title: 'You stay in control', description: 'Override any type or nullability, choose snake_case names and set how much headroom varchar columns get.' },
+      { title: 'Sensible warnings', description: 'Flags money stored as floats, mixed types, leading zeros and samples too small to be reliable.' },
+    ],
+    howTo: [
+      { step: 'Paste sample data', detail: 'A JSON array, newline-delimited JSON or CSV with a header row.' },
+      { step: 'Check the inferred fields', detail: 'Change any type the sample got wrong.' },
+      { step: 'Pick an output', detail: 'DDL, Avro, Glue, JSON Schema, Pydantic or TypeScript.' },
+      { step: 'Copy or download', detail: 'Review before running against production.' },
+    ],
+    faqs: [
+      { question: 'How are nested JSON objects handled?', answer: 'BigQuery gets STRUCT and ARRAY columns, Glue and Parquet get struct and array types, Avro gets nested records, Snowflake gets OBJECT and ARRAY, and PostgreSQL and SQL Server store them as JSON.' },
+      { question: 'Should prices be FLOAT or DECIMAL?', answer: 'DECIMAL (NUMERIC). Floating-point types can’t represent most decimal fractions exactly, so sums of prices drift by fractions of a penny.' },
+      { question: 'Is my data uploaded?', answer: 'No. Inference runs in your browser and the sample stays in the page; nothing is saved or sent.' },
+    ],
+  },
+  'incident-priority-matrix': {
+    component: 'incident-priority-matrix',
+    features: [
+      { title: 'Impact × urgency, your way', description: '3 × 3 or 4 × 4 matrices with your own level names; click any cell to change its priority.' },
+      { title: 'Guided classification', description: 'Answer plain questions about who is affected, workarounds and whether damage is growing, and see the priority with the reasons.' },
+      { title: 'Targets and due times', description: 'Response, resolution and update targets per priority, in 24×7 or business hours that skip weekends and UK bank holidays.' },
+      { title: 'Sanity checks', description: 'Catches inverted cells, too many P1s, P1s that only run in business hours and targets that don’t step down.' },
+    ],
+    howTo: [
+      { step: 'Set up the matrix', detail: 'Pick 3 × 3 or 4 × 4, name the levels and adjust cells and targets.' },
+      { step: 'Classify an incident', detail: 'Answer the questions; the matching cell lights up.' },
+      { step: 'Enter when it was logged', detail: 'See exactly when the response and resolution are due.' },
+      { step: 'Export the policy', detail: 'Copy the matrix and targets as Markdown for your process documents.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between impact and urgency?', answer: 'Impact is how much of the business is affected: one person, a team, a site or everyone. Urgency is how quickly the damage grows or how soon it must be fixed. Priority combines the two.' },
+      { question: 'What should count as P1?', answer: 'Something that stops a critical business service for many people with no workaround, or where harm is growing by the minute. If more than a few incidents a month are P1, the matrix is probably too generous.' },
+      { question: 'Should P1 targets run 24×7?', answer: 'Usually yes. Business-hours targets for P1 mean an outage on Friday evening waits until Monday morning, which few organisations accept for critical services.' },
+    ],
+  },
+  'slo-error-budget': {
+    component: 'slo-error-budget',
+    features: [
+      { title: 'Error budget in time and requests', description: 'How much downtime or how many failed requests your SLO allows per day, week and window.' },
+      { title: 'Budget status', description: 'Enter failures so far and see the burn rate, whether you’ll finish the window within budget, and when it runs out.' },
+      { title: 'Multi-window burn-rate alerts', description: 'The SRE Workbook’s page and ticket thresholds for your window, with how fast each alert fires for a given error rate.' },
+      { title: 'Rules and policy', description: 'Prometheus recording and alerting rules ready for promtool, plus an error budget policy in Markdown.' },
+    ],
+    howTo: [
+      { step: 'Set the SLO and window', detail: 'For example 99.9% over a rolling 30 days.' },
+      { step: 'Add your traffic and failures so far', detail: 'See how much budget is left and whether you’re on track.' },
+      { step: 'Try an error rate', detail: 'See which alerts fire and how much budget is spent before they do.' },
+      { step: 'Export the rules', detail: 'Enter your PromQL selectors and copy the YAML.' },
+    ],
+    faqs: [
+      { question: 'What is an error budget?', answer: 'The amount of unreliability your SLO allows. At 99.9% over 30 days that is 0.1% of requests, or about 43 minutes of complete downtime. While budget remains you can ship; when it runs out you prioritise reliability.' },
+      { question: 'What is a burn rate?', answer: 'How fast you are spending the budget compared with spending it evenly over the window. A burn rate of 1 uses it all exactly by the end of the window; 14.4 uses 2% of a 30-day budget in one hour.' },
+      { question: 'Why use two windows for each alert?', answer: 'The long window makes sure the problem is significant; the short window makes the alert stop soon after the problem is fixed. Together they cut noise without slowing detection.' },
+    ],
+  },
+  'business-case-builder': {
+    component: 'business-case-builder',
+    features: [
+      { title: 'Options compared properly', description: 'Do nothing, do minimum and preferred options, each judged against the baseline with NPV, payback and IRR.' },
+      { title: 'Realistic numbers', description: 'One-off and running costs, benefits that ramp up over time, and an optimism bias allowance on costs.' },
+      { title: 'Sensitivity and switching value', description: 'What happens if costs rise or benefits fall by 20%, and the benefit level at which the case breaks even.' },
+      { title: 'Five-case write-up', description: 'Strategic, economic, commercial, financial and management cases in Markdown, ready to edit.' },
+    ],
+    howTo: [
+      { step: 'Describe the problem and objectives', detail: 'This is the strategic case.' },
+      { step: 'Enter each option’s costs and benefits', detail: 'Start with do nothing: it has costs too.' },
+      { step: 'Check the comparison and sensitivity', detail: 'Make sure the preferred option still stands up if things go worse than planned.' },
+      { step: 'Export the business case', detail: 'Copy the Markdown into your template or document.' },
+    ],
+    faqs: [
+      { question: 'What is NPV?', answer: 'Net present value adds up each year’s benefits minus costs, discounting future years because money later is worth less than money now. A positive NPV means the option creates value at the chosen discount rate.' },
+      { question: 'What discount rate should I use?', answer: 'UK public sector bodies use the Green Book rate of 3.5%. Companies usually use their weighted average cost of capital, often 8–12%. Ask your finance team.' },
+      { question: 'What is optimism bias?', answer: 'The tendency to underestimate costs and timescales. The Green Book recommends adding an uplift to costs, often 10–40% for IT projects, reducing it as the project becomes more certain.' },
+    ],
+  },
 }

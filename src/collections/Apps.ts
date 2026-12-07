@@ -127,6 +127,9 @@ export const Apps: CollectionConfig = {
         { label: 'Wave 4 · Backlog', value: '4' },
         { label: 'Wave 5 · Community toolbox', value: '5' },
         { label: "Wave 6 · Engineer's toolbox", value: '6' },
+        { label: 'Wave 7 · New frontiers: quick wins', value: '7' },
+        { label: 'Wave 8 · New frontiers: depth', value: '8' },
+        { label: 'Wave 9 · Flagships', value: '9' },
       ],
     },
     {

@@ -511,6 +511,12 @@ export interface App {
         | 'wifi-planner'
         | 'mail-flow-troubleshooter'
         | 'architecture-diagram-generator'
+        | 'llm-vram-calculator'
+        | 'lorawan-airtime'
+        | 'schema-converter'
+        | 'incident-priority-matrix'
+        | 'slo-error-budget'
+        | 'business-case-builder'
         | 'placeholder'
       )
     | null;
@@ -582,7 +588,7 @@ export interface App {
   /**
    * Delivery wave on the public roadmap.
    */
-  wave?: ('1' | '2' | '3' | '4' | '5' | '6') | null;
+  wave?: ('1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9') | null;
   /**
    * Shown on the tool page so people know whether data leaves their browser.
    */

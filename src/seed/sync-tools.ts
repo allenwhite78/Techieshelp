@@ -84,6 +84,13 @@ for (const [i, t] of TOOLS.entries()) {
   if (seo && (forced(t.slug) || !meta.title?.trim())) seoFill.title = seo.title + BRAND
   if (seo && (forced(t.slug) || !meta.description?.trim())) seoFill.description = seo.description
   if (Object.keys(seoFill).length) (fill as Record<string, unknown>).meta = { ...meta, ...seoFill }
+  // Cross-listing: add roadmap categories and tags the tool doesn't have yet (never removes admin choices).
+  const ids = (k: string) => ((existing[k] as unknown[] | undefined) ?? []).map((x) => (typeof x === 'object' && x ? (x as Doc).id : x) as number)
+  const haveC = ids('categories'), haveT = ids('tags')
+  const addC = t.categories.map((c) => cats[c]).filter((id) => id && !haveC.includes(id))
+  const addT = t.tags.map((g) => tags[g]).filter((id) => id && !haveT.includes(id))
+  if (addC.length) (fill as Record<string, unknown>).categories = [...haveC, ...addC]
+  if (addT.length) (fill as Record<string, unknown>).tags = [...haveT, ...addT]
   const changed = Object.entries(managed).some(([k, v]) => existing[k] !== v) || Object.keys(fill).length > 0
   if (!changed) continue
   await payload.update({ collection: 'apps', id: existing.id, data: { ...managed, ...fill, _status: 'published' } as never })
