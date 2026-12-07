@@ -5,6 +5,7 @@ import ThemeToggle from './ThemeToggle'
 const NAV = [
   { href: '/apps', label: 'Tools' },
   { href: '/articles', label: 'Articles' },
+  { href: '/walkthroughs', label: 'Walkthroughs' },
   { href: '/topics', label: 'Topics' },
   { href: '/roadmap', label: 'Roadmap' },
   { href: '/vision', label: 'Vision' },

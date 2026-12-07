@@ -1,0 +1,145 @@
+import { describe, expect, it } from 'vitest'
+import { WALKTHROUGHS } from './catalogue'
+import { cameraBox, pointAt, route } from './geometry'
+import { baseTree, frameOps, frameSvg, legend, THEMES, toSvg } from './render'
+import { SCENES } from './scenes'
+import { kerberosAuthentication as K } from './scenes/kerberos-authentication'
+import { applyStep, finalFrame, frameAt, initial, stateAfter, stepDuration, timeline } from './state'
+import type { Scene } from './types'
+import { validateScene } from './validate'
+
+const tiny: Scene = {
+  slug: 'tiny', title: 'Tiny', summary: 's', category: 'networking', notation: 'network', canvas: { w: 600, h: 300 },
+  nodes: [
+    { id: 'a', kind: 'net:client', label: 'A', x: 20, y: 100 },
+    { id: 'b', kind: 'net:server', label: 'B', x: 400, y: 100 },
+    { id: 'c', kind: 'net:dns', label: 'C', x: 220, y: 10, hidden: true },
+  ],
+  edges: [{ id: 'ab', from: 'a', to: 'b', kind: 'net:flow', hidden: true }],
+  steps: [
+    { id: 's1', title: 'One', caption: 'Draw the link.', actions: [{ do: 'draw', edge: 'ab' }] },
+    { id: 's2', title: 'Two', caption: 'Show C and label.', actions: [{ do: 'show', target: 'c' }, { do: 'label', edge: 'ab', text: 'hello' }, { do: 'badge', target: 'b', text: 'Up', sticky: true }] },
+    { id: 's3', title: 'Three', caption: 'Move and send.', actions: [{ do: 'move', target: 'c', to: { x: 240 } }, { do: 'packet', edge: 'ab', label: 'SYN', reverse: true }, { do: 'hide', target: 'ab', at: 2000 }, { do: 'camera', focus: ['b'] }] },
+  ],
+  related: {},
+}
+
+describe('scene validator', () => {
+  it('passes every built scene with no errors', () => {
+    for (const s of Object.values(SCENES)) expect(validateScene(s).filter((i) => i.level === 'error')).toEqual([])
+    expect(validateScene(tiny).filter((i) => i.level === 'error')).toEqual([])
+  })
+
+  it('catches broken references, unknown kinds, duplicates and long captions', () => {
+    const bad: Scene = {
+      ...tiny,
+      nodes: [...tiny.nodes, { id: 'a', kind: 'archimate:not-a-thing' as never, label: 'x', x: 0, y: 0 }],
+      edges: [{ id: 'ab', from: 'a', to: 'zzz', kind: 'archimate:flowish' as never }],
+      steps: [{ id: 's1', title: 'T', caption: 'x'.repeat(300), actions: [{ do: 'packet', edge: 'nope' }, { do: 'badge', target: 'ab', text: 'hi' }] }],
+    }
+    const msgs = validateScene(bad).map((i) => i.msg).join(' | ')
+    expect(msgs).toContain('duplicate id "a"')
+    expect(msgs).toContain('unknown kind "archimate:not-a-thing"')
+    expect(msgs).toContain('"zzz" is not a node')
+    expect(msgs).toContain('unknown kind "archimate:flowish"')
+    expect(msgs).toContain('caption is 300 characters')
+    expect(msgs).toContain('packet: "nope" doesn\'t exist')
+    expect(msgs).toContain('is a edge, expected node or group')
+  })
+
+  it('lists every walkthrough in the catalogue once, with the built ones registered', () => {
+    expect(WALKTHROUGHS).toHaveLength(50)
+    expect(new Set(WALKTHROUGHS.map((w) => w.slug)).size).toBe(50)
+    for (const w of WALKTHROUGHS.filter((x) => x.status !== 'planned')) {
+      expect(SCENES[w.slug], w.slug).toBeDefined()
+      expect(w.intro, w.slug).toBeTruthy()
+    }
+  })
+})
+
+describe('step state', () => {
+  it('is the same at step n whatever order you jump in', () => {
+    const direct = stateAfter(tiny, 2)
+    let s = initial(tiny)
+    tiny.steps.forEach((st, i) => { s = applyStep(tiny, s, st, i) })
+    expect(s).toEqual(direct)
+    // Jumping around and coming back gives the same answer.
+    for (const n of [2, 0, 1, 2, 0, 2]) expect(stateAfter(tiny, n)).toEqual(stateAfter(tiny, n))
+    expect(JSON.stringify(stateAfter(K, 6))).toBe(JSON.stringify(stateAfter(K, 6)))
+  })
+
+  it('tracks shows, draws, labels, sticky badges, moves and the camera', () => {
+    const s0 = stateAfter(tiny, -1)
+    expect(s0.visible.c).toBe(false)
+    expect(s0.drawn.ab).toBe(false)
+    expect(stateAfter(tiny, 0).drawn.ab).toBe(true)
+    const s1 = stateAfter(tiny, 1)
+    expect(s1.visible.c).toBe(true)
+    expect(s1.labels.ab.text).toBe('hello')
+    expect(s1.sticky.b.text).toBe('Up')
+    const s2 = stateAfter(tiny, 2)
+    expect(s2.over.c).toEqual({ x: 240 })
+    expect(s2.drawn.ab).toBe(false)
+    expect(s2.camera).toEqual({ focus: ['b'], zoom: 1 })
+  })
+
+  it('builds frames: packets travel, reduced motion parks them halfway, the step finishes cleanly', () => {
+    const start = frameAt(tiny, 2, 0)
+    const mid = frameAt(tiny, 2, 600)
+    const end = finalFrame(tiny, 2, false)
+    expect(start.packets[0].f).toBe(1) // reversed: starts at the far end
+    expect(mid.packets[0].f).toBeLessThan(1)
+    expect(end.packets[0].f).toBe(0)
+    expect(finalFrame(tiny, 2, true).packets[0].f).toBe(0.5)
+    expect(end.opacity.ab).toBe(0) // hidden at 2s
+    expect(end.over.c.x).toBe(240)
+    expect(mid.over.c.x).toBeGreaterThan(220)
+    expect(end.view.w).toBeLessThan(tiny.canvas.w)
+    // Sticky badge from step 2 is still there in step 3; the label too.
+    expect(end.badges.map((b) => b.text)).toEqual(['Up'])
+    expect(end.labels.map((l) => l.text)).toEqual(['hello'])
+  })
+
+  it('dims everything except the kept items, their containers and edges between them', () => {
+    const f = finalFrame(K, 8)
+    expect(f.opacity.as).toBeLessThan(0.5)
+    expect(f.opacity.share).toBe(1)
+    expect(f.opacity.fs).toBe(1)
+    expect(f.opacity['ap-req']).toBe(1)
+  })
+
+  it('times steps from animation plus reading time', () => {
+    const { starts, total } = timeline(K)
+    expect(starts).toHaveLength(K.steps.length)
+    expect(total).toBe(K.steps.reduce((a, s) => a + stepDuration(s), 0))
+    for (const s of K.steps) expect(stepDuration(s)).toBeGreaterThan(5000)
+  })
+})
+
+describe('geometry and drawing', () => {
+  it('routes orthogonally and finds points along a route', () => {
+    const pts = route({ id: 'e', from: 'a', to: 'b', kind: 'net:link' }, { x: 0, y: 0, w: 100, h: 50 }, { x: 300, y: 200, w: 100, h: 50 })
+    expect(pts[0]).toEqual([100, 25])
+    expect(pts[pts.length - 1]).toEqual([300, 225])
+    expect(pts.every((p, i) => !i || p[0] === pts[i - 1][0] || p[1] === pts[i - 1][1])).toBe(true)
+    expect(pointAt([[0, 0], [10, 0], [10, 10]], 0.75).p).toEqual([10, 5])
+    expect(cameraBox(tiny, 'all')).toEqual({ x: 0, y: 0, w: 600, h: 300 })
+  })
+
+  it('draws every element with a unique id, and frames only touch ids that exist', () => {
+    for (const th of [THEMES.light, THEMES.dark]) {
+      const svg = toSvg(baseTree(K, th))
+      const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1])
+      expect(new Set(ids).size).toBe(ids.length)
+      const ops = frameOps(K, finalFrame(K, 9, false), th)
+      for (const id of Object.keys(ops)) expect(ids, id).toContain(id)
+      expect(svg).toContain('Kerberos realm')
+      expect(frameSvg(K, finalFrame(K, 3), th)).toContain('TGT')
+    }
+  })
+
+  it('builds a legend from the notation used', () => {
+    const labels = legend(K).map((l) => l.label)
+    expect(labels).toEqual(expect.arrayContaining(['Business Actor', 'Device', 'Node', 'System Software', 'Technology Service', 'Grouping', 'Flow', 'Association']))
+  })
+})

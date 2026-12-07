@@ -1,17 +1,18 @@
 import type { MetadataRoute } from 'next'
-import { getApps, getArticles } from '@/lib/data'
+import { getApps, getArticles, getWalkthroughs } from '@/lib/data'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [apps, articles, cats, tags] = await Promise.all([getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getTagsWithCounts()])
+  const [apps, articles, cats, tags, walkthroughs] = await Promise.all([getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getTagsWithCounts(), getWalkthroughs()])
   const now = new Date()
   return [
     { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'daily', priority: 1 },
     { url: absoluteUrl('/apps'), lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: absoluteUrl('/articles'), lastModified: now, changeFrequency: 'daily', priority: 0.8 },
+    { url: absoluteUrl('/walkthroughs'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/topics'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: absoluteUrl('/tags'), lastModified: now, changeFrequency: 'weekly', priority: 0.4 },
     { url: absoluteUrl('/vision'), changeFrequency: 'monthly', priority: 0.6 },
@@ -19,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/advertise'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/roadmap'), lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
     ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => ({ url: absoluteUrl(`/apps/${a.slug}`), lastModified: new Date(a.updatedAt), changeFrequency: 'weekly' as const, priority: a.status === 'live' ? 0.9 : 0.5 })),
+    ...walkthroughs.map((w) => ({ url: absoluteUrl(`/walkthroughs/${w.slug}`), lastModified: new Date(w.updatedAt), changeFrequency: 'monthly' as const, priority: w.status === 'live' ? 0.8 : 0.5 })),
     ...articles.docs.map((a) => ({ url: absoluteUrl(`/articles/${a.slug}`), lastModified: new Date(a.updatedAt), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...cats.map((c) => ({ url: absoluteUrl(`/topics/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7 })),
     // only tag pages with 2+ items (thinner ones are noindex)

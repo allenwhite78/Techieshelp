@@ -1,4 +1,4 @@
-import { getApps, getArticles, getIntegrations, getSettings } from '@/lib/data'
+import { getApps, getArticles, getIntegrations, getSettings, getWalkthroughs } from '@/lib/data'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 /** llms.txt — a plain-markdown map of the site for AI assistants and agents (https://llmstxt.org). */
 export async function GET() {
-  const [s, i, apps, articles, topics] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 50 }), getTopicsWithCounts()])
+  const [s, i, apps, articles, topics, walks] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 50 }), getTopicsWithCounts(), getWalkthroughs()])
   const lines = [
     `# ${s.siteName}`,
     '',
@@ -18,6 +18,7 @@ export async function GET() {
     ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => `- [${a.name}](${absoluteUrl(`/apps/${a.slug}`)}): ${a.summary.replace(/\s+/g, ' ')}`),
     `- [Roadmap of upcoming tools](${absoluteUrl('/roadmap')})`,
     '',
+    ...(walks.length ? ['## Walkthroughs', ...walks.map((w) => `- [${w.title}](${absoluteUrl(`/walkthroughs/${w.slug}`)}): ${(w.summary ?? '').replace(/\s+/g, ' ')}`), ''] : []),
     '## Topics',
     ...topics.map((t) => `- [${t.name}](${absoluteUrl(`/topics/${t.slug}`)}): ${(t.description ?? '').replace(/\s+/g, ' ')}`),
     '',

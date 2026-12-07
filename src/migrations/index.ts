@@ -29,6 +29,7 @@ import * as migration_20261207_142832_wave9_semantic from './20261207_142832_wav
 import * as migration_20261207_143442_wave9_pii from './20261207_143442_wave9_pii';
 import * as migration_20261207_144534_wave9_logexplainer from './20261207_144534_wave9_logexplainer';
 import * as migration_20261207_145249_wave9_speech from './20261207_145249_wave9_speech';
+import * as migration_20261207_212511_wave10a_walkthroughs from './20261207_212511_wave10a_walkthroughs';
 
 export const migrations = [
   {
@@ -184,6 +185,11 @@ export const migrations = [
   {
     up: migration_20261207_145249_wave9_speech.up,
     down: migration_20261207_145249_wave9_speech.down,
-    name: '20261207_145249_wave9_speech'
+    name: '20261207_145249_wave9_speech',
+  },
+  {
+    up: migration_20261207_212511_wave10a_walkthroughs.up,
+    down: migration_20261207_212511_wave10a_walkthroughs.down,
+    name: '20261207_212511_wave10a_walkthroughs'
   },
 ];

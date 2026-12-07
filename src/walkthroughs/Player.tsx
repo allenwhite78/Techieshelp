@@ -1,0 +1,243 @@
+'use client'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useUrlState } from '@/apps/kit'
+import { track } from '@/lib/track'
+import { applyOps, baseTree, frameOps, frameSvg, THEMES, toSvg, type Theme } from './render'
+import { finalFrame, focusView, frameAt, stateAfter, stepDuration, type Persist } from './state'
+import type { Scene } from './types'
+
+type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean }
+const SPEEDS = [0.5, 1, 1.5, 2]
+
+const themeNow = (): Theme => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? THEMES.light : THEMES.dark)
+
+/**
+ * The walkthrough player. The SVG is built once per theme; each animation frame only sets attributes
+ * on it (no React render per frame). Step is in the URL (?step=4), so a shared link opens paused there.
+ */
+export default function WalkthroughPlayer({ scene, query, embed }: Props) {
+  const uid = `wt${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
+  const total = scene.steps.length
+  const [url, setUrl] = useUrlState({ step: 1 }, query as Record<string, string>)
+  const step = Math.min(total, Math.max(1, Math.round(url.step) || 1)) - 1
+  const [playing, setPlaying] = useState(false)
+  const [speed, setSpeed] = useState(1)
+  const [reduced, setReduced] = useState(false)
+  const [progress, setProgress] = useState(1) // 0–1 through the current step, for the timeline
+  const [live, setLive] = useState(false)
+  const host = useRef<HTMLDivElement>(null)
+  const follow = useRef(true)
+  const [following, setFollowing] = useState(true)
+  const [narrow, setNarrow] = useState(false)
+  const theme = useRef<Theme>(THEMES.dark)
+  const t = useRef(stepDuration(scene.steps[step]))
+  const prev = useRef<{ n: number; s: Persist } | null>(null)
+  const stepRef = useRef(step)
+  useEffect(() => { stepRef.current = step }, [step])
+  const setStep = useCallback((n: number) => setUrl({ step: n + 1 }), [setUrl])
+
+  const prevState = useCallback((n: number) => {
+    if (prev.current?.n !== n) prev.current = { n, s: stateAfter(scene, n - 1) }
+    return prev.current.s
+  }, [scene])
+
+  const paint = useCallback((n: number, ms: number) => {
+    const root = host.current
+    if (!root) return
+    const f = reduced ? finalFrame(scene, n, true) : frameAt(scene, n, ms, { prev: prevState(n) })
+    // On narrow screens, follow the action so labels stay readable.
+    if (follow.current && root.clientWidth < 720) f.view = focusView(scene, n, ms, scene.canvas.w * 0.55, reduced)
+    applyOps(root, frameOps(scene, f, theme.current, uid))
+  }, [scene, reduced, prevState, uid])
+
+  const build = useCallback(() => {
+    const root = host.current
+    if (!root) return
+    theme.current = themeNow()
+    root.innerHTML = toSvg(baseTree(scene, theme.current, uid))
+    setLive(true)
+  }, [scene, uid])
+
+  // Build the live SVG, and rebuild when the site theme changes.
+  useEffect(() => {
+    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    build()
+    const ro = new ResizeObserver(() => { const n = (host.current?.clientWidth ?? 1000) < 720; setNarrow(n); paint(stepRef.current, t.current) })
+    if (host.current) ro.observe(host.current)
+    const mo = new MutationObserver(() => { build(); paint(stepRef.current, t.current) })
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+    return () => { mo.disconnect(); ro.disconnect() }
+  }, [build]) // eslint-disable-line react-hooks/exhaustive-deps -- paint reads refs
+
+
+  // Jumping to a step while paused shows it finished; while playing, starts it from the beginning.
+  useEffect(() => {
+    if (!live) return
+    t.current = playing ? 0 : stepDuration(scene.steps[step])
+    setProgress(playing ? 0 : 1)
+    paint(step, t.current)
+  }, [step, live, reduced]) // eslint-disable-line react-hooks/exhaustive-deps -- only on step changes
+
+  useEffect(() => {
+    if (!playing || !live) return
+    let raf = 0
+    let last = performance.now()
+    let shown = -1
+    const tick = (now: number) => {
+      const n = stepRef.current
+      const dur = stepDuration(scene.steps[n])
+      t.current += (now - last) * speed
+      last = now
+      if (t.current >= dur) {
+        if (n + 1 >= total) { t.current = dur; paint(n, dur); setProgress(1); setPlaying(false); return }
+        t.current = 0
+        setStep(n + 1)
+      } else {
+        paint(n, t.current)
+        const p = Math.round((t.current / dur) * 50) / 50
+        if (p !== shown) { shown = p; setProgress(p) }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [playing, live, speed, scene, total, paint, setStep])
+
+  const play = () => {
+    if (playing) { setPlaying(false); return }
+    if (step === total - 1 && t.current >= stepDuration(scene.steps[step])) { setStep(0); t.current = 0 }
+    else if (t.current >= stepDuration(scene.steps[step])) t.current = 0
+    setPlaying(true)
+    track('app_use', { app: `walkthrough:${scene.slug}`, action: 'run' })
+  }
+  const go = (n: number) => { if (n >= 0 && n < total) { t.current = 0; setStep(n) } }
+  const restart = () => { t.current = 0; setStep(0); setPlaying(true) }
+
+  const onKey = (e: React.KeyboardEvent) => {
+    if ((e.target as HTMLElement).closest('select, input, a')) return
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); play() }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(step + 1) }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1) }
+    else if (e.key === 'Home') { e.preventDefault(); go(0) }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1) }
+  }
+
+  const [job, setJob] = useState<{ kind: string; p: number; ctl: AbortController } | null>(null)
+  const [exportErr, setExportErr] = useState('')
+  const save = (blob: Blob, name: string) => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(blob)
+    a.download = name
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  }
+  const menu = useRef<HTMLDetailsElement>(null)
+  const exportFilm = async (kind: 'mp4' | 'gif') => {
+    if (menu.current) menu.current.open = false
+    setPlaying(false)
+    setExportErr('')
+    const ctl = new AbortController()
+    setJob({ kind, p: 0, ctl })
+    try {
+      const ex = await import('./export')
+      const opts = { reduced, signal: ctl.signal, onProgress: (p: number) => setJob((j) => (j ? { ...j, p } : j)) }
+      const blob = kind === 'mp4' ? await ex.renderMp4(scene, themeNow(), opts) : await ex.renderGif(scene, themeNow(), opts)
+      save(blob, `${scene.slug}.${kind}`)
+      track('app_use', { app: `walkthrough:${scene.slug}`, action: `export_${kind}` })
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setExportErr((e as Error).message)
+    }
+    setJob(null)
+  }
+
+  const exportPng = async () => {
+    if (menu.current) menu.current.open = false
+    const th = themeNow()
+    const svg = frameSvg(scene, reduced ? finalFrame(scene, step, true) : finalFrame(scene, step, false), th, 'x-')
+    const { renderPng } = await import('./export')
+    const blob = await renderPng(svg, scene, th, step)
+    save(blob, `${scene.slug}-step-${step + 1}.png`)
+    track('app_use', { app: `walkthrough:${scene.slug}`, action: 'export_png' })
+  }
+
+  // Server render: the finished state of the linked step, in both themes (CSS shows the right one).
+  const ssr = useMemo(() => {
+    const f = finalFrame(scene, step, false)
+    return { dark: frameSvg(scene, f, THEMES.dark, `${uid}sd-`), light: frameSvg(scene, f, THEMES.light, `${uid}sl-`) }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps -- first paint only
+
+  const s = scene.steps[step]
+  return (
+    <div className={`wt-player${embed ? ' wt-embed' : ''}`} onKeyDown={onKey} role="region" aria-label={`${scene.title}: animated walkthrough`} tabIndex={-1}>
+      <div className="wt-stage" style={{ aspectRatio: `${scene.canvas.w} / ${scene.canvas.h}` }}>
+        <div ref={host} className="wt-svg" aria-hidden={false} />
+        {!live && (
+          <>
+            <div className="wt-svg wt-ssr-dark" dangerouslySetInnerHTML={{ __html: ssr.dark }} />
+            <div className="wt-svg wt-ssr-light" dangerouslySetInnerHTML={{ __html: ssr.light }} />
+          </>
+        )}
+      </div>
+
+      <div className="wt-caption" aria-live="polite">
+        <div className="wt-caption-head"><span className="wt-count mono">{step + 1} / {total}</span><h2 className="wt-step-title">{s.title}</h2></div>
+        <p>{s.caption}</p>
+      </div>
+
+      <div className="wt-controls">
+        <div className="wt-buttons">
+          <button type="button" className="icon-btn" onClick={() => go(step - 1)} disabled={step === 0} aria-label="Previous step" title="Previous step (←)">⏮</button>
+          <button type="button" className="btn primary sm wt-play" onClick={play} aria-label={playing ? 'Pause' : 'Play'} title="Play or pause (Space)">{playing ? '❚❚ Pause' : '▶ Play'}</button>
+          <button type="button" className="icon-btn" onClick={() => go(step + 1)} disabled={step === total - 1} aria-label="Next step" title="Next step (→)">⏭</button>
+          <button type="button" className="icon-btn" onClick={restart} aria-label="Restart" title="Restart">↺</button>
+        </div>
+        <ol className="wt-timeline" aria-label="Steps">
+          {scene.steps.map((st, i) => (
+            <li key={st.id}>
+              <button type="button" onClick={() => go(i)} aria-label={`Step ${i + 1}: ${st.title}`} aria-current={i === step ? 'step' : undefined} title={`${i + 1}. ${st.title}`} className={i < step ? 'done' : i === step ? 'now' : ''}>
+                <span style={i === step ? { width: `${Math.round(progress * 100)}%` } : undefined} />
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="wt-options">
+          <label className="wt-speed">
+            <span className="sr-only">Speed</span>
+            <select value={speed} onChange={(e) => setSpeed(Number(e.target.value))} aria-label="Speed">
+              {SPEEDS.map((v) => <option key={v} value={v}>{v}×</option>)}
+            </select>
+          </label>
+          <label className="wt-reduced" title="Show each step without movement">
+            <input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} /> Reduce motion
+          </label>
+          {narrow && (
+            <label className="wt-reduced" title="Zoom in on each step">
+              <input type="checkbox" checked={following} onChange={(e) => { follow.current = e.target.checked; setFollowing(e.target.checked); paint(step, t.current) }} /> Zoom to step
+            </label>
+          )}
+          {!embed && (
+            <details className="wt-export" ref={menu}>
+              <summary className="btn ghost sm">Export</summary>
+              <div className="wt-export-menu">
+                <button type="button" onClick={() => void exportFilm('mp4')} disabled={!!job}>Video (MP4, 1080p)</button>
+                <button type="button" onClick={() => void exportFilm('gif')} disabled={!!job}>Animated GIF (960 px)</button>
+                <button type="button" onClick={() => void exportPng()} disabled={!!job}>This step as PNG</button>
+                <p className="muted">Made in your browser. Includes captions and a small techieshelp.com credit.</p>
+              </div>
+            </details>
+          )}
+        </div>
+      </div>
+      {(job || exportErr) && (
+        <div className="wt-job" role="status">
+          {job && <>
+            <span>Exporting {job.kind === 'mp4' ? 'video' : 'GIF'}… {Math.round(job.p * 100)}%</span>
+            <progress max={1} value={job.p} />
+            <button type="button" className="btn ghost sm" onClick={() => job.ctl.abort()}>Cancel</button>
+          </>}
+          {exportErr && <span className="st-error">{exportErr}</span>}
+        </div>
+      )}
+    </div>
+  )
+}

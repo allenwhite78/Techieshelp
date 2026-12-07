@@ -71,9 +71,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <JsonLd data={siteLd(settings.siteName, settings.description ?? '')} />
         <SiteHeader settings={settings} />
         <main id="main">{children}</main>
-        <div className="wrap" style={{ marginTop: 48 }}>
+        <aside className="wrap" style={{ marginTop: 48 }} aria-label="Advertisement">
           <AdSlot slot="footer-banner" />
-        </div>
+        </aside>
         <SiteFooter settings={settings} showCookieButton={(integ.consentMode ?? 'builtin') === 'builtin'} topics={topics} tools={tools.filter((t) => t.status !== 'coming-soon').concat(tools.filter((t) => t.status === 'coming-soon'))} />
         <Analytics
           ga4Id={integ.ga4MeasurementId}

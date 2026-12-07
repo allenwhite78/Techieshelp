@@ -147,15 +147,16 @@ export function element(el: string, r: Rect, name: string, pal: Palette, opts: {
 
 // ---------- Relationship markers ----------
 
-function markerDefs(): string {
+/** Arrowheads and line ends for every relationship. `ink` and `prefix` let other drawings (walkthroughs) reuse them. */
+export function markerDefs(ink = INK, prefix = 'mk', paper = '#FFFFFF'): string {
   return `<defs>
-<marker id="mk-fill" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="${INK}"/></marker>
-<marker id="mk-open" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 0.5L9.5 5L0.5 9.5" fill="none" stroke="${INK}" stroke-width="1.2"/></marker>
-<marker id="mk-tri" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.6 0.6L11.4 6L0.6 11.4Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.1"/></marker>
-<marker id="mk-small" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 0.5L7.5 4L0.5 7.5" fill="none" stroke="${INK}" stroke-width="1.1"/></marker>
-<marker id="mk-dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.3" fill="${INK}"/></marker>
-<marker id="mk-dia" viewBox="0 0 16 10" refX="0.5" refY="5" markerWidth="15" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 5L8 0.6L15.5 5L8 9.4Z" fill="${INK}" stroke="${INK}"/></marker>
-<marker id="mk-dia-o" viewBox="0 0 16 10" refX="0.5" refY="5" markerWidth="15" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 5L8 0.6L15.5 5L8 9.4Z" fill="#FFFFFF" stroke="${INK}" stroke-width="1.1"/></marker>
+<marker id="${prefix}-fill" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="${ink}"/></marker>
+<marker id="${prefix}-open" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 0.5L9.5 5L0.5 9.5" fill="none" stroke="${ink}" stroke-width="1.2"/></marker>
+<marker id="${prefix}-tri" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.6 0.6L11.4 6L0.6 11.4Z" fill="${paper}" stroke="${ink}" stroke-width="1.1"/></marker>
+<marker id="${prefix}-small" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 0.5L7.5 4L0.5 7.5" fill="none" stroke="${ink}" stroke-width="1.1"/></marker>
+<marker id="${prefix}-dot" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><circle cx="4" cy="4" r="3.3" fill="${ink}"/></marker>
+<marker id="${prefix}-dia" viewBox="0 0 16 10" refX="0.5" refY="5" markerWidth="15" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 5L8 0.6L15.5 5L8 9.4Z" fill="${ink}" stroke="${ink}"/></marker>
+<marker id="${prefix}-dia-o" viewBox="0 0 16 10" refX="0.5" refY="5" markerWidth="15" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0.5 5L8 0.6L15.5 5L8 9.4Z" fill="${paper}" stroke="${ink}" stroke-width="1.1"/></marker>
 </defs>`
 }
 /** Line style and ends for each relationship, from the ArchiMate 3.2 notation. */
