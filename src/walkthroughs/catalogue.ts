@@ -135,12 +135,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('capability-to-application-map', 'Capability map to application mapping', 'archimate', 'archimate', 'beta'),
     intro: 'A capability map shows what the business does; mapping applications onto it shows how well IT supports each part. This walkthrough builds a small capability map in ArchiMate, links applications with Realization relationships, finds an overlap and a gap, and turns the result into a heat map and roadmap.',
   },
-  W('value-stream', 'Value stream walkthrough', 'archimate', 'archimate'),
-  W('baseline-to-target-architecture', 'Baseline → transition → target architecture', 'archimate', 'archimate'),
-  W('motivation-chain', 'Motivation chain: stakeholder to requirement', 'archimate', 'archimate'),
-  W('etl-vs-elt', 'ETL vs ELT', 'data-integration', 'c4'),
-  W('event-driven-pub-sub', 'Event-driven architecture: publish/subscribe fan-out', 'data-integration', 'c4'),
-  W('change-data-capture', 'Change data capture (CDC) replication', 'data-integration', 'c4'),
+  {
+    ...W('value-stream', 'Value stream walkthrough', 'archimate', 'archimate', 'beta'),
+    intro: 'A value stream follows what a stakeholder actually receives, end to end, regardless of departments. This walkthrough models an order-to-delivery value stream in ArchiMate, connects the capabilities that enable each stage, measures each stage and traces the slowest one to the capability that needs investment.',
+  },
+  {
+    ...W('baseline-to-target-architecture', 'Baseline → transition → target architecture', 'archimate', 'archimate', 'beta'),
+    intro: 'Architecture change is planned as a journey between stable states. This walkthrough describes a baseline and a target as ArchiMate Plateaus, finds the gaps between them, adds a runnable transition state and the Work Packages that move from one to the next.',
+  },
+  {
+    ...W('motivation-chain', 'Motivation chain: stakeholder to requirement', 'archimate', 'archimate', 'beta'),
+    intro: 'ArchiMate’s motivation elements answer the question every system should be able to answer: why does this exist? This walkthrough builds one chain from a stakeholder’s concern through a driver, assessment, goal and measurable outcome to a principle, a requirement and the application that realizes it.',
+  },
+  {
+    ...W('etl-vs-elt', 'ETL vs ELT', 'data-integration', 'c4', 'beta'),
+    intro: 'ETL and ELT use the same three steps in a different order, and that order decides where your data logic lives. This walkthrough, in C4 notation, runs a classic ETL pipeline and then the modern ELT pattern with raw tables and SQL models in the warehouse, and explains when each still fits.',
+  },
+  {
+    ...W('event-driven-pub-sub', 'Event-driven architecture: publish/subscribe fan-out', 'data-integration', 'c4', 'beta'),
+    intro: 'Publish/subscribe lets one event reach any number of services without the sender knowing who they are. This walkthrough, in C4 notation, follows an OrderPlaced event through a broker to several subscribers and covers the rules that come with it: buffering, duplicates, dead-letter queues and eventual consistency.',
+  },
+  {
+    ...W('change-data-capture', 'Change data capture (CDC) replication', 'data-integration', 'c4', 'beta'),
+    intro: 'Change data capture streams every insert, update and delete from a database’s transaction log to other systems within seconds. This walkthrough, in C4 notation, follows changes from an orders database through a CDC connector and an event stream into a warehouse, a search index and a cache, including deletes and restarts.',
+  },
   W('api-gateway-lifecycle', 'API gateway request lifecycle', 'data-integration', 'c4'),
   W('medallion-lakehouse', 'Medallion lakehouse: bronze → silver → gold', 'data-integration', 'c4'),
   W('llm-request-flow', 'How an LLM request flows', 'ai', 'c4'),

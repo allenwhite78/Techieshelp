@@ -69,7 +69,12 @@ export const ELEMENTS: ElementDef[] = [
   E('goal', 'Goal', 'motivation', 'motivation', 'Goal', 'Motivation_Goal', app('goal', 'square')),
   E('requirement', 'Requirement', 'motivation', 'motivation', 'Requirement', 'Motivation_Requirement', app('requirement', 'square')),
   E('principle', 'Principle', 'motivation', 'motivation', 'Principle', 'Motivation_Principle', app('principle', 'square')),
+  E('driver', 'Driver', 'motivation', 'motivation', 'Driver', 'Motivation_Driver', app('driver', 'square')),
+  E('assessment', 'Assessment', 'motivation', 'motivation', 'Assessment', 'Motivation_Assessment', app('assessment', 'square')),
+  E('outcome', 'Outcome', 'motivation', 'motivation', 'Outcome', 'Motivation_Outcome', app('outcome', 'square')),
+  E('constraint', 'Constraint', 'motivation', 'motivation', 'Constraint', 'Motivation_Constraint', app('constraint', 'square')),
   E('work-package', 'Work Package', 'implementation', 'behaviour', 'WorkPackage', 'Implementation_WorkPackage', app('workPackage', 'rounded')),
+  E('plateau', 'Plateau', 'implementation', 'composite', 'Plateau', 'Implementation_Plateau', app('plateau', 'square')),
   E('location', 'Location', 'other', 'composite', 'Location', 'Other_Location', app('location', 'square')),
   E('grouping', 'Grouping', 'other', 'composite', 'Grouping', 'Grouping', 'shape=mxgraph.archimate3.application;appType=grouping;'),
 ]

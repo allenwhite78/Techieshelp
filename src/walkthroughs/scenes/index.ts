@@ -30,10 +30,16 @@ import { backup321Restore } from './backup-3-2-1-restore'
 import { drFailoverFailback } from './dr-failover-failback'
 import { requestThroughAllLayers } from './request-through-all-layers'
 import { capabilityToApplicationMap } from './capability-to-application-map'
+import { valueStream } from './value-stream'
+import { baselineToTargetArchitecture } from './baseline-to-target-architecture'
+import { motivationChain } from './motivation-chain'
+import { etlVsElt } from './etl-vs-elt'
+import { eventDrivenPubSub } from './event-driven-pub-sub'
+import { changeDataCapture } from './change-data-capture'
 
 /** Built scenes by slug. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, requestThroughAllLayers, capabilityToApplicationMap].map((s) => [s.slug, s]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture].map((s) => [s.slug, s]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]
