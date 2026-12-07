@@ -18,10 +18,16 @@ import { bgpRoutePropagation } from './bgp-route-propagation'
 import { vpnVsZtna } from './vpn-vs-ztna'
 import { loadBalancerBackendChoice } from './load-balancer-backend-choice'
 import { cdnCacheHitMiss } from './cdn-cache-hit-miss'
+import { mailFlowSpfDkimDmarc } from './mail-flow-spf-dkim-dmarc'
+import { exchangeHybridMailRouting } from './exchange-hybrid-mail-routing'
+import { azureHubSpokePacketPath } from './azure-hub-spoke-packet-path'
+import { privateEndpointDns } from './private-endpoint-dns'
+import { autoscalingUnderLoad } from './autoscaling-under-load'
+import { kubernetesServiceRequest } from './kubernetes-service-request'
 
 /** Built scenes by slug. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss].map((s) => [s.slug, s]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest].map((s) => [s.slug, s]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]

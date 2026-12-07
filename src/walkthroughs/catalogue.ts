@@ -87,12 +87,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('cdn-cache-hit-miss', 'CDN cache hit vs miss', 'networking', 'network', 'beta'),
     intro: 'A content delivery network answers from a cache near the user whenever it can. This walkthrough follows a first request as a cache miss all the way to the origin, a second as an instant hit, then revalidation with a 304, content that must never be cached and how to deploy changes safely.',
   },
-  W('mail-flow-spf-dkim-dmarc', 'Mail flow with SPF, DKIM and DMARC checks', 'email', 'archimate'),
-  W('exchange-hybrid-mail-routing', 'Exchange hybrid mail routing', 'email', 'archimate'),
-  W('azure-hub-spoke-packet-path', 'Azure hub-and-spoke packet path', 'cloud-infrastructure'),
-  W('private-endpoint-dns', 'Private endpoint DNS resolution', 'cloud-infrastructure'),
-  W('autoscaling-under-load', 'Autoscaling under load', 'cloud-infrastructure'),
-  W('kubernetes-service-request', 'Kubernetes: pod scheduling and a Service request', 'cloud-infrastructure'),
+  {
+    ...W('mail-flow-spf-dkim-dmarc', 'Mail flow with SPF, DKIM and DMARC checks', 'email', 'archimate', 'beta'),
+    intro: 'SPF, DKIM and DMARC are three DNS records that together let a receiving mail server tell real mail from a spoof. This walkthrough follows a genuine message through each check, then a spoofed one, and shows how the domain owner’s DMARC policy decides what happens to it. It is drawn in ArchiMate notation, with the checks as Application Functions reading Data Objects published in DNS.',
+  },
+  {
+    ...W('exchange-hybrid-mail-routing', 'Exchange hybrid mail routing', 'email', 'archimate', 'beta'),
+    intro: 'During a migration to Exchange Online, some mailboxes live in the cloud and some on an Exchange server, all under one domain. This walkthrough follows inbound internet mail through Exchange Online Protection to both kinds of mailbox, then a reply from on-premises, showing the connectors, TLS certificates and target addresses that make it work. It is drawn in ArchiMate notation.',
+  },
+  {
+    ...W('azure-hub-spoke-packet-path', 'Azure hub-and-spoke packet path', 'cloud-infrastructure', 'network', 'beta'),
+    intro: 'Hub-and-spoke is the most common Azure network design, and its routing surprises people. This walkthrough follows a packet from one spoke to another through Azure Firewall in the hub, showing why peering alone isn’t enough, what the user-defined routes do, why return traffic must be symmetric, and how internet and on-premises traffic take the same path.',
+  },
+  {
+    ...W('private-endpoint-dns', 'Private endpoint DNS resolution', 'cloud-infrastructure', 'network', 'beta'),
+    intro: 'Private endpoints are easy to create and easy to break with DNS. This walkthrough shows how the same storage account name resolves to a private IP inside Azure through a privatelink zone, why an on-premises PC gets the public address instead, and how a conditional forwarder to Azure DNS Private Resolver fixes it.',
+  },
+  {
+    ...W('autoscaling-under-load', 'Autoscaling under load', 'cloud-infrastructure', 'network', 'beta'),
+    intro: 'Autoscaling adds servers when they are needed and removes them when they aren’t, but only if the rules are right. This walkthrough follows a scale set through a morning rush: the metric crossing a threshold, new servers booting and passing health checks, a cooldown, and a careful scale-in in the evening.',
+  },
+  {
+    ...W('kubernetes-service-request', 'Kubernetes: pod scheduling and a Service request', 'cloud-infrastructure', 'network', 'beta'),
+    intro: 'Two everyday Kubernetes events in one walkthrough: the scheduler placing a new pod on a node, and a request finding its way from the cluster edge through a Service to one ready pod. It shows where readiness probes, endpoints and kube-proxy fit, and why clients never need to know which pod answered.',
+  },
   W('container-build-deploy', 'Container build → registry → deploy', 'cloud-infrastructure', 'c4'),
   W('blue-green-vs-canary', 'Blue/green vs canary deployment', 'cloud-infrastructure'),
   W('backup-3-2-1-restore', 'Backup 3-2-1 and a restore', 'cloud-infrastructure'),
