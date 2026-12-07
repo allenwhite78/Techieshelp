@@ -180,5 +180,10 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'data-product-canvas': dynamic(() => import('./DataProduct')),
   'data-retention-planner': dynamic(() => import('./Retention')),
   'integration-retry-builder': dynamic(() => import('./Retry')),
+  'oncall-rota-planner': dynamic(() => import('./Rota')),
+  'kb-article-builder': dynamic(() => import('./KbArticle')),
+  'sla-ola-builder': dynamic(() => import('./SlaOla')),
+  'root-cause-worksheet': dynamic(() => import('./Rca')),
+  'service-catalogue-entry': dynamic(() => import('./Catalogue')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

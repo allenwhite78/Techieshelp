@@ -558,6 +558,11 @@ export interface App {
         | 'data-product-canvas'
         | 'data-retention-planner'
         | 'integration-retry-builder'
+        | 'oncall-rota-planner'
+        | 'kb-article-builder'
+        | 'sla-ola-builder'
+        | 'root-cause-worksheet'
+        | 'service-catalogue-entry'
         | 'placeholder'
       )
     | null;
