@@ -1272,3 +1272,16 @@ td .st-dot + input { width: calc(100% - 18px); }
 @media (prefers-reduced-motion: reduce) { .le-caret { animation: none; } }
 table.result.le-codes td, table.result.le-codes th { white-space: normal; text-align: left; vertical-align: top; }
 table.result.le-codes td:first-child { white-space: nowrap; }
+.stt-input { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin: 12px 0; }
+@media (max-width: 700px) { .stt-input { grid-template-columns: 1fr; } }
+.stt-drop { display: flex; flex-direction: column; gap: 6px; justify-content: center; align-items: center; text-align: center; border: 1.5px dashed var(--line); border-radius: 12px; padding: 22px; cursor: pointer; }
+.stt-drop:hover, .stt-drop:focus-within { border-color: var(--accent, var(--cyan)); }
+.stt-drop .muted, .stt-rec .muted { font-size: 13px; }
+.stt-rec { display: flex; flex-direction: column; gap: 8px; justify-content: center; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.stt-recording { background: color-mix(in srgb, var(--rose) 25%, transparent); }
+.stt-player { width: 100%; margin: 8px 0 12px; }
+.stt-name { font-size: 15px; overflow-wrap: anywhere; }
+.stt-segs { list-style: none; padding: 0; margin: 12px 0; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.stt-segs li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); line-height: 1.55; }
+.stt-segs li:last-child { border-bottom: 0; }
+.stt-segs mark { background: color-mix(in srgb, var(--amber) 30%, transparent); color: inherit; }

@@ -190,5 +190,6 @@ export const appComponentOptions = [
   { label: 'Semantic Search Playground', value: 'semantic-search-playground' },
   { label: 'Local PII Detector', value: 'local-pii-detector' },
   { label: 'Local Log & Error Explainer', value: 'local-log-explainer' },
+  { label: 'Local Speech-to-Text', value: 'local-speech-to-text' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]
