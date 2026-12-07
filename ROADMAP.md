@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 165 live · 0 in development · 26 planned.
+**191 tools in 14 categories.** 171 live · 0 in development · 20 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -212,12 +212,12 @@ _The rest of the new categories: decision tools, generators and planners._
 - ✅ Live **ESPHome Config Builder** (IoT & Edge)
 - ✅ Live **IoT Device Provisioning Helper** (IoT & Edge)
 - ✅ Live **OT Network Segmentation Planner** (IoT & Edge)
-- 📋 Planned **Data Lake Partitioning Planner** (Data & Integration)
-- 📋 Planned **Data Integration Pattern Advisor** (Data & Integration)
-- 📋 Planned **Data Quality Rule Builder** (Data & Integration)
-- 📋 Planned **Data Product Canvas** (Data & Integration)
-- 📋 Planned **Data Retention & Deletion Planner** (Data & Integration)
-- 📋 Planned **Integration Retry & Error Handling Builder** (Data & Integration)
+- ✅ Live **Data Lake Partitioning Planner** (Data & Integration)
+- ✅ Live **Data Integration Pattern Advisor** (Data & Integration)
+- ✅ Live **Data Quality Rule Builder** (Data & Integration)
+- ✅ Live **Data Product Canvas** (Data & Integration)
+- ✅ Live **Data Retention & Deletion Planner** (Data & Integration)
+- ✅ Live **Integration Retry & Error Handling Builder** (Data & Integration)
 - 📋 Planned **On-Call Rota Planner** (Service Management & Operations)
 - 📋 Planned **Knowledge Article Builder** (Service Management & Operations)
 - 📋 Planned **SLA & OLA Builder** (Service Management & Operations)
@@ -482,12 +482,12 @@ Schemas, data contracts, pipeline patterns and query cost tools for data enginee
 | **Data Contract Generator** <br>`/apps/data-contract-generator` | Dataset, owner, schema, freshness and quality rules, and classification give a data contract in YAML (Open Data Contract Standard style) and Markdown. | 7 | ✅ Live |  | data-engineering, governance |
 | **Schema Converter** <br>`/apps/schema-converter` | Infer a schema from sample JSON or CSV and get SQL DDL for four databases, Avro, Glue, JSON Schema, Pydantic and TypeScript types. | 7 | ✅ Live | Data & Developer Utilities | data-engineering, sql, json-yaml |
 | **Query Scan Cost Estimator** <br>`/apps/query-cost-estimator` | Data scanned × frequency gives monthly cost for Athena, BigQuery on-demand and Redshift Spectrum, and the effect of partitioning, compression and columnar formats. | 7 | ✅ Live | Cloud & FinOps | sql, cost |
-| **Data Lake Partitioning Planner** <br>`/apps/partitioning-planner` | Volume, query patterns and cardinality give partition keys, path layout, file-size targets and Iceberg or Delta notes. | 8 | 📋 Planned |  | data-engineering, storage |
-| **Data Integration Pattern Advisor** <br>`/apps/data-pattern-advisor` | Latency, volume, source type and change capture needs give the integration patterns that fit, with trade-offs and tooling examples. | 8 | 📋 Planned | Architecture & Design | data-engineering, api |
-| **Data Quality Rule Builder** <br>`/apps/data-quality-rules` | Define columns and checks and get dbt tests, a Great Expectations suite and plain SQL checks. | 8 | 📋 Planned |  | data-engineering, sql |
-| **Data Product Canvas** <br>`/apps/data-product-canvas` | Purpose, consumers, inputs, outputs, SLOs, ownership, governance and cost as a one-page canvas. | 8 | 📋 Planned | Architecture & Design | data-engineering, documentation |
-| **Data Retention & Deletion Planner** <br>`/apps/data-retention-planner` | Data categories, legal bases and retention periods give a retention schedule, deletion and anonymisation jobs, and UK GDPR notes. | 8 | 📋 Planned | Security & Compliance | compliance, governance |
-| **Integration Retry & Error Handling Builder** <br>`/apps/integration-retry-builder` | Retry policy, dead-letter handling and idempotency give a timeline plus config for Step Functions, Azure Functions, Logic Apps and code. | 8 | 📋 Planned | Data & Developer Utilities | api, automation |
+| **Data Lake Partitioning Planner** <br>`/apps/partitioning-planner` | Volume, query patterns and cardinality give partition keys, path layout, file-size targets and Iceberg or Delta notes. | 8 | ✅ Live |  | data-engineering, storage |
+| **Data Integration Pattern Advisor** <br>`/apps/data-pattern-advisor` | Latency, volume, source type and change capture needs give the integration patterns that fit, with trade-offs and tooling examples. | 8 | ✅ Live | Architecture & Design | data-engineering, api |
+| **Data Quality Rule Builder** <br>`/apps/data-quality-rules` | Write checks once, or suggest them from a sample, and get dbt tests, a Great Expectations suite, SodaCL and plain SQL, tested on your sample. | 8 | ✅ Live |  | data-engineering, sql |
+| **Data Product Canvas** <br>`/apps/data-product-canvas` | Purpose, consumers, inputs, outputs, SLOs, ownership, governance and cost as a one-page canvas. | 8 | ✅ Live | Architecture & Design | data-engineering, documentation |
+| **Data Retention & Deletion Planner** <br>`/apps/data-retention-planner` | Data categories, legal bases and retention periods give a retention schedule, deletion and anonymisation jobs, and UK GDPR notes. | 8 | ✅ Live | Security & Compliance | compliance, governance |
+| **Integration Retry & Error Handling Builder** <br>`/apps/integration-retry-builder` | Retry policy, dead-letter handling and idempotency give a timeline plus config for Step Functions, Azure Functions, Logic Apps and code. | 8 | ✅ Live | Data & Developer Utilities | api, automation |
 | **File Format Comparer** <br>`/apps/file-format-comparer` | Rows, columns and types give estimated size and scan cost for each format and compression codec. | 7 | ✅ Live |  | data-engineering, storage, cost |
 
 ### ⚑ Service Management & Operations

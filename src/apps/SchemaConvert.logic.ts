@@ -102,13 +102,14 @@ function finish(f: Field) {
   if (f.items) finish(f.items)
 }
 
-export function infer(text: string): Inferred {
+/** Parse JSON, NDJSON or CSV text into records (CSV values stay strings). */
+export function readRecords(text: string): { records: Record<string, unknown>[]; format: Inferred['format']; fromCsv: boolean; errors: string[] } {
   const t = text.trim()
   const errors: string[] = []
   let records: Record<string, unknown>[] = []
   let format: Inferred['format'] = 'json'
   let fromCsv = false
-  if (!t) return { fields: [], records: 0, format, errors }
+  if (!t) return { records, format, fromCsv, errors }
   if (t.startsWith('[') || (t.startsWith('{') && !/}\s*\n\s*{/.test(t))) {
     try {
       const j = JSON.parse(t)
@@ -131,6 +132,12 @@ export function infer(text: string): Inferred {
     records = body.filter((r) => r.some((c) => c !== '')).map((r) => Object.fromEntries(names.map((n, i) => [n, r[i] ?? ''])))
     body.forEach((r, i) => { if (r.length !== head.length && r.some((c) => c)) errors.push(`Row ${i + 2} has ${r.length} columns, the header has ${head.length}`) })
   }
+  return { records, format, fromCsv, errors }
+}
+
+export function infer(text: string): Inferred {
+  const { records, format, fromCsv, errors } = readRecords(text)
+  if (!text.trim()) return { fields: [], records: 0, format, errors }
   const fields: Field[] = []
   const seen = new Map<string, Set<string>>()
   records.forEach((rec, ri) => {

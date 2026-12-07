@@ -552,6 +552,12 @@ export interface App {
         | 'esphome-builder'
         | 'iot-provisioning-helper'
         | 'ot-segmentation-planner'
+        | 'partitioning-planner'
+        | 'data-pattern-advisor'
+        | 'data-quality-rules'
+        | 'data-product-canvas'
+        | 'data-retention-planner'
+        | 'integration-retry-builder'
         | 'placeholder'
       )
     | null;

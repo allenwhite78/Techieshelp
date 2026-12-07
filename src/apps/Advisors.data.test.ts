@@ -5,12 +5,13 @@ import * as db from './DbSelector.data'
 import * as integ from './Integration.data'
 import * as iot from './IotProtocol.data'
 import * as aim from './AiModel.data'
+import * as dpa from './DataPattern.data'
 
 const top = (m: typeof cloud, a: Record<string, string[]>) => rank(m.CANDIDATES, m.QUESTIONS, a)[0].candidate.id
 
 describe('advisor data', () => {
   it('every effect points at a real candidate', () => {
-    for (const m of [cloud, db, integ, iot, aim] as (typeof cloud)[]) {
+    for (const m of [cloud, db, integ, iot, aim, dpa] as (typeof cloud)[]) {
       const ids = new Set(m.CANDIDATES.map((c) => c.id))
       for (const q of m.QUESTIONS) for (const c of q.choices) for (const e of c.effects) expect(ids.has(e.c), `${q.id}/${c.v} → ${e.c}`).toBe(true)
     }
@@ -56,5 +57,16 @@ describe('advisor data', () => {
     expect(t({ task: ['product'], data: ['airgap'], hosting: ['onprem'], team: ['ml'] })).toBe('selfhost')
     expect(t({ task: ['product'], hosting: ['offline'] })).toBe('device')
     expect(t({ task: ['numbers'] })).toBe('classic')
+  })
+  it('data integration pattern advisor gives sensible answers', () => {
+    const t = (a: Record<string, string[]>) => top(dpa as unknown as typeof cloud, a)
+    expect(t({ direction: ['in'], source: ['db'], latency: ['minutes'], changes: ['all'], 'source-load': ['fragile'] })).toBe('cdc')
+    expect(t({ direction: ['in'], source: ['saas'], latency: ['daily'], team: ['small'] })).toBe('batch')
+    expect(t({ direction: ['in'], source: ['apps'], latency: ['seconds'], volume: ['large'], team: ['platform'] })).toBe('stream')
+    expect(t({ direction: ['in'], source: ['files'], latency: ['daily'] })).toBe('files')
+    expect(t({ direction: ['out'], latency: ['hourly'] })).toBe('reverse')
+    expect(t({ direction: ['partner'], source: ['platform'], latency: ['live'] })).toBe('share')
+    expect(t({ direction: ['app'], source: ['saas'], volume: ['small'], latency: ['seconds'] })).toBe('api')
+    expect(t({ direction: ['in'], source: ['db'], latency: ['hourly'], changes: ['new'] })).toBe('incremental')
   })
 })

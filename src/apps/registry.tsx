@@ -174,5 +174,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'esphome-builder': dynamic(() => import('./Esphome')),
   'iot-provisioning-helper': dynamic(() => import('./IotProvision')),
   'ot-segmentation-planner': dynamic(() => import('./OtSeg')),
+  'partitioning-planner': dynamic(() => import('./Partition')),
+  'data-pattern-advisor': dynamic(() => import('./DataPattern')),
+  'data-quality-rules': dynamic(() => import('./DataQuality')),
+  'data-product-canvas': dynamic(() => import('./DataProduct')),
+  'data-retention-planner': dynamic(() => import('./Retention')),
+  'integration-retry-builder': dynamic(() => import('./Retry')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
