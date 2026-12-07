@@ -148,5 +148,10 @@ export const appComponentOptions = [
   { label: 'Safe-to-Paste Redactor', value: 'ai-paste-redactor' },
   { label: 'Sensor Data Volume', value: 'iot-data-volume' },
   { label: 'IoT Protocol Selector', value: 'iot-protocol-selector' },
+  { label: 'PSTI Readiness', value: 'psti-readiness' },
+  { label: 'Data Contract Generator', value: 'data-contract-generator' },
+  { label: 'Query Cost Estimator', value: 'query-cost-estimator' },
+  { label: 'Incident Comms Builder', value: 'incident-comms-builder' },
+  { label: 'Day Rate Converter', value: 'day-rate-salary-converter' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

@@ -535,6 +535,11 @@ export interface App {
         | 'ai-paste-redactor'
         | 'iot-data-volume'
         | 'iot-protocol-selector'
+        | 'psti-readiness'
+        | 'data-contract-generator'
+        | 'query-cost-estimator'
+        | 'incident-comms-builder'
+        | 'day-rate-salary-converter'
         | 'placeholder'
       )
     | null;
