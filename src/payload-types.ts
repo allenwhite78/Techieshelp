@@ -574,6 +574,7 @@ export interface App {
         | 'contract-renewal-calendar'
         | 'web-serial-terminal'
         | 'ble-explorer'
+        | 'semantic-search-playground'
         | 'placeholder'
       )
     | null;
@@ -649,7 +650,7 @@ export interface App {
   /**
    * Shown on the tool page so people know whether data leaves their browser.
    */
-  processing?: ('browser' | 'ai') | null;
+  processing?: ('browser' | 'ai' | 'local-ai') | null;
   /**
    * Emoji or 1–2 characters shown as the app glyph.
    */

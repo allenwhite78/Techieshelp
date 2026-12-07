@@ -1,5 +1,12 @@
 /** The execution trust badge shown on every tool (APP_PRINCIPLES 1.3). Driven by the CMS "Processing" field. */
 export default function TrustBadge({ processing }: { processing?: string | null }) {
+  if (processing === 'local-ai') {
+    return (
+      <span className="trust">
+        <span aria-hidden="true">🔒</span> Runs on your device. The model downloads once; your data never leaves.
+      </span>
+    )
+  }
   if (processing === 'ai') {
     return (
       <span className="trust server">
