@@ -11,6 +11,7 @@ import * as migration_20261205_213712_release_2026_12_05 from './20261205_213712
 import * as migration_20261205_221231_wave5e_tools from './20261205_221231_wave5e_tools';
 import * as migration_20261206_090901_wave5f_tools from './20261206_090901_wave5f_tools';
 import * as migration_20261206_103019_wave5g_tools from './20261206_103019_wave5g_tools';
+import * as migration_20261206_110009_architecture_diagram from './20261206_110009_architecture_diagram';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261206_103019_wave5g_tools.up,
     down: migration_20261206_103019_wave5g_tools.down,
-    name: '20261206_103019_wave5g_tools'
+    name: '20261206_103019_wave5g_tools',
+  },
+  {
+    up: migration_20261206_110009_architecture_diagram.up,
+    down: migration_20261206_110009_architecture_diagram.down,
+    name: '20261206_110009_architecture_diagram'
   },
 ];

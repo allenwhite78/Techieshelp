@@ -132,5 +132,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'sql-formatter': dynamic(() => import('./SqlFormat')),
   'wifi-planner': dynamic(() => import('./WifiPlanner')),
   'mail-flow-troubleshooter': dynamic(() => import('./MailFlow')),
+  'architecture-diagram-generator': dynamic(() => import('./ArchitectureDiagram')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
