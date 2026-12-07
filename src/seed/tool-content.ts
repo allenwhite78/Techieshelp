@@ -3428,4 +3428,104 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is it safe to retry a POST?', answer: 'Only if the server de-duplicates it. Send an idempotency key that stays the same across attempts, because a timeout doesn’t tell you whether the first call succeeded.' },
     ],
   },
+  'oncall-rota-planner': {
+    component: 'oncall-rota-planner',
+    features: [
+      { title: 'Fair by design', description: 'Assigns primary and secondary cover by weighted load, counting weekends as 1.5 days and bank holidays as 2, and avoids back-to-back weeks.' },
+      { title: 'Works around leave', description: 'Enter dates or ranges people are away and the rota routes around them, flagging any slot nobody can cover.' },
+      { title: 'Fairness and cost', description: 'Shifts, weekend days, bank holidays and on-call allowance per person, so imbalance is visible before it causes resentment.' },
+      { title: 'Calendar export', description: 'An ICS file with each person’s on-call shifts from handover to handover, plus Markdown and CSV versions.' },
+    ],
+    howTo: [
+      { step: 'Set the pattern', detail: 'First day, weeks to plan, rotation length and handover time.' },
+      { step: 'Add the team', detail: 'Names and any leave as dates or ranges.' },
+      { step: 'Check fairness', detail: 'Look for uncovered slots, back-to-back shifts and uneven load.' },
+      { step: 'Export', detail: 'Import the ICS into Outlook or Google Calendar and share the Markdown with the team.' },
+    ],
+    faqs: [
+      { question: 'How many people do I need for an on-call rota?', answer: 'Enough that each person is on call no more than about one week in four or five. Google’s SRE guidance suggests at least eight people for a single-site 24×7 primary and secondary rota.' },
+      { question: 'Why have a secondary?', answer: 'The secondary backs up the primary when they’re busy, unreachable or need a second pair of hands. Making last week’s primary this week’s secondary keeps context.' },
+      { question: 'Are names stored anywhere?', answer: 'No. Everything runs in your browser and the rota is kept only on this device.' },
+    ],
+  },
+  'kb-article-builder': {
+    component: 'kb-article-builder',
+    features: [
+      { title: 'KCS-style structure', description: 'Symptoms, exact error text, environment, cause, resolution steps, how to check it worked and a workaround, in the order people read them.' },
+      { title: 'Readability score', description: 'Flesch reading ease, sentence length and passive voice, with a target for staff-facing and IT-facing articles.' },
+      { title: 'Writing checks', description: 'Flags titles that won’t match searches, steps that don’t start with a verb, IT jargon, ticket numbers and anything that looks like a password.' },
+      { title: 'Three formats', description: 'Markdown, HTML for ServiceNow or Confluence, and a short plain-text version to paste into a ticket reply.' },
+    ],
+    howTo: [
+      { step: 'Title it with the symptom', detail: 'Use the words people type when they hit the problem.' },
+      { step: 'Describe the problem', detail: 'Symptoms, the exact error and where it applies.' },
+      { step: 'Write the fix', detail: 'One action per line, starting with a verb, then how to check it worked.' },
+      { step: 'Fix the flags and export', detail: 'Act on the checks and copy the format your knowledge base uses.' },
+    ],
+    faqs: [
+      { question: 'What makes a good knowledge article?', answer: 'A title that matches what people search for, the exact error message, short numbered steps that each do one thing, and a way to tell it worked. Most people skim, so structure matters more than prose.' },
+      { question: 'What reading ease should I aim for?', answer: '60 or more for articles staff use themselves, which is plain English. Technical articles for IT can be harder, but 40 or more keeps them quick to follow during an incident.' },
+      { question: 'What is KCS?', answer: 'Knowledge-Centered Service, a method from the Consortium for Service Innovation where articles are written while solving tickets, in a standard structure, and improved each time they’re used.' },
+    ],
+  },
+  'sla-ola-builder': {
+    component: 'sla-ola-builder',
+    features: [
+      { title: 'SLA from a form', description: 'Service hours, availability with allowed downtime, priority response and resolution targets, exclusions, credits and reporting.' },
+      { title: 'OLAs and supplier contracts', description: 'Add the service desk, resolver teams and suppliers with their own targets, and get a document for each.' },
+      { title: 'Does the chain fit?', description: 'Adds up every team’s response and resolution time per priority and shows the slack against the SLA, so you don’t promise what your teams can’t deliver.' },
+      { title: 'Consistency checks', description: 'Catches lower priorities promised faster, 24×7 targets with no 24×7 team, credits that trigger while you meet the SLA, and missing exclusions.' },
+    ],
+    howTo: [
+      { step: 'Describe the service', detail: 'Name, customer, service hours, availability and maintenance window.' },
+      { step: 'Set priority targets', detail: 'Response and resolution for P1 to P4, the percentage to hit and which clock applies.' },
+      { step: 'Add the teams behind it', detail: 'Service desk, resolver teams and suppliers with their targets.' },
+      { step: 'Check and export', detail: 'Fix the chain and consistency warnings, then copy the SLA and each OLA.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between an SLA, an OLA and a UC?', answer: 'An SLA is the promise to the customer. OLAs are agreements between internal teams that support it. Underpinning contracts (UCs) are the supplier contracts behind it. The OLAs and UCs must add up to less than the SLA.' },
+      { question: 'Should P1 resolution be measured 24×7?', answer: 'Often, yes, for critical services. But then someone has to be available 24×7, through a 24×7 desk or an on-call rota.' },
+      { question: 'What percentage of tickets should meet target?', answer: '90 to 95% is usual. Promising 100% guarantees breaches and pushes teams to game the clock.' },
+    ],
+  },
+  'root-cause-worksheet': {
+    component: 'root-cause-worksheet',
+    features: [
+      { title: '5 Whys that go deep enough', description: 'Ask why as many times as it takes, with a warning when the chain stops early or ends at “human error”.' },
+      { title: 'IT fishbone', description: 'Ishikawa categories for IT (People, Process, Technology, Change, Suppliers, Environment) drawn as a diagram, with root and unverified causes marked.' },
+      { title: 'Actions that stick', description: 'Corrective, preventive and detective actions with owners and dates, and a warning when actions are only reminders or retraining.' },
+      { title: 'Problem record', description: 'Export a blameless problem record in Markdown, the fishbone as SVG and actions as CSV.' },
+    ],
+    howTo: [
+      { step: 'State the problem', detail: 'What happened, where, when and the impact, without causes.' },
+      { step: 'Ask why', detail: 'Each answer becomes the next question, until you reach something you can change.' },
+      { step: 'Fill the fishbone', detail: 'List factors by category; mark confirmed root causes with ! and guesses with ?.' },
+      { step: 'Agree actions', detail: 'At least one preventive and one detective action, each with an owner and a date.' },
+    ],
+    faqs: [
+      { question: 'Why isn’t human error a root cause?', answer: 'Because people make mistakes in every system. The useful questions are why the system made the mistake easy, and why nothing caught it before customers did. Those have fixes.' },
+      { question: 'Do I always need five whys?', answer: 'No. Five is a rule of thumb. Stop when the answer is a cause you can change in a system or process, and the actions would stop a repeat.' },
+      { question: 'What is a fishbone diagram?', answer: 'An Ishikawa diagram groups possible causes into categories along the bones of a fish, with the problem at the head. It stops teams fixating on the first cause they find.' },
+    ],
+  },
+  'service-catalogue-entry': {
+    component: 'service-catalogue-entry',
+    features: [
+      { title: 'Written for requesters', description: 'Name, summary, what’s included and excluded, who can ask, approvals, time to fulfil, cost and support, in plain English.' },
+      { title: 'Request form designer', description: 'Questions with types, options and help text, previewed as the requester will see them.' },
+      { title: 'Form checks', description: 'Flags asking for details you already know, too many required fields, lists without options, passwords and approval chains that blow the fulfilment time.' },
+      { title: 'Portal-ready output', description: 'A catalogue page in Markdown, the form as JSON Schema, and a ServiceNow variable list to build the item.' },
+    ],
+    howTo: [
+      { step: 'Name it with a verb', detail: '“Request a new laptop”, not “Laptop provisioning”.' },
+      { step: 'Describe what they get', detail: 'Summary, inclusions, exclusions, eligibility, cost and time.' },
+      { step: 'Design the form', detail: 'Only the questions the fulfilling team needs.' },
+      { step: 'Check and export', detail: 'Fix the warnings and copy the page, schema or variable list.' },
+    ],
+    faqs: [
+      { question: 'What makes a good service catalogue entry?', answer: 'A name in the requester’s words, a one-line summary, clear eligibility, what is and isn’t included, how long it takes, what it costs, and a short form.' },
+      { question: 'How many questions should a request form have?', answer: 'As few as possible: three to six required questions covers most requests. Pull name, email, department and manager from the requester’s profile instead of asking.' },
+      { question: 'Can I use this with ServiceNow?', answer: 'Yes. The variable list maps each question to a ServiceNow variable type so you can build the catalog item quickly. The JSON Schema suits other portals and form builders.' },
+    ],
+  },
 }

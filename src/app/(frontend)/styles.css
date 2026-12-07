@@ -1113,3 +1113,35 @@ table.result.mb-table td { white-space: normal; }
 /* Retry builder */
 .rty-codes { display: flex; flex-wrap: wrap; gap: 6px 14px; }
 .rty-codes label { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+
+/* On-call rota */
+.rota-days { display: inline-flex; gap: 2px; }
+.rota-d { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--line-2); vertical-align: middle; }
+.rota-d.weekend { background: #6b8cc7; }
+.rota-d.bank { background: #d9a441; }
+
+/* SLA / OLA builder */
+.sla-team { border: 1px solid var(--line-2); border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.sla-team-head { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; align-items: center; }
+.sla-team-head input { flex: 1 1 200px; }
+.sla-team-head select { flex: 0 1 200px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+
+/* Root cause worksheet */
+.rca-whys { padding-left: 20px; margin: 0 0 8px; }
+.rca-whys li { margin-bottom: 8px; }
+.rca-whys input { width: 100%; }
+.rca-fish { margin: 12px 0; overflow-x: auto; }
+.rca-fish svg { width: 100%; min-width: 640px; height: auto; display: block; }
+
+/* Service catalogue entry */
+.cat-preview { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 16px; align-items: start; }
+.cat-card { border: 1px solid var(--line-2); border-radius: 10px; padding: 14px; }
+.cat-card p { margin: 6px 0 10px; font-size: 14px; }
+.cat-card .muted { font-size: 13px; }
+.cat-form { border: 1px solid var(--line-2); border-radius: 10px; padding: 14px; display: grid; gap: 12px; }
+.cat-field { display: grid; gap: 4px; font-size: 14px; }
+.cat-field small { color: var(--muted); }
+.cat-form .btn { justify-self: start; }
+td.nowrap { white-space: nowrap; }
+@media (max-width: 700px) { .cat-preview { grid-template-columns: 1fr; } }

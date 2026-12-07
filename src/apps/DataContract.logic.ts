@@ -165,7 +165,7 @@ export function ruleSql(s: Spec, r: Rule): { sql: string; mustBe: string; dimens
 
 const ruleLabel = (r: Rule) => r.description || ({ rowcount: `At least ${r.value || 1} new rows a day`, nulls: `${r.column} has no more than ${r.value || 0} nulls`, unique: `${r.column} is unique`, allowed: `${r.column} only holds allowed values`, range: `${r.column} is within ${r.value}`, fresh: `Newest ${r.column} is no more than ${r.value || 0} hours old`, sql: 'Custom check' } as const)[r.kind]
 
-export function yaml(s: Spec): string {
+export function yaml(s: Spec, created: string = new Date().toISOString().replace(/\.\d+Z$/, 'Z')): string {
   const L: string[] = []
   const id = s.id || toSnake(s.name || 'dataset').replace(/_/g, '-')
   L.push('apiVersion: v3.0.2', 'kind: DataContract', `id: ${q(id)}`, `name: ${q(s.name || 'Dataset')}`, `version: ${q(s.version || '1.0.0')}`, `status: ${s.status}`)
@@ -215,7 +215,7 @@ export function yaml(s: Spec): string {
   L.push(`  - username: ${q(s.ownerEmail || 'owner@example.com')}`, `    name: ${q(s.owner || 'Owner')}`, '    role: owner')
   if (s.steward) L.push(`  - name: ${q(s.steward)}`, '    role: data steward')
   if (s.support) L.push('support:', `  - channel: ${q(s.support)}`, `    url: ${q(s.ownerEmail ? `mailto:${s.ownerEmail}` : '')}`)
-  L.push(`contractCreatedTs: ${new Date().toISOString().replace(/\.\d+Z$/, 'Z')}`)
+  if (created) L.push(`contractCreatedTs: ${created}`)
   return L.join('\n')
 }
 

@@ -171,5 +171,10 @@ export const appComponentOptions = [
   { label: 'Data Product Canvas', value: 'data-product-canvas' },
   { label: 'Data Retention & Deletion Planner', value: 'data-retention-planner' },
   { label: 'Integration Retry & Error Handling Builder', value: 'integration-retry-builder' },
+  { label: 'On-call Rota Planner', value: 'oncall-rota-planner' },
+  { label: 'Knowledge Article Builder', value: 'kb-article-builder' },
+  { label: 'SLA & OLA Builder', value: 'sla-ola-builder' },
+  { label: 'Root Cause Worksheet', value: 'root-cause-worksheet' },
+  { label: 'Service Catalogue Entry', value: 'service-catalogue-entry' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

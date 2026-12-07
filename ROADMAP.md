@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 171 live · 0 in development · 20 planned.
+**191 tools in 14 categories.** 176 live · 0 in development · 15 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -218,11 +218,11 @@ _The rest of the new categories: decision tools, generators and planners._
 - ✅ Live **Data Product Canvas** (Data & Integration)
 - ✅ Live **Data Retention & Deletion Planner** (Data & Integration)
 - ✅ Live **Integration Retry & Error Handling Builder** (Data & Integration)
-- 📋 Planned **On-Call Rota Planner** (Service Management & Operations)
-- 📋 Planned **Knowledge Article Builder** (Service Management & Operations)
-- 📋 Planned **SLA & OLA Builder** (Service Management & Operations)
-- 📋 Planned **Root Cause Worksheet** (Service Management & Operations)
-- 📋 Planned **Service Catalogue Entry Builder** (Service Management & Operations)
+- ✅ Live **On-Call Rota Planner** (Service Management & Operations)
+- ✅ Live **Knowledge Article Builder** (Service Management & Operations)
+- ✅ Live **SLA & OLA Builder** (Service Management & Operations)
+- ✅ Live **Root Cause Worksheet** (Service Management & Operations)
+- ✅ Live **Service Catalogue Entry Builder** (Service Management & Operations)
 - 📋 Planned **Observability Cost Estimator** (SRE & Observability)
 - 📋 Planned **Golden Signals Dashboard Generator** (SRE & Observability)
 - 📋 Planned **Synthetic Check Planner** (SRE & Observability)
@@ -500,11 +500,11 @@ Incident, change, problem and knowledge tools that follow ITIL practice without 
 | **Major Incident Comms Builder** <br>`/apps/incident-comms-builder` | Initial, update and resolution messages for staff, customers and executives, plus a status page entry, with a consistent structure and cadence. | 7 | ✅ Live | SRE & Observability | incident-management |
 | **Change Risk Assessment** <br>`/apps/change-risk-assessment` | Questions on impact, complexity, testing, backout and timing give a risk score, change type and CAB summary. | 7 | ✅ Live |  | itsm |
 | **Blameless Postmortem Generator** <br>`/apps/postmortem-generator` | Timeline, impact, contributing factors, what went well and actions with owners give a blameless postmortem document. | 7 | ✅ Live | SRE & Observability | incident-management, documentation |
-| **On-Call Rota Planner** <br>`/apps/oncall-rota-planner` | People, rotation length, handover time and bank holidays give a rota calendar, fairness stats and an ICS file. | 8 | 📋 Planned | SRE & Observability | incident-management |
-| **Knowledge Article Builder** <br>`/apps/kb-article-builder` | Symptoms, cause, resolution, environment and keywords give a clear knowledge article with a readability check. | 8 | 📋 Planned |  | itsm, documentation |
-| **SLA & OLA Builder** <br>`/apps/sla-ola-builder` | Service hours, availability, response and resolution targets, exclusions and reporting give an SLA and supporting OLAs. | 8 | 📋 Planned |  | itsm, documentation |
-| **Root Cause Worksheet** <br>`/apps/root-cause-worksheet` | Work through 5 Whys and Ishikawa categories to get a structured problem record with actions. | 8 | 📋 Planned |  | itsm, incident-management |
-| **Service Catalogue Entry Builder** <br>`/apps/service-catalogue-entry` | Service description, eligibility, approvals, fulfilment time, cost and support model give a catalogue entry and request form fields. | 8 | 📋 Planned |  | itsm, documentation |
+| **On-Call Rota Planner** <br>`/apps/oncall-rota-planner` | People, rotation length, handover time and bank holidays give a rota calendar, fairness stats and an ICS file. | 8 | ✅ Live | SRE & Observability | incident-management |
+| **Knowledge Article Builder** <br>`/apps/kb-article-builder` | Symptoms, cause, resolution, environment and keywords give a clear knowledge article with a readability check. | 8 | ✅ Live |  | itsm, documentation |
+| **SLA & OLA Builder** <br>`/apps/sla-ola-builder` | Service hours, availability, response and resolution targets, exclusions and reporting give an SLA and supporting OLAs. | 8 | ✅ Live |  | itsm, documentation |
+| **Root Cause Worksheet** <br>`/apps/root-cause-worksheet` | Work through 5 Whys and Ishikawa categories to get a structured problem record with actions. | 8 | ✅ Live |  | itsm, incident-management |
+| **Service Catalogue Entry Builder** <br>`/apps/service-catalogue-entry` | Service description, eligibility, approvals, fulfilment time, cost and support model give a catalogue entry and request form fields. | 8 | ✅ Live |  | itsm, documentation |
 
 ### ◷ SRE & Observability
 

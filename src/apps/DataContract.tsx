@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
@@ -20,6 +20,9 @@ const RULES: { v: Rule['kind']; label: string; ph: string; col: boolean }[] = [
 export default function DataContract(_: ToolProps) {
   // Contracts describe internal systems, so they're kept in this browser only.
   const [s, setS, clear] = useLocalDraft<Spec>(TOOL, EMPTY)
+  // Set after hydration so the server and browser render the same text.
+  const [created, setCreated] = useState('')
+  useEffect(() => { setCreated(new Date().toISOString().replace(/\.\d+Z$/, 'Z')) }, [])
   const [out, setOut] = useState<Out>('yaml')
   const [imp, setImp] = useState('')
   const [impMsg, setImpMsg] = useState('')
@@ -107,7 +110,7 @@ export default function DataContract(_: ToolProps) {
       <h3>Checks</h3>
       <ul className="itb-checks">{c.map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
       <Segmented label="Output" value={out} onChange={setOut} options={[{ value: 'yaml', label: 'ODCS YAML' }, { value: 'md', label: 'Readable (Markdown)' }, { value: 'sql', label: 'SQL checks' }, { value: 'dbt', label: 'dbt schema.yml' }]} />
-      {out === 'yaml' && <OutputBox tool={TOOL} label="datacontract.odcs.yaml" value={yaml(s)} filename={`${(s.id || s.name || 'dataset').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.odcs.yaml`} mime="text/yaml" minRows={20} />}
+      {out === 'yaml' && <OutputBox tool={TOOL} label="datacontract.odcs.yaml" value={yaml(s, created)} filename={`${(s.id || s.name || 'dataset').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.odcs.yaml`} mime="text/yaml" minRows={20} />}
       {out === 'md' && <OutputBox tool={TOOL} label="Contract (Markdown)" value={markdown(s)} filename="data-contract.md" mime="text/markdown" minRows={18} wrap />}
       {out === 'sql' && <OutputBox tool={TOOL} label="Quality checks (SQL)" value={sqlChecks(s)} filename="quality-checks.sql" minRows={14} />}
       {out === 'dbt' && <OutputBox tool={TOOL} label="schema.yml (dbt)" value={dbt(s)} filename="schema.yml" mime="text/yaml" minRows={16} />}
