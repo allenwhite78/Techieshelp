@@ -572,6 +572,7 @@ export interface App {
         | 'skills-matrix'
         | 'interview-question-bank'
         | 'contract-renewal-calendar'
+        | 'web-serial-terminal'
         | 'placeholder'
       )
     | null;

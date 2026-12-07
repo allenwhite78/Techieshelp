@@ -36,9 +36,9 @@ describe('inline markdown', () => {
 describe('every article', () => {
   const dir = path.join(__dirname, 'articles')
   const files = readdirSync(dir).filter((f) => f.endsWith('.md'))
-  it('has at most one article per tool, each for a live tool', () => {
+  it('has at most one article per tool, each for a live or beta tool', () => {
     const tools = files.map((f) => (parseYaml(readFileSync(path.join(dir, f), 'utf8').split('\n---\n')[0].slice(4)) as { relatedApp: string }).relatedApp)
-    const live = TOOLS.filter((t) => t.status === 'live').map((t) => t.slug)
+    const live = TOOLS.filter((t) => t.status === 'live' || t.status === 'beta').map((t) => t.slug)
     expect(new Set(tools).size).toBe(tools.length)
     // Tools without an article yet are listed, not failed, so new tools can ship before their article.
     const missing = live.filter((s) => !tools.includes(s))

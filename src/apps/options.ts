@@ -185,5 +185,6 @@ export const appComponentOptions = [
   { label: 'Skills Matrix', value: 'skills-matrix' },
   { label: 'Interview Question Bank', value: 'interview-question-bank' },
   { label: 'Contract Renewal Calendar', value: 'contract-renewal-calendar' },
+  { label: 'Web Serial Terminal', value: 'web-serial-terminal' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]
