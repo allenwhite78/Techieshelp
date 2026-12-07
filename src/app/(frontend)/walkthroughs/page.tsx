@@ -14,7 +14,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const { category } = await searchParams
   return pageMeta({
     title: 'Animated walkthroughs: how IT really works',
-    description: 'Step-by-step animated explainers of Kerberos, DNS, OAuth, TLS and more, drawn in ArchiMate and network notation. Pause, step through and embed.',
+    description: '50 step-by-step animated explainers of Kerberos, DNS, OAuth, TLS, Kubernetes, RAG and more, drawn in ArchiMate, C4, network and sequence notation. Pause, step through, export and embed.',
     path: '/walkthroughs',
     kicker: 'Walkthroughs',
     noindex: Boolean(category),

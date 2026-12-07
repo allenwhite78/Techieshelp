@@ -345,7 +345,7 @@ export { WALKTHROUGHS } from '../walkthroughs/catalogue'
 export type ContentStatus = 'live' | 'beta' | 'in-development' | 'planned'
 /** Content types beyond tools, and the wave that builds each. */
 export const CONTENT_TYPES: { slug: string; name: string; path: string; wave: string; status: ContentStatus; summary: string }[] = [
-  { slug: 'walkthroughs', name: 'Animated walkthroughs', path: '/walkthroughs', wave: '10a', status: 'beta', summary: 'Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. Engine plus the Kerberos demo first; 49 more after review.' },
+  { slug: 'walkthroughs', name: 'Animated walkthroughs', path: '/walkthroughs', wave: '10a', status: 'beta', summary: 'Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. All 50 built across identity, networking, email, cloud, ArchiMate, data, AI, ITSM and developer topics, with MP4, GIF and PNG export.' },
   { slug: 'patch-tuesday', name: 'Patch Tuesday', path: '/patch-tuesday', wave: '10b', status: 'planned', summary: 'Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data.' },
   { slug: 'cheat-sheets', name: 'Cheat sheets', path: '/cheat-sheets', wave: '11', status: 'planned', summary: 'Dense one- or two-page references with copy buttons, print layouts and PDFs. About 36 sheets.' },
   { slug: 'templates', name: 'Templates', path: '/templates', wave: '12', status: 'planned', summary: 'Word and PowerPoint templates for IT work in one clean house style. About 36 templates.' },

@@ -42,10 +42,17 @@ import { llmRequestFlow } from './llm-request-flow'
 import { ragRetrievalAugmentedGeneration } from './rag-retrieval-augmented-generation'
 import { embeddingsVectorSearch } from './embeddings-vector-search'
 import { aiAgentToolCalls } from './ai-agent-tool-calls'
+import { incidentLifecycle } from './incident-lifecycle'
+import { changeAdvisoryBoard } from './change-advisory-board'
+import { sloErrorBudgetBurn } from './slo-error-budget-burn'
+import { alertOnCallPostmortem } from './alert-on-call-postmortem'
+import { gitBranchingStrategies } from './git-branching-strategies'
+import { cicdPipelineStages } from './cicd-pipeline-stages'
+import { whatHappensWhenYouTypeAUrl } from './what-happens-when-you-type-a-url'
 
 /** Built scenes by slug. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture, apiGatewayLifecycle, medallionLakehouse, llmRequestFlow, ragRetrievalAugmentedGeneration, embeddingsVectorSearch, aiAgentToolCalls].map((s) => [s.slug, s]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture, apiGatewayLifecycle, medallionLakehouse, llmRequestFlow, ragRetrievalAugmentedGeneration, embeddingsVectorSearch, aiAgentToolCalls, incidentLifecycle, changeAdvisoryBoard, sloErrorBudgetBurn, alertOnCallPostmortem, gitBranchingStrategies, cicdPipelineStages, whatHappensWhenYouTypeAUrl].map((s) => [s.slug, s]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]
