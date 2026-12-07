@@ -194,5 +194,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'skills-matrix': dynamic(() => import('./Skills')),
   'interview-question-bank': dynamic(() => import('./Interview')),
   'contract-renewal-calendar': dynamic(() => import('./Renewals')),
+  'web-serial-terminal': dynamic(() => import('./SerialTerm')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

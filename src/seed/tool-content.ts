@@ -3708,4 +3708,24 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is my contract data uploaded?', answer: 'No. Everything runs in your browser and is kept only on this device.' },
     ],
   },
+  'web-serial-terminal': {
+    component: 'web-serial-terminal',
+    features: [
+      { title: 'A serial console in the browser', description: 'Connect to an ESP32, Arduino, Raspberry Pi Pico or a switch console port over USB with Web Serial: no drivers or apps to install beyond the USB-serial driver.' },
+      { title: 'Every setting you need', description: 'Baud rates from 300 to 2,000,000, data bits, parity, stop bits, flow control, line endings, DTR and RTS, break and an ESP32 reset pulse.' },
+      { title: 'Text and hex', description: 'Timestamped log with ANSI colours stripped, a hex dump view, send as text with escapes or as hex bytes, and a send history.' },
+      { title: 'Knows common output', description: 'Spots the wrong baud rate, ESP32 boot messages, crashes, brownouts and watchdog resets, bootloaders and network-device consoles, and says what to do.' },
+    ],
+    howTo: [
+      { step: 'Plug in the device', detail: 'Use a data USB cable, and close any other program using the port.' },
+      { step: 'Pick the settings', detail: '115200 baud for most microcontrollers, 9600 for most network consoles.' },
+      { step: 'Connect', detail: 'Choose the port in the browser’s prompt.' },
+      { step: 'Read, send and save', detail: 'Type commands, switch to hex, and save the log when you’re done.' },
+    ],
+    faqs: [
+      { question: 'Which browsers support Web Serial?', answer: 'Chrome, Edge and Opera on Windows, macOS, Linux and ChromeOS. Firefox and Safari don’t, and nor do browsers on iPhone or iPad.' },
+      { question: 'Why is the output garbled?', answer: 'Almost always the wrong baud rate. Try 115200, then 9600. ESP8266 boot messages appear at 74880 baud before switching to your sketch’s rate.' },
+      { question: 'Is my data sent anywhere?', answer: 'No. Data travels between this page and your device only. The log stays in the page unless you save it.' },
+    ],
+  },
 }

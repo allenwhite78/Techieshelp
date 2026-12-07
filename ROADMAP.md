@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 185 live · 0 in development · 6 planned.
+**191 tools in 14 categories.** 186 live · 0 in development · 5 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -241,7 +241,7 @@ _AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial a
 - 📋 Planned **Local Speech-to-Text** (AI & Automation)
 - 📋 Planned **Semantic Search Playground** (AI & Automation)
 - 📋 Planned **Local PII Detector** (AI & Automation)
-- 📋 Planned **Web Serial Terminal** (IoT & Edge)
+- 🧪 Beta **Web Serial Terminal** (IoT & Edge)
 - 📋 Planned **Web Bluetooth BLE Explorer** (IoT & Edge)
 
 ## By category
@@ -470,7 +470,7 @@ Battery, radio and data calculators, device config builders and security checks 
 | **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Convert hex registers to and from int16, uint16, int32, float32 and float64 in every byte and word order, plus Modbus RTU CRC and frames. | 7 | ✅ Live | Data & Developer Utilities | ot, encoding |
 | **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Place assets into Purdue and IEC 62443 zones, define conduits, and get an allowed-flow matrix and firewall rule outline. | 8 | ✅ Live | Security & Compliance | ot, firewall, networking |
 | **UK PSTI & ETSI EN 303 645 Readiness** <br>`/apps/psti-readiness` | Check the three PSTI requirements and the wider ETSI EN 303 645 provisions, and get a gap list and statement of compliance outline. | 7 | ✅ Live | Security & Compliance | compliance, iot |
-| **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
+| **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | 🧪 Beta | Data & Developer Utilities | troubleshooting |
 | **Web Bluetooth BLE Explorer** <br>`/apps/ble-explorer` | Scan, connect, list services and characteristics with known names, read, write and subscribe to notifications. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
 
 ### ⛁ Data & Integration
