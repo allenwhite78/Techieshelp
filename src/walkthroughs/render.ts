@@ -63,6 +63,7 @@ export const ID = {
   packet: (u: string, key: string) => `${u}pk-${key}`,
   badge: (u: string, key: string) => `${u}bd-${key}`,
   label: (u: string, key: string) => `${u}lb-${key}`,
+  text: (u: string, id: string) => `${u}et-${id}`,
 }
 
 // ---------- Shapes ----------
@@ -102,7 +103,7 @@ export function netIcon(kind: string, x: number, y: number, ink: string, fill: s
 
 const C4_FILL: Record<string, string> = { person: '#08427B', system: '#1168BD', external: '#8A8A8A', container: '#438DD5', database: '#438DD5', component: '#85BBF0' }
 
-function nodeShape(n: Node, b: Box, th: Theme): El {
+function nodeShape(n: Node, b: Box, th: Theme, canvasH = 2000): El {
   const [ns, kind] = n.kind.split(':')
   if (ns === 'archimate') {
     if (kind === 'grouping') return groupShape(n.label, b, th)
@@ -134,7 +135,7 @@ function nodeShape(n: Node, b: Box, th: Theme): El {
   }
   // Sequence lifeline: a header box and a dashed line down the canvas.
   return g({}, [
-    { t: 'path', a: { d: `M${r1(b.x + b.w / 2)} ${r1(b.y + b.h)}V${r1(b.y + b.h + 2000)}`, stroke: th.muted, 'stroke-width': 1.2, 'stroke-dasharray': '5 5', 'clip-path': undefined } },
+    { t: 'path', a: { d: `M${r1(b.x + b.w / 2)} ${r1(b.y + b.h)}V${r1(canvasH - 16)}`, stroke: th.muted, 'stroke-width': 1.2, 'stroke-dasharray': '5 5' } },
     { t: 'rect', a: { x: r1(b.x), y: r1(b.y), width: r1(b.w), height: r1(b.h), rx: 8, fill: th.panel, stroke: th.ink, 'stroke-width': 1.2 } },
     textLines(wrap(n.label, b.w - 12, 12.5, 2, true), b.x + b.w / 2, b.y + b.h / 2 + 4, 12.5, th.text, { weight: 600 }),
   ])
@@ -218,7 +219,7 @@ export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
   const ordered = [...scene.nodes].sort((a, b) => (a.layer ?? (a.container ? 0 : 1)) - (b.layer ?? (b.container ? 0 : 1)))
   for (const n of ordered) {
     const b = boxOf(n)
-    nodesL.push(g({ id: ID.node(uid, n.id) }, [nodeShape(n, b, th)]))
+    nodesL.push(g({ id: ID.node(uid, n.id) }, [nodeShape(n, b, th, scene.canvas.h)]))
     hlL.push({ t: 'rect', a: { id: ID.hl(uid, n.id), x: r1(b.x - 6), y: r1(b.y - 6), width: r1(b.w + 12), height: r1(b.h + 12), rx: 12, fill: 'none', stroke: th.accents.cyan, 'stroke-width': 3, opacity: 0 } })
   }
 
@@ -238,6 +239,13 @@ export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
     ]))
   }
 
+  for (const e of scene.edges) {
+    if (!e.text) continue
+    const pts = edgePoints(scene, e)
+    const horiz = pts.length === 2 && Math.abs(pts[0][1] - pts[1][1]) < 1
+    const { p: [x, y] } = pointAt(pts, 0.5)
+    overlay.push({ t: 'text', a: { id: ID.text(uid, e.id), x: r1(x), y: r1(horiz ? y - 8 : y - 6), 'font-size': 12.5, 'font-weight': 600, 'text-anchor': 'middle', fill: th.text, stroke: th.paper, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round', opacity: 0 }, c: [e.text] })
+  }
   const dyn = dynamicItems(scene)
   for (const l of dyn.labels) {
     const w = textW(l.text, 11, true) + 16
@@ -311,6 +319,7 @@ export function frameOps(scene: Scene, f: Frame, th: Theme, uid = 'wt-'): Ops {
     set(ID.edge(uid, e.id), 'opacity', op(f.opacity[e.id] ?? 1))
     set(ID.maskPath(uid, e.id), 'stroke-dashoffset', r1(L * (1 - (f.draw[e.id] ?? 1))))
     set(ID.glow(uid, e.id), 'opacity', '0')
+    if (e.text) set(ID.text(uid, e.id), 'opacity', op((f.opacity[e.id] ?? 1) * Math.max(0, Math.min(1, ((f.draw[e.id] ?? 1) - 0.5) * 2))))
     if (moved.has(e.from) || moved.has(e.to)) {
       const d = pathD(pts)
       set(ID.edgePath(uid, e.id), 'd', d); set(`${ID.edgePath(uid, e.id)}-halo`, 'd', d); set(ID.maskPath(uid, e.id), 'd', d); set(ID.glow(uid, e.id), 'd', d)

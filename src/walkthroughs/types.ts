@@ -46,6 +46,8 @@ export type Edge = {
   y?: number
   /** Drawn from the start (default) or only after a `draw` or `show` action. */
   hidden?: boolean
+  /** A label that always travels with the line (sequence messages, protocol names). */
+  text?: string
 }
 
 export type Group = {

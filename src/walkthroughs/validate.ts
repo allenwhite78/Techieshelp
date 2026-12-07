@@ -39,6 +39,7 @@ export function validateScene(s: Scene): SceneIssue[] {
     add(e.id, 'edge')
     if (!edgeKindOk(e.kind)) err(`edge ${e.id}`, `unknown kind "${e.kind}"`)
     for (const end of [e.from, e.to]) if (!s.nodes.some((n) => n.id === end)) err(`edge ${e.id}`, `"${end}" is not a node`)
+    if (e.from === e.to) err(`edge ${e.id}`, 'an edge needs two different ends; use a badge for something a node does by itself')
   }
   const stepIds = new Set<string>()
   s.steps.forEach((st, i) => {
