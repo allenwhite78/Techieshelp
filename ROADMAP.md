@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 159 live · 0 in development · 32 planned.
+**191 tools in 14 categories.** 165 live · 0 in development · 26 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -206,12 +206,12 @@ _The rest of the new categories: decision tools, generators and planners._
 - ✅ Live **EU AI Act Risk Classifier** (AI & Automation)
 - ✅ Live **AI Vendor Security Questionnaire** (AI & Automation)
 - ✅ Live **Prompt Injection Test Pack** (AI & Automation)
-- 📋 Planned **RF Link Budget & Range Estimator** (IoT & Edge)
-- 📋 Planned **IoT Hub & IoT Core Cost Estimator** (IoT & Edge)
-- 📋 Planned **Home Assistant YAML Generator** (IoT & Edge)
-- 📋 Planned **ESPHome Config Builder** (IoT & Edge)
-- 📋 Planned **IoT Device Provisioning Helper** (IoT & Edge)
-- 📋 Planned **OT Network Segmentation Planner** (IoT & Edge)
+- ✅ Live **RF Link Budget & Range Estimator** (IoT & Edge)
+- ✅ Live **IoT Hub & IoT Core Cost Estimator** (IoT & Edge)
+- ✅ Live **Home Assistant YAML Generator** (IoT & Edge)
+- ✅ Live **ESPHome Config Builder** (IoT & Edge)
+- ✅ Live **IoT Device Provisioning Helper** (IoT & Edge)
+- ✅ Live **OT Network Segmentation Planner** (IoT & Edge)
 - 📋 Planned **Data Lake Partitioning Planner** (Data & Integration)
 - 📋 Planned **Data Integration Pattern Advisor** (Data & Integration)
 - 📋 Planned **Data Quality Rule Builder** (Data & Integration)
@@ -459,16 +459,16 @@ Battery, radio and data calculators, device config builders and security checks 
 |---|---|---|---|---|---|
 | **IoT Battery Life Calculator** <br>`/apps/iot-battery-calculator` | Sleep, active and transmit currents and intervals, cell capacity, self-discharge and derating give average current and months of life. | 7 | ✅ Live |  | iot |
 | **LoRaWAN Airtime & Duty-Cycle Calculator** <br>`/apps/lorawan-airtime` | Spreading factor, bandwidth, coding rate and payload give time on air, maximum messages per hour under EU868 duty cycle, and the TTN fair-use limit. | 7 | ✅ Live | Networking & DNS | lorawan |
-| **RF Link Budget & Range Estimator** <br>`/apps/rf-link-budget` | Transmit power, antenna gains, losses and sensitivity give path loss, margin and estimated range for LoRa, Wi-Fi, BLE and Zigbee. | 8 | 📋 Planned | Networking & DNS | lorawan, wifi |
+| **RF Link Budget & Range Estimator** <br>`/apps/rf-link-budget` | Transmit power, antenna gains, losses and sensitivity give path loss, margin and estimated range for LoRa, Wi-Fi, BLE and Zigbee. | 8 | ✅ Live | Networking & DNS | lorawan, wifi |
 | **Sensor Data Volume Calculator** <br>`/apps/iot-data-volume` | Devices × sample rate × payload × protocol overhead give bandwidth, monthly data and time-series storage with retention and downsampling. | 7 | ✅ Live | Data & Integration | mqtt, storage |
-| **IoT Hub & IoT Core Cost Estimator** <br>`/apps/iot-platform-cost` | Compare Azure IoT Hub tiers and AWS IoT Core connectivity, messaging and rules costs for your fleet, with editable example prices. | 8 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
+| **IoT Hub & IoT Core Cost Estimator** <br>`/apps/iot-platform-cost` | Compare Azure IoT Hub tiers and AWS IoT Core connectivity, messaging and rules costs for your fleet, with editable example prices. | 8 | ✅ Live | Cloud & FinOps | azure, aws, cost |
 | **IoT Wireless Protocol Selector** <br>`/apps/iot-protocol-selector` | Range, power, data rate, ecosystem and cost give the wireless options that fit, with reasons and trade-offs. | 7 | ✅ Live | Networking & DNS | lorawan, mqtt |
 | **MQTT Topic & ACL Designer** <br>`/apps/mqtt-topic-designer` | Design an MQTT topic hierarchy with naming checks and get a Mosquitto ACL file, an AWS IoT policy and example subscriptions. | 7 | ✅ Live |  | mqtt, iot |
-| **Home Assistant YAML Generator** <br>`/apps/home-assistant-yaml` | Build Home Assistant automations, template sensors and helpers from a form and get valid YAML. | 8 | 📋 Planned |  | home-assistant, json-yaml |
-| **ESPHome Config Builder** <br>`/apps/esphome-builder` | Board, Wi-Fi, API and OTA plus common sensors and outputs give an ESPHome YAML config, with pin checks and secrets kept as references. | 8 | 📋 Planned |  | home-assistant, json-yaml |
-| **IoT Device Provisioning Helper** <br>`/apps/iot-provisioning-helper` | OpenSSL commands for device certificates, Azure IoT Hub connection string and SAS formats, and AWS IoT thing and policy commands. | 8 | 📋 Planned | Security & Compliance | certificates, azure, aws |
+| **Home Assistant YAML Generator** <br>`/apps/home-assistant-yaml` | Build Home Assistant automations, template sensors and helpers from a form and get valid YAML. | 8 | ✅ Live |  | home-assistant, json-yaml |
+| **ESPHome Config Builder** <br>`/apps/esphome-builder` | Board, Wi-Fi, API and OTA plus common sensors and outputs give an ESPHome YAML config, with pin checks and secrets kept as references. | 8 | ✅ Live |  | home-assistant, json-yaml |
+| **IoT Device Provisioning Helper** <br>`/apps/iot-provisioning-helper` | OpenSSL commands for device certificates, Azure IoT Hub connection string and SAS formats, and AWS IoT thing and policy commands. | 8 | ✅ Live | Security & Compliance | certificates, azure, aws |
 | **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Convert hex registers to and from int16, uint16, int32, float32 and float64 in every byte and word order, plus Modbus RTU CRC and frames. | 7 | ✅ Live | Data & Developer Utilities | ot, encoding |
-| **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Place assets into Purdue and IEC 62443 zones, define conduits, and get an allowed-flow matrix and firewall rule outline. | 8 | 📋 Planned | Security & Compliance | ot, firewall, networking |
+| **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Place assets into Purdue and IEC 62443 zones, define conduits, and get an allowed-flow matrix and firewall rule outline. | 8 | ✅ Live | Security & Compliance | ot, firewall, networking |
 | **UK PSTI & ETSI EN 303 645 Readiness** <br>`/apps/psti-readiness` | Check the three PSTI requirements and the wider ETSI EN 303 645 provisions, and get a gap list and statement of compliance outline. | 7 | ✅ Live | Security & Compliance | compliance, iot |
 | **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
 | **Web Bluetooth BLE Explorer** <br>`/apps/ble-explorer` | Scan, connect, list services and characteristics with known names, read, write and subscribe to notifications. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |

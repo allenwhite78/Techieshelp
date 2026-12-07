@@ -159,5 +159,11 @@ export const appComponentOptions = [
   { label: 'EU AI Act Classifier', value: 'eu-ai-act-classifier' },
   { label: 'AI Vendor Questionnaire', value: 'ai-vendor-questionnaire' },
   { label: 'Prompt Injection Tests', value: 'prompt-injection-tests' },
+  { label: 'RF Link Budget', value: 'rf-link-budget' },
+  { label: 'IoT Platform Cost', value: 'iot-platform-cost' },
+  { label: 'Home Assistant YAML', value: 'home-assistant-yaml' },
+  { label: 'ESPHome Builder', value: 'esphome-builder' },
+  { label: 'IoT Provisioning', value: 'iot-provisioning-helper' },
+  { label: 'OT Segmentation', value: 'ot-segmentation-planner' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

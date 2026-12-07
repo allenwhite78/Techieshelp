@@ -546,6 +546,12 @@ export interface App {
         | 'eu-ai-act-classifier'
         | 'ai-vendor-questionnaire'
         | 'prompt-injection-tests'
+        | 'rf-link-budget'
+        | 'iot-platform-cost'
+        | 'home-assistant-yaml'
+        | 'esphome-builder'
+        | 'iot-provisioning-helper'
+        | 'ot-segmentation-planner'
         | 'placeholder'
       )
     | null;
