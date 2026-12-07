@@ -195,5 +195,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'interview-question-bank': dynamic(() => import('./Interview')),
   'contract-renewal-calendar': dynamic(() => import('./Renewals')),
   'web-serial-terminal': dynamic(() => import('./SerialTerm')),
+  'ble-explorer': dynamic(() => import('./BleExplorer')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

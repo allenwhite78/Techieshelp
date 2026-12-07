@@ -186,5 +186,6 @@ export const appComponentOptions = [
   { label: 'Interview Question Bank', value: 'interview-question-bank' },
   { label: 'Contract Renewal Calendar', value: 'contract-renewal-calendar' },
   { label: 'Web Serial Terminal', value: 'web-serial-terminal' },
+  { label: 'Web Bluetooth BLE Explorer', value: 'ble-explorer' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

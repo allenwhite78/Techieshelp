@@ -1232,3 +1232,17 @@ td .st-dot + input { width: calc(100% - 18px); }
 .st-inline { margin: 0; flex-wrap: nowrap; }
 .st-send .btn { flex: 0 0 auto; }
 .st-grid { align-items: start; }
+
+/* BLE explorer */
+.ble-tree { display: grid; gap: 8px; margin: 8px 0 12px; }
+.ble-svc { border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; }
+.ble-svc > summary { cursor: pointer; }
+.ble-svc .muted, .ble-head .muted { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.ble-char { border-top: 1px solid var(--line); padding: 8px 0 6px 12px; margin-top: 6px; }
+.ble-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+.ble-props { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.ble-val { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; margin: 4px 0; }
+.ble-dec strong { color: #3fa86b; }
+.ble-write { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0; }
+.ble-write input { flex: 1 1 200px; } .ble-write select { width: auto; flex: 0 0 auto; }
+.ble-log pre { max-height: 160px; overflow: auto; font-size: 12px; margin: 4px 0 0; }
