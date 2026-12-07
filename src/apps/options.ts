@@ -116,5 +116,11 @@ export const appComponentOptions = [
   { label: 'Idle Cloud Resource Finder', value: 'idle-resource-finder' },
   { label: 'Kubernetes Cost per Namespace', value: 'k8s-cost-estimator' },
   { label: 'SaaS Licence & Spend Tracker', value: 'saas-spend-tracker' },
+  { label: 'IT Security Policy Generator', value: 'security-policy-generator' },
+  { label: 'Group Policy to Intune Mapper', value: 'gpo-intune-mapper' },
+  { label: 'Teams Policy Comparer', value: 'teams-policy-comparer' },
+  { label: 'SharePoint Permission Planner', value: 'sharepoint-permission-planner' },
+  { label: 'SQL Formatter & Explainer', value: 'sql-formatter' },
+  { label: 'Wi-Fi Channel & Capacity Planner', value: 'wifi-planner' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

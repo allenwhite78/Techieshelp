@@ -125,5 +125,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'idle-resource-finder': dynamic(() => import('./IdleResources')),
   'k8s-cost-estimator': dynamic(() => import('./K8sCost')),
   'saas-spend-tracker': dynamic(() => import('./SaasSpend')),
+  'security-policy-generator': dynamic(() => import('./SecurityPolicy')),
+  'gpo-intune-mapper': dynamic(() => import('./GpoIntune')),
+  'teams-policy-comparer': dynamic(() => import('./TeamsPolicy')),
+  'sharepoint-permission-planner': dynamic(() => import('./SpPermissions')),
+  'sql-formatter': dynamic(() => import('./SqlFormat')),
+  'wifi-planner': dynamic(() => import('./WifiPlanner')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
