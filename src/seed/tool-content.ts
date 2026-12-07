@@ -2437,4 +2437,24 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Can I use 6 GHz Wi-Fi in the UK?', answer: 'Yes. Ofcom allows the lower 6 GHz band (5925–6425 MHz) for indoor low-power Wi-Fi, which gives six 80 MHz channels. It needs Wi-Fi 6E or Wi-Fi 7 access points and clients, and WPA3.' },
     ],
   },
+  'mail-flow-troubleshooter': {
+    component: 'mail-flow-troubleshooter',
+    features: [
+      { title: 'Bounce decoder', description: 'Paste a non-delivery report and get the status code explained: what failed, how to fix it and who needs to act. Covers RFC 3463 and 7372 codes plus specific Exchange Online and Gmail codes such as 5.7.509, 5.1.10, 5.7.57 and 5.7.26.' },
+      { title: 'Full domain check', description: 'MX, SPF, DKIM, DMARC, MTA-STS, TLS-RPT and BIMI in one go, with every SPF include expanded so lookups and void lookups are counted the way receivers count them.' },
+      { title: 'Knows your mail provider', description: 'Detects Microsoft 365, Google Workspace and common gateways from the MX records, then checks for their SPF include and DKIM selectors.' },
+      { title: 'Private by design', description: 'Bounces never leave the page. The DNS check is opt-in, runs in your browser over DNS-over-HTTPS to Cloudflare or Google, and sends nothing to Techies Help.' },
+    ],
+    howTo: [
+      { step: 'Pick what’s happening', detail: 'Bounces, junk folder, missing mail, delays or spoofing each get their own checklist.' },
+      { step: 'Paste the bounce message', detail: 'The decoder finds the status code and explains it.' },
+      { step: 'Check the sender’s or recipient’s domain', detail: 'Choose a resolver and run the check. Problems come first, with the record to publish.' },
+      { step: 'Export the report', detail: 'Copy the Markdown report or the suggested DNS records for your change request.' },
+    ],
+    faqs: [
+      { question: 'What does 550 5.7.509 mean?', answer: 'Exchange Online rejected the message because it failed DMARC for the sender’s domain, and that domain’s policy is p=reject. The sender’s admin needs to make SPF or DKIM pass and align with the From domain for whichever service sent it.' },
+      { question: 'Why does SPF fail when my server is listed?', answer: 'Usually because the record needs more than 10 DNS lookups once every nested include is counted, there are two SPF records, or an include points at a name with no SPF record. Any of these is a permanent error, so SPF fails for every message.' },
+      { question: 'Is my domain sent anywhere?', answer: 'Only if you run the domain check. Your browser then asks Cloudflare or Google public DNS (your choice) for the domain’s records over HTTPS. Bounce messages you paste are never sent anywhere.' },
+    ],
+  },
 }

@@ -509,6 +509,7 @@ export interface App {
         | 'sharepoint-permission-planner'
         | 'sql-formatter'
         | 'wifi-planner'
+        | 'mail-flow-troubleshooter'
         | 'placeholder'
       )
     | null;

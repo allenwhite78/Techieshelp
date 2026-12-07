@@ -131,5 +131,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'sharepoint-permission-planner': dynamic(() => import('./SpPermissions')),
   'sql-formatter': dynamic(() => import('./SqlFormat')),
   'wifi-planner': dynamic(() => import('./WifiPlanner')),
+  'mail-flow-troubleshooter': dynamic(() => import('./MailFlow')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

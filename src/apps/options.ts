@@ -122,5 +122,6 @@ export const appComponentOptions = [
   { label: 'SharePoint Permission Planner', value: 'sharepoint-permission-planner' },
   { label: 'SQL Formatter & Explainer', value: 'sql-formatter' },
   { label: 'Wi-Fi Channel & Capacity Planner', value: 'wifi-planner' },
+  { label: 'Email Delivery Troubleshooter', value: 'mail-flow-troubleshooter' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]
