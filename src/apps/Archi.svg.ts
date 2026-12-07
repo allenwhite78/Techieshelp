@@ -95,6 +95,11 @@ export function icon(el: string, x: number, y: number, fill: string, s = 1): str
     case 'goal': return g(`<circle cx="8" cy="8" r="6.5" ${st}/><circle cx="8" cy="8" r="4" ${st}/><circle cx="8" cy="8" r="1.5" fill="${INK}"/>`)
     case 'requirement': return g(`<path d="M4 4H15L12 12H1Z" ${st}/>`)
     case 'principle': return g(`<rect x="2" y="1.5" width="12" height="13" ${st}/><path d="M8 4v6" stroke="${INK}" stroke-width="2"/><circle cx="8" cy="12.3" r="1" fill="${INK}"/>`)
+    case 'driver': return g(`<circle cx="8" cy="8" r="4.5" ${st}/><circle cx="8" cy="8" r="1.4" fill="${INK}"/><path d="M8 1V15M1 8H15M3 3L13 13M13 3L3 13" ${ln}/>`)
+    case 'assessment': return g(`<circle cx="6.5" cy="6.5" r="4.5" ${st}/><path d="M9.8 9.8L15 15" ${ln}/>`)
+    case 'outcome': return g(`<circle cx="7" cy="9" r="5.5" ${st}/><circle cx="7" cy="9" r="3" ${st}/><circle cx="7" cy="9" r="1" fill="${INK}"/><path d="M7 9L14.5 1.5M11.5 1.5H14.5V4.5" ${ln}/>`)
+    case 'constraint': return g(`<path d="M4 4H15L12 12H1Z" ${st}/><path d="M6.5 4L3.5 12" ${ln}/>`)
+    case 'plateau': return g(`<path d="M5 3.5H15M3 8H13M1 12.5H11" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`)
     case 'work-package': return g(`<path d="M13 8A5 5 0 1 1 8 3" ${ln}/><path d="M7 1L9.5 3L7 5" ${ln}/>`)
     case 'location': return g(`<path d="M8 15C3.5 9.5 3 8 3 6A5 5 0 0 1 13 6C13 8 12.5 9.5 8 15Z" ${st}/><circle cx="8" cy="6" r="1.6" fill="${INK}"/>`)
     case 'grouping': return ''
