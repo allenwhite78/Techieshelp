@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 136 live · 0 in development · 55 planned.
+**191 tools in 14 categories.** 142 live · 0 in development · 49 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -170,16 +170,16 @@ _Six new categories (AI, IoT, data, service management, SRE and leadership), eac
 - ✅ Live **RAG Sizing & Cost Planner** (AI & Automation)
 - 📋 Planned **Token Counter & Context Visualiser** (AI & Automation)
 - 📋 Planned **AI ROI Calculator** (AI & Automation)
-- 📋 Planned **Agent Instructions Builder** (AI & Automation)
-- 📋 Planned **MCP Server Config Builder** (AI & Automation)
+- ✅ Live **Agent Instructions Builder** (AI & Automation)
+- ✅ Live **MCP Server Config Builder** (AI & Automation)
 - 📋 Planned **AI Acceptable Use Policy Generator** (AI & Automation)
 - 📋 Planned **Safe-to-Paste Redactor** (AI & Automation)
 - ✅ Live **IoT Battery Life Calculator** (IoT & Edge)
 - ✅ Live **LoRaWAN Airtime & Duty-Cycle Calculator** (IoT & Edge)
 - 📋 Planned **Sensor Data Volume Calculator** (IoT & Edge)
 - 📋 Planned **IoT Wireless Protocol Selector** (IoT & Edge)
-- 📋 Planned **MQTT Topic & ACL Designer** (IoT & Edge)
-- 📋 Planned **Modbus Register Decoder** (IoT & Edge)
+- ✅ Live **MQTT Topic & ACL Designer** (IoT & Edge)
+- ✅ Live **Modbus Register Decoder** (IoT & Edge)
 - 📋 Planned **UK PSTI & ETSI EN 303 645 Readiness** (IoT & Edge)
 - 📋 Planned **Data Contract Generator** (Data & Integration)
 - ✅ Live **Schema Converter** (Data & Integration)
@@ -188,10 +188,10 @@ _Six new categories (AI, IoT, data, service management, SRE and leadership), eac
 - ✅ Live **Incident Priority Matrix** (Service Management & Operations)
 - 📋 Planned **Major Incident Comms Builder** (Service Management & Operations)
 - ✅ Live **Change Risk Assessment** (Service Management & Operations)
-- 📋 Planned **Blameless Postmortem Generator** (Service Management & Operations)
+- ✅ Live **Blameless Postmortem Generator** (Service Management & Operations)
 - ✅ Live **SLO & Error Budget Calculator** (SRE & Observability)
 - ✅ Live **Log Query Translator** (SRE & Observability)
-- 📋 Planned **Alert Rule Builder** (SRE & Observability)
+- ✅ Live **Alert Rule Builder** (SRE & Observability)
 - ✅ Live **IT Budget Planner** (IT Leadership & Careers)
 - ✅ Live **Business Case Builder** (IT Leadership & Careers)
 - 📋 Planned **Contractor Day Rate ↔ Salary Converter** (IT Leadership & Careers)
@@ -437,8 +437,8 @@ Plan, build and govern AI safely: sizing, costs, prompts, agent configs and poli
 | **Token Counter & Context Visualiser** <br>`/apps/token-counter` | Paste a prompt and documents to see an approximate token count per model family and how much of each context window it fills. | 7 | 📋 Planned | Data & Developer Utilities | llm, prompts |
 | **AI Model Selector** <br>`/apps/ai-model-selector` | Task type, data sensitivity, latency, budget and hosting preference give suitable model classes and deployment options, with trade-offs. | 8 | 📋 Planned | Architecture & Design | llm, ai-governance |
 | **AI ROI Calculator** <br>`/apps/ai-roi-calculator` | Users × adoption × hours saved × loaded cost against licence and enablement costs, with payback period and sensitivity. | 7 | 📋 Planned | IT Leadership & Careers | ai, cost, budgeting |
-| **Agent Instructions Builder** <br>`/apps/agent-instructions-builder` | A form that writes CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules: stack, commands, conventions, rules, and test and review steps. | 7 | 📋 Planned | Data & Developer Utilities | llm, prompts, documentation |
-| **MCP Server Config Builder** <br>`/apps/mcp-config-builder` | Pick MCP servers and get the JSON for each client, with notes on what each server can access and how to keep secrets in environment variables. | 7 | 📋 Planned | Data & Developer Utilities | llm, json-yaml |
+| **Agent Instructions Builder** <br>`/apps/agent-instructions-builder` | A form that writes CLAUDE.md, AGENTS.md, Copilot instructions and Cursor rules: stack, commands, conventions, rules, and test and review steps. | 7 | ✅ Live | Data & Developer Utilities | llm, prompts, documentation |
+| **MCP Server Config Builder** <br>`/apps/mcp-config-builder` | Pick MCP servers and get the JSON for each client, with notes on what each server can access and how to keep secrets in environment variables. | 7 | ✅ Live | Data & Developer Utilities | llm, json-yaml |
 | **IT Prompt Library** <br>`/apps/it-prompt-library` | Searchable prompt templates for incident summaries, change requests, KB articles, log triage, RCAs and user comms, with fill-in fields. | 8 | 📋 Planned | Service Management & Operations | prompts, llm |
 | **Tool Definition & JSON Schema Builder** <br>`/apps/tool-schema-builder` | Design tool parameters visually and get JSON Schema plus tool definitions in OpenAI, Anthropic and Gemini formats, with validation of a sample call. | 8 | 📋 Planned | Data & Developer Utilities | llm, json-yaml, api |
 | **AI Acceptable Use Policy Generator** <br>`/apps/ai-acceptable-use-policy` | Approved tools, data rules, human review, disclosure and IP rules give an editable AI acceptable use policy aligned to ISO 42001 themes. | 7 | 📋 Planned | Security & Compliance | ai-governance, governance, compliance |
@@ -463,11 +463,11 @@ Battery, radio and data calculators, device config builders and security checks 
 | **Sensor Data Volume Calculator** <br>`/apps/iot-data-volume` | Devices × sample rate × payload × protocol overhead give bandwidth, monthly data and time-series storage with retention and downsampling. | 7 | 📋 Planned | Data & Integration | mqtt, storage |
 | **IoT Hub & IoT Core Cost Estimator** <br>`/apps/iot-platform-cost` | Compare Azure IoT Hub tiers and AWS IoT Core connectivity, messaging and rules costs for your fleet, with editable example prices. | 8 | 📋 Planned | Cloud & FinOps | azure, aws, cost |
 | **IoT Wireless Protocol Selector** <br>`/apps/iot-protocol-selector` | Range, power, data rate, ecosystem and cost give the wireless options that fit, with reasons and trade-offs. | 7 | 📋 Planned | Networking & DNS | lorawan, mqtt |
-| **MQTT Topic & ACL Designer** <br>`/apps/mqtt-topic-designer` | Design an MQTT topic hierarchy with naming checks and get a Mosquitto ACL file, an AWS IoT policy and example subscriptions. | 7 | 📋 Planned |  | mqtt, iot |
+| **MQTT Topic & ACL Designer** <br>`/apps/mqtt-topic-designer` | Design an MQTT topic hierarchy with naming checks and get a Mosquitto ACL file, an AWS IoT policy and example subscriptions. | 7 | ✅ Live |  | mqtt, iot |
 | **Home Assistant YAML Generator** <br>`/apps/home-assistant-yaml` | Build Home Assistant automations, template sensors and helpers from a form and get valid YAML. | 8 | 📋 Planned |  | home-assistant, json-yaml |
 | **ESPHome Config Builder** <br>`/apps/esphome-builder` | Board, Wi-Fi, API and OTA plus common sensors and outputs give an ESPHome YAML config, with pin checks and secrets kept as references. | 8 | 📋 Planned |  | home-assistant, json-yaml |
 | **IoT Device Provisioning Helper** <br>`/apps/iot-provisioning-helper` | OpenSSL commands for device certificates, Azure IoT Hub connection string and SAS formats, and AWS IoT thing and policy commands. | 8 | 📋 Planned | Security & Compliance | certificates, azure, aws |
-| **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Convert hex registers to and from int16, uint16, int32, float32 and float64 in every byte and word order, plus Modbus RTU CRC and frames. | 7 | 📋 Planned | Data & Developer Utilities | ot, encoding |
+| **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Convert hex registers to and from int16, uint16, int32, float32 and float64 in every byte and word order, plus Modbus RTU CRC and frames. | 7 | ✅ Live | Data & Developer Utilities | ot, encoding |
 | **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Place assets into Purdue and IEC 62443 zones, define conduits, and get an allowed-flow matrix and firewall rule outline. | 8 | 📋 Planned | Security & Compliance | ot, firewall, networking |
 | **UK PSTI & ETSI EN 303 645 Readiness** <br>`/apps/psti-readiness` | Check the three PSTI requirements and the wider ETSI EN 303 645 provisions, and get a gap list and statement of compliance outline. | 7 | 📋 Planned | Security & Compliance | compliance, iot |
 | **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | 📋 Planned | Data & Developer Utilities | troubleshooting |
@@ -499,7 +499,7 @@ Incident, change, problem and knowledge tools that follow ITIL practice without 
 | **Incident Priority Matrix** <br>`/apps/incident-priority-matrix` | Configure impact and urgency levels and targets to get a P1–P5 priority grid with response and resolution times, then classify incidents. | 7 | ✅ Live |  | itsm, incident-management |
 | **Major Incident Comms Builder** <br>`/apps/incident-comms-builder` | Initial, update and resolution messages for staff, customers and executives, plus a status page entry, with a consistent structure and cadence. | 7 | 📋 Planned | SRE & Observability | incident-management |
 | **Change Risk Assessment** <br>`/apps/change-risk-assessment` | Questions on impact, complexity, testing, backout and timing give a risk score, change type and CAB summary. | 7 | ✅ Live |  | itsm |
-| **Blameless Postmortem Generator** <br>`/apps/postmortem-generator` | Timeline, impact, contributing factors, what went well and actions with owners give a blameless postmortem document. | 7 | 📋 Planned | SRE & Observability | incident-management, documentation |
+| **Blameless Postmortem Generator** <br>`/apps/postmortem-generator` | Timeline, impact, contributing factors, what went well and actions with owners give a blameless postmortem document. | 7 | ✅ Live | SRE & Observability | incident-management, documentation |
 | **On-Call Rota Planner** <br>`/apps/oncall-rota-planner` | People, rotation length, handover time and bank holidays give a rota calendar, fairness stats and an ICS file. | 8 | 📋 Planned | SRE & Observability | incident-management |
 | **Knowledge Article Builder** <br>`/apps/kb-article-builder` | Symptoms, cause, resolution, environment and keywords give a clear knowledge article with a readability check. | 8 | 📋 Planned |  | itsm, documentation |
 | **SLA & OLA Builder** <br>`/apps/sla-ola-builder` | Service hours, availability, response and resolution targets, exclusions and reporting give an SLA and supporting OLAs. | 8 | 📋 Planned |  | itsm, documentation |
@@ -514,7 +514,7 @@ SLOs, error budgets, alert rules, log queries and monitoring costs.
 |---|---|---|---|---|---|
 | **SLO & Error Budget Calculator** <br>`/apps/slo-error-budget` | An SLO target and window give the error budget in time and requests, what is left, and multi-window multi-burn-rate alert thresholds. | 7 | ✅ Live |  | slo, observability |
 | **Log Query Translator** <br>`/apps/log-query-translator` | Build a query once and get KQL, Splunk SPL, LogQL, CloudWatch Logs Insights and Elastic ES|QL. | 7 | ✅ Live | Security & Compliance | observability, troubleshooting |
-| **Alert Rule Builder** <br>`/apps/alert-rule-builder` | Metric, threshold, window, severity and routing give Prometheus rules, CloudWatch alarms and Azure Monitor alerts with runbook links. | 7 | 📋 Planned |  | observability, slo |
+| **Alert Rule Builder** <br>`/apps/alert-rule-builder` | Metric, threshold, window, severity and routing give Prometheus rules, CloudWatch alarms and Azure Monitor alerts with runbook links. | 7 | ✅ Live |  | observability, slo |
 | **Observability Cost Estimator** <br>`/apps/observability-cost` | Hosts, log volume, metric series, traces and retention give monthly cost across common platforms, with reduction tips. | 8 | 📋 Planned | Cloud & FinOps | observability, cost |
 | **Golden Signals Dashboard Generator** <br>`/apps/golden-signals-dashboard` | Service, metrics source and labels give a Grafana dashboard with the four golden signals. | 8 | 📋 Planned |  | observability |
 | **Synthetic Check Planner** <br>`/apps/synthetic-check-planner` | Endpoints, locations and frequency give a check plan, monthly run counts and cost, and example configs. | 8 | 📋 Planned |  | observability |

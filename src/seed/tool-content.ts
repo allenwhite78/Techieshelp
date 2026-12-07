@@ -2717,4 +2717,124 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'How much should we spend on IT?', answer: 'Surveys often put non-tech organisations at 2–6% of revenue, but sector, size and how digital the business is change it a lot. Compare cost per user and the run/change balance year on year rather than chasing a benchmark.' },
     ],
   },
+  'modbus-decoder': {
+    component: 'modbus-decoder',
+    features: [
+      { title: 'Every byte and word order', description: 'Decode registers as int16, uint16, int32, uint32, float32, int64 and float64 in ABCD, CDAB, BADC and DCBA order side by side, so the right one is obvious.' },
+      { title: 'Value to registers', description: 'Encode a number into the registers a device expects, for writing setpoints or building test data.' },
+      { title: 'Frames with CRC', description: 'Build Modbus RTU frames with CRC-16 and Modbus TCP frames with the MBAP header for reads and writes.' },
+      { title: 'Decode captures', description: 'Paste a frame from a sniffer or log to see the slave ID, function, addresses, values, CRC check and exception meaning.' },
+    ],
+    howTo: [
+      { step: 'Paste the registers', detail: 'Hex words, bytes or decimal values, as your tool or log shows them.' },
+      { step: 'Find the row that makes sense', detail: 'That byte order is the device’s; use it for every value.' },
+      { step: 'Build a request', detail: 'Choose the function, address and quantity; 40001-style references are converted.' },
+      { step: 'Decode a reply or exception', detail: 'Paste the bytes to check the CRC and read the values.' },
+    ],
+    faqs: [
+      { question: 'Why does my Modbus float read as a nonsense number?', answer: 'The device uses a different word or byte order. Modbus defines 16-bit registers as big-endian but leaves 32-bit values to each manufacturer, so try CDAB (word swap) first: it’s the most common alternative.' },
+      { question: 'Is register 40001 address 0 or 1?', answer: 'On the wire it’s address 0. The 40001 style is a one-based reference that also encodes the table (4xxxx = holding registers), so subtract 40001 to get the address to send with function 3.' },
+      { question: 'What does exception code 2 mean?', answer: 'Illegal data address: the register doesn’t exist on the device. It’s usually an off-by-one between one-based documentation and zero-based addresses, or reading past the end of a block.' },
+    ],
+  },
+  'mqtt-topic-designer': {
+    component: 'mqtt-topic-designer',
+    features: [
+      { title: 'Design the topic tree', description: 'Topics with placeholders, QoS, retain, and which roles publish and subscribe to each.' },
+      { title: 'Naming checks', description: 'Catches leading slashes, empty levels, wildcards in topics, mixed case, reserved $ topics, depth and AWS limits.' },
+      { title: 'Least-privilege ACLs', description: 'Mosquitto ACL with %c patterns and an AWS IoT Core policy scoped to each thing, so a device can only use its own topics.' },
+      { title: 'Test routing', description: 'Enter a concrete topic to see which roles receive it, plus mosquitto_sub and mosquitto_pub examples.' },
+    ],
+    howTo: [
+      { step: 'Name the roles', detail: 'For example device, backend and dashboard; choose which one is per-client.' },
+      { step: 'Add topics', detail: 'Use placeholders such as {site} and {device}, and tick who publishes and subscribes.' },
+      { step: 'Fix anything flagged', detail: 'Especially topics a device can publish to without its own ID in the path.' },
+      { step: 'Copy the ACL or policy', detail: 'Mosquitto ACL file or AWS IoT policy JSON.' },
+    ],
+    faqs: [
+      { question: 'Should MQTT topics start with a slash?', answer: 'No. A leading slash creates an empty first level, so “/sensors/x” and “sensors/x” are different topics. Start with your organisation or application name.' },
+      { question: 'How do I stop one device publishing as another?', answer: 'Put the device ID in the topic and use the broker’s ACL to tie it to the client identity: %c (client ID) in Mosquitto patterns, or ${iot:Connection.Thing.ThingName} in AWS IoT policies.' },
+      { question: 'What is the difference between + and #?', answer: '+ matches exactly one level (site/+/telemetry), # matches any number of remaining levels and must be last (site/#). Both are only for subscriptions, never for publishing.' },
+    ],
+  },
+  'agent-instructions-builder': {
+    component: 'agent-instructions-builder',
+    features: [
+      { title: 'One form, four files', description: 'CLAUDE.md, AGENTS.md, GitHub Copilot instructions and a Cursor rule from the same answers.' },
+      { title: 'What agents actually need', description: 'Exact commands, project structure, conventions, always and never rules, testing, security, Git and a finish checklist.' },
+      { title: 'Templates', description: 'Start from Next.js and TypeScript, Python and FastAPI, or Terraform and edit.' },
+      { title: 'Quality checks', description: 'Warns about pasted secrets, missing test commands, vague rules and files too long to be useful.' },
+    ],
+    howTo: [
+      { step: 'Start from a template or a blank form', detail: 'Describe the project and stack.' },
+      { step: 'Add the commands', detail: 'Install, run, build, test, lint, type check and format.' },
+      { step: 'Write the rules that matter', detail: 'The mistakes agents make in your codebase, as specific instructions.' },
+      { step: 'Copy the file for your tool', detail: 'Commit it to the repository and review changes like code.' },
+    ],
+    faqs: [
+      { question: 'What is CLAUDE.md?', answer: 'A Markdown file Claude Code reads at the start of every session in a repository. It tells the agent how to build, test and work in the codebase. Nested CLAUDE.md files apply to their folders.' },
+      { question: 'What is AGENTS.md?', answer: 'An open format for the same purpose, read by several coding agents including OpenAI Codex, Jules, Cursor and Aider. Many teams keep one file and link or copy it for each tool.' },
+      { question: 'How long should agent instructions be?', answer: 'Short. They’re loaded into every session, so every line costs context. Keep the essentials (commands, structure, key rules) in the file and link to longer docs.' },
+    ],
+  },
+  'mcp-config-builder': {
+    component: 'mcp-config-builder',
+    features: [
+      { title: 'Four clients', description: 'Configuration for Claude Desktop, Claude Code (.mcp.json and claude mcp add commands), VS Code and Cursor.' },
+      { title: 'Common servers', description: 'Filesystem, GitHub, Git, PostgreSQL, Fetch, Playwright, Memory and Time, plus your own local or remote servers.' },
+      { title: 'Secrets kept out', description: 'Tokens and connection strings become environment variable or input references in each client’s own syntax.' },
+      { title: 'Know what you’re granting', description: 'What each server can reach, its risk level, and warnings about risky combinations that enable prompt injection.' },
+    ],
+    howTo: [
+      { step: 'Add the servers you want', detail: 'Name them and fill in folders or repository paths.' },
+      { step: 'Read the access notes', detail: 'Narrow folders and token scopes before you start.' },
+      { step: 'Choose your client', detail: 'Claude Desktop, Claude Code, VS Code or Cursor.' },
+      { step: 'Copy the config and set the secrets', detail: 'Put tokens in environment variables or inputs, not in the file.' },
+    ],
+    faqs: [
+      { question: 'What is an MCP server?', answer: 'A program that gives an AI assistant tools through the Model Context Protocol: reading files, querying a database, calling an API. The assistant decides when to call them, with your permission.' },
+      { question: 'Are MCP servers safe?', answer: 'They run with your permissions or credentials, so only install ones you trust, limit what each can reach, and approve calls individually. Servers that read web pages or issues can bring in instructions planted by someone else.' },
+      { question: 'Where does the config file go?', answer: 'Claude Code reads .mcp.json in the project root, VS Code reads .vscode/mcp.json, Cursor reads .cursor/mcp.json, and Claude Desktop uses claude_desktop_config.json in its settings folder.' },
+    ],
+  },
+  'postmortem-generator': {
+    component: 'postmortem-generator',
+    features: [
+      { title: 'Timeline with the key times', description: 'Mark when impact started, was detected, mitigated and resolved, and get time to detect, mitigate and resolve.' },
+      { title: 'Contributing factors, not blame', description: 'Trigger and contributing factors by type, with a check for blaming language such as “human error”.' },
+      { title: 'Actions that get done', description: 'Prevent, detect, mitigate and process actions with owners, priorities, due dates and tickets, checked for gaps.' },
+      { title: 'Ready to share', description: 'A complete postmortem in Markdown, including what went well and where you got lucky.' },
+    ],
+    howTo: [
+      { step: 'Write the summary and impact', detail: 'With numbers where you have them.' },
+      { step: 'Build the timeline', detail: 'Mark the start, detection, mitigation and resolution events.' },
+      { step: 'List the trigger and contributing factors', detail: 'Ask how the system allowed it, not who caused it.' },
+      { step: 'Agree actions and export', detail: 'Every action needs an owner and a due date.' },
+    ],
+    faqs: [
+      { question: 'What is a blameless postmortem?', answer: 'A review that assumes people acted reasonably with the information they had, and looks for the conditions in systems and processes that allowed the incident. People share more when they aren’t afraid of blame, so you learn more.' },
+      { question: 'When should we write a postmortem?', answer: 'For every major incident, any incident that breached an SLA or SLO, data loss, security incidents, and near misses that could have been serious. Hold the review within a week, while memories are fresh.' },
+      { question: 'Why not just find the root cause?', answer: 'Complex systems rarely fail for one reason. Listing contributing factors (detection gaps, process issues, risky changes, dependencies) gives you several places to make the next incident less likely or less severe.' },
+    ],
+  },
+  'alert-rule-builder': {
+    component: 'alert-rule-builder',
+    features: [
+      { title: 'One alert, three platforms', description: 'Prometheus alerting rules, CloudWatch alarms (AWS CLI) and Azure Monitor metric or log alerts (Azure CLI).' },
+      { title: 'Proven starting points', description: 'Error rate, p95 latency, target down, CPU, memory and disk, with the right metric names for each platform.' },
+      { title: 'Routing and runbooks', description: 'Severity, team label and runbook link on every alert, mapped to each platform’s settings.' },
+      { title: 'Noise checks', description: 'Warns about alerts that fire on blips, page on causes instead of symptoms, or lack a runbook or owner.' },
+    ],
+    howTo: [
+      { step: 'Pick what to alert on', detail: 'Start with symptoms users feel: errors, latency and availability.' },
+      { step: 'Set the threshold and duration', detail: '5–15 minutes avoids paging on brief spikes.' },
+      { step: 'Add severity, team and runbook', detail: 'So the alert reaches someone who knows what to do.' },
+      { step: 'Copy the rule for your platform', detail: 'Replace the example resource IDs and topics.' },
+    ],
+    faqs: [
+      { question: 'What should page someone at night?', answer: 'Symptoms that hurt users now: high error rates, slow responses, the service down, or an SLO burning fast. CPU, memory and disk are causes; send them as tickets unless they are about to cause an outage.' },
+      { question: 'What does the for clause do in Prometheus?', answer: 'The condition must stay true for that long before the alert fires. It filters out brief spikes; the alert shows as pending until then.' },
+      { question: 'How do I alert before a disk fills?', answer: 'Use a prediction rather than a fixed threshold, for example predict_linear(node_filesystem_avail_bytes[6h], 24*3600) < 0 in Prometheus, which fires when the disk will be full within a day at the current rate.' },
+    ],
+  },
 }

@@ -136,5 +136,11 @@ export const appComponentOptions = [
   { label: 'Change Risk Assessment', value: 'change-risk-assessment' },
   { label: 'Log Query Translator', value: 'log-query-translator' },
   { label: 'IT Budget Planner', value: 'it-budget-planner' },
+  { label: 'Modbus Register Decoder', value: 'modbus-decoder' },
+  { label: 'MQTT Topic & ACL Designer', value: 'mqtt-topic-designer' },
+  { label: 'Agent Instructions Builder', value: 'agent-instructions-builder' },
+  { label: 'MCP Server Config Builder', value: 'mcp-config-builder' },
+  { label: 'Blameless Postmortem Generator', value: 'postmortem-generator' },
+  { label: 'Alert Rule Builder', value: 'alert-rule-builder' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]
