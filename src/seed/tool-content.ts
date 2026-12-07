@@ -3768,4 +3768,25 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Are my documents uploaded?', answer: 'No. The model runs in your browser; only the model files are downloaded, once, from Hugging Face.' },
     ],
   },
+  'local-pii-detector': {
+    component: 'local-pii-detector',
+    features: [
+      { title: 'Finds names that patterns miss', description: 'A named-entity model running on your device spots people, organisations and places in free text, where regular expressions can’t.' },
+      { title: 'Plus the structured identifiers', description: 'Emails, phone numbers, UK postcodes, IPs, card and NI numbers, keys and tokens are caught by tested patterns as you type, model or no model.' },
+      { title: 'Tune it to your organisation', description: 'Set a confidence threshold, keep product and team names out with a never-flag list, and force code names in with an always-redact list.' },
+      { title: 'Redact consistently and export', description: 'The same name always becomes the same [PERSON_n], so the text still reads. Copy it, or download the findings as CSV and the mapping as JSON.' },
+    ],
+    howTo: [
+      { step: 'Paste the text', detail: 'Patterns highlight emails, numbers and keys straight away.' },
+      { step: 'Load the model', detail: 'About 108 MB on CPU, downloaded once and cached by your browser.' },
+      { step: 'Find names', detail: 'Run the model, then check what it found and its confidence.' },
+      { step: 'Redact and copy', detail: 'Switch to the redacted view and copy or download the result.' },
+    ],
+    faqs: [
+      { question: 'Why use a model as well as patterns?', answer: 'Names have no fixed shape. “Megan Okafor” or “Wellington Street” can’t be matched by a regular expression, but a model trained to recognise people and places finds them from context.' },
+      { question: 'How accurate is it?', answer: 'BERT base NER scores around 91% F1 on the English CoNLL-2003 news benchmark. Real emails and tickets are messier, so it will miss some names and flag some ordinary words: always read the result.' },
+      { question: 'Is my text uploaded?', answer: 'No. The model runs in your browser. Only the model files are downloaded, once, from Hugging Face; the text never leaves the page and isn’t saved.' },
+      { question: 'Is redacted text anonymous under GDPR?', answer: 'Usually not. Replacing names with placeholders is pseudonymisation: someone with context can often still work out who is who, so the data is still personal data.' },
+    ],
+  },
 }
