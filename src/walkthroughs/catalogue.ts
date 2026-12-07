@@ -159,12 +159,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('change-data-capture', 'Change data capture (CDC) replication', 'data-integration', 'c4', 'beta'),
     intro: 'Change data capture streams every insert, update and delete from a database’s transaction log to other systems within seconds. This walkthrough, in C4 notation, follows changes from an orders database through a CDC connector and an event stream into a warehouse, a search index and a cache, including deletes and restarts.',
   },
-  W('api-gateway-lifecycle', 'API gateway request lifecycle', 'data-integration', 'c4'),
-  W('medallion-lakehouse', 'Medallion lakehouse: bronze → silver → gold', 'data-integration', 'c4'),
-  W('llm-request-flow', 'How an LLM request flows', 'ai', 'c4'),
-  W('rag-retrieval-augmented-generation', 'Retrieval-augmented generation (RAG)', 'ai', 'c4'),
-  W('embeddings-vector-search', 'Embeddings and vector search', 'ai', 'c4'),
-  W('ai-agent-tool-calls', 'An AI agent calling tools', 'ai', 'sequence'),
+  {
+    ...W('api-gateway-lifecycle', 'API gateway request lifecycle', 'data-integration', 'c4', 'beta'),
+    intro: 'An API gateway is the front door for a set of APIs, applying the same security and traffic rules to every call. This walkthrough, in C4 notation, follows one partner request through TLS termination, token validation, scope and rate-limit checks, routing, caching and logging, and explains why the gateway should stay thin.',
+  },
+  {
+    ...W('medallion-lakehouse', 'Medallion lakehouse: bronze → silver → gold', 'data-integration', 'c4', 'beta'),
+    intro: 'The medallion pattern organises a lakehouse into bronze, silver and gold layers of increasing quality. This walkthrough, in C4 notation, follows data from raw landing through cleaning and quality checks to business-ready tables, and shows how keeping every layer lets you fix mistakes by replaying history.',
+  },
+  {
+    ...W('llm-request-flow', 'How an LLM request flows', 'ai', 'c4', 'beta'),
+    intro: 'Behind every chat reply is a request that has to be built, checked, tokenised and generated one token at a time. This walkthrough, in C4 notation, follows a single question through a chat app and a model API, explaining the context window, prefill, decoding, streaming and why usage is billed in tokens.',
+  },
+  {
+    ...W('rag-retrieval-augmented-generation', 'Retrieval-augmented generation (RAG)', 'ai', 'c4', 'beta'),
+    intro: 'Retrieval-augmented generation lets a language model answer from your own documents without retraining it. This walkthrough, in C4 notation, covers both halves: indexing documents as chunks and embeddings ahead of time, and retrieving the right passages, respecting permissions, to answer a question with citations.',
+  },
+  {
+    ...W('embeddings-vector-search', 'Embeddings and vector search', 'ai', 'c4', 'beta'),
+    intro: 'Embeddings let software search by meaning rather than matching words. This walkthrough, in C4 notation, shows what an embedding is, how documents and queries are embedded with the same model, how a vector index finds the nearest neighbours, and why hybrid search adds keyword matching back for exact terms.',
+  },
+  {
+    ...W('ai-agent-tool-calls', 'An AI agent calling tools', 'ai', 'sequence', 'beta'),
+    intro: 'An AI agent is a language model working in a loop with tools. This sequence diagram follows an agent closing a helpdesk ticket: the model requests tool calls, the application runs them and returns results, a human approves the action that changes data, and guardrails keep the whole loop safe.',
+  },
   W('incident-lifecycle', 'Incident lifecycle and escalation', 'itsm-sre', 'archimate'),
   W('change-advisory-board', 'Change advisory board (CAB) flow', 'itsm-sre', 'archimate'),
   W('slo-error-budget-burn', 'SLOs and error budget burn', 'itsm-sre', 'c4'),

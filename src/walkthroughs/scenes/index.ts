@@ -36,10 +36,16 @@ import { motivationChain } from './motivation-chain'
 import { etlVsElt } from './etl-vs-elt'
 import { eventDrivenPubSub } from './event-driven-pub-sub'
 import { changeDataCapture } from './change-data-capture'
+import { apiGatewayLifecycle } from './api-gateway-lifecycle'
+import { medallionLakehouse } from './medallion-lakehouse'
+import { llmRequestFlow } from './llm-request-flow'
+import { ragRetrievalAugmentedGeneration } from './rag-retrieval-augmented-generation'
+import { embeddingsVectorSearch } from './embeddings-vector-search'
+import { aiAgentToolCalls } from './ai-agent-tool-calls'
 
 /** Built scenes by slug. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture].map((s) => [s.slug, s]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture, apiGatewayLifecycle, medallionLakehouse, llmRequestFlow, ragRetrievalAugmentedGeneration, embeddingsVectorSearch, aiAgentToolCalls].map((s) => [s.slug, s]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]
