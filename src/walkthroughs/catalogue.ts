@@ -15,12 +15,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('kerberos-authentication', 'Kerberos authentication, step by step', 'identity-security', 'archimate', 'beta'),
     intro: 'Kerberos is how Windows domains prove who you are. You sign in once, get a ticket, and that ticket gets you more tickets for each service you use, so your password never crosses the network and servers don’t have to ask a domain controller every time. This walkthrough follows one user from signing in to opening a file share, drawn in ArchiMate notation: a Business Actor, a Device, the domain controller and file server as Nodes, and Flow relationships for each message.',
   },
-  W('ntlm-challenge-response', 'NTLM challenge/response, and why it’s being retired', 'identity-security', 'sequence'),
-  W('oauth2-authorisation-code-pkce', 'OAuth 2.0 authorisation code + PKCE', 'identity-security', 'sequence'),
-  W('saml-single-sign-on', 'SAML single sign-on: SP- and IdP-initiated', 'identity-security', 'sequence'),
-  W('openid-connect-tokens', 'OpenID Connect: ID tokens vs access tokens', 'identity-security', 'sequence'),
-  W('conditional-access-evaluation', 'Entra ID Conditional Access policy evaluation', 'identity-security', 'archimate'),
-  W('mfa-number-matching', 'MFA push with number matching', 'identity-security', 'sequence'),
+  {
+    ...W('ntlm-challenge-response', 'NTLM challenge/response, and why it’s being retired', 'identity-security', 'sequence', 'beta'),
+    intro: 'NTLM is the older Windows sign-in protocol that still appears whenever Kerberos can’t be used, such as when a share is opened by IP address. It proves you know the password with a challenge and response, but every sign-in needs a domain controller and the server is never proven to you. This sequence diagram follows one NTLMv2 sign-in, then explains why Microsoft is retiring it.',
+  },
+  {
+    ...W('oauth2-authorisation-code-pkce', 'OAuth 2.0 authorisation code + PKCE', 'identity-security', 'sequence', 'beta'),
+    intro: 'The authorisation code flow is how most apps get permission to call an API for a user. PKCE adds a one-time secret so that an intercepted code is useless, which is why it’s now recommended for every client, not just mobile apps and single-page apps. This sequence diagram follows the browser, app, authorisation server and API from the first redirect to the first API call.',
+  },
+  {
+    ...W('saml-single-sign-on', 'SAML single sign-on: SP- and IdP-initiated', 'identity-security', 'sequence', 'beta'),
+    intro: 'SAML is how many SaaS apps accept your company sign-in. The app and identity provider never talk directly during sign-in: your browser carries a signed assertion between them. This sequence diagram follows an SP-initiated sign-in from the first page load to the app’s session cookie, then shows how IdP-initiated sign-in differs.',
+  },
+  {
+    ...W('openid-connect-tokens', 'OpenID Connect: ID tokens vs access tokens', 'identity-security', 'sequence', 'beta'),
+    intro: 'OpenID Connect adds sign-in to OAuth 2.0, and with it a second kind of token. Mixing up the ID token and the access token is one of the most common identity bugs. This sequence diagram follows one sign-in and shows who each token is for, who checks it and what it should never be used for.',
+  },
+  {
+    ...W('conditional-access-evaluation', 'Entra ID Conditional Access policy evaluation', 'identity-security', 'archimate', 'beta'),
+    intro: 'Conditional Access is the policy engine in Microsoft Entra ID that decides whether a sign-in gets a token and on what terms. This walkthrough follows one sign-in through signal gathering, policy scoping, combining controls and token issue, drawn in ArchiMate notation with the policies as Requirements influencing the evaluation.',
+  },
+  {
+    ...W('mfa-number-matching', 'MFA push with number matching', 'identity-security', 'sequence', 'beta'),
+    intro: 'Number matching changed Microsoft Authenticator push approvals from a single tap to typing a number shown on the sign-in screen. This sequence diagram follows one MFA approval through Entra ID, the phone’s push service and the Authenticator app, and explains what number matching stops and what it doesn’t.',
+  },
   W('zero-trust-request-path', 'Zero Trust request path', 'identity-security', 'archimate'),
   W('ransomware-kill-chain', 'Ransomware kill chain and where each control stops it', 'identity-security', 'archimate'),
   W('pki-certificate-chain', 'PKI and certificate chain validation', 'identity-security', 'network'),
