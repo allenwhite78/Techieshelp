@@ -3,7 +3,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { EMPTY, SAMPLE, analyse, checks, csv, gbp, ics, importRows, iso, summary, type Book, type Contract, type Row, type Status } from './Renewals.logic'
+import { EMPTY, SAMPLE, checks, csv, gbp, ics, importRows, iso, summary, type Book, type Contract, type Row, type Status } from './Renewals.logic'
 
 const TOOL = 'contract-renewal-calendar'
 const STATUS: Record<Status, string> = { 'act-now': 'Give notice now', 'decide-soon': 'Decide soon', ok: 'OK', 'locked-in': 'Renewed automatically', ended: 'Ended', invalid: 'Check dates' }

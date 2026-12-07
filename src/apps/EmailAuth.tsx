@@ -34,7 +34,7 @@ function Records({ r, domain }: { r: Built; domain: string }) {
 }
 
 export default function EmailAuth({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(SAMPLE, query)
+  const [s, set, reset] = useUrlState(SAMPLE, query, '1', 'hash')
   const [key, setKey] = useState(SAMPLE_KEY) // keys stay out of the URL
   const providers = s.providers.split(',').filter(Boolean)
   const domain = s.domain.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '')

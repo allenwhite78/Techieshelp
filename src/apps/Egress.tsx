@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { Check, Field, ToolBar, useUrlState, type ToolProps } from './kit'
+import { Check, Field, ToolBar, urlHas, useUrlState, type ToolProps } from './kit'
 import { CURRENCIES, guessCurrency, useFxRates } from './kit/fx'
 import { formatMoney, fromUsd, isCurrency } from '@/lib/currency'
 import { LAST_CHECKED, RATES, SOURCES, monthly, type Provider } from './Egress.logic'
@@ -13,7 +13,7 @@ export default function Egress({ query }: ToolProps) {
   const rates = useFxRates()
   const cur = isCurrency(s.cur) ? s.cur : 'USD'
   const money = (usd: number) => formatMoney(fromUsd(usd, cur, rates), cur, usd < 100 ? 2 : 0)
-  useEffect(() => { if (!query?.cur) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [])
+  useEffect(() => { if (!urlHas(query, 'cur')) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) } }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once on mount
   const res = (['aws', 'azure'] as Provider[]).map((p) => ({ p, r: monthly(p, s) }))
   const num = (k: keyof typeof STATE, label: string, hint?: string) => <Field label={label} hint={hint}>{(id) => <input id={id} className="mono" type="number" min={0} step={0.1} value={s[k] as number} onChange={(e) => set({ [k]: Math.max(0, Number(e.target.value) || 0) })} />}</Field>
   return (

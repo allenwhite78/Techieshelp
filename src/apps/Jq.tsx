@@ -50,7 +50,7 @@ export default function Jq(_: ToolProps) {
         </div>
       </div>
       {cmd && <OutputBox tool={TOOL} label="Command line" value={cmd} minRows={1} wrap />}
-      <p className="note">Supports the jq features people use most: paths, [], select, map, group_by, sort_by, unique, keys, to_entries, test, split, join, if/elif/else, //, and object and array construction. Variables, reduce, paths(f) and string interpolation need the real jq. JSONPath supports $, .name, [*], [n], [a:b], .., ['a','b'] and [?(@.field op value)].</p>
+      <p className="note">Supports the jq features people use most: paths, [], select, map, group_by, sort_by, unique, keys, to_entries, test, split, join, if/elif/else, //, and object and array construction. Variables, reduce, paths(f) and string interpolation need the real jq. JSONPath supports $, .name, [*], [n], [a:b], .., {"['a','b']"} and [?(@.field op value)].</p>
     </div>
   )
 }

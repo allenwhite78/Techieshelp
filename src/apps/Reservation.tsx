@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { Field, ToolBar, useUrlState, type ToolProps } from './kit'
+import { Field, ToolBar, urlHas, useUrlState, type ToolProps } from './kit'
 import { CURRENCIES, guessCurrency } from './kit/fx'
 import { formatMoney, isCurrency } from '@/lib/currency'
 import { DEFAULTS, compare, monthsToBreakEven, type Inputs } from './Reservation.logic'
@@ -12,7 +12,7 @@ export default function Reservation({ query }: ToolProps) {
   const [s, set, reset] = useUrlState(STATE, query)
   const cur = isCurrency(s.cur) ? s.cur : 'USD'
   const money = (v: number, d = 0) => formatMoney(v, cur, d)
-  useEffect(() => { if (!query?.cur) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) } /* eslint-disable-next-line react-hooks/exhaustive-deps */ }, [])
+  useEffect(() => { if (!urlHas(query, 'cur')) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) } }, []) // eslint-disable-line react-hooks/exhaustive-deps -- once on mount
   const opts = compare(s)
   const best = [...opts].sort((a, b) => a.costOverTerm - b.costOverTerm)[0]
   const num = (k: keyof Inputs, label: string, hint?: string, step = 1, max?: number) => <Field label={label} hint={hint}>{(id) => <input id={id} className="mono" type="number" min={0} max={max} step={step} value={s[k]} onChange={(e) => set({ [k]: Math.max(0, Number(e.target.value) || 0) } as Partial<typeof STATE>)} />}</Field>

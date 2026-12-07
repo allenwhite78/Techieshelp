@@ -64,7 +64,7 @@ export default function Analytics(p: Props) {
       if (loadTags && p.ga4Id && !(w as unknown as { __thGaInline?: boolean }).__thGaInline) {
         loadScript(`https://www.googletagmanager.com/gtag/js?id=${p.ga4Id}`)
         w.gtag('js', new Date())
-        w.gtag('config', p.ga4Id, { anonymize_ip: true })
+        w.gtag('config', p.ga4Id, { anonymize_ip: true, ...(/^\/apps\//.test(location.pathname) ? { page_location: location.origin + location.pathname } : {}) })
       }
       if (loadTags && p.gtmId) {
         w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })

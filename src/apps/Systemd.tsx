@@ -6,7 +6,7 @@ const TOOL = 'systemd-unit-generator'
 const BACKUP_SAMPLE = { ...DEFAULTS, name: 'nightly-backup', description: 'Nightly backup to S3', execStart: '/usr/local/bin/backup.sh', type: 'oneshot' as const, user: 'backup', workingDirectory: '', environment: '', environmentFile: '/etc/backup.env', timer: true, hardening: 'strict' as const, readWritePaths: '/var/backups' }
 
 export default function Systemd({ query }: ToolProps) {
-  const [o, set, reset] = useUrlState(DEFAULTS, query)
+  const [o, set, reset] = useUrlState(DEFAULTS, query, '1', 'hash')
   const e = validate(o)
   const ok = Object.keys(e).length === 0
   const n = unitName(o.name)

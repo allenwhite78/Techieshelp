@@ -7,7 +7,7 @@ const USERS = [{ v: 'employees', l: 'Employees' }, { v: 'partners', l: 'Partners
 const APPS = [{ v: 'saas', l: 'SaaS apps' }, { v: 'web', l: 'Our web apps' }, { v: 'spa', l: 'Single-page apps' }, { v: 'mobile', l: 'Mobile apps' }, { v: 'api', l: 'APIs' }, { v: 'servers', l: 'Servers and pipelines' }, { v: 'legacy', l: 'Legacy (Kerberos, LDAP)' }]
 
 export default function Iam({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState({ users: DEFAULTS.users.join(','), apps: DEFAULTS.apps.join(','), idp: DEFAULTS.idp, assurance: DEFAULTS.assurance, devices: DEFAULTS.devices, size: DEFAULTS.size }, query)
+  const [s, set, reset] = useUrlState({ users: DEFAULTS.users.join(','), apps: DEFAULTS.apps.join(','), idp: DEFAULTS.idp, assurance: DEFAULTS.assurance, devices: DEFAULTS.devices, size: DEFAULTS.size }, query, '1', 'hash')
   const i: Inputs = { users: s.users.split(',').filter(Boolean), apps: s.apps.split(',').filter(Boolean), idp: s.idp as Inputs['idp'], assurance: s.assurance as Inputs['assurance'], devices: s.devices as Inputs['devices'], size: s.size as Inputs['size'] }
   const toggle = (key: 'users' | 'apps', v: string) => { const cur = i[key]; set({ [key]: (cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v]).join(',') }) }
   const sections = blueprint(i)

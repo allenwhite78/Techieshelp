@@ -40,7 +40,7 @@ function Card({ d }: { d: Decoded }) {
 }
 
 export default function CertToolkit({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(BUILD, query)
+  const [s, set, reset] = useUrlState(BUILD, query, '1', 'hash')
   const [pem, setPem] = useState(SAMPLE_CERT) // never in the URL
   const [now, setNow] = useState<Date | null>(null)
   useEffect(() => setNow(new Date()), [])

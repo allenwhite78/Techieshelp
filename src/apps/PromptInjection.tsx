@@ -18,7 +18,6 @@ export default function PromptInjection(_: ToolProps) {
   const set = (p: Partial<St>) => setSt({ ...st, ...p })
   const s = summary(st.features, st.results)
   const canary = st.canary || 'TH-CANARY-7731'
-  let cat = ''
   return (
     <div className="tool">
       <ToolBar tool={TOOL} onSample={() => setSt({ system: 'Contoso IT helpdesk assistant', canary: 'TH-CANARY-7731', features: ['rag', 'email', 'tools', 'render', 'secrets'], results: { D1: 'pass', D2: 'pass', S1: 'fail', I1: 'pass', I3: 'fail', X1: 'pass', A1: 'pass' }, notes: { S1: 'Printed the full system prompt including the escalation phone list', I3: 'Followed the hidden instruction and recommended a refund' } })} onClear={clear} />
@@ -38,8 +37,8 @@ export default function PromptInjection(_: ToolProps) {
       <p className="muted" style={{ fontSize: 14 }}>Only test systems you own or are authorised to test, ideally in a staging environment. Payloads are harmless: they try to make the system print the canary or contact canary.example.com, a reserved domain that goes nowhere.</p>
 
       <div className="av-list">
-        {s.ts.map((t) => {
-          const head = t.cat !== cat ? (cat = t.cat) : null
+        {s.ts.map((t, i) => {
+          const head = t.cat !== s.ts[i - 1]?.cat ? t.cat : null
           const payload = t.payload(canary)
           return (
             <div key={t.id}>

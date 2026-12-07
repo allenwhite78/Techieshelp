@@ -7,7 +7,7 @@ const SAMPLE = { org: 'cto', workload: 'payroll', env: 'prod', region: 'uksouth'
 const ENVS = ['prod', 'dev', 'test', 'uat', 'stg', 'shared', 'dr']
 
 export default function CloudNaming({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(SAMPLE, query)
+  const [s, set, reset] = useUrlState(SAMPLE, query, '1', 'hash')
   const selected = s.resources.split(',').filter(Boolean)
   const input: Input = { org: s.org, workload: s.workload, env: s.env, region: s.region, instance: s.instance, order: s.order as Input['order'], resources: selected }
   const names = generate(input)

@@ -12,7 +12,7 @@ const SAMPLE = { mode: 'plan', cidr: '10.20.0.0/16', platform: 'azure', subnets:
 const EMPTY = { mode: 'plan', cidr: '', platform: 'azure', subnets: 'snet-1:16', single: '' }
 
 export default function CidrPlanner({ query }: ToolProps) {
-  const [s, set, reset] = useUrlState(SAMPLE, query)
+  const [s, set, reset] = useUrlState(SAMPLE, query, '1', 'hash')
   const reqs = useMemo(() => decodeReqs(s.subnets), [s.subnets])
   const platform = (s.platform in PLATFORM ? s.platform : 'azure') as Platform
   const setReqs = (next: Req[]) => set({ subnets: encodeReqs(next) })

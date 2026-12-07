@@ -9,7 +9,7 @@ const SAMPLE_ENV = 'LOG_LEVEL=info\nASPNETCORE_URLS=http://+:8080'
 export default function K8sYaml({ query }: ToolProps) {
   // The ingress host name is an environment detail (principle 1.4): kept out of the share link.
   const { host: defaultHost, ...urlDefaults } = DEFAULTS
-  const [s, set, reset] = useUrlState(urlDefaults, query)
+  const [s, set, reset] = useUrlState(urlDefaults, query, '1', 'hash')
   const [host, setHost] = useState(defaultHost)
   // Environment values may be sensitive, so they stay out of the share link.
   const [env, setEnv] = useState(SAMPLE_ENV)

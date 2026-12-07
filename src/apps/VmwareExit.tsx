@@ -1,6 +1,6 @@
 'use client'
 import { useEffect } from 'react'
-import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, ToolBar, urlHas, useUrlState, type ToolProps } from './kit'
 import { CURRENCIES, guessCurrency, useFxRates } from './kit/fx'
 import { formatMoney, fromUsd, isCurrency } from '@/lib/currency'
 import { DEFAULTS, LAST_CHECKED, PROXMOX_EUR, SOURCES, VMWARE_LIST, calculate, cheapest, vmwareCores, type Inputs } from './VmwareExit.logic'
@@ -18,7 +18,7 @@ export default function VmwareExit({ query }: ToolProps) {
   const cur = isCurrency(s.cur) ? s.cur : 'USD'
   const money = (usd: number) => formatMoney(fromUsd(usd, cur, rates), cur, 0)
   useEffect(() => {
-    if (!query?.cur) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) }
+    if (!urlHas(query, 'cur')) { const g = guessCurrency(); if (g !== 'USD') set({ cur: g }) }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

@@ -82,7 +82,7 @@ function splitRow(line: string): string[] {
   const s = line.trim().replace(/^\|/, '').replace(/\|$/, '')
   for (let i = 0; i < s.length; i++) {
     if (s[i] === '\\' && s[i + 1] === '|') {
-      cur += '\\|'
+      cur += '|' // the escape only protects the cell split
       i++
     } else if (s[i] === '|') {
       cells.push(cur.trim())

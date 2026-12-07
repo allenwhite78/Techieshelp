@@ -83,7 +83,7 @@ export function config(picks: Pick[], client: Client): string {
 /** claude mcp add commands (Claude Code). */
 export function claudeCommands(picks: Pick[]): string {
   return picks.map((p) => {
-    const d = def(p.key), name = slug(p.name || p.key), e = entry(p, 'claude-code') as { command?: string; args?: string[]; env?: Record<string, string>; url?: string; headers?: Record<string, string> }
+    const name = slug(p.name || p.key), e = entry(p, 'claude-code') as { command?: string; args?: string[]; env?: Record<string, string>; url?: string; headers?: Record<string, string> }
     if (e.url) return `claude mcp add --transport http ${name} ${e.url}${e.headers ? Object.entries(e.headers).map(([k, v]) => ` --header "${k}: ${v.replace(/\$\{(\w+)\}/, '$$$1')}"`).join('') : ''}`
     const env = Object.entries(e.env ?? {}).map(([k]) => ` -e ${k}="$${k}"`).join('')
     return `claude mcp add --scope project ${name}${env} -- ${e.command} ${(e.args ?? []).map((a) => (/\s|\$/.test(a) ? `"${a.replace(/\$\{(\w+)\}/, '$$$1')}"` : a)).join(' ')}`.trim()

@@ -16,7 +16,7 @@ const PRESETS: { label: string; type: ObjectType; conds: Selected[] }[] = [
 ]
 
 export default function Ldap({ query }: ToolProps) {
-  const [s, set] = useUrlState({ type: 'user', mode: 'and', base: '' }, query)
+  const [s, set] = useUrlState({ type: 'user', mode: 'and', base: '' }, query, '1', 'hash')
   const type = (['user', 'computer', 'group', 'contact', 'any'].includes(s.type) ? s.type : 'user') as ObjectType
   // Conditions may include internal DNs, so they stay out of the URL.
   const [conds, setConds] = useState<Selected[]>(PRESETS[0].conds)
@@ -28,7 +28,7 @@ export default function Ldap({ query }: ToolProps) {
   })
   const active = conds.filter((c) => available.some((a) => a.key === c.key))
   // Dates are taken from midnight UTC today so the server and browser render the same filter.
-  const today = Math.floor(Date.now() / 86400000) * 86400000
+  const [today] = useState(() => Math.floor(Date.now() / 86400000) * 86400000)
   const filter = buildFilter(type, active, s.mode === 'or' ? 'or' : 'and', today)
 
   return (

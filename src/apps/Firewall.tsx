@@ -11,7 +11,7 @@ const EXAMPLES: { label: string; r: Partial<Rule> }[] = [
 ]
 
 export default function Firewall({ query }: ToolProps) {
-  const [r, set, reset] = useUrlState({ ...DEFAULTS, target: 'iptables' }, query)
+  const [r, set, reset] = useUrlState({ ...DEFAULTS, target: 'iptables' }, query, '1', 'hash')
   const e = validate(r)
   const ok = Object.keys(e).length === 0
   const target = TARGETS.find((t) => t.key === r.target) ?? TARGETS[0]
