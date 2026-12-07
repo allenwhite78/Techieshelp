@@ -3810,4 +3810,25 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is the log saved anywhere?', answer: 'No. It stays in this page and is gone when you close it. Only the model files are downloaded, from Hugging Face.' },
     ],
   },
+  'local-speech-to-text': {
+    component: 'local-speech-to-text',
+    features: [
+      { title: 'Whisper in your browser', description: 'OpenAI’s open Whisper speech recognition model runs on your device: English-only tiny for speed, or multilingual base for 99 languages. Audio is never uploaded.' },
+      { title: 'Record or drop a file', description: 'Record from the microphone or drop MP3, WAV, M4A, OGG, WebM or video files up to an hour long, decoded and resampled in the page.' },
+      { title: 'Timestamps and subtitles', description: 'Click any timestamp to play from that point, search the transcript, and download SRT or WebVTT subtitles or a plain text version.' },
+      { title: 'Notes from the call', description: 'Optionally turn the transcript into a summary, a decisions and actions list, or incident notes with a second small model, also on your device.' },
+    ],
+    howTo: [
+      { step: 'Load Whisper', detail: 'Tiny English is about 40 MB on CPU; base multilingual about 80 MB. Downloaded once and cached.' },
+      { step: 'Add audio', detail: 'Record from the microphone or choose a file. You’ll see how long it should take.' },
+      { step: 'Transcribe', detail: 'Read the result, search it, and click timestamps to check tricky parts.' },
+      { step: 'Export or make notes', detail: 'Copy the text, download subtitles, or write notes with a local language model.' },
+    ],
+    faqs: [
+      { question: 'Is my recording uploaded?', answer: 'No. Decoding and transcription happen in your browser. Only the model files are downloaded, once, from Hugging Face.' },
+      { question: 'How accurate is it?', answer: 'Good on clear speech, weaker with crosstalk, strong accents, background noise and unusual names or acronyms. Base is more accurate than tiny but slower; always read the transcript before you rely on it.' },
+      { question: 'Why is it slow?', answer: 'On the CPU, expect roughly half the length of the audio for tiny and longer for base. Chrome or Edge with WebGPU is several times faster.' },
+      { question: 'Can I record a meeting?', answer: 'Tell people first and follow your organisation’s policy. Recordings of people are personal data under UK GDPR, even if they never leave your device.' },
+    ],
+  },
 }

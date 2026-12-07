@@ -577,6 +577,7 @@ export interface App {
         | 'semantic-search-playground'
         | 'local-pii-detector'
         | 'local-log-explainer'
+        | 'local-speech-to-text'
         | 'placeholder'
       )
     | null;

@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
         ],
       },
+      {
+        // Only the speech-to-text tool may ask for the microphone (later rules override earlier ones).
+        source: '/apps/local-speech-to-text',
+        headers: [{ key: 'Permissions-Policy', value: 'camera=(), microphone=(self), geolocation=()' }],
+      },
     ]
   },
   images: {

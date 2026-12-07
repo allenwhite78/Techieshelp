@@ -199,5 +199,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'semantic-search-playground': dynamic(() => import('./SemanticSearch')),
   'local-pii-detector': dynamic(() => import('./PiiDetector')),
   'local-log-explainer': dynamic(() => import('./LogExplainer')),
+  'local-speech-to-text': dynamic(() => import('./SpeechToText')),
   placeholder: dynamic(() => import('./Placeholder')),
 }
