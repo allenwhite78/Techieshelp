@@ -139,5 +139,11 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'incident-priority-matrix': dynamic(() => import('./IncidentPriority')),
   'slo-error-budget': dynamic(() => import('./SloBudget')),
   'business-case-builder': dynamic(() => import('./BusinessCase')),
+  'iot-battery-calculator': dynamic(() => import('./IotBattery')),
+  'rag-planner': dynamic(() => import('./RagPlanner')),
+  'file-format-comparer': dynamic(() => import('./FileFormat')),
+  'change-risk-assessment': dynamic(() => import('./ChangeRisk')),
+  'log-query-translator': dynamic(() => import('./LogQuery')),
+  'it-budget-planner': dynamic(() => import('./ItBudget')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

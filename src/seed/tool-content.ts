@@ -2597,4 +2597,124 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'What is optimism bias?', answer: 'The tendency to underestimate costs and timescales. The Green Book recommends adding an uplift to costs, often 10–40% for IT projects, reducing it as the project becomes more certain.' },
     ],
   },
+  'iot-battery-calculator': {
+    component: 'iot-battery-calculator',
+    features: [
+      { title: 'Every phase counted', description: 'Sleep, active, transmit and receive currents and durations give the average current over each wake cycle, and where the charge goes.' },
+      { title: 'Real batteries', description: 'Coin cells, alkaline and lithium AA, Li-SOCl2 bobbin cells and rechargeables, with self-discharge, derating and a warning when radio peaks are too much for the cell.' },
+      { title: 'Profiles to start from', description: 'Typical figures for LoRaWAN, BLE, Zigbee, NB-IoT and ESP32 Wi-Fi devices, to replace with your own measurements.' },
+      { title: 'Design to a target', description: 'Life for every send interval and every battery, and the longest interval that still reaches your target life.' },
+    ],
+    howTo: [
+      { step: 'Load a profile or enter measured currents', detail: 'A power profiler gives the most accurate sleep and transmit figures.' },
+      { step: 'Choose the battery', detail: 'Capacity and self-discharge fill in automatically; adjust derating for cold sites.' },
+      { step: 'Set how often the device wakes', detail: 'See average current, life and where the charge goes.' },
+      { step: 'Compare intervals and batteries', detail: 'Or enter a target life to find the interval you need.' },
+    ],
+    faqs: [
+      { question: 'Why is my real battery life shorter than the calculation?', answer: 'Usually because sleep current is higher than expected (regulators, sensors and pull-up resistors left powered), the device retries failed transmissions, or the cold reduces capacity. Measure the whole board in sleep and add 20% or more derating.' },
+      { question: 'Can a CR2032 power a LoRaWAN sensor?', answer: 'Only with care. A LoRa radio draws 30–120 mA while transmitting, but a CR2032 is happiest below about 15 mA; the voltage sags and the device resets. Add a large capacitor, lower the transmit power, or use an AA-size lithium cell.' },
+      { question: 'What is self-discharge?', answer: 'Batteries lose charge even when nothing draws from them. Lithium thionyl chloride cells lose about 1% a year, alkaline 2–3%, and rechargeable lithium-ion 1–2% a month, which matters for devices meant to last years.' },
+    ],
+  },
+  'rag-planner': {
+    component: 'rag-planner',
+    features: [
+      { title: 'Chunking made visible', description: 'See how chunk size and overlap split a document, how many chunks the corpus becomes and how much overlap adds.' },
+      { title: 'Storage you can plan for', description: 'Vector storage from dimensions, precision, metadata and stored text, plus the RAM a fast index needs.' },
+      { title: 'Cost per question', description: 'Embedding, storage, re-embedding changes, query embeddings and generation, with the share each takes.' },
+      { title: 'Advice that fits', description: 'Flags chunks too big for the embedding model, too much overlap, prompts that fill the context window and where the money really goes.' },
+    ],
+    howTo: [
+      { step: 'Describe the documents', detail: 'Count, pages and how much changes each month.' },
+      { step: 'Choose chunking', detail: 'Chunk size and overlap in tokens.' },
+      { step: 'Pick an embedding model and vector store', detail: 'Prices are editable examples.' },
+      { step: 'Set the questions and model', detail: 'See the monthly cost and cost per question.' },
+    ],
+    faqs: [
+      { question: 'What chunk size should I use for RAG?', answer: 'Between 256 and 1,024 tokens suits most documents, with 10–20% overlap. Smaller chunks are more precise but lose context; larger ones blur several topics into one embedding and send more irrelevant text to the model.' },
+      { question: 'Where does most of the cost in RAG come from?', answer: 'Usually generation: every question sends the retrieved chunks to the language model. Embedding the corpus is a one-off and storage is cheap at most scales, so retrieving fewer, better chunks saves the most.' },
+      { question: 'How much space do embeddings take?', answer: 'Dimensions × bytes per dimension: a 1,536-dimension float32 vector is 6 KB. A million chunks is about 6 GB of vectors, plus the index, metadata and any stored text.' },
+    ],
+  },
+  'file-format-comparer': {
+    component: 'file-format-comparer',
+    features: [
+      { title: 'Five formats, several codecs', description: 'CSV, JSON lines, Avro, Parquet and ORC with gzip, Snappy or zstd, estimated from your columns and rows.' },
+      { title: 'Scan cost, not just size', description: 'Columnar formats read only the columns a query needs; see the bytes scanned and monthly cost for Athena, BigQuery or Spectrum.' },
+      { title: 'The effects that matter', description: 'Dictionary encoding for repeated values, repeated JSON keys, partition pruning and unsplittable gzip files.' },
+      { title: 'Plain guidance', description: 'Which format suits exchange, streaming and analytics, and what to watch out for with each.' },
+    ],
+    howTo: [
+      { step: 'Describe the data', detail: 'Rows, column types, text length and how often values repeat.' },
+      { step: 'Describe the queries', detail: 'Columns read, how much partitioning prunes, and queries per month.' },
+      { step: 'Compare formats', detail: 'Size, scan per query and monthly cost.' },
+      { step: 'Test with a sample', detail: 'Convert a real sample and measure before committing.' },
+    ],
+    faqs: [
+      { question: 'Why is Parquet cheaper to query than CSV?', answer: 'Parquet stores each column together and compresses it well, so a query reading 4 of 20 columns scans perhaps a twentieth of the bytes. Query engines that charge per byte scanned charge far less.' },
+      { question: 'Should I use Avro or Parquet?', answer: 'Avro for streaming and messages, where whole records are written and read one at a time. Parquet for analytics, where queries read some columns from many rows.' },
+      { question: 'Why does gzip make CSV slow to query?', answer: 'A gzip file can only be decompressed from the start, so one worker must read the whole file. Several smaller files, or splittable formats such as Parquet, let the engine read in parallel.' },
+    ],
+  },
+  'change-risk-assessment': {
+    component: 'change-risk-assessment',
+    features: [
+      { title: 'Impact × likelihood', description: 'Eight plain questions on what could break, complexity, experience, testing, backout and timing give a scored risk with the reasons behind it.' },
+      { title: 'Change type and approvals', description: 'Standard, normal or emergency, with who needs to approve and how much notice to give.' },
+      { title: 'Mitigations', description: 'Specific steps that bring the risk down: pilots, tested backouts, smaller changes and better timing.' },
+      { title: 'CAB-ready summary', description: 'A complete change request in Markdown: plan, backout, verification, communications and risk.' },
+    ],
+    howTo: [
+      { step: 'Answer the risk questions', detail: 'Impact questions first, then the likelihood ones.' },
+      { step: 'Read the result and mitigations', detail: 'Lower the risk where you can before submitting.' },
+      { step: 'Fill in the change details', detail: 'Window, steps, backout, verification and comms.' },
+      { step: 'Copy the CAB summary', detail: 'Paste it into your change record.' },
+    ],
+    faqs: [
+      { question: 'What is a standard change?', answer: 'A low-risk, well-understood change that is pre-approved and done the same way each time, such as adding a user to a group or a routine patch. It follows a template and doesn’t go to CAB.' },
+      { question: 'When is a change an emergency change?', answer: 'When it must happen faster than the normal process allows to restore service or stop active harm, such as fixing a major incident or patching a vulnerability being exploited. It is approved by an emergency CAB and reviewed afterwards.' },
+      { question: 'What makes a good backout plan?', answer: 'Specific steps, how long they take, and the point at which you will decide to use them. A backout plan that has been tested, ideally automated, lowers the risk more than almost anything else.' },
+    ],
+  },
+  'log-query-translator': {
+    component: 'log-query-translator',
+    features: [
+      { title: 'Five query languages', description: 'KQL (Log Analytics and Sentinel), Splunk SPL, Grafana Loki LogQL, CloudWatch Logs Insights and Elasticsearch ES|QL from one builder.' },
+      { title: 'Filters and summaries', description: 'Equals, contains, regex, comparisons, lists and exists; then counts, distinct counts, sums, averages and percentiles by any fields.' },
+      { title: 'Over time', description: 'Bucket results by minute, hour or day for charts and dashboards.' },
+      { title: 'Ready-made examples', description: 'HTTP errors, failed sign-ins, latency percentiles and error searches to start from.' },
+    ],
+    howTo: [
+      { step: 'Set the source and time range', detail: 'A table, index, stream selector or log group.' },
+      { step: 'Add filters', detail: 'All filters must match.' },
+      { step: 'Choose events or a summary', detail: 'Pick the calculation, grouping and time buckets.' },
+      { step: 'Copy the query for your platform', detail: 'Check field names match your schema.' },
+    ],
+    faqs: [
+      { question: 'What is the KQL equivalent of Splunk stats count by?', answer: 'summarize count() by field. For example index=web status>=500 | stats count by host becomes web | where status >= 500 | summarize count() by host.' },
+      { question: 'How do I get a percentile in Loki?', answer: 'Unwrap the numeric field and use quantile_over_time, for example quantile_over_time(0.95, {job="api"} | json | unwrap duration_ms [5m]).' },
+      { question: 'Does this send my queries anywhere?', answer: 'No. The translation runs in your browser and the query is saved in this browser only.' },
+    ],
+  },
+  'it-budget-planner': {
+    component: 'it-budget-planner',
+    features: [
+      { title: 'Budget by line and category', description: 'People, devices, software, cloud, network, security, services, projects and training, each marked run or change and opex or capex.' },
+      { title: 'The numbers leaders ask for', description: 'Total, P&L charge with depreciation, cost per user and per device, run/change split and share of revenue.' },
+      { title: 'Renewal calendar', description: 'Renewals by month for the next year, so notice periods don’t catch you out.' },
+      { title: 'Indicative benchmarks', description: 'Run/change balance, users per IT staff member and security share, as prompts rather than targets.' },
+    ],
+    howTo: [
+      { step: 'Enter the organisation details', detail: 'Users, devices, IT staff and optionally revenue.' },
+      { step: 'Add the budget lines', detail: 'With category, run or change, opex or capex, annual cost, renewal and owner.' },
+      { step: 'Review the summary and checks', detail: 'Look at the category split and renewal peaks.' },
+      { step: 'Export', detail: 'Markdown for a paper, or CSV for a spreadsheet.' },
+    ],
+    faqs: [
+      { question: 'What is the difference between run and change?', answer: 'Run (or "keep the lights on") is what it costs to operate what you already have. Change is spend on new or improved services, such as projects and upgrades. Many organisations aim for roughly 70–80% run, but it varies.' },
+      { question: 'Should IT spend be capex or opex?', answer: 'It depends on your finance policy. Hardware and some implementation work can be capitalised and depreciated; SaaS, cloud and support are opex. The move to cloud and SaaS has shifted most IT spend to opex.' },
+      { question: 'How much should we spend on IT?', answer: 'Surveys often put non-tech organisations at 2–6% of revenue, but sector, size and how digital the business is change it a lot. Compare cost per user and the run/change balance year on year rather than chasing a benchmark.' },
+    ],
+  },
 }

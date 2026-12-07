@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 130 live · 0 in development · 61 planned.
+**191 tools in 14 categories.** 136 live · 0 in development · 55 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -167,14 +167,14 @@ _Another 39 everyday tools across every category, built in five batches._
 _Six new categories (AI, IoT, data, service management, SRE and leadership), each launched with practical calculators and builders._
 
 - ✅ Live **LLM VRAM & GPU Calculator** (AI & Automation)
-- 📋 Planned **RAG Sizing & Cost Planner** (AI & Automation)
+- ✅ Live **RAG Sizing & Cost Planner** (AI & Automation)
 - 📋 Planned **Token Counter & Context Visualiser** (AI & Automation)
 - 📋 Planned **AI ROI Calculator** (AI & Automation)
 - 📋 Planned **Agent Instructions Builder** (AI & Automation)
 - 📋 Planned **MCP Server Config Builder** (AI & Automation)
 - 📋 Planned **AI Acceptable Use Policy Generator** (AI & Automation)
 - 📋 Planned **Safe-to-Paste Redactor** (AI & Automation)
-- 📋 Planned **IoT Battery Life Calculator** (IoT & Edge)
+- ✅ Live **IoT Battery Life Calculator** (IoT & Edge)
 - ✅ Live **LoRaWAN Airtime & Duty-Cycle Calculator** (IoT & Edge)
 - 📋 Planned **Sensor Data Volume Calculator** (IoT & Edge)
 - 📋 Planned **IoT Wireless Protocol Selector** (IoT & Edge)
@@ -184,15 +184,15 @@ _Six new categories (AI, IoT, data, service management, SRE and leadership), eac
 - 📋 Planned **Data Contract Generator** (Data & Integration)
 - ✅ Live **Schema Converter** (Data & Integration)
 - 📋 Planned **Query Scan Cost Estimator** (Data & Integration)
-- 📋 Planned **File Format Comparer** (Data & Integration)
+- ✅ Live **File Format Comparer** (Data & Integration)
 - ✅ Live **Incident Priority Matrix** (Service Management & Operations)
 - 📋 Planned **Major Incident Comms Builder** (Service Management & Operations)
-- 📋 Planned **Change Risk Assessment** (Service Management & Operations)
+- ✅ Live **Change Risk Assessment** (Service Management & Operations)
 - 📋 Planned **Blameless Postmortem Generator** (Service Management & Operations)
 - ✅ Live **SLO & Error Budget Calculator** (SRE & Observability)
-- 📋 Planned **Log Query Translator** (SRE & Observability)
+- ✅ Live **Log Query Translator** (SRE & Observability)
 - 📋 Planned **Alert Rule Builder** (SRE & Observability)
-- 📋 Planned **IT Budget Planner** (IT Leadership & Careers)
+- ✅ Live **IT Budget Planner** (IT Leadership & Careers)
 - ✅ Live **Business Case Builder** (IT Leadership & Careers)
 - 📋 Planned **Contractor Day Rate ↔ Salary Converter** (IT Leadership & Careers)
 
@@ -433,7 +433,7 @@ Plan, build and govern AI safely: sizing, costs, prompts, agent configs and poli
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
 | **LLM VRAM & GPU Calculator** <br>`/apps/llm-vram-calculator` | Model size × quantisation × context length and batch gives memory for weights, KV cache and overhead, which GPUs and Apple silicon fit, and rough tokens per second. | 7 | ✅ Live | Infrastructure & Capacity | llm, local-ai |
-| **RAG Sizing & Cost Planner** <br>`/apps/rag-planner` | Plan a retrieval-augmented generation system: pages, chunk size and overlap, embeddings, vector storage and query costs across common models and stores. | 7 | 📋 Planned | Data & Integration | rag, llm, cost |
+| **RAG Sizing & Cost Planner** <br>`/apps/rag-planner` | Plan a retrieval-augmented generation system: pages, chunk size and overlap, embeddings, vector storage and query costs across common models and stores. | 7 | ✅ Live | Data & Integration | rag, llm, cost |
 | **Token Counter & Context Visualiser** <br>`/apps/token-counter` | Paste a prompt and documents to see an approximate token count per model family and how much of each context window it fills. | 7 | 📋 Planned | Data & Developer Utilities | llm, prompts |
 | **AI Model Selector** <br>`/apps/ai-model-selector` | Task type, data sensitivity, latency, budget and hosting preference give suitable model classes and deployment options, with trade-offs. | 8 | 📋 Planned | Architecture & Design | llm, ai-governance |
 | **AI ROI Calculator** <br>`/apps/ai-roi-calculator` | Users × adoption × hours saved × loaded cost against licence and enablement costs, with payback period and sensitivity. | 7 | 📋 Planned | IT Leadership & Careers | ai, cost, budgeting |
@@ -457,7 +457,7 @@ Battery, radio and data calculators, device config builders and security checks 
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **IoT Battery Life Calculator** <br>`/apps/iot-battery-calculator` | Sleep, active and transmit currents and intervals, cell capacity, self-discharge and derating give average current and months of life. | 7 | 📋 Planned |  | iot |
+| **IoT Battery Life Calculator** <br>`/apps/iot-battery-calculator` | Sleep, active and transmit currents and intervals, cell capacity, self-discharge and derating give average current and months of life. | 7 | ✅ Live |  | iot |
 | **LoRaWAN Airtime & Duty-Cycle Calculator** <br>`/apps/lorawan-airtime` | Spreading factor, bandwidth, coding rate and payload give time on air, maximum messages per hour under EU868 duty cycle, and the TTN fair-use limit. | 7 | ✅ Live | Networking & DNS | lorawan |
 | **RF Link Budget & Range Estimator** <br>`/apps/rf-link-budget` | Transmit power, antenna gains, losses and sensitivity give path loss, margin and estimated range for LoRa, Wi-Fi, BLE and Zigbee. | 8 | 📋 Planned | Networking & DNS | lorawan, wifi |
 | **Sensor Data Volume Calculator** <br>`/apps/iot-data-volume` | Devices × sample rate × payload × protocol overhead give bandwidth, monthly data and time-series storage with retention and downsampling. | 7 | 📋 Planned | Data & Integration | mqtt, storage |
@@ -488,7 +488,7 @@ Schemas, data contracts, pipeline patterns and query cost tools for data enginee
 | **Data Product Canvas** <br>`/apps/data-product-canvas` | Purpose, consumers, inputs, outputs, SLOs, ownership, governance and cost as a one-page canvas. | 8 | 📋 Planned | Architecture & Design | data-engineering, documentation |
 | **Data Retention & Deletion Planner** <br>`/apps/data-retention-planner` | Data categories, legal bases and retention periods give a retention schedule, deletion and anonymisation jobs, and UK GDPR notes. | 8 | 📋 Planned | Security & Compliance | compliance, governance |
 | **Integration Retry & Error Handling Builder** <br>`/apps/integration-retry-builder` | Retry policy, dead-letter handling and idempotency give a timeline plus config for Step Functions, Azure Functions, Logic Apps and code. | 8 | 📋 Planned | Data & Developer Utilities | api, automation |
-| **File Format Comparer** <br>`/apps/file-format-comparer` | Rows, columns and types give estimated size and scan cost for each format and compression codec. | 7 | 📋 Planned |  | data-engineering, storage, cost |
+| **File Format Comparer** <br>`/apps/file-format-comparer` | Rows, columns and types give estimated size and scan cost for each format and compression codec. | 7 | ✅ Live |  | data-engineering, storage, cost |
 
 ### ⚑ Service Management & Operations
 
@@ -498,7 +498,7 @@ Incident, change, problem and knowledge tools that follow ITIL practice without 
 |---|---|---|---|---|---|
 | **Incident Priority Matrix** <br>`/apps/incident-priority-matrix` | Configure impact and urgency levels and targets to get a P1–P5 priority grid with response and resolution times, then classify incidents. | 7 | ✅ Live |  | itsm, incident-management |
 | **Major Incident Comms Builder** <br>`/apps/incident-comms-builder` | Initial, update and resolution messages for staff, customers and executives, plus a status page entry, with a consistent structure and cadence. | 7 | 📋 Planned | SRE & Observability | incident-management |
-| **Change Risk Assessment** <br>`/apps/change-risk-assessment` | Questions on impact, complexity, testing, backout and timing give a risk score, change type and CAB summary. | 7 | 📋 Planned |  | itsm |
+| **Change Risk Assessment** <br>`/apps/change-risk-assessment` | Questions on impact, complexity, testing, backout and timing give a risk score, change type and CAB summary. | 7 | ✅ Live |  | itsm |
 | **Blameless Postmortem Generator** <br>`/apps/postmortem-generator` | Timeline, impact, contributing factors, what went well and actions with owners give a blameless postmortem document. | 7 | 📋 Planned | SRE & Observability | incident-management, documentation |
 | **On-Call Rota Planner** <br>`/apps/oncall-rota-planner` | People, rotation length, handover time and bank holidays give a rota calendar, fairness stats and an ICS file. | 8 | 📋 Planned | SRE & Observability | incident-management |
 | **Knowledge Article Builder** <br>`/apps/kb-article-builder` | Symptoms, cause, resolution, environment and keywords give a clear knowledge article with a readability check. | 8 | 📋 Planned |  | itsm, documentation |
@@ -513,7 +513,7 @@ SLOs, error budgets, alert rules, log queries and monitoring costs.
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
 | **SLO & Error Budget Calculator** <br>`/apps/slo-error-budget` | An SLO target and window give the error budget in time and requests, what is left, and multi-window multi-burn-rate alert thresholds. | 7 | ✅ Live |  | slo, observability |
-| **Log Query Translator** <br>`/apps/log-query-translator` | Build a query once and get KQL, Splunk SPL, LogQL, CloudWatch Logs Insights and Elastic ES|QL. | 7 | 📋 Planned | Security & Compliance | observability, troubleshooting |
+| **Log Query Translator** <br>`/apps/log-query-translator` | Build a query once and get KQL, Splunk SPL, LogQL, CloudWatch Logs Insights and Elastic ES|QL. | 7 | ✅ Live | Security & Compliance | observability, troubleshooting |
 | **Alert Rule Builder** <br>`/apps/alert-rule-builder` | Metric, threshold, window, severity and routing give Prometheus rules, CloudWatch alarms and Azure Monitor alerts with runbook links. | 7 | 📋 Planned |  | observability, slo |
 | **Observability Cost Estimator** <br>`/apps/observability-cost` | Hosts, log volume, metric series, traces and retention give monthly cost across common platforms, with reduction tips. | 8 | 📋 Planned | Cloud & FinOps | observability, cost |
 | **Golden Signals Dashboard Generator** <br>`/apps/golden-signals-dashboard` | Service, metrics source and labels give a Grafana dashboard with the four golden signals. | 8 | 📋 Planned |  | observability |
@@ -526,7 +526,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
-| **IT Budget Planner** <br>`/apps/it-budget-planner` | Build an IT budget by category with run and change, capex and opex, per-head and per-device costs and renewals, with indicative benchmarks. | 7 | 📋 Planned |  | budgeting, cost |
+| **IT Budget Planner** <br>`/apps/it-budget-planner` | Build an IT budget by category with run and change, capex and opex, per-head and per-device costs and renewals, with indicative benchmarks. | 7 | ✅ Live |  | budgeting, cost |
 | **Business Case Builder** <br>`/apps/business-case-builder` | Costs, benefits, risks and options give NPV, payback and ROI and a business case in Markdown. | 7 | ✅ Live |  | budgeting, documentation |
 | **IT Strategy on a Page** <br>`/apps/it-strategy-on-a-page` | Vision, principles, objectives, initiatives, measures and risks as a one-page strategy. | 8 | 📋 Planned | Architecture & Design | governance, documentation |
 | **Contractor Day Rate ↔ Salary Converter** <br>`/apps/day-rate-salary-converter` | UK day rates inside and outside IR35, umbrella vs limited company, compared with an equivalent permanent salary. Editable tax assumptions. | 7 | 📋 Planned |  | careers |
