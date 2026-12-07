@@ -4,12 +4,12 @@ import Terminal, { type TermLine } from '@/components/Terminal'
 import AdSlot from '@/components/AdSlot'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { TagCloud, TopicGrid } from '@/components/Taxonomy'
-import { getApps, getArticles, getSettings, getSupporters } from '@/lib/data'
+import { getApps, getArticles, getSettings, getSupporters, getWalkthroughs } from '@/lib/data'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
 
 export default async function HomePage() {
-  const [settings, apps, allApps, articles, supporters, topics, tags] = await Promise.all([
+  const [settings, apps, allApps, articles, supporters, topics, tags, walks] = await Promise.all([
     getSettings(),
     getApps({ featured: true, limit: 6 }),
     getApps({ includePlanned: true, limit: 500 }),
@@ -17,6 +17,7 @@ export default async function HomePage() {
     getSupporters(),
     getTopicsWithCounts(),
     getTagsWithCounts(),
+    getWalkthroughs(),
   ])
   // Counts come from the whole catalogue (not the 6 featured cards), so they update with every release.
   const live = allApps.filter((a) => a.status === 'live' || a.status === 'beta')
@@ -30,6 +31,15 @@ export default async function HomePage() {
     ...(soon.length ? [{ k: 'p' as const, t: '$ techieshelp tools --next' }, ...soon.slice(0, 3).map((a) => ({ k: 'o' as const, t: `○ ${a.name}` }))] : []),
   ]
   const words = (settings.heroTitle ?? '').split(' ')
+
+  // "New on Techies Help": the latest of each content type. Patch Tuesday, templates and cheat sheets join as they ship.
+  const latestWalk = [...walks].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
+  const latestTool = [...live].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
+  const newest: NewItem[] = [
+    ...(latestWalk ? [{ kind: 'Walkthrough', title: latestWalk.title, href: `/walkthroughs/${latestWalk.slug}`, more: '/walkthroughs' }] : []),
+    ...(articles.docs[0] ? [{ kind: 'Article', title: articles.docs[0].title, href: `/articles/${articles.docs[0].slug}`, more: '/articles' }] : []),
+    ...(latestTool ? [{ kind: 'Tool', title: latestTool.name, href: `/apps/${latestTool.slug}`, more: '/apps' }] : []),
+  ]
 
   return (
     <>
@@ -57,6 +67,7 @@ export default async function HomePage() {
           <div><b>{topics.length}</b><span>topics across cloud, Microsoft, data &amp; more</span></div>
         </div>
         <div style={{ marginTop: 32 }}><AdSlot slot="home-below-hero" /></div>
+        <NewStrip items={newest} />
       </div>
 
       <section className="section">
@@ -156,5 +167,20 @@ export default async function HomePage() {
         </div>
       </section>
     </>
+  )
+}
+
+type NewItem = { kind: string; title: string; href: string; more: string }
+function NewStrip({ items }: { items: NewItem[] }) {
+  if (!items.length) return null
+  return (
+    <section style={{ marginTop: 32 }} aria-labelledby="new-on">
+      <h2 className="eyebrow" id="new-on" style={{ margin: '0 0 12px' }}>New on Techies Help</h2>
+      <div className="new-strip">
+        {items.map((i) => (
+          <Link key={i.href} href={i.href}><span className="eyebrow">{i.kind}</span><b>{i.title}</b></Link>
+        ))}
+      </div>
+    </section>
   )
 }

@@ -2,7 +2,7 @@ import 'server-only'
 import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
-import type { Ad, App, Article, Integration, SiteSetting } from '@/payload-types'
+import type { Ad, App, Article, Integration, SiteSetting, Walkthrough } from '@/payload-types'
 
 export const getClient = cache(async () => getPayload({ config }))
 
@@ -98,14 +98,35 @@ export async function getAdsForSlot(slot: string, ctx: { appId?: number; categor
   })
 }
 
+const shown: Where = { status: { in: ['beta', 'live'] } }
+
+/** Walkthroughs, ordered. Planned ones only when asked for (the index lists them as coming soon). */
+export async function getWalkthroughs(opts: { includePlanned?: boolean; limit?: number } = {}): Promise<Walkthrough[]> {
+  const p = await getClient()
+  const res = await p.find({ collection: 'walkthroughs', where: opts.includePlanned ? {} : shown, sort: 'order', limit: opts.limit ?? 200, depth: 1 })
+  return res.docs
+}
+export const getWalkthrough = cache(async (slug: string): Promise<Walkthrough | null> => {
+  const p = await getClient()
+  const res = await p.find({ collection: 'walkthroughs', where: { slug: { equals: slug } }, limit: 1, depth: 2 })
+  return res.docs[0] ?? null
+})
+/** Walkthroughs that list a tool as related, for the tool's page. */
+export async function getWalkthroughsForApp(appId: number): Promise<Walkthrough[]> {
+  const p = await getClient()
+  const res = await p.find({ collection: 'walkthroughs', where: { and: [shown, { relatedApps: { contains: appId } }] }, limit: 6, depth: 0 })
+  return res.docs
+}
+
 export async function search(q: string) {
   const p = await getClient()
   const like = { like: q }
-  const [apps, articles, cats, tags] = await Promise.all([
+  const [apps, articles, cats, tags, walkthroughs] = await Promise.all([
     p.find({ collection: 'apps', where: { and: [published, { or: [{ name: like }, { tagline: like }, { summary: like }] }] }, limit: 20, depth: 1 }),
     p.find({ collection: 'articles', where: { and: [published, { or: [{ title: like }, { excerpt: like }] }] }, limit: 20, depth: 1 }),
     p.find({ collection: 'categories', where: { name: like }, limit: 10 }),
     p.find({ collection: 'tags', where: { name: like }, limit: 20 }),
+    p.find({ collection: 'walkthroughs', where: { and: [shown, { or: [{ title: like }, { summary: like }] }] }, limit: 20, depth: 0 }),
   ])
-  return { apps: apps.docs, articles: articles.docs, categories: cats.docs, tags: tags.docs }
+  return { apps: apps.docs, articles: articles.docs, categories: cats.docs, tags: tags.docs, walkthroughs: walkthroughs.docs }
 }

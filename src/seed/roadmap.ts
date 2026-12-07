@@ -337,3 +337,32 @@ export const WAVES: Record<Wave, { name: string; goal: string }> = {
   '8': { name: 'Wave 8 · New frontiers: depth', goal: 'The rest of the new categories: decision tools, generators and planners.' },
   '9': { name: 'Wave 9 · Flagships', goal: 'AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial and Web Bluetooth.' },
 }
+
+// ---------- Content beyond tools (claude/build-handoff-content-expansion.md) ----------
+
+export { WALKTHROUGHS } from '../walkthroughs/catalogue'
+
+export type ContentStatus = 'live' | 'beta' | 'in-development' | 'planned'
+/** Content types beyond tools, and the wave that builds each. */
+export const CONTENT_TYPES: { slug: string; name: string; path: string; wave: string; status: ContentStatus; summary: string }[] = [
+  { slug: 'walkthroughs', name: 'Animated walkthroughs', path: '/walkthroughs', wave: '10a', status: 'beta', summary: 'Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. Engine plus the Kerberos demo first; 49 more after review.' },
+  { slug: 'patch-tuesday', name: 'Patch Tuesday', path: '/patch-tuesday', wave: '10b', status: 'planned', summary: 'Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data.' },
+  { slug: 'cheat-sheets', name: 'Cheat sheets', path: '/cheat-sheets', wave: '11', status: 'planned', summary: 'Dense one- or two-page references with copy buttons, print layouts and PDFs. About 36 sheets.' },
+  { slug: 'templates', name: 'Templates', path: '/templates', wave: '12', status: 'planned', summary: 'Word and PowerPoint templates for IT work in one clean house style. About 36 templates.' },
+]
+
+/** Ideas parked for later. Listed so they aren't lost; nothing here is being built. */
+export const FUTURE_FEATURES: [name: string, summary: string][] = [
+  ['Daily IT puzzle', 'Wordle-style subnet, port or regex of the day, with streaks and a shareable result.'],
+  ['Weekly "fix this broken config" challenge', 'A broken config each week; spot the fault.'],
+  ['Monthly newsletter', 'Tools, Patch Tuesday, Microsoft 365 roadmap changes and one article; optional email-gated template downloads.'],
+  ['Public roadmap voting', 'Let visitors vote on what gets built next.'],
+  ['Feedback widget on every tool', 'Useful, bug or suggestion, in one click.'],
+  ['Giscus comments', 'GitHub Discussions comments on articles and tools.'],
+  ['Community snippet library', 'PowerShell, KQL, Bash, Graph and Terraform snippets with moderation and votes.'],
+  ['War stories', 'Anonymised incident write-ups, submitted and edited.'],
+  ['Certification study hubs', 'Objective checklists and original practice questions for AZ-104, SC-300, MS-102 and others.'],
+  ['Cloud service mapper', 'Azure, AWS and Google Cloud equivalents, seeded from the cheat sheet.'],
+  ['State of UK IT survey and annual report', 'A yearly survey and report.'],
+  ['Patch Tuesday for other vendors', 'Adobe, Chrome and others. Out of scope for now.'],
+]

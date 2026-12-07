@@ -11,6 +11,7 @@ import { isAdmin, anyone } from './access'
 import { Ads } from './collections/Ads'
 import { Apps } from './collections/Apps'
 import { Articles } from './collections/Articles'
+import { Walkthroughs } from './collections/Walkthroughs'
 import { Authors } from './collections/Authors'
 import { Categories } from './collections/Categories'
 import { LegacyHits } from './collections/LegacyHits'
@@ -36,7 +37,7 @@ export default buildConfig({
     theme: 'dark',
     avatar: 'default',
   },
-  collections: [Articles, Apps, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, Users],
+  collections: [Articles, Apps, Walkthroughs, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, Users],
   globals: [SiteSettings, Integrations],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',
@@ -54,7 +55,7 @@ export default buildConfig({
       generateTitle: ({ doc }) => (doc?.slug && TOOL_SEO[doc.slug] ? TOOL_SEO[doc.slug].title : `${doc?.title ?? doc?.name ?? ''}`) + BRAND,
       generateDescription: ({ doc }) => (doc?.slug && TOOL_SEO[doc.slug]?.description) || String(doc?.summary ?? doc?.excerpt ?? '').slice(0, 155),
       generateURL: ({ doc, collectionConfig }) =>
-        `${siteUrl}/${collectionConfig?.slug === 'apps' ? 'apps' : 'articles'}/${doc?.slug ?? ''}`,
+        `${siteUrl}/${collectionConfig?.slug === 'apps' ? 'apps' : collectionConfig?.slug === 'walkthroughs' ? 'walkthroughs' : 'articles'}/${doc?.slug ?? ''}`,
     }),
     redirectsPlugin({
       collections: ['articles', 'apps'],

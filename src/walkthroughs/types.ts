@@ -1,0 +1,110 @@
+/**
+ * Animated walkthroughs: the scene format. A scene is plain, typed data (one file per walkthrough in
+ * ./scenes); the engine validates it, works out the state at any step, and draws it as SVG.
+ */
+
+export type Accent = 'cyan' | 'violet' | 'lime' | 'amber' | 'rose' | 'blue'
+export type WalkthroughCategory = 'identity-security' | 'networking' | 'email' | 'cloud-infrastructure' | 'archimate' | 'data-integration' | 'ai' | 'itsm-sre' | 'developer'
+export type Notation = 'archimate' | 'c4' | 'network' | 'sequence'
+
+/** `archimate:<element key from Archi.model>` · `net:<icon>` · `c4:<shape>` · `seq:lifeline`. */
+export type NodeKind = `archimate:${string}` | `net:${NetIcon}` | `c4:${'person' | 'system' | 'external' | 'container' | 'database' | 'component'}` | 'seq:lifeline'
+export type NetIcon = 'client' | 'server' | 'router' | 'firewall' | 'switch' | 'load-balancer' | 'cloud' | 'database' | 'dns' | 'certificate' | 'user'
+
+export type Node = {
+  id: string
+  kind: NodeKind
+  label: string
+  /** Second line, e.g. a host name or a C4 technology. */
+  sublabel?: string
+  x: number
+  y: number
+  w?: number
+  h?: number
+  /** Draw as a container: title at the top, children placed inside it. */
+  container?: boolean
+  /** Hidden until a `show` action. */
+  hidden?: boolean
+  /** Drawing order: lower first. Containers default to 0, everything else to 1. */
+  layer?: number
+}
+
+export type EdgeKind = `archimate:${string}` | 'net:link' | 'net:flow' | 'c4:rel' | 'seq:message' | 'seq:reply'
+export type Side = 'left' | 'right' | 'top' | 'bottom'
+export type Edge = {
+  id: string
+  from: string
+  to: string
+  kind: EdgeKind
+  /** 'ortho' (default) bends at right angles; 'straight' is a direct line; points are extra bends in between. */
+  route?: 'ortho' | 'straight' | [number, number][]
+  fromSide?: Side
+  toSide?: Side
+  /** Shifts the ends along their side, to separate a request from its reply: one number for both ends, or [from, to]. */
+  offset?: number | [number, number]
+  /** Sequence messages: the y position of the message. */
+  y?: number
+  /** Drawn from the start (default) or only after a `draw` or `show` action. */
+  hidden?: boolean
+}
+
+export type Group = {
+  id: string
+  kind: 'archimate:grouping' | 'zone' | 'trust-boundary'
+  label: string
+  x: number
+  y: number
+  w: number
+  h: number
+  hidden?: boolean
+}
+
+type At = { /** Start time within the step, in ms at 1× speed. Actions run in parallel unless they set this. */ at?: number }
+export type Action = At & (
+  | { do: 'show' | 'hide'; target: string | string[] }
+  | { do: 'draw'; edge: string }
+  | { do: 'packet'; edge: string; label?: string; colour?: Accent; reverse?: boolean; count?: number; /** Draw a padlock: encrypted, the receiver can't read it. */ locked?: boolean }
+  | { do: 'highlight'; target: string | string[]; colour?: Accent; pulse?: boolean }
+  | { do: 'dim'; except: string[] }
+  | { do: 'badge'; target: string; text: string; tone?: 'ok' | 'warn' | 'fail'; /** Keep the badge on later steps. */ sticky?: boolean; /** Where it sits above the box: right (default) or left. */ place?: 'top-right' | 'top-left' }
+  | { do: 'label'; edge: string; text: string; /** Position along the line, 0–1 (default 0.5). */ pos?: number }
+  | { do: 'move' | 'morph'; target: string; to: Partial<Pick<Node, 'x' | 'y' | 'w' | 'h' | 'label' | 'sublabel'>> }
+  | { do: 'camera'; focus: string[] | 'all'; zoom?: number }
+)
+
+export type Step = {
+  id: string
+  title: string
+  /** Plain English, about 240 characters at most. Says what happens and why. */
+  caption: string
+  actions: Action[]
+  /** Total step length in ms at 1×. Defaults to the animation plus reading time. */
+  duration?: number
+}
+
+export type Scene = {
+  slug: string
+  title: string
+  summary: string
+  category: WalkthroughCategory
+  notation: Notation
+  canvas: { w: number; h: number }
+  nodes: Node[]
+  edges: Edge[]
+  groups?: Group[]
+  steps: Step[]
+  transcript?: string
+  related: { tools?: string[]; cheatSheets?: string[]; articles?: string[]; walkthroughs?: string[] }
+}
+
+export const CATEGORY_LABELS: Record<WalkthroughCategory, string> = {
+  'identity-security': 'Identity and security',
+  networking: 'Networking',
+  email: 'Email',
+  'cloud-infrastructure': 'Cloud and infrastructure',
+  archimate: 'ArchiMate specials',
+  'data-integration': 'Data and integration',
+  ai: 'AI',
+  'itsm-sre': 'ITSM and SRE',
+  developer: 'Developer',
+}

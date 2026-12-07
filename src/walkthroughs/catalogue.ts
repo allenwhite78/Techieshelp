@@ -1,0 +1,70 @@
+/**
+ * Every planned walkthrough, in build order (claude/build-handoff-content-expansion.md, A.4).
+ * Light on purpose: the roadmap and sync script import this without pulling in scene code.
+ * Flip `status` as each one ships; `intro` is the curated paragraph shown above the transcript.
+ */
+import type { Notation, WalkthroughCategory } from './types'
+
+export type WalkthroughStatus = 'planned' | 'beta' | 'live'
+export type CatalogueItem = { slug: string; title: string; category: WalkthroughCategory; notation: Notation; status: WalkthroughStatus; intro?: string }
+
+const W = (slug: string, title: string, category: WalkthroughCategory, notation: Notation = 'network', status: WalkthroughStatus = 'planned'): CatalogueItem => ({ slug, title, category, notation, status })
+
+export const WALKTHROUGHS: CatalogueItem[] = [
+  {
+    ...W('kerberos-authentication', 'Kerberos authentication, step by step', 'identity-security', 'archimate', 'beta'),
+    intro: 'Kerberos is how Windows domains prove who you are. You sign in once, get a ticket, and that ticket gets you more tickets for each service you use, so your password never crosses the network and servers don’t have to ask a domain controller every time. This walkthrough follows one user from signing in to opening a file share, drawn in ArchiMate notation: a Business Actor, a Device, the domain controller and file server as Nodes, and Flow relationships for each message.',
+  },
+  W('ntlm-challenge-response', 'NTLM challenge/response, and why it’s being retired', 'identity-security', 'sequence'),
+  W('oauth2-authorisation-code-pkce', 'OAuth 2.0 authorisation code + PKCE', 'identity-security', 'sequence'),
+  W('saml-single-sign-on', 'SAML single sign-on: SP- and IdP-initiated', 'identity-security', 'sequence'),
+  W('openid-connect-tokens', 'OpenID Connect: ID tokens vs access tokens', 'identity-security', 'sequence'),
+  W('conditional-access-evaluation', 'Entra ID Conditional Access policy evaluation', 'identity-security', 'archimate'),
+  W('mfa-number-matching', 'MFA push with number matching', 'identity-security', 'sequence'),
+  W('zero-trust-request-path', 'Zero Trust request path', 'identity-security', 'archimate'),
+  W('ransomware-kill-chain', 'Ransomware kill chain and where each control stops it', 'identity-security', 'archimate'),
+  W('pki-certificate-chain', 'PKI and certificate chain validation', 'identity-security', 'network'),
+  W('dns-resolution', 'DNS resolution: recursive vs iterative, caching and TTL', 'networking'),
+  W('tls-13-handshake', 'TLS 1.3 handshake', 'networking', 'sequence'),
+  W('tcp-handshake', 'TCP three-way handshake and teardown', 'networking', 'sequence'),
+  W('dhcp-dora', 'DHCP DORA', 'networking', 'sequence'),
+  W('nat-port-forwarding', 'NAT and port forwarding', 'networking'),
+  W('bgp-route-propagation', 'BGP route propagation and a route leak', 'networking'),
+  W('vpn-vs-ztna', 'Site-to-site VPN vs ZTNA', 'networking'),
+  W('load-balancer-backend-choice', 'How a load balancer chooses a backend', 'networking'),
+  W('cdn-cache-hit-miss', 'CDN cache hit vs miss', 'networking'),
+  W('mail-flow-spf-dkim-dmarc', 'Mail flow with SPF, DKIM and DMARC checks', 'email', 'archimate'),
+  W('exchange-hybrid-mail-routing', 'Exchange hybrid mail routing', 'email', 'archimate'),
+  W('azure-hub-spoke-packet-path', 'Azure hub-and-spoke packet path', 'cloud-infrastructure'),
+  W('private-endpoint-dns', 'Private endpoint DNS resolution', 'cloud-infrastructure'),
+  W('autoscaling-under-load', 'Autoscaling under load', 'cloud-infrastructure'),
+  W('kubernetes-service-request', 'Kubernetes: pod scheduling and a Service request', 'cloud-infrastructure'),
+  W('container-build-deploy', 'Container build → registry → deploy', 'cloud-infrastructure', 'c4'),
+  W('blue-green-vs-canary', 'Blue/green vs canary deployment', 'cloud-infrastructure'),
+  W('backup-3-2-1-restore', 'Backup 3-2-1 and a restore', 'cloud-infrastructure'),
+  W('dr-failover-failback', 'Disaster recovery failover and failback', 'cloud-infrastructure'),
+  W('request-through-all-layers', 'One request through all ArchiMate layers', 'archimate', 'archimate'),
+  W('capability-to-application-map', 'Capability map to application mapping', 'archimate', 'archimate'),
+  W('value-stream', 'Value stream walkthrough', 'archimate', 'archimate'),
+  W('baseline-to-target-architecture', 'Baseline → transition → target architecture', 'archimate', 'archimate'),
+  W('motivation-chain', 'Motivation chain: stakeholder to requirement', 'archimate', 'archimate'),
+  W('etl-vs-elt', 'ETL vs ELT', 'data-integration', 'c4'),
+  W('event-driven-pub-sub', 'Event-driven architecture: publish/subscribe fan-out', 'data-integration', 'c4'),
+  W('change-data-capture', 'Change data capture (CDC) replication', 'data-integration', 'c4'),
+  W('api-gateway-lifecycle', 'API gateway request lifecycle', 'data-integration', 'c4'),
+  W('medallion-lakehouse', 'Medallion lakehouse: bronze → silver → gold', 'data-integration', 'c4'),
+  W('llm-request-flow', 'How an LLM request flows', 'ai', 'c4'),
+  W('rag-retrieval-augmented-generation', 'Retrieval-augmented generation (RAG)', 'ai', 'c4'),
+  W('embeddings-vector-search', 'Embeddings and vector search', 'ai', 'c4'),
+  W('ai-agent-tool-calls', 'An AI agent calling tools', 'ai', 'sequence'),
+  W('incident-lifecycle', 'Incident lifecycle and escalation', 'itsm-sre', 'archimate'),
+  W('change-advisory-board', 'Change advisory board (CAB) flow', 'itsm-sre', 'archimate'),
+  W('slo-error-budget-burn', 'SLOs and error budget burn', 'itsm-sre', 'c4'),
+  W('alert-on-call-postmortem', 'Alert → on-call → post-mortem', 'itsm-sre', 'sequence'),
+  W('git-branching-strategies', 'Git branching: trunk-based vs GitFlow', 'developer', 'c4'),
+  W('cicd-pipeline-stages', 'CI/CD pipeline stages', 'developer', 'c4'),
+  W('what-happens-when-you-type-a-url', 'What happens when you type a URL', 'developer'),
+]
+
+export const catalogueItem = (slug: string) => WALKTHROUGHS.find((w) => w.slug === slug)
+export const shipped = () => WALKTHROUGHS.filter((w) => w.status !== 'planned')

@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     articles: Article;
     apps: App;
+    walkthroughs: Walkthrough;
     authors: Author;
     media: Media;
     categories: Category;
@@ -87,6 +88,7 @@ export interface Config {
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     apps: AppsSelect<false> | AppsSelect<true>;
+    walkthroughs: WalkthroughsSelect<false> | WalkthroughsSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -720,6 +722,112 @@ export interface Sponsor {
   createdAt: string;
 }
 /**
+ * Each walkthrough has a page at /walkthroughs/<slug>. Planned ones are listed as coming soon and not indexed.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "walkthroughs".
+ */
+export interface Walkthrough {
+  id: number;
+  title: string;
+  /**
+   * One or two sentences for cards, feeds and the default meta description.
+   */
+  summary?: string | null;
+  /**
+   * The paragraph above the transcript: what this explains and why it matters.
+   */
+  intro?: string | null;
+  relatedApps?: (number | App)[] | null;
+  relatedArticles?: (number | Article)[] | null;
+  relatedWalkthroughs?: (number | Walkthrough)[] | null;
+  /**
+   * Cheat sheet slugs. Shown once those sheets exist.
+   */
+  relatedCheatSheets?: string[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Set from the scene in code.
+   */
+  slug: string;
+  /**
+   * Which coded scene this page plays.
+   */
+  sceneSlug:
+    | 'kerberos-authentication'
+    | 'ntlm-challenge-response'
+    | 'oauth2-authorisation-code-pkce'
+    | 'saml-single-sign-on'
+    | 'openid-connect-tokens'
+    | 'conditional-access-evaluation'
+    | 'mfa-number-matching'
+    | 'zero-trust-request-path'
+    | 'ransomware-kill-chain'
+    | 'pki-certificate-chain'
+    | 'dns-resolution'
+    | 'tls-13-handshake'
+    | 'tcp-handshake'
+    | 'dhcp-dora'
+    | 'nat-port-forwarding'
+    | 'bgp-route-propagation'
+    | 'vpn-vs-ztna'
+    | 'load-balancer-backend-choice'
+    | 'cdn-cache-hit-miss'
+    | 'mail-flow-spf-dkim-dmarc'
+    | 'exchange-hybrid-mail-routing'
+    | 'azure-hub-spoke-packet-path'
+    | 'private-endpoint-dns'
+    | 'autoscaling-under-load'
+    | 'kubernetes-service-request'
+    | 'container-build-deploy'
+    | 'blue-green-vs-canary'
+    | 'backup-3-2-1-restore'
+    | 'dr-failover-failback'
+    | 'request-through-all-layers'
+    | 'capability-to-application-map'
+    | 'value-stream'
+    | 'baseline-to-target-architecture'
+    | 'motivation-chain'
+    | 'etl-vs-elt'
+    | 'event-driven-pub-sub'
+    | 'change-data-capture'
+    | 'api-gateway-lifecycle'
+    | 'medallion-lakehouse'
+    | 'llm-request-flow'
+    | 'rag-retrieval-augmented-generation'
+    | 'embeddings-vector-search'
+    | 'ai-agent-tool-calls'
+    | 'incident-lifecycle'
+    | 'change-advisory-board'
+    | 'slo-error-budget-burn'
+    | 'alert-on-call-postmortem'
+    | 'git-branching-strategies'
+    | 'cicd-pipeline-stages'
+    | 'what-happens-when-you-type-a-url';
+  status: 'planned' | 'beta' | 'live';
+  category:
+    | 'identity-security'
+    | 'networking'
+    | 'email'
+    | 'cloud-infrastructure'
+    | 'archimate'
+    | 'data-integration'
+    | 'ai'
+    | 'itsm-sre'
+    | 'developer';
+  notation?: ('archimate' | 'c4' | 'network' | 'sequence') | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Schedule direct sponsor ads, Google AdSense units or custom ad code into any slot. Several ads in one slot rotate by weight.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -899,6 +1007,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'apps';
         value: number | App;
+      } | null)
+    | ({
+        relationTo: 'walkthroughs';
+        value: number | Walkthrough;
       } | null)
     | ({
         relationTo: 'authors';
@@ -1091,6 +1203,34 @@ export interface AppsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "walkthroughs_select".
+ */
+export interface WalkthroughsSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  intro?: T;
+  relatedApps?: T;
+  relatedArticles?: T;
+  relatedWalkthroughs?: T;
+  relatedCheatSheets?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  sceneSlug?: T;
+  status?: T;
+  category?: T;
+  notation?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

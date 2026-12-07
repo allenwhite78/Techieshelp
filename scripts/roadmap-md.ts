@@ -1,6 +1,7 @@
 /** Regenerates ROADMAP.md from src/seed/roadmap.ts:  npm run roadmap */
 import { writeFileSync } from 'fs'
-import { CATEGORIES, TOOLS, WAVES, type Wave } from '../src/seed/roadmap'
+import { CATEGORIES, CONTENT_TYPES, FUTURE_FEATURES, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
+import { CATEGORY_LABELS } from '../src/walkthroughs/types'
 
 const STATUS: Record<string, string> = { live: '✅ Live', beta: '🧪 Beta', 'coming-soon': '🛠 In development', planned: '📋 Planned' }
 const cat = (slug: string) => CATEGORIES.find((c) => c.slug === slug)!.name
@@ -30,6 +31,17 @@ for (const c of CATEGORIES) {
   }
   lines.push('')
 }
+
+lines.push('## Content beyond tools', '', '| Content | Path | Wave | Status | What it is |', '|---|---|---|---|---|')
+const CSTATUS: Record<string, string> = { live: '✅ Live', beta: '🧪 Beta', 'in-development': '🛠 In development', planned: '📋 Planned' }
+for (const c of CONTENT_TYPES) lines.push(`| **${c.name}** | \`${c.path}\` | ${c.wave} | ${CSTATUS[c.status]} | ${c.summary} |`)
+lines.push('')
+lines.push('### Walkthroughs', '', `${WALKTHROUGHS.filter((w) => w.status !== 'planned').length} of ${WALKTHROUGHS.length} built. Scenes live in \`src/walkthroughs/scenes\`; run \`npm run sync:walkthroughs\` after a release.`, '', '| # | Walkthrough | Category | Notation | Status |', '|---|---|---|---|---|')
+WALKTHROUGHS.forEach((w, i) => lines.push(`| ${i + 1} | **${w.title}** <br>\`/walkthroughs/${w.slug}\` | ${CATEGORY_LABELS[w.category]} | ${w.notation} | ${CSTATUS[w.status]} |`))
+lines.push('')
+lines.push('### Future ideas (backlog only)', '')
+for (const [n, d] of FUTURE_FEATURES) lines.push(`- 📋 **${n}**: ${d}`)
+lines.push('')
 
 lines.push('## How to ship a tool', '', 'Every tool follows [APP_PRINCIPLES.md](APP_PRINCIPLES.md) and its Definition of Done checklist.', '')
 lines.push('1. Build `src/apps/<Name>.tsx` (client component, shared `.tool` styles) and register it in `src/apps/registry.tsx` + `src/apps/options.ts`.')

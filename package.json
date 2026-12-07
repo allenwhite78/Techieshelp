@@ -16,6 +16,7 @@
     "roadmap": "tsx scripts/roadmap-md.ts",
     "test": "vitest run",
     "sync:tools": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-tools.ts",
+    "sync:walkthroughs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-walkthroughs.ts",
     "import:articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-articles.ts"
   },
   "dependencies": {
@@ -29,7 +30,9 @@
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
     "geist": "^1.9.2",
+    "gifenc": "1.0.3",
     "graphql": "^16.8.1",
+    "mediabunny": "1.66.5",
     "next": "16.4.6",
     "payload": "3.94.2",
     "react": "19.2.9",

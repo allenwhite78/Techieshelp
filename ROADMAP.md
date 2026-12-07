@@ -535,6 +535,87 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **IT Interview Question Bank** <br>`/apps/interview-question-bank` | Questions by role and level, with what a good answer covers. | 8 | ✅ Live |  | careers |
 | **Contract Renewal Calendar** <br>`/apps/contract-renewal-calendar` | Contracts, notice periods and renewal dates give a timeline, notice-by alerts and an ICS calendar. | 8 | ✅ Live | Cloud & FinOps | budgeting, cost |
 
+## Content beyond tools
+
+| Content | Path | Wave | Status | What it is |
+|---|---|---|---|---|
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. Engine plus the Kerberos demo first; 49 more after review. |
+| **Patch Tuesday** | `/patch-tuesday` | 10b | 📋 Planned | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. |
+| **Cheat sheets** | `/cheat-sheets` | 11 | 📋 Planned | Dense one- or two-page references with copy buttons, print layouts and PDFs. About 36 sheets. |
+| **Templates** | `/templates` | 12 | 📋 Planned | Word and PowerPoint templates for IT work in one clean house style. About 36 templates. |
+
+### Walkthroughs
+
+1 of 50 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+
+| # | Walkthrough | Category | Notation | Status |
+|---|---|---|---|---|
+| 1 | **Kerberos authentication, step by step** <br>`/walkthroughs/kerberos-authentication` | Identity and security | archimate | 🧪 Beta |
+| 2 | **NTLM challenge/response, and why it’s being retired** <br>`/walkthroughs/ntlm-challenge-response` | Identity and security | sequence | 📋 Planned |
+| 3 | **OAuth 2.0 authorisation code + PKCE** <br>`/walkthroughs/oauth2-authorisation-code-pkce` | Identity and security | sequence | 📋 Planned |
+| 4 | **SAML single sign-on: SP- and IdP-initiated** <br>`/walkthroughs/saml-single-sign-on` | Identity and security | sequence | 📋 Planned |
+| 5 | **OpenID Connect: ID tokens vs access tokens** <br>`/walkthroughs/openid-connect-tokens` | Identity and security | sequence | 📋 Planned |
+| 6 | **Entra ID Conditional Access policy evaluation** <br>`/walkthroughs/conditional-access-evaluation` | Identity and security | archimate | 📋 Planned |
+| 7 | **MFA push with number matching** <br>`/walkthroughs/mfa-number-matching` | Identity and security | sequence | 📋 Planned |
+| 8 | **Zero Trust request path** <br>`/walkthroughs/zero-trust-request-path` | Identity and security | archimate | 📋 Planned |
+| 9 | **Ransomware kill chain and where each control stops it** <br>`/walkthroughs/ransomware-kill-chain` | Identity and security | archimate | 📋 Planned |
+| 10 | **PKI and certificate chain validation** <br>`/walkthroughs/pki-certificate-chain` | Identity and security | network | 📋 Planned |
+| 11 | **DNS resolution: recursive vs iterative, caching and TTL** <br>`/walkthroughs/dns-resolution` | Networking | network | 📋 Planned |
+| 12 | **TLS 1.3 handshake** <br>`/walkthroughs/tls-13-handshake` | Networking | sequence | 📋 Planned |
+| 13 | **TCP three-way handshake and teardown** <br>`/walkthroughs/tcp-handshake` | Networking | sequence | 📋 Planned |
+| 14 | **DHCP DORA** <br>`/walkthroughs/dhcp-dora` | Networking | sequence | 📋 Planned |
+| 15 | **NAT and port forwarding** <br>`/walkthroughs/nat-port-forwarding` | Networking | network | 📋 Planned |
+| 16 | **BGP route propagation and a route leak** <br>`/walkthroughs/bgp-route-propagation` | Networking | network | 📋 Planned |
+| 17 | **Site-to-site VPN vs ZTNA** <br>`/walkthroughs/vpn-vs-ztna` | Networking | network | 📋 Planned |
+| 18 | **How a load balancer chooses a backend** <br>`/walkthroughs/load-balancer-backend-choice` | Networking | network | 📋 Planned |
+| 19 | **CDN cache hit vs miss** <br>`/walkthroughs/cdn-cache-hit-miss` | Networking | network | 📋 Planned |
+| 20 | **Mail flow with SPF, DKIM and DMARC checks** <br>`/walkthroughs/mail-flow-spf-dkim-dmarc` | Email | archimate | 📋 Planned |
+| 21 | **Exchange hybrid mail routing** <br>`/walkthroughs/exchange-hybrid-mail-routing` | Email | archimate | 📋 Planned |
+| 22 | **Azure hub-and-spoke packet path** <br>`/walkthroughs/azure-hub-spoke-packet-path` | Cloud and infrastructure | network | 📋 Planned |
+| 23 | **Private endpoint DNS resolution** <br>`/walkthroughs/private-endpoint-dns` | Cloud and infrastructure | network | 📋 Planned |
+| 24 | **Autoscaling under load** <br>`/walkthroughs/autoscaling-under-load` | Cloud and infrastructure | network | 📋 Planned |
+| 25 | **Kubernetes: pod scheduling and a Service request** <br>`/walkthroughs/kubernetes-service-request` | Cloud and infrastructure | network | 📋 Planned |
+| 26 | **Container build → registry → deploy** <br>`/walkthroughs/container-build-deploy` | Cloud and infrastructure | c4 | 📋 Planned |
+| 27 | **Blue/green vs canary deployment** <br>`/walkthroughs/blue-green-vs-canary` | Cloud and infrastructure | network | 📋 Planned |
+| 28 | **Backup 3-2-1 and a restore** <br>`/walkthroughs/backup-3-2-1-restore` | Cloud and infrastructure | network | 📋 Planned |
+| 29 | **Disaster recovery failover and failback** <br>`/walkthroughs/dr-failover-failback` | Cloud and infrastructure | network | 📋 Planned |
+| 30 | **One request through all ArchiMate layers** <br>`/walkthroughs/request-through-all-layers` | ArchiMate specials | archimate | 📋 Planned |
+| 31 | **Capability map to application mapping** <br>`/walkthroughs/capability-to-application-map` | ArchiMate specials | archimate | 📋 Planned |
+| 32 | **Value stream walkthrough** <br>`/walkthroughs/value-stream` | ArchiMate specials | archimate | 📋 Planned |
+| 33 | **Baseline → transition → target architecture** <br>`/walkthroughs/baseline-to-target-architecture` | ArchiMate specials | archimate | 📋 Planned |
+| 34 | **Motivation chain: stakeholder to requirement** <br>`/walkthroughs/motivation-chain` | ArchiMate specials | archimate | 📋 Planned |
+| 35 | **ETL vs ELT** <br>`/walkthroughs/etl-vs-elt` | Data and integration | c4 | 📋 Planned |
+| 36 | **Event-driven architecture: publish/subscribe fan-out** <br>`/walkthroughs/event-driven-pub-sub` | Data and integration | c4 | 📋 Planned |
+| 37 | **Change data capture (CDC) replication** <br>`/walkthroughs/change-data-capture` | Data and integration | c4 | 📋 Planned |
+| 38 | **API gateway request lifecycle** <br>`/walkthroughs/api-gateway-lifecycle` | Data and integration | c4 | 📋 Planned |
+| 39 | **Medallion lakehouse: bronze → silver → gold** <br>`/walkthroughs/medallion-lakehouse` | Data and integration | c4 | 📋 Planned |
+| 40 | **How an LLM request flows** <br>`/walkthroughs/llm-request-flow` | AI | c4 | 📋 Planned |
+| 41 | **Retrieval-augmented generation (RAG)** <br>`/walkthroughs/rag-retrieval-augmented-generation` | AI | c4 | 📋 Planned |
+| 42 | **Embeddings and vector search** <br>`/walkthroughs/embeddings-vector-search` | AI | c4 | 📋 Planned |
+| 43 | **An AI agent calling tools** <br>`/walkthroughs/ai-agent-tool-calls` | AI | sequence | 📋 Planned |
+| 44 | **Incident lifecycle and escalation** <br>`/walkthroughs/incident-lifecycle` | ITSM and SRE | archimate | 📋 Planned |
+| 45 | **Change advisory board (CAB) flow** <br>`/walkthroughs/change-advisory-board` | ITSM and SRE | archimate | 📋 Planned |
+| 46 | **SLOs and error budget burn** <br>`/walkthroughs/slo-error-budget-burn` | ITSM and SRE | c4 | 📋 Planned |
+| 47 | **Alert → on-call → post-mortem** <br>`/walkthroughs/alert-on-call-postmortem` | ITSM and SRE | sequence | 📋 Planned |
+| 48 | **Git branching: trunk-based vs GitFlow** <br>`/walkthroughs/git-branching-strategies` | Developer | c4 | 📋 Planned |
+| 49 | **CI/CD pipeline stages** <br>`/walkthroughs/cicd-pipeline-stages` | Developer | c4 | 📋 Planned |
+| 50 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | 📋 Planned |
+
+### Future ideas (backlog only)
+
+- 📋 **Daily IT puzzle**: Wordle-style subnet, port or regex of the day, with streaks and a shareable result.
+- 📋 **Weekly "fix this broken config" challenge**: A broken config each week; spot the fault.
+- 📋 **Monthly newsletter**: Tools, Patch Tuesday, Microsoft 365 roadmap changes and one article; optional email-gated template downloads.
+- 📋 **Public roadmap voting**: Let visitors vote on what gets built next.
+- 📋 **Feedback widget on every tool**: Useful, bug or suggestion, in one click.
+- 📋 **Giscus comments**: GitHub Discussions comments on articles and tools.
+- 📋 **Community snippet library**: PowerShell, KQL, Bash, Graph and Terraform snippets with moderation and votes.
+- 📋 **War stories**: Anonymised incident write-ups, submitted and edited.
+- 📋 **Certification study hubs**: Objective checklists and original practice questions for AZ-104, SC-300, MS-102 and others.
+- 📋 **Cloud service mapper**: Azure, AWS and Google Cloud equivalents, seeded from the cheat sheet.
+- 📋 **State of UK IT survey and annual report**: A yearly survey and report.
+- 📋 **Patch Tuesday for other vendors**: Adobe, Chrome and others. Out of scope for now.
+
 ## How to ship a tool
 
 Every tool follows [APP_PRINCIPLES.md](APP_PRINCIPLES.md) and its Definition of Done checklist.

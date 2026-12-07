@@ -322,6 +322,16 @@ docker image rm ghcr.io/allenwhite78/techieshelp:seed
 
 It ends with `[articles] done ✓ … created, … updated, … skipped`. Run `sync:tools` first if the release also adds tools. Add `-e ARTICLES_DRAFT=1` after `run --rm` to create new articles as drafts instead, or `-e ARTICLES_UPDATE=<article-slug>` to overwrite one article from the code.
 
+**When a release adds or finishes walkthroughs** (`src/walkthroughs/`), sync their pages. It creates every walkthrough in the catalogue (planned ones show as "coming soon" and aren't indexed), updates status and category from the code, and fills intro text and related links only where they're empty:
+
+```bash
+docker compose --profile seed pull techieshelp-seed
+docker compose --profile seed run --rm techieshelp-seed npm run sync:walkthroughs
+docker image rm ghcr.io/allenwhite78/techieshelp:seed
+```
+
+It ends with `[walkthroughs] done ✓ … created, … updated`. Run it after `sync:tools` and `import:articles`, so related tools and articles can be linked.
+
 ---
 
 ## If something goes wrong
