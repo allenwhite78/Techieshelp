@@ -167,7 +167,8 @@ Use these instead of building your own, and every principle above comes for free
 | Output with Copy + Download | `<OutputBox tool label value filename>` |
 | Labelled input with inline error (no layout shift) | `<Field label hint error>{(id) => <input id={id} />}</Field>` |
 | Radio group / checkbox | `<Segmented>` / `<Check>` |
-| Shareable URL state (non-sensitive tools only) | `const [state, set, reset] = useUrlState(SAMPLE, query)` |
+| Shareable URL state (non-sensitive tools only) | `const [state, set, reset] = useUrlState(SAMPLE, query)`, or `useUrlState(SAMPLE, query, '1', 'hash')` for environment details |
+| Settings remembered in this browser | `const [state, set, forget] = useLocalDraft(TOOL, initial)` |
 | Ctrl/⌘+Enter | `useRunShortcut(run)` |
 | Live output on large input | `useDebounced(value)` |
 | GA4 event (never values) | `track('app_use', { app, action })` |
