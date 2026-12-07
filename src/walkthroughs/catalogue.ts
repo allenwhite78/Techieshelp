@@ -183,13 +183,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('ai-agent-tool-calls', 'An AI agent calling tools', 'ai', 'sequence', 'beta'),
     intro: 'An AI agent is a language model working in a loop with tools. This sequence diagram follows an agent closing a helpdesk ticket: the model requests tool calls, the application runs them and returns results, a human approves the action that changes data, and guardrails keep the whole loop safe.',
   },
-  W('incident-lifecycle', 'Incident lifecycle and escalation', 'itsm-sre', 'archimate'),
-  W('change-advisory-board', 'Change advisory board (CAB) flow', 'itsm-sre', 'archimate'),
-  W('slo-error-budget-burn', 'SLOs and error budget burn', 'itsm-sre', 'c4'),
-  W('alert-on-call-postmortem', 'Alert → on-call → post-mortem', 'itsm-sre', 'sequence'),
-  W('git-branching-strategies', 'Git branching: trunk-based vs GitFlow', 'developer', 'c4'),
-  W('cicd-pipeline-stages', 'CI/CD pipeline stages', 'developer', 'c4'),
-  W('what-happens-when-you-type-a-url', 'What happens when you type a URL', 'developer'),
+  {
+    ...W('incident-lifecycle', 'Incident lifecycle and escalation', 'itsm-sre', 'archimate', 'beta'),
+    intro: 'Incident management is about one thing: getting the service back as fast as possible. This walkthrough follows an email outage through logging, prioritising by impact and urgency, functional and hierarchical escalation, resolution and closure, then the hand-off to problem management. It is drawn in ArchiMate notation as a chain of Business Processes with the roles assigned to them.',
+  },
+  {
+    ...W('change-advisory-board', 'Change advisory board (CAB) flow', 'itsm-sre', 'archimate', 'beta'),
+    intro: 'Change control exists because many outages start with a change. This walkthrough follows a request for change through assessment, CAB review, scheduling, implementation and review, and shows how standard changes skip the board and emergency changes take a faster path. It is drawn in ArchiMate notation.',
+  },
+  {
+    ...W('slo-error-budget-burn', 'SLOs and error budget burn', 'itsm-sre', 'c4', 'beta'),
+    intro: 'Service level objectives turn reliability into a number a team can manage. This walkthrough, in C4 notation, defines an SLI and a 99.9% SLO, shows the error budget being spent, a bad release burning it twenty times too fast, the burn-rate alert that pages on-call, and what a team does when the budget runs out.',
+  },
+  {
+    ...W('alert-on-call-postmortem', 'Alert → on-call → post-mortem', 'itsm-sre', 'sequence', 'beta'),
+    intro: 'This sequence diagram follows a production problem from the moment an alert fires: paging and acknowledgement, declaring an incident, mitigating first with a rollback, keeping stakeholders informed, and the blameless post-mortem with owned actions that stops it happening again.',
+  },
+  {
+    ...W('git-branching-strategies', 'Git branching: trunk-based vs GitFlow', 'developer', 'c4', 'beta'),
+    intro: 'Trunk-based development and GitFlow are the two branching strategies most teams choose between. This walkthrough draws both as branch lanes: short-lived branches merged to main with feature flags, then GitFlow’s develop, feature, release and hotfix branches, and explains which kind of team each suits.',
+  },
+  {
+    ...W('cicd-pipeline-stages', 'CI/CD pipeline stages', 'developer', 'c4', 'beta'),
+    intro: 'A CI/CD pipeline is a series of checks that a change must pass on its way to production, fastest first. This walkthrough, in C4 notation, follows one pull request through build, tests, security scans, a versioned artifact, staging, a release gate and a progressive production deploy, closing with the DORA metrics.',
+  },
+  {
+    ...W('what-happens-when-you-type-a-url', 'What happens when you type a URL', 'developer', 'network', 'beta'),
+    intro: 'The classic interview question as a walkthrough: everything between pressing Enter and seeing a page. It follows the browser through DNS, the TCP and TLS handshakes, an HTTP request via a CDN edge to the origin server and its database, and back to parsing and rendering, with links to the detailed walkthroughs for each step.',
+  },
 ]
 
 export const catalogueItem = (slug: string) => WALKTHROUGHS.find((w) => w.slug === slug)
