@@ -1266,3 +1266,9 @@ td .st-dot + input { width: calc(100% - 18px); }
 .ss-legend span { margin-right: 12px; }
 .pii-preview { font-family: inherit; font-size: 14px; }
 .pii-tag { font-size: 9px; font-weight: 700; letter-spacing: .04em; margin-left: 3px; color: var(--rc); vertical-align: super; }
+.le-answer { white-space: pre-wrap; border: 1px solid var(--line); border-radius: 10px; padding: 14px; line-height: 1.6; margin: 12px 0; min-height: 60px; }
+.le-caret { animation: le-blink 1s steps(2) infinite; color: var(--accent, currentColor); }
+@keyframes le-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .le-caret { animation: none; } }
+table.result.le-codes td, table.result.le-codes th { white-space: normal; text-align: left; vertical-align: top; }
+table.result.le-codes td:first-child { white-space: nowrap; }

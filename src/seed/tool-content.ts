@@ -3789,4 +3789,25 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is redacted text anonymous under GDPR?', answer: 'Usually not. Replacing names with placeholders is pseudonymisation: someone with context can often still work out who is who, so the data is still personal data.' },
     ],
   },
+  'local-log-explainer': {
+    component: 'local-log-explainer',
+    features: [
+      { title: 'An AI that never sees the internet', description: 'A small language model (Qwen2.5 0.5B or SmolLM2 360M) runs in your browser and explains the log. The log never leaves the page.' },
+      { title: 'Known codes, explained reliably', description: 'Common Windows, Linux, Kubernetes, HTTP, SQL and Entra codes are matched against a fixed list with their meaning and what to check, before any AI is involved.' },
+      { title: 'Log preparation built in', description: 'Repeated lines are collapsed, error lines kept with their context, IPs, hostnames and secrets redacted, and the whole thing trimmed to fit a small model.' },
+      { title: 'Four kinds of answer', description: 'A plain-English explanation, a troubleshooting checklist, a ticket update for a non-technical user, or an incident note with a timeline, streamed as it’s written.' },
+    ],
+    howTo: [
+      { step: 'Paste the log', detail: 'The type, error count and any known codes appear straight away.' },
+      { step: 'Load a model', detail: 'Qwen2.5 0.5B (about 500 MB) or SmolLM2 360M (about 300 to 370 MB), downloaded once and cached.' },
+      { step: 'Pick an answer type', detail: 'Explain, next steps, ticket update or incident note, plus an optional question.' },
+      { step: 'Check and copy', detail: 'Read it against the log, then copy it with the real values put back.' },
+    ],
+    faqs: [
+      { question: 'How good is a model this small?', answer: 'Good at summarising and spotting the obvious failure, weak at deep reasoning, and it can be confidently wrong. The known-codes table is deterministic; treat the AI answer as a second pair of eyes, not a diagnosis.' },
+      { question: 'Why redact if nothing is uploaded?', answer: 'For privacy you don’t need to. It still helps: the model can’t parrot real IPs and names, and a copied answer is safe to paste into a ticket. Real values are put back in the page if you want them.' },
+      { question: 'Why is it slow?', answer: 'Without WebGPU the model runs on your CPU. Use Chrome or Edge on a machine with a recent GPU for much faster answers, and keep the budget low.' },
+      { question: 'Is the log saved anywhere?', answer: 'No. It stays in this page and is gone when you close it. Only the model files are downloaded, from Hugging Face.' },
+    ],
+  },
 }

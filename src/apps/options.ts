@@ -189,5 +189,6 @@ export const appComponentOptions = [
   { label: 'Web Bluetooth BLE Explorer', value: 'ble-explorer' },
   { label: 'Semantic Search Playground', value: 'semantic-search-playground' },
   { label: 'Local PII Detector', value: 'local-pii-detector' },
+  { label: 'Local Log & Error Explainer', value: 'local-log-explainer' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]
