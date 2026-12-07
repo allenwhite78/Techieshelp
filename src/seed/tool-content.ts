@@ -3748,4 +3748,24 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Why are some devices or services missing?', answer: 'Browsers block some services, such as keyboards and mice (HID), for security, and devices already connected to another app may not appear.' },
     ],
   },
+  'semantic-search-playground': {
+    component: 'semantic-search-playground',
+    features: [
+      { title: 'RAG retrieval you can see', description: 'Paste documents, chunk them, embed every chunk with a small model on your device, and search by meaning.' },
+      { title: 'Chunking you can tune', description: 'Split by paragraph, sentence or fixed word count, with size and overlap sliders, and see the effect on chunk counts immediately.' },
+      { title: 'Semantic versus keyword', description: 'Each result shows its cosine similarity and where plain BM25 keyword search would have ranked it, so you see what embeddings add.' },
+      { title: 'A map of meaning', description: 'A 2D projection of every chunk’s vector, coloured by document, with your query and the top matches marked.' },
+    ],
+    howTo: [
+      { step: 'Load the model', detail: 'About 23 MB, downloaded once and cached by your browser.' },
+      { step: 'Paste documents', detail: 'Separate them with a line of three dashes.' },
+      { step: 'Chunk and embed', detail: 'Pick a split, size and overlap, then embed.' },
+      { step: 'Search', detail: 'Ask in your own words and compare the semantic and keyword ranks.' },
+    ],
+    faqs: [
+      { question: 'What is an embedding?', answer: 'A list of numbers (here 384) that represents the meaning of a piece of text. Texts about similar things get similar vectors, so you can find related text by comparing vectors instead of words.' },
+      { question: 'What chunk size should I use?', answer: 'Big enough to hold a complete idea, small enough to be specific: often 100 to 300 words for documentation. Overlap of 10 to 20% stops ideas being cut in half.' },
+      { question: 'Are my documents uploaded?', answer: 'No. The model runs in your browser; only the model files are downloaded, once, from Hugging Face.' },
+    ],
+  },
 }

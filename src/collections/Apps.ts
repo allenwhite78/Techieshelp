@@ -140,6 +140,7 @@ export const Apps: CollectionConfig = {
       options: [
         { label: 'Runs in the browser (nothing uploaded)', value: 'browser' },
         { label: 'Uses a server / AI service', value: 'ai' },
+        { label: 'Runs an AI model on the device (downloads once)', value: 'local-ai' },
       ],
     },
     { name: 'icon', type: 'text', defaultValue: '⌘', admin: { position: 'sidebar', description: 'Emoji or 1–2 characters shown as the app glyph.' } },

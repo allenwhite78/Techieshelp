@@ -196,5 +196,6 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'contract-renewal-calendar': dynamic(() => import('./Renewals')),
   'web-serial-terminal': dynamic(() => import('./SerialTerm')),
   'ble-explorer': dynamic(() => import('./BleExplorer')),
+  'semantic-search-playground': dynamic(() => import('./SemanticSearch')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

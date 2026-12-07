@@ -187,5 +187,6 @@ export const appComponentOptions = [
   { label: 'Contract Renewal Calendar', value: 'contract-renewal-calendar' },
   { label: 'Web Serial Terminal', value: 'web-serial-terminal' },
   { label: 'Web Bluetooth BLE Explorer', value: 'ble-explorer' },
+  { label: 'Semantic Search Playground', value: 'semantic-search-playground' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

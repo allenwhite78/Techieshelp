@@ -6,6 +6,8 @@ RUN apk add --no-cache libc6-compat
 FROM base AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
+# Transformers.js runs in the browser (onnxruntime-web); skip onnxruntime-node's native download.
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 RUN npm ci --no-audit --no-fund
 
 FROM base AS builder
