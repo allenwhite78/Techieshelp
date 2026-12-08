@@ -1,0 +1,38 @@
+# TEMPORARY (removed before merge): dry-run the bot against live Microsoft data from the feature branch,
+# because workflow_dispatch only works once a workflow is on main.
+name: Patch Tuesday dry run (branch)
+on:
+  push:
+    branches: [feature/patch-tuesday]
+    paths: ['scripts/patch-tuesday/**', 'src/patch-tuesday/**', '.github/workflows/patch-tuesday-dryrun.yml']
+permissions:
+  contents: read
+jobs:
+  dry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
+      - run: npx tsx scripts/patch-tuesday/run.ts --backfill 6 --dry-run --out pt-out
+        env:
+          PT_CACHE_DIR: .pt-cache
+      - name: Commit the built releases (not the raw CVRF) for local page testing
+        run: |
+          mkdir -p dryrun && cp pt-out/*.json dryrun/ 2>/dev/null || true
+          rm -f dryrun/raw-cvrf-*.json
+          ls -la dryrun
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pt-dryrun
+          path: |
+            pt-out/*.json
+            pt-out/summary.txt
+            !pt-out/raw-cvrf-*.json
+          retention-days: 7

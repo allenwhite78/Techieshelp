@@ -1,12 +1,11 @@
 # Captures real Microsoft source data (MSRC CVRF, CISA KEV, support and release-health pages) as test fixtures.
-# Runs in GitHub Actions only, on demand. The raw capture is kept as an artifact for 14 days.
+# Runs in GitHub Actions only. The raw capture is kept as an artifact for 14 days.
 name: Patch Tuesday fixture capture
 
+# Run by hand (Actions → Patch Tuesday fixture capture → Run workflow) on a feature branch when the
+# scrapers need fresh real pages. It commits the trimmed fixtures back to that branch, never to main.
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/patch-tuesday]
-    paths: [scripts/patch-tuesday/capture-fixtures.mjs, scripts/patch-tuesday/trim-fixtures.mjs]
 
 # Writes the trimmed fixtures back to the branch that ran it (never main).
 permissions:

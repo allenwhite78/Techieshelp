@@ -1,7 +1,7 @@
 {
   "name": "techieshelp",
   "version": "1.0.0",
-  "description": "Techies Help — practical tools and insight for people who run technology",
+  "description": "Techies Help \u2014 practical tools and insight for people who run technology",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -17,7 +17,9 @@
     "test": "vitest run",
     "sync:tools": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-tools.ts",
     "sync:walkthroughs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-walkthroughs.ts",
-    "import:articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-articles.ts"
+    "import:articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-articles.ts",
+    "playbooks": "tsx scripts/playbooks.ts",
+    "patch-tuesday": "tsx scripts/patch-tuesday/run.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

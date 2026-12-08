@@ -1,0 +1,82 @@
+# Patch Tuesday bot (content expansion handoff, part B). Reads Microsoft's public security data, builds the
+# month's release and publishes it to the site through the Payload API as the least-privilege "patch-bot" user.
+# Everything heavy (fetching, parsing) happens here: the droplet only serves the pages.
+#
+# Needs the repository secret PAYLOAD_PATCH_BOT_KEY (the patch-bot user's API key). Problems open or update a
+# GitHub issue labelled "patch-tuesday", so GitHub emails the repo owner.
+name: Patch Tuesday
+
+on:
+  schedule:
+    # Every Tuesday, hourly 17:00–21:00 UTC: covers 18:00 UK in both GMT and BST. Exits early unless
+    # Microsoft's CVRF list has a new or revised document.
+    - cron: '0 17-21 * * 2'
+    # Every morning: revisions, out-of-band releases and known-issue status changes for the latest months.
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'One month to (re)build, as MSRC writes it, e.g. 2026-Nov. Leave empty for the latest.'
+        required: false
+        default: ''
+      backfill:
+        description: 'Or: rebuild the latest N months (e.g. 6 for the launch backfill).'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Build and upload the result as an artifact without publishing or opening issues.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: patch-tuesday
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
+      - name: Restore the page cache (ETag / Last-Modified)
+        uses: actions/cache@v4
+        with:
+          path: .pt-cache
+          key: pt-cache-${{ github.run_id }}
+          restore-keys: pt-cache-
+      - name: Build and publish
+        env:
+          SITE_URL: https://techieshelp.com
+          PAYLOAD_PATCH_BOT_KEY: ${{ secrets.PAYLOAD_PATCH_BOT_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          PT_CACHE_DIR: .pt-cache
+          IN_MONTH: ${{ inputs.month }}
+          IN_BACKFILL: ${{ inputs.backfill }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          args=(--out pt-out)
+          if [ "$SCHEDULE" = "0 17-21 * * 2" ]; then args+=(--if-changed); fi
+          if [ -n "$IN_MONTH" ]; then args+=(--month "$IN_MONTH"); fi
+          if [ -n "$IN_BACKFILL" ]; then args+=(--backfill "$IN_BACKFILL"); fi
+          if [ "$IN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          npx tsx scripts/patch-tuesday/run.ts "${args[@]}"
+      - name: Keep the raw data for 90 days (debugging)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: patch-tuesday-${{ github.run_id }}
+          path: pt-out
+          retention-days: 90
+          if-no-files-found: ignore

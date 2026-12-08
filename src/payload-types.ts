@@ -70,6 +70,7 @@ export interface Config {
     articles: Article;
     apps: App;
     walkthroughs: Walkthrough;
+    'patch-releases': PatchRelease;
     authors: Author;
     media: Media;
     categories: Category;
@@ -89,6 +90,7 @@ export interface Config {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     apps: AppsSelect<false> | AppsSelect<true>;
     walkthroughs: WalkthroughsSelect<false> | WalkthroughsSelect<true>;
+    'patch-releases': PatchReleasesSelect<false> | PatchReleasesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -870,6 +872,75 @@ export interface Walkthrough {
   createdAt: string;
 }
 /**
+ * Written automatically by the Patch Tuesday bot in GitHub Actions. Drafts are releases that failed validation; the bot opens a GitHub issue for each.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patch-releases".
+ */
+export interface PatchRelease {
+  id: number;
+  title: string;
+  /**
+   * Optional. Shown at the top of the page. The bot never changes this.
+   */
+  editorNote?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * The normalised release, written by the bot. Edit with care: the next run replaces it.
+   */
+  data?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * yyyy-mmm, e.g. 2027-jan.
+   */
+  slug: string;
+  status: 'published' | 'draft';
+  releaseDate: string;
+  /**
+   * When the bot last rebuilt this release.
+   */
+  lastSyncedAt?: string | null;
+  /**
+   * Set when a run failed validation and the live data was kept.
+   */
+  lastCheckedAt?: string | null;
+  /**
+   * When the content last really changed. Shown as “Updated” and used in the sitemap.
+   */
+  contentUpdatedAt?: string | null;
+  contentHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Schedule direct sponsor ads, Google AdSense units or custom ad code into any slot. Several ads in one slot rotate by weight.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -972,8 +1043,16 @@ export interface LegacyHit {
 export interface User {
   id: number;
   name?: string | null;
+  /**
+   * Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY.
+   */
+  role: 'admin' | 'patch-bot';
   updatedAt: string;
   createdAt: string;
+  enableAPIKey?: boolean | null;
+  apiKey?: string | null;
+  apiKeyIndex?: string | null;
+  hasAPIKey?: boolean | null;
   email: string;
   resetPasswordToken?: string | null;
   resetPasswordExpiration?: string | null;
@@ -1053,6 +1132,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'walkthroughs';
         value: number | Walkthrough;
+      } | null)
+    | ({
+        relationTo: 'patch-releases';
+        value: number | PatchRelease;
       } | null)
     | ({
         relationTo: 'authors';
@@ -1297,6 +1380,31 @@ export interface WalkthroughsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patch-releases_select".
+ */
+export interface PatchReleasesSelect<T extends boolean = true> {
+  title?: T;
+  editorNote?: T;
+  data?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  status?: T;
+  releaseDate?: T;
+  lastSyncedAt?: T;
+  lastCheckedAt?: T;
+  contentUpdatedAt?: T;
+  contentHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "authors_select".
  */
 export interface AuthorsSelect<T extends boolean = true> {
@@ -1469,8 +1577,13 @@ export interface LegacyHitsSelect<T extends boolean = true> {
  */
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
+  enableAPIKey?: T;
+  apiKey?: T;
+  apiKeyIndex?: T;
+  hasAPIKey?: T;
   email?: T;
   resetPasswordToken?: T;
   resetPasswordExpiration?: T;

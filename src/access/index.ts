@@ -1,11 +1,17 @@
 import type { Access, FieldAccess } from 'payload'
 
-export const isAdmin: Access = ({ req: { user } }) => Boolean(user)
-export const isAdminField: FieldAccess = ({ req: { user } }) => Boolean(user)
+type U = { role?: string | null } | null | undefined
+
+/** Signed-in editors. The "patch-bot" API user is not an editor: it can only touch patchReleases. */
+export const isEditor = (user: U) => Boolean(user) && user?.role !== 'patch-bot'
+export const isPatchBot = (user: U) => Boolean(user) && user?.role === 'patch-bot'
+
+export const isAdmin: Access = ({ req: { user } }) => isEditor(user as U)
+export const isAdminField: FieldAccess = ({ req: { user } }) => isEditor(user as U)
 export const anyone: Access = () => true
 
-/** Logged-in editors see everything; the public only sees published documents. */
+/** Editors see everything; the public only sees published documents. */
 export const publishedOrAdmin: Access = ({ req: { user } }) => {
-  if (user) return true
+  if (isEditor(user as U)) return true
   return { _status: { equals: 'published' } }
 }

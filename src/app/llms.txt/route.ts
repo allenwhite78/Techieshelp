@@ -1,4 +1,4 @@
-import { getApps, getArticles, getIntegrations, getSettings, getWalkthroughs } from '@/lib/data'
+import { getApps, getArticles, getIntegrations, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 /** llms.txt — a plain-markdown map of the site for AI assistants and agents (https://llmstxt.org). */
 export async function GET() {
-  const [s, i, apps, articles, topics, walks] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getWalkthroughs()])
+  const [s, i, apps, articles, topics, walks, patches] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getWalkthroughs(), getPatchReleaseList()])
   const lines = [
     `# ${s.siteName}`,
     '',
@@ -21,6 +21,14 @@ export async function GET() {
     `- [Roadmap of upcoming tools](${absoluteUrl('/roadmap')})`,
     '',
     ...(walks.length ? ['## Walkthroughs', ...walks.filter((w) => w.status !== 'planned').map((w) => `- [${w.title}](${absoluteUrl(`/walkthroughs/${w.slug}.md`)}): ${(w.summary ?? '').replace(/\s+/g, ' ')}`), ''] : []),
+    ...(patches.length
+      ? [
+          '## Patch Tuesday',
+          `- [Patch Tuesday hub](${absoluteUrl('/patch-tuesday')}): Microsoft's monthly security updates, what to patch first and known issues, refreshed daily`,
+          ...patches.slice(0, 6).map((r) => `- [${r.title}](${absoluteUrl(`/patch-tuesday/${r.slug}.md`)}): ${r.inShort.replace(/\s+/g, ' ')} Data: ${absoluteUrl(`/patch-tuesday/${r.slug}.json`)}`),
+          '',
+        ]
+      : []),
     '## Topics',
     ...topics.map((t) => `- [${t.name}](${absoluteUrl(`/topics/${t.slug}`)}): ${(t.description ?? '').replace(/\s+/g, ' ')}`),
     '',
@@ -34,6 +42,7 @@ export async function GET() {
     '',
     '## Optional',
     `- [RSS feed](${absoluteUrl('/feed.xml')})`,
+    `- [Patch Tuesday RSS feed](${absoluteUrl('/patch-tuesday/feed.xml')})`,
     `- [Sitemap](${absoluteUrl('/sitemap.xml')})`,
     `- [Full text of guides, walkthroughs and articles](${absoluteUrl('/llms-full.txt')})`,
   ]
