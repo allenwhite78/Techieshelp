@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en-US" dir=ltr>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Description of the security update for Microsoft Exchange Server Subscription Edition RTM November 10, 2026 (KB5133453) | Microsoft Support</title>
+	<meta name="author" content="MonicaLucas402" />
+<meta name="awa-articleGuid" content="c10a0b20-a61f-4d0a-a3a2-5470ad3228f5" />
+<meta name="awa-kb_id" content="5133453" />
+<meta name="depot_name" content="Learn.EndUser-Servicing-Exchange" />
+<meta name="description" content="Description of the security update for Microsoft Exchange Server Subscription Edition RTM November 10, 2026 (KB5133453)" />
+<meta name="disable_toc_fallback" content="true" />
+<meta name="document_id" content="5b76e907-82ab-820d-9880-59f33f9b137a" />
+<meta name="document_version_independent_id" content="5b76e907-82ab-820d-9880-59f33f9b137a" />
+<meta name="feedback_help_link_type" content="" />
+<meta name="feedback_help_link_url" content="" />
+<meta name="feedback_product_url" content="" />
+<meta name="feedback_system" content="Standard" />
+<meta name="git_commit_id" content="6db898f6b4667ed1e250dbf5ce242b060c27ef5b" />
+<meta name="gitcommit" content="https://github.com/MicrosoftDocs/enduser-servicing-exchange-pr/blob/6db898f6b4667ed1e250dbf5ce242b060c27ef5b/Exchange/server/update/2026/5133453.md" />
+<meta name="locale" content="en-us" />
+<meta name="ms.author" content="v-monlucas" />
+<meta name="ms.date" content="11/05/2026" />
+<meta name="ms.service" content="exchange" />
+<meta name="ms.topic" content="release-notes" />
+<meta name="original_content_git_url" content="https://github.com/MicrosoftDocs/enduser-servicing-exchange-pr/blob/live/Exchange/server/update/2026/5133453.md" />
+<meta name="page_type" content="conceptual" />
+<meta name="permissioned-type" content="public" />
+<meta name="schema" content="Conceptual" />
+<meta name="search.products" content="f9c38069-aa5a-3c3f-cc89-7b45fa31d3c0" />
+<meta name="site_name" content="SMC" />
+<meta name="updated_at" content="2026-11-10 08:21 PM" />
+<meta name="url-directory" content="topic" />
+<meta name="word_count" content="445" />
+	<link rel="canonical" href="https://support.microsoft.com/en-us/servicing/exchange/server/update/2026/5133453" />
+<meta name="awa-env" content="Production" />
+<meta name="awa-market" content="en-US" />
+<meta name="awa-contentlang" content="en" />
+<meta name="awa-userFlightingId" content="3a53559e-5dfe-4af5-a1ae-a42505df366e" />
+<meta name="awa-expid" content="P-R-1753027-1-1;P-D-1087983-1-1;P-E-1830045-2-3;P-E-1693585-C1-3;P-E-1661482-2-3;P-E-1660511-2-3;P-E-1656596-C1-5;P-E-1551018-C1-8;P-E-1585233-2-3;P-E-1560750-C1-7;P-E-1554013-C1-6;P-E-1536917-2-5;P-E-1526785-C1-5;P-E-1260007-C1-3;P-E-1247614-C1-8;P-E-1046152-2-3;P-R-1545158-1-4;P-R-1426254-2-6;P-R-1392118-1-2;P-R-1245128-2-4;P-R-1235984-2-3;P-R-1211158-1-4;P-R-1150391-2-8;P-R-1150395-2-8;P-R-1150399-2-8;P-R-1150396-2-8;P-R-1150394-2-8;P-R-1150390-2-8;P-R-1150386-2-8;P-R-1146801-1-11;P-R-1141562-1-2;P-R-1141283-2-9;P-R-1136354-4-8;P-R-1119659-1-16;P-R-1119437-1-17;P-R-1116805-2-18;P-R-1116803-2-20;P-R-1114100-1-2;P-R-1100996-2-14;P-R-1096341-2-6;P-R-1089468-1-2;P-R-1085248-1-2;P-R-1072011-6-8;P-R-1033854-4-6;P-R-1029969-4-4;P-R-1020735-1-10;P-R-1018544-4-7;P-R-1009708-2-9;P-R-1005895-2-11;P-R-116475-1-23;P-R-113175-4-7;P-R-113174-1-2;P-R-110379-1-7;P-R-107838-1-7;P-R-106524-1-3;P-R-103787-2-5;P-R-101783-1-2;P-R-97577-1-5;P-R-97457-1-10;P-R-94390-1-2;P-R-94360-10-25;P-R-94063-1-1;P-R-93416-1-3;P-R-90963-2-2;P-R-85265-4-8;P-R-73296-2-15" />
+<meta name="awa-irisId" />
+<meta name="awa-origindatacenter" content="West US" />
+<meta name="awa-variationid" content="ECS" />
+<meta name="awa-prdct" content="office.com" />
+<meta name="awa-stv" content="4.0.0-399fcab363fcbaaeddbd3565cc99c8cd4587d3cb&#x2B;399fcab363fcbaaeddbd3565cc99c8cd4587d3cb" />
+	<meta name="awa-title" content="Description of the security update for Microsoft Exchange Server Subscription Edition RTM November 10, 2026 (KB5133453) | Microsoft Support" />
+	<meta name="awa-selfHelpExp" content="uhflandingbanner_m365" />
+	<meta name="awa-dataBoundary" content="WW" />
+		<link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css?v=2FMn2Zx6PuH5tdBQDRNwrOo60ts5wWPC9R8jK67b3t4" crossorigin="anonymous" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" />
+	<link rel="stylesheet" href="/css/sitewide/sitewide.css?v=MuqrNC72E8G9Js96VBBbw0VGWXMblTEtdcWprfQUH4Q" />
+	<link rel="stylesheet" href="/css/promotionbanner/promotion-banner.css?v=cAmflE3c6Gw7niTOiMPEie9MY87yDE2mSl3DO7_jZRI" />
+	<link rel="stylesheet" href="/css/glyphs/glyphs.css?v=VOnvhT441Pay0WAKH5gdcXXigXpiuNbaQcI9DgXyoDE" />
+	<link rel="stylesheet" href="/css/fonts/site-fonts.css?v=XWcxZPSEmN3tnHWAVMOFsAlPJq7aug49fUGb8saTNjw" />
+	<link rel="stylesheet" href="/css/MeControlCallout/teaching-callout.css?v=690pjf05o15fVEafEpUwgaF8vqVfOkp5wP1Jl9gE99U" />
+	<link rel="stylesheet" href="/css/Learn/learn.min.css?v=30Z8gU8DdgabkxUwuM0EcPs62zw-5bGJaun3CWc3iew" />
+	<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+	<link rel="stylesheet" href="/lib/uhf-selfhost/dist/uhf.selfhost.css?v=_fVI-7ShdNL_8aory9jzVuGTKM_huhnAU6RLX1eBNng" />
+</head>
+<body class="article">
+	<div id="bodyWrapper">
+<uhf-header locale="en-us" partnerId="SMCConvergence" headerId="ContextualHeader-Site" theme="light">
+        <a slot="skip-link" class="uhf-skip-link" href="#supArticleContent" data-m='{"compnm": "UHF", "view": "UHF", "pa": "UniversalHeader", "hn": "SkipToMain", "cN": "Skip to content_nonnav", "ecn": "Skip to content_nonnav", "ehn": "SkipToMain"}'>Skip to main content</a>
+<uhf-brand slot="brand">
+        <a href="https://www.microsoft.com" class="uhf-microsoft-logo" slot="microsoft-logo" aria-label="Microsoft" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Anchor&quot;, &quot;cN&quot;: &quot;GlobalNav_Logo_cont&quot;, &quot;ecn&quot;: &quot;GlobalNav_Logo_cont&quot;, &quot;ehn&quot;: &quot;Anchor&quot;}">
+            <img src="https://uhf.microsoft.com/images/microsoft/RE1Mu3b.png" alt="Microsoft" />
+        </a>
+            <a href="https://support.microsoft.com/en-us" class="uhf-site-logo" slot="brand-logo" aria-label="Support" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Anchor&quot;, &quot;cN&quot;: &quot;CatNav_Support_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Support_nav&quot;, &quot;ehn&quot;: &quot;Anchor&quot;}">
+ <span>Support</span>             </a>
+</uhf-brand>
+<uhf-contextual-nav 
+    slot="contextual-nav" 
+    overflowText="More" 
+    brand="Support" 
+    homeUrl="https://support.microsoft.com/en-us" 
+    homeText="Home"
+    data-nav-label="Contextual menu"
+    >
+    <a class="uhf-nav-item uhf-nav-link" href="https://www.microsoft.com/microsoft-365?ocid=cmmttvzgpuy" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Microsoft 365&quot;, &quot;cN&quot;: &quot;CatNav_Microsoft 365_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Microsoft 365_nav&quot;, &quot;ehn&quot;: &quot;Microsoft 365&quot;}">Microsoft 365</a>
+    <a class="uhf-nav-item uhf-nav-link" href="https://www.microsoft.com/microsoft-365/microsoft-office?ocid=cmml7tr0rib" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Office&quot;, &quot;cN&quot;: &quot;CatNav_Office_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Office_nav&quot;, &quot;ehn&quot;: &quot;Office&quot;}">Office</a>
+<uhf-dropdown 
+    text="Products" 
+        id=""
+    data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}"
+>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/microsoft-365/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_Microsoft 365_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_Microsoft 365_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">Microsoft 365</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/outlook/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_Outlook_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_Outlook_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">Outlook</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/teams/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_Microsoft Teams_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_Microsoft Teams_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">Microsoft Teams</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/onedrive/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_OneDrive_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_OneDrive_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">OneDrive</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/microsoft-copilot/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_Microsoft Copilot_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_Microsoft Copilot_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">Microsoft Copilot</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/onenote/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_OneNote_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_OneNote_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">OneNote</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/windows/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_Windows_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_Windows_nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">Windows</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/all-products-list" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Products&quot;, &quot;cN&quot;: &quot;CatNav_Products_more ..._nav&quot;, &quot;ecn&quot;: &quot;CatNav_Products_more ..._nav&quot;, &quot;ehn&quot;: &quot;Products&quot;}">more ...</a>
+</uhf-dropdown>
+<uhf-dropdown 
+    text="Devices" 
+        id=""
+    data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}"
+>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/surface/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_Surface_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_Surface_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}">Surface</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/surface/accessories/pc/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_PC Accessories_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_PC Accessories_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}">PC Accessories</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.xbox.com/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_Xbox_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_Xbox_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}">Xbox</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.xbox.com/help/games-apps/my-games-apps/all-about-pc-gaming" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_PC Gaming_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_PC Gaming_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}">PC Gaming</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://docs.microsoft.com/hololens/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_HoloLens_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_HoloLens_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}">HoloLens</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://learn.microsoft.com/surface-hub/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_Surface Hub_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_Surface Hub_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}">Surface Hub</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/surface/hardware-warranty/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Devices&quot;, &quot;cN&quot;: &quot;CatNav_Devices_Hardware warranties_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Devices_Hardware warranties_nav&quot;, &quot;ehn&quot;: &quot;Devices&quot;}">Hardware warranties</a>
+</uhf-dropdown>
+    <a class="uhf-nav-item uhf-nav-link" href="https://support.microsoft.com/accounts-billing/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Account &amp; billing&quot;, &quot;cN&quot;: &quot;CatNav_Account &amp; billing_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Account &amp; billing_nav&quot;, &quot;ehn&quot;: &quot;Account &amp; billing&quot;}">Account &amp; billing</a>
+<uhf-dropdown 
+    text="Resources" 
+        id=""
+    data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Resources&quot;, &quot;cN&quot;: &quot;CatNav_Resources_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Resources_nav&quot;, &quot;ehn&quot;: &quot;Resources&quot;}"
+>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://learn.microsoft.com/answers/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Resources&quot;, &quot;cN&quot;: &quot;CatNav_Resources_Community forums_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Resources_Community forums_nav&quot;, &quot;ehn&quot;: &quot;Resources&quot;}">Community forums</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://portal.office.com/AdminPortal#/support" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Resources&quot;, &quot;cN&quot;: &quot;CatNav_Resources_Microsoft 365 Admins_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Resources_Microsoft 365 Admins_nav&quot;, &quot;ehn&quot;: &quot;Resources&quot;}">Microsoft 365 Admins</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://developer.microsoft.com/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Resources&quot;, &quot;cN&quot;: &quot;CatNav_Resources_Developer_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Resources_Developer_nav&quot;, &quot;ehn&quot;: &quot;Resources&quot;}">Developer</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/education/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Resources&quot;, &quot;cN&quot;: &quot;CatNav_Resources_Education_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Resources_Education_nav&quot;, &quot;ehn&quot;: &quot;Resources&quot;}">Education</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://www.microsoft.com/reportascam/" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Resources&quot;, &quot;cN&quot;: &quot;CatNav_Resources_Report a support scam_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Resources_Report a support scam_nav&quot;, &quot;ehn&quot;: &quot;Resources&quot;}">Report a support scam</a>
+            <a class="uhf-nav-item uhf-dropdown-link" href="https://support.microsoft.com/en-us/surface/product-safety-guidelines" data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;Resources&quot;, &quot;cN&quot;: &quot;CatNav_Resources_Product safety_nav&quot;, &quot;ecn&quot;: &quot;CatNav_Resources_Product safety_nav&quot;, &quot;ehn&quot;: &quot;Resources&quot;}">Product safety</a>
+</uhf-dropdown>            <a
+                class="uhf-nav-item uhf-nav-cta"
+                href="https://go.microsoft.com/fwlink/?linkid=849747"
+                slot="CTA"
+                id="buyInstallButton"
+                data-m="{&quot;compnm&quot;: &quot;UHF&quot;, &quot;view&quot;: &quot;UHF&quot;, &quot;pa&quot;: &quot;UniversalHeader&quot;, &quot;hn&quot;: &quot;OneMicrosoftBar&quot;, &quot;cN&quot;: &quot;CatNav_OneMicrosoftBar_BuyInstallButton_nav&quot;, &quot;ecn&quot;: &quot;CatNav_OneMicrosoftBar_BuyInstallButton_nav&quot;, &quot;ehn&quot;: &quot;OneMicrosoftBar&quot;}"
+            >
+                Buy Microsoft 365
+            </a>
+</uhf-contextual-nav>    <uhf-actions slot="actions">
+            <uhf-search 
+                slot="search" 
+                placeholder="Search for help"
+                search-label="Search"
+                cancel-label="Cancel"
+                suggestions-available-text="{0} suggestions available"
+                searchUrl="/en-us/Search/results"
+                autoSuggestUrl="https://www.microsoft.com/msstoreapiprod/api/autosuggest"
+                queryParameterName="query"
+                            >
+            </uhf-search>
+                <uhf-mecontrol
+                    slot="mecontrol"
+                    sign-in-label="Sign in">
+                </uhf-mecontrol>
+    </uhf-actions>
+</uhf-header>
+<div id="smcTeachingCalloutPopover" class="teachingCalloutHidden teachingCalloutPopover caretArrowUp" data-timeout="8">
+	<div class="caretArrow caretArrowPosition"> </div>
+	<div class="popoverMessageWrapper">
+		<div class="calloutDismiss">
+			<a id="teachingCalloutDismiss"
+				href="javascript:void(0)"
+				ms.interactiontype="11" data-bi-bhvr="HIDE"
+				data-bi-id="teachingCalloutDismiss"
+				aria-label="Close callout prompt.">
+				<span class="icon-mdl2 icon-cancel"></span>
+			</a>
+		</div>
+		<div id="noAccounts" class="signInMessages calloutMessageHidden">
+			<div class="calloutHeading" id="calloutHeading">Sign in with Microsoft</div>
+			<div class="calloutMessage" id="calloutMessage">Sign in or create an account.</div>
+		</div>
+		<div id="multipleSignInSuccess" class="signInMessages calloutMessageHidden">
+			<div class="calloutHeading" id="calloutHeading">Hello,</div>
+			<div class="calloutMessage" id="calloutMessage">Select a different account.</div>
+		</div>
+		<div id="multipleSignInFail" class="signInMessages calloutMessageHidden">
+			<div class="calloutHeading" id="calloutHeading">You have multiple accounts</div>
+			<div class="calloutMessage" id="calloutMessage">Choose the account you want to sign in with.</div>
+		</div>
+	</div>
+</div>
+		<div id="ocHelp">
+			<div class="container" id="ocArticle">
+				<div class="row">
+                    <main role="main" class="col col-md-9 mx-auto mt-4" id="supMainContent" tabindex="-1">
+<h1 id="description-of-the-security-update-for-microsoft-exchange-server-subscription-edition-rtm-november-10-2026-kb5133453">Description of the security update for Microsoft Exchange Server Subscription Edition RTM November 10, 2026 (KB5133453)</h1>		<section class="supAppliesToSection" ms.cmpgrp="applies_to"
+			aria-label="Products this article applies to"
+			dir="ltr">
+			<div id="supAppliesToTableContainer">
+				<details id="supAppliesToList"><summary class="contentToggle">Applies To</summary><div role="list"><span class="appliesToItem" role="listitem">Exchange Server SE</span> </div></details>
+			</div>
+		</section>
+	<div class="learnArticleContent">
+		<p>This security update resolves vulnerabilities in Microsoft Exchange Server. To learn more about these vulnerabilities, see the following Common Vulnerabilities and Exposures (CVE):</p>
+<ul>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118149" data-linktype="external">CVE-2026-118149  - Microsoft Exchange Server Remote Code Execution Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118150" data-linktype="external">CVE-2026-118150  - Microsoft Exchange Server Elevation of Privilege Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118151" data-linktype="external">CVE-2026-118151  - Microsoft Exchange Server Elevation of Privilege Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118152" data-linktype="external">CVE-2026-118152  - Microsoft Exchange Server Spoofing Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118153" data-linktype="external">CVE-2026-118153  - Microsoft Exchange Server Denial of Service Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118154" data-linktype="external">CVE-2026-118154  - Microsoft Exchange Server Elevation of Privilege Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118157" data-linktype="external">CVE-2026-118157  - Microsoft Exchange Server Elevation of Privilege Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118207" data-linktype="external">CVE-2026-118207  - Microsoft Exchange Server Remote Code Execution Vulnerability</a></li>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118208" data-linktype="external">CVE-2026-118208  - Microsoft Exchange Server Spoofing Vulnerability</a></li>
+</ul>
+<h2 id="issues-resolved-in-this-update">Issues resolved in this update</h2>
+<ul>
+<li><a href="/en-us/servicing/exchange/server/update/2026/5135867" data-linktype="absolute-path">Microsoft graph displays incorrect free/busy availability information in Microsoft Exchange server SE hybrid setup</a></li>
+</ul>
+<h2 id="exchange-server-health-checker">Exchange Server Health Checker</h2>
+<p>To verify that the installation is successful, and check whether any additional actions are required, run the <a href="https://microsoft.github.io/CSS-Exchange/Diagnostics/HealthChecker/" data-linktype="external">Exchange Server Health Checker</a>.</p>
+<h2 id="how-to-get-and-install-the-update">How to get and install the update</h2>
+<h3 id="microsoft-download-center">Microsoft Download Center</h3>
+<p>You can get the standalone update package through the Microsoft Download Center.</p>
+<ul>
+<li>Microsoft Exchange Server Subscription Edition RTM SU12 - <a href="https://www.microsoft.com/download/details.aspx?id=108908" data-linktype="external">Download the package now</a></li>
+</ul>
+<h2 id="more-information">More information</h2>
+<h3 id="security-update-deployment-information">Security update deployment information</h3>
+<p>For deployment information about this update, see <a href="https://techcommunity.microsoft.com/blog/exchange/new-exchange-server-security-update-and-hotfix-packaging/3301819" data-linktype="external">New Exchange Server Security Update and Hotfix Packaging</a>.</p>
+<h3 id="security-update-replacement-information">Security update replacement information</h3>
+<p>This security update replaces the following previously released updates:</p>
+<ul>
+<li><a href="/en-us/servicing/exchange/server/update/2026/5128895" data-linktype="absolute-path">Description of the security update for Microsoft Exchange Server Subscription Edition RTM October 13, 2026 (KB5128895)</a></li>
+</ul>
+<h2 id="file-information">File information</h2>
+<h3 id="file-hash-information">File hash information</h3>
+<table>
+<thead>
+<tr>
+<th>Update name</th>
+<th>File name</th>
+<th>SHA256 hash</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft Exchange Server Subscription Edition RTM SU12</td>
+<td>ExchangeSubscriptionEdition-KB5133453-x64-en.exe</td>
+<td>C0703944B9E2E7B8980DAEF0A582761C2BBA9AD10DA99E2C79E1759DC9897D34</td>
+</tr>
+</tbody>
+</table>
+<h3 id="hashes-for-additional-languages">Hashes for additional languages</h3>
+<p>The hash tables for additional languages are available here:</p>
+<ul>
+<li>Microsoft Exchange Server Subscription Edition RTM SU12 (KB5133453) - <a href="https://download.microsoft.com/download/a63b15dd-69d4-4372-98ac-252e687498c6/Exchange_Server_SE_RTM_SU12.csv" data-linktype="external">Download the hashes now</a></li>
+</ul>
+<h3 id="exchange-server-file-information">Exchange Server file information</h3>
+<p>The English (United States) version of this update installs files that have the attributes that are listed in the following tables. The dates and times for these files are listed in Coordinated Universal Time (UTC). The dates and times for these files on your local computer are displayed in your local time together with your current daylight-saving time (DST) bias. Additionally, the dates and times may change when you perform certain operations on the files.</p>
+<ul>
+<li>Microsoft Exchange Server SE RTM SU12 - <a href="https://download.microsoft.com/download/a63b15dd-69d4-4372-98ac-252e687498c6/File_Info_Exchange_SE_RTM_SU12.csv" data-linktype="external">Download the file now</a></li>
+</ul>
+<h3 id="more-information-1">More information</h3>
+<p>For more information about the deployment of Exchange Server SE, see <a href="https://learn.microsoft.com/exchange/release-notes" data-linktype="external">Release notes for Exchange Server SE</a>.</p>
+<p>For more information about the coexistence of Exchange Server SE and earlier versions of Exchange Server in the same environment, see <a href="https://learn.microsoft.com/exchange/plan-and-deploy/system-requirements" data-linktype="external">Exchange Server SE system requirements</a>.</p>
+<p>For more information about other Exchange updates, see <a href="https://learn.microsoft.com/Exchange/new-features/build-numbers-and-release-dates" data-linktype="external">Exchange Server Updates: Build numbers and release dates</a>.</p>
+<h2 id="information-about-protection-and-security">Information about protection and security</h2>
+<p>Protect yourself online: <a href="/en-us/security/" data-linktype="absolute-path">Windows Security support</a>.</p>
+<p>Learn how we guard against cyber threats: <a href="https://www.microsoft.com/security" data-linktype="external">Microsoft Security</a>.</p>
+	</div>
+					</main>
+				</div>
+			</div>
+		</div>
+		<div id="ocFooterWrapper">
+	<div id="modernFeedback" data-enable-star-rating="False">
+		<section id="feedbackSection" class="prrFeedbackWrapper mw-none w-100 bottom-0 display-block">
+			<div class="prrColumnWrapper py-2 border-bottom">
+				<div id="feedBackContainer" class="m-auto position-relative text-center">
+					<section class="p-0 feedbackSection">
+						<div>
+							<form action="javascript:void(0);" id="extendedFeedbackForm" name="smartFeedbackForm" class="smartFeedbackForm mb-0">
+								<div class="feedbackBegin h-auto justify-content-center align-items-center gap-4 d-block d-sm-flex">
+									<span id="beginFeedbackHeader" class="pe-2 display-inline-block p-0 m-0 fw-semibold fs-6 lh-base mt-0 align-baseline">Was this information helpful?</span>
+									<div class="feedbackButtons align-items-start gap-3 lh-base fs-6 fw-semibold display-inline-block d-block d-md-flex" role="group" aria-labelledby="beginFeedbackHeader">
+										<button class="feedbackButtonBlue fw-normal fs-6 display-inline-block text-align-center text-decoration-none text-white border border-transparent feedbackSelection" name="buttonYes" type="button" data-bi-id="buttonYes" data-bi-mto>Yes</button>
+										<button class="feedbackButtonBlue fw-normal fs-6 display-inline-block text-align-center text-decoration-none text-white border border-transparent feedbackSelection" name="buttonNo" type="button" data-bi-id="buttonNo" data-bi-mto>No</button>
+									</div>
+								</div>
+                            <div id="extendedFeedback" class="feedbackReply text-start hidden ps-sm-5 ps-3">
+									<div id="extendedFeedbackHeader" class="feedbackHeader mt-2 display-table">
+									<label for="feedbackText" class="feedbackHeaderIfArticleHelpful mt-3 fw-normal align-middle fs-6 display-table-cell hidden">
+										<span class="fw-semibold" aria-hidden="true">Thank you! Any more feedback for Microsoft?</span>
+										</label>
+									<label for="feedbackText" class="feedbackHeaderIfArticleNotHelpful mt-3 fw-normal align-middle fs-6 display-table-cell hidden">
+										<span class="fw-semibold" aria-hidden="true">Can you help us improve?</span> (Send feedback to Microsoft so we can help.)
+										</label>
+									</div>
+									<fieldset id="extendedFeedbackArticleExperience" class="mt-4">
+										<legend class="fs-6 pb-2">What affected your experience?</legend>
+										<div class="feedbackHeaderIfArticleHelpful hidden">
+			<div id="articleExperience_helpful_0">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_0" name="helpful_0" value="Resolved my issue" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Resolved my issue"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Resolved my issue</span>
+			</label>
+		</div>
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_1" name="helpful_1" value="Clear instructions" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Clear instructions"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Clear instructions</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_helpful_1">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_2" name="helpful_2" value="Easy to follow" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Easy to follow"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Easy to follow</span>
+			</label>
+		</div>
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_3" name="helpful_3" value="No jargon" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="No jargon"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">No jargon</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_helpful_2">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_4" name="helpful_4" value="Pictures helped" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Pictures helped"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Pictures helped</span>
+			</label>
+		</div>
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="helpful_5" name="helpful_5" value="Other" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Other"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Other</span>
+			</label>
+		</div>
+			</div>
+										</div>
+										<div class="feedbackHeaderIfArticleNotHelpful hidden">
+			<div id="articleExperience_notHelpful_0">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_0" name="notHelpful_0" value="Didn&#x27;t match my screen" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Didn't match my screen"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Didn't match my screen</span>
+			</label>
+		</div>
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_1" name="notHelpful_1" value="Incorrect instructions" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Incorrect instructions"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Incorrect instructions</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_notHelpful_1">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_2" name="notHelpful_2" value="Too technical" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Too technical"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Too technical</span>
+			</label>
+		</div>
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_3" name="notHelpful_3" value="Not enough information" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Not enough information"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Not enough information</span>
+			</label>
+		</div>
+			</div>
+			<div id="articleExperience_notHelpful_2">
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_4" name="notHelpful_4" value="Not enough pictures" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Not enough pictures"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Not enough pictures</span>
+			</label>
+		</div>
+		<div class="experienceOption pt-1">
+			<label class="articleExperienceOptionsLabels">
+				<input class="articleExperienceOptionsCheckbox position-absolute opacity-0" type="checkbox" tabindex="-1" id="notHelpful_5" name="notHelpful_5" value="Other" data-bi-dnt />
+				<span class="checkboxTick position-absolute rounded-1 mt-1" tabindex="0" role="checkbox" aria-label="Other"></span>
+				<span class="experienceOptionLabels align-top ms-4 fs-6 d-block fw-normal lh-base">Other</span>
+			</label>
+		</div>
+			</div>
+										</div>
+									</fieldset>
+									<div id="extendedFeedbackVerbatim" class="verbatimFeedback mt-4">
+										<label for="verbatimFeedbackInput" class="fs-6 pb-2">Any additional feedback? (Optional)</label>
+									<textarea id="verbatimFeedbackInput" class="feedbackTextArea lh-sm fw-normal fs-6 border border-light p-3" name="feedbackText" rows="6" cols="40" maxlength="250" placeholder="To protect your privacy, do not provide any personal information such as email address, phone number, product key, password, or credit card number."></textarea>
+									</div>
+									<div id="extendedFeedbackFormSubmit" class="feedbackButtons">
+									<button id="buttonFeedbackVerbatimSubmit" class="feedbackButtonBlue fw-normal fs-6 display-inline-block text-align-center text-decoration-none text-white border border-transparent mt-3" type="submit" data-bi-id="buttonFeedbackVerbatimSubmit" data-bi-mto disabled>Submit feedback</button>
+									</div>
+									<div id="privacyStatement" class="pt-2">
+										<span>By pressing submit, your feedback will be used to improve Microsoft products and services.</span>
+										<span id="aadPrivacySubtext" class="hidden">Your IT admin will be able to collect this data.</span>
+										<a id="privacyLink" href="https://privacy.microsoft.com/en-US/privacystatement"><span>Privacy Statement.</span></a>
+									</div>
+								</div>
+							</form>
+							<div id="feedbackThankYouMessage" class="hidden feedbackHeader mt-3 display-table mb-0 fw-bold feedbackThankYou">
+								<h2 class="fw-normal align-middle fs-6 display-table-cell"><span class="c-glyph glyph-heart-fill text-dark align-middle mx-3" aria-hidden="true"></span>Thank you for your feedback!</h2>
+							</div>
+						</div>
+					</section>
+				</div>
+				<a href="javascript:" id="disableStickyFeedbackButton" class="position-absolute top-0 fs-4 text-decoration-none hidden" role="button" ms.interactiontype="11" aria-label="Close dialog" data-bi-bhvr="HIDE" data-bi-area="Feedback" ms.cmpgrp="content" ms.pgarea="Body" data-bi-id="buttonFeedbackCancel" data-bi-mto>&times;</a>
+			</div>
+		</section>
+	</div>
+			</div>
+<uhf-footer locale="en-us" partnerId="SMCConvergence" footerId="MSSMCConvergenceFooter" theme="light">
+<uhf-footer-nav slot="uhf-footer-nav">
+            <div class="uhf-footer-nav-row">
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="What&#x27;s new" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/surface/devices/surface-laptop-ultra?icid=DSM_Footer_WhatsNew_SurfaceLaptopUltra" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_Surface Laptop Ultra_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_Footer_WhatsNew_Surface Laptop Ultra_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Surface Laptop Ultra</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/surface/devices/surface-pro" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_Surface Pro_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_Footer_WhatsNew_NewSurfacePro_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Surface Pro</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/surface/devices/surface-laptop" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_Surface Laptop_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_Footer_WhatsNew_SurfaceLaptop_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Surface Laptop</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/surface/devices/surface-rtx-spark-dev-box?icid=DSM_Footer_WhatsNew_SurfaceRTXSparkDevBox" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_Surface RTX Spark Dev Box_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_footer_whatsnew_SurfaceRTXSparksDevBox_nav_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Surface RTX Spark Dev Box</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/copilot?icid=DSM_Footer_WhatsNew_Copilot" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_Explore Copilot_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_Footer_WhatsNew_CopilotMicrosoft_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Explore Copilot</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/microsoft-products-and-apps" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_Explore Microsoft products_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_Footer_WhatsNew_ExploreMicrosoftProducts_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Explore Microsoft products</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/windows/apps-for-windows?icid=DSM_Footer_WhatsNew_Windows11apps" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_What&#x27;s new_Windows 11 apps_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Whats_New_Footer_WhatsNew_Windows_11_apps_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Windows 11 apps</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Microsoft Store" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">
+                                <a class="uhf-footer-link" href="https://account.microsoft.com/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Account profile_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Footer_StoreandSupport_AccountProfile_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Account profile</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/download" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Download Center_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Footer_StoreandSupport_DownloadCenter_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Download Center</a>                            
+                                <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?linkid=2139749" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Microsoft Store support_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Footer_StoreandSupport_SalesAndSupport_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Store support</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/store/b/returns" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Returns_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Footer_StoreandSupport_Returns_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Returns</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/store/b/order-tracking" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Order tracking_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Footer_StoreandSupport_OrderTracking_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Order tracking</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/store/b/certified-refurbished-products" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Certified Refurbished_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Footer_StoreandSupport_StoreLocations_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Certified Refurbished</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/store/b/why-microsoft-store?icid=footer_why-msft-store?icid=DSM_Footer_MicrosoftStore_WhyBuy" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Why buy from Microsoft Store_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Why buy from Microsoft Store_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Why buy from Microsoft Store</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/store/b/payment-financing-options?icid=footer_financing_vcc" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Microsoft Store_Flexible Payments_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Store_and_Support_Footer_StoreandSupport_Financing_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Flexible Payments</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Education" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/education" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_Microsoft in education_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Education_MicrosoftInEducation_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft in education</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/education/devices/overview" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_Devices for education_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Education_DevicesforEducation_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Devices for education</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/education/products/teams" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_Microsoft Teams for Education_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Education_MicrosoftTeamsforEducation_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Teams for Education</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/education/products/microsoft-365" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_Microsoft 365 Education_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Education_Microsoft365Education_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft 365 Education</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/education/how-to-buy" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_How to buy for your school_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Howtobuyforyourschool_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">How to buy for your school</a>                            
+                                <a class="uhf-footer-link" href="https://education.microsoft.com/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_Educator training and development_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Education_EducatorTrainingDevelopment_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Educator training and development</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/store/b/education" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_Deals for students and parents_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Education_DealsForStudentsandParents_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Deals for students and parents</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/education/ai-in-education" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Education_AI for education_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Education_Footer_Education_Azureforstudents_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">AI for education</a>                            
+                    </uhf-footer-nav-group>
+            </div>
+            <div class="uhf-footer-nav-row">
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Business" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/ai?icid=DSM_Footer_AI" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Microsoft AI_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_Business_AI_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft AI</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/security" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Microsoft Security_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_Business_Microsoft Security_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Security</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/dynamics-365" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Dynamics 365_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_Business_MicrosoftDynamics365_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Dynamics 365</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/microsoft-365/business" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Microsoft 365_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_Business_M365_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft 365</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/power-platform" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Microsoft Power Platform_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_DeveloperAndIT_Power Platform_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Power Platform</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/microsoft-teams/group-chat-software" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Microsoft Teams_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_Business_Microsoft365_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Teams</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/copilot?icid=DSM_Footer_Business_Copilot" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Microsoft Copilot_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_CopilotMicrosoft _nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Copilot</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/store/b/business?icid=CNavBusinessStore" id="Small-Business" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Business_Small Business_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Business_Footer_Business-SmallBusiness_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Small Business</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Developer &amp; IT" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">
+                                <a class="uhf-footer-link" href="https://azure.microsoft.com/en-us/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Azure_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Footer_DeveloperAndIT_MicrosoftAzure_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Azure</a>                            
+                                <a class="uhf-footer-link" href="https://developer.microsoft.com/en-us/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Microsoft Developer_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Footer_DeveloperAndIT_MicrosoftDeveloper_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Developer</a>                            
+                                <a class="uhf-footer-link" href="https://learn.microsoft.com/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Microsoft Learn_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Footer_DeveloperAndIT_MicrosoftLearn_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Learn</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/software-development-companies/offers-benefits/isv-success?icid=DSM_Footer_SupportAIMarketplace&amp;ocid=cmm3atxvn98" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Support for AI marketplace apps_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Footer_DeveloperAndIT_SupportForAIMarketplaceApps_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Support for AI marketplace apps</a>                            
+                                <a class="uhf-footer-link" href="https://techcommunity.microsoft.com/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Microsoft Tech Community_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Footer_DeveloperAndIT_MicrosoftTechCommunity_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Tech Community</a>                            
+                                <a class="uhf-footer-link" href="https://marketplace.microsoft.com?icid=DSM_Footer_Marketplace&amp;ocid=cmm3atxvn98" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Microsoft Marketplace_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Footer_DeveloperAndIT_Marketplace_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Microsoft Marketplace</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/software-development-companies?icid=DSM_Footer_SoftwareCompanies&amp;ocid=cmm3atxvn98" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Software companies_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Software companies_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Software companies</a>                            
+                                <a class="uhf-footer-link" href="https://visualstudio.microsoft.com/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Developer &amp; IT_Visual Studio_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Developer_Footer_DeveloperAndIT_MicrosoftVisualStudio_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Visual Studio</a>                            
+                    </uhf-footer-nav-group>
+                    <uhf-footer-nav-group class="uhf-footer-nav-group" heading="Company" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">
+                                <a class="uhf-footer-link" href="https://careers.microsoft.com/" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_Careers_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_Careers_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Careers</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/about" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_About Microsoft_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_AboutMicrosoft_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">About Microsoft</a>                            
+                                <a class="uhf-footer-link" href="https://news.microsoft.com/source/?icid=DSM_Footer_Company_CompanyNews" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_Company news_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_CompanyNews_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Company news</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/privacy?icid=DSM_Footer_Company_Privacy" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_Privacy at Microsoft_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_PrivacyAtMicrosoft_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Privacy at Microsoft</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/investor/default.aspx" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_Investors_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_Investors_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Investors</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/diversity/default?icid=DSM_Footer_Company_Diversity" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_Diversity and inclusion_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_DiversityAndInclusion_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Diversity and inclusion</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/accessibility" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_Accessibility_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_Accessibility_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Accessibility</a>                            
+                                <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/corporate-responsibility/sustainability?icid=DSM_Footer_Sustainability" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;FooterNav&quot;,&quot;cN&quot;:&quot;FooterNav_Company_Sustainability_nav&quot;,&quot;ecn&quot;:&quot;FooterNav_Company_Footer_Company_Sustainability_nav&quot;,&quot;ehn&quot;:&quot;FooterNav&quot;}">Sustainability</a>                            
+                    </uhf-footer-nav-group>
+            </div>
+</uhf-footer-nav>
+        <a slot="uhf-footer-locale-picker" class="uhf-footer-link" href="https://support.microsoft.com/en-us/worldwide" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_English (United States)_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_LocalePicker_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}" aria-label="Content Language Selector. Currently set to English (United States)">English (United States)</a>
+    <div slot="uhf-footer-california-privacy-link">
+<a class="uhf-footer-link" href="https://aka.ms/yourcaliforniaprivacychoices" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_California Privacy_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_CaliforniaPrivacy_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">
+    <svg></svg>
+    <span>Your Privacy Choices</span>
+</a>
+        <noscript>
+<a class="uhf-footer-link" href="https://aka.ms/yourcaliforniaprivacychoices" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_California Privacy_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_CaliforniaPrivacy_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">
+    <svg></svg>
+    <span>Your Privacy Choices</span>
+</a>
+        </noscript>
+    </div>
+    <a slot="uhf-footer-consumer-health-privacy-link" class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?linkid=2259814" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Consumer Health Privacy_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_ConsumerHealthPrivacy_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Consumer Health Privacy</a>
+<uhf-footer-menu slot="uhf-footer-menu" data-nav-label="Microsoft corporate links">
+            <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/sitemap1.aspx" id="uhf-Footer_Sitemap" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Sitemap_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_Sitemap_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Sitemap</a>
+            <a class="uhf-footer-link" href="https://support.microsoft.com/contactus" id="uhf-Footer_ContactUs" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Contact Microsoft_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_ContactUs_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Contact Microsoft</a>
+            <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?LinkId=521839" id="uhf-Footer_PrivacyandCookies" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Privacy _nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_PrivacyandCookies_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Privacy </a>
+            <a class="uhf-footer-link" href="#" id="uhf-Footer_ManageCookies" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Manage cookies_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_ManageCookies_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Manage cookies</a>
+            <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?LinkID=206977" id="uhf-Footer_TermsOfUse" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Terms of use_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_TermsOfUse_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Terms of use</a>
+            <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?linkid=2196228" id="uhf-Footer_Trademarks" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Trademarks_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_Trademarks_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Trademarks</a>
+            <a class="uhf-footer-link" href="https://go.microsoft.com/fwlink/?linkid=2196227" id="uhf-Footer_SafetyAndEco" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Safety &amp; eco_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_SafetyAndEco_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Safety &amp; eco</a>
+            <a class="uhf-footer-link" href="https://www.microsoft.com/en-us/legal/compliance/recycling" id="uhf-Recycling" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_Recycling_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Recycling_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">Recycling</a>
+            <a class="uhf-footer-link" href="https://choice.microsoft.com" id="uhf-Footer_AboutourAds" data-m="{&quot;compnm&quot;:&quot;UHF&quot;,&quot;view&quot;:&quot;UHF&quot;,&quot;pa&quot;:&quot;UniversalFooter&quot;,&quot;hn&quot;:&quot;LegalNav&quot;,&quot;cN&quot;:&quot;LegalNav_About our ads_nav&quot;,&quot;ecn&quot;:&quot;LegalNav_Footer_AboutourAds_nav&quot;,&quot;ehn&quot;:&quot;LegalNav&quot;}">About our ads</a>
+</uhf-footer-menu>
+</uhf-footer>
+	</div>
+	<iframe id="iframeOP" width="1" height="1" name="iframeOP" class="d-none" sandbox="allow-same-origin allow-forms allow-scripts" src="/en-us/authentication/silentsignin?ru=%2Fen-us%2Fsilentsigninhandler" hidden></iframe>
+</body>
+</html>

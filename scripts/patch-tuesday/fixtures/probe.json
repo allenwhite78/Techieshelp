@@ -1,0 +1,3191 @@
+{
+ "docs": {
+  "cvrf-2026-Aug.json": {
+   "title": "August 2026 Security Updates",
+   "totals": {
+    "all": 1960,
+    "microsoft": 457,
+    "exploited": 1,
+    "disclosed": 3,
+    "critical": 84
+   },
+   "kept": 164,
+   "tracking": {
+    "Identification": {
+     "ID": {
+      "Value": "2026-Aug"
+     },
+     "Alias": {
+      "Value": "2026-Aug"
+     }
+    },
+    "Status": 2,
+    "Version": "1.0",
+    "RevisionHistory": [
+     {
+      "Number": "4361",
+      "Date": "2026-12-07T01:20:52",
+      "Description": {
+       "Value": "August 2026 Security Updates"
+      }
+     }
+    ],
+    "InitialReleaseDate": "2026-08-11T07:00:00",
+    "CurrentReleaseDate": "2026-12-07T01:20:52"
+   }
+  },
+  "cvrf-2026-Jul.json": {
+   "title": "July 2026 Security Updates",
+   "totals": {
+    "all": 2237,
+    "microsoft": 663,
+    "exploited": 3,
+    "disclosed": 1,
+    "critical": 78
+   },
+   "kept": 225,
+   "tracking": {
+    "Identification": {
+     "ID": {
+      "Value": "2026-Jul"
+     },
+     "Alias": {
+      "Value": "2026-Jul"
+     }
+    },
+    "Status": 2,
+    "Version": "1.0",
+    "RevisionHistory": [
+     {
+      "Number": "2255",
+      "Date": "2026-12-07T01:21:30",
+      "Description": {
+       "Value": "July 2026 Security Updates"
+      }
+     }
+    ],
+    "InitialReleaseDate": "2026-07-14T07:00:00",
+    "CurrentReleaseDate": "2026-12-07T01:21:30"
+   }
+  },
+  "cvrf-2026-Jun.json": {
+   "title": "June 2026 Security Updates",
+   "totals": {
+    "all": 1448,
+    "microsoft": 220,
+    "exploited": 0,
+    "disclosed": 4,
+    "critical": 48
+   },
+   "kept": 107,
+   "tracking": {
+    "Identification": {
+     "ID": {
+      "Value": "2026-Jun"
+     },
+     "Alias": {
+      "Value": "2026-Jun"
+     }
+    },
+    "Status": 2,
+    "Version": "1.0",
+    "RevisionHistory": [
+     {
+      "Number": "2277",
+      "Date": "2026-12-07T01:22:15",
+      "Description": {
+       "Value": "June 2026 Security Updates"
+      }
+     }
+    ],
+    "InitialReleaseDate": "2026-06-09T07:00:00",
+    "CurrentReleaseDate": "2026-12-07T01:22:15"
+   }
+  },
+  "cvrf-2026-May.json": {
+   "title": "May 2026 Security Updates",
+   "totals": {
+    "all": 1232,
+    "microsoft": 162,
+    "exploited": 3,
+    "disclosed": 3,
+    "critical": 46
+   },
+   "kept": 97,
+   "tracking": {
+    "Identification": {
+     "ID": {
+      "Value": "2026-May"
+     },
+     "Alias": {
+      "Value": "2026-May"
+     }
+    },
+    "Status": 2,
+    "Version": "1.0",
+    "RevisionHistory": [
+     {
+      "Number": "3319",
+      "Date": "2026-12-07T01:21:35",
+      "Description": {
+       "Value": "May 2026 Security Updates"
+      }
+     }
+    ],
+    "InitialReleaseDate": "2026-05-12T07:00:00",
+    "CurrentReleaseDate": "2026-12-07T01:21:35"
+   }
+  },
+  "cvrf-2026-Nov.json": {
+   "title": "November 2026 Security Updates",
+   "totals": {
+    "all": 3101,
+    "microsoft": 1115,
+    "exploited": 1,
+    "disclosed": 0,
+    "critical": 80
+   },
+   "kept": 319,
+   "tracking": {
+    "Identification": {
+     "ID": {
+      "Value": "2026-Nov"
+     },
+     "Alias": {
+      "Value": "2026-Nov"
+     }
+    },
+    "Status": 2,
+    "Version": "1.0",
+    "RevisionHistory": [
+     {
+      "Number": "4313",
+      "Date": "2026-12-07T01:22:21",
+      "Description": {
+       "Value": "November 2026 Security Updates"
+      }
+     }
+    ],
+    "InitialReleaseDate": "2026-11-10T08:00:00",
+    "CurrentReleaseDate": "2026-12-07T01:22:21"
+   }
+  },
+  "cvrf-2026-Oct.json": {
+   "title": "October 2026 Security Updates",
+   "totals": {
+    "all": 4079,
+    "microsoft": 1475,
+    "exploited": 1,
+    "disclosed": 1,
+    "critical": 94
+   },
+   "kept": 335,
+   "tracking": {
+    "Identification": {
+     "ID": {
+      "Value": "2026-Oct"
+     },
+     "Alias": {
+      "Value": "2026-Oct"
+     }
+    },
+    "Status": 2,
+    "Version": "1.0",
+    "RevisionHistory": [
+     {
+      "Number": "6316",
+      "Date": "2026-12-07T01:23:06",
+      "Description": {
+       "Value": "October 2026 Security Updates"
+      }
+     }
+    ],
+    "InitialReleaseDate": "2026-10-13T07:00:00",
+    "CurrentReleaseDate": "2026-12-07T01:23:06"
+   }
+  },
+  "cvrf-2026-Sep.json": {
+   "title": "September 2026 Security Updates",
+   "totals": {
+    "all": 3494,
+    "microsoft": 998,
+    "exploited": 2,
+    "disclosed": 0,
+    "critical": 132
+   },
+   "kept": 265,
+   "tracking": {
+    "Identification": {
+     "ID": {
+      "Value": "2026-Sep"
+     },
+     "Alias": {
+      "Value": "2026-Sep"
+     }
+    },
+    "Status": 2,
+    "Version": "1.0",
+    "RevisionHistory": [
+     {
+      "Number": "8239",
+      "Date": "2026-12-07T01:22:46",
+      "Description": {
+       "Value": "September 2026 Security Updates"
+      }
+     }
+    ],
+    "InitialReleaseDate": "2026-09-08T07:00:00",
+    "CurrentReleaseDate": "2026-12-07T01:22:46"
+   }
+  }
+ },
+ "car": {
+  "VulDB|CAR=Yes": 56,
+  "GitHub_M|CAR=Yes": 943,
+  "apache|CAR=Yes": 170,
+  "mitre|CAR=Yes": 167,
+  "bcorg|CAR=Yes": 37,
+  "redhat|CAR=Yes": 420,
+  "openssl|CAR=Yes": 54,
+  "PostgreSQL|CAR=Yes": 130,
+  "systemd|CAR=Yes": 1,
+  "PSF|CAR=Yes": 35,
+  "CPANSec|CAR=Yes": 113,
+  "DSF|CAR=Yes": 10,
+  "CERT-PL|CAR=Yes": 33,
+  "Docker|CAR=Yes": 20,
+  "GRAFANA|CAR=Yes": 15,
+  "zdi|CAR=Yes": 17,
+  "glibc|CAR=Yes": 18,
+  "HeroDevs|CAR=Yes": 11,
+  "samsung.tv_appliance|CAR=Yes": 16,
+  "HDFG|CAR=Yes": 17,
+  "HashiCorp|CAR=Yes": 3,
+  "cisco|CAR=Yes": 23,
+  "VulnCheck|CAR=Yes": 604,
+  "Go|CAR=Yes": 80,
+  "EEF|CAR=Yes": 77,
+  "cisa-cg|CAR=Yes": 3,
+  "hackerone|CAR=Yes": 24,
+  "oracle|CAR=Yes": 64,
+  "Linux|CAR=Yes": 4583,
+  "TuranSec|CAR=Yes": 2,
+  "mozilla|CAR=Yes": 416,
+  "GitLab|CAR=Yes": 49,
+  "seal|CAR=Yes": 3,
+  "mongodb|CAR=Yes": 31,
+  "harborist|CAR=Yes": 9,
+  "Chrome|CAR=Yes": 3715,
+  "Microsoft|CAR=No": 164,
+  "Microsoft|CAR=Yes": 4926,
+  "MITRE|CAR=Yes": 2,
+  "@huntr_ai|CAR=Yes": 4,
+  "curl|CAR=Yes": 59,
+  "isc|CAR=Yes": 31,
+  "libreswan|CAR=Yes": 10,
+  "openjs|CAR=Yes": 35,
+  "securin|CAR=Yes": 7,
+  "php|CAR=Yes": 39,
+  "NLnet Labs|CAR=Yes": 45,
+  "TQtC|CAR=Yes": 4,
+  "certcc|CAR=Yes": 10,
+  "TML|CAR=Yes": 1,
+  "fedora|CAR=Yes": 6,
+  "f5|CAR=Yes": 32,
+  "suse|CAR=Yes": 56,
+  "wolfSSL|CAR=Yes": 39,
+  "STAR_Labs|CAR=Yes": 1,
+  "Arm Limited|CAR=Yes": 1,
+  "CERT/CC|CAR=Yes": 1,
+  "rust|CAR=Yes": 2,
+  "AMD|CAR=Yes": 1,
+  "Wordfence|CAR=Yes": 1,
+  "Tigera|CAR=Yes": 1,
+  "Qt|CAR=Yes": 18,
+  "canonical|CAR=Yes": 2,
+  "INCIBE|CAR=Yes": 1,
+  "SNOWFLAKE|CAR=Yes": 1,
+  "Perforce|CAR=Yes": 1,
+  "NetDEF|CAR=Yes": 3,
+  "vmware|CAR=Yes": 1,
+  "Meta|CAR=Yes": 1,
+  "gnutls|CAR=Yes": 3,
+  "Akrites|CAR=Yes": 1,
+  "Pydantic|CAR=Yes": 5,
+  "AMZN|CAR=Yes": 1,
+  "jenkins|CAR=Yes": 2,
+  "AISLE|CAR=Yes": 1,
+  "TianoCore|CAR=Yes": 3,
+  "intel|CAR=Yes": 11,
+  "?|CAR=Yes": 6,
+  "debian|CAR=Yes": 1,
+  "elastic|CAR=Yes": 13,
+  "Google|CAR=Yes": 4,
+  "Anthropic|CAR=Yes": 2,
+  "JetBrains|CAR=Yes": 1,
+  "kubernetes|CAR=Yes": 2,
+  "talos|CAR=Yes": 6,
+  "eclipse|CAR=Yes": 1,
+  "Cisco Talos|CAR=Yes": 1,
+  "drupal|CAR=Yes": 1,
+  "Tcpdump|CAR=Yes": 7,
+  "Esri|CAR=Yes": 1,
+  "Insyde|CAR=Yes": 1,
+  "icscert|CAR=Yes": 2
+ },
+ "remediationShapes": {
+  "2|Security Update|Release Notes": 17662,
+  "3|Release Notes|": 17672,
+  "2|Security Update|": 966,
+  "3||": 966,
+  "2|Security Update|CBL-Mariner Releases": 1685,
+  "3|CBL-Mariner Releases|": 1685,
+  "2|Security Update|#": 34532,
+  "3|5100263|": 1,
+  "3|5100266|": 1,
+  "3|5100265|": 1,
+  "3|5120238|": 183,
+  "3|5120242|": 195,
+  "6||#": 18364,
+  "2|Security Hotpatch Update|#": 3472,
+  "3|5120229|": 195,
+  "3|5120249|": 319,
+  "3|5120233|": 216,
+  "3|5120228|": 216,
+  "3|5121003|": 390,
+  "3|5120994|": 390,
+  "3|5121000|": 196,
+  "3|5120418|": 171,
+  "2|Monthly Rollup|#": 2340,
+  "3|5120386|": 139,
+  "3|5120385|": 144,
+  "3|5120240|": 170,
+  "1||<p>The mitigation is": 2,
+  "3|5002894|": 27,
+  "3|5002896|": 26,
+  "3|5002893|": 29,
+  "3|5002905|": 23,
+  "3|5002906|": 22,
+  "2|Security Update|Click to Run": 218,
+  "3|Click to Run|": 218,
+  "3|5129195|": 2,
+  "3|5129241|": 2,
+  "3|5129194|": 2,
+  "3|5122104|": 10,
+  "3|5122105|": 10,
+  "3|5120702|": 4,
+  "3|5120703|": 4,
+  "3|5120706|": 4,
+  "3|5120701|": 4,
+  "3|5120698|": 4,
+  "3|5120699|": 4,
+  "3|5120700|": 4,
+  "3|5120711|": 4,
+  "3|5120714|": 4,
+  "3|5120709|": 4,
+  "3|5120708|": 4,
+  "3|5120713|": 4,
+  "3|5120710|": 4,
+  "3|5120747|": 4,
+  "3|5120695|": 3,
+  "3|5120716|": 3,
+  "3|5120704|": 4,
+  "3|5120705|": 4,
+  "3|5002755|": 3,
+  "3|5127660|": 17,
+  "3|5126044|": 2,
+  "3|5126049|": 2,
+  "3|5126051|": 2,
+  "3|5126047|": 2,
+  "3|5127666|": 19,
+  "3|5127685|": 19,
+  "3|5127693|": 19,
+  "3|5126043|": 2,
+  "3|5126421|": 3,
+  "3|5126046|": 2,
+  "3|5126052|": 2,
+  "3|5126053|": 2,
+  "3|5127664|": 17,
+  "3|5126045|": 2,
+  "3|5126868|": 787,
+  "3|5127687|": 19,
+  "3|5127690|": 19,
+  "3|5123099|": 565,
+  "3|5126424|": 2,
+  "3|5122106|": 8,
+  "3|5127696|": 17,
+  "3|5127683|": 19,
+  "3|5127689|": 19,
+  "3|5127692|": 19,
+  "3|5127694|": 19,
+  "3|5121573|": 7,
+  "3|5121576|": 7,
+  "3|5121574|": 7,
+  "3|5121575|": 7,
+  "3|5002897|": 12,
+  "3|5002902|": 1,
+  "3|5002901|": 17,
+  "3|5002832|": 5,
+  "3|5002813|": 1,
+  "3|5002791|": 1,
+  "3|5002795|": 1,
+  "3|5002900|": 1,
+  "3|5002884|": 58,
+  "3|5002903|": 25,
+  "3|5123303|": 3,
+  "3|5002927|": 38,
+  "3|5123607|": 2,
+  "3|5123273|": 2,
+  "3|5002899|": 1,
+  "3|5099538|": 312,
+  "3|5099540|": 326,
+  "3|5099539|": 628,
+  "3|5099536|": 389,
+  "3|5101650|": 760,
+  "3|5099414|": 19,
+  "3|5101649|": 758,
+  "3|5099535|": 267,
+  "3|5099444|": 185,
+  "3|5099445|": 174,
+  "3|5089548|": 62,
+  "3|5095051|": 119,
+  "3|5094042|": 64,
+  "3|5094041|": 67,
+  "3|5002273|": 2,
+  "3|5101347|": 4,
+  "3|5101346|": 7,
+  "3|5102338|": 4,
+  "3|5102336|": 4,
+  "3|5102340|": 4,
+  "3|5102339|": 4,
+  "3|5102337|": 4,
+  "3|5102334|": 4,
+  "3|5102333|": 7,
+  "3|5102335|": 4,
+  "3|5104034|": 14,
+  "3|5104032|": 17,
+  "3|5104033|": 17,
+  "2|Security Update|KB#": 3,
+  "3|KB37864969|": 1,
+  "3|KB38232642|": 2,
+  "3|5101007|": 17,
+  "3|5101011|": 17,
+  "3|5101008|": 17,
+  "3|5101009|": 17,
+  "3|5101010|": 17,
+  "3|5101006|": 17,
+  "3|5100989|": 17,
+  "3|5100990|": 17,
+  "3|5100991|": 17,
+  "3|5101005|": 17,
+  "3|5101000|": 17,
+  "3|5100998|": 17,
+  "3|5101004|": 17,
+  "3|5101001|": 17,
+  "3|5101014|": 11,
+  "3|5101002|": 17,
+  "3|5100984|": 11,
+  "3|5100985|": 11,
+  "3|5101003|": 1,
+  "2|Security Update - Windows|Release Notes": 1,
+  "3|5002886|": 32,
+  "3|5002887|": 23,
+  "2|IE Cumulative|#": 2,
+  "3|5099415|": 1,
+  "3|5002891|": 40,
+  "3|5002883|": 40,
+  "3|5002882|": 39,
+  "3|5103215|": 11,
+  "3|5103212|": 11,
+  "3|5103213|": 11,
+  "3|5103214|": 11,
+  "3|5002892|": 22,
+  "3|5002885|": 22,
+  "3|5002890|": 12,
+  "3|5002867|": 3,
+  "3|5002748|": 2,
+  "3|5002830|": 1,
+  "1||<p><strong>The follo": 1,
+  "2|Security Update - Marketplace Image|Release Notes": 2,
+  "2|Security Update - PMC DEB|Release Notes": 2,
+  "2|Security Update - PMC RPM|Release Notes": 2,
+  "3|5002880|": 30,
+  "3|5002874|": 31,
+  "3|5002873|": 31,
+  "3|5094127|": 241,
+  "3|5094126|": 214,
+  "3|5093998|": 158,
+  "3|5094123|": 89,
+  "3|5094128|": 105,
+  "3|5094125|": 109,
+  "3|5094122|": 76,
+  "1||<p><strong>What can ": 1,
+  "3|5002875|": 7,
+  "3|5002877|": 7,
+  "3|5002881|": 8,
+  "3|5002876|": 8,
+  "3|5002878|": 9,
+  "3|5002879|": 3,
+  "3|5097148|": 3,
+  "3|5097149|": 3,
+  "3|5097150|": 3,
+  "3|5094006|": 1,
+  "3|5002852|": 1,
+  "1||<p>To help protect a": 1,
+  "3|5087539|": 66,
+  "3|5087423|": 66,
+  "3|5089549|": 122,
+  "3|5089466|": 122,
+  "3|5087538|": 55,
+  "3|5087545|": 58,
+  "3|5078737|": 2,
+  "3|5087544|": 54,
+  "3|5087420|": 56,
+  "3|5087541|": 58,
+  "3|5087537|": 47,
+  "3|5087424|": 56,
+  "3|5087470|": 39,
+  "3|5087471|": 42,
+  "3|5002578|": 1,
+  "3|5093446|": 4,
+  "3|5093447|": 4,
+  "3|5093448|": 4,
+  "3|5087065|": 2,
+  "3|5087067|": 2,
+  "3|5087069|": 1,
+  "3|5087066|": 2,
+  "3|5087068|": 2,
+  "3|5087064|": 2,
+  "3|5087061|": 2,
+  "3|5087062|": 1,
+  "3|5087063|": 2,
+  "3|5087059|": 2,
+  "3|5087053|": 2,
+  "3|5087051|": 2,
+  "3|5087055|": 2,
+  "3|5087058|": 2,
+  "3|5087054|": 2,
+  "3|5087048|": 2,
+  "3|5087049|": 2,
+  "3|5002868|": 9,
+  "3|5002870|": 9,
+  "3|5002863|": 9,
+  "3|5002858|": 6,
+  "3|5002866|": 2,
+  "3|5002871|": 3,
+  "3|5002865|": 3,
+  "3|5002869|": 1,
+  "3|5002872|": 1,
+  "3|5089899|": 1,
+  "3|5089900|": 1,
+  "3|5090347|": 1,
+  "3|5090408|": 1,
+  "3|5089271|": 1,
+  "3|5089270|": 1,
+  "3|5090354|": 1,
+  "3|5091158|": 1,
+  "3|5091223|": 1,
+  "3|5090407|": 1,
+  "2|Security Update (Windows)|Release Notes": 1,
+  "2|Security Update (Linux)|Release Notes": 1,
+  "3|5093780|": 1,
+  "3|5086069|": 1,
+  "3|5086070|": 1,
+  "3|5086068|": 1,
+  "2|Security Update (Atlassian Marketplace)|Release Notes": 1,
+  "3|5078943|": 2,
+  "3|5094144|": 1,
+  "3|5094142|": 1,
+  "3|5094140|": 1,
+  "3|5094139|": 1,
+  "3|5131291|": 507,
+  "3|5131085|": 576,
+  "3|5131096|": 1094,
+  "3|5131090|": 593,
+  "3|5131087|": 575,
+  "3|5132061|": 1785,
+  "3|5132043|": 1794,
+  "3|5131080|": 628,
+  "3|5131077|": 627,
+  "3|5132059|": 598,
+  "3|5124008|": 1283,
+  "3|5126651|": 973,
+  "3|5126657|": 1908,
+  "3|5126655|": 1033,
+  "3|5126653|": 1021,
+  "3|5127648|": 3199,
+  "3|5126646|": 1097,
+  "3|5127646|": 1055,
+  "3|5135243|": 27,
+  "3|5135242|": 26,
+  "3|5135241|": 27,
+  "3|5126835|": 629,
+  "3|5126836|": 666,
+  "3|5002945|": 26,
+  "3|5002946|": 56,
+  "3|5132748|": 49,
+  "3|5129299|": 57,
+  "3|5132751|": 41,
+  "3|5132749|": 42,
+  "3|5132747|": 45,
+  "3|5129300|": 54,
+  "3|5132745|": 48,
+  "3|5132746|": 49,
+  "3|5126967|": 22,
+  "3|5136061|": 7,
+  "3|5136059|": 8,
+  "3|5136058|": 8,
+  "3|5136063|": 2,
+  "3|5136060|": 2,
+  "3|5136062|": 2,
+  "3|5133578|": 2,
+  "3|5133577|": 2,
+  "3|5133453|": 9,
+  "2|Servicing Stack Update|#": 10,
+  "3|5131083|": 3,
+  "3|5002908|": 18,
+  "3|5135385|": 9,
+  "3|5135386|": 3,
+  "3|1163583|": 1,
+  "3|5122876|": 626,
+  "3|5122878|": 1156,
+  "3|5122882|": 651,
+  "3|5122880|": 614,
+  "3|5122871|": 690,
+  "3|5124012|": 640,
+  "3|5133964|": 3,
+  "3|5133965|": 4,
+  "3|5133966|": 7,
+  "1||<p>Brotli decompress": 1,
+  "3|5002928|": 44,
+  "3|5127667|": 18,
+  "3|5127668|": 18,
+  "3|5127684|": 18,
+  "3|5127686|": 18,
+  "3|5127688|": 18,
+  "3|5127691|": 18,
+  "3|5130034|": 29,
+  "3|5130035|": 32,
+  "3|5130036|": 32,
+  "3|5126934|": 17,
+  "3|5128495|": 15,
+  "3|5128493|": 16,
+  "3|5128492|": 16,
+  "3|5128494|": 15,
+  "3|5128496|": 8,
+  "3|5128497|": 8,
+  "3|5123065|": 400,
+  "3|5123066|": 425,
+  "3|5126649|": 2,
+  "3|5127357|": 2,
+  "3|5127356|": 2,
+  "3|5128896|": 5,
+  "3|5128897|": 6,
+  "3|5128898|": 6,
+  "3|5128895|": 6,
+  "3|5131692|": 3,
+  "3|5132779|": 3,
+  "3|5131693|": 3,
+  "2|Security Update|Store App": 2,
+  "3|Store App|": 2,
+  "3|5129957|": 1,
+  "3|5129958|": 1,
+  "3|5129955|": 1,
+  "3|5129956|": 1,
+  "3|5122773|": 52,
+  "3|5122771|": 52,
+  "3|5122770|": 56,
+  "3|5122772|": 52,
+  "3|5122769|": 56,
+  "3|5122768|": 52,
+  "3|5121610|": 9,
+  "3|5121609|": 9,
+  "3|5121608|": 9,
+  "2|Security Update|Update Information": 8,
+  "3|Update Information|": 8,
+  "2|Security Update|Store": 1,
+  "3|Store|": 1,
+  "3|5126104|": 6,
+  "3|5126105|": 7,
+  "3|5126106|": 7,
+  "3|5123301|": 10,
+  "3|5123287|": 10,
+  "3|5123300|": 10,
+  "3|5122775|": 45,
+  "3|5122774|": 45,
+  "3|5002916|": 19,
+  "3|5121611|": 8,
+  "3|5002912|": 2,
+  "3|5126048|": 1,
+  "3|5126050|": 1,
+  "3|5126422|": 1,
+  "3|5002913|": 4,
+  "3|5002923|": 30,
+  "3|5002919|": 3,
+  "3|5002920|": 6,
+  "3|5002644|": 2,
+  "2|Security Update|Release Note": 1,
+  "3|Release Note|": 1,
+  "3|5123731|": 1,
+  "3|4011160|": 1,
+  "3|5002914|": 30,
+  "3|5002904|": 30,
+  "3|5002898|": 2,
+  "3|5002910|": 5,
+  "3|5122874|": 1
+ },
+ "severities": {
+  "Moderate": 10150,
+  "Important": 92690,
+  "Critical": 7782,
+  "Low": 1677,
+  "": 4365,
+  "None": 28
+ },
+ "threatTypes": {
+  "0": 116692,
+  "1": 5101,
+  "3": 116692
+ },
+ "remediationTypes": {
+  "1": 6,
+  "2": 60912,
+  "3": 60912,
+  "6": 18364
+ },
+ "noteTypes": {
+  "2": 17551,
+  "4": 13617,
+  "6": 17551,
+  "7": 17551,
+  "8": 17545
+ },
+ "noteTitles": {
+  "Description": 17551,
+  "Mariner": 8756,
+  "VulDB": 56,
+  "Customer Action Required": 17551,
+  "GitHub_M": 943,
+  "apache": 170,
+  "mitre": 167,
+  "bcorg": 37,
+  "redhat": 420,
+  "openssl": 54,
+  "PostgreSQL": 130,
+  "systemd": 1,
+  "PSF": 35,
+  "CPANSec": 113,
+  "DSF": 10,
+  "CERT-PL": 33,
+  "Docker": 20,
+  "GRAFANA": 15,
+  "zdi": 17,
+  "glibc": 18,
+  "HeroDevs": 11,
+  "samsung.tv_appliance": 16,
+  "HDFG": 17,
+  "HashiCorp": 3,
+  "cisco": 23,
+  "VulnCheck": 604,
+  "Go": 80,
+  "EEF": 77,
+  "cisa-cg": 3,
+  "hackerone": 24,
+  "oracle": 64,
+  "Linux": 4583,
+  "TuranSec": 2,
+  "mozilla": 416,
+  "GitLab": 49,
+  "seal": 3,
+  "mongodb": 31,
+  "harborist": 9,
+  "FAQ": 13617,
+  "Microsoft Edge (Chromium-based)": 3795,
+  "Chrome": 3715,
+  "Microsoft Copilot": 5,
+  "Microsoft": 5090,
+  "Dynamics Business Central": 6,
+  "Windows RPC API": 2,
+  "Visual Studio Code": 59,
+  "Azure Monitor Agent": 3,
+  "Application Insights Profiler": 1,
+  "Windows Active Directory": 9,
+  "Windows LUAFV": 4,
+  "Azure Active Directory": 6,
+  "Azure Service Bus": 1,
+  "Microsoft Azure Kubernetes Service": 4,
+  "Microsoft PowerShell": 6,
+  "Windows Kernel": 137,
+  "Microsoft Defender for Endpoint": 3,
+  "Visual Studio Code - Python extension": 1,
+  "Windows Imaging Component": 14,
+  "Windows Remote Help Defense": 2,
+  "Windows Remote Help": 1,
+  "Azure Logic Apps": 5,
+  "Azure SQL Database": 6,
+  "Windows Narrator Braille": 3,
+  "Windows Network Address Translation (NAT)": 4,
+  "Azure Storage Explorer": 1,
+  "Microsoft Office SharePoint": 160,
+  "Microsoft PowerShell Core": 5,
+  "Copilot Chat (Microsoft Edge)": 4,
+  ".NET": 57,
+  "Microsoft Office Word": 187,
+  "Microsoft Entra Provisioning Service (SyncFabric)": 2,
+  "Copilot Cowork": 1,
+  "Windows Telephony Service": 22,
+  "Microsoft High Performance Computing (HPC) Pack": 3,
+  "Virtual Hard Disk (VHD) Miniport Driver": 13,
+  "Windows Event Logging Service": 14,
+  "Windows Installer": 90,
+  "Windows Encrypting File System (EFS)": 12,
+  "AMD Zen": 4,
+  "Windows TCP/IP": 37,
+  "Remote Desktop Client": 62,
+  "Microsoft Windows Search Component": 46,
+  "Microsoft COM for Windows": 4,
+  "Microsoft Remote Registry Service": 3,
+  "Windows Graphics Kernel": 46,
+  "Windows Ancillary Function Driver for WinSock": 29,
+  "Windows Work Folder Service": 3,
+  "Windows NTFS": 95,
+  "Windows Sensor Data Service": 5,
+  "Windows Remote Desktop Services": 21,
+  "Application Information Services": 1,
+  "Windows Accessibility Infrastructure (ATBroker.exe)": 1,
+  "Windows Storage": 21,
+  "Windows GDI": 14,
+  "Windows DHCP Client": 16,
+  "Windows Network Connection Broker": 6,
+  "Windows Hyper-V": 47,
+  "Windows DNS": 66,
+  "Windows Display Enhancement Service": 2,
+  "Windows USB Driver": 19,
+  "Windows Bind Filter Driver": 12,
+  "Windows Hello": 17,
+  "Windows DWM Core Library": 38,
+  "Windows Defender Firewall Service": 5,
+  "Windows HTTP.sys": 18,
+  "Winlogon": 5,
+  "Windows MIDI Service Module": 18,
+  "Windows Push Notifications": 21,
+  "Windows Program Compatibility Assistant Service": 17,
+  "Microsoft Digest Authentication": 2,
+  "Windows Universal Disk Format File System Driver (UDFS)": 27,
+  "Windows Modern Device Management (MDM)": 21,
+  "Windows GDI+": 9,
+  "Windows Device Association Service": 28,
+  "Windows Win32K": 64,
+  "Windows Cloud Files Mini Filter Driver": 20,
+  "Windows DHCP Server": 84,
+  "Windows Message Queuing": 19,
+  "User-Mode Power Service (UMPS)": 1,
+  "Windows Brokering File System": 10,
+  "Windows Common Log File System Driver": 10,
+  "Windows Wired AutoConfig Service": 3,
+  "Windows Management Instrumentation": 20,
+  "Windows HTTP Protocol Stack": 1,
+  "Windows Projected File System": 9,
+  "Windows Kerberos": 22,
+  "Windows Schannel": 10,
+  "Windows Remote Access Connection Manager": 13,
+  "Windows Shell": 22,
+  "Windows Container Isolation FS Filter Driver (unionfs.sys)": 13,
+  "Windows License Manager": 3,
+  "RPC Runtime": 10,
+  "Windows SMB Client": 14,
+  "Microsoft Local Security Authority Server (lsasrv)": 7,
+  "Windows LDAP - Lightweight Directory Access Protocol": 5,
+  "Windows SMB Server": 10,
+  "Microsoft QUIC": 8,
+  "Reliable Multicast Transport Driver (RMCAST)": 9,
+  "Active Directory Certificate Services (AD CS)": 7,
+  "Windows Routing and Remote Access Service (RRAS)": 25,
+  "Azure SRE Agent": 2,
+  "Windows User Profile Service": 2,
+  "Azure Data Factory": 2,
+  "Azure SQL Managed Instance": 1,
+  "Microsoft Office": 104,
+  "Azure Entra ID": 3,
+  ".NET Framework": 14,
+  "Microsoft 365 Admin Center": 1,
+  "Microsoft Office Outlook": 42,
+  "Windows Secure Socket Tunneling Protocol (SSTP)": 10,
+  "Capability Access Management Service (camsvc)": 1,
+  "Windows Deployment Services": 12,
+  "Microsoft Teams": 6,
+  "Windows Backup Engine": 7,
+  "Microsoft Exchange Server": 44,
+  "Microsoft Planetary Computer Pro": 2,
+  "Microsoft Fabric": 3,
+  "Microsoft Office Access": 30,
+  "Microsoft Purview eDiscovery": 1,
+  "Windows Remote Access API": 4,
+  "Microsoft Entra Connect Sync": 1,
+  "Visual Studio Code CoPilot Chat Extension": 1,
+  "Windows iSCSI Target Service": 6,
+  "Microsoft OneDrive": 1,
+  "Microsoft Teams for Android": 7,
+  "Microsoft Teams Mobile": 1,
+  "Azure Managed Instance for Apache Cassandra": 4,
+  "Windows Autopilot": 10,
+  "Desktop Window Manager": 23,
+  "Microsoft Exchange Online": 6,
+  "Azure CycleCloud": 10,
+  "Microsoft Office Excel": 240,
+  "Power BI": 2,
+  "Windows Storage Port Driver": 5,
+  "Microsoft Dynamics 365 (on-premises)": 6,
+  "Azure Arc": 6,
+  "Windows Key Guard": 3,
+  "Windows Device Health Attestation (DHA)": 3,
+  "Windows Cross Device Service": 1,
+  "Windows TPM": 3,
+  "MITRE": 2,
+  "Microsoft Office PowerPoint": 41,
+  "Windows Network File System": 12,
+  "Windows Package Manager": 1,
+  "Azure Confidential Ledger": 1,
+  "Microsoft Defender": 12,
+  "Azure Data Manager for Energy": 1,
+  "Azure Stack HCI": 1,
+  "Azure Virtual Machines": 1,
+  "Windows App for Mac": 1,
+  "Microsoft Partner Center": 3,
+  "Microsoft Entra ID": 4,
+  "Microsoft Copilot in Azure": 1,
+  "Microsoft Edge for iOS": 2,
+  "GitHub Copilot and Visual Studio Code": 6,
+  "Windows Management Services": 5,
+  "@huntr_ai": 4,
+  "curl": 59,
+  "isc": 31,
+  "libreswan": 10,
+  "openjs": 35,
+  "securin": 7,
+  "php": 39,
+  "NLnet Labs": 45,
+  "TQtC": 4,
+  "certcc": 10,
+  "TML": 1,
+  "fedora": 6,
+  "f5": 32,
+  "suse": 56,
+  "Azure Synapse": 2,
+  "Windows File Explorer": 8,
+  "Windows Audio Service": 25,
+  "Windows Media": 20,
+  "Azure API Management (APIM)": 1,
+  "Windows Local Security Authority Subsystem Service (LSASS)": 13,
+  "Windows PowerShell": 12,
+  "M365 Copilot": 12,
+  "GitHub Copilot and Visual Studio": 2,
+  "Microsoft Windows App Store": 5,
+  "Windows Bluetooth Port Driver": 8,
+  "Windows Secure Kernel Mode": 11,
+  "SQL Server ODBC driver": 1,
+  "Windows Cryptographic Services": 9,
+  "Azure OpenAI": 2,
+  "ASP.NET Core": 38,
+  "SQL Server": 144,
+  "Microsoft Configuration Manager": 4,
+  "Visual Studio": 11,
+  "Azure Connected Machine Agent": 2,
+  "Windows App Installer": 3,
+  "Microsoft Surface": 2,
+  "Microsoft Graph": 3,
+  "Active Directory Domain Services": 20,
+  "Microsoft Printer Drivers": 2,
+  "Windows Storage Spaces Direct": 2,
+  "Role: DNS Server": 69,
+  "Windows StateRepository API": 6,
+  "Microsoft Windows Speech": 5,
+  "Windows FTP Service": 2,
+  "Windows WalletService": 2,
+  "Universal Plug and Play (upnp.dll)": 5,
+  "Windows Clipboard Server": 3,
+  "Windows Secure Boot": 12,
+  "HTTP/2": 2,
+  "Windows Resilient File System (ReFS)": 19,
+  "Windows USB Audio Class driver (usbaudio.sys)": 13,
+  "Windows Web Proxy Auto-Discovery Protocol (WPAD)": 2,
+  "Windows SMB": 6,
+  "Windows USB Print Driver": 16,
+  "Windows AppX Deployment Service": 9,
+  "Windows USB Video Driver": 12,
+  "Windows DirectX": 6,
+  "Windows Internal Task Bar": 1,
+  "Windows Spaceport.sys": 24,
+  "Active Directory Federation Services (AD FS)": 26,
+  "Windows Devices Human Interface": 3,
+  "Windows Server": 2,
+  "Windows Image Acquisition": 9,
+  "Windows Operating Systems": 2,
+  "Windows Runtime": 17,
+  "Windows Unified Consent System": 1,
+  "Windows Server Update Service": 5,
+  "Windows Application Model": 1,
+  "Windows Notification": 4,
+  "Azure Spring Apps": 1,
+  "Microsoft Install Service": 2,
+  "Windows OLE": 7,
+  "Windows Data.dll": 1,
+  "Windows Trusted Runtime Interface Driver": 1,
+  "Windows Audio Compression Manager (ACM)": 1,
+  "Microsoft XML Core Services": 1,
+  "Windows Server Backup": 1,
+  "Windows Redirected Drive Buffering": 3,
+  "Windows RDP": 15,
+  "Composite Image File System Driver": 1,
+  "Windows Print Spooler Components": 45,
+  "Windows Clip Service": 1,
+  "Windows Group Policy": 4,
+  "Windows Kernel-Mode Drivers": 16,
+  "Windows Filtering Platform (WFP)": 5,
+  "Windows Overlay Filter": 31,
+  "Windows System": 1,
+  "Windows Connected User Experiences and Telemetry": 10,
+  "Windows Domain Controller": 1,
+  "Windows Internal System User Profile": 2,
+  "Content Delivery Manager": 1,
+  "Windows Quality of Service (QoS) Packet Scheduler": 2,
+  "Windows Virtual Filtering Platform (VFP)": 2,
+  "Window PC Manager": 5,
+  "Windows Message Queuing Queue Manager": 12,
+  "Windows Wireless Wide Area Network Service": 3,
+  "Windows User Interface Core": 1,
+  "Windows Network Policy Server SNMP": 2,
+  "Microsoft Windows": 1,
+  "Windows USB Hub Driver": 5,
+  "Microsoft Graphics Component": 18,
+  "Windows Clipboard User Service": 6,
+  "Code Integrity DLL (ci.dll)": 1,
+  "Windows Remote Desktop Protocol": 5,
+  "Windows Netlogon": 7,
+  "Github Copilot": 2,
+  "Windows BitLocker": 14,
+  "Age of Empires II: Definitive Edition Game": 1,
+  "Windows Internet Key Exchange (IKE) Protocol": 3,
+  "Windows Terminal": 2,
+  "Quality Windows Audio/Video Experience (QWAVE) service": 5,
+  "Microsoft Windows Media Foundation": 23,
+  "Minecraft Bedrock Dedicated Server": 1,
+  "Microsoft Office OneNote": 5,
+  "Windows CryptoAPI": 1,
+  "Outlook Copilot": 1,
+  "Microsoft Dynamics NAV": 1,
+  "Azure Red Hat OpenShift (ARO)": 1,
+  "Microsoft Account": 7,
+  "Azure AI Search": 1,
+  "Windows Admin Center": 10,
+  "Windows WebView": 1,
+  "Windows Win32K - GRFX": 12,
+  "Windows Server Network driver": 1,
+  "Microsoft Fabric Data Warehouse": 1,
+  "Windows Remote Access Service Infrastructure": 2,
+  "Microsoft Windows Codecs Library": 12,
+  "Extensible Storage Engine (ESENT)": 1,
+  "Windows SMB Server Network Transport Driver (srvnet.sys)": 3,
+  "Windows File History Service": 4,
+  "Windows VMSwitch": 4,
+  "Microsoft XML": 3,
+  "Data Quality": 1,
+  ".NET Core": 1,
+  "Windows Subsystem for Linux": 10,
+  "Azure DNS": 1,
+  "Microsoft Edge for Android": 11,
+  "Microsoft Input Method Editor (IME)": 3,
+  "Microsoft NAT Helper Components (ipnathlp.dll)": 1,
+  "Windows Bluetooth Service": 10,
+  "Windows DWM": 1,
+  "Microsoft Bing App for IOS": 1,
+  "Windows Kernel Mode Driver": 3,
+  "Microsoft 365 Copilot for iOS": 1,
+  "Windows Wireless Networking": 3,
+  "Azure App Service": 3,
+  "Windows Client-Side Caching (CSC) Service": 5,
+  "Windows Boot Loader": 1,
+  "Azure Key Vault": 4,
+  "Azure Portal": 3,
+  "Azure Cosmos DB": 3,
+  "wolfSSL": 39,
+  "STAR_Labs": 1,
+  "Arm Limited": 1,
+  "Nuance PowerScribe": 1,
+  "Azure Bot Service": 1,
+  "Microsoft Azure Attestation service and Device Health Attestation Service": 4,
+  "Microsoft Kinect": 1,
+  "Azure Stack Edge": 2,
+  "Windows Projected File System Filter Driver": 3,
+  "Windows Administrator Protection": 1,
+  "Function Discovery Service (fdwsd.dll)": 2,
+  "Microsoft PowerToys": 3,
+  "Windows Hotpatch Monitoring Service": 1,
+  "Windows NT OS Kernel": 2,
+  "Role: Windows Hyper-V": 2,
+  "Windows Performance Monitor": 6,
+  "Windows Network Controller (NC) Host Agent": 1,
+  "Linux MANA Driver": 1,
+  "Microsoft Office Project": 1,
+  "Windows Collaborative Translation Framework": 1,
+  "Windows Internet (wininet.dll)": 4,
+  "Windows SDK": 1,
+  "Windows Application Identity (AppID) Subsystem": 3,
+  "Windows Mark of the Web (MOTW)": 1,
+  "UI Automation Manager (uiamanager.dll)": 1,
+  "Microsoft UxTheme Library (uxtheme.dll)": 2,
+  "Microsoft Live Share Canvas SDK": 1,
+  "Office for Android": 1,
+  "Microsoft Bing": 1,
+  "Windows UEFI": 3,
+  "Microsoft Office Click-To-Run": 8,
+  "Cost Management Interactive Experiences": 1,
+  "Microsoft 365 Copilot's Business Chat": 2,
+  "Dynamics 365 Customer Voice": 1,
+  "Microsoft Dynamics 365": 3,
+  "Windows Boot Manager": 2,
+  "Azure HorizonDB": 1,
+  "Windows NTLM": 3,
+  "CERT/CC": 1,
+  "rust": 2,
+  "AMD CPU Branch": 1,
+  "AMD": 1,
+  "Windows Rich Text Edit": 1,
+  "Microsoft Power Pages": 1,
+  "Azure Compute Gallery": 1,
+  "Windows Native WiFi Miniport Driver": 1,
+  "Windows Rich Text Edit Control": 4,
+  "Azure Machine Learning": 5,
+  "Azure SDK": 1,
+  "Microsoft Dynamics 365 Customer Insights": 1,
+  "Windows Win32K - ICOMP": 3,
+  "Microsoft Azure Active Directory B2C": 2,
+  "Windows Link-Layer Discovery Protocol (LLDP)": 3,
+  "Windows Storport Miniport Driver": 6,
+  "Windows Storage Spaces Controller": 17,
+  "Telnet Client": 2,
+  "Azure Cloud Shell": 1,
+  "Azure Privileged Identity Management (PIM)": 1,
+  "Azure AI Foundry M365 published agents": 1,
+  "Power Automate": 3,
+  "Windows Volume Manager Extension Driver": 9,
+  "Windows Remote Desktop": 4,
+  "Azure Virtual Network Gateway": 1,
+  "Azure Orbital Spatio": 1,
+  "Microsoft Data Formulator": 1,
+  "Data Deduplication": 2,
+  "Microsoft SSO Plugin for Jira & Confluence": 1,
+  "Azure Notification Service": 1,
+  "M365 Copilot for Desktop": 1,
+  "Microsoft Authenticator": 2,
+  "Azure Local Disconnected Operations": 1,
+  "Azure DevOps": 3,
+  "Azure Portal Windows Admin Center": 1,
+  "Azure Resource Manager (ARM)": 1,
+  "Wordfence": 1,
+  "Tigera": 1,
+  "HEIF Image Extensions": 1,
+  "Windows CNG Key Isolation Service": 1,
+  "Windows Volume Shadow Copy": 3,
+  "Windows Partition Management Driver": 9,
+  "Windows Advanced Rasterization Platform": 38,
+  "Azure NFS mount helper (aznfs)": 1,
+  "Windows Point-to-Point Protocol over Ethernet (PPPoE)": 2,
+  "Windows iSCSI": 19,
+  "Winsock": 3,
+  "Windows System Events Broker": 1,
+  "Windows COM": 3,
+  "Mailslot File System": 1,
+  "Windows Error Reporting": 38,
+  "Windows Setup and Deployment": 3,
+  "Windows Smart Card": 9,
+  "Windows NetBIOS": 5,
+  "Windows Background Intelligent Transfer Service (BITS)": 11,
+  "Windows Container Manager Service": 2,
+  "Microsoft JScript": 4,
+  "Windows Inventory Backup": 1,
+  "Microsoft Windows SCSI Class System File": 5,
+  "Windows OLE DB": 4,
+  "Windows Active Directory Certificate Services": 2,
+  "Azure Local": 1,
+  "Windows Layer-2 Bridge Network Driver": 1,
+  "Windows CD-ROM Driver": 10,
+  "Windows ODBC Driver": 1,
+  "Windows File Server Resource Management Service": 4,
+  "Windows WinHTTP": 1,
+  "Microsoft Authentication Library for JavaScript": 1,
+  "Microsoft Authentication Library (MSAL) for Node.js": 3,
+  "Azure CLI": 1,
+  "Microsoft Entra Private Network Connector": 1,
+  "Azure Firmware": 1,
+  "Entra Device Registration": 1,
+  "Profile Data Roaming Service (PDRS)": 1,
+  "Microsoft 365 Agents SDK": 1,
+  "Authentication Methods Portal Extension": 1,
+  "Microsoft MCP Gateway": 1,
+  "Microsoft Office Visio": 6,
+  "Azure DevOps Server": 3,
+  "Windows Remote Assistance": 1,
+  "Windows RNDIS": 4,
+  "Windows Task Scheduler": 7,
+  "Windows Broadcast DVR User Service": 29,
+  "Windows exFAT File System": 5,
+  "Windows Event Collector Service": 2,
+  "Windows Security Account Manager": 4,
+  "Windows Diagnostic Policy Service": 4,
+  "Windows eSCL Scanner": 2,
+  "Windows Composite Image File System": 3,
+  "Windows Xbox Live Networking Service": 1,
+  "Windows State Repository Service": 2,
+  "Servicing Stack Updates": 9,
+  "Software Protection Platform (SPP)": 2,
+  "Windows Device Inventory": 1,
+  "Windows Fast FAT Driver": 5,
+  "Windows FileCrypt Driver": 3,
+  "Windows Filter Manager": 2,
+  "Windows XWizard Framework": 1,
+  "Windows DPAPI (Data Protection Application Programming Interface)": 1,
+  "Windows Language Experience Service": 1,
+  "Windows COM+ Event System Service": 7,
+  "Windows Performance Counters": 3,
+  "Microsoft Clarity": 1,
+  "Windows Security Center": 4,
+  "Azure Managed Grafana": 1,
+  "Windows Raw Image Extension": 6,
+  "Microsoft WDAC OLE DB provider for SQL": 6,
+  "Windows Link Layer Topology Discovery Protocol": 4,
+  "Windows Internet Connection Sharing (ICS)": 9,
+  "Windows Client for NFS": 10,
+  "Windows Server for NFS": 2,
+  "Windows Distributed File System (DFS)": 7,
+  "Windows Function Discovery SSDP Provider": 1,
+  "Windows Multiple Provider Router": 1,
+  "Azure Site Recovery": 1,
+  "Azure File Sync": 1,
+  "Windows Remote Procedure Call Runtime": 1,
+  "Aspire": 4,
+  "Azure Front Door (AFD)": 1,
+  "Windows Credential Manager": 2,
+  "Windows Enhanced Storage": 1,
+  "Storport.sys Driver": 1,
+  "Kernel Transaction Manager": 4,
+  "Windows Microsoft Account Sign-in Assistant": 2,
+  "Windows Text Services Framework": 5,
+  "Windows Input System": 3,
+  "Windows Failover Cluster": 9,
+  "Windows IP Translation Configuration Service": 1,
+  "Windows USB Scanner Driver": 1,
+  "Microsoft XPS Document Converter": 3,
+  "ActiveSyncProvider": 1,
+  "Windows PrintWorkflowUserSvc": 3,
+  "Windows Sandbox": 1,
+  "Windows Function Discovery Resource Publication": 2,
+  "Windows Internet Information Services": 6,
+  "Windows Distributed Transaction Coordinator": 2,
+  "Microsoft Streaming Service": 5,
+  "Windows Mobile Device Management": 2,
+  "Windows Cred SSProvider Protocol": 1,
+  "Graphic Fonts": 7,
+  "Windows Remote Procedure Call": 1,
+  "Visual Studio Code - GitHub Pull Requests and Issues Extension": 1,
+  "Azure Pipelines": 2,
+  "Azure Managed Service Identity": 1,
+  "Azure Confidential Clean Rooms": 1,
+  "Microsoft Trace Data Helper": 5,
+  "Windows Update Stack": 4,
+  "Windows IKE Extension": 9,
+  "HID Parser Library": 15,
+  "Windows Maps": 1,
+  "Windows Network Connected Devices Auto-Setup Service": 1,
+  "Azure Event Grid": 2,
+  "Xbox": 3,
+  "Remote Desktop Gateway Service": 10,
+  "Azure AI Foundry": 4,
+  "Azure DevTest Labs": 1,
+  "JDBC Driver for SQL Server": 1,
+  "Microsoft Bluetooth Driver": 5,
+  "Windows SSDP Service": 1,
+  "Windows Camera Frame Server Monitor": 7,
+  "Windows Bluetooth A2DP driver": 2,
+  "Windows Media Player": 4,
+  "Windows Biometric Service": 68,
+  "Windows Local Session Manager (LSM)": 1,
+  "Windows Microsoft DirectMusic": 5,
+  "Windows App Readiness Service": 1,
+  "Data Sharing Service Client": 2,
+  "Windows Event Viewer": 2,
+  "Windows User Manager Service": 2,
+  "vhdmp.sys": 1,
+  "Connected Devices Platform Service (Cdpsvc)": 4,
+  "Windows AppContainer": 1,
+  "Windows Push Notification Core": 1,
+  "Windows Connection Manager Service": 2,
+  "Microsoft Color Management": 3,
+  "HID class driver": 5,
+  "Windows AppX Package Manager": 1,
+  "Windows Feedback Hub": 1,
+  "Windows DIAL Client": 1,
+  "Windows WLAN Service": 3,
+  "Windows Phone Service": 2,
+  "Windows Broker Infrastructure Service": 2,
+  "Microsoft ActiveX Installer Service": 1,
+  "Windows Clipboard Virtual Channel Extension": 1,
+  "Windows Credential User Interface": 1,
+  "Windows PCI Bus Driver": 4,
+  "Secondary Logon": 1,
+  "Windows USM Communication Manager": 1,
+  "Qt": 18,
+  "canonical": 2,
+  "INCIBE": 1,
+  "SNOWFLAKE": 1,
+  "Perforce": 1,
+  "NetDEF": 3,
+  "vmware": 1,
+  "Meta": 1,
+  "gnutls": 3,
+  "Akrites": 1,
+  "Pydantic": 5,
+  "AMZN": 1,
+  "jenkins": 2,
+  "AISLE": 1,
+  "TianoCore": 3,
+  "intel": 11,
+  "debian": 1,
+  "elastic": 13,
+  "Google": 4,
+  "Anthropic": 2,
+  "JetBrains": 1,
+  "kubernetes": 2,
+  "talos": 6,
+  "eclipse": 1,
+  "Windows Update Service": 5,
+  "Windows Client License Service": 2,
+  "SysInternals": 3,
+  "Windows Media Video Decoder": 1,
+  "Network Policy Server (NPS)": 8,
+  "Windows Portable Device MTP Driver": 2,
+  "Windows Win32 Kernel Subsystem": 38,
+  "Windows Text Shaping": 6,
+  "Windows Virtualization-Based Security (VBS) Enclave": 10,
+  "WebDAV": 13,
+  "Windows VHD miniport driver": 2,
+  ".NET and Visual Studio": 2,
+  "Windows Credential Providers": 4,
+  "Visual Studio Tools for Applications and SQL Server Management Studio": 1,
+  "Windows NDIS": 3,
+  "Windows Security App": 1,
+  "Microsoft Windows PDF": 2,
+  "Windows SmartScreen": 5,
+  "Windows Update Delivery Optimization": 1,
+  "Microsoft PostScript Printer Driver": 6,
+  "VM Inspector for Azure Virtual Machines": 1,
+  "Cisco Talos": 1,
+  "Windows Perception Simulation Service": 1,
+  "Windows kernel32.dll": 1,
+  "Windows Enterprise App Management": 3,
+  "Windows Key Storage Provider": 2,
+  "Windows Update": 8,
+  "Windows Libarchive": 5,
+  "Windows Key Distribution Center": 4,
+  "Network Device Enrollment Service (NDES)": 4,
+  "Windows Certificates": 2,
+  "SQLite": 1,
+  "Windows Core Messaging": 4,
+  "Windows AI": 1,
+  "Windows AppX Deployment Extensions": 1,
+  "Windows IP Over USB Service": 2,
+  "Windows Direct Composition": 9,
+  "Windows Work Folders": 2,
+  "Windows Portable Device File System Driver": 2,
+  "Windows Event Tracing": 5,
+  "Windows Remote POS Driver": 1,
+  "Windows Client Side Caching driver (csc.sys)": 2,
+  "Windows System Information Console": 1,
+  "OpenSSH for Windows": 9,
+  "Windows Connected Devices Platform Service": 1,
+  "Microsoft Power Apps": 1,
+  "Windows Console Driver": 1,
+  "Windows Container Isolation FS Filter Driver": 1,
+  "Skype for Business and Microsoft Lync": 3,
+  "Microsoft MPEG-2 Video Extension": 1,
+  "Windows Credential Guard": 3,
+  "Windows Application Compatibility Cache": 1,
+  "Windows Setup Files Cleanup": 5,
+  "Microsoft Identity Web": 1,
+  "Windows Update Orchestrator Service": 7,
+  "Windows Geotag Broker": 1,
+  "Windows Resilient File System (ReFS) Deduplication Service": 2,
+  "Windows Now Playing Session Manager": 2,
+  "Windows Wi-Fi Driver": 2,
+  "Internet Explorer": 1,
+  "Microsoft Internet Messaging API": 2,
+  "Windows CCFFilter Driver": 1,
+  "Windows Virtual Input": 1,
+  "Windows Device Install Service": 1,
+  "Windows Paint": 2,
+  "Windows Network Load Balancing": 1,
+  "Windows Aggregated Data Platform Service": 1,
+  "Windows ALPC": 5,
+  "Windows Registry": 2,
+  "Azure Kubernetes Configuration Service": 1,
+  "Azure API Center": 1,
+  "Windows Telephony Server": 2,
+  "Remote Access Point-to-Point Protocol (PPP) EAP-TLS": 1,
+  "Windows EAPHost Service": 1,
+  "Windows Cash Drawer Protocol Provider": 1,
+  "Windows Universal Plug and Play (UPnP) Device Host": 6,
+  "Windows Sysmain Service": 2,
+  "Windows Web Account Manager": 1,
+  "Python": 1,
+  "Windows Storage VSP Driver": 1,
+  "Windows Health and Optimized Experiences Service": 2,
+  "Azure HDInsight": 1,
+  "Windows UI Immersive Server": 1,
+  "Windows Embedded Mode Service": 3,
+  "Windows Resource Management (MRM)": 1,
+  "Windows Fax and Scan Service": 1,
+  "Windows Host Guardian Service": 4,
+  "Azure Storage Library": 1,
+  "Windows DCOM Server": 2,
+  "Windows Security Support Provider Interface": 1,
+  "Microsoft Dataverse": 2,
+  "Windows Portable Device Enumerator Service": 1,
+  "Windows Local Security Authority (LSA)": 1,
+  "Microsoft Scripting Engine": 1,
+  "Microsoft Bookings": 1,
+  "Windows Assigned Access": 1,
+  "RPC Endpoint Mapper Service": 1,
+  "Windows Network List Service": 1,
+  "Windows Resume": 1,
+  "Remote Desktop Display Driver": 1,
+  "Microsoft Failover Cluster Virtual Driver": 1,
+  "Windows Workstation Service": 1,
+  "AAD App Proxy": 1,
+  "Windows Mobile Broadband": 2,
+  "drupal": 1,
+  "Tcpdump": 7,
+  "Esri": 1,
+  "Insyde": 1,
+  "icscert": 2,
+  "Windows RDP Client": 1,
+  "XBox Gaming Services": 1,
+  "Azure Billing": 1,
+  "Microsoft Discovery Studio": 1,
+  "Skype for Business": 10,
+  "Windows USB Mass Storage Class Driver": 3,
+  "Microsoft Standard XPS": 18,
+  "Windows Remote Desktop Licensing Service": 2,
+  "Internet Storage Name Service": 1,
+  "Kernel Streaming WOW Thunk Service Driver": 2,
+  "Push Message Routing Service": 1,
+  "Windows Device Association Broker service": 2,
+  "Windows Power Dependency Coordinator": 2,
+  "BranchCache": 1,
+  "Windows Storage Management Provider": 2,
+  "Audio Video Control Transport Protocol": 1,
+  "Volume Manager Driver": 3,
+  "Windows VOLSNAP.SYS": 3,
+  "Windows URL Moniker": 2,
+  "Windows Compressed Folder": 3,
+  "Role: Windows Fax Service": 3,
+  "Windows Online Certificate Status Protocol (OCSP)": 1,
+  "Windows Services for NFS ONCRPC XDR Driver": 6,
+  "Windows HTTP Print Provider": 2,
+  "Windows Accounts Control": 2,
+  "Windows IP Address Management (IPAM) Service": 1,
+  "Windows Web Platform Storage": 1,
+  "Windows Direct Show": 1,
+  "Microsoft Office Publisher": 2,
+  "Spring Cloud Azure": 1,
+  "Microsoft Container Registry": 1,
+  "Windows Virtual Trusted Platform Module": 1,
+  "Microsoft WebP Image Extension": 1,
+  "Azure AI Language": 1,
+  "Windows AF_UNIX Socket Provider": 1,
+  "Windows NFS Portmapper": 1,
+  "Storage Port Driver": 3,
+  "Windows Modern Execution Server": 1,
+  "Windows WebClient Service": 1,
+  "IP Helper": 1,
+  "Windows Authentication Methods": 1,
+  "Windows Security Health Service": 1,
+  "Copilot Studio": 1,
+  "Azure HDInsights": 1,
+  "Entra ID": 1,
+  "Microsoft Azure CLI": 1,
+  "Azure Database for PostgreSQL": 1
+ },
+ "scoreKeys": {
+  "BaseScore": 1,
+  "TemporalScore": 1,
+  "EnvironmentalScore": 1,
+  "Vector": 1,
+  "ProductID": 1,
+  "IsTemporalScoreFieldSpecified": 1
+ },
+ "sample": {
+  "Title": {
+   "Value": "Windows Ancillary Function Driver for WinSock Elevation of Privilege Vulnerability"
+  },
+  "Notes": [
+   {
+    "Title": "Description",
+    "Type": 2,
+    "Ordinal": "0",
+    "Value": "<p>Use after free in Windows Ancillary Function Driver for WinSock allows an authorized attacker to elevate privileges locally.</p>\n"
+   },
+   {
+    "Title": "FAQ",
+    "Type": 4,
+    "Ordinal": "10",
+    "Value": "<p><strong>What privileges could be gained by an attacker who successfully exploited this vulnerability?</strong></p>\n<p>An attacker who successfully exploited this vulnerability could gain SYSTEM privileges.</p>\n"
+   },
+   {
+    "Title": "FAQ",
+    "Type": 4,
+    "Ordinal": "10",
+    "Value": "<p><strong>According to the CVSS metric, the attack complexity is high (AC:H). What does that mean for this vulnerability?</strong></p>\n<p>Successful exploitation of this vulnerability requires an attacker to win a race condition.</p>\n"
+   },
+   {
+    "Title": "FAQ",
+    "Type": 4,
+    "Ordinal": "10",
+    "Value": "<p><strong>How could an attacker exploit this vulnerability?</strong></p>\n<p>A locally authenticated attacker could run a specially crafted application on an affected system to trigger a race condition. Successful exploitation could allow the attacker to gain SYSTEM privileges. User interaction is not required.</p>\n"
+   },
+   {
+    "Title": "Windows Ancillary Function Driver for WinSock",
+    "Type": 7,
+    "Ordinal": "20",
+    "Value": "Windows Ancillary Function Driver for WinSock"
+   },
+   {
+    "Title": "Microsoft",
+    "Type": 8,
+    "Ordinal": "30",
+    "Value": "Microsoft"
+   },
+   {
+    "Title": "Customer Action Required",
+    "Type": 6,
+    "Ordinal": "40",
+    "Value": "Yes"
+   }
+  ],
+  "DiscoveryDate": "0001-01-01T00:00:00",
+  "DiscoveryDateSpecified": false,
+  "ReleaseDate": "0001-01-01T00:00:00",
+  "ReleaseDateSpecified": false,
+  "CVE": "CVE-2026-68820",
+  "CWE": [
+   {
+    "ID": "CWE-416",
+    "Value": "Use After Free"
+   }
+  ],
+  "ProductStatuses": [
+   {
+    "ProductID": [
+     "11568",
+     "11569",
+     "11571",
+     "11572",
+     "11923",
+     "11924",
+     "11929",
+     "11930",
+     "11931",
+     "12097",
+     "12098",
+     "12099",
+     "12437",
+     "20437",
+     "20438",
+     "12242",
+     "12243",
+     "12389",
+     "12390",
+     "12436",
+     "20853",
+     "20854",
+     "10852",
+     "10853",
+     "10816",
+     "10855",
+     "10378",
+     "10379",
+     "10483",
+     "10543"
+    ],
+    "Type": 3
+   }
+  ],
+  "Threats": [
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11568"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11569"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11571"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11572"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11923"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11924"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11929"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11930"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "11931"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12097"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12098"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12099"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12437"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "20437"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "20438"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12242"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12243"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12389"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12390"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "12436"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "20853"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "20854"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10852"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10853"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10816"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10855"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10378"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10379"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10483"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Elevation of Privilege"
+    },
+    "ProductID": [
+     "10543"
+    ],
+    "Type": 0,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11568"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11569"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11571"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11572"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11923"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11924"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11929"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11930"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "11931"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12097"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12098"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12099"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12437"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "20437"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "20438"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12242"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12243"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12389"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12390"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "12436"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "20853"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "20854"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10852"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10853"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10816"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10855"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10378"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10379"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10483"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Important"
+    },
+    "ProductID": [
+     "10543"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   },
+   {
+    "Description": {
+     "Value": "Publicly Disclosed:No;Exploited:Yes;Latest Software Release:Exploitation Detected"
+    },
+    "Type": 1,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false
+   }
+  ],
+  "CVSSScoreSets": [
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11568"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11569"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11571"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11572"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11923"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11924"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11929"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11930"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "11931"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12097"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12098"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12099"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12437"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "20437"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "20438"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12242"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12243"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12389"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12390"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "12436"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "20853"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "20854"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10852"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10853"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10816"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10855"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10378"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10379"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10483"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   },
+   {
+    "BaseScore": 7,
+    "TemporalScore": 6.5,
+    "EnvironmentalScore": 0,
+    "Vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "ProductID": [
+     "10543"
+    ],
+    "IsTemporalScoreFieldSpecified": false
+   }
+  ],
+  "Remediations": [
+   {
+    "Description": {
+     "Value": "5120238"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120238",
+    "Supercedence": "5082123",
+    "ProductID": [
+     "11568",
+     "11569",
+     "11571",
+     "11572"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.17763.9121"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120238",
+    "ProductID": [
+     "11568",
+     "11569",
+     "11571",
+     "11572"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120238"
+   },
+   {
+    "Description": {
+     "Value": "5120242"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120242",
+    "Supercedence": "5082142",
+    "ProductID": [
+     "11923",
+     "11924"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.20348.5499"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120242",
+    "ProductID": [
+     "11923",
+     "11924"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120242"
+   },
+   {
+    "Description": {
+     "Value": "5120242"
+    },
+    "URL": "https://support.microsoft.com/help/5120242",
+    "ProductID": [
+     "11923",
+     "11924"
+    ],
+    "Type": 6,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": []
+   },
+   {
+    "Description": {
+     "Value": "5120229"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120229",
+    "ProductID": [
+     "11923",
+     "11924"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Hotpatch Update",
+    "FixedBuild": "10.0.20348.5440"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120229",
+    "ProductID": [
+     "11923",
+     "11924"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120229"
+   },
+   {
+    "Description": {
+     "Value": "5120249"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120249",
+    "Supercedence": "5087544",
+    "ProductID": [
+     "11929",
+     "11930",
+     "11931"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.19044.7663"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120249",
+    "ProductID": [
+     "11929",
+     "11930",
+     "11931"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120249"
+   },
+   {
+    "Description": {
+     "Value": "5120249"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120249",
+    "Supercedence": "5087544",
+    "ProductID": [
+     "12097",
+     "12098",
+     "12099"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.19045.7663"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120249",
+    "ProductID": [
+     "12097",
+     "12098",
+     "12099"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120249"
+   },
+   {
+    "Description": {
+     "Value": "5120233"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120233",
+    "Supercedence": "5099536",
+    "ProductID": [
+     "12437",
+     "12436"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.26100.33296"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120233",
+    "ProductID": [
+     "12437",
+     "12436"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120233"
+   },
+   {
+    "Description": {
+     "Value": "5120233"
+    },
+    "URL": "https://support.microsoft.com/help/5120233",
+    "ProductID": [
+     "12437",
+     "12436"
+    ],
+    "Type": 6,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": []
+   },
+   {
+    "Description": {
+     "Value": "5120228"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120228",
+    "ProductID": [
+     "12437",
+     "12436"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Hotpatch Update",
+    "FixedBuild": "10.0.26100.33222"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120228",
+    "ProductID": [
+     "12437",
+     "12436"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120228"
+   },
+   {
+    "Description": {
+     "Value": "5120228"
+    },
+    "URL": "https://support.microsoft.com/help/5120228",
+    "ProductID": [
+     "12437",
+     "12436"
+    ],
+    "Type": 6,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": []
+   },
+   {
+    "Description": {
+     "Value": "5121003"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5121003",
+    "Supercedence": "5101650",
+    "ProductID": [
+     "20437",
+     "20438"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.26200.9168"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5121003",
+    "ProductID": [
+     "20437",
+     "20438"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5121003"
+   },
+   {
+    "Description": {
+     "Value": "5120994"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120994",
+    "ProductID": [
+     "20437",
+     "20438"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Hotpatch Update",
+    "FixedBuild": "10.0.26200.9106"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120994",
+    "ProductID": [
+     "20437",
+     "20438"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120994"
+   },
+   {
+    "Description": {
+     "Value": "5120240"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120240",
+    "Supercedence": "5099414",
+    "ProductID": [
+     "12242",
+     "12243"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.22631.7517"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120240",
+    "ProductID": [
+     "12242",
+     "12243"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120240"
+   },
+   {
+    "Description": {
+     "Value": "5121003"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5121003",
+    "Supercedence": "5101650",
+    "ProductID": [
+     "12389",
+     "12390"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.26100.9168"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5121003",
+    "ProductID": [
+     "12389",
+     "12390"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5121003"
+   },
+   {
+    "Description": {
+     "Value": "5120994"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120994",
+    "ProductID": [
+     "12389",
+     "12390"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Hotpatch Update",
+    "FixedBuild": "10.0.26100.9106"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120994",
+    "ProductID": [
+     "12389",
+     "12390"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120994"
+   },
+   {
+    "Description": {
+     "Value": "5121000"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5121000",
+    "Supercedence": "5101649",
+    "ProductID": [
+     "20853",
+     "20854"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.28000.2704"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5121000",
+    "ProductID": [
+     "20853",
+     "20854"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5121000"
+   },
+   {
+    "Description": {
+     "Value": "5120418"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120418",
+    "Supercedence": "5082198",
+    "ProductID": [
+     "10852",
+     "10853",
+     "10816",
+     "10855"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Security Update",
+    "FixedBuild": "10.0.14393.9418"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120418",
+    "ProductID": [
+     "10852",
+     "10853",
+     "10816",
+     "10855"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120418"
+   },
+   {
+    "Description": {
+     "Value": "5120386"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120386",
+    "Supercedence": "5099445",
+    "ProductID": [
+     "10378",
+     "10379"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Monthly Rollup",
+    "FixedBuild": "6.2.9200.26280"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120386",
+    "ProductID": [
+     "10378",
+     "10379"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120386"
+   },
+   {
+    "Description": {
+     "Value": "5120385"
+    },
+    "URL": "https://catalog.update.microsoft.com/v7/site/Search.aspx?q=KB5120385",
+    "Supercedence": "5099444",
+    "ProductID": [
+     "10483",
+     "10543"
+    ],
+    "Type": 2,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "RestartRequired": {
+     "Value": "Yes"
+    },
+    "SubType": "Monthly Rollup",
+    "FixedBuild": "6.3.9600.23338"
+   },
+   {
+    "URL": "https://support.microsoft.com/help/5120385",
+    "ProductID": [
+     "10483",
+     "10543"
+    ],
+    "Type": 3,
+    "Date": "0001-01-01T00:00:00",
+    "DateSpecified": false,
+    "AffectedFiles": [],
+    "SubType": "5120385"
+   }
+  ],
+  "Acknowledgments": [
+   {
+    "Name": [
+     {
+      "Value": "David Driker with Checkpoint"
+     }
+    ],
+    "URL": [
+     ""
+    ]
+   },
+   {
+    "Name": [
+     {
+      "Value": "Moshe Marelus with Checkpoint"
+     }
+    ],
+    "URL": [
+     ""
+    ]
+   }
+  ],
+  "Ordinal": "1574",
+  "RevisionHistory": [
+   {
+    "Number": "1.0",
+    "Date": "2026-08-11T07:00:00",
+    "Description": {
+     "Value": "<p>Information published.</p>\n"
+    }
+   }
+  ]
+ }
+}
