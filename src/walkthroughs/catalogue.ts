@@ -96,11 +96,11 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'During a migration to Exchange Online, some mailboxes live in the cloud and some on an Exchange server, all under one domain. This walkthrough follows inbound internet mail through Exchange Online Protection to both kinds of mailbox, then a reply from on-premises, showing the connectors, TLS certificates and target addresses that make it work. It is drawn in ArchiMate notation.',
   },
   {
-    ...W('azure-hub-spoke-packet-path', 'Azure hub-and-spoke packet path', 'cloud-infrastructure', 'network', 'beta'),
+    ...W('azure-hub-spoke-packet-path', 'Azure hub-and-spoke packet path', 'cloud-infrastructure', 'azure', 'beta'),
     intro: 'Hub-and-spoke is the most common Azure network design, and its routing surprises people. This walkthrough follows a packet from one spoke to another through Azure Firewall in the hub, showing why peering alone isn’t enough, what the user-defined routes do, why return traffic must be symmetric, and how internet and on-premises traffic take the same path.',
   },
   {
-    ...W('private-endpoint-dns', 'Private endpoint DNS resolution', 'cloud-infrastructure', 'network', 'beta'),
+    ...W('private-endpoint-dns', 'Private endpoint DNS resolution', 'cloud-infrastructure', 'azure', 'beta'),
     intro: 'Private endpoints are easy to create and easy to break with DNS. This walkthrough shows how the same storage account name resolves to a private IP inside Azure through a privatelink zone, why an on-premises PC gets the public address instead, and how a conditional forwarder to Azure DNS Private Resolver fixes it.',
   },
   {
