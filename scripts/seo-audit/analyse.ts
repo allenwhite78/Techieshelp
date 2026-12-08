@@ -113,6 +113,23 @@ function ldNodes(html: string): { types: string[]; valid: boolean; dateModified:
   return { types: [...types], valid, dateModified }
 }
 
+/** The inner HTML of every <div class="prose …"> block, with nested divs balanced. */
+export function proseBlocks(html: string): string[] {
+  const out: string[] = []
+  const re = /<div\b[^>]*class="[^"]*\bprose\b[^"]*"[^>]*>/gi
+  let m: RegExpExecArray | null
+  while ((m = re.exec(html))) {
+    let depth = 1
+    const tag = /<\/?div\b[^>]*>/gi
+    tag.lastIndex = m.index + m[0].length
+    let t: RegExpExecArray | null
+    while (depth && (t = tag.exec(html))) depth += t[0][1] === '/' ? -1 : 1
+    out.push(html.slice(m.index + m[0].length, tag.lastIndex))
+    re.lastIndex = tag.lastIndex
+  }
+  return out
+}
+
 const mainOf = (html: string) => html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? html
 
 export function analysePage(input: { path: string; html: string; status: number; indexable: boolean; markdownStatus?: number | null }): PageReport {
@@ -129,7 +146,8 @@ export function analysePage(input: { path: string; html: string; status: number;
   const inShort = inShortM ? stripTags(inShortM[1]).replace(/^In short\s*/i, '') : null
   const faqBlock = main.match(/<div class="faq"[^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? ''
   const faqCount = (faqBlock.match(/<details\b/gi) ?? []).length
-  const headingTags = [...main.matchAll(/<h([23])\b([^>]*)>/gi)]
+  // Section headings that people link to: everything inside rich-text bodies (.prose) plus page section titles (h2.sub).
+  const headingTags = [...proseBlocks(main).flatMap((b) => [...b.matchAll(/<h([23])\b([^>]*)>/gi)]), ...main.matchAll(/<h(2)\b([^>]*class="[^"]*\bsub\b[^"]*"[^>]*)>/gi)]
   const internal = new Set<string>()
   for (const m of main.matchAll(/<a\b[^>]*href="(\/(?:apps|articles|walkthroughs|topics|tags|guides|cheat-sheets|templates|reference|patch-tuesday)\/[^"#?]+)"/gi)) {
     if (m[1].replace(/\/$/, '') !== path.replace(/\/$/, '')) internal.add(m[1])

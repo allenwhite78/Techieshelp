@@ -46,9 +46,10 @@ Our users are IT professionals, often mid-ticket, mid-outage or mid-deployment, 
 
 **2.4 The three-zone layout.** Every tool page follows the same structure, which the app page template already provides:
 
-1. **Header zone:** name, one-sentence description, category and tag chips, status, trust badge. *(From the CMS: name, summary, categories, tags, processing.)*
+1. **Header zone:** name, one-sentence description, category and tag chips, status, trust badge. *(From the CMS: name, tagline, categories, tags, processing.)*
 2. **Workspace zone:** inputs and live outputs. At most two columns on desktop, one stacked column under 760px. *(Your tool component.)*
-3. **Reference & context zone:** what it does, how to use it, the guide (how it works and common pitfalls), and FAQs. *(From the CMS: features, how-to, guide, FAQs. Required for SEO and AI citations.)*
+3. **Reference & context zone:** the “In short” summary, what it does, how to use it, the guide (how it works and common pitfalls), and FAQs. *(From the CMS: summary, features, how-to, guide, FAQs. Required for SEO and AI citations.)*
+   Follow `claude/seo-schema-standard.md` in the Project for SEO, structured data and AI optimisation.
 
 **2.5 Zero layout shift.** Nothing moves while someone is typing. Ad slots reserve their height up front (fixed per slot size). Results areas keep a stable minimum height and never push inputs around. Validation messages take their space even when empty. Target CLS < 0.05.
 
@@ -155,6 +156,14 @@ Copy this into the pull request for each tool.
 - [ ] Status set to **Live** (or Beta); `src/seed/roadmap.ts` updated and `npm run roadmap` run
 - [ ] At least one related article linked or planned
 
+**SEO and AI** (`claude/seo-schema-standard.md`)
+- [ ] "In short" summary answers what the tool does in 2–3 sentences, starting with the action
+- [ ] 3–6 FAQs phrased as real questions, each answered in the first sentence
+- [ ] Current official product names (e.g. Microsoft Entra ID) with the old name once in brackets where people still search for it
+- [ ] Guide headings have stable anchors; tables used for lists of values
+- [ ] Markdown twin and `llms.txt` entry present (automatic, but check)
+- [ ] Passes the SEO/AI audit (`npx tsx scripts/seo-audit/run.ts`, run in CI by the SEO guard) with no hard-rule failures
+
 ---
 
 ## The tool kit (`src/apps/kit`)
@@ -181,6 +190,6 @@ Every tool receives `{ query }` (the page's URL parameters) so a shared link ren
 - [x] **Trust badge component** (1.3)
 - [x] **Reserved ad-slot heights** (2.5) for AdSense units; direct ads are server-rendered and don't shift
 - [x] **Shared tool kit** (3.2–3.4, 5.4)
-- [x] **Unit tests** (5.3): `npm test` runs Vitest on `src/**/*.test.ts`
+- [x] **Unit tests** (5.3): `npm test` runs Vitest on `src/**/*.test.ts` and `scripts/**/*.test.ts`
 - [x] **CIDR planner brought up to standard**: Load sample, Clear, Download, URL sharing, single-subnet / wildcard-mask mode
 - [ ] Move heavy parsing into Web Workers once a tool needs it (1.7, 5.6). The Log Sanitizer currently switches to on-demand processing above 300 KB instead.

@@ -7,7 +7,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import { AppCard, ArticleCard } from '@/components/Cards'
-import { AuthorBox, Avatar, Faq, SponsorDisclosure } from '@/components/Blocks'
+import { AuthorBox, Avatar, Faq, InShort, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips, TopicChips } from '@/components/Taxonomy'
 import ShareBar from '@/components/ShareBar'
 import { absoluteUrl } from '@/lib/site'
@@ -16,6 +16,7 @@ import { extractToc } from '@/lib/lexical'
 import { adjacentArticles, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
 import { articleLd, faqLd, pageMeta } from '@/lib/seo'
 import { formatDate } from '@/lib/site'
+import { contentDate } from '@/lib/contentDate'
 import type { App, Author, Category, Media, Tag } from '@/payload-types'
 
 type P = { params: Promise<{ slug: string }> }
@@ -33,8 +34,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     kicker: 'Article',
     type: 'article',
     publishedTime: a.publishedAt,
-    modifiedTime: a.updatedAt,
+    modifiedTime: contentDate(a),
     authors: author ? [author.name] : undefined,
+    markdown: true,
   })
 }
 
@@ -55,13 +57,13 @@ export default async function ArticlePage({ params }: P) {
     relatedArticles({ excludeId: a.id, tagIds, catIds, limit: 3 }),
     adjacentArticles(a),
   ])
-  const updated = a.updatedAt && a.publishedAt && new Date(a.updatedAt).getTime() - new Date(a.publishedAt).getTime() > 86400000
+  const modified = contentDate(a)
 
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { ...articleLd(a), keywords: tags.map((t) => t.name).join(', ') || undefined, articleSection: primary?.name, about: cats.map((c) => ({ '@type': 'Thing', name: c.name })) },
-      faqLd(a.faqs),
+      { ...articleLd(a), keywords: tags.map((t) => t.name).join(', ') || undefined, articleSection: primary?.name, about: cats.map((c) => ({ '@type': 'Thing', name: c.name, url: absoluteUrl(`/topics/${c.slug}`) })), mentions: tags.length ? tags.map((t) => ({ '@type': 'Thing', name: t.name })) : undefined },
+      faqLd(a.faqs, absoluteUrl(`/articles/${a.slug}`)),
     ].filter(Boolean),
   }
 
@@ -77,13 +79,13 @@ export default async function ArticlePage({ params }: P) {
           ]}
         />
         <h1>{a.title}</h1>
-        <p className="excerpt">{a.excerpt}</p>
+        {a.inShort && <p className="excerpt">{a.excerpt}</p>}
         <div className="byline">
           {author && <Avatar author={author} />}
           <span>
             {author && <>By <b><Link href="/about" rel="author">{author.name}</Link></b>{author.role ? ` · ${author.role}` : ''}<br /></>}
             <time dateTime={a.publishedAt ?? undefined}>{formatDate(a.publishedAt)}</time>
-            {updated && <> · Updated <time dateTime={a.updatedAt}>{formatDate(a.updatedAt)}</time></>}
+             · Updated <time dateTime={modified}>{formatDate(modified)}</time>
             {a.readingTime ? ` · ${a.readingTime} min read` : ''}
           </span>
         </div>
@@ -103,6 +105,7 @@ export default async function ArticlePage({ params }: P) {
       <div className="with-aside">
         <div>
           <AdSlot slot="article-top" categoryIds={catIds} className="slot-pad" />
+          <InShort text={a.inShort || a.excerpt} />
           {!!a.keyTakeaways?.length && (
             <section className="tldr" aria-labelledby="tldr">
               <h2 id="tldr">Key takeaways</h2>
@@ -114,7 +117,7 @@ export default async function ArticlePage({ params }: P) {
           </div>
           {!!a.faqs?.length && (
             <>
-              <h2 className="sub">FAQs</h2>
+              <h2 className="sub" id="faqs">FAQs</h2>
               <Faq items={a.faqs} />
             </>
           )}

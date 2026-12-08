@@ -11,6 +11,14 @@ const nextConfig: NextConfig = {
   // Old WordPress-style URLs end in "/": let the legacy catch-all redirect them in a single 301 hop
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
+  async rewrites() {
+    // Markdown twins (SEO/AI standard §5.5): /apps/<slug>.md etc. are served by route handlers under /md.
+    return {
+      beforeFiles: ['apps', 'articles', 'walkthroughs'].map((t) => ({ source: `/${t}/:slug([a-z0-9-]+)\\.md`, destination: `/md/${t}/:slug` })),
+      afterFiles: [],
+      fallback: [],
+    }
+  },
   async headers() {
     return [
       {

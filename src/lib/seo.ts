@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import type { App, Article, Author, Media } from '@/payload-types'
 import { absoluteUrl, siteUrl } from './site'
+import { contentDate } from './contentDate'
+import { slugify } from './slug'
 
 const mediaUrl = (m: unknown): string | undefined => {
   if (!m || typeof m !== 'object') return undefined
@@ -25,13 +27,15 @@ export function pageMeta(opts: {
   modifiedTime?: string | null
   authors?: string[]
   noindex?: boolean
+  /** Advertise the page's Markdown twin (`<path>.md`). */
+  markdown?: boolean
 }): Metadata {
   const img = mediaUrl(opts.image) ?? ogImage(opts.title, opts.kicker)
   const full = opts.fullTitle?.trim()
   return {
     title: full ? { absolute: full } : opts.title,
     description: opts.description,
-    alternates: { canonical: absoluteUrl(opts.path) },
+    alternates: { canonical: absoluteUrl(opts.path), ...(opts.markdown && !opts.noindex ? { types: { 'text/markdown': absoluteUrl(`${opts.path}.md`) } } : {}) },
     robots: opts.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: opts.type ?? 'website',
@@ -102,13 +106,46 @@ export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: absoluteUrl(it.path) })),
 })
 
-export const faqLd = (faqs?: { question: string; answer: string }[] | null) =>
+/** FAQPage for questions shown on the page. With `url`, each question links to its #faq-… anchor. */
+export const faqLd = (faqs?: { question: string; answer: string }[] | null, url?: string) =>
   faqs?.length
     ? {
         '@type': 'FAQPage',
-        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+        ...(url ? { '@id': `${url}#faqs`, url } : {}),
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          ...(url ? { url: `${url}#${faqAnchor(f.question)}` } : {}),
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
       }
     : null
+
+/** Stable anchor for an FAQ item (also used by the Faq component). */
+export const faqAnchor = (q: string) => {
+  const s = slugify(q)
+  return `faq-${s.length <= 60 ? s : s.slice(0, 61).replace(/-[^-]*$/, '')}`
+}
+
+/** CollectionPage + ItemList for an index, topic or tag page. */
+export function collectionLd(opts: { path: string; name: string; description?: string | null; items: { name: string; path: string }[] }) {
+  const url = absoluteUrl(opts.path)
+  return {
+    '@type': 'CollectionPage',
+    '@id': `${url}#collection`,
+    url,
+    name: opts.name,
+    description: opts.description ?? undefined,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': siteId },
+    publisher: { '@id': orgId },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: opts.items.length,
+      itemListElement: opts.items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(it.path), name: it.name })),
+    },
+  }
+}
 
 export function articleLd(a: Article) {
   const author = typeof a.author === 'object' ? (a.author as Author) : null
@@ -119,32 +156,53 @@ export function articleLd(a: Article) {
     description: a.meta?.description || a.excerpt,
     image: mediaUrl(a.meta?.image) ?? mediaUrl(a.heroImage) ?? ogImage(a.title),
     datePublished: a.publishedAt ?? a.createdAt,
-    dateModified: a.updatedAt,
+    dateModified: contentDate(a),
     author: author ? { '@type': 'Person', '@id': personId, name: author.name, url: absoluteUrl('/about') } : undefined,
     publisher: { '@id': orgId },
     mainEntityOfPage: absoluteUrl(`/articles/${a.slug}`),
     keywords: a.tags?.join(', '),
     abstract: a.keyTakeaways?.map((k) => k.point).join(' '),
     isAccessibleForFree: true,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': siteId },
     ...(a.sponsorship?.isSponsored ? { sponsor: { '@type': 'Organization', name: typeof a.sponsorship.sponsor === 'object' ? a.sponsorship.sponsor?.name : undefined } } : {}),
   }
 }
 
+/** schema.org applicationCategory from the tool's primary topic. */
+const APP_CATEGORY: Record<string, string> = {
+  security: 'SecurityApplication',
+  'dev-utilities': 'DeveloperApplication',
+  data: 'DeveloperApplication',
+  ai: 'DeveloperApplication',
+  sre: 'DeveloperApplication',
+  iot: 'DeveloperApplication',
+  architecture: 'BusinessApplication',
+  leadership: 'BusinessApplication',
+  itsm: 'BusinessApplication',
+  'cloud-finops': 'BusinessApplication',
+}
+
 export function appLd(app: App) {
+  const primary = (app.categories ?? []).find((c) => typeof c === 'object') as { slug?: string | null } | undefined
   return {
     '@type': 'WebApplication',
     '@id': `${absoluteUrl(`/apps/${app.slug}`)}#app`,
     name: app.name,
     description: app.summary,
     url: absoluteUrl(`/apps/${app.slug}`),
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Any (web browser)',
+    applicationCategory: APP_CATEGORY[primary?.slug ?? ''] ?? 'UtilitiesApplication',
+    operatingSystem: 'Any (runs in your browser)',
+    browserRequirements: 'Requires JavaScript and a modern web browser',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
     featureList: app.features?.map((f) => f.title),
     audience: app.audience ? { '@type': 'Audience', audienceType: app.audience } : undefined,
     publisher: { '@id': orgId },
-    dateModified: app.updatedAt,
+    isPartOf: { '@id': siteId },
+    inLanguage: 'en-GB',
+    datePublished: app.createdAt,
+    dateModified: contentDate(app),
   }
 }
 
@@ -153,6 +211,45 @@ export const howToLd = (app: App) =>
     ? {
         '@type': 'HowTo',
         name: `How to use ${app.name}`,
-        step: app.howTo.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.step, text: s.detail || s.step })),
+        step: app.howTo.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.step, text: s.detail || s.step, url: `${absoluteUrl(`/apps/${app.slug}`)}#step-${i + 1}` })),
       }
     : null
+
+/** ISO 8601 duration from milliseconds, e.g. PT1M25S. */
+export const isoDuration = (ms: number) => {
+  const s = Math.max(1, Math.round(ms / 1000))
+  const m = Math.floor(s / 60)
+  return `PT${m ? `${m}M` : ''}${s % 60 ? `${s % 60}S` : ''}`
+}
+
+/** TechArticle + LearningResource for a walkthrough page (standard §2). The transcript is the article body. */
+export function walkthroughLd(w: {
+  slug: string; title: string; description: string; image?: string; datePublished: string; dateModified: string
+  transcript: string; teaches: string[]; level: string; timeRequiredMs: number; topic: string; category: string
+}) {
+  const url = absoluteUrl(`/walkthroughs/${w.slug}`)
+  return {
+    '@type': ['TechArticle', 'LearningResource'],
+    '@id': `${url}#walkthrough`,
+    headline: w.title,
+    name: w.title,
+    description: w.description,
+    url,
+    mainEntityOfPage: url,
+    image: w.image ?? ogImage(w.title, 'Walkthrough'),
+    articleBody: w.transcript,
+    articleSection: w.category,
+    learningResourceType: 'Animated walkthrough',
+    teaches: w.teaches,
+    educationalLevel: w.level,
+    timeRequired: isoDuration(w.timeRequiredMs),
+    about: { '@type': 'Thing', name: w.topic },
+    inLanguage: 'en-GB',
+    isAccessibleForFree: true,
+    datePublished: w.datePublished,
+    dateModified: w.dateModified,
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
+    isPartOf: { '@id': siteId },
+  }
+}

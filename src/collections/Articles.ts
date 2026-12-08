@@ -5,6 +5,7 @@ import { faqField, sponsorshipField } from '../lib/fields'
 import { richEditor } from '../lib/editor'
 import { seoTab } from '../lib/seoTab'
 import { lexicalWordCount } from '../lib/readingTime'
+import { contentDateFields, stampContentDate } from '../lib/contentDate'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
@@ -16,6 +17,7 @@ export const Articles: CollectionConfig = {
   },
   access: { read: publishedOrAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
   versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 25 },
+  hooks: { beforeChange: [stampContentDate] },
   defaultSort: '-publishedAt',
   fields: [
     { name: 'title', type: 'text', required: true },
@@ -30,6 +32,14 @@ export const Articles: CollectionConfig = {
               type: 'textarea',
               required: true,
               admin: { description: 'One or two sentences. Used on cards, in feeds and as the default meta description.' },
+            },
+            {
+              name: 'inShort',
+              label: 'In short',
+              type: 'textarea',
+              admin: {
+                description: 'Two or three plain sentences that answer the article’s main question on their own. Shown at the top as “In short” and quoted by AI assistants. Leave blank to use the excerpt.',
+              },
             },
             { name: 'heroImage', type: 'upload', relationTo: 'media' },
             {
@@ -83,5 +93,6 @@ export const Articles: CollectionConfig = {
         beforeChange: [({ siblingData }) => Math.max(1, Math.round(lexicalWordCount(siblingData?.content) / 220))],
       },
     },
+    ...contentDateFields,
   ],
 }

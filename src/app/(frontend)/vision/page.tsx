@@ -48,7 +48,7 @@ export default async function VisionPage() {
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="section-head"><div><span className="eyebrow">Roadmap</span><h2>What’s live and what’s next</h2></div><Link href="/roadmap" className="link-arrow">Full roadmap →</Link></div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Scrollable table">
           <table className="result roadmap">
             <thead><tr><th>Tool</th><th>Wave</th><th>Status</th></tr></thead>
             <tbody>

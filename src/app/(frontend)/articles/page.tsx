@@ -6,30 +6,40 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import { TagCloud } from '@/components/Taxonomy'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { getArticles } from '@/lib/data'
-import { pageMeta } from '@/lib/seo'
+import { collectionLd, pageMeta } from '@/lib/seo'
+import JsonLd from '@/components/JsonLd'
 
-export const metadata: Metadata = pageMeta({
-  title: 'Articles: what’s happening in tech, explained by a practitioner',
-  description: 'Plain-English analysis of cloud, Microsoft, virtualisation, data and architecture news — what it means for the people who run IT.',
-  path: '/articles',
-  kicker: 'Insight',
-})
+type SP = { searchParams: Promise<{ page?: string }> }
 
-export default async function ArticlesPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
+export async function generateMetadata({ searchParams }: SP): Promise<Metadata> {
+  const page = Math.max(1, Number((await searchParams).page) || 1)
+  return pageMeta({
+    title: 'Articles: what’s happening in tech, explained by a practitioner',
+    description: 'Plain-English analysis of cloud, Microsoft, virtualisation, data and architecture news: what it means for the people who run IT, and what to do about it.',
+    path: '/articles',
+    kicker: 'Insight',
+    // Page 1 is the indexable listing; later pages stay crawlable but out of the index (standard §1.9).
+    noindex: page > 1,
+  })
+}
+
+export default async function ArticlesPage({ searchParams }: SP) {
   const page = Math.max(1, Number((await searchParams).page) || 1)
   const [res, cats, tags] = await Promise.all([getArticles({ limit: 12, page }), getTopicsWithCounts(), getTagsWithCounts()])
   return (
     <div className="wrap">
+      <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/articles', name: 'Techies Help articles', items: res.docs.map((a) => ({ name: a.title, path: `/articles/${a.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Articles', href: '/articles' }]} />
         <span className="eyebrow">Insight</span>
         <h1>What’s happening in tech — and what it means for you.</h1>
         <p>Analysis from a working solutions architect. No churnalism, no AI filler — just what’s worth knowing and what to do about it.</p>
       </header>
-      <nav className="filters" aria-label="Topics">
+      <nav className="filters" aria-label="Filter articles by topic">
         <Link href="/articles" aria-current="true">All</Link>
         {cats.filter((c) => c.articles > 0).map((c) => <Link key={c.id} href={`/topics/${c.slug}`}>{c.icon} {c.name} <span className="muted">{c.articles}</span></Link>)}
       </nav>
+      <h2 className="sr-only">Latest articles</h2>
       <div className="grid">{res.docs.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
       {!res.docs.length && <p className="muted">The first articles are on their way.</p>}
       <div style={{ marginTop: 40 }}><AdSlot slot="listing-inline" /></div>

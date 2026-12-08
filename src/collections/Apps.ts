@@ -5,6 +5,7 @@ import { accentField, faqField, sponsorshipField } from '../lib/fields'
 import { richEditor } from '../lib/editor'
 import { seoTab } from '../lib/seoTab'
 import { appComponentOptions } from '../apps/options'
+import { contentDateFields, stampContentDate } from '../lib/contentDate'
 
 export const Apps: CollectionConfig = {
   slug: 'apps',
@@ -18,6 +19,7 @@ export const Apps: CollectionConfig = {
   },
   access: { read: publishedOrAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
   versions: { drafts: true, maxPerDoc: 25 },
+  hooks: { beforeChange: [stampContentDate] },
   defaultSort: 'order',
   fields: [
     { name: 'name', type: 'text', required: true },
@@ -177,5 +179,6 @@ export const Apps: CollectionConfig = {
     { name: 'featured', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar', description: 'Lower shows first.' } },
     sponsorshipField,
+    ...contentDateFields,
   ],
 }

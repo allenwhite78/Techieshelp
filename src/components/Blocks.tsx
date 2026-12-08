@@ -1,3 +1,5 @@
+import { formatDate } from '@/lib/site'
+import { faqAnchor } from '@/lib/seo'
 import Link from 'next/link'
 import type { Author, Media, Sponsor } from '@/payload-types'
 
@@ -6,7 +8,7 @@ export function Faq({ items }: { items?: { question: string; answer: string; id?
   return (
     <div className="faq">
       {items.map((f, i) => (
-        <details key={f.id ?? i} open={i === 0}>
+        <details key={f.id ?? i} id={faqAnchor(f.question)} open={i === 0}>
           <summary>{f.question}</summary>
           <p>{f.answer}</p>
         </details>
@@ -58,5 +60,38 @@ export function SponsorDisclosure({ s }: { s?: { isSponsored?: boolean | null; s
         Our editorial standards still apply. <Link href="/advertise#standards" className="accent">How sponsorship works</Link>
       </span>
     </div>
+  )
+}
+
+/** The answer-first summary at the top of a content page (SEO/AI standard §5.1). Plain text, server-rendered. */
+export function InShort({ text, id = 'in-short' }: { text?: string | null; id?: string }) {
+  if (!text?.trim()) return null
+  return (
+    <section className="in-short" data-in-short id={id} aria-label="In short">
+      <span className="in-short-label">In short</span>
+      <p>{text.trim()}</p>
+    </section>
+  )
+}
+
+/** Three to five standalone bullets after the intro (standard §5.1). */
+export function KeyPoints({ items, id = 'key-points' }: { items?: (string | { point: string })[] | null; id?: string }) {
+  const points = (items ?? []).map((p) => (typeof p === 'string' ? p : p.point)).filter(Boolean)
+  if (!points.length) return null
+  return (
+    <section className="tldr" aria-labelledby={id}>
+      <h2 id={id}>Key points</h2>
+      <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
+    </section>
+  )
+}
+
+/** Visible “Updated” date that matches JSON-LD dateModified. */
+export function UpdatedLine({ date, published, className = 'muted updated-line' }: { date: string; published?: string | null; className?: string }) {
+  return (
+    <p className={className}>
+      {published && <>Published <time dateTime={published}>{formatDate(published)}</time> · </>}
+      Updated <time dateTime={date}>{formatDate(date)}</time>
+    </p>
   )
 }

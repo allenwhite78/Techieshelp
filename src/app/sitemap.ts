@@ -1,3 +1,4 @@
+import { contentDate } from '@/lib/contentDate'
 import type { MetadataRoute } from 'next'
 import { getApps, getArticles, getWalkthroughs } from '@/lib/data'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
@@ -19,9 +20,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.6 },
     { url: absoluteUrl('/advertise'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/roadmap'), lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
-    ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => ({ url: absoluteUrl(`/apps/${a.slug}`), lastModified: new Date(a.updatedAt), changeFrequency: 'weekly' as const, priority: a.status === 'live' ? 0.9 : 0.5 })),
-    ...walkthroughs.map((w) => ({ url: absoluteUrl(`/walkthroughs/${w.slug}`), lastModified: new Date(w.updatedAt), changeFrequency: 'monthly' as const, priority: w.status === 'live' ? 0.8 : 0.5 })),
-    ...articles.docs.map((a) => ({ url: absoluteUrl(`/articles/${a.slug}`), lastModified: new Date(a.updatedAt), changeFrequency: 'monthly' as const, priority: 0.7 })),
+    ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => ({ url: absoluteUrl(`/apps/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'weekly' as const, priority: a.status === 'live' ? 0.9 : 0.5 })),
+    ...walkthroughs.map((w) => ({ url: absoluteUrl(`/walkthroughs/${w.slug}`), lastModified: new Date(contentDate(w)), changeFrequency: 'monthly' as const, priority: w.status === 'live' ? 0.8 : 0.5 })),
+    ...articles.docs.map((a) => ({ url: absoluteUrl(`/articles/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...cats.map((c) => ({ url: absoluteUrl(`/topics/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7 })),
     // only tag pages with 2+ items (thinner ones are noindex)
     ...tags.filter((t) => t.apps + t.articles >= 2).map((t) => ({ url: absoluteUrl(`/tags/${t.slug}`), changeFrequency: 'weekly' as const, priority: 0.4 })),

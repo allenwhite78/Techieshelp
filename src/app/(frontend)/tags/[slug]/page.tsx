@@ -5,8 +5,7 @@ import JsonLd from '@/components/JsonLd'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { TagCloud } from '@/components/Taxonomy'
 import { getAppsWhere, getArticlesWhere, getTag, getTagsWithCounts, ids } from '@/lib/taxonomy'
-import { pageMeta } from '@/lib/seo'
-import { absoluteUrl } from '@/lib/site'
+import { collectionLd, pageMeta } from '@/lib/seo'
 
 type P = { params: Promise<{ slug: string }> }
 
@@ -38,7 +37,7 @@ export default async function TagPage({ params }: P) {
 
   return (
     <div className="wrap">
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: t.name, url: absoluteUrl(`/tags/${t.slug}`), description: t.description ?? undefined }} />
+      <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: `/tags/${t.slug}`, name: t.name, description: t.description, items: [...apps.map((a) => ({ name: a.name, path: `/apps/${a.slug}` })), ...articles.map((a) => ({ name: a.title, path: `/articles/${a.slug}` }))] }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Tags', href: '/tags' }, { name: `#${t.slug}`, href: `/tags/${t.slug}` }]} />
         <span className="eyebrow">Tag</span>

@@ -19,21 +19,21 @@ export default function SiteFooter({ settings, showCookieButton, topics, tools }
             <p className="muted" style={{ maxWidth: '38ch', marginTop: 14 }}>{settings.tagline}</p>
           </div>
           <nav aria-label="Tools">
-            <h4>Tools</h4>
+            <h2>Tools</h2>
             <ul>
               {tools.slice(0, 6).map((t) => <li key={t.id}><Link href={`/apps/${t.slug}`}>{t.name}</Link></li>)}
               <li><Link href="/apps">All tools →</Link></li>
             </ul>
           </nav>
           <nav aria-label="Topics">
-            <h4>Topics</h4>
+            <h2>Topics</h2>
             <ul>
               {topics.map((c) => <li key={c.id}><Link href={`/topics/${c.slug}`}>{c.name}</Link></li>)}
               <li><Link href="/tags">All tags →</Link></li>
             </ul>
           </nav>
           <nav aria-label="Site">
-            <h4>Site</h4>
+            <h2>Site</h2>
             <ul>
               <li><Link href="/articles">Articles</Link></li>
               <li><Link href="/walkthroughs">Walkthroughs</Link></li>
@@ -45,7 +45,7 @@ export default function SiteFooter({ settings, showCookieButton, topics, tools }
             </ul>
           </nav>
           <div>
-            <h4>Elsewhere</h4>
+            <h2>Elsewhere</h2>
             <ul>
               {(settings.socials ?? []).map((s) => (
                 <li key={s.id ?? s.url}><a href={s.url} rel="me noopener" target="_blank">{s.platform}</a></li>

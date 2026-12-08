@@ -2,7 +2,7 @@
  * Bring the walkthroughs collection in line with src/walkthroughs (catalogue + scenes). Safe to run any time:
  *   - creates a page for every walkthrough in the catalogue (planned ones too, listed as coming soon)
  *   - updates status, category, notation, scene and order from the code
- *   - fills title, summary, intro and related links only where they're empty (admin edits win)
+ *   - fills title, summary, intro, In short, key points, FAQs and related links only where they're empty (admin edits win)
  *
  * On the server:  docker compose --profile seed run --rm techieshelp-seed npm run sync:walkthroughs
  */
@@ -10,6 +10,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { WALKTHROUGHS } from '../walkthroughs/catalogue'
 import { SCENES } from '../walkthroughs/scenes'
+import { CONTENT } from '../walkthroughs/content'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[walkthroughs] ${m}`)
@@ -34,6 +35,10 @@ for (const pass of [1, 2]) {
       if (!found || empty(found.title)) fill.title = scene?.title ?? w.title
       if (!found || empty(found.summary)) fill.summary = scene?.summary ?? ''
       if (!found || empty(found.intro)) fill.intro = w.intro ?? ''
+      const c = CONTENT[w.slug]
+      if (c && (!found || empty(found.inShort))) fill.inShort = c.inShort
+      if (c && (!found || empty(found.keyPoints))) fill.keyPoints = c.keyPoints.map((point) => ({ point }))
+      if (c && (!found || empty(found.faqs))) fill.faqs = c.faqs
       if (!found || empty(found.relatedApps)) fill.relatedApps = await idsBySlug('apps', scene?.related.tools)
       if (!found || empty(found.relatedArticles)) fill.relatedArticles = await idsBySlug('articles', scene?.related.articles)
       if (!found || empty(found.relatedCheatSheets)) fill.relatedCheatSheets = scene?.related.cheatSheets ?? []

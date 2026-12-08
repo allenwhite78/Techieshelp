@@ -7,7 +7,7 @@ import {
 } from '@payloadcms/richtext-lexical/react'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { slugify } from '@/lib/slug'
-import { nodeText } from '@/lib/lexical'
+import { headingIds, nodeText } from '@/lib/lexical'
 import { docHref, getAutoLinkTargets, type AutoLinkTarget } from '@/lib/taxonomy'
 import CopyButton from './CopyButton'
 import AdSlot from './AdSlot'
@@ -27,7 +27,7 @@ function insideNoLinkZone(parent?: AnyNode): boolean {
 }
 
 const converters =
-  (ctx: Ctx, targets: AutoLinkTarget[]): JSXConvertersFunction =>
+  (ctx: Ctx, targets: AutoLinkTarget[], ids: Map<unknown, string>): JSXConvertersFunction =>
   ({ defaultConverters }) => {
     // First mention of each tool gets linked, once per page, capped.
     const used = new Set<string>(ctx.selfHref ? [ctx.selfHref] : [])
@@ -62,7 +62,13 @@ const converters =
 
       heading: ({ node, nodesToJSX }) => {
         const Tag = (['h2', 'h3', 'h4'].includes(node.tag) ? node.tag : 'h2') as 'h2' | 'h3' | 'h4'
-        return <Tag id={slugify(nodeText(node as never))}>{nodesToJSX({ nodes: node.children })}</Tag>
+        const id = ids.get(node as never) ?? slugify(nodeText(node as never))
+        return (
+          <Tag id={id}>
+            {nodesToJSX({ nodes: node.children })}
+            <a className="heading-anchor" href={`#${id}`} aria-hidden="true" tabIndex={-1}>#</a>
+          </Tag>
+        )
       },
 
       // Tables use the site's .prose table styles rather than Lexical's inline borders
@@ -95,7 +101,7 @@ const converters =
                 <span>{f.filename || f.language}</span>
                 <CopyButton text={f.code} />
               </div>
-              <pre><code data-lang={f.language}>{f.code}</code></pre>
+              <pre tabIndex={0}><code data-lang={f.language}>{f.code}</code></pre>
             </figure>
           )
         },
@@ -122,5 +128,5 @@ const converters =
 export default async function RichText({ data, ctx = {} }: { data: unknown; ctx?: Ctx }) {
   if (!data) return null
   const targets = await getAutoLinkTargets()
-  return <PayloadRichText data={data as SerializedEditorState} converters={converters(ctx, targets)} disableContainer />
+  return <PayloadRichText data={data as SerializedEditorState} converters={converters(ctx, targets, headingIds(data) as Map<unknown, string>)} disableContainer />
 }

@@ -53,11 +53,32 @@ async function main() {
     return analysePage({ path, html: r.text, status: r.status, indexable, markdownStatus })
   })
 
+  // Site-wide checks (standard §4): sitemap hygiene, llms.txt coverage, Markdown twin contents.
+  const site: string[] = []
+  for (const p of listed) if (/^\/(embed|search|md)(\/|$)/.test(p) || p.endsWith('.md')) site.push(`sitemap lists ${p}`)
+  const llms = await get('/llms.txt')
+  const live = reports.filter((r) => r.indexable && CONTENT_TYPES.includes(r.type))
+  if (llms.status !== 200) site.push(`llms.txt returned ${llms.status}`)
+  else for (const r of live) if (!llms.text.includes(`${r.path}.md)`)) site.push(`llms.txt is missing ${r.path}.md`)
+  for (const r of reports.filter((x) => !x.indexable && x.type !== 'search' && x.type !== 'embed')) if (llms.text.includes(`${r.path}.md)`) || llms.text.includes(`${r.path})`)) site.push(`llms.txt lists unlisted ${r.path}`)
+  const full = await get('/llms-full.txt')
+  if (full.status !== 200) site.push(`llms-full.txt returned ${full.status}`)
+  // One twin per content type: H1, the In short text, every step/FAQ, and nothing from the page chrome.
+  for (const t of CONTENT_TYPES) {
+    const r = live.find((x) => x.type === t)
+    if (!r) continue
+    const md = (await get(`${r.path}.md`)).text
+    if (!/^# \S/m.test(md)) site.push(`${r.path}.md has no H1`)
+    if (r.inShort && !md.replace(/\s+/g, ' ').includes(r.inShort.slice(0, 60))) site.push(`${r.path}.md lacks the In short text`)
+    if (/<script|gtag|googletagmanager|adsbygoogle/i.test(md)) site.push(`${r.path}.md contains scripts or analytics`)
+  }
+  const siteFindings = site.map((d) => ({ path: '(site)', f: { rule: 'site', level: 'hard' as const, detail: d } }))
+
   mkdirSync(OUT, { recursive: true })
-  const md = report(reports)
+  const md = report(reports) + (site.length ? `\n## Site-wide findings\n\n${site.map((x) => `- ${x}`).join('\n')}\n` : '\n## Site-wide findings\n\nNone: the sitemap has no embeds, search or twins; llms.txt lists every live tool, article and walkthrough twin; llms-full.txt and the sample twins are clean.\n')
   writeFileSync(`${OUT}/seo-audit-${DATE}.md`, md)
   writeFileSync(`${OUT}/seo-audit-${DATE}.json`, JSON.stringify(reports, null, 1))
-  const hard = reports.flatMap((p) => p.findings.filter((f) => f.level === 'hard').map((f) => `${p.path}  [${f.rule}] ${f.detail}`))
+  const hard = [...reports.flatMap((p) => p.findings.filter((f) => f.level === 'hard').map((f) => `${p.path}  [${f.rule}] ${f.detail}`)), ...siteFindings.map((x) => `(site)  ${x.f.detail}`)]
   const soft = reports.reduce((n, p) => n + p.findings.filter((f) => f.level === 'soft').length, 0)
   console.log(`[seo-audit] ${reports.length} pages · ${hard.length} hard · ${soft} soft → ${OUT}/seo-audit-${DATE}.md`)
   if (CI && hard.length) {

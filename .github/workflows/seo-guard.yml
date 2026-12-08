@@ -1,0 +1,69 @@
+# SEO/AI guard (retrofit R5). On every pull request: seed a throwaway database with the repo's own content,
+# build and start the site, then crawl it with scripts/seo-audit. Fails on hard-rule regressions (one H1,
+# canonical, valid JSON-LD with the right types, noindex correctness, ≥3 FAQs, "In short", Markdown twins,
+# sitemap and llms.txt hygiene). Soft rules are reported in the uploaded artifact only.
+name: SEO guard
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: th
+          POSTGRES_PASSWORD: th
+          POSTGRES_DB: th
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U th" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://th:th@localhost:5432/th
+      PAYLOAD_SECRET: ci-only-not-a-secret
+      NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+      NODE_ENV: production
+      ONNXRUNTIME_NODE_INSTALL: skip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
+      - name: Migrate and seed
+        run: |
+          npx payload migrate
+          npm run seed
+          npm run sync:tools
+          npm run import:articles
+          npm run sync:walkthroughs
+      - name: Build
+        run: npm run build
+      - name: Start
+        run: |
+          nohup npm start > start.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 2; done
+      - name: Audit
+        run: npx tsx scripts/seo-audit/run.ts --base http://localhost:3000 --out seo-audit --ci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-audit
+          path: |
+            seo-audit/
+            start.log
+          retention-days: 14

@@ -1,6 +1,8 @@
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '../access'
 import { seoTab } from '../lib/seoTab'
+import { faqField } from '../lib/fields'
+import { contentDateFields, stampContentDate } from '../lib/contentDate'
 import { WALKTHROUGHS } from '../walkthroughs/catalogue'
 import { CATEGORY_LABELS } from '../walkthroughs/types'
 
@@ -20,6 +22,7 @@ export const Walkthroughs: CollectionConfig = {
   },
   access: { read: () => true, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: 'order',
+  hooks: { beforeChange: [stampContentDate] },
   fields: [
     { name: 'title', type: 'text', required: true },
     {
@@ -29,6 +32,14 @@ export const Walkthroughs: CollectionConfig = {
           label: 'Content',
           fields: [
             { name: 'summary', type: 'textarea', admin: { description: 'One or two sentences for cards, feeds and the default meta description.' } },
+            { name: 'inShort', label: 'In short', type: 'textarea', admin: { description: 'Two or three sentences that answer the topic on their own. Shown at the top of the page and quoted by AI assistants.' } },
+            {
+              name: 'keyPoints',
+              type: 'array',
+              labels: { singular: 'Key point', plural: 'Key points' },
+              admin: { description: 'Three to five bullets shown after the intro.', initCollapsed: true },
+              fields: [{ name: 'point', type: 'text', required: true }],
+            },
             { name: 'intro', type: 'textarea', admin: { description: 'The paragraph above the transcript: what this explains and why it matters.' } },
             {
               type: 'row',
@@ -39,6 +50,7 @@ export const Walkthroughs: CollectionConfig = {
             },
             { name: 'relatedWalkthroughs', type: 'relationship', relationTo: 'walkthroughs', hasMany: true },
             { name: 'relatedCheatSheets', type: 'text', hasMany: true, admin: { description: 'Cheat sheet slugs. Shown once those sheets exist.' } },
+            faqField,
           ],
         },
         seoTab,
@@ -78,5 +90,6 @@ export const Walkthroughs: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
+    ...contentDateFields,
   ],
 }
