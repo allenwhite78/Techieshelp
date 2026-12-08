@@ -22,7 +22,8 @@
     "patch-tuesday": "tsx scripts/patch-tuesday/run.ts",
     "seed:patch-fixture": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/patch-tuesday/seed-fixture.ts",
     "sync:cheatsheets": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-cheatsheets.ts",
-    "cheatsheets:pdf": "tsx scripts/cheatsheets/pdf.tsx"
+    "cheatsheets:pdf": "tsx scripts/cheatsheets/pdf.tsx",
+    "templates:build": "tsx scripts/templates/build.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
@@ -50,10 +51,13 @@
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
+    "docx": "^9.16.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
+    "jszip": "^3.10.2",
     "node-html-parser": "9.0.16",
     "playwright": "1.63.0",
+    "pptxgenjs": "^4.0.1",
     "prettier": "^3.4.2",
     "tsx": "4.23.15",
     "typescript": "5.7.3",

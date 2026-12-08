@@ -1,0 +1,123 @@
+# Post-Incident Review (Word). Blameless by design: the prompts ask about systems and decisions, not people.
+slug: post-incident-review
+name: Post-Incident Review
+format: word
+category: operations
+version: '1.0'
+summary: A blameless post-incident review with a timeline, impact, root-cause analysis, what went well and badly, and owned actions.
+cover:
+  label: Post-incident review
+  title: '[Incident title]'
+  subtitle: Post-Incident Review
+  fields:
+    - [Incident reference, '[INC-0000]']
+    - [Severity, '[Sev 1 / 2 / 3]']
+    - [Review date, '[Date]']
+howToUse:
+  - Hold the review within five working days, while memories are fresh.
+  - Replace each grey prompt by clicking it and typing.
+  - Keep it blameless. Ask what made sense to people at the time, not who made a mistake.
+  - Delete the italic guidance notes when you're done (Select Text with Similar Formatting).
+sections:
+  - title: Summary
+    blocks:
+      - guidance: Two or three sentences a senior reader can absorb in a minute. What happened, who was affected, for how long, and what you're changing.
+      - prompt: '[Summarise the incident, its impact and the main actions.]'
+      - table:
+          columns: [Field, Detail]
+          rows:
+            - [Incident reference, '[INC-0000]']
+            - [Severity, '[Sev 1]']
+            - [Services affected, '[Service names]']
+            - [Started, '[Date and time, with time zone]']
+            - [Detected, '[Date and time]']
+            - [Resolved, '[Date and time]']
+            - [Duration, '[Hours and minutes]']
+            - [Incident lead, '[Name]']
+      - note: 'This is a blameless review. It looks at how systems, processes and decisions combined, so the organisation can learn. It is not a performance review.'
+  - title: Impact
+    blocks:
+      - table:
+          columns: [Who or what, Impact, Measure]
+          rows:
+            - ['[Customers]', '[What they could not do]', '[Number affected]']
+            - ['[Internal teams]', '[Impact]', '[Measure]']
+            - ['[SLA / financial]', '[Impact]', '[Minutes outside SLA, cost]']
+  - title: Timeline
+    blocks:
+      - guidance: Use one time zone throughout. Include detection, escalation, key decisions, communications and recovery. Facts only; analysis comes later.
+      - table:
+          columns: [Time, Event, Source]
+          rows:
+            - ['[09:02]', '[Alert fired for …]', '[Monitoring]']
+            - ['[09:10]', '[On-call engineer acknowledged]', '[Paging tool]']
+            - ['[09:35]', '[Incident declared Sev 1]', '[Chat]']
+            - ['[10:20]', '[Mitigation applied]', '[Change record]']
+            - ['[10:45]', '[Service confirmed healthy]', '[Monitoring]']
+  - title: Detection and response
+    subsections:
+      - title: How we found out
+        blocks:
+          - prompt: '[Did monitoring, a customer or a colleague spot it first? How long after it started?]'
+      - title: How we responded
+        blocks:
+          - prompt: '[Describe escalation, roles, communication and the decisions taken.]'
+  - title: Root cause and contributing factors
+    blocks:
+      - guidance: Incidents rarely have a single cause. Record the trigger, the conditions that let it cause harm, and why the defences didn't stop it. Asking "why" several times helps.
+    subsections:
+      - title: Trigger
+        blocks:
+          - prompt: '[What started it, e.g. a change, a load spike or a failure.]'
+      - title: Contributing factors
+        blocks:
+          - bullets: ['[Factor 1]', '[Factor 2]', '[Factor 3]']
+      - title: Five whys
+        blocks:
+          - table:
+              columns: ['#', Why?, Because]
+              rows:
+                - ['1', '[Why did the service fail?]', '[Because …]']
+                - ['2', '[Why …?]', '[Because …]']
+                - ['3', '[Why …?]', '[Because …]']
+                - ['4', '[Why …?]', '[Because …]']
+                - ['5', '[Why …?]', '[Because …]']
+  - title: What we learned
+    subsections:
+      - title: What went well
+        blocks:
+          - bullets: ['[Something to keep doing]', '[Something to keep doing]']
+      - title: What didn't go well
+        blocks:
+          - bullets: ['[Something to improve]', '[Something to improve]']
+      - title: Where we got lucky
+        blocks:
+          - guidance: Things that limited the damage by chance. They're risks that the next incident may not be so lucky with.
+          - bullets: ['[Lucky break]']
+  - title: Actions
+    blocks:
+      - guidance: Every action needs one owner, a due date and a ticket. Prefer actions that change systems over actions that ask people to try harder.
+      - table:
+          columns: [ID, Action, Owner, Due, Priority, Ticket]
+          rows:
+            - ['[A-01]', '[Action]', '[Owner]', '[Date]', '[High]', '[Link]']
+            - ['[A-02]', '[Action]', '[Owner]', '[Date]', '[Medium]', '[Link]']
+            - ['[A-03]', '[Action]', '[Owner]', '[Date]', '[Low]', '[Link]']
+  - title: Communications
+    blocks:
+      - table:
+          columns: [Time, Audience, Channel, Message or link]
+          rows:
+            - ['[09:40]', '[Customers]', '[Status page]', '[Link]']
+            - ['[09:45]', '[Leadership]', '[Email]', '[Link]']
+  - title: Appendices
+    subsections:
+      - title: Evidence and links
+        blocks:
+          - bullets: ['[Dashboards and graphs]', '[Logs]', '[Change records]', '[Chat transcript]']
+      - title: Attendees
+        blocks:
+          - table:
+              columns: [Name, Role]
+              rows:
+                - ['[Name]', '[Role]']
