@@ -48,8 +48,8 @@ describe('scene validator', () => {
   })
 
   it('lists every walkthrough in the catalogue once, with the built ones registered', () => {
-    expect(WALKTHROUGHS).toHaveLength(53)
-    expect(new Set(WALKTHROUGHS.map((w) => w.slug)).size).toBe(53)
+    expect(WALKTHROUGHS).toHaveLength(200)
+    expect(new Set(WALKTHROUGHS.map((w) => w.slug)).size).toBe(200)
     for (const w of WALKTHROUGHS.filter((x) => x.status !== 'planned')) {
       expect(SCENES[w.slug], w.slug).toBeDefined()
       expect(w.intro, w.slug).toBeTruthy()
@@ -141,5 +141,42 @@ describe('geometry and drawing', () => {
   it('builds a legend from the notation used', () => {
     const labels = legend(K).map((l) => l.label)
     expect(labels).toEqual(expect.arrayContaining(['Business Actor', 'Device', 'Node', 'System Software', 'Technology Service', 'Grouping', 'Flow', 'Association']))
+  })
+})
+
+describe('comparison and decision modes', () => {
+  it('comparison scenes have a line for every pane on every step, and pane ids prefix their nodes', async () => {
+    const { SCENES } = await import('./scenes')
+    const { comparisonIssues } = await import('./comparison')
+    const cmp = Object.values(SCENES).filter((s) => s.comparison)
+    expect(cmp.length).toBeGreaterThan(0)
+    for (const s of cmp) {
+      expect(comparisonIssues(s)).toEqual([])
+      for (const n of s.nodes) expect(s.comparison!.panes.some((p) => n.id.startsWith(`${p.id}-`))).toBe(true)
+      for (const d of s.comparison!.differences) expect(s.nodes.some((n) => n.id === d)).toBe(true)
+    }
+  })
+  it('decision scenes: scenarios cover every step once, outcomes exist, code lines are in range', async () => {
+    const { SCENES } = await import('./scenes')
+    const dec = Object.values(SCENES).filter((s) => s.decision)
+    expect(dec.length).toBeGreaterThan(0)
+    for (const s of dec) {
+      const d = s.decision!
+      expect(d.scenarios.reduce((n, sc) => n + sc.count, 0)).toBe(s.steps.length)
+      d.scenarios.forEach((sc, i) => expect(sc.first).toBe(i === 0 ? 0 : d.scenarios[i - 1]!.first + d.scenarios[i - 1]!.count))
+      expect(d.scenarios.some((sc) => sc.outcome === 'allow')).toBe(true)
+      expect(d.scenarios.some((sc) => sc.outcome === 'deny')).toBe(true)
+      for (const [stepId, at] of Object.entries(d.code)) {
+        expect(s.steps.some((st) => st.id === stepId)).toBe(true)
+        const doc = d.documents.find((x) => x.id === at.doc)!
+        if (at.lines) expect(at.lines[1]).toBeLessThanOrEqual(doc.code.split('\n').length)
+        if (doc.lang === 'json') expect(() => JSON.parse(doc.code)).not.toThrow()
+      }
+      for (const sc of d.scenarios) {
+        const last = s.steps[sc.first + sc.count - 1]!
+        expect(last.actions.some((a) => a.do === 'badge')).toBe(true)
+      }
+      expect(d.source.url).toMatch(/^https:\/\//)
+    }
   })
 })

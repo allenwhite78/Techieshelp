@@ -14,6 +14,7 @@ function kindOk(kind: string): boolean {
   if (ns === 'net') return NET.has(k)
   if (ns === 'c4') return C4.has(k)
   if (ns === 'togaf') return !!admPhase(k)
+  if (ns === 'flow') return ['start', 'check', 'allow', 'deny'].includes(k)
   return kind === 'seq:lifeline'
 }
 function edgeKindOk(kind: string): boolean {

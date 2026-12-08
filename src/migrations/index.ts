@@ -35,6 +35,7 @@ import * as migration_20261208_080738_patch_tuesday from './20261208_080738_patc
 import * as migration_20261208_115343_cheat_sheets from './20261208_115343_cheat_sheets';
 import * as migration_20261208_132135_templates from './20261208_132135_templates';
 import * as migration_20261208_135110_reference_pages from './20261208_135110_reference_pages';
+import * as migration_20261208_165058_compare_decide from './20261208_165058_compare_decide';
 
 export const migrations = [
   {
@@ -220,6 +221,11 @@ export const migrations = [
   {
     up: migration_20261208_135110_reference_pages.up,
     down: migration_20261208_135110_reference_pages.down,
-    name: '20261208_135110_reference_pages'
+    name: '20261208_135110_reference_pages',
+  },
+  {
+    up: migration_20261208_165058_compare_decide.up,
+    down: migration_20261208_165058_compare_decide.down,
+    name: '20261208_165058_compare_decide'
   },
 ];

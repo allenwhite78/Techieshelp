@@ -1,6 +1,42 @@
 import type { WalkthroughContent } from './types'
 
 export const CLOUD: Record<string, WalkthroughContent> = {
+  'cloud-resource-hierarchy': {
+    topic: 'Cloud resource hierarchies compared',
+    description: 'See how AWS, Azure, Google Cloud and OCI organise accounts, subscriptions, projects and compartments, where policies attach and where the bill lands.',
+    inShort: 'All four clouds use a hierarchy: one root, grouping layers for environments or business units, a unit you deploy into, and resources. AWS uses accounts in OUs, Azure subscriptions in management groups with resource groups below, Google Cloud projects in folders, and OCI nested compartments in a tenancy. Policies attached high up flow down to everything beneath.',
+    keyPoints: [
+      'The deployable unit differs: AWS accounts, Azure subscriptions, Google Cloud projects, OCI compartments.',
+      'Azure adds resource groups below subscriptions; OCI lets compartments nest up to six levels deep.',
+      'Guardrails attached high in the tree (SCPs, Azure Policy, organisation policies, OCI IAM policies) apply to everything below.',
+      'Billing lands at different levels, so decide early which level your cost reports use.',
+    ],
+    faqs: [
+      { question: 'What is the Azure equivalent of an AWS account?', answer: 'An Azure subscription is the closest equivalent: a billing and access boundary that holds resources, grouped under management groups much as AWS accounts sit under organizational units.' },
+      { question: 'What is the Google Cloud equivalent of an AWS account?', answer: 'A Google Cloud project: every resource belongs to exactly one project, projects can be grouped into folders, and each project links to a Cloud Billing account.' },
+      { question: 'Does OCI have accounts or subscriptions?', answer: 'Not in the same way. An OCI tenancy is the root compartment, and you divide it with compartments, which can nest up to six levels deep and carry their own IAM policies.' },
+    ],
+    teaches: ['Cloud resource hierarchies', 'Where cloud policies attach', 'AWS, Azure, Google Cloud and OCI equivalents'],
+    level: 'Intermediate',
+  },
+  'aws-iam-policy-evaluation': {
+    topic: 'AWS IAM policy evaluation logic',
+    description: 'Follow AWS’s documented order for allowing or denying a request: explicit deny, RCPs, SCPs, resource, identity, boundary and session policies, with scenarios.',
+    inShort: 'AWS checks policies in a fixed order: an explicit Deny anywhere wins, then resource control policies and service control policies must allow the action, then a resource-based or identity-based policy must allow it, and a permissions boundary or session policy can still narrow it. If nothing allows the action, the result is an implicit deny.',
+    keyPoints: [
+      'An explicit Deny in any policy ends evaluation immediately.',
+      'SCPs and RCPs never grant access; they set the maximum an account or resource allows.',
+      'An Allow is needed in an identity-based or resource-based policy; silence means an implicit deny.',
+      'Permissions boundaries and session policies can only narrow what policies grant.',
+    ],
+    faqs: [
+      { question: 'Does an explicit Deny always win in AWS?', answer: 'Yes. If any applicable policy, including an SCP, RCP, resource-based, identity-based, boundary or session policy, has a matching Deny, the request is denied regardless of any Allow.' },
+      { question: 'Can an SCP grant permissions?', answer: 'No. An SCP only sets the maximum permissions for accounts in its scope; users and roles still need an Allow in an identity-based or resource-based policy.' },
+      { question: 'What does a permissions boundary do?', answer: 'It caps the permissions an IAM user or role can have: the effective permissions are the overlap of its identity-based policies and its boundary, so actions outside the boundary are denied.' },
+    ],
+    teaches: ['AWS policy evaluation order', 'SCPs, RCPs and permissions boundaries', 'Explicit and implicit deny'],
+    level: 'Intermediate',
+  },
   'azure-hub-spoke-packet-path': {
     topic: 'Azure hub-and-spoke routing',
     description: 'See how a packet travels between Azure spoke networks through a hub firewall: VNet peering, user-defined routes, firewall rules and symmetric return traffic.',
