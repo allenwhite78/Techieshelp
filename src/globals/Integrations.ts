@@ -1,3 +1,4 @@
+import { refreshContentGlobal } from '../lib/contentCache'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin } from '../access'
 import { metaTagsError, verificationToken, verificationTokens } from '../lib/verification'
@@ -9,6 +10,7 @@ export const Integrations: GlobalConfig = {
     group: 'Settings',
     description: 'Google Analytics, AdSense, consent, search-engine verification and AI crawler policy. No code changes needed.',
   },
+  hooks: { afterChange: [refreshContentGlobal] },
   access: { read: anyone, update: isAdmin },
   fields: [
     {

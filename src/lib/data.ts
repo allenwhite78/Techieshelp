@@ -3,34 +3,66 @@ import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
+import { cachedQuery } from './contentCache'
 import type { Ad, App, Article, CheatSheet, Integration, PatchRelease as PatchReleaseRow, SiteSetting, Walkthrough } from '@/payload-types'
 import { PATCH_TAG } from '@/collections/PatchReleases'
 import type { PatchRelease as PatchReleaseData } from '@/patch-tuesday/types'
 
 export const getClient = cache(async () => getPayload({ config }))
 
-export const getSettings = cache(async (): Promise<SiteSetting> => {
-  const p = await getClient()
-  return p.findGlobal({ slug: 'site-settings', depth: 1 })
-})
+export const getSettings = cache(
+  cachedQuery('settings', async (): Promise<SiteSetting> => {
+    const p = await getClient()
+    return p.findGlobal({ slug: 'site-settings', depth: 1 })
+  }),
+)
 
-export const getIntegrations = cache(async (): Promise<Integration> => {
-  const p = await getClient()
-  return p.findGlobal({ slug: 'integrations', depth: 0 })
-})
+export const getIntegrations = cache(
+  cachedQuery('integrations', async (): Promise<Integration> => {
+    const p = await getClient()
+    return p.findGlobal({ slug: 'integrations', depth: 0 })
+  }),
+)
 
 const published: Where = { _status: { equals: 'published' } }
 
 /** Published tools. Planned (roadmap-only) tools are excluded unless includePlanned is set. */
-export async function getApps(opts: { featured?: boolean; limit?: number; includePlanned?: boolean } = {}): Promise<App[]> {
+/**
+ * Tool lists never need a tool's guide, FAQs, features or how-to, and populating `relatedApps` at depth 1 pulled
+ * every related tool in full as well: with ~190 tools that blew the 192 MB heap (Dec 2026). List queries drop those
+ * fields and populate relationships with just what cards and links show. Only single tool pages and llms-full.txt
+ * load full documents.
+ */
+export const APP_LIST_SELECT = { body: false, features: false, howTo: false, faqs: false, relatedApps: false, meta: false } as const
+export const LIST_POPULATE = {
+  categories: { name: true, slug: true, icon: true, accent: true, order: true },
+  tags: { name: true, slug: true },
+  apps: { name: true, slug: true, tagline: true, icon: true, status: true, accent: true },
+} as const
+
+type AppsOpts = { featured?: boolean; limit?: number; includePlanned?: boolean; full?: boolean }
+async function queryApps(opts: AppsOpts): Promise<App[]> {
   const p = await getClient()
   const and: Where[] = [published]
   if (!opts.includePlanned) and.push({ status: { not_equals: 'planned' } })
   if (opts.featured) and.push({ featured: { equals: true } })
   const where: Where = { and }
-  const res = await p.find({ collection: 'apps', where, sort: 'order', limit: opts.limit ?? 2000, depth: 1 })
-  return res.docs
+  const res = await p.find({ collection: 'apps', where, sort: 'order', limit: opts.limit ?? 2000, depth: 1, populate: LIST_POPULATE as never, ...(opts.full ? {} : { select: APP_LIST_SELECT as never }) })
+  return res.docs as App[]
 }
+const cachedApps = cachedQuery('apps-list', (key: string) => queryApps(JSON.parse(key) as AppsOpts))
+
+/** Tool lists (lean, cached). `full` loads complete documents uncached: only llms-full.txt needs that. */
+export async function getApps(opts: AppsOpts = {}): Promise<App[]> {
+  return opts.full ? queryApps(opts) : cachedApps(JSON.stringify({ featured: opts.featured, limit: opts.limit, includePlanned: opts.includePlanned }))
+}
+
+/** The few tools the footer links to: names and slugs only. */
+export const getFooterTools = cachedQuery('footer-tools', async (limit: number = 6): Promise<Pick<App, 'id' | 'name' | 'slug' | 'status'>[]> => {
+  const p = await getClient()
+  const res = await p.find({ collection: 'apps', where: { and: [published, { status: { in: ['live', 'beta'] } }] }, sort: 'order', limit, depth: 0, select: { name: true, slug: true, status: true } })
+  return res.docs as Pick<App, 'id' | 'name' | 'slug' | 'status'>[]
+})
 
 export const getApp = cache(async (slug: string): Promise<App | null> => {
   const p = await getClient()
@@ -38,12 +70,15 @@ export const getApp = cache(async (slug: string): Promise<App | null> => {
   return res.docs[0] ?? null
 })
 
-export async function getArticles(opts: { limit?: number; page?: number; category?: string | number; exclude?: number } = {}) {
+/** Article lists don't need the body; only article pages and llms-full.txt load it (`full`). */
+export const ARTICLE_LIST_SELECT = { content: false, keyTakeaways: false, relatedApps: false, meta: false } as const
+
+export async function getArticles(opts: { limit?: number; page?: number; category?: string | number; exclude?: number; full?: boolean } = {}) {
   const p = await getClient()
   const and: Where[] = [published]
   if (opts.category) and.push({ categories: { in: [opts.category] } })
   if (opts.exclude) and.push({ id: { not_equals: opts.exclude } })
-  return p.find({ collection: 'articles', where: { and }, sort: '-publishedAt', limit: opts.limit ?? 12, page: opts.page ?? 1, depth: 1 })
+  return p.find({ collection: 'articles', where: { and }, sort: '-publishedAt', limit: opts.limit ?? 12, page: opts.page ?? 1, depth: 1, populate: LIST_POPULATE as never, ...(opts.full ? {} : { select: ARTICLE_LIST_SELECT as never }) })
 }
 
 export const getArticle = cache(async (slug: string): Promise<Article | null> => {

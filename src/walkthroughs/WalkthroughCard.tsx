@@ -21,7 +21,7 @@ export default function WalkthroughCard({ w }: { w: Pick<Walkthrough, 'slug' | '
     <img src={`/walkthroughs/${w.slug}/thumb.svg?step=${step}&theme=${theme}`} alt="" loading="lazy" decoding="async" className={cls} width={600} height={360} />
   )
   return (
-    <Link href={`/walkthroughs/${w.slug}`} className="wt-card wt-thumb-anim">
+    <Link prefetch={false} href={`/walkthroughs/${w.slug}`} className="wt-card wt-thumb-anim">
       <div className="wt-thumb">
         {img(mid, 'dark', 'wt-ssr-dark wt-still')}
         {img(mid, 'light', 'wt-ssr-light wt-still')}

@@ -1,3 +1,4 @@
+import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import type { CollectionConfig } from 'payload'
 import { isAdmin, publishedOrAdmin } from '../access'
 import { slugField } from '../lib/slug'
@@ -17,7 +18,7 @@ export const Articles: CollectionConfig = {
   },
   access: { read: publishedOrAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
   versions: { drafts: { autosave: { interval: 2000 } }, maxPerDoc: 25 },
-  hooks: { beforeChange: [stampContentDate] },
+  hooks: { beforeChange: [stampContentDate], afterChange: [refreshContent], afterDelete: [refreshContentOnDelete] },
   defaultSort: '-publishedAt',
   fields: [
     { name: 'title', type: 'text', required: true },

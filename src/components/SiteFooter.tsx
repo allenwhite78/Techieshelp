@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { App, Category, SiteSetting } from '@/payload-types'
 import { CookieSettingsButton } from './Analytics'
 
-type Props = { settings: SiteSetting; showCookieButton: boolean; topics: Category[]; tools: App[] }
+type Props = { settings: SiteSetting; showCookieButton: boolean; topics: Category[]; tools: Pick<App, 'id' | 'name' | 'slug'>[] }
 
 /** Site-wide footer. Lists every topic and live tool so each is linked from every page. */
 export default function SiteFooter({ settings, showCookieButton, topics, tools }: Props) {

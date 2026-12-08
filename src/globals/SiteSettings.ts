@@ -1,3 +1,4 @@
+import { refreshContentGlobal } from '../lib/contentCache'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin } from '../access'
 
@@ -5,6 +6,7 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
   admin: { group: 'Settings' },
+  hooks: { afterChange: [refreshContentGlobal] },
   access: { read: anyone, update: isAdmin },
   fields: [
     {

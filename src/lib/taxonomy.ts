@@ -2,7 +2,8 @@ import 'server-only'
 import { cache } from 'react'
 import type { Where } from 'payload'
 import type { App, Article, Category, Tag } from '@/payload-types'
-import { getClient } from './data'
+import { APP_LIST_SELECT, ARTICLE_LIST_SELECT, getClient, LIST_POPULATE } from './data'
+import { cachedQuery } from './contentCache'
 
 const published: Where = { _status: { equals: 'published' } }
 export const idOf = (v: unknown): number | null =>
@@ -11,34 +12,45 @@ export const ids = (arr?: unknown[] | null): number[] => (arr ?? []).map(idOf).f
 export const objs = <T,>(arr?: unknown[] | null): T[] => (arr ?? []).filter((x): x is T => typeof x === 'object' && x !== null)
 
 /** Lightweight index of what is tagged/categorised with what — used for counts and "related" scoring. */
-export const getTaxonomyIndex = cache(async () => {
+/** The raw category and tag ids of every published tool and article (cached; Maps aren't cacheable). */
+const taxonomyRows = cachedQuery('taxonomy-rows', async () => {
   const p = await getClient()
   const [apps, articles] = await Promise.all([
     p.find({ collection: 'apps', where: { and: [published, { status: { not_equals: 'planned' } }] }, limit: 1000, depth: 0, select: { categories: true, tags: true } }),
     p.find({ collection: 'articles', where: published, limit: 5000, depth: 0, select: { categories: true, tags: true } }),
   ])
-  const count = (docs: { categories?: unknown[] | null; tags?: unknown[] | null }[], key: 'categories' | 'tags') => {
+  const slim = (docs: { categories?: unknown[] | null; tags?: unknown[] | null }[]) => docs.map((d) => ({ categories: ids(d.categories), tags: ids(d.tags) }))
+  return { apps: slim(apps.docs), articles: slim(articles.docs) }
+})
+
+export const getTaxonomyIndex = cache(async () => {
+  const rows = await taxonomyRows()
+  const count = (docs: { categories: number[]; tags: number[] }[], key: 'categories' | 'tags') => {
     const m = new Map<number, number>()
-    for (const d of docs) for (const id of ids(d[key])) m.set(id, (m.get(id) ?? 0) + 1)
+    for (const d of docs) for (const id of d[key]) m.set(id, (m.get(id) ?? 0) + 1)
     return m
   }
   return {
-    appsPerCategory: count(apps.docs, 'categories'),
-    articlesPerCategory: count(articles.docs, 'categories'),
-    appsPerTag: count(apps.docs, 'tags'),
-    articlesPerTag: count(articles.docs, 'tags'),
+    appsPerCategory: count(rows.apps, 'categories'),
+    articlesPerCategory: count(rows.articles, 'categories'),
+    appsPerTag: count(rows.apps, 'tags'),
+    articlesPerTag: count(rows.articles, 'tags'),
   }
 })
 
-export const getAllCategories = cache(async (): Promise<Category[]> => {
-  const p = await getClient()
-  return (await p.find({ collection: 'categories', limit: 100, sort: 'order', depth: 0 })).docs
-})
+export const getAllCategories = cache(
+  cachedQuery('categories', async (): Promise<Category[]> => {
+    const p = await getClient()
+    return (await p.find({ collection: 'categories', limit: 100, sort: 'order', depth: 0 })).docs
+  }),
+)
 
-export const getAllTags = cache(async (): Promise<Tag[]> => {
-  const p = await getClient()
-  return (await p.find({ collection: 'tags', limit: 1000, sort: 'name', depth: 0 })).docs
-})
+export const getAllTags = cache(
+  cachedQuery('tags', async (): Promise<Tag[]> => {
+    const p = await getClient()
+    return (await p.find({ collection: 'tags', limit: 1000, sort: 'name', depth: 0 })).docs
+  }),
+)
 
 export const getTag = cache(async (slug: string): Promise<Tag | null> => {
   const p = await getClient()
@@ -61,11 +73,11 @@ export async function getTagsWithCounts() {
 
 export async function getAppsWhere(where: Where, limit = 100): Promise<App[]> {
   const p = await getClient()
-  return (await p.find({ collection: 'apps', where: { and: [published, { status: { not_equals: 'planned' } }, where] }, sort: 'order', limit, depth: 1 })).docs
+  return (await p.find({ collection: 'apps', where: { and: [published, { status: { not_equals: 'planned' } }, where] }, sort: 'order', limit, depth: 1, populate: LIST_POPULATE as never, select: APP_LIST_SELECT as never })).docs as App[]
 }
 export async function getArticlesWhere(where: Where, limit = 50): Promise<Article[]> {
   const p = await getClient()
-  return (await p.find({ collection: 'articles', where: { and: [published, where] }, sort: '-publishedAt', limit, depth: 1 })).docs
+  return (await p.find({ collection: 'articles', where: { and: [published, where] }, sort: '-publishedAt', limit, depth: 1, populate: LIST_POPULATE as never, select: ARTICLE_LIST_SELECT as never })).docs as Article[]
 }
 
 /** Score candidates by shared tags (×3) and categories (×1); keep the best `limit`. */

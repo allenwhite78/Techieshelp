@@ -16,7 +16,7 @@ const CAP = 1_500_000
  * for AI assistants that want the full text. Later content types append their own sections.
  */
 export async function GET() {
-  const [s, apps, articles, walks, patches] = await Promise.all([getSettings(), getApps(), getArticles({ limit: 5000 }), getWalkthroughs(), getPatchReleaseList()])
+  const [s, apps, articles, walks, patches] = await Promise.all([getSettings(), getApps({ full: true }), getArticles({ limit: 5000, full: true }), getWalkthroughs(), getPatchReleaseList()])
   const latest = patches[0] ? await getPatchRelease(patches[0].slug) : null
   const sheetDocs = await getCheatSheets()
   const sections: { label: string; docs: string[] }[] = [

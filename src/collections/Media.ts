@@ -1,3 +1,4 @@
+import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import path from 'path'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '../access'
@@ -5,6 +6,7 @@ import { anyone, isAdmin } from '../access'
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Content' },
+  hooks: { afterChange: [refreshContent], afterDelete: [refreshContentOnDelete] },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   fields: [
     {
