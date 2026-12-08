@@ -4,6 +4,7 @@
  */
 import { icon, markerDefs, REL_STYLE } from '../apps/Archi.svg'
 import { ARCHI_ELEMENTS, ARCHI_RELATIONSHIPS, LAYER_INFO, type ArchiLayer } from '../reference/archimate'
+import { ADM_PHASES } from '../reference/togaf'
 
 const INK = '#2B2B2B'
 
@@ -45,4 +46,45 @@ export function c4Box(kind: keyof typeof C4_COLOURS): string {
 export function c4Database(): string {
   const fill = C4_COLOURS.container
   return `<svg viewBox="0 0 44 32" width="44" height="32" aria-hidden="true"><path d="M6 7V25A16 4 0 0 0 38 25V7" fill="${fill}"/><ellipse cx="22" cy="7" rx="16" ry="4" fill="#6FA8DC" stroke="${fill}"/></svg>`
+}
+
+/** A tiny system context diagram: person → system → external system, with labelled arrows. */
+export function c4ContextExample(): string {
+  const box = (x: number, y: number, w: number, fill: string, title: string, sub: string, dark = true) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="52" rx="6" fill="${fill}"/><text x="${x + w / 2}" y="${y + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${dark ? '#FFFFFF' : '#0B1220'}">${title}</text><text x="${x + w / 2}" y="${y + 38}" text-anchor="middle" font-size="9.5" fill="${dark ? '#FFFFFF' : '#0B1220'}">${sub}</text>`
+  const arrow = (x1: number, y1: number, x2: number, y2: number, label: string, ly: number) =>
+    `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#5F6B7D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#c4a)"/><text x="${(x1 + x2) / 2}" y="${ly}" text-anchor="middle" font-size="9" fill="#5F6B7D">${label}</text>`
+  return `<svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="System context example: a customer uses the ordering system, which sends email through an external email service." font-family="inherit"><defs><marker id="c4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#5F6B7D"/></marker></defs>
+<circle cx="45" cy="22" r="11" fill="${C4_COLOURS.person}"/><rect x="5" y="34" width="80" height="44" rx="10" fill="${C4_COLOURS.person}"/><text x="45" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Customer</text><text x="45" y="68" text-anchor="middle" font-size="9.5" fill="#FFFFFF">[Person]</text>
+${box(140, 30, 120, C4_COLOURS.system, 'Ordering system', '[Software System]')}${box(300, 30, 96, C4_COLOURS.external, 'Email service', '[External system]')}
+${arrow(86, 56, 138, 56, 'Places orders', 100)}${arrow(261, 56, 298, 56, 'Sends email [SMTP]', 100)}
+<text x="200" y="140" text-anchor="middle" font-size="10" fill="#0B1220" font-weight="700">System Context diagram for the ordering system</text></svg>`
+}
+
+/** The eight lettered ADM phases, for the wheel. */
+const PHASES = ADM_PHASES.filter((p) => p.key.length === 1).map((p) => [p.key, p.short, p.id] as const)
+
+/**
+ * Our own drawing of the ADM cycle (not The Open Group's figure): eight phases around Requirements Management,
+ * with Preliminary above. With `links`, each phase links to its card on the page (#<phase id>).
+ */
+export function admWheel(opts: { links?: boolean } = {}): string {
+  const cx = 160
+  const cy = 128
+  const r = 82
+  const link = (id: string, label: string, inner: string) => (opts.links ? `<a href="#${id}" aria-label="${label}">${inner}</a>` : inner)
+  const nodes = PHASES.map(([k, name, id], i) => {
+    const a = (-90 + i * 45) * (Math.PI / 180)
+    const x = cx + r * Math.cos(a)
+    const y = cy + r * Math.sin(a)
+    return link(id, `Phase ${k}: ${name}`, `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26" fill="#E0F2F7" stroke="#0E7490" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y - 2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#0E7490">${k}</text><text x="${x.toFixed(1)}" y="${(y + 11).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#0B1220">${name}</text>`)
+  }).join('')
+  const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#9BB8C4" stroke-width="1.2" stroke-dasharray="3 4"/>`
+  const spokes = PHASES.map((_, i) => {
+    const a = (-90 + i * 45) * (Math.PI / 180)
+    return `<path d="M${(cx + 34 * Math.cos(a)).toFixed(1)} ${(cy + 34 * Math.sin(a)).toFixed(1)}L${(cx + 57 * Math.cos(a)).toFixed(1)} ${(cy + 57 * Math.sin(a)).toFixed(1)}" stroke="#9BB8C4" stroke-width="1"/>`
+  }).join('')
+  const centre = link('requirements', 'Requirements Management', `<circle cx="${cx}" cy="${cy}" r="32" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.3"/><text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B1220">Requirements</text><text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B1220">management</text>`)
+  const prelim = link('preliminary', 'Preliminary phase', `<rect x="${cx - 46}" y="2" width="92" height="18" rx="9" fill="#F6F8FB" stroke="#5F6B7D"/><text x="${cx}" y="15" text-anchor="middle" font-size="9" fill="#0B1220">Preliminary</text>`) + `<path d="M${cx} 20V${cy - r - 25}" stroke="#5F6B7D" stroke-width="1"/>`
+  return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="${opts.links ? 'group' : 'img'}" aria-label="The ADM cycle: Preliminary, then phases A to H in a loop around Requirements Management." font-family="inherit">${prelim}${arc}${spokes}${centre}${nodes}</svg>`
 }

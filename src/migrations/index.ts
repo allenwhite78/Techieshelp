@@ -34,6 +34,7 @@ import * as migration_20261207_231036_seo_ai_retrofit from './20261207_231036_se
 import * as migration_20261208_080738_patch_tuesday from './20261208_080738_patch_tuesday';
 import * as migration_20261208_115343_cheat_sheets from './20261208_115343_cheat_sheets';
 import * as migration_20261208_132135_templates from './20261208_132135_templates';
+import * as migration_20261208_135110_reference_pages from './20261208_135110_reference_pages';
 
 export const migrations = [
   {
@@ -214,6 +215,11 @@ export const migrations = [
   {
     up: migration_20261208_132135_templates.up,
     down: migration_20261208_132135_templates.down,
-    name: '20261208_132135_templates'
+    name: '20261208_132135_templates',
+  },
+  {
+    up: migration_20261208_135110_reference_pages.up,
+    down: migration_20261208_135110_reference_pages.down,
+    name: '20261208_135110_reference_pages'
   },
 ];

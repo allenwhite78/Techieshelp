@@ -1468,3 +1468,12 @@ pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px 
 .cs-more { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; list-style: none; }
 .nav a { white-space: nowrap; }
 @media (max-width: 1240px) { .nav a { padding: 8px 9px; font-size: 14.5px; } }
+
+/* Walkthrough shape tooltips (in-context help) */
+.wt-svg [data-kind] { cursor: help; outline: none; }
+.wt-svg [data-kind]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wt-tip { position: absolute; z-index: 5; transform: translate(-50%, -100%); width: max-content; max-width: min(280px, 80%); display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg-2, #151B27); color: var(--text); font-size: 13px; line-height: 1.4; box-shadow: 0 8px 24px rgb(0 0 0 / 0.35); }
+.wt-tip.below { transform: translate(-50%, 0); }
+.wt-tip-type { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.02em; }
+.wt-tip a { color: var(--cyan); font-weight: 600; }
+:root[data-theme='light'] .wt-tip { background: #FFFFFF; box-shadow: 0 8px 24px rgb(15 23 42 / 0.15); }

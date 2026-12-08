@@ -543,12 +543,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
-| **Reference pages** | `/reference` | 13 | 📋 Planned | ArchiMate 3.2, C4 and TOGAF explained element by element, with tooltips in every walkthrough and starter walkthroughs. |
+| **Reference pages** | `/reference` | 13 | 🧪 Beta | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
 
 ### Walkthroughs
 
-50 of 50 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+53 of 53 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -581,27 +581,30 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 27 | **Blue/green vs canary deployment** <br>`/walkthroughs/blue-green-vs-canary` | Cloud and infrastructure | network | 🧪 Beta |
 | 28 | **Backup 3-2-1 and a restore** <br>`/walkthroughs/backup-3-2-1-restore` | Cloud and infrastructure | network | 🧪 Beta |
 | 29 | **Disaster recovery failover and failback** <br>`/walkthroughs/dr-failover-failback` | Cloud and infrastructure | network | 🧪 Beta |
-| 30 | **One request through all ArchiMate layers** <br>`/walkthroughs/request-through-all-layers` | ArchiMate specials | archimate | 🧪 Beta |
-| 31 | **Capability map to application mapping** <br>`/walkthroughs/capability-to-application-map` | ArchiMate specials | archimate | 🧪 Beta |
-| 32 | **Value stream walkthrough** <br>`/walkthroughs/value-stream` | ArchiMate specials | archimate | 🧪 Beta |
-| 33 | **Baseline → transition → target architecture** <br>`/walkthroughs/baseline-to-target-architecture` | ArchiMate specials | archimate | 🧪 Beta |
-| 34 | **Motivation chain: stakeholder to requirement** <br>`/walkthroughs/motivation-chain` | ArchiMate specials | archimate | 🧪 Beta |
-| 35 | **ETL vs ELT** <br>`/walkthroughs/etl-vs-elt` | Data and integration | c4 | 🧪 Beta |
-| 36 | **Event-driven architecture: publish/subscribe fan-out** <br>`/walkthroughs/event-driven-pub-sub` | Data and integration | c4 | 🧪 Beta |
-| 37 | **Change data capture (CDC) replication** <br>`/walkthroughs/change-data-capture` | Data and integration | c4 | 🧪 Beta |
-| 38 | **API gateway request lifecycle** <br>`/walkthroughs/api-gateway-lifecycle` | Data and integration | c4 | 🧪 Beta |
-| 39 | **Medallion lakehouse: bronze → silver → gold** <br>`/walkthroughs/medallion-lakehouse` | Data and integration | c4 | 🧪 Beta |
-| 40 | **How an LLM request flows** <br>`/walkthroughs/llm-request-flow` | AI | c4 | 🧪 Beta |
-| 41 | **Retrieval-augmented generation (RAG)** <br>`/walkthroughs/rag-retrieval-augmented-generation` | AI | c4 | 🧪 Beta |
-| 42 | **Embeddings and vector search** <br>`/walkthroughs/embeddings-vector-search` | AI | c4 | 🧪 Beta |
-| 43 | **An AI agent calling tools** <br>`/walkthroughs/ai-agent-tool-calls` | AI | sequence | 🧪 Beta |
-| 44 | **Incident lifecycle and escalation** <br>`/walkthroughs/incident-lifecycle` | ITSM and SRE | archimate | 🧪 Beta |
-| 45 | **Change advisory board (CAB) flow** <br>`/walkthroughs/change-advisory-board` | ITSM and SRE | archimate | 🧪 Beta |
-| 46 | **SLOs and error budget burn** <br>`/walkthroughs/slo-error-budget-burn` | ITSM and SRE | c4 | 🧪 Beta |
-| 47 | **Alert → on-call → post-mortem** <br>`/walkthroughs/alert-on-call-postmortem` | ITSM and SRE | sequence | 🧪 Beta |
-| 48 | **Git branching: trunk-based vs GitFlow** <br>`/walkthroughs/git-branching-strategies` | Developer | c4 | 🧪 Beta |
-| 49 | **CI/CD pipeline stages** <br>`/walkthroughs/cicd-pipeline-stages` | Developer | c4 | 🧪 Beta |
-| 50 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | 🧪 Beta |
+| 30 | **ArchiMate in 5 minutes** <br>`/walkthroughs/archimate-in-5-minutes` | Architecture | archimate | 🧪 Beta |
+| 31 | **C4 in 5 minutes** <br>`/walkthroughs/c4-in-5-minutes` | Architecture | c4 | 🧪 Beta |
+| 32 | **TOGAF in 5 minutes** <br>`/walkthroughs/togaf-in-5-minutes` | Architecture | togaf | 🧪 Beta |
+| 33 | **One request through all ArchiMate layers** <br>`/walkthroughs/request-through-all-layers` | Architecture | archimate | 🧪 Beta |
+| 34 | **Capability map to application mapping** <br>`/walkthroughs/capability-to-application-map` | Architecture | archimate | 🧪 Beta |
+| 35 | **Value stream walkthrough** <br>`/walkthroughs/value-stream` | Architecture | archimate | 🧪 Beta |
+| 36 | **Baseline → transition → target architecture** <br>`/walkthroughs/baseline-to-target-architecture` | Architecture | archimate | 🧪 Beta |
+| 37 | **Motivation chain: stakeholder to requirement** <br>`/walkthroughs/motivation-chain` | Architecture | archimate | 🧪 Beta |
+| 38 | **ETL vs ELT** <br>`/walkthroughs/etl-vs-elt` | Data and integration | c4 | 🧪 Beta |
+| 39 | **Event-driven architecture: publish/subscribe fan-out** <br>`/walkthroughs/event-driven-pub-sub` | Data and integration | c4 | 🧪 Beta |
+| 40 | **Change data capture (CDC) replication** <br>`/walkthroughs/change-data-capture` | Data and integration | c4 | 🧪 Beta |
+| 41 | **API gateway request lifecycle** <br>`/walkthroughs/api-gateway-lifecycle` | Data and integration | c4 | 🧪 Beta |
+| 42 | **Medallion lakehouse: bronze → silver → gold** <br>`/walkthroughs/medallion-lakehouse` | Data and integration | c4 | 🧪 Beta |
+| 43 | **How an LLM request flows** <br>`/walkthroughs/llm-request-flow` | AI | c4 | 🧪 Beta |
+| 44 | **Retrieval-augmented generation (RAG)** <br>`/walkthroughs/rag-retrieval-augmented-generation` | AI | c4 | 🧪 Beta |
+| 45 | **Embeddings and vector search** <br>`/walkthroughs/embeddings-vector-search` | AI | c4 | 🧪 Beta |
+| 46 | **An AI agent calling tools** <br>`/walkthroughs/ai-agent-tool-calls` | AI | sequence | 🧪 Beta |
+| 47 | **Incident lifecycle and escalation** <br>`/walkthroughs/incident-lifecycle` | ITSM and SRE | archimate | 🧪 Beta |
+| 48 | **Change advisory board (CAB) flow** <br>`/walkthroughs/change-advisory-board` | ITSM and SRE | archimate | 🧪 Beta |
+| 49 | **SLOs and error budget burn** <br>`/walkthroughs/slo-error-budget-burn` | ITSM and SRE | c4 | 🧪 Beta |
+| 50 | **Alert → on-call → post-mortem** <br>`/walkthroughs/alert-on-call-postmortem` | ITSM and SRE | sequence | 🧪 Beta |
+| 51 | **Git branching: trunk-based vs GitFlow** <br>`/walkthroughs/git-branching-strategies` | Developer | c4 | 🧪 Beta |
+| 52 | **CI/CD pipeline stages** <br>`/walkthroughs/cicd-pipeline-stages` | Developer | c4 | 🧪 Beta |
+| 53 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | 🧪 Beta |
 
 ### Cheat sheets
 

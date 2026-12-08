@@ -1,0 +1,55 @@
+/* Reference pages: /reference and /reference/<framework>. */
+.ref-nav { position: sticky; top: 64px; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 0; margin: 0 0 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.ref-nav a { font-family: var(--mono); font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); text-decoration: none; }
+.ref-nav a:hover { border-color: var(--cyan); color: var(--text); }
+.ref-nav .ref-search { margin-left: auto; }
+.ref-search input { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text); min-width: 220px; }
+.ref-layer { margin: 34px 0 8px; scroll-margin-top: 120px; }
+.ref-layer > p { color: var(--text-2); margin-top: -4px; }
+.ref-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line-2); vertical-align: -2px; margin-right: 8px; }
+.ref-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; align-items: start; }
+.ref-card { border: 1px solid var(--line); border-radius: 12px; background: rgb(var(--tint) / 0.02); scroll-margin-top: 120px; }
+.ref-card[open] { border-color: color-mix(in oklab, var(--cyan) 50%, var(--line)); grid-column: 1 / -1; }
+.ref-card > summary { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 12px 14px; cursor: pointer; list-style: none; }
+.ref-card > summary::-webkit-details-marker { display: none; }
+.ref-card > summary .ref-sym { grid-row: span 2; width: 66px; display: grid; place-items: center; background: #FFFFFF; border-radius: 8px; padding: 6px; }
+.ref-card > summary .ref-sym svg { width: 54px; height: auto; }
+.ref-card > summary strong { font-size: 15px; }
+.ref-card > summary span.ref-def { font-size: 13.5px; color: var(--text-2); }
+.ref-body { padding: 4px 16px 16px; display: grid; gap: 12px; grid-template-columns: 1fr; }
+.ref-body h3 { margin: 0 0 4px; font-size: 13px; font-family: var(--mono); color: var(--cyan); font-weight: 600; }
+.ref-body p, .ref-body ul { margin: 0; font-size: 14px; }
+.ref-body ul { padding-left: 1.2em; }
+.ref-forms { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.ref-forms figure { margin: 0; display: grid; gap: 4px; justify-items: center; font-size: 12px; color: var(--muted); }
+.ref-forms .ref-paper { background: #FFFFFF; border-radius: 8px; padding: 10px 12px; display: grid; place-items: center; min-height: 64px; }
+@media (min-width: 900px) { .ref-body { grid-template-columns: 1fr 1fr; } .ref-body .full { grid-column: 1 / -1; } }
+.ref-rels { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ref-rels li { display: grid; grid-template-columns: 110px 160px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 120px; }
+.ref-rels .ref-paper { background: #FFFFFF; border-radius: 6px; padding: 4px 8px; display: grid; place-items: center; }
+.ref-rels .ref-paper svg { width: 92px; height: auto; }
+.ref-rels .muted { font-size: 13px; }
+@media (max-width: 700px) { .ref-rels li { grid-template-columns: 100px 1fr; } .ref-rels li > :last-child { grid-column: 1 / -1; } }
+.ref-dot { fill: #0E7490; }
+@media (prefers-reduced-motion: reduce) { .ref-dot { display: none; } }
+.ref-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ref-points li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.ref-points li strong { display: block; margin-bottom: 4px; }
+.ref-figure { background: #FFFFFF; border-radius: 12px; padding: 14px; margin: 0 0 12px; max-width: 560px; }
+.ref-figure svg { width: 100%; height: auto; display: block; }
+.ref-figure a { cursor: pointer; }
+.ref-figure a:hover circle, .ref-figure a:focus circle { fill: #BFE4EE; }
+.ref-hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.ref-hub a { display: grid; gap: 8px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; color: inherit; background: rgb(var(--tint) / 0.02); }
+.ref-hub a:hover { border-color: var(--cyan); }
+.ref-hub h2 { margin: 0; font-size: 20px; }
+.ref-hub p { margin: 0; color: var(--text-2); font-size: 14.5px; }
+.ref-hub .ref-paper { background: #FFFFFF; border-radius: 10px; padding: 10px; display: grid; place-items: center; min-height: 110px; }
+.ref-hub .ref-paper svg { max-width: 100%; max-height: 120px; }
+.ref-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ref-table th, .ref-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ref-table th { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 600; }
+.ref-next { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; }
+.ref-notice { font-size: 13px; color: var(--muted); }
+[data-ref-card][hidden], [data-ref-section][hidden] { display: none; }
+.ref-scroll { overflow-x: auto; }

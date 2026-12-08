@@ -16,6 +16,7 @@ import { stepDuration } from '@/walkthroughs/state'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import EmbedButton from '@/walkthroughs/EmbedButton'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
+import { kindHelp } from '@/reference/kinds'
 import WalkthroughPlayer from '@/walkthroughs/Player'
 import { legend } from '@/walkthroughs/render'
 import { getScene } from '@/walkthroughs/scenes'
@@ -75,7 +76,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
   const more = objs<Walkthrough>(w.relatedWalkthroughs)
   const url = absoluteUrl(`/walkthroughs/${w.slug}`)
   const keys = legend(scene)
-  const notation = { archimate: 'ArchiMate 3.2', c4: 'C4', network: 'Network', sequence: 'Sequence diagram' }[scene.notation]
+  const notation = { archimate: 'ArchiMate 3.2', c4: 'C4', network: 'Network', sequence: 'Sequence diagram', togaf: 'TOGAF ADM' }[scene.notation]
 
   const c = getContent(w.slug)
   const modified = contentDate(w)
@@ -120,9 +121,15 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
 
       <ul className="wt-legend" aria-label="Notation used">
         <li><b>Key</b></li>
-        {keys.map((k) => (
-          <li key={k.key} className={k.kind === 'relationship' ? 'rel' : ''}><span dangerouslySetInnerHTML={{ __html: k.svg }} />{k.label}</li>
-        ))}
+        {keys.map((k) => {
+          const href = kindHelp(k.key)?.href
+          return (
+            <li key={k.key} className={k.kind === 'relationship' ? 'rel' : ''}>
+              <span dangerouslySetInnerHTML={{ __html: k.svg }} />
+              {href ? <Link href={href} title={`What is ${k.label}?`}>{k.label}</Link> : k.label}
+            </li>
+          )
+        })}
       </ul>
 
       <div className="with-aside" style={{ marginTop: 32 }}>

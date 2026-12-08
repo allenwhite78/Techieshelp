@@ -1,6 +1,7 @@
 import { getApps, getArticles, getCheatSheets, getIntegrations, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
 import { getSheet } from '@/cheatsheets'
 import { getPublicTemplates } from '@/templates/public'
+import { FRAMEWORKS } from '@/reference/pages'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
@@ -27,6 +28,10 @@ export async function GET() {
     ...(sheetDocs.length
       ? ['## Cheat sheets', ...sheetDocs.map((c) => getSheet(c.slug)).filter((x) => x !== null).map((x) => `- [${x.title}](${absoluteUrl(`/cheat-sheets/${x.slug}.md`)}): ${x.summary}`), '']
       : []),
+    '## Reference',
+    `- [Architecture frameworks explained](${absoluteUrl('/reference')}): ArchiMate, C4 and TOGAF in plain English`,
+    ...FRAMEWORKS.map((f) => `- [${f.title}](${absoluteUrl(`/reference/${f.id}.md`)}): ${f.tagline}`),
+    '',
     ...(templates.length ? ['## Templates', ...templates.map(({ entry, inShort }) => `- [${entry.title} template](${absoluteUrl(`/templates/${entry.slug}.md`)}): ${inShort.split('. ')[0]}.`), ''] : []),
     ...(patches.length
       ? [

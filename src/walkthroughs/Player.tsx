@@ -5,6 +5,7 @@ import { track } from '@/lib/track'
 import { applyOps, baseTree, frameOps, frameSvg, THEMES, toSvg, type Theme } from './render'
 import { finalFrame, focusView, frameAt, stateAfter, stepDuration, type Persist } from './state'
 import type { Scene } from './types'
+import { kindHelp, type KindHelp } from '../reference/kinds'
 
 type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean }
 const SPEEDS = [0.5, 1, 1.5, 2]
@@ -35,6 +36,25 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
   const stepRef = useRef(step)
   useEffect(() => { stepRef.current = step }, [step])
   const setStep = useCallback((n: number) => setUrl({ step: n + 1 }), [setUrl])
+  // Hover, tap or focus a shape: what it is and where to learn more (handoff part 2 §4.5).
+  const [tip, setTip] = useState<{ help: KindHelp; label: string; x: number; y: number; below: boolean } | null>(null)
+  const tipTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const showTip = useCallback((el: Element | null) => {
+    if (tipTimer.current) clearTimeout(tipTimer.current)
+    const node = el?.closest('[data-kind]')
+    const stage = host.current?.parentElement
+    if (!node || !stage || node.getAttribute('opacity') === '0') return
+    const help = kindHelp(node.getAttribute('data-kind') ?? '')
+    if (!help) return
+    const r = node.getBoundingClientRect()
+    const sr = stage.getBoundingClientRect()
+    const below = r.top - sr.top < 120
+    setTip({ help, label: node.getAttribute('data-label') ?? '', x: Math.min(Math.max(r.left - sr.left + r.width / 2, 140), sr.width - 140), y: below ? r.bottom - sr.top + 8 : r.top - sr.top - 8, below })
+  }, [])
+  const hideTip = useCallback(() => {
+    if (tipTimer.current) clearTimeout(tipTimer.current)
+    tipTimer.current = setTimeout(() => setTip(null), 250)
+  }, [])
 
   const prevState = useCallback((n: number) => {
     if (prev.current?.n !== n) prev.current = { n, s: stateAfter(scene, n - 1) }
@@ -48,6 +68,8 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
     // On narrow screens, follow the action so labels stay readable.
     if (follow.current && root.clientWidth < 720) f.view = focusView(scene, n, ms, scene.canvas.w * 0.55, reduced)
     applyOps(root, frameOps(scene, f, theme.current, uid))
+    // Only visible shapes take keyboard focus.
+    root.querySelectorAll('[data-kind]').forEach((n) => n.setAttribute('tabindex', n.getAttribute('opacity') === '0' ? '-1' : '0'))
   }, [scene, reduced, prevState, uid])
 
   const build = useCallback(() => {
@@ -55,6 +77,12 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
     if (!root) return
     theme.current = themeNow()
     root.innerHTML = toSvg(baseTree(scene, theme.current, uid))
+    root.querySelectorAll('[data-kind]').forEach((n) => {
+      const help = kindHelp(n.getAttribute('data-kind') ?? '')
+      n.setAttribute('role', 'img')
+      n.setAttribute('aria-label', help ? `${n.getAttribute('data-label')}: ${help.name}` : (n.getAttribute('data-label') ?? ''))
+      n.setAttribute('tabindex', '0')
+    })
     setLive(true)
   }, [scene, uid])
 
@@ -170,7 +198,30 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
   return (
     <div className={`wt-player${embed ? ' wt-embed' : ''}`} onKeyDown={onKey} role="region" aria-label={`${scene.title}: animated walkthrough`} tabIndex={-1}>
       <div className="wt-stage" style={{ aspectRatio: `${scene.canvas.w} / ${scene.canvas.h}` }}>
-        <div ref={host} className="wt-svg" aria-hidden={false} />
+        <div
+          ref={host}
+          className="wt-svg"
+          aria-hidden={false}
+          onPointerOver={(e) => showTip(e.target as Element)}
+          onPointerOut={hideTip}
+          onFocus={(e) => showTip(e.target as Element)}
+          onBlur={hideTip}
+        />
+        {tip && (
+          <div
+            className={`wt-tip${tip.below ? ' below' : ''}`}
+            role="tooltip"
+            style={{ left: tip.x, top: tip.y }}
+            onPointerEnter={() => tipTimer.current && clearTimeout(tipTimer.current)}
+            onPointerLeave={hideTip}
+          >
+            <span className="wt-tip-type">{tip.help.type}</span>
+            <strong>{tip.help.name}{tip.label && tip.help.type !== 'TOGAF ADM' && tip.label !== tip.help.name ? <span className="muted">: {tip.label}</span> : null}</strong>
+            <span>{tip.help.meaning}</span>
+            {tip.help.href && !embed && <a href={tip.help.href}>Learn more →</a>}
+            {tip.help.href && embed && <a href={tip.help.href} target="_blank" rel="noopener">Learn more →</a>}
+          </div>
+        )}
         {!live && (
           <>
             <div className="wt-svg wt-ssr-dark" dangerouslySetInnerHTML={{ __html: ssr.dark }} />

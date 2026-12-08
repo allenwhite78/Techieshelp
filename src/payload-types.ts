@@ -833,6 +833,9 @@ export interface Walkthrough {
     | 'blue-green-vs-canary'
     | 'backup-3-2-1-restore'
     | 'dr-failover-failback'
+    | 'archimate-in-5-minutes'
+    | 'c4-in-5-minutes'
+    | 'togaf-in-5-minutes'
     | 'request-through-all-layers'
     | 'capability-to-application-map'
     | 'value-stream'
@@ -865,7 +868,7 @@ export interface Walkthrough {
     | 'ai'
     | 'itsm-sre'
     | 'developer';
-  notation?: ('archimate' | 'c4' | 'network' | 'sequence') | null;
+  notation?: ('archimate' | 'c4' | 'network' | 'sequence' | 'togaf') | null;
   order?: number | null;
   /**
    * When the content last really changed. Shown as “Updated” and used in the sitemap.

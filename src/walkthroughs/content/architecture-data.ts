@@ -1,6 +1,60 @@
 import type { WalkthroughContent } from './types'
 
 export const ARCHITECTURE_DATA: Record<string, WalkthroughContent> = {
+  'archimate-in-5-minutes': {
+    topic: 'ArchiMate in 5 minutes',
+    description: 'Learn ArchiMate by building one small model: a customer, a business service and process, the application behind it, the server it runs on, and a goal.',
+    inShort: 'ArchiMate models an organisation in layers: business at the top, applications in the middle and technology at the bottom, with motivation elements explaining why. Elements in each layer serve or realize the ones above, so a diagram reads bottom-up from servers to the services customers use.',
+    keyPoints: [
+      'Active structure (who or what) has square corners; behaviour (the work) has rounded corners; motivation has cut corners.',
+      'Serving is a solid line with an open arrowhead; realization is dashed with a hollow triangle.',
+      'Services describe what is offered; processes and components are what realize them.',
+      'A goal says why the architecture exists, and links to the elements that support it.',
+    ],
+    faqs: [
+      { question: 'What are the main layers in ArchiMate?', answer: 'Business, application and technology are the core layers, with strategy above them, physical alongside technology, and motivation and implementation layers that cut across all of them.' },
+      { question: 'What is the difference between a business service and a business process?', answer: 'A service is what the outside world gets, described by its result; a process is the sequence of steps inside the organisation that realizes it.' },
+      { question: 'Which way does the serving arrow point?', answer: 'From the provider to the user: from the service to the actor or process it serves.' },
+    ],
+    teaches: ['ArchiMate layers', 'Core ArchiMate elements', 'Serving and realization relationships'],
+    level: 'Beginner',
+  },
+  'c4-in-5-minutes': {
+    topic: 'The C4 model in 5 minutes',
+    description: 'Learn the C4 model by zooming into one online shop: the System Context, the containers inside it and the components in its API, plus when to draw code diagrams.',
+    inShort: 'The C4 model describes a software system at four zoom levels: System Context, Container, Component and Code. A container is anything separately deployable or runnable, such as a web app, API or database, and every arrow says what happens and, from the container level down, how.',
+    keyPoints: [
+      'System Context shows the system as one box with its users and the systems it depends on.',
+      'Containers are deployable or runnable units, not Docker containers.',
+      'Components are groups of related code inside one container.',
+      'Most teams only need Context and Container diagrams; generate code diagrams if you need them.',
+    ],
+    faqs: [
+      { question: 'What are the four levels of the C4 model?', answer: 'System Context, Container, Component and Code, each a zoom into the one before.' },
+      { question: 'Is a C4 container the same as a Docker container?', answer: 'No. A C4 container is any separately deployable or runnable unit, such as a web app, API, mobile app or database, whether or not it runs in Docker.' },
+      { question: 'Do I need to draw all four C4 levels?', answer: 'No. Most teams draw System Context and Container diagrams, add Component diagrams for complex containers and skip hand-drawn Code diagrams.' },
+    ],
+    teaches: ['C4 zoom levels', 'Containers and components', 'C4 notation rules'],
+    level: 'Beginner',
+  },
+  'togaf-in-5-minutes': {
+    topic: 'The TOGAF ADM in 5 minutes',
+    description: 'Walk round the TOGAF Architecture Development Method phase by phase, with each phase’s purpose and key output, and see why teams tailor the cycle.',
+    inShort: 'The TOGAF Architecture Development Method (ADM) is a cycle for architecture work: a Preliminary phase sets up the practice, then phases A to H run from vision through business, information systems and technology architecture to planning, governance and change, with Requirements Management at the centre.',
+    keyPoints: [
+      'Phases A to D describe baseline and target architecture and the gaps between them.',
+      'Phases E and F turn the gaps into work packages and a roadmap.',
+      'Phase G governs delivery; Phase H decides when change needs a new cycle.',
+      'Teams are expected to tailor the ADM rather than run every phase in full.',
+    ],
+    faqs: [
+      { question: 'How many phases does the TOGAF ADM have?', answer: 'Eight lettered phases, A to H, plus a Preliminary phase and Requirements Management, which runs alongside all of them.' },
+      { question: 'What comes out of Phase A?', answer: 'Phase A produces a Statement of Architecture Work and an Architecture Vision, agreeing the scope and getting approval to proceed.' },
+      { question: 'Do I have to run every phase?', answer: 'No. TOGAF expects you to tailor the ADM, combining phases and running them at the depth each decision needs.' },
+    ],
+    teaches: ['TOGAF ADM phases', 'Key ADM outputs', 'Tailoring the ADM'],
+    level: 'Beginner',
+  },
   'request-through-all-layers': {
     topic: 'ArchiMate layers',
     description: 'See one online order traced through ArchiMate’s business, application and technology layers, then read back up the model to see what an outage would affect.',
