@@ -1,3 +1,4 @@
+import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '../access'
 import { seoTab } from '../lib/seoTab'
@@ -22,7 +23,7 @@ export const Walkthroughs: CollectionConfig = {
   },
   access: { read: () => true, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: 'order',
-  hooks: { beforeChange: [stampContentDate] },
+  hooks: { beforeChange: [stampContentDate], afterChange: [refreshContent], afterDelete: [refreshContentOnDelete] },
   fields: [
     { name: 'title', type: 'text', required: true },
     {

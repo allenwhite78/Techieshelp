@@ -1,3 +1,4 @@
+import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '../access'
 import { slugField } from '../lib/slug'
@@ -15,6 +16,7 @@ export const Tags: CollectionConfig = {
     defaultColumns: ['name', 'slug', 'updatedAt'],
     description: 'Specific subjects (e.g. "Exchange", "Terraform", "Subnetting"). Use categories for broad areas.',
   },
+  hooks: { afterChange: [refreshContent], afterDelete: [refreshContentOnDelete] },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: 'name',
   fields: [

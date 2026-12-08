@@ -16,6 +16,8 @@ services:
     env_file: .env
     environment:
       NODE_ENV: production
+      # Heap cap. Keep it about half of mem_limit: Next.js needs ~150 MB outside the heap. Load-tested Dec 2026:
+      # 40 parallel /apps loads plus 191 tool pages peak at ~340 MB RSS. Don't raise the heap without raising mem_limit.
       NODE_OPTIONS: --max-old-space-size=192
       DATABASE_URL: postgres://techieshelp:${POSTGRES_PASSWORD}@techieshelp-db:5432/techieshelp
     depends_on:

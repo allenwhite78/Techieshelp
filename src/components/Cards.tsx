@@ -28,12 +28,12 @@ export function AppCard({ app, big }: { app: App; big?: boolean }) {
         </div>
       </div>
       <h3>
-        <Link href={`/apps/${app.slug}`} className="card-link">{app.name}</Link>
+        <Link prefetch={false} href={`/apps/${app.slug}`} className="card-link">{app.name}</Link>
       </h3>
       <p>{app.tagline}</p>
       <div className="meta">
-        {cat && <Link href={`/topics/${cat.slug}`} className="chip topic" data-accent={cat.accent ?? 'cyan'}>{cat.name}</Link>}
-        {tags.slice(0, 2).map((t) => <Link key={t.id} href={`/tags/${t.slug}`} className="chip tag">#{t.slug}</Link>)}
+        {cat && <Link prefetch={false} href={`/topics/${cat.slug}`} className="chip topic" data-accent={cat.accent ?? 'cyan'}>{cat.name}</Link>}
+        {tags.slice(0, 2).map((t) => <Link prefetch={false} key={t.id} href={`/tags/${t.slug}`} className="chip tag">#{t.slug}</Link>)}
       </div>
     </article>
   )
@@ -54,10 +54,10 @@ export function ArticleCard({ article }: { article: Article }) {
       </div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         {article.sponsorship?.isSponsored && <span className="chip sponsored">{article.sponsorship.label || 'Sponsored'}</span>}
-        {cats.slice(0, 2).map((c) => <Link className="chip topic" data-accent={c.accent ?? 'cyan'} key={c.id} href={`/topics/${c.slug}`}>{c.name}</Link>)}
+        {cats.slice(0, 2).map((c) => <Link prefetch={false} className="chip topic" data-accent={c.accent ?? 'cyan'} key={c.id} href={`/topics/${c.slug}`}>{c.name}</Link>)}
       </div>
       <h3>
-        <Link href={`/articles/${article.slug}`} className="card-link">{article.title}</Link>
+        <Link prefetch={false} href={`/articles/${article.slug}`} className="card-link">{article.title}</Link>
       </h3>
       <p>{article.excerpt}</p>
       <div className="meta">
