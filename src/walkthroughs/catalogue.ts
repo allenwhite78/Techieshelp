@@ -473,11 +473,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('cap-theorem-partition', 'The CAP theorem during a network partition', 'data-integration', 'archimate', 'beta'),
     intro: 'The CAP theorem is easiest to understand at the moment it applies. This walkthrough replicates a booking system across London and Dublin, cuts the link between them, and plays out both choices, consistency or availability, before adding the everyday trade-off described by PACELC.',
   },
-  W('transformer-attention', 'Transformer attention, visualised', 'ai', 'archimate'),
-  W('prompting-rag-fine-tuning', 'Prompting vs RAG vs fine-tuning', 'ai', 'decision'),
-  W('tokenisation-context-window', 'Tokenisation and the context window', 'ai', 'archimate'),
-  W('rag-chunking-strategies', 'Chunking strategies for RAG', 'ai', 'archimate'),
-  W('hybrid-search-reranking', 'Hybrid search and reranking', 'ai', 'archimate'),
+  {
+    ...W('transformer-attention', 'Transformer attention, visualised', 'ai', 'archimate', 'beta'),
+    intro: 'Attention is the mechanism at the heart of every large language model. This walkthrough follows one sentence, “The river flooded the bank”, through self-attention: queries, keys and values, softmax weights, the context-aware result, causal masking, many heads and layers, and the cost of long contexts.',
+  },
+  {
+    ...W('prompting-rag-fine-tuning', 'Prompting vs RAG vs fine-tuning', 'ai', 'decision', 'beta'),
+    intro: 'When a language model’s answers aren’t good enough, which fix should you reach for? This decision walkthrough runs four scenarios through a short tree: better prompts, retrieval-augmented generation, fine-tuning, and a case where none of them is the answer.',
+  },
+  {
+    ...W('tokenisation-context-window', 'Tokenisation and the context window', 'ai', 'archimate', 'beta'),
+    intro: 'Language models read tokens, not words, and every request has a fixed token budget. This walkthrough splits a sentence into tokens, explains why counts vary, then fills a context window with a system prompt, history, documents, a question and room for the answer.',
+  },
+  {
+    ...W('rag-chunking-strategies', 'Chunking strategies for RAG', 'ai', 'archimate', 'beta'),
+    intro: 'A RAG system can only retrieve what its chunks contain. This walkthrough splits the same policy document several ways, fixed-size, overlapping, structure-aware and semantic, and shows how each affects whether a real question gets a complete answer.',
+  },
+  {
+    ...W('hybrid-search-reranking', 'Hybrid search and reranking', 'ai', 'archimate', 'beta'),
+    intro: 'Keyword search and vector search each miss things the other finds. This walkthrough runs a question containing an error code through both, merges the rankings with reciprocal rank fusion, reranks the shortlist and sends only the best chunks to the model.',
+  },
   W('hnsw-vector-index', 'Vector index (HNSW) search', 'ai', 'archimate'),
   W('graphrag', 'GraphRAG', 'ai', 'archimate'),
   W('model-context-protocol', 'Model Context Protocol (MCP)', 'ai', 'archimate'),
