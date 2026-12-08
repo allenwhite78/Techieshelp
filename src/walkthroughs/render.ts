@@ -8,7 +8,7 @@ import { element, esc, icon, markerDefs, REL_STYLE, wrap } from '../apps/Archi.s
 import { textW } from '../apps/Archi.layout'
 import { boxOf, length, pathD, pointAt, r1, route, type Box, type Pt } from './geometry'
 import type { Frame } from './state'
-import type { Accent, Edge, Node, Scene } from './types'
+import type { Accent, Edge, Node, Scene, VendorIcon } from './types'
 import { admPhase } from '../reference/togaf'
 
 export type Theme = {
@@ -102,10 +102,79 @@ export function netIcon(kind: string, x: number, y: number, ink: string, fill: s
   return ''
 }
 
+// ---------- Official AWS and Azure icons ----------
+// Drawn exactly as supplied: never recoloured, cropped, rotated or stretched (the viewBox keeps the aspect ratio).
+// The full product name always sits under the icon. Highlights are the usual ring around the box, never a recolour.
+
+/** One icon as a nested SVG. Ids inside are re-prefixed per use, so two copies on one page never share a gradient. */
+export function vendorIconSvg(ic: VendorIcon, th: Theme, x: number, y: number, size: number, prefix: string): string {
+  const v = th.name === 'dark' && ic.dark ? ic.dark : ic.light
+  const body = v.body.replace(/id="|url\(#|href="#/g, (m) => m + prefix)
+  return `<svg x="${r1(x)}" y="${r1(y)}" width="${r1(size)}" height="${r1(size)}" viewBox="${v.viewBox}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">${body}</svg>`
+}
+
+function vendorNode(n: Node, b: Box, th: Theme, ic: VendorIcon | undefined, prefix: string): El {
+  const hit: El = { t: 'rect', a: { x: r1(b.x), y: r1(b.y), width: r1(b.w), height: r1(b.h), rx: 10, fill: th.paper, 'fill-opacity': 0 } }
+  if (!ic) {
+    // No official icon (Entra ID, for one, isn't in the Azure set): a plain labelled box.
+    const lines = wrap(n.label, b.w - 16, 12, 2, true)
+    return g({}, [
+      { t: 'rect', a: { x: r1(b.x), y: r1(b.y), width: r1(b.w), height: r1(b.h), rx: 10, fill: th.panel, stroke: th.line, 'stroke-width': 1.2 } },
+      textLines(lines, b.x + b.w / 2, b.y + b.h / 2 + (lines.length > 1 ? -3 : 4) - (n.sublabel ? 6 : 0), 12, th.text, { weight: 600 }),
+      ...(n.sublabel ? [textLines([n.sublabel], b.x + b.w / 2, b.y + b.h - 10, 10, th.muted)] : []),
+    ])
+  }
+  // Icon, then the node's own name, then the full product name (both vendors ask for it near the icon) and any detail.
+  const label = wrap(n.label, b.w - 4, 11.5, 2, true)
+  const extra = [...(n.label.toLowerCase().includes(ic.name.toLowerCase()) ? [] : [ic.name]), ...(n.sublabel ? [n.sublabel] : [])]
+  const size = Math.max(24, Math.min(48, b.w - 8, b.h - 18 - label.length * 14 - extra.length * 13))
+  const ty = b.y + size + 20
+  return g({}, [
+    hit,
+    raw(vendorIconSvg(ic, th, b.x + (b.w - size) / 2, b.y + 4, size, prefix)),
+    textLines(label, b.x + b.w / 2, ty, 11.5, th.text, { weight: 600 }),
+    ...extra.map((t, i) => textLines(wrap(t, b.w + 20, 10, 1, false), b.x + b.w / 2, ty + label.length * 14 + i * 13, 10, th.muted)),
+  ])
+}
+
+/** AWS group boundaries, in AWS's own colours (Architecture Icons guidelines). Azure groups are a grey dashed box. */
+const AWS_GROUP: Record<string, { stroke: string; dash?: string; fill?: boolean }> = {
+  'grp-cloud': { stroke: '#232F3E' },
+  'grp-account': { stroke: '#E7157B' },
+  'grp-region': { stroke: '#00A4A6', dash: '6 4' },
+  az: { stroke: '#147EBA', dash: '6 4' },
+  'grp-vpc': { stroke: '#8C4FFF' },
+  'grp-public-subnet': { stroke: '#7AA116', fill: true },
+  'grp-private-subnet': { stroke: '#00A4A6', fill: true },
+  'grp-data-center': { stroke: '#7D8998' },
+}
+
+function vendorGroup(label: string, b: Box, th: Theme, kind: string, ic: VendorIcon | undefined, prefix: string): El {
+  const [vendor, key] = kind.split(':')
+  const st = vendor === 'aws' ? AWS_GROUP[key] ?? { stroke: th.line } : { stroke: th.name === 'dark' ? '#8A94A6' : '#7A7A7A', dash: '6 4' }
+  // The AWS Cloud boundary is near-black; on the dark theme AWS's own dark variant pairs it with white.
+  const stroke = key === 'grp-cloud' && th.name === 'dark' ? th.ink : st.stroke
+  const iconSize = vendor === 'aws' ? 26 : 20
+  const textX = ic ? b.x + iconSize + (vendor === 'aws' ? 8 : 12) : b.x + 10
+  return g({}, [
+    { t: 'rect', a: { x: r1(b.x), y: r1(b.y), width: r1(b.w), height: r1(b.h), rx: vendor === 'aws' ? 0 : 6, fill: st.fill ? `${stroke}14` : 'none', stroke, 'stroke-width': 1.4, 'stroke-dasharray': st.dash } },
+    ...(ic ? [raw(vendorIconSvg(ic, th, vendor === 'aws' ? b.x : b.x + 6, vendor === 'aws' ? b.y : b.y + 6, iconSize, prefix))] : []),
+    textLines([label], textX, b.y + (vendor === 'aws' ? 17.5 : 20), 12, key === 'grp-cloud' || vendor === 'azure' ? th.text : stroke, { anchor: 'start', weight: 600 }),
+    // Azure asks for the product name near each icon; AWS group boundaries are labelled with what they contain.
+    ...(vendor === 'azure' && ic && !label.toLowerCase().includes(ic.name.toLowerCase())
+      ? [(() => {
+          const besideX = textX + textW(label, 12, true) + 10
+          const fits = besideX + textW(ic.name, 10.5) <= b.x + b.w - 8
+          return textLines([ic.name], fits ? besideX : textX, b.y + (fits ? 20 : 34), 10.5, th.muted, { anchor: 'start' })
+        })()] : []),
+  ])
+}
+
 const C4_FILL: Record<string, string> = { person: '#08427B', system: '#1168BD', external: '#8A8A8A', container: '#438DD5', database: '#438DD5', component: '#85BBF0' }
 
-function nodeShape(n: Node, b: Box, th: Theme, canvasH = 2000): El {
+function nodeShape(n: Node, b: Box, th: Theme, canvasH = 2000, icons: Scene['icons'] = {}, prefix = 'ic-'): El {
   const [ns, kind] = n.kind.split(':')
+  if (ns === 'aws' || ns === 'azure') return vendorNode(n, b, th, icons[n.kind], prefix)
   if (ns === 'archimate') {
     if (kind === 'grouping') return groupShape(n.label, b, th)
     const svg = element(kind, b, n.label, 'standard', { titleTop: n.container, size: 12 })
@@ -166,7 +235,8 @@ function nodeShape(n: Node, b: Box, th: Theme, canvasH = 2000): El {
   ])
 }
 
-function groupShape(label: string, b: Box, th: Theme, kind = 'archimate:grouping'): El {
+function groupShape(label: string, b: Box, th: Theme, kind = 'archimate:grouping', icons: Scene['icons'] = {}, prefix = 'ic-'): El {
+  if (kind.startsWith('aws:') || kind.startsWith('azure:')) return vendorGroup(label, b, th, kind, icons[kind], prefix)
   if (kind === 'archimate:grouping') {
     const tab = Math.min(b.w, Math.max(120, textW(label, 12, true) + 24))
     return g({}, [
@@ -246,12 +316,12 @@ export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
   const hlL: El[] = []
   const overlay: El[] = []
 
-  for (const gr of scene.groups ?? []) groupsL.push(g({ id: ID.group(uid, gr.id) }, [groupShape(gr.label, gr, th, gr.kind)]))
+  for (const gr of scene.groups ?? []) groupsL.push(g({ id: ID.group(uid, gr.id) }, [groupShape(gr.label, gr, th, gr.kind, scene.icons, `${uid}g-${gr.id}-`)]))
 
   const ordered = [...scene.nodes].sort((a, b) => (a.layer ?? (a.container ? 0 : 1)) - (b.layer ?? (b.container ? 0 : 1)))
   for (const n of ordered) {
     const b = boxOf(n)
-    nodesL.push(g({ id: ID.node(uid, n.id), 'data-kind': n.kind, 'data-label': n.label }, [nodeShape(n, b, th, scene.canvas.h)]))
+    nodesL.push(g({ id: ID.node(uid, n.id), 'data-kind': n.kind, 'data-label': n.label }, [nodeShape(n, b, th, scene.canvas.h, scene.icons, `${uid}n-${n.id}-`)]))
     hlL.push({ t: 'rect', a: { id: ID.hl(uid, n.id), x: r1(b.x - 6), y: r1(b.y - 6), width: r1(b.w + 12), height: r1(b.h + 12), rx: 12, fill: 'none', stroke: th.accents.cyan, 'stroke-width': 3, opacity: 0 } })
   }
 
@@ -406,6 +476,12 @@ export function applyOps(root: ParentNode, ops: Ops) {
   }
 }
 
+/** A legend icon: the light artwork, plus the dark one where the vendor supplies it (the page CSS shows one). */
+function legendIcon(ic: VendorIcon): string {
+  const one = (th: Theme, cls: string) => `<svg class="${cls}" viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">${vendorIconSvg(ic, th, 0, 0, 22, `lg-${cls}-${ic.name.replace(/\W+/g, '')}-`)}</svg>`
+  return ic.dark ? one(THEMES.light, 'wt-ic-light') + one(THEMES.dark, 'wt-ic-dark') : one(THEMES.light, 'wt-ic')
+}
+
 /** The notation key for a scene: each element and relationship type it uses, once. */
 export function legend(scene: Scene): { label: string; kind: 'element' | 'relationship' | 'icon'; key: string; svg: string }[] {
   const out: { label: string; kind: 'element' | 'relationship' | 'icon'; key: string; svg: string }[] = []
@@ -418,6 +494,10 @@ export function legend(scene: Scene): { label: string; kind: 'element' | 'relati
     if (ns === 'archimate' && EL[k]) out.push({ label: EL[k].label, kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true">${icon(k, 3, 0, '#FFFFFF')}</svg>` })
     else if (ns === 'net') out.push({ label: k.replace('-', ' '), kind: 'icon', key: n.kind, svg: `<svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true">${netIcon(k, 0, 0, 'currentColor', 'none')}</svg>` })
     else if (ns === 'c4') out.push({ label: `C4 ${k}`, kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="3" fill="${C4_FILL[k]}"/></svg>` })
+    else if (ns === 'aws' || ns === 'azure') {
+      const ic = scene.icons?.[n.kind]
+      if (ic) out.push({ label: ic.name, kind: 'icon', key: n.kind, svg: legendIcon(ic) })
+    }
     else if (ns === 'flow' && !seen.has('flow')) {
       seen.add('flow')
       out.push({ label: 'Check', kind: 'element', key: 'flow:check', svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect x="1" y="2" width="20" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="1" y="2" width="3" height="12" fill="#0E7490"/></svg>` })
@@ -429,6 +509,8 @@ export function legend(scene: Scene): { label: string; kind: 'element' | 'relati
   }
   for (const gr of scene.groups ?? []) if (!seen.has(gr.kind)) {
     seen.add(gr.kind)
+    const gi = scene.icons?.[gr.kind]
+    if (gi) out.push({ label: gi.name, kind: 'icon', key: gr.kind, svg: legendIcon(gi) })
     if (gr.kind === 'archimate:grouping') out.push({ label: 'Grouping', kind: 'element', key: gr.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><path d="M1 5V15H21V5H10V1H1Z" fill="none" stroke="currentColor" stroke-dasharray="3 2"/></svg>` })
   }
   for (const e of scene.edges) {

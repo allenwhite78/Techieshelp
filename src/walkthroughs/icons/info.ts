@@ -63,6 +63,7 @@ const AWS: Record<string, Info> = {
   'grp-private-subnet': ['A subnet with no direct route from the internet.'],
   'grp-public-subnet': ['A subnet with a route to an internet gateway.'],
   'grp-account': ['An AWS account: a security and billing boundary.'],
+  'grp-data-center': ['Your own data centre or office network, outside AWS.'],
 }
 
 const AZ: Record<string, Info> = {

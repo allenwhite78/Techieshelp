@@ -8,7 +8,7 @@ export type IconSource = { file: string; name: string; dark?: string }
 
 const A = (dir: string, file: string, name: string): IconSource => ({ file: `Architecture-Service-Icons_07312026/${dir}/48/${file}`, name })
 const R = (dir: string, file: string, name: string, dark?: string): IconSource => ({ file: `Resource-Icons_07312026/${dir}/${file}`, name, dark: dark && `Resource-Icons_07312026/${dark}` })
-const G = (file: string, name: string): IconSource => ({ file: `Architecture-Group-Icons_07312026/${file}`, name })
+const G = (file: string, name: string, dark?: string): IconSource => ({ file: `Architecture-Group-Icons_07312026/${file}`, name, dark: dark && `Architecture-Group-Icons_07312026/${dark}` })
 
 export const AWS_ICONS: Record<string, IconSource> = {
   ec2: A('Arch_Compute', 'Arch_Amazon-EC2_48.svg', 'Amazon EC2'),
@@ -61,7 +61,8 @@ export const AWS_ICONS: Record<string, IconSource> = {
   client: R('Res_General-Icons/Res_48_Light', 'Res_Client_48_Light.svg', 'Client', 'Res_General-Icons/Res_48_Dark/Res_Client_48_Dark.svg'),
   internet: R('Res_General-Icons/Res_48_Light', 'Res_Internet_48_Light.svg', 'Internet', 'Res_General-Icons/Res_48_Dark/Res_Internet_48_Dark.svg'),
   server: R('Res_General-Icons/Res_48_Light', 'Res_Server_48_Light.svg', 'Server', 'Res_General-Icons/Res_48_Dark/Res_Server_48_Dark.svg'),
-  'grp-cloud': G('AWS-Cloud_32.svg', 'AWS Cloud'),
+  'grp-cloud': G('AWS-Cloud_32.svg', 'AWS Cloud', 'AWS-Cloud_32_Dark.svg'),
+  'grp-data-center': G('Corporate-data-center_32.svg', 'Corporate data center'),
   'grp-region': G('Region_32.svg', 'Region'),
   'grp-vpc': G('Virtual-private-cloud-VPC_32.svg', 'VPC'),
   'grp-private-subnet': G('Private-subnet_32.svg', 'Private subnet'),
