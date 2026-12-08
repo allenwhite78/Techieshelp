@@ -449,12 +449,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('ipaas-integration-flow', 'An iPaaS integration flow', 'data-integration', 'archimate', 'beta'),
     intro: 'This walkthrough follows one web order through an integration platform as a service: a webhook trigger, field mapping, a CRM lookup through a connector, routing, creating the ERP order, and what happens when the ERP is down: retries, an error handler and replay.',
   },
-  W('gdpr-subject-access-request', 'A GDPR subject access request', 'data-integration', 'archimate'),
-  W('database-replication-failover', 'Database replication and failover', 'data-integration', 'archimate'),
-  W('btree-index-vs-scan', 'B-tree index lookup vs a full table scan', 'data-integration', 'archimate'),
-  W('sharding-consistent-hashing', 'Sharding and consistent hashing', 'data-integration', 'archimate'),
-  W('transaction-isolation-levels', 'Transaction isolation levels and locking', 'data-integration', 'archimate'),
-  W('cap-theorem-partition', 'The CAP theorem during a network partition', 'data-integration', 'archimate'),
+  {
+    ...W('gdpr-subject-access-request', 'A GDPR subject access request', 'data-integration', 'archimate', 'beta'),
+    intro: 'This walkthrough follows a subject access request through an organisation under UK GDPR, based on the ICO’s guidance: recognising a request that arrives by email, checking identity, the one-month time limit and when it pauses or extends, searching systems, redacting other people’s data, and what the reply must contain.',
+  },
+  {
+    ...W('database-replication-failover', 'Database replication and failover', 'data-integration', 'archimate', 'beta'),
+    intro: 'This walkthrough replicates an order database to a synchronous and an asynchronous replica, uses one for reads, then fails the primary and follows the failover step by step: detection, promotion, fencing to prevent split brain, clients reconnecting, and the resulting RPO and RTO.',
+  },
+  {
+    ...W('btree-index-vs-scan', 'B-tree index lookup vs a full table scan', 'data-integration', 'archimate', 'beta'),
+    intro: 'Why does an index make a query thousands of times faster? This walkthrough looks up one customer in a ten-million-row table twice: once by scanning every page, once by descending a B-tree index, then covers range queries, the cost of indexes on writes and why the planner sometimes still scans.',
+  },
+  {
+    ...W('sharding-consistent-hashing', 'Sharding and consistent hashing', 'data-integration', 'archimate', 'beta'),
+    intro: 'This walkthrough spreads keys across database servers with hash mod N, shows how adding one server moves most of them, then redoes it with consistent hashing on a ring, where a new server takes over only its own arc, and finishes with virtual nodes.',
+  },
+  {
+    ...W('transaction-isolation-levels', 'Transaction isolation levels and locking', 'data-integration', 'archimate', 'beta'),
+    intro: 'Two transactions touch the same bank account at once. This walkthrough shows each classic anomaly, dirty read, non-repeatable read, phantom and lost update, which isolation level prevents it, how databases enforce isolation with locks or snapshots, and the common defaults.',
+  },
+  {
+    ...W('cap-theorem-partition', 'The CAP theorem during a network partition', 'data-integration', 'archimate', 'beta'),
+    intro: 'The CAP theorem is easiest to understand at the moment it applies. This walkthrough replicates a booking system across London and Dublin, cuts the link between them, and plays out both choices, consistency or availability, before adding the everyday trade-off described by PACELC.',
+  },
   W('transformer-attention', 'Transformer attention, visualised', 'ai', 'archimate'),
   W('prompting-rag-fine-tuning', 'Prompting vs RAG vs fine-tuning', 'ai', 'decision'),
   W('tokenisation-context-window', 'Tokenisation and the context window', 'ai', 'archimate'),

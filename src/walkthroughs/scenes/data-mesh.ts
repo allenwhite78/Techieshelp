@@ -70,5 +70,5 @@ export const dataMesh: Scene = {
     },
   ],
   transcript: 'Data mesh and its four principles (domain-oriented ownership, data as a product, self-serve data infrastructure as a platform, and federated computational governance) were introduced by Zhamak Dehghani. This walkthrough explains them in our own words; the organisation is fictional.',
-  related: { tools: ['data-pattern-advisor'], walkthroughs: ['data-mesh-vs-fabric', 'ddd-bounded-contexts', 'medallion-lakehouse'] },
+  related: { tools: ['data-product-canvas', 'data-pattern-advisor'], walkthroughs: ['data-mesh-vs-fabric', 'ddd-bounded-contexts', 'medallion-lakehouse'] },
 }

@@ -87,5 +87,5 @@ export const dataQualityChecks: Scene = {
     },
   ],
   transcript: 'Data contracts, schema and freshness checks, row-level validation with quarantine, reconciliation, volume anomaly detection and the common data quality dimensions, explained in our own words. The pipeline and numbers are fictional.',
-  related: { tools: ['data-pattern-advisor'], walkthroughs: ['dbt-model-dag', 'data-lineage', 'medallion-lakehouse'] },
+  related: { tools: ['data-quality-rules', 'data-contract-generator'], walkthroughs: ['dbt-model-dag', 'data-lineage', 'medallion-lakehouse'] },
 }
