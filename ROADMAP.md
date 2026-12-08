@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. All 50 built across identity, networking, email, cloud, ArchiMate, data, AI, ITSM and developer topics, with MP4, GIF and PNG export. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees: 62 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-55 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+62 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -573,8 +573,8 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 19 | **CDN cache hit vs miss** <br>`/walkthroughs/cdn-cache-hit-miss` | Networking | network | 🧪 Beta |
 | 20 | **Mail flow with SPF, DKIM and DMARC checks** <br>`/walkthroughs/mail-flow-spf-dkim-dmarc` | Email | archimate | 🧪 Beta |
 | 21 | **Exchange hybrid mail routing** <br>`/walkthroughs/exchange-hybrid-mail-routing` | Email | archimate | 🧪 Beta |
-| 22 | **Azure hub-and-spoke packet path** <br>`/walkthroughs/azure-hub-spoke-packet-path` | Cloud and infrastructure | network | 🧪 Beta |
-| 23 | **Private endpoint DNS resolution** <br>`/walkthroughs/private-endpoint-dns` | Cloud and infrastructure | network | 🧪 Beta |
+| 22 | **Azure hub-and-spoke packet path** <br>`/walkthroughs/azure-hub-spoke-packet-path` | Cloud and infrastructure | azure | 🧪 Beta |
+| 23 | **Private endpoint DNS resolution** <br>`/walkthroughs/private-endpoint-dns` | Cloud and infrastructure | azure | 🧪 Beta |
 | 24 | **Autoscaling under load** <br>`/walkthroughs/autoscaling-under-load` | Cloud and infrastructure | network | 🧪 Beta |
 | 25 | **Kubernetes: pod scheduling and a Service request** <br>`/walkthroughs/kubernetes-service-request` | Cloud and infrastructure | network | 🧪 Beta |
 | 26 | **Container build → registry → deploy** <br>`/walkthroughs/container-build-deploy` | Cloud and infrastructure | c4 | 🧪 Beta |
@@ -607,11 +607,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 53 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | 🧪 Beta |
 | 54 | **X1. Resource hierarchy: AWS, Azure, Google Cloud and OCI compared** <br>`/walkthroughs/cloud-resource-hierarchy` | Cloud and infrastructure | archimate | 🧪 Beta |
 | 55 | **AWS IAM policy evaluation logic** <br>`/walkthroughs/aws-iam-policy-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
-| 56 | **X2. A packet from the internet to a private VM, four clouds compared** <br>`/walkthroughs/cloud-internet-to-private-vm` | Cloud and infrastructure | archimate | 📋 Planned |
-| 57 | **X3. Policy evaluation at a glance, four clouds compared** <br>`/walkthroughs/cloud-policy-evaluation-overview` | Cloud and infrastructure | archimate | 📋 Planned |
-| 58 | **X4. Landing zones, four clouds compared** <br>`/walkthroughs/cloud-landing-zones-compared` | Cloud and infrastructure | archimate | 📋 Planned |
-| 59 | **X5. Private connectivity to on-premises, four clouds compared** <br>`/walkthroughs/cloud-private-connectivity` | Cloud and infrastructure | archimate | 📋 Planned |
-| 60 | **X6. A serverless request, four clouds compared** <br>`/walkthroughs/cloud-serverless-request` | Cloud and infrastructure | archimate | 📋 Planned |
+| 56 | **X2. A packet from the internet to a private VM, four clouds compared** <br>`/walkthroughs/cloud-internet-to-private-vm` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 57 | **X3. Policy evaluation at a glance, four clouds compared** <br>`/walkthroughs/cloud-policy-evaluation-overview` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 58 | **X4. Landing zones, four clouds compared** <br>`/walkthroughs/cloud-landing-zones-compared` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 59 | **X5. Private connectivity to on-premises, four clouds compared** <br>`/walkthroughs/cloud-private-connectivity` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 60 | **X6. A serverless request, four clouds compared** <br>`/walkthroughs/cloud-serverless-request` | Cloud and infrastructure | archimate | 🧪 Beta |
 | 61 | **The TOGAF ADM cycle** <br>`/walkthroughs/togaf-adm-cycle` | Architecture | archimate | 📋 Planned |
 | 62 | **ADM Phase A: request to Statement of Architecture Work** <br>`/walkthroughs/togaf-phase-a` | Architecture | archimate | 📋 Planned |
 | 63 | **Gap analysis: baseline vs target** <br>`/walkthroughs/gap-analysis` | Architecture | archimate | 📋 Planned |
@@ -645,7 +645,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 91 | **EventBridge fan-out and Step Functions** <br>`/walkthroughs/aws-eventbridge-step-functions` | Cloud and infrastructure | aws | 📋 Planned |
 | 92 | **Cross-account access with STS role assumption** <br>`/walkthroughs/aws-cross-account-sts` | Cloud and infrastructure | aws | 📋 Planned |
 | 93 | **Azure management groups, subscriptions and resource groups** <br>`/walkthroughs/azure-management-hierarchy` | Cloud and infrastructure | azure | 📋 Planned |
-| 94 | **Azure RBAC evaluation, including deny assignments** <br>`/walkthroughs/azure-rbac-evaluation` | Cloud and infrastructure | decision | 📋 Planned |
+| 94 | **Azure RBAC evaluation, including deny assignments** <br>`/walkthroughs/azure-rbac-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
 | 95 | **Azure Policy effects** <br>`/walkthroughs/azure-policy-effects` | Cloud and infrastructure | decision | 📋 Planned |
 | 96 | **Azure landing zone build-out** <br>`/walkthroughs/azure-landing-zone` | Cloud and infrastructure | azure | 📋 Planned |
 | 97 | **Front Door, Application Gateway WAF and App Service** <br>`/walkthroughs/azure-front-door-app-gateway` | Cloud and infrastructure | azure | 📋 Planned |
@@ -662,7 +662,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 108 | **Identity-Aware Proxy and BeyondCorp** <br>`/walkthroughs/gcp-identity-aware-proxy` | Cloud and infrastructure | archimate | 📋 Planned |
 | 109 | **BigQuery query execution** <br>`/walkthroughs/gcp-bigquery-query-execution` | Data and integration | archimate | 📋 Planned |
 | 110 | **OCI tenancy and compartments** <br>`/walkthroughs/oci-tenancy-compartments` | Cloud and infrastructure | archimate | 📋 Planned |
-| 111 | **OCI IAM policy evaluation** <br>`/walkthroughs/oci-iam-policy-evaluation` | Cloud and infrastructure | decision | 📋 Planned |
+| 111 | **OCI IAM policy evaluation** <br>`/walkthroughs/oci-iam-policy-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
 | 112 | **OCI VCN packet path** <br>`/walkthroughs/oci-vcn-packet-path` | Cloud and infrastructure | archimate | 📋 Planned |
 | 113 | **OCI dynamic groups and instance principals** <br>`/walkthroughs/oci-dynamic-groups-instance-principals` | Cloud and infrastructure | archimate | 📋 Planned |
 | 114 | **OCI FastConnect and DRG hub** <br>`/walkthroughs/oci-fastconnect-drg` | Cloud and infrastructure | archimate | 📋 Planned |

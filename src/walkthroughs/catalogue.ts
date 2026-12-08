@@ -231,12 +231,27 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('aws-iam-policy-evaluation', 'AWS IAM policy evaluation logic', 'cloud-infrastructure', 'decision', 'beta'),
     intro: 'AWS decides every request by checking policies in a fixed order: explicit denies first, then resource control policies, service control policies, resource-based policies, identity-based policies, permissions boundaries and session policies. This decision walkthrough lights up the path through that logic for four preset scenarios, with the policy line that decides each step highlighted beside the tree.',
   },
+  {
+    ...W('cloud-internet-to-private-vm', 'X2. A packet from the internet to a private VM, four clouds compared', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Good practice keeps web servers off the public internet, so how does a request reach them? This comparison follows one HTTPS request to a VM with no public IP address in AWS, Azure, Google Cloud and OCI: the way into the network, the load balancer, the firewall rules that must allow it, the reply, and outbound access through NAT.',
+  },
+  {
+    ...W('cloud-policy-evaluation-overview', 'X3. Policy evaluation at a glance, four clouds compared', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Every cloud decides each request by checking policies in a documented order. This comparison lines up AWS, Azure, Google Cloud and OCI side by side: where an explicit deny is checked, which guardrails cap access without granting it, where the actual permission comes from, how conditions narrow it, and why the default is always deny.',
+  },
+  {
+    ...W('cloud-landing-zones-compared', 'X4. Landing zones, four clouds compared', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'A landing zone is the foundation a cloud estate is built on. This comparison builds AWS Control Tower, the Azure landing zone, Google Cloud’s enterprise foundations and the OCI Core Landing Zone side by side: platform and workload areas, central logging and security, shared networking, guardrails, and how new workloads arrive already governed.',
+  },
+  {
+    ...W('cloud-private-connectivity', 'X5. Private connectivity to on-premises, four clouds compared', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Direct Connect, ExpressRoute, Cloud Interconnect and FastConnect all link a data centre to the cloud without the internet. This comparison follows each one from the physical connection at a colocation facility, through the BGP session and the cloud gateway, to redundancy, VPN backup and the often-missed point that private isn’t encrypted.',
+  },
+  {
+    ...W('cloud-serverless-request', 'X6. A serverless request, four clouds compared', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'What actually happens when an HTTP request reaches a serverless function? This comparison follows one request through AWS Lambda, Azure Functions, Cloud Run functions and OCI Functions: the front door, the cold start, the function’s own identity, the reply, warm instances, scaling out and how to avoid cold starts.',
+  },
   // Content expansion part 2 (§3): planned, flipped to beta as each one ships.
-  W('cloud-internet-to-private-vm', 'X2. A packet from the internet to a private VM, four clouds compared', 'cloud-infrastructure', 'archimate'),
-  W('cloud-policy-evaluation-overview', 'X3. Policy evaluation at a glance, four clouds compared', 'cloud-infrastructure', 'archimate'),
-  W('cloud-landing-zones-compared', 'X4. Landing zones, four clouds compared', 'cloud-infrastructure', 'archimate'),
-  W('cloud-private-connectivity', 'X5. Private connectivity to on-premises, four clouds compared', 'cloud-infrastructure', 'archimate'),
-  W('cloud-serverless-request', 'X6. A serverless request, four clouds compared', 'cloud-infrastructure', 'archimate'),
   W('togaf-adm-cycle', 'The TOGAF ADM cycle', 'archimate', 'archimate'),
   W('togaf-phase-a', 'ADM Phase A: request to Statement of Architecture Work', 'archimate', 'archimate'),
   W('gap-analysis', 'Gap analysis: baseline vs target', 'archimate', 'archimate'),
@@ -270,7 +285,10 @@ export const WALKTHROUGHS: CatalogueItem[] = [
   W('aws-eventbridge-step-functions', 'EventBridge fan-out and Step Functions', 'cloud-infrastructure', 'aws'),
   W('aws-cross-account-sts', 'Cross-account access with STS role assumption', 'cloud-infrastructure', 'aws'),
   W('azure-management-hierarchy', 'Azure management groups, subscriptions and resource groups', 'cloud-infrastructure', 'azure'),
-  W('azure-rbac-evaluation', 'Azure RBAC evaluation, including deny assignments', 'cloud-infrastructure', 'decision'),
+  {
+    ...W('azure-rbac-evaluation', 'Azure RBAC evaluation, including deny assignments', 'cloud-infrastructure', 'decision', 'beta'),
+    intro: 'Azure decides every request by checking deny assignments first, then the role assignments for the user and their groups at the resource’s scope or inherited from above, then whether a role includes the action, then any role assignment condition. This decision walkthrough lights up that path for four preset scenarios, with the deciding role definition, assignment or condition highlighted beside the tree.',
+  },
   W('azure-policy-effects', 'Azure Policy effects', 'cloud-infrastructure', 'decision'),
   W('azure-landing-zone', 'Azure landing zone build-out', 'cloud-infrastructure', 'azure'),
   W('azure-front-door-app-gateway', 'Front Door, Application Gateway WAF and App Service', 'cloud-infrastructure', 'azure'),
@@ -287,7 +305,10 @@ export const WALKTHROUGHS: CatalogueItem[] = [
   W('gcp-identity-aware-proxy', 'Identity-Aware Proxy and BeyondCorp', 'cloud-infrastructure', 'archimate'),
   W('gcp-bigquery-query-execution', 'BigQuery query execution', 'data-integration', 'archimate'),
   W('oci-tenancy-compartments', 'OCI tenancy and compartments', 'cloud-infrastructure', 'archimate'),
-  W('oci-iam-policy-evaluation', 'OCI IAM policy evaluation', 'cloud-infrastructure', 'decision'),
+  {
+    ...W('oci-iam-policy-evaluation', 'OCI IAM policy evaluation', 'cloud-infrastructure', 'decision', 'beta'),
+    intro: 'OCI denies everything by default. This decision walkthrough follows how OCI IAM decides a request: opt-in Deny statements first, then an Allow statement that must match the caller’s group, the compartment or one of its parents, a verb that includes the permission, and any where clause, for four preset scenarios with the deciding policy line highlighted.',
+  },
   W('oci-vcn-packet-path', 'OCI VCN packet path', 'cloud-infrastructure', 'archimate'),
   W('oci-dynamic-groups-instance-principals', 'OCI dynamic groups and instance principals', 'cloud-infrastructure', 'archimate'),
   W('oci-fastconnect-drg', 'OCI FastConnect and DRG hub', 'cloud-infrastructure', 'archimate'),
