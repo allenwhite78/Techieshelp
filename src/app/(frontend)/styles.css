@@ -1326,6 +1326,9 @@ table.result.le-codes td:first-child { white-space: nowrap; }
 .wt-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--text-2); }
 .wt-legend li { display: inline-flex; gap: 8px; align-items: center; }
 .wt-legend .rel svg { color: var(--text); }
+.wt-legend .wt-ic-light { display: none; }
+:root[data-theme='light'] .wt-legend .wt-ic-light { display: inline; }
+:root[data-theme='light'] .wt-legend .wt-ic-dark { display: none; }
 .wt-transcript ol { padding-left: 1.4em; display: grid; gap: 12px; }
 .wt-transcript li strong { display: block; color: var(--text); }
 .wt-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }

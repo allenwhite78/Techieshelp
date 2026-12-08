@@ -1,6 +1,14 @@
 import { EL, REL } from '../apps/Archi.model'
 import type { Action, Scene } from './types'
 import { admPhase } from '../reference/togaf'
+import { AWS_ICONS, AZURE_ICONS } from './icons/manifest'
+
+/** Vendor kinds drawn as a plain labelled box because the vendor's set has no icon for them. */
+export const LABEL_ONLY = new Set(['azure:entra-id'])
+const vendorKindOk = (kind: string) => {
+  const [ns, k] = kind.split(':')
+  return LABEL_ONLY.has(kind) || (ns === 'aws' ? k in AWS_ICONS || k === 'az' : ns === 'azure' ? k in AZURE_ICONS : false)
+}
 
 export type SceneIssue = { level: 'error' | 'warn'; where: string; msg: string }
 
@@ -15,6 +23,7 @@ function kindOk(kind: string): boolean {
   if (ns === 'c4') return C4.has(k)
   if (ns === 'togaf') return !!admPhase(k)
   if (ns === 'flow') return ['start', 'check', 'allow', 'deny'].includes(k)
+  if (ns === 'aws' || ns === 'azure') return vendorKindOk(kind) && k !== 'az'
   return kind === 'seq:lifeline'
 }
 function edgeKindOk(kind: string): boolean {
@@ -37,7 +46,14 @@ export function validateScene(s: Scene): SceneIssue[] {
     if (!kindOk(n.kind)) err(`node ${n.id}`, `unknown kind "${n.kind}"`)
     if (n.x < 0 || n.y < 0 || n.x + (n.w ?? 0) > s.canvas.w || n.y + (n.h ?? 0) > s.canvas.h) warn(`node ${n.id}`, 'outside the canvas')
   }
-  for (const g of s.groups ?? []) add(g.id, 'group')
+  for (const g of s.groups ?? []) {
+    add(g.id, 'group')
+    if (/^(aws|azure):/.test(g.kind) && !vendorKindOk(g.kind)) err(`group ${g.id}`, `unknown kind "${g.kind}"`)
+  }
+  // Vendor icon terms: official icons only appear in AWS and Azure walkthroughs (and vendor-style comparisons).
+  const usesVendor = [...s.nodes.map((n) => n.kind), ...(s.groups ?? []).map((g) => g.kind)].some((k) => /^(aws|azure):/.test(k))
+  if (usesVendor && !['aws', 'azure'].includes(s.notation) && s.comparison?.iconStyle !== 'vendor')
+    err('scene', 'AWS and Azure icons may only be used in a walkthrough with the aws or azure notation, or a vendor-style comparison')
   for (const e of s.edges) {
     add(e.id, 'edge')
     if (!edgeKindOk(e.kind)) err(`edge ${e.id}`, `unknown kind "${e.kind}"`)

@@ -15,7 +15,8 @@ const GAP = 24
 const HEAD = 34
 
 export type PaneDef = {
-  nodes: (Node & { diff?: boolean })[]
+  /** `vendor`: the official-icon kind used instead when the comparison's iconStyle is 'vendor' (AWS and Azure panes only). */
+  nodes: (Node & { diff?: boolean; vendor?: Node['kind'] })[]
   edges: Edge[]
   groups?: Group[]
 }
@@ -73,8 +74,9 @@ export function comparisonScene(def: ComparisonDef): Scene {
     panes.push({ id: c, label: CLOUD_LABELS[c], x: ox, y: oy, w: PANE_W, h: PANE_H })
     groups.push({ id: p('pane'), kind: 'zone', label: CLOUD_LABELS[c], x: ox, y: oy, w: PANE_W, h: PANE_H })
     for (const g of pane.groups ?? []) groups.push({ ...g, id: p(g.id), x: g.x + ox, y: g.y + oy + HEAD })
-    for (const { diff, ...n } of pane.nodes) {
-      nodes.push({ ...n, id: p(n.id), x: n.x + ox, y: n.y + oy + HEAD })
+    const vendorIcons = def.iconStyle === 'vendor' && (c === 'aws' || c === 'azure')
+    for (const { diff, vendor, ...n } of pane.nodes) {
+      nodes.push({ ...n, kind: vendorIcons && vendor ? vendor : n.kind, id: p(n.id), x: n.x + ox, y: n.y + oy + HEAD })
       if (diff) differences.push(p(n.id))
     }
     for (const e of pane.edges) edges.push({ ...e, id: p(e.id), from: p(e.from), to: p(e.to), route: Array.isArray(e.route) ? e.route.map(([x, y]) => [x + ox, y + oy + HEAD] as [number, number]) : e.route, y: e.y === undefined ? undefined : e.y + oy + HEAD })

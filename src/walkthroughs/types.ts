@@ -7,8 +7,8 @@ export type Accent = 'cyan' | 'violet' | 'lime' | 'amber' | 'rose' | 'blue'
 export type WalkthroughCategory = 'identity-security' | 'networking' | 'email' | 'cloud-infrastructure' | 'archimate' | 'data-integration' | 'ai' | 'itsm-sre' | 'developer' | 'enterprise-apps'
 export type Notation = 'archimate' | 'c4' | 'network' | 'sequence' | 'togaf' | 'decision' | 'aws' | 'azure'
 
-/** `archimate:<element key from Archi.model>` · `net:<icon>` · `c4:<shape>` · `seq:lifeline` · `togaf:<ADM phase id>`. */
-export type NodeKind = `archimate:${string}` | `net:${NetIcon}` | `c4:${'person' | 'system' | 'external' | 'container' | 'database' | 'component'}` | 'seq:lifeline' | `flow:${'start' | 'check' | 'allow' | 'deny'}` | `togaf:${'preliminary' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'requirements'}`
+/** `archimate:<element key from Archi.model>` · `net:<icon>` · `c4:<shape>` · `seq:lifeline` · `togaf:<ADM phase id>` · `aws:<icon key>` / `azure:<icon key>` (icons/manifest.ts). */
+export type NodeKind = `archimate:${string}` | `net:${NetIcon}` | `c4:${'person' | 'system' | 'external' | 'container' | 'database' | 'component'}` | 'seq:lifeline' | `flow:${'start' | 'check' | 'allow' | 'deny'}` | `togaf:${'preliminary' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'requirements'}` | `${VendorId}:${string}`
 export type NetIcon = 'client' | 'server' | 'router' | 'firewall' | 'switch' | 'load-balancer' | 'cloud' | 'database' | 'dns' | 'certificate' | 'user'
 
 export type Node = {
@@ -50,9 +50,15 @@ export type Edge = {
   text?: string
 }
 
+/** The clouds with official icon sets we may use (terms in public/icons/<vendor>/README.md). */
+export type VendorId = 'aws' | 'azure'
+/** One official icon, inlined server-side by `withIcons()` so the browser only gets the icons a scene uses. */
+export type VendorIcon = { name: string; light: { viewBox: string; body: string }; dark?: { viewBox: string; body: string } }
+
 export type Group = {
   id: string
-  kind: 'archimate:grouping' | 'zone' | 'trust-boundary'
+  /** `aws:grp-<key>` / `aws:az` and `azure:<icon key>` draw the vendor's group boundary with its icon. */
+  kind: 'archimate:grouping' | 'zone' | 'trust-boundary' | `${VendorId}:${string}`
   label: string
   x: number
   y: number
@@ -101,6 +107,8 @@ export type Scene = {
   comparison?: Comparison
   /** Decision mode (part 2 §2.2): set by `decisionScene()`. */
   decision?: Decision
+  /** Official icons by `vendor:key`, attached by `withIcons()` on the server. Never written by hand. */
+  icons?: Record<string, VendorIcon>
 }
 
 export type Decision = {

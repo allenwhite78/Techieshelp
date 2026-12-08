@@ -123,10 +123,12 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
         <li><b>Key</b></li>
         {keys.map((k) => {
           const href = kindHelp(k.key)?.href
+          // Vendor product pages stay in the tooltip; the key links only to our own reference cards.
+          const own = href?.startsWith('/') ? href : undefined
           return (
             <li key={k.key} className={k.kind === 'relationship' ? 'rel' : ''}>
               <span dangerouslySetInnerHTML={{ __html: k.svg }} />
-              {href ? <Link href={href} title={`What is ${k.label}?`}>{k.label}</Link> : k.label}
+              {own ? <Link href={own} title={`What is ${k.label}?`}>{k.label}</Link> : k.label}
             </li>
           )
         })}

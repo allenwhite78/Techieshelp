@@ -255,8 +255,8 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
             <span className="wt-tip-type">{tip.help.type}</span>
             <strong>{tip.help.name}{tip.label && tip.help.type !== 'TOGAF ADM' && tip.label !== tip.help.name ? <span className="muted">: {tip.label}</span> : null}</strong>
             <span>{tip.help.meaning}</span>
-            {tip.help.href && !embed && <a href={tip.help.href}>Learn more →</a>}
-            {tip.help.href && embed && <a href={tip.help.href} target="_blank" rel="noopener">Learn more →</a>}
+            {tip.help.href && !embed && !tip.help.href.startsWith('http') && <a href={tip.help.href}>Learn more →</a>}
+            {tip.help.href && (embed || tip.help.href.startsWith('http')) && <a href={tip.help.href} target="_blank" rel="noopener">{tip.help.href.startsWith('http') ? 'Product page ↗' : 'Learn more →'}</a>}
           </div>
         )}
         {!live && (

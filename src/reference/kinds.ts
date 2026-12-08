@@ -6,6 +6,7 @@
 import { ARCHI_RELATIONSHIPS, LAYER_INFO, archiElement } from './archimate'
 import { C4_KIND_TO_ABSTRACTION, c4Abstraction } from './c4'
 import { admPhase } from './togaf'
+import { vendorIconInfo } from '../walkthroughs/icons/info'
 
 export type KindHelp = { name: string; type: string; meaning: string; href?: string }
 
@@ -52,6 +53,11 @@ export function kindHelp(kind: string): KindHelp | null {
     return FLOW[k] ? { name: FLOW[k][0], type: 'Decision tree', meaning: FLOW[k][1] } : null
   }
   if (ns === 'net' && NET[k]) return { name: NET[k][0], type: 'Network', meaning: NET[k][1] }
+  if (ns === 'aws' || ns === 'azure') {
+    if (kind === 'azure:entra-id') return { name: 'Microsoft Entra ID', type: 'Microsoft Azure', meaning: 'Microsoft’s cloud identity service: users, groups, sign-in and app access.', href: 'https://www.microsoft.com/security/business/identity-access/microsoft-entra-id' }
+    const v = vendorIconInfo(ns, k)
+    return v ? { name: v.name, type: ns === 'aws' ? 'Amazon Web Services' : 'Microsoft Azure', meaning: v.blurb, href: v.url } : null
+  }
   if (kind === 'seq:lifeline') return { name: 'Lifeline', type: 'Sequence diagram', meaning: 'One participant; time runs down the dashed line.' }
   return null
 }

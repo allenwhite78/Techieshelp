@@ -53,6 +53,7 @@ describe('scene validator', () => {
     for (const w of WALKTHROUGHS.filter((x) => x.status !== 'planned')) {
       expect(SCENES[w.slug], w.slug).toBeDefined()
       expect(w.intro, w.slug).toBeTruthy()
+      expect(w.notation, `${w.slug} notation`).toBe(SCENES[w.slug].notation)
     }
   })
 })

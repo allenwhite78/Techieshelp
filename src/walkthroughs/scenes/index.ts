@@ -1,4 +1,12 @@
 import type { Scene } from '../types'
+import { withIcons } from '../icons'
+import { cloudInternetToPrivateVm } from './cloud-internet-to-private-vm'
+import { cloudPolicyEvaluationOverview } from './cloud-policy-evaluation-overview'
+import { cloudLandingZonesCompared } from './cloud-landing-zones-compared'
+import { cloudPrivateConnectivity } from './cloud-private-connectivity'
+import { cloudServerlessRequest } from './cloud-serverless-request'
+import { azureRbacEvaluation } from './azure-rbac-evaluation'
+import { ociIamPolicyEvaluation } from './oci-iam-policy-evaluation'
 import { archimateIn5Minutes } from './archimate-in-5-minutes'
 import { c4In5Minutes } from './c4-in-5-minutes'
 import { togafIn5Minutes } from './togaf-in-5-minutes'
@@ -55,9 +63,9 @@ import { gitBranchingStrategies } from './git-branching-strategies'
 import { cicdPipelineStages } from './cicd-pipeline-stages'
 import { whatHappensWhenYouTypeAUrl } from './what-happens-when-you-type-a-url'
 
-/** Built scenes by slug. Add each new scene file here. */
+/** Built scenes by slug, with the official icons each uses attached. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, archimateIn5Minutes, c4In5Minutes, togafIn5Minutes, cloudResourceHierarchy, awsIamPolicyEvaluation, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture, apiGatewayLifecycle, medallionLakehouse, llmRequestFlow, ragRetrievalAugmentedGeneration, embeddingsVectorSearch, aiAgentToolCalls, incidentLifecycle, changeAdvisoryBoard, sloErrorBudgetBurn, alertOnCallPostmortem, gitBranchingStrategies, cicdPipelineStages, whatHappensWhenYouTypeAUrl].map((s) => [s.slug, s]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, archimateIn5Minutes, c4In5Minutes, togafIn5Minutes, cloudResourceHierarchy, cloudInternetToPrivateVm, cloudPolicyEvaluationOverview, cloudLandingZonesCompared, cloudPrivateConnectivity, cloudServerlessRequest, awsIamPolicyEvaluation, azureRbacEvaluation, ociIamPolicyEvaluation, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture, apiGatewayLifecycle, medallionLakehouse, llmRequestFlow, ragRetrievalAugmentedGeneration, embeddingsVectorSearch, aiAgentToolCalls, incidentLifecycle, changeAdvisoryBoard, sloErrorBudgetBurn, alertOnCallPostmortem, gitBranchingStrategies, cicdPipelineStages, whatHappensWhenYouTypeAUrl].map((s) => [s.slug, withIcons(s)]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]

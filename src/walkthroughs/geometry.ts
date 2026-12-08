@@ -6,6 +6,8 @@ export type Box = { x: number; y: number; w: number; h: number }
 const DEFAULT_SIZE: Record<string, [number, number]> = {
   archimate: [180, 64],
   net: [120, 96],
+  aws: [120, 96],
+  azure: [120, 96],
   c4: [200, 110],
   seq: [150, 52],
 }
