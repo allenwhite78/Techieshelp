@@ -5,11 +5,12 @@ import { CLOUD } from './cloud'
 import { ARCHITECTURE_DATA } from './architecture-data'
 import { AI_OPS_DEV } from './ai-ops-dev'
 import { ARCHITECTURE_TOGAF } from './architecture-togaf'
+import { DATA_AI } from './data-ai'
 
 export type { WalkthroughContent } from './types'
 
 /** Answer-first page content by walkthrough slug. */
-export const CONTENT: Record<string, WalkthroughContent> = { ...IDENTITY_SECURITY, ...NETWORKING_EMAIL, ...CLOUD, ...ARCHITECTURE_DATA, ...AI_OPS_DEV, ...ARCHITECTURE_TOGAF }
+export const CONTENT: Record<string, WalkthroughContent> = { ...IDENTITY_SECURITY, ...NETWORKING_EMAIL, ...CLOUD, ...ARCHITECTURE_DATA, ...AI_OPS_DEV, ...ARCHITECTURE_TOGAF, ...DATA_AI }
 
 export const getContent = (slug: string): WalkthroughContent | undefined => CONTENT[slug]
 

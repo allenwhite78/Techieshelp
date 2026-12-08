@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71): 83 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71) and the first wave 16 data set: 89 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-83 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+89 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -692,12 +692,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 138 | **Software supply chain: SBOM, signing, provenance** <br>`/walkthroughs/software-supply-chain` | Identity and security | archimate | 📋 Planned |
 | 139 | **Sensitivity labels and DLP** <br>`/walkthroughs/sensitivity-labels-dlp` | Identity and security | archimate | 📋 Planned |
 | 140 | **DDoS mitigation layers** <br>`/walkthroughs/ddos-mitigation-layers` | Identity and security | archimate | 📋 Planned |
-| 141 | **A star schema query** <br>`/walkthroughs/star-schema-query` | Data and integration | archimate | 📋 Planned |
-| 142 | **Kafka partitions, consumer groups and offsets** <br>`/walkthroughs/kafka-partitions-consumer-groups` | Data and integration | archimate | 📋 Planned |
-| 143 | **Stream processing windows** <br>`/walkthroughs/stream-processing-windows` | Data and integration | archimate | 📋 Planned |
-| 144 | **Lambda vs Kappa architecture** <br>`/walkthroughs/lambda-vs-kappa` | Data and integration | archimate | 📋 Planned |
-| 145 | **Data mesh** <br>`/walkthroughs/data-mesh` | Data and integration | archimate | 📋 Planned |
-| 146 | **Data mesh vs data fabric** <br>`/walkthroughs/data-mesh-vs-fabric` | Data and integration | archimate | 📋 Planned |
+| 141 | **A star schema query** <br>`/walkthroughs/star-schema-query` | Data and integration | archimate | 🧪 Beta |
+| 142 | **Kafka partitions, consumer groups and offsets** <br>`/walkthroughs/kafka-partitions-consumer-groups` | Data and integration | archimate | 🧪 Beta |
+| 143 | **Stream processing windows** <br>`/walkthroughs/stream-processing-windows` | Data and integration | archimate | 🧪 Beta |
+| 144 | **Lambda vs Kappa architecture** <br>`/walkthroughs/lambda-vs-kappa` | Data and integration | archimate | 🧪 Beta |
+| 145 | **Data mesh** <br>`/walkthroughs/data-mesh` | Data and integration | archimate | 🧪 Beta |
+| 146 | **Data mesh vs data fabric** <br>`/walkthroughs/data-mesh-vs-fabric` | Data and integration | archimate | 🧪 Beta |
 | 147 | **Lakehouse table formats: snapshots and time travel** <br>`/walkthroughs/lakehouse-table-formats` | Data and integration | archimate | 📋 Planned |
 | 148 | **A dbt model DAG run** <br>`/walkthroughs/dbt-model-dag` | Data and integration | archimate | 📋 Planned |
 | 149 | **Data lineage from source to dashboard** <br>`/walkthroughs/data-lineage` | Data and integration | archimate | 📋 Planned |

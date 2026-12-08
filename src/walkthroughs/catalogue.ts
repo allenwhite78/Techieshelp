@@ -401,12 +401,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
   W('software-supply-chain', 'Software supply chain: SBOM, signing, provenance', 'identity-security', 'archimate'),
   W('sensitivity-labels-dlp', 'Sensitivity labels and DLP', 'identity-security', 'archimate'),
   W('ddos-mitigation-layers', 'DDoS mitigation layers', 'identity-security', 'archimate'),
-  W('star-schema-query', 'A star schema query', 'data-integration', 'archimate'),
-  W('kafka-partitions-consumer-groups', 'Kafka partitions, consumer groups and offsets', 'data-integration', 'archimate'),
-  W('stream-processing-windows', 'Stream processing windows', 'data-integration', 'archimate'),
-  W('lambda-vs-kappa', 'Lambda vs Kappa architecture', 'data-integration', 'archimate'),
-  W('data-mesh', 'Data mesh', 'data-integration', 'archimate'),
-  W('data-mesh-vs-fabric', 'Data mesh vs data fabric', 'data-integration', 'archimate'),
+  {
+    ...W('star-schema-query', 'A star schema query', 'data-integration', 'archimate', 'beta'),
+    intro: 'Star schemas are how most data warehouses are shaped. This walkthrough builds one for a retailer, a sales fact table with date, product, store and customer dimensions, and follows one business question through it: filtering dimensions, joining to the facts and adding up the result.',
+  },
+  {
+    ...W('kafka-partitions-consumer-groups', 'Kafka partitions, consumer groups and offsets', 'data-integration', 'archimate', 'beta'),
+    intro: 'Apache Kafka’s scaling model rests on partitions and consumer groups. This walkthrough follows orders from a producer into a three-partition topic, shows how keys keep order, how two consumer groups read independently with their own offsets, and what happens when a consumer fails.',
+  },
+  {
+    ...W('stream-processing-windows', 'Stream processing windows', 'data-integration', 'archimate', 'beta'),
+    intro: 'To count events in a never-ending stream you need windows. This walkthrough groups the same seven clicks with tumbling, hopping and session windows, then explains event time, watermarks and the choices for an event that arrives after its window has closed.',
+  },
+  {
+    ...W('lambda-vs-kappa', 'Lambda vs Kappa architecture', 'data-integration', 'archimate', 'beta'),
+    intro: 'How do you serve data that is both fresh and correct? This walkthrough builds the Lambda architecture, with its batch, speed and serving layers, then the Kappa architecture with a single stream and replay, and compares what each costs to run and change.',
+  },
+  {
+    ...W('data-mesh', 'Data mesh', 'data-integration', 'archimate', 'beta'),
+    intro: 'Data mesh is a response to central data teams becoming bottlenecks. This walkthrough starts from that bottleneck and introduces the four principles one at a time: domain ownership, data as a product, a self-serve platform and federated governance.',
+  },
+  {
+    ...W('data-mesh-vs-fabric', 'Data mesh vs data fabric', 'data-integration', 'archimate', 'beta'),
+    intro: 'Data mesh and data fabric are often confused. This walkthrough solves the same problem, data spread across a CRM, an ERP and web analytics, both ways side by side, then shows why they answer different questions and how organisations combine them.',
+  },
   W('lakehouse-table-formats', 'Lakehouse table formats: snapshots and time travel', 'data-integration', 'archimate'),
   W('dbt-model-dag', 'A dbt model DAG run', 'data-integration', 'archimate'),
   W('data-lineage', 'Data lineage from source to dashboard', 'data-integration', 'archimate'),
