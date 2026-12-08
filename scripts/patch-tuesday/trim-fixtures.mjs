@@ -10,7 +10,7 @@ await mkdir(join(OUT, 'cvrf'), { recursive: true })
 await mkdir(join(OUT, 'html'), { recursive: true })
 
 const files = await readdir(IN)
-const probe = { docs: {}, threatTypes: {}, remediationTypes: {}, noteTypes: {}, noteTitles: {}, scoreKeys: {}, sample: null }
+const probe = { docs: {}, car: {}, remediationShapes: {}, severities: {}, threatTypes: {}, remediationTypes: {}, noteTypes: {}, noteTitles: {}, scoreKeys: {}, sample: null }
 
 for (const f of files.filter((f) => f.startsWith('cvrf-') && f !== 'cvrf-updates.json')) {
   const doc = JSON.parse(await readFile(join(IN, f), 'utf8'))
@@ -24,25 +24,49 @@ for (const f of files.filter((f) => f.startsWith('cvrf-') && f !== 'cvrf-updates
     }
     for (const s of v.CVSSScoreSets ?? []) for (const k of Object.keys(s)) probe.scoreKeys[k] = 1
   }
-  const text = (v) => JSON.stringify(v.Threats ?? []) + JSON.stringify(v.Notes ?? [])
+  const note = (v, type) => (v.Notes ?? []).filter((n) => n.Type === type).map((n) => n.Title)
+  const threat = (v, type) => (v.Threats ?? []).filter((t) => t.Type === type).map((t) => t.Description?.Value ?? '')
+  const car = (v) => (v.Notes ?? []).find((n) => n.Title === 'Customer Action Required')?.Value
+  for (const v of vulns) {
+    const key = `${note(v, 8)[0] ?? '?'}|CAR=${car(v)}`
+    probe.car[key] = (probe.car[key] ?? 0) + 1
+    for (const r of v.Remediations ?? []) {
+      const k = `${r.Type}|${r.SubType ?? ''}|${(r.Description?.Value ?? '').slice(0, 20).replace(/\d+/g, '#')}`
+      probe.remediationShapes[k] = (probe.remediationShapes[k] ?? 0) + 1
+    }
+    for (const sev of threat(v, 3)) probe.severities[sev] = (probe.severities[sev] ?? 0) + 1
+  }
+  const ms = vulns.map((v, i) => [v, i]).filter(([v]) => note(v, 8)[0] === 'Microsoft')
   const keep = new Set()
-  vulns.forEach((v, i) => {
-    const t = text(v)
-    if (/Exploited:Yes|Publicly Disclosed:Yes/.test(t) || /Critical/.test(t) || /Customer Action Required/i.test(JSON.stringify(v))) keep.add(i)
-  })
-  // Spread: every 25th vulnerability so families like Edge, Azure, .NET, Office, SQL appear.
-  vulns.forEach((_, i) => { if (i % 25 === 0) keep.add(i) })
-  const kept = vulns.filter((_, i) => keep.has(i)).slice(0, 120)
+  const flags = (v) => threat(v, 1).join(';')
+  for (const [v, i] of ms) if (/Exploited:Yes|Publicly Disclosed:Yes/.test(flags(v))) keep.add(i)
+  for (const [v, i] of ms.filter(([v]) => threat(v, 3).includes('Critical')).slice(0, 15)) keep.add(i)
+  for (const [v, i] of ms.filter(([v]) => /More Likely/.test(flags(v))).slice(0, 8)) keep.add(i)
+  for (const [v, i] of ms.filter(([v]) => car(v) && car(v) !== 'Yes').slice(0, 6)) keep.add(i)
+  // One per product tag (Type 7 note), so every family appears.
+  const seenTag = new Set()
+  for (const [v, i] of ms) { const t = note(v, 7)[0]; if (t && !seenTag.has(t)) { seenTag.add(t); keep.add(i) } }
+  // A few non-Microsoft CNA records (Chrome/Edge, Mariner) so the filter is tested.
+  for (const cna of ['Chrome', 'Mariner', 'Linux']) { const hit = vulns.findIndex((v) => note(v, 8)[0] === cna || note(v, 7)[0] === cna); if (hit >= 0) keep.add(hit) }
+  const kept = vulns.filter((_, i) => keep.has(i))
+  const msFlags = ms.map(([v]) => flags(v))
+  const totals = {
+    all: vulns.length,
+    microsoft: ms.length,
+    exploited: msFlags.filter((f) => /Exploited:Yes/.test(f)).length,
+    disclosed: msFlags.filter((f) => /Publicly Disclosed:Yes/.test(f)).length,
+    critical: ms.filter(([v]) => threat(v, 3).includes('Critical')).length,
+  }
   const ids = new Set(kept.flatMap((v) => [...(v.ProductStatuses ?? []).flatMap((s) => s.ProductID ?? []), ...(v.Remediations ?? []).flatMap((r) => r.ProductID ?? []), ...(v.Threats ?? []).flatMap((t) => t.ProductID ?? [])]))
   const pruneBranch = (b) => (b ?? []).map((x) => ({ ...x, Items: (x.Items ?? []).filter((i) => ids.has(i.ProductID)), Branch: pruneBranch(x.Branch) })).filter((x) => x.Items.length || x.Branch.length)
   const out = {
     ...doc,
     ProductTree: { ...doc.ProductTree, Branch: pruneBranch(doc.ProductTree?.Branch), FullProductName: (doc.ProductTree?.FullProductName ?? []).filter((p) => ids.has(p.ProductID)) },
     Vulnerability: kept,
-    _trim: { originalVulnerabilityCount: vulns.length, kept: kept.length },
+    _trim: { totals, kept: kept.length },
   }
-  probe.docs[f] = { title: doc.DocumentTitle?.Value, vulns: vulns.length, kept: kept.length, tracking: doc.DocumentTracking }
-  if (!probe.sample) probe.sample = kept.find((v) => /Exploited:Yes/.test(text(v))) ?? kept[0]
+  probe.docs[f] = { title: doc.DocumentTitle?.Value, totals, kept: kept.length, tracking: doc.DocumentTracking }
+  if (!probe.sample) probe.sample = kept.find((v) => /Exploited:Yes/.test(flags(v)))
   await writeFile(join(OUT, 'cvrf', f), JSON.stringify(out))
 }
 
