@@ -25,6 +25,8 @@ import { walkthroughsUsing } from '@/reference/links'
 import { HashOpen, RefSearch } from '@/reference/RefTools'
 import { RefFooter } from '@/reference/Parts'
 import { archimateMarkdownBody } from '@/reference/markdown'
+import { relScene } from '@/reference/relScenes'
+import MiniPlayer from '@/walkthroughs/MiniPlayer'
 import '@/reference/reference.css'
 
 const f = getFramework('archimate')!
@@ -37,12 +39,6 @@ const ASPECT_NAME = { active: 'Active structure', behaviour: 'Behaviour', passiv
 
 /** The icon form: the element's icon on its own, drawn larger from the same shared module. */
 const iconForm = (id: string, fill: string) => (id === 'junction' || id === 'grouping' ? null : `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">${icon(id, 4, 4, fill, 3)}</svg>`)
-
-/** A relationship line with a dot travelling along it (hidden when the reader prefers reduced motion). */
-function relDemo(id: string): string {
-  const line = archiLine(id).replace('<svg ', '<svg role="img" ')
-  return line.replace('</svg>', `<circle class="ref-dot" r="2.2" cy="8"><animate attributeName="cx" values="8;52" dur="1.8s" repeatCount="indefinite"/></circle></svg>`)
-}
 
 export default function ArchiMateReference() {
   const url = absoluteUrl(PATH)
@@ -140,12 +136,15 @@ export default function ArchiMateReference() {
             const walks = walkthroughsUsing(`archimate:${r.id}`, 2)
             return (
               <li key={r.id} id={`rel-${r.id}`}>
-                <span className="ref-paper" role="img" aria-label={`${r.name}: ${r.notation}`} dangerouslySetInnerHTML={{ __html: relDemo(r.id) }} />
-                <span><strong>{r.name}</strong><br /><span className="muted">{r.notation}</span></span>
+                <span className="ref-rel-head">
+                  <span className="ref-paper" role="img" aria-label={`${r.name}: ${r.notation}`} dangerouslySetInnerHTML={{ __html: archiLine(r.id) }} />
+                  <span><strong>{r.name}</strong><br /><span className="muted">{r.notation}</span></span>
+                </span>
                 <span>
                   {r.meaning} <em className="muted">{REL_EXAMPLES[r.id]}</em>
                   {walks.length > 0 && <> See it in <Link href={`/walkthroughs/${walks[0]!.slug}`}>{walks[0]!.title}</Link>.</>}
                 </span>
+                <MiniPlayer scene={relScene(r.id)} label={`${r.name}: ${REL_EXAMPLES[r.id]}`} />
               </li>
             )
           })}

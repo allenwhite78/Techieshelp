@@ -75,3 +75,12 @@ describe('reference pages', () => {
     expect(set.hasDefinedTerm![0]!.url).toMatch(/\/reference\/togaf#a$/)
   })
 })
+
+describe('relationship mini scenes', () => {
+  it('there is a valid mini scene for every relationship', async () => {
+    const { relScene, REL_SCENE_IDS } = await import('./relScenes')
+    const { validateScene } = await import('../walkthroughs/validate')
+    expect(REL_SCENE_IDS.sort()).toEqual(ARCHI_RELATIONSHIPS.map((r) => r.id).sort())
+    for (const id of REL_SCENE_IDS) expect(validateScene(relScene(id)).filter((i) => i.level === 'error')).toEqual([])
+  })
+})

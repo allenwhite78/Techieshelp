@@ -25,13 +25,16 @@
 .ref-forms .ref-paper { background: #FFFFFF; border-radius: 8px; padding: 10px 12px; display: grid; place-items: center; min-height: 64px; }
 @media (min-width: 900px) { .ref-body { grid-template-columns: 1fr 1fr; } .ref-body .full { grid-column: 1 / -1; } }
 .ref-rels { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ref-rels li { display: grid; grid-template-columns: 110px 160px 1fr; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 120px; }
-.ref-rels .ref-paper { background: #FFFFFF; border-radius: 6px; padding: 4px 8px; display: grid; place-items: center; }
+.ref-rels li { display: grid; grid-template-columns: minmax(230px, 270px) 1fr minmax(300px, 380px); gap: 14px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 120px; }
+.ref-rel-head { display: flex; gap: 12px; align-items: center; }
+.ref-rels .ref-paper { background: #FFFFFF; border-radius: 6px; padding: 4px 8px; display: grid; place-items: center; flex: 0 0 auto; }
 .ref-rels .ref-paper svg { width: 92px; height: auto; }
 .ref-rels .muted { font-size: 13px; }
-@media (max-width: 700px) { .ref-rels li { grid-template-columns: 100px 1fr; } .ref-rels li > :last-child { grid-column: 1 / -1; } }
-.ref-dot { fill: #0E7490; }
-@media (prefers-reduced-motion: reduce) { .ref-dot { display: none; } }
+@media (max-width: 960px) { .ref-rels li { grid-template-columns: 1fr; } }
+.mini-player { position: relative; background: #FFFFFF; border-radius: 8px; border: 1px solid var(--line); }
+.mini-player-svg svg { display: block; width: 100%; height: auto; }
+.mini-player-btn { position: absolute; right: 6px; bottom: 6px; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #C3CAD5; background: #FFFFFF; color: #0B1220; font-size: 10px; cursor: pointer; display: grid; place-items: center; }
+.mini-player-btn:focus-visible { outline: 2px solid #0E7490; outline-offset: 2px; }
 .ref-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
 .ref-points li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
 .ref-points li strong { display: block; margin-bottom: 4px; }

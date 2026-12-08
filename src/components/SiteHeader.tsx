@@ -10,7 +10,7 @@ const NAV = [
   { href: '/cheat-sheets', label: 'Cheat sheets' },
   { href: '/templates', label: 'Templates' },
   { href: '/topics', label: 'Topics' },
-  { href: '/roadmap', label: 'Roadmap' },
+  { href: '/reference', label: 'Reference' },
 ]
 
 export default function SiteHeader({ settings }: { settings: SiteSetting }) {

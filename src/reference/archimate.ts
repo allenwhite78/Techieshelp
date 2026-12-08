@@ -229,14 +229,14 @@ export const ARCHI_READING: { title: string; text: string }[] = [
 /** One everyday example per relationship, for the reference page. */
 export const REL_EXAMPLES: Record<string, string> = {
   composition: 'The HR system is composed of a payroll module and a leave module.',
-  aggregation: 'The shared services grouping aggregates the HR and finance systems.',
+  aggregation: 'The shared services collaboration aggregates the HR system, which can exist on its own.',
   assignment: 'The service desk team is assigned to the incident handling process.',
-  realization: 'The leave booking application service realizes the request leave business service.',
+  realization: 'The book leave process realizes the request leave business service.',
   serving: 'The employee lookup service serves the onboarding process.',
   access: 'The onboarding process writes the employee record.',
   influence: 'A new regulation influences the goal “reduce data risk” (+).',
   association: 'The CISO is associated with the driver “new regulation”.',
   triggering: 'The new starter confirmed event triggers the onboarding process.',
-  flow: 'The HR system passes employee data to payroll.',
-  specialization: 'A laptop is a specialization of a device.',
+  flow: 'The HR system passes employee data to the payroll system.',
+  specialization: 'A laptop is a specialization of an end-user device.',
 }
