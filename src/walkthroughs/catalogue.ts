@@ -252,13 +252,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'What actually happens when an HTTP request reaches a serverless function? This comparison follows one request through AWS Lambda, Azure Functions, Cloud Run functions and OCI Functions: the front door, the cold start, the function’s own identity, the reply, warm instances, scaling out and how to avoid cold starts.',
   },
   // Content expansion part 2 (§3): planned, flipped to beta as each one ships.
-  W('togaf-adm-cycle', 'The TOGAF ADM cycle', 'archimate', 'archimate'),
-  W('togaf-phase-a', 'ADM Phase A: request to Statement of Architecture Work', 'archimate', 'archimate'),
-  W('gap-analysis', 'Gap analysis: baseline vs target', 'archimate', 'archimate'),
-  W('building-blocks-abb-sbb', 'Architecture Building Blocks to Solution Building Blocks', 'archimate', 'archimate'),
-  W('architecture-repository-continuum', 'Architecture Repository and the Enterprise Continuum', 'archimate', 'archimate'),
-  W('arb-decision-flow', 'Architecture governance: an ARB decision', 'archimate', 'archimate'),
-  W('stakeholders-viewpoints', 'Stakeholders, concerns and viewpoints', 'archimate', 'archimate'),
+  {
+    ...W('togaf-adm-cycle', 'The TOGAF ADM cycle', 'archimate', 'togaf', 'beta'),
+    intro: 'The TOGAF Architecture Development Method is a cycle, not a checklist. This walkthrough runs the wheel as it is used: work flowing from Phase A to H, Requirements Management feeding every phase, the four iteration cycles TOGAF describes, and how Phase H starts the next cycle, at strategic, segment and capability levels.',
+  },
+  {
+    ...W('togaf-phase-a', 'ADM Phase A: request to Statement of Architecture Work', 'archimate', 'archimate', 'beta'),
+    intro: 'Phase A is where architecture work earns its mandate. This walkthrough, in ArchiMate notation, follows a sponsor’s Request for Architecture Work through stakeholders and concerns, goals and principles, scope and readiness, the Architecture Vision and its risks, to an approved Statement of Architecture Work.',
+  },
+  {
+    ...W('gap-analysis', 'Gap analysis: baseline vs target', 'archimate', 'archimate', 'beta'),
+    intro: 'Gap analysis is how architects find the work between today and the target. This walkthrough builds TOGAF’s gap matrix for a set of applications: what is kept, enhanced, replaced, eliminated or new, how an accidental omission is caught, and how every gap becomes a work package.',
+  },
+  {
+    ...W('building-blocks-abb-sbb', 'Architecture Building Blocks to Solution Building Blocks', 'archimate', 'archimate', 'beta'),
+    intro: 'TOGAF separates what you need from what delivers it. This walkthrough writes an Architecture Building Block for customer sign-in, judges three candidate Solution Building Blocks against it, records the choice, reuses it across two projects and shows why swapping the product later leaves the need unchanged.',
+  },
+  {
+    ...W('architecture-repository-continuum', 'Architecture Repository and the Enterprise Continuum', 'archimate', 'archimate', 'beta'),
+    intro: 'Most architecture has been described before. This walkthrough explains the TOGAF Enterprise Continuum, from foundation architectures to your organisation’s own, and its mirror for solutions, then opens the Architecture Repository area by area, from the Architecture Landscape to the Governance Repository.',
+  },
+  {
+    ...W('arb-decision-flow', 'Architecture governance: an ARB decision', 'archimate', 'archimate', 'beta'),
+    intro: 'Architecture governance comes down to decisions on real designs. This walkthrough follows one project through an Architecture Board review: the architecture contract, the compliance assessment, TOGAF’s levels of conformance, the possible outcomes, a time-limited dispensation and the governance record.',
+  },
+  {
+    ...W('stakeholders-viewpoints', 'Stakeholders, concerns and viewpoints', 'archimate', 'archimate', 'beta'),
+    intro: 'One architecture model can’t answer every question in one picture. This walkthrough introduces stakeholders and their concerns, viewpoints as recipes for answering them, and three views of the same small ArchiMate model for an executive, a security officer and an operations engineer.',
+  },
   W('implementation-migration', 'Work packages, deliverables and plateaus', 'archimate', 'archimate'),
   W('business-process-in-archimate', 'A business process in ArchiMate', 'archimate', 'archimate'),
   W('c4-zoom', 'C4 zoom: context to code', 'archimate', 'c4'),

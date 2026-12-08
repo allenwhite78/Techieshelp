@@ -1,0 +1,138 @@
+import type { WalkthroughContent } from './types'
+
+/** Wave 15 (handoff part 2 §3.2): architecture and TOGAF walkthroughs 51–71. TOGAF® is a registered trademark of The Open Group. */
+export const ARCHITECTURE_TOGAF: Record<string, WalkthroughContent> = {
+  'togaf-adm-cycle': {
+    topic: 'The TOGAF ADM cycle',
+    description: 'See how the TOGAF ADM works as a cycle: phases A to H, Requirements Management at the centre, the four iteration cycles and how change starts a new run.',
+    inShort: 'The TOGAF Architecture Development Method is a cycle run for each piece of architecture work. Work flows from Phase A to H, Requirements Management feeds every phase, and phases are iterated in groups: capability (Preliminary and A), development (B to D), transition planning (E and F) and governance (G and H). Phase H starts the next cycle.',
+    keyPoints: [
+      'The Preliminary phase sets up the architecture practice; the A to H cycle then runs for each piece of work.',
+      'Requirements Management sits at the centre and exchanges requirements with every phase.',
+      'TOGAF describes four iteration cycles: capability, development, transition planning and governance.',
+      'Phase H raises a new request for architecture work when a change is too big to handle in place.',
+      'Cycles run at strategic, segment and capability levels, each tailored to its decisions.',
+    ],
+    faqs: [
+      { question: 'Do you have to run every ADM phase in order?', answer: 'No. TOGAF expects the ADM to be tailored and iterated: phases are often combined, run at different depths, or repeated in iteration cycles such as B, C and D together.' },
+      { question: 'What are the TOGAF iteration cycles?', answer: 'Architecture capability (Preliminary and Phase A), architecture development (Phases B to D), transition planning (Phases E and F) and architecture governance (Phases G and H).' },
+      { question: 'Why is Requirements Management in the middle of the ADM?', answer: 'Because requirements are found and changed in every phase, so Requirements Management runs throughout the cycle rather than at one point on it.' },
+    ],
+    teaches: ['The TOGAF ADM cycle', 'ADM iteration cycles', 'Architecture levels'],
+    level: 'Intermediate',
+  },
+  'togaf-phase-a': {
+    topic: 'TOGAF Phase A: Architecture Vision',
+    description: 'Follow TOGAF Phase A from a Request for Architecture Work through stakeholders, goals, scope, readiness and risks to an approved Statement of Architecture Work.',
+    inShort: 'Phase A, Architecture Vision, turns a Request for Architecture Work into an agreed plan. The architect identifies stakeholders and their concerns, confirms goals, drivers, principles and constraints, sets the scope, assesses readiness, sketches a high-level Architecture Vision and its risks, and gets the Statement of Architecture Work approved.',
+    keyPoints: [
+      'Phase A starts with a Request for Architecture Work from a sponsor.',
+      'Stakeholders, their concerns, and the business goals and drivers shape everything after.',
+      'The Architecture Vision is a high-level, measurable picture of the target, not a design.',
+      'Readiness for change and transformation risks are assessed up front.',
+      'Phase A ends with an approved Statement of Architecture Work.',
+    ],
+    faqs: [
+      { question: 'What is a Statement of Architecture Work?', answer: 'The agreement for one ADM cycle: its scope, approach, deliverables, plan, roles and acceptance criteria, approved by the sponsor before detailed architecture work begins.' },
+      { question: 'What is the difference between a Request for Architecture Work and a Statement of Architecture Work?', answer: 'The request is the sponsor’s input that starts Phase A; the statement is Phase A’s output, setting out what the architecture work will do and how, once stakeholders have been consulted.' },
+      { question: 'What does an Architecture Vision contain?', answer: 'A high-level description of the baseline and target, how the change meets the business goals, its value and the measures of success, used to win support for the work.' },
+    ],
+    teaches: ['TOGAF Phase A', 'Statement of Architecture Work', 'Architecture Vision'],
+    level: 'Intermediate',
+  },
+  'gap-analysis': {
+    topic: 'TOGAF gap analysis',
+    description: 'Learn TOGAF gap analysis: match baseline to target, mark what is kept, changed, eliminated or new, catch accidental omissions and turn gaps into work packages.',
+    inShort: 'Gap analysis compares the baseline architecture with the target, element by element, often as a matrix. Each baseline element is kept, enhanced, replaced or eliminated, and target elements with no match are new. Eliminated items are checked in case they were dropped by accident, and every gap becomes work in a work package.',
+    keyPoints: [
+      'List baseline elements on one side and target elements on the other, and account for every one.',
+      'Matches are kept as they are, enhanced or replaced; unmatched target elements are new.',
+      'Check every eliminated element: some are accidental omissions, not decisions.',
+      'Each gap needs work, grouped into work packages for Phase E.',
+      'Run it for business, data, application and technology architectures.',
+    ],
+    faqs: [
+      { question: 'What is a gap in TOGAF?', answer: 'A difference between the baseline and target architectures, such as an element to add, change or remove, that will need work to close.' },
+      { question: 'Why check eliminated elements in a gap analysis?', answer: 'Because an element missing from the target may have been forgotten rather than retired on purpose, and finding that in the analysis is far cheaper than after go-live.' },
+      { question: 'What happens to gaps after the analysis?', answer: 'They are grouped into work packages and, in Phases E and F, sequenced into transition architectures and an implementation and migration plan.' },
+    ],
+    teaches: ['TOGAF gap analysis', 'Baseline and target architectures', 'Work packages'],
+    level: 'Beginner',
+  },
+  'building-blocks-abb-sbb': {
+    topic: 'Architecture and Solution Building Blocks',
+    description: 'See the difference between TOGAF Architecture Building Blocks and Solution Building Blocks, how candidates are chosen against an ABB, reused and later swapped.',
+    inShort: 'An Architecture Building Block describes what is needed, its functions, services, interfaces and standards, without naming a product. Solution Building Blocks are the products, services or components that deliver it. Candidates are judged against the ABB, the chosen SBB realises it, and recording both lets projects reuse them and replace the product later without rewriting the need.',
+    keyPoints: [
+      'ABBs say what is needed; SBBs are what delivers it.',
+      'A written ABB gives every candidate the same yardstick.',
+      'The chosen SBB realises the ABB, and other projects reuse it.',
+      'ABBs belong to the Architecture Continuum, SBBs to the Solutions Continuum.',
+      'Replacing a product changes the SBB, not the ABB.',
+    ],
+    faqs: [
+      { question: 'What is an Architecture Building Block?', answer: 'A vendor-neutral description of a capability the architecture needs, including its functions, services, interfaces and the standards it must meet.' },
+      { question: 'What is a Solution Building Block?', answer: 'A real product, service or component, bought or built, that delivers what an Architecture Building Block describes.' },
+      { question: 'Why separate ABBs from SBBs?', answer: 'So products can be compared against the same requirements, reused across projects and replaced later without changing what the architecture needs.' },
+    ],
+    teaches: ['Architecture Building Blocks', 'Solution Building Blocks', 'Reuse in TOGAF'],
+    level: 'Intermediate',
+  },
+  'architecture-repository-continuum': {
+    topic: 'Architecture Repository and Enterprise Continuum',
+    description: 'Understand the TOGAF Enterprise Continuum, from foundation to organisation-specific, and the Architecture Repository areas that hold your architecture work.',
+    inShort: 'The Enterprise Continuum sorts reusable assets from generic to specific: foundation, common systems, industry and organisation-specific, for architectures and for the solutions that realise them. The Architecture Repository stores them with your own work, in areas such as the Architecture Landscape, Standards Library, Reference Library and Governance Repository.',
+    keyPoints: [
+      'The Architecture Continuum and Solutions Continuum both run from generic to organisation-specific.',
+      'Each level of solution realises the architecture at the same level.',
+      'The Architecture Landscape holds baseline and target architectures.',
+      'The Standards Library and Reference Library hold what new work should follow and reuse.',
+      'The Governance Repository records compliance assessments, decisions and dispensations.',
+    ],
+    faqs: [
+      { question: 'What is the Enterprise Continuum in TOGAF?', answer: 'A way of classifying architecture and solution assets from generic, such as foundation architectures, to specific to your organisation, so they can be found and reused.' },
+      { question: 'What is in the TOGAF Architecture Repository?', answer: 'Areas for the Architecture Metamodel, Architecture Capability, Architecture Landscape, Standards Library, Reference Library, Governance Repository, Architecture Requirements Repository and Solutions Landscape.' },
+      { question: 'What happened to the Standards Information Base?', answer: 'The TOGAF Standard, 10th Edition calls it the Standards Library; it still holds the standards that new architecture work must comply with.' },
+    ],
+    teaches: ['The Enterprise Continuum', 'The Architecture Repository', 'Architecture reuse'],
+    level: 'Intermediate',
+  },
+  'arb-decision-flow': {
+    topic: 'Architecture Board decisions',
+    description: 'Follow a design through an Architecture Board review: architecture contract, compliance assessment, conformance levels, and approval, dispensation or rework.',
+    inShort: 'Delivery projects agree an architecture contract, then submit designs for compliance review against principles, standards and the target architecture. The Architecture Board weighs the assessment and approves, approves with conditions, grants a time-limited dispensation, or sends the design back for rework. Every decision goes into the Governance Repository.',
+    keyPoints: [
+      'An architecture contract sets out what a project will build and how compliance is checked.',
+      'Reviews compare the design with principles, standards and the target architecture.',
+      'TOGAF names levels of conformance, from irrelevant to fully conformant or non-conformant.',
+      'A dispensation allows a deviation for a limited time, with conditions.',
+      'Repeated dispensations suggest the standard itself should change.',
+    ],
+    faqs: [
+      { question: 'What is an architecture dispensation?', answer: 'Permission from the Architecture Board for a project to deviate from an architecture standard or principle, usually for a limited time and with conditions such as a plan to comply later.' },
+      { question: 'What does an Architecture Board do?', answer: 'It makes and governs architecture decisions: reviewing compliance, granting dispensations, resolving disputes and making sure the architecture is followed.' },
+      { question: 'When should a design go to an architecture review?', answer: 'At agreed checkpoints, ideally early, before large spend or go-live, when changes are still cheap to make.' },
+    ],
+    teaches: ['Architecture governance', 'Compliance reviews and dispensations', 'Architecture contracts'],
+    level: 'Intermediate',
+  },
+  'stakeholders-viewpoints': {
+    topic: 'Stakeholders, concerns and viewpoints',
+    description: 'Learn why one architecture model needs many views: stakeholders and their concerns, viewpoints that decide what to show, and views that stay consistent.',
+    inShort: 'Stakeholders have concerns: the questions they need answered. A viewpoint is a reusable recipe for answering a kind of concern, deciding what to include and how to present it. Applying a viewpoint to the architecture model gives a view. Because every view comes from the same model, the views stay consistent with each other.',
+    keyPoints: [
+      'Keep one architecture model and draw many views from it.',
+      'A concern is a question a stakeholder needs answered.',
+      'A viewpoint defines what a view includes, leaves out and how it is shown.',
+      'Views drawn from one model can’t contradict each other.',
+      'Start from who will read a diagram and what they must decide.',
+    ],
+    faqs: [
+      { question: 'What is the difference between a viewpoint and a view?', answer: 'A viewpoint is the reusable specification for answering a kind of concern; a view is what you get when you apply it to a particular architecture model.' },
+      { question: 'Where do viewpoints come from?', answer: 'The idea is defined in ISO/IEC/IEEE 42010, and both ArchiMate and TOGAF provide example viewpoints you can use or adapt.' },
+      { question: 'Why not put everything in one diagram?', answer: 'Because each reader has different concerns; a diagram that shows everything answers no one’s question clearly.' },
+    ],
+    teaches: ['Stakeholders and concerns', 'Viewpoints and views', 'Architecture communication'],
+    level: 'Beginner',
+  },
+}
