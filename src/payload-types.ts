@@ -70,6 +70,7 @@ export interface Config {
     articles: Article;
     apps: App;
     walkthroughs: Walkthrough;
+    'cheat-sheets': CheatSheet;
     'patch-releases': PatchRelease;
     authors: Author;
     media: Media;
@@ -90,6 +91,7 @@ export interface Config {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
     apps: AppsSelect<false> | AppsSelect<true>;
     walkthroughs: WalkthroughsSelect<false> | WalkthroughsSelect<true>;
+    'cheat-sheets': CheatSheetsSelect<false> | CheatSheetsSelect<true>;
     'patch-releases': PatchReleasesSelect<false> | PatchReleasesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -872,6 +874,48 @@ export interface Walkthrough {
   createdAt: string;
 }
 /**
+ * Each cheat sheet has a page at /cheat-sheets/<slug>. The content itself is in the code; planned sheets show as coming soon and are not indexed.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cheat-sheets".
+ */
+export interface CheatSheet {
+  id: number;
+  title: string;
+  /**
+   * Optional: replaces the summary from the code on cards and feeds.
+   */
+  summary?: string | null;
+  /**
+   * The first is the “Related tool” card at the top.
+   */
+  relatedApps?: (number | App)[] | null;
+  relatedArticles?: (number | Article)[] | null;
+  relatedWalkthroughs?: (number | Walkthrough)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Set from the code.
+   */
+  slug: string;
+  status: 'planned' | 'live';
+  area: 'networking' | 'windows-m365' | 'linux-devops' | 'cloud' | 'data' | 'architecture';
+  order?: number | null;
+  /**
+   * When the content last really changed. Shown as “Updated” and used in the sitemap.
+   */
+  contentUpdatedAt?: string | null;
+  contentHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Written automatically by the Patch Tuesday bot in GitHub Actions. Drafts are releases that failed validation; the bot opens a GitHub issue for each.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1134,6 +1178,10 @@ export interface PayloadLockedDocument {
         value: number | Walkthrough;
       } | null)
     | ({
+        relationTo: 'cheat-sheets';
+        value: number | CheatSheet;
+      } | null)
+    | ({
         relationTo: 'patch-releases';
         value: number | PatchRelease;
       } | null)
@@ -1372,6 +1420,32 @@ export interface WalkthroughsSelect<T extends boolean = true> {
   status?: T;
   category?: T;
   notation?: T;
+  order?: T;
+  contentUpdatedAt?: T;
+  contentHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cheat-sheets_select".
+ */
+export interface CheatSheetsSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  relatedApps?: T;
+  relatedArticles?: T;
+  relatedWalkthroughs?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  status?: T;
+  area?: T;
   order?: T;
   contentUpdatedAt?: T;
   contentHash?: T;

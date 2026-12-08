@@ -38,6 +38,13 @@ jobs:
       - run: npx vitest run
       - run: npm run lint
 
+      # Cheat sheet PDFs (A4 + US Letter) and print-preview thumbnails, rendered here and shipped in the
+      # image under public/cheat-sheets/. Nothing is rendered on the droplet.
+      - name: Render cheat sheet PDFs
+        run: |
+          npx playwright install --with-deps chromium
+          npm run cheatsheets:pdf
+
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:

@@ -1,0 +1,43 @@
+import type { CatalogueEntry, SheetArea } from './types'
+
+const C = (slug: string, title: string, area: SheetArea, summary: string, status: 'live' | 'planned' = 'planned'): CatalogueEntry => ({ slug, title, area, summary, status })
+
+/** Every cheat sheet on the roadmap (content expansion handoff §D.3), in display order. */
+export const CHEATSHEETS: CatalogueEntry[] = [
+  C('subnetting-cidr', 'Subnetting and CIDR', 'networking', 'Masks, wildcards and host counts for every prefix, private ranges, cloud reserved IPs and IPv6 sizes.', 'live'),
+  C('common-ports', 'Common ports and protocols', 'networking', 'The TCP and UDP ports you meet every day, grouped by job, with secure alternatives.', 'live'),
+  C('dns-record-types', 'DNS record types', 'networking', 'Every common record type with an example, the rules people trip over and lookup commands.', 'live'),
+  C('osi-tcp-ip-models', 'OSI and TCP/IP models', 'networking', 'Seven OSI layers and four TCP/IP layers side by side, with a troubleshooting order.', 'live'),
+  C('http-status-codes', 'HTTP status codes', 'networking', 'The status codes you actually see and where to look first.', 'live'),
+  C('tls-versions-cipher-suites', 'TLS versions and cipher suites', 'networking', 'What to enable and disable, how to read a suite name and how to test a server.', 'live'),
+  C('spf-dkim-dmarc', 'SPF, DKIM and DMARC syntax', 'networking', 'Record syntax, the limits that break them and a safe rollout order.', 'live'),
+  C('powershell-essentials', 'PowerShell essentials', 'windows-m365', 'The cmdlets, pipeline patterns and syntax you use every day.'),
+  C('graph-powershell-m365', 'Microsoft Graph PowerShell for M365 admins', 'windows-m365', 'Connecting, scopes and the user, group and licence cmdlets admins need.'),
+  C('exchange-online-powershell', 'Exchange Online PowerShell', 'windows-m365', 'Mailboxes, permissions, message trace and transport rules from the shell.'),
+  C('windows-security-event-ids', 'Windows security event IDs', 'windows-m365', 'The logon, account and policy events worth watching, with what each means.'),
+  C('kerberos-ntlm', 'Kerberos and NTLM: ports and flow', 'windows-m365', 'Ports, the ticket flow, event IDs, failure codes and why Windows falls back to NTLM.', 'live'),
+  C('robocopy', 'Robocopy', 'windows-m365', 'The switches for copies, mirrors and migrations, and the exit codes.'),
+  C('group-policy-processing', 'Group Policy processing order', 'windows-m365', 'LSDOU, enforcement, blocking, loopback and filtering in one place.'),
+  C('conditional-access-building-blocks', 'Conditional Access building blocks', 'windows-m365', 'Assignments, conditions, grant and session controls, and a safe rollout.'),
+  C('windows-build-numbers', 'Windows build numbers and servicing', 'windows-m365', 'Builds for every supported version, servicing terms and how to check a machine.', 'live'),
+  C('linux-permissions-chmod', 'Linux file permissions and chmod', 'linux-devops', 'Octal and symbolic modes, special bits, umask and ACLs.'),
+  C('systemd-journalctl', 'systemd and journalctl', 'linux-devops', 'Units, services, timers and finding the logs that matter.'),
+  C('vim', 'Vim', 'linux-devops', 'Modes, movement, editing and the commands to get out.'),
+  C('git', 'Git', 'linux-devops', 'Everyday commands, undoing mistakes and working with branches.'),
+  C('docker', 'Docker', 'linux-devops', 'Images, containers, volumes, networks and Compose.'),
+  C('kubectl', 'kubectl', 'linux-devops', 'Contexts, resources, logs, debugging and rollouts.'),
+  C('cron-syntax', 'Cron syntax', 'linux-devops', 'The five fields, special strings and examples that people get wrong.'),
+  C('bash-one-liners', 'Bash one-liners', 'linux-devops', 'Searching, text processing and file tasks in one line.'),
+  C('ssh-config', 'SSH and SSH config', 'linux-devops', 'Keys, agents, jump hosts, tunnels and ~/.ssh/config.'),
+  C('azure-cli', 'Azure CLI', 'cloud', 'Logging in, subscriptions, resource groups and everyday resource commands.'),
+  C('aws-cli', 'AWS CLI', 'cloud', 'Profiles, SSO, queries and the commands used most.'),
+  C('cloud-service-equivalents', 'Azure ↔ AWS ↔ Google Cloud equivalents', 'cloud', 'The same service under three names.'),
+  C('bicep', 'Bicep', 'cloud', 'Syntax, parameters, modules and deployment commands.'),
+  C('terraform', 'Terraform', 'cloud', 'The workflow, state commands, variables and modules.'),
+  C('kql', 'KQL (Kusto)', 'data', 'Operators, joins, time functions and common log queries.'),
+  C('sql-joins', 'SQL joins', 'data', 'Every join type with a picture and an example.'),
+  C('regular-expressions', 'Regular expressions', 'data', 'Tokens, quantifiers, groups and lookarounds, with flavour differences.'),
+  C('archimate-notation', 'ArchiMate 3.2 notation', 'architecture', 'Every element by layer with its symbol, the eleven relationships and common mistakes.', 'live'),
+  C('c4-model', 'C4 model notation', 'architecture', 'The abstractions, the diagram levels, notation rules and common mistakes.', 'live'),
+  C('togaf-adm', 'TOGAF ADM at a glance', 'architecture', 'The ADM phases, what each produces and the core concepts, in our own words.', 'live'),
+]

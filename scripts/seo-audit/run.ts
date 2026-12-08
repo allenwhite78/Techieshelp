@@ -37,7 +37,7 @@ async function main() {
   const discovered = new Set<string>()
   for (const p of ['/apps', '/tags', '/walkthroughs', '/roadmap']) {
     const r = await get(p)
-    for (const m of r.text.matchAll(/href="(\/(?:apps|tags|walkthroughs|topics|articles)\/[a-z0-9-]+)"/g)) discovered.add(m[1])
+    for (const m of r.text.matchAll(/href="(\/(?:apps|tags|walkthroughs|topics|articles|cheat-sheets)\/[a-z0-9-]+)"/g)) discovered.add(m[1])
   }
   const paths = [...new Set([...listed, ...indexes, ...discovered, '/search', '/embed/walkthroughs/kerberos-authentication'])].sort()
 

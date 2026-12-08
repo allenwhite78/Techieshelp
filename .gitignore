@@ -48,3 +48,6 @@ node_modules/
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Cheat sheet PDFs and thumbnails: rendered in GitHub Actions when the image is built
+/public/cheat-sheets/

@@ -1,0 +1,125 @@
+import type { Sheet } from '../types'
+
+export const sheet: Sheet = {
+  slug: 'tls-versions-cipher-suites',
+  title: 'TLS versions and cipher suites cheat sheet',
+  area: 'networking',
+  summary: 'Which TLS versions to allow, how to read a cipher suite name, which suites to prefer and avoid, and the commands to test a server.',
+  description: 'TLS versions and cipher suites explained: what to enable and disable, how to read a suite name, TLS 1.3 suites, certificate lifetimes and openssl test commands.',
+  inShort:
+    'Allow TLS 1.2 and TLS 1.3 only: SSL 2.0 and 3.0 are prohibited and TLS 1.0 and 1.1 were formally deprecated in 2021 (RFC 8996). For TLS 1.2, prefer ECDHE key exchange with AEAD ciphers (AES-GCM or ChaCha20-Poly1305); TLS 1.3 only has five suites, all of them strong. Public TLS certificates are getting shorter lives: 200 days from March 2026, falling to 47 days by 2029.',
+  version: '1.0',
+  checked: '2026-12-08',
+  pages: 1,
+  tools: ['tls-config-generator', 'ssl-certificate-csr-toolkit'],
+  walkthroughs: ['tls-13-handshake', 'pki-certificate-chain'],
+  sheets: ['http-status-codes', 'common-ports'],
+  articles: ['tls-configuration-best-practice', 'tls-certificates-200-day-validity-san-csr'],
+  sources: [
+    { title: 'RFC 8446: TLS 1.3', url: 'https://www.rfc-editor.org/rfc/rfc8446' },
+    { title: 'RFC 8996: Deprecating TLS 1.0 and TLS 1.1', url: 'https://www.rfc-editor.org/rfc/rfc8996' },
+    { title: 'RFC 9325 (BCP 195): Recommendations for secure use of TLS', url: 'https://www.rfc-editor.org/rfc/rfc9325' },
+    { title: 'RFC 7465: Prohibiting RC4 cipher suites', url: 'https://www.rfc-editor.org/rfc/rfc7465' },
+    { title: 'IANA TLS Cipher Suites registry', url: 'https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4' },
+    { title: 'CA/Browser Forum Ballot SC-081v3 (certificate validity)', url: 'https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/' },
+    { title: 'Microsoft: Get-TlsCipherSuite', url: 'https://learn.microsoft.com/powershell/module/tls/get-tlsciphersuite' },
+  ],
+  faqs: [
+    { question: 'Should I still allow TLS 1.0 or 1.1?', answer: 'No. RFC 8996 deprecated both in 2021, and modern browsers no longer connect with them. Only keep them for a specific legacy client you can’t replace, and isolate it.' },
+    { question: 'What does a cipher suite name mean?', answer: 'In TLS 1.2, TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256 means ECDHE key exchange, an RSA certificate, AES-128 in GCM mode for encryption, and SHA-256 for the handshake’s hash. TLS 1.3 names only list the cipher and hash, because key exchange is always ephemeral.' },
+    { question: 'How long can a public TLS certificate be valid?', answer: 'Under CA/Browser Forum ballot SC-081v3, the maximum is 200 days from 15 March 2026, 100 days from 15 March 2027 and 47 days from 15 March 2029. Automate renewal (ACME) before the limits fall.' },
+  ],
+  blocks: [
+    {
+      kind: 'table',
+      title: 'Protocol versions',
+      columns: ['Version', 'Year', 'Status'],
+      rows: [
+        ['SSL 2.0', '1995', 'Prohibited (RFC 6176). Disable.'],
+        ['SSL 3.0', '1996', 'Deprecated (RFC 7568, POODLE). Disable.'],
+        ['TLS 1.0', '1999', 'Deprecated (RFC 8996). Disable.'],
+        ['TLS 1.1', '2006', 'Deprecated (RFC 8996). Disable.'],
+        ['TLS 1.2', '2008', 'Supported (RFC 5246). Keep, with strong suites.'],
+        ['TLS 1.3', '2018', 'Recommended (RFC 8446). Enable.'],
+      ],
+    },
+    {
+      kind: 'kv',
+      title: 'Reading a TLS 1.2 suite name',
+      note: 'TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256',
+      items: [
+        { k: 'ECDHE', v: 'Key exchange: ephemeral elliptic-curve Diffie-Hellman, giving forward secrecy' },
+        { k: 'RSA', v: 'Authentication: the certificate’s key type (or ECDSA)' },
+        { k: 'AES_128_GCM', v: 'Bulk cipher and mode: AES-128 in GCM, an AEAD mode' },
+        { k: 'SHA256', v: 'Hash used by the handshake’s PRF' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'TLS 1.3 cipher suites (all five)',
+      columns: ['Suite', 'Notes'],
+      mono: [0],
+      rows: [
+        ['TLS_AES_128_GCM_SHA256', 'Mandatory to implement'],
+        ['TLS_AES_256_GCM_SHA384', ''],
+        ['TLS_CHACHA20_POLY1305_SHA256', 'Fast on devices without AES hardware'],
+        ['TLS_AES_128_CCM_SHA256', 'Mostly IoT; rarely enabled on servers'],
+        ['TLS_AES_128_CCM_8_SHA256', 'Short tag; not for general use'],
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Good TLS 1.2 suites (RFC 9325)',
+      columns: ['Suite'],
+      mono: [0],
+      rows: [
+        ['TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256'],
+        ['TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384'],
+        ['TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256'],
+        ['TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384'],
+        ['TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256'],
+        ['TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256'],
+      ],
+    },
+    {
+      kind: 'list',
+      title: 'Disable',
+      items: [
+        'NULL, EXPORT and anonymous (anon / ADH / AECDH) suites',
+        'RC4 (prohibited by RFC 7465) and 3DES (Sweet32)',
+        'Static RSA key exchange (TLS_RSA_WITH_…): no forward secrecy',
+        'Prefer AEAD (GCM, ChaCha20-Poly1305) over CBC-mode suites',
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Test a server',
+      items: [
+        { cmd: 'openssl s_client -connect www.example.com:443 -servername www.example.com -tls1_3 </dev/null', desc: 'Does it speak TLS 1.3? Shows the suite chosen' },
+        { cmd: 'openssl s_client -connect www.example.com:443 -tls1_1 </dev/null', desc: 'Should fail on a hardened server' },
+        { cmd: 'openssl s_client -connect www.example.com:443 -servername www.example.com </dev/null 2>/dev/null | openssl x509 -noout -subject -issuer -dates', desc: 'Certificate subject, issuer and expiry' },
+        { cmd: 'nmap --script ssl-enum-ciphers -p 443 www.example.com', desc: 'Every version and suite offered' },
+        { cmd: 'Get-TlsCipherSuite | Format-Table Name', desc: 'Windows: enabled suites, in order' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Public certificate maximum validity (CA/B Forum SC-081v3)',
+      columns: ['Issued from', 'Maximum'],
+      rows: [
+        ['15 March 2026', '200 days'],
+        ['15 March 2027', '100 days'],
+        ['15 March 2029', '47 days'],
+      ],
+    },
+    {
+      kind: 'gotchas',
+      title: 'Gotchas',
+      items: [
+        'An ECDSA certificate only works with *_ECDSA_* suites, and an RSA certificate with *_RSA_* suites in TLS 1.2.',
+        'Load balancers and CDNs terminate TLS: harden them too, not just the web server.',
+        'Old Java, .NET Framework and embedded clients may only speak TLS 1.0: find them before you switch it off.',
+      ],
+    },
+  ],
+}

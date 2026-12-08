@@ -32,6 +32,7 @@ import * as migration_20261207_145249_wave9_speech from './20261207_145249_wave9
 import * as migration_20261207_212511_wave10a_walkthroughs from './20261207_212511_wave10a_walkthroughs'
 import * as migration_20261207_231036_seo_ai_retrofit from './20261207_231036_seo_ai_retrofit'
 import * as migration_20261208_080738_patch_tuesday from './20261208_080738_patch_tuesday'
+import * as migration_20261208_115343_cheat_sheets from './20261208_115343_cheat_sheets'
 
 export const migrations = [
   {
@@ -203,5 +204,10 @@ export const migrations = [
     up: migration_20261208_080738_patch_tuesday.up,
     down: migration_20261208_080738_patch_tuesday.down,
     name: '20261208_080738_patch_tuesday',
+  },
+  {
+    up: migration_20261208_115343_cheat_sheets.up,
+    down: migration_20261208_115343_cheat_sheets.down,
+    name: '20261208_115343_cheat_sheets',
   },
 ]

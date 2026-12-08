@@ -12,7 +12,7 @@ import TrustBadge from '@/components/TrustBadge'
 import ShareBar from '@/components/ShareBar'
 import { absoluteUrl } from '@/lib/site'
 import { appRegistry } from '@/apps/registry'
-import { getApp, getWalkthroughsForApp } from '@/lib/data'
+import { getApp, getCheatSheetsForApp, getWalkthroughsForApp } from '@/lib/data'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import { getAppsWhere, getArticlesWhere, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
 import { appLd, faqLd, howToLd, pageMeta } from '@/lib/seo'
@@ -53,11 +53,12 @@ export default async function AppPage({ params, searchParams }: P) {
   const Tool = app.appType === 'internal' && app.component ? appRegistry[app.component] : null
 
   const pinnedArticles = await getArticlesWhere({ relatedApps: { contains: app.id } }, 3)
-  const [reading, similar, moreInCat, walks] = await Promise.all([
+  const [reading, similar, moreInCat, walks, sheets] = await Promise.all([
     relatedArticles({ tagIds, catIds, pinned: pinnedArticles, limit: 3 }),
     relatedApps({ excludeId: app.id, tagIds, catIds, pinned: objs<App>(app.relatedApps), limit: 3 }),
     primary ? getAppsWhere({ and: [{ categories: { contains: primary.id } }, { id: { not_equals: app.id } }] }, 6) : Promise.resolve([] as App[]),
     getWalkthroughsForApp(app.id),
+    getCheatSheetsForApp(app.id),
   ])
   const similarIds = similar.map((s) => s.id)
   const moreOnly = moreInCat.filter((m) => !similarIds.includes(m.id))
@@ -193,6 +194,12 @@ export default async function AppPage({ params, searchParams }: P) {
         <section className="section" style={{ paddingBottom: 0 }}>
           <div className="section-head"><h2>See how it works</h2><Link href="/walkthroughs" className="link-arrow">All walkthroughs →</Link></div>
           <div className="wt-grid">{walks.map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
+        </section>
+      )}
+      {sheets.length > 0 && (
+        <section className="section" style={{ paddingBottom: 0 }}>
+          <div className="section-head"><h2>Cheat sheets</h2><Link href="/cheat-sheets" className="link-arrow">All cheat sheets →</Link></div>
+          <ul className="sheet-links">{sheets.map((c) => <li key={c.id}><Link href={`/cheat-sheets/${c.slug}`}>{c.title} cheat sheet</Link></li>)}</ul>
         </section>
       )}
       {reading.length > 0 && (

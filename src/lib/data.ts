@@ -3,7 +3,7 @@ import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
-import type { Ad, App, Article, Integration, PatchRelease as PatchReleaseRow, SiteSetting, Walkthrough } from '@/payload-types'
+import type { Ad, App, Article, CheatSheet, Integration, PatchRelease as PatchReleaseRow, SiteSetting, Walkthrough } from '@/payload-types'
 import { PATCH_TAG } from '@/collections/PatchReleases'
 import type { PatchRelease as PatchReleaseData } from '@/patch-tuesday/types'
 
@@ -187,3 +187,22 @@ export const getPatchRelease = unstable_cache(
   ['patch-release'],
   { tags: [PATCH_TAG], revalidate: 3600 },
 )
+
+/* ---------------------------------------------------------------- Cheat sheets */
+
+export async function getCheatSheets(opts: { includePlanned?: boolean } = {}): Promise<CheatSheet[]> {
+  const p = await getClient()
+  const res = await p.find({ collection: 'cheat-sheets', where: opts.includePlanned ? {} : { status: { equals: 'live' } }, sort: 'order', limit: 200, depth: 0 })
+  return res.docs
+}
+export const getCheatSheet = cache(async (slug: string): Promise<CheatSheet | null> => {
+  const p = await getClient()
+  const res = await p.find({ collection: 'cheat-sheets', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
+  return res.docs[0] ?? null
+})
+/** Live cheat sheets that list a tool as related, for the tool's page. */
+export async function getCheatSheetsForApp(appId: number): Promise<CheatSheet[]> {
+  const p = await getClient()
+  const res = await p.find({ collection: 'cheat-sheets', where: { and: [{ status: { equals: 'live' } }, { relatedApps: { contains: appId } }] }, limit: 6, depth: 0 })
+  return res.docs
+}

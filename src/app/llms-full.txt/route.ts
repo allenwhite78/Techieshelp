@@ -1,5 +1,8 @@
-import { getApps, getArticles, getPatchRelease, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
+import { getApps, getArticles, getCheatSheets, getPatchRelease, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
 import { releaseMarkdown } from '@/patch-tuesday/view'
+import { getSheet } from '@/cheatsheets'
+import { sheetMarkdown } from '@/cheatsheets/markdown'
+import { contentDate } from '@/lib/contentDate'
 import { articleMarkdown, toolMarkdown, walkthroughMarkdown } from '@/lib/twins'
 import { absoluteUrl } from '@/lib/site'
 
@@ -15,7 +18,9 @@ const CAP = 1_500_000
 export async function GET() {
   const [s, apps, articles, walks, patches] = await Promise.all([getSettings(), getApps(), getArticles({ limit: 5000 }), getWalkthroughs(), getPatchReleaseList()])
   const latest = patches[0] ? await getPatchRelease(patches[0].slug) : null
+  const sheetDocs = await getCheatSheets()
   const sections: { label: string; docs: string[] }[] = [
+    { label: 'Cheat sheets', docs: sheetDocs.map((c) => [c, getSheet(c.slug)] as const).filter(([, x]) => x).map(([c, x]) => sheetMarkdown(x!, absoluteUrl(`/cheat-sheets/${c.slug}`), contentDate(c))) },
     { label: 'Patch Tuesday (latest month)', docs: latest ? [releaseMarkdown(latest.data, absoluteUrl(`/patch-tuesday/${latest.slug}`), latest.contentUpdatedAt ?? latest.updatedAt)] : [] },
     { label: 'Walkthroughs', docs: walks.filter((w) => w.status !== 'planned').map(walkthroughMarkdown).filter((m): m is string => !!m) },
     { label: 'Tools', docs: apps.filter((a) => a.status === 'live' || a.status === 'beta').map(toolMarkdown) },
