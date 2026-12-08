@@ -31,7 +31,8 @@ const url = z.string().url()
 const kb = z.string().regex(/^KB\d{6,8}$/)
 
 export const cveSchema = z.object({
-  id: z.string().regex(/^CVE-\d{4}-\d{4,}$/),
+  /** CVE-yyyy-n, or an MSRC advisory (ADVyyxxxx) when Microsoft lists one in the release. */
+  id: z.string().regex(/^(CVE-\d{4}-\d{4,}|ADV\d{6})$/),
   title: z.string().min(3),
   family: z.enum(FAMILY_IDS),
   families: z.array(z.enum(FAMILY_IDS)).min(1),

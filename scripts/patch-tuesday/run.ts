@@ -100,7 +100,7 @@ async function buildMonth(f: Fetcher, list: UpdateListItem[], month: string, sha
   }
   // First pass without KB pages tells us which Windows KBs this month has; then read those KB articles.
   const first = buildRelease({ month, documents, docs, kev: shared.kev, history: shared.history, kbPages: new Map(), health: new Map(), lifecycle: shared.lifecycle, previous, problems: [], now: new Date().toISOString() })
-  const kbPages = new Map<string, { url: string; page: KbPage | null }>()
+  const kbPages = new Map<string, { url: string; page: KbPage | null; reason?: string }>()
   const problems: Problem[] = [...shared.problems]
   const lcu = first.release.updates.filter((u) => ['windows-11', 'windows-server', 'windows-10'].includes(u.family) && u.kb && u.kind !== 'Hotpatch')
   for (const u of lcu) {
@@ -109,15 +109,14 @@ async function buildMonth(f: Fetcher, list: UpdateListItem[], month: string, sha
     const r = await f.get(url)
     const page = r.ok ? parseKb(r.body, r.url) : null
     const bad = page ? kbLooksRight(page, true) : `HTTP ${r.status}`
-    if (bad) problems.push({ level: 'error', source: `KB article ${u.kb}`, message: `${bad} Couldn't read Microsoft's known-issues page automatically. Check the linked page.`, url })
-    kbPages.set(u.kb!, { url: r.url || url, page: bad ? null : page })
+    if (!r.ok) console.log(`  ${url} → ${r.status}: ${r.body.replace(/\s+/g, ' ').slice(0, 300)}`)
+    kbPages.set(u.kb!, { url: r.url || url, page: bad ? null : page, reason: bad ?? undefined })
   }
   const versionsHere = new Set(first.release.updates.map((u) => u.version))
-  const health = new Map<string, { url: string; issues: HealthIssue[] | null }>()
+  const health = new Map<string, { url: string; issues: HealthIssue[] | null; reason?: string }>()
   for (const [v, h] of shared.health) {
     if (!versionsHere.has(v)) continue
-    if (h.problem) problems.push({ level: 'error', source: `Release health: ${v}`, message: `${h.problem} Couldn't read Microsoft's known-issues page automatically. Check the linked page.`, url: h.url })
-    health.set(v, { url: h.url, issues: h.issues })
+    health.set(v, { url: h.url, issues: h.issues, reason: h.problem })
   }
   return buildRelease({ month, documents, docs, kev: shared.kev, history: shared.history, kbPages, health, lifecycle: shared.lifecycle, previous, problems, now: new Date().toISOString() })
 }

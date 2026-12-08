@@ -32,9 +32,9 @@ export type BuildInput = {
   kev: KevEntry[]
   history: HistoryEntry[]
   /** KB → parsed page (null when the page couldn't be read). */
-  kbPages: Map<string, { url: string; page: KbPage | null }>
+  kbPages: Map<string, { url: string; page: KbPage | null; reason?: string }>
   /** Version ("Windows 11, version 24H2") → issues from its release-health page; null when unreadable. */
-  health: Map<string, { url: string; issues: HealthIssue[] | null }>
+  health: Map<string, { url: string; issues: HealthIssue[] | null; reason?: string }>
   lifecycle: Win11Lifecycle[]
   previous?: PatchRelease | null
   problems: Problem[]
@@ -186,7 +186,7 @@ export function buildRelease(input: BuildInput): { release: PatchRelease; proble
         family: f.family,
         version: f.version,
         kb: f.kb,
-        kind: f.kind,
+        kind: page && /servicing stack update/i.test(page.title) ? 'Servicing stack update' : f.kind,
         build: f.build,
         restart: f.restart,
         kbUrl: url,
@@ -204,8 +204,9 @@ export function buildRelease(input: BuildInput): { release: PatchRelease; proble
     .sort((a, b) => FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family) || b.version.localeCompare(a.version, 'en', { numeric: true }) || (a.kind === 'Hotpatch' ? 1 : 0) - (b.kind === 'Hotpatch' ? 1 : 0))
 
   // Unreadable sources: say so on the page rather than showing nothing.
-  for (const [kbId, info] of input.kbPages) if (!info.page) problems.push({ level: 'error', source: `KB article ${kbId}`, message: "Couldn't read Microsoft's known-issues page automatically. Check the linked page.", url: info.url })
-  for (const [v, info] of input.health) if (!info.issues) problems.push({ level: 'error', source: `Release health: ${v}`, message: "Couldn't read Microsoft's known-issues page automatically. Check the linked page.", url: info.url })
+  const unread = "Couldn't read Microsoft's known-issues page automatically. Check the linked page."
+  for (const [kbId, info] of input.kbPages) if (!info.page) problems.push({ level: 'error', source: `KB article ${kbId}`, message: info.reason ? `${unread} (${info.reason})` : unread, url: info.url })
+  for (const [v, info] of input.health) if (!info.issues) problems.push({ level: 'error', source: `Release health: ${v}`, message: info.reason ? `${unread} (${info.reason})` : unread, url: info.url })
   if (norm.unknownProducts.length) problems.push({ source: 'Product families', level: 'warning', message: `Products not in the family table yet: ${norm.unknownProducts.slice(0, 20).join(', ')}${norm.unknownProducts.length > 20 ? '…' : ''}`, url: null })
 
   // Tier 3 is "everything else": the page derives it, so only tiers 1 and 2 are stored.

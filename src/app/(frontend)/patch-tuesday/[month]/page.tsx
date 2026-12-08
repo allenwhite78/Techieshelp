@@ -10,14 +10,14 @@ import { Faq, InShort } from '@/components/Blocks'
 import { getPatchRelease, getPatchReleaseList } from '@/lib/data'
 import { faqLd, pageMeta, patchReleaseLd } from '@/lib/seo'
 import { absoluteUrl, formatDate } from '@/lib/site'
-import CveFilters from '@/patch-tuesday/CveFilters'
+import CveTable, { type Row } from '@/patch-tuesday/CveTable'
 import { FAMILY_LABELS } from '@/patch-tuesday/families'
 import { ROLLOUT_RINGS, TIER_LABELS, buildUbr } from '@/patch-tuesday/guidance'
 import { MiniMarkdown } from '@/patch-tuesday/miniMarkdown'
 import { playbookFor } from '@/patch-tuesday/playbooks'
 import { DISCLAIMER, SOURCE_LINE, descriptionFor } from '@/patch-tuesday/text'
 import { monthLabel, type Cve, type PatchRelease } from '@/patch-tuesday/types'
-import { FILTER_DEFAULTS, cveTier, filterOptions, matches, updatesByFamily, verifySnippet, type CveFilter } from '@/patch-tuesday/view'
+import { FILTER_DEFAULTS, cveTier, filterOptions, updatesByFamily, verifySnippet } from '@/patch-tuesday/view'
 import { BarList, SevChip, StatTiles, StatusChip } from '@/patch-tuesday/parts'
 
 type P = { params: Promise<{ month: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
@@ -45,8 +45,6 @@ export async function generateMetadata({ params, searchParams }: P): Promise<Met
   })
 }
 
-const yesNo = (b: boolean) => (b ? 'Yes' : 'No')
-
 function CveLink({ c }: { c: Cve }) {
   return (
     <a href={c.url} rel="noopener" target="_blank">
@@ -68,10 +66,22 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
   const tier = (t: 1 | 2) => r.priorities.filter((p) => p.tier === t)
   const manual = r.cves.filter((c) => c.manualSteps && c.customerAction !== 'not-required')
   const opts = filterOptions(r)
-  const f: CveFilter = { ...FILTER_DEFAULTS, ...Object.fromEntries(Object.keys(FILTER_DEFAULTS).map((k) => [k, typeof query[k] === 'string' ? (query[k] as string) : FILTER_DEFAULTS[k as keyof CveFilter]])) }
   const priorityIndex = new Map(r.priorities.map((p, i) => [p.cve, i]))
-  const rows = [...r.cves].sort((a, b) => (cveTier(a) || 4) - (cveTier(b) || 4) || (priorityIndex.get(a.id) ?? 1e9) - (priorityIndex.get(b.id) ?? 1e9) || (b.cvss ?? 0) - (a.cvss ?? 0) || a.id.localeCompare(b.id, 'en', { numeric: true }))
-  const idOrder = new Map([...r.cves].sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true })).map((c, i) => [c.id, i]))
+  const ranked = [...r.cves].sort((a, b) => (cveTier(a) || 4) - (cveTier(b) || 4) || (priorityIndex.get(a.id) ?? 1e9) - (priorityIndex.get(b.id) ?? 1e9) || (b.cvss ?? 0) - (a.cvss ?? 0) || a.id.localeCompare(b.id, 'en', { numeric: true }))
+  const tableRows: Row[] = ranked.map((c, k) => [
+    c.id,
+    c.title,
+    FAMILY_LABELS[c.family],
+    c.families.join(' '),
+    c.severity ?? '',
+    c.impact ?? '',
+    c.cvss,
+    [c.exploited && 'exploited', c.disclosed && 'disclosed', c.kev && 'kev', /More Likely/i.test(c.exploitability ?? '') && 'more-likely', c.customerAction === 'not-required' && 'no-action'].filter(Boolean).join(' '),
+    c.kbs.slice(0, 3).join(' ') + (c.kbs.length > 3 ? ' …' : ''),
+    c.kev?.dueDate ?? '',
+    k,
+    c.url,
+  ])
   const issuesById = new Map(r.knownIssues.map((k) => [k.id, k]))
   const list = await getPatchReleaseList()
   const i = list.findIndex((x) => x.slug === r.slug)
@@ -290,60 +300,8 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
       </section>
 
       <section aria-labelledby="all-cves">
-        <h2 className="sub" id="all-cves">
-          All CVEs <span className="muted" id="cve-count">{r.cves.length.toLocaleString('en-GB')} CVEs</span>
-        </h2>
-        <CveFilters slug={r.slug} query={query} total={r.cves.length} {...opts} />
-        <div className="table-wrap pt-cves" tabIndex={0} role="region" aria-label="All CVEs">
-          <table className="pt-table">
-            <thead>
-              <tr>
-                <th scope="col">CVE</th>
-                <th scope="col">Title</th>
-                <th scope="col">Product</th>
-                <th scope="col">Severity</th>
-                <th scope="col">Impact</th>
-                <th scope="col">CVSS</th>
-                <th scope="col">Exploited</th>
-                <th scope="col">Disclosed</th>
-                <th scope="col">KEV</th>
-                <th scope="col">KB</th>
-              </tr>
-            </thead>
-            <tbody id="cve-rows">
-              {rows.map((c, k) => {
-                const flags = [c.exploited && 'exploited', c.disclosed && 'disclosed', c.kev && 'kev', /More Likely/i.test(c.exploitability ?? '') && 'more-likely', c.customerAction === 'not-required' && 'no-action'].filter(Boolean).join(' ')
-                return (
-                  <tr
-                    key={c.id}
-                    data-cve={c.id}
-                    data-families={c.families.join(' ')}
-                    data-severity={c.severity ?? ''}
-                    data-impact={c.impact ?? ''}
-                    data-flags={flags}
-                    data-cvss={c.cvss ?? 0}
-                    data-priority={k}
-                    data-order={idOrder.get(c.id)}
-                    data-search={`${c.id} ${c.title} ${c.kbs.join(' ')} ${c.tag ?? ''}`.toLowerCase()}
-                    hidden={!matches(c, f) || undefined}
-                    className={c.exploited || c.kev ? 'pt-hot' : undefined}
-                  >
-                    <td className="mono"><CveLink c={c} /></td>
-                    <td>{c.title}</td>
-                    <td>{FAMILY_LABELS[c.family]}</td>
-                    <td><SevChip s={c.severity} /></td>
-                    <td>{c.impact ?? '—'}</td>
-                    <td className="mono">{c.cvss ?? '—'}</td>
-                    <td>{yesNo(c.exploited)}</td>
-                    <td>{yesNo(c.disclosed)}</td>
-                    <td>{c.kev ? <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener" target="_blank">Yes{c.kev.dueDate ? ` (due ${c.kev.dueDate})` : ''}</a> : 'No'}</td>
-                    <td className="mono">{c.customerAction === 'not-required' ? <span className="muted">No action</span> : c.kbs.slice(0, 3).join(' ') || '—'}{c.kbs.length > 3 ? ' …' : ''}</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
+        <h2 className="sub" id="all-cves">All CVEs</h2>
+        <CveTable slug={r.slug} query={query} rows={tableRows} {...opts} />
       </section>
 
       <section aria-labelledby="known-issues">

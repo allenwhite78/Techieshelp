@@ -87,10 +87,13 @@ export function parseKb(html: string, url: string): KbPage {
   return { title, hasKnownIssuesSection: Boolean(kiHeading), knownIssues, prerequisites, channels, links: { knownIssues: kiHeading ? `${url}#${kiHeading.getAttribute('id') ?? 'known-issues-in-this-update'}` : null } }
 }
 
-/** Windows cumulative-update KBs always have a known-issues heading (it says "none" when there are none). */
+/**
+ * Windows cumulative-update KBs always have a known-issues heading. Servicing stack update KBs (which CVRF
+ * also lists for some versions, e.g. Windows Server 2016 and 2012 R2) never do, so they're exempt.
+ */
 export function kbLooksRight(page: KbPage, isWindowsLcu: boolean): string | null {
   if (!page.title) return 'No page title (h1) found.'
-  if (isWindowsLcu && !page.hasKnownIssuesSection) return 'The "Known issues in this update" section is missing.'
+  if (isWindowsLcu && !page.hasKnownIssuesSection && !/servicing stack update/i.test(page.title)) return 'The "Known issues in this update" section is missing.'
   return null
 }
 
