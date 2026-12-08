@@ -24,7 +24,17 @@ export class Fetcher {
     return join(this.cacheDir, createHash('sha256').update(url).digest('hex').slice(0, 32))
   }
 
+  /** GET with one slower retry when the server says it's busy (429/5xx). */
   async get(url: string, accept = 'text/html'): Promise<FetchResult> {
+    const r = await this.once(url, accept)
+    if (r.status === 429 || r.status >= 500 || r.status === 0) {
+      await new Promise((res) => setTimeout(res, 15_000))
+      return this.once(url, accept)
+    }
+    return r
+  }
+
+  private async once(url: string, accept: string): Promise<FetchResult> {
     await mkdir(this.cacheDir, { recursive: true })
     const wait = this.last + this.pauseMs - Date.now()
     if (wait > 0) await new Promise((r) => setTimeout(r, wait))

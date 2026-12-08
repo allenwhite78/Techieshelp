@@ -105,8 +105,11 @@ async function buildMonth(f: Fetcher, list: UpdateListItem[], month: string, sha
   const lcu = first.release.updates.filter((u) => ['windows-11', 'windows-server', 'windows-10'].includes(u.family) && u.kb && u.kind !== 'Hotpatch')
   for (const u of lcu) {
     if (kbPages.has(u.kb!)) continue
-    const url = u.kbUrl ?? `https://support.microsoft.com/help/${u.kb!.slice(2)}`
-    const r = await f.get(url)
+    // Prefer the update-history link; if Microsoft has moved that page, fall back to the short /help/<n> link.
+    const short = `https://support.microsoft.com/help/${u.kb!.slice(2)}`
+    const url = u.kbUrl ?? short
+    let r = await f.get(url)
+    if (!r.ok && url !== short) r = await f.get(short)
     const page = r.ok ? parseKb(r.body, r.url) : null
     const bad = page ? kbLooksRight(page, true) : `HTTP ${r.status}`
     if (!r.ok) console.log(`  ${url} → ${r.status}: ${r.body.replace(/\s+/g, ' ').slice(0, 300)}`)

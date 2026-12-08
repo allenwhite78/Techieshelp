@@ -23,11 +23,10 @@ jobs:
       - run: npx tsx scripts/patch-tuesday/run.ts --backfill 6 --dry-run --out pt-out
         env:
           PT_CACHE_DIR: .pt-cache
-      - name: Commit the built releases (not the raw CVRF) for local page testing
+      - name: Print the latest month (gzip+base64) for local page testing
         run: |
-          mkdir -p dryrun && cp pt-out/*.json dryrun/ 2>/dev/null || true
-          rm -f dryrun/raw-cvrf-*.json
-          ls -la dryrun
+          f=$(ls pt-out/20*.json | sort | tail -1); echo "$f"
+          echo "BEGIN-PT-B64"; gzip -9c "$f" | base64 -w 0; echo; echo "END-PT-B64"
       - uses: actions/upload-artifact@v4
         with:
           name: pt-dryrun
