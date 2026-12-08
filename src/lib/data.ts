@@ -4,7 +4,7 @@ import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
 import { cachedQuery } from './contentCache'
-import type { Ad, App, Article, CheatSheet, Integration, PatchRelease as PatchReleaseRow, SiteSetting, Walkthrough } from '@/payload-types'
+import type { Ad, App, Article, CheatSheet, Integration, Template, PatchRelease as PatchReleaseRow, SiteSetting, Walkthrough } from '@/payload-types'
 import { PATCH_TAG } from '@/collections/PatchReleases'
 import type { PatchRelease as PatchReleaseData } from '@/patch-tuesday/types'
 
@@ -235,6 +235,22 @@ export const getCheatSheet = cache(async (slug: string): Promise<CheatSheet | nu
   const res = await p.find({ collection: 'cheat-sheets', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
   return res.docs[0] ?? null
 })
+/* ---------------------------------------------------------------- Templates */
+
+/** Public means Live in the code AND ticked "QA checked" by an editor after testing in real Office. */
+export const isPublicTemplate = (t: Pick<Template, 'status' | 'qaChecked'>) => t.status === 'live' && t.qaChecked === true
+
+export async function getTemplates(opts: { includeUnpublished?: boolean } = {}): Promise<Template[]> {
+  const p = await getClient()
+  const res = await p.find({ collection: 'templates', where: opts.includeUnpublished ? {} : { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }] }, sort: 'order', limit: 200, depth: 0 })
+  return res.docs
+}
+export const getTemplate = cache(async (slug: string): Promise<Template | null> => {
+  const p = await getClient()
+  const res = await p.find({ collection: 'templates', where: { slug: { equals: slug } }, limit: 1, depth: 1 })
+  return res.docs[0] ?? null
+})
+
 /** Live cheat sheets that list a tool as related, for the tool's page. */
 export async function getCheatSheetsForApp(appId: number): Promise<CheatSheet[]> {
   const p = await getClient()

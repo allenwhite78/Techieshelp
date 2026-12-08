@@ -332,6 +332,16 @@ docker image rm ghcr.io/allenwhite78/techieshelp:seed
 
 It ends with `[walkthroughs] done ✓ … created, … updated`. Run it after `sync:tools` and `import:articles`, so related tools and articles can be linked.
 
+**When a release adds or changes templates** (`templates/content/`, `src/templates/`), the Word and PowerPoint files, previews and PDF are already in the new image (GitHub Actions builds them). Sync the pages:
+
+```bash
+docker compose --profile seed pull techieshelp-seed
+docker compose --profile seed run --rm techieshelp-seed npm run sync:templates
+docker image rm ghcr.io/allenwhite78/techieshelp:seed
+```
+
+It ends with `[templates] done ✓ … created, … updated`. A template stays "coming soon" (not indexed, no downloads) until you tick **QA checked** on it in the admin (**Content → Templates**). Tick it only after opening the current files from the template's page in real Office: fonts, placeholders and prompts, heading numbering, contents update (Word), layouts (PowerPoint), a re-colour test with Design → Colors, and print preview. Note what you checked in **QA notes**. Never set `CI_MARK_TEMPLATES_QA` on the server: it's only for the SEO check in CI.
+
 **Patch Tuesday bot (one-off set-up).** The monthly Patch Tuesday pages are written by a bot that runs in GitHub Actions, never on the droplet. It signs in to the site's API as its own limited user:
 
 1. In the admin, go to **Users → Create new**. Email `patch-bot@techieshelp.com` (it never receives mail), any long random password, **Role: Patch Tuesday bot (API only)**. Tick **Enable API key**, then save and copy the key it shows.

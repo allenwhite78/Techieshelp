@@ -2,6 +2,7 @@ import { contentDate } from '@/lib/contentDate'
 import type { MetadataRoute } from 'next'
 import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getWalkthroughs } from '@/lib/data'
 import { getSheet } from '@/cheatsheets'
+import { getPublicTemplates } from '@/templates/public'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
@@ -9,6 +10,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [apps, articles, cats, tags, walkthroughs, patches, sheets] = await Promise.all([getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getTagsWithCounts(), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
+  const templates = await getPublicTemplates()
   const now = new Date()
   return [
     { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'daily', priority: 1 },
@@ -17,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/walkthroughs'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/patch-tuesday'), lastModified: patches[0] ? new Date(patches[0].contentUpdatedAt ?? patches[0].updatedAt) : now, changeFrequency: 'daily', priority: 0.8 },
     { url: absoluteUrl('/cheat-sheets'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: absoluteUrl('/templates'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/patch-tuesday/about'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/topics'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: absoluteUrl('/tags'), lastModified: now, changeFrequency: 'weekly', priority: 0.4 },
@@ -27,6 +30,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => ({ url: absoluteUrl(`/apps/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'weekly' as const, priority: a.status === 'live' ? 0.9 : 0.5 })),
     ...walkthroughs.map((w) => ({ url: absoluteUrl(`/walkthroughs/${w.slug}`), lastModified: new Date(contentDate(w)), changeFrequency: 'monthly' as const, priority: w.status === 'live' ? 0.8 : 0.5 })),
     ...sheets.filter((c) => getSheet(c.slug)).map((c) => ({ url: absoluteUrl(`/cheat-sheets/${c.slug}`), lastModified: new Date(contentDate(c)), changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...templates.map(({ doc }) => ({ url: absoluteUrl(`/templates/${doc.slug}`), lastModified: new Date(contentDate(doc)), changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...patches.map((r, i) => ({ url: absoluteUrl(`/patch-tuesday/${r.slug}`), lastModified: new Date(r.contentUpdatedAt ?? r.updatedAt), changeFrequency: (i === 0 ? 'daily' : 'monthly') as 'daily' | 'monthly', priority: i === 0 ? 0.9 : 0.6 })),
     ...articles.docs.map((a) => ({ url: absoluteUrl(`/articles/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...cats.map((c) => ({ url: absoluteUrl(`/topics/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7 })),

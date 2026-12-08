@@ -1,0 +1,217 @@
+# Solution Architecture Document (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: solution-architecture-document
+name: Solution Architecture Document
+format: word
+category: architecture
+version: '1.0'
+summary: A complete solution architecture document with guidance in every section, from context and requirements to security, operations and sign-off.
+cover:
+  label: Solution architecture
+  title: '[Solution name]'
+  subtitle: Solution Architecture Document
+  fields:
+    - [Programme or project, '[Programme or project name]']
+    - [Organisation, '[Organisation or business unit]']
+    - [Status, '[Draft / For review / Approved]']
+howToUse:
+  - Replace each grey prompt by clicking it and typing.
+  - Delete the italic guidance notes when you're done. Click one, then Home → Select → Select Text with Similar Formatting, and press Delete.
+  - Right-click the contents page and choose Update Field after adding or renaming headings.
+  - Change the title and version in File → Info → Properties; headers and footers follow.
+sections:
+  - title: About this document
+    blocks:
+      - guidance: Say what this document is for and who should read it. Keep it to a few sentences; readers decide here whether the rest is for them.
+      - prompt: '[Describe the purpose of this document and the decision or delivery it supports.]'
+    subsections:
+      - title: Audience
+        blocks:
+          - table:
+              columns: [Audience, What they need from this document]
+              rows:
+                - ['[Architecture review board]', '[Confidence the design meets principles and standards]']
+                - ['[Delivery team]', '[Enough detail to build and test]']
+                - ['[Operations / service owner]', '[How to run, support and recover the service]']
+      - title: Related documents
+        blocks:
+          - table:
+              columns: [Document, Version, Link or location]
+              rows:
+                - ['[Business case]', '[1.0]', '[Link]']
+                - ['[High-level design]', '[1.0]', '[Link]']
+                - ['[Architecture decision records]', '[—]', '[Link]']
+  - title: Executive summary
+    blocks:
+      - guidance: Write this last. In half a page, state the problem, the proposed solution, why this option, the cost and the main risks. A busy reader should be able to stop here.
+      - prompt: '[Summarise the problem, the proposed solution and the outcome it delivers.]'
+      - note: 'Decision requested: [state exactly what you are asking the reader or board to approve].'
+  - title: Business context
+    subsections:
+      - title: Problem and drivers
+        blocks:
+          - guidance: Describe what's wrong today and why it matters now. Link each driver to evidence (incidents, costs, regulation, strategy).
+          - bullets: ['[Driver 1, with evidence]', '[Driver 2, with evidence]', '[Driver 3, with evidence]']
+      - title: Objectives and success measures
+        blocks:
+          - table:
+              columns: [Objective, Measure, Target]
+              rows:
+                - ['[Reduce onboarding time]', '[Days from offer to first login]', '[≤ 1 day]']
+                - ['[Objective]', '[Measure]', '[Target]']
+      - title: Scope
+        blocks:
+          - table:
+              columns: [In scope, Out of scope]
+              rows:
+                - ['[Item]', '[Item]']
+                - ['[Item]', '[Item]']
+      - title: Stakeholders
+        blocks:
+          - table:
+              columns: [Stakeholder, Role, Interest or concern]
+              rows:
+                - ['[Name]', '[Sponsor]', '[Concern]']
+                - ['[Name]', '[Service owner]', '[Concern]']
+  - title: Requirements
+    subsections:
+      - title: Functional requirements
+        blocks:
+          - guidance: Summarise the capabilities the solution must provide and link to the full backlog or requirements catalogue rather than copying it.
+          - bullets: ['[Capability the solution must provide]', '[Capability]', '[Capability]']
+      - title: Non-functional requirements
+        blocks:
+          - guidance: Make each one measurable. "Fast" is not a requirement; "95% of searches return in under 1 second" is.
+          - table:
+              columns: [Category, Requirement, Target]
+              rows:
+                - [Availability, '[Service availability per month]', '[99.9%]']
+                - [Performance, '[Response time under normal load]', '[p95 < 1 s]']
+                - [Scalability, '[Peak concurrent users]', '[Number]']
+                - [Security, '[Authentication and authorisation standard]', '[SSO with MFA]']
+                - [Recoverability, '[RPO / RTO]', '[15 min / 4 h]']
+                - [Compliance, '[Regulation or standard]', '[e.g. UK GDPR]']
+      - title: Constraints, assumptions and dependencies
+        blocks:
+          - table:
+              columns: [Type, Description, Impact if wrong]
+              rows:
+                - [Constraint, '[e.g. Data must stay in the UK]', '[Impact]']
+                - [Assumption, '[Assumption]', '[Impact]']
+                - [Dependency, '[Dependency on another team or system]', '[Impact]']
+  - title: Architecture overview
+    subsections:
+      - title: Context
+        blocks:
+          - guidance: Show the solution as one box, with its users and the systems it talks to (a C4 System Context diagram works well). Every arrow should say what flows and how.
+          - figure: '[Insert the system context diagram]'
+      - title: Principles applied
+        blocks:
+          - table:
+              columns: [Principle, How this design follows it]
+              rows:
+                - ['[Buy before build]', '[Explanation]']
+                - ['[Cloud first]', '[Explanation]']
+      - title: Key decisions
+        blocks:
+          - guidance: List the significant decisions and link to an architecture decision record for each.
+          - table:
+              columns: [ID, Decision, Status, ADR]
+              rows:
+                - ['[ADR-001]', '[Decision]', '[Accepted]', '[Link]']
+                - ['[ADR-002]', '[Decision]', '[Proposed]', '[Link]']
+  - title: Solution design
+    subsections:
+      - title: Application architecture
+        blocks:
+          - guidance: Show the deployable parts (web apps, APIs, databases, queues) and how they communicate. A C4 Container diagram fits here.
+          - figure: '[Insert the container or application diagram]'
+          - table:
+              columns: [Component, Responsibility, Technology]
+              rows:
+                - ['[Web front end]', '[Responsibility]', '[Technology]']
+                - ['[API]', '[Responsibility]', '[Technology]']
+      - title: Integration
+        blocks:
+          - table:
+              columns: [Interface, From → to, Pattern, Data, Frequency]
+              rows:
+                - ['[INT-01]', '[Source → target]', '[API / event / file]', '[Data]', '[Real time]']
+      - title: Data
+        blocks:
+          - table:
+              columns: [Data entity, Classification, System of record, Retention]
+              rows:
+                - ['[Customer]', '[Confidential]', '[System]', '[7 years]']
+      - title: Infrastructure and hosting
+        blocks:
+          - figure: '[Insert the deployment diagram]'
+          - table:
+              columns: [Environment, Purpose, Hosting, Notes]
+              rows:
+                - [Development, '[Purpose]', '[Hosting]', '[Notes]']
+                - [Test, '[Purpose]', '[Hosting]', '[Notes]']
+                - [Production, '[Purpose]', '[Hosting]', '[Notes]']
+  - title: Security
+    blocks:
+      - guidance: Cover how people and systems prove who they are, what they can reach, how data is protected, and how you'd spot and respond to an attack. Reference the threat model.
+    subsections:
+      - title: Identity and access
+        blocks:
+          - prompt: '[Describe authentication, authorisation, privileged access and service identities.]'
+      - title: Data protection
+        blocks:
+          - prompt: '[Describe encryption in transit and at rest, key management and data masking.]'
+      - title: Network security
+        blocks:
+          - prompt: '[Describe segmentation, ingress and egress controls and private connectivity.]'
+      - title: Logging, monitoring and threat model
+        blocks:
+          - prompt: '[Describe security logging, alerting and the main threats with their mitigations.]'
+  - title: Operations
+    subsections:
+      - title: Monitoring and support
+        blocks:
+          - prompt: '[Describe health monitoring, alerting, support tiers and hours.]'
+      - title: Backup and disaster recovery
+        blocks:
+          - table:
+              columns: [Component, Backup, RPO, RTO, DR approach]
+              rows:
+                - ['[Database]', '[Daily + logs]', '[15 min]', '[4 h]', '[Secondary region]']
+          - warning: Test the restore, not just the backup. Record the date of the last successful restore test here.
+  - title: Risks and issues
+    blocks:
+      - table:
+          columns: [ID, Risk or issue, Likelihood, Impact, Mitigation, Owner]
+          rows:
+            - ['[R-01]', '[Description]', '[High]', '[High]', '[Mitigation]', '[Owner]']
+            - ['[R-02]', '[Description]', '[Medium]', '[Low]', '[Mitigation]', '[Owner]']
+  - title: Implementation and transition
+    blocks:
+      - guidance: Explain how you get from today to the target, including migration, cutover and any temporary (transition) states.
+      - prompt: '[Describe phases, migration approach, cutover and rollback.]'
+  - title: Costs
+    blocks:
+      - table:
+          columns: [Item, One-off, Annual, Notes]
+          rows:
+            - ['[Licences]', '[£]', '[£]', '[Notes]']
+            - ['[Hosting]', '[£]', '[£]', '[Notes]']
+            - ['[People]', '[£]', '[£]', '[Notes]']
+  - title: Approvals
+    blocks:
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - [Solution architect, '[Name]', '[Approved]', '[Date]']
+            - [Enterprise architect, '[Name]', '[Approved]', '[Date]']
+            - [Security, '[Name]', '[Approved]', '[Date]']
+            - [Service owner, '[Name]', '[Approved]', '[Date]']
+  - title: Appendices
+    subsections:
+      - title: Glossary
+        blocks:
+          - table:
+              columns: [Term, Meaning]
+              rows:
+                - ['[Term]', '[Meaning]']

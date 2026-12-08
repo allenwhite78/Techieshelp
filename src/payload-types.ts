@@ -71,6 +71,7 @@ export interface Config {
     apps: App;
     walkthroughs: Walkthrough;
     'cheat-sheets': CheatSheet;
+    templates: Template;
     'patch-releases': PatchRelease;
     authors: Author;
     media: Media;
@@ -92,6 +93,7 @@ export interface Config {
     apps: AppsSelect<false> | AppsSelect<true>;
     walkthroughs: WalkthroughsSelect<false> | WalkthroughsSelect<true>;
     'cheat-sheets': CheatSheetsSelect<false> | CheatSheetsSelect<true>;
+    templates: TemplatesSelect<false> | TemplatesSelect<true>;
     'patch-releases': PatchReleasesSelect<false> | PatchReleasesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -916,6 +918,59 @@ export interface CheatSheet {
   createdAt: string;
 }
 /**
+ * Each template has a page at /templates/<slug>. A template only goes public when it is Live AND "QA checked" is ticked; until then its page shows as coming soon and is not indexed.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "templates".
+ */
+export interface Template {
+  id: number;
+  title: string;
+  /**
+   * Optional: replaces the summary from the code on cards and feeds.
+   */
+  summary?: string | null;
+  relatedApps?: (number | App)[] | null;
+  relatedArticles?: (number | Article)[] | null;
+  relatedWalkthroughs?: (number | Walkthrough)[] | null;
+  relatedCheatSheets?: (number | CheatSheet)[] | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  /**
+   * Set from the code.
+   */
+  slug: string;
+  /**
+   * Set from the code.
+   */
+  status: 'planned' | 'live';
+  /**
+   * Tick after opening the current files in real Office: fonts, placeholders, numbering, contents update, re-colour test and print preview. The sync never sets this.
+   */
+  qaChecked?: boolean | null;
+  /**
+   * What you checked, in which apps and versions.
+   */
+  qaNotes?: string | null;
+  format: 'word' | 'powerpoint';
+  category:
+    'architecture' | 'projects-change' | 'operations-incidents' | 'security-risk' | 'strategy-leadership' | 'policies';
+  order?: number | null;
+  /**
+   * When the content last really changed. Shown as “Updated” and used in the sitemap.
+   */
+  contentUpdatedAt?: string | null;
+  contentHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Written automatically by the Patch Tuesday bot in GitHub Actions. Drafts are releases that failed validation; the bot opens a GitHub issue for each.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1182,6 +1237,10 @@ export interface PayloadLockedDocument {
         value: number | CheatSheet;
       } | null)
     | ({
+        relationTo: 'templates';
+        value: number | Template;
+      } | null)
+    | ({
         relationTo: 'patch-releases';
         value: number | PatchRelease;
       } | null)
@@ -1446,6 +1505,36 @@ export interface CheatSheetsSelect<T extends boolean = true> {
   slug?: T;
   status?: T;
   area?: T;
+  order?: T;
+  contentUpdatedAt?: T;
+  contentHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "templates_select".
+ */
+export interface TemplatesSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  relatedApps?: T;
+  relatedArticles?: T;
+  relatedWalkthroughs?: T;
+  relatedCheatSheets?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  status?: T;
+  qaChecked?: T;
+  qaNotes?: T;
+  format?: T;
+  category?: T;
   order?: T;
   contentUpdatedAt?: T;
   contentHash?: T;

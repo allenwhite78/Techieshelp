@@ -1,0 +1,172 @@
+slug: architecture-review-board-pack
+name: Architecture Review Board Pack
+format: powerpoint
+category: architecture
+version: '1.0'
+summary: A 16:9 deck for taking a solution design to an Architecture Review Board, from the decision you need through options, principles, risks, cost and delivery.
+
+slides:
+  - layout: content
+    title: How to use this deck
+    bullets:
+      - Delete this slide before you present.
+      - Replace every [bracketed prompt]. The speaker notes on each slide say what the board will look for.
+      - Keep to one message per slide. Move detail to the appendix or your Solution Architecture Document.
+      - "Re-brand in one click: Design → Variants → Colors (and Fonts)."
+      - Charts are native. Right-click → Edit Data to change the numbers.
+      - The last slide is a toolkit of editable line icons. Copy what you need, then delete it.
+    notes: This slide is for you, not the board. Delete it before you send or present the pack. The layouts (Home → Layout) give you title, section, comparison, table, chart, timeline, big number, diagram, key message, agenda and closing frames, all on the techieshelp clean theme.
+
+  - layout: title
+    label: Architecture Review Board
+    title: '[Proposal name]'
+    subtitle: '[One line on what you are asking the board to approve]'
+    meta: '[Presenter name, role]   ·   [Board date]   ·   [Version 0.1]'
+    notes: Name the proposal the way the board will refer to it in the minutes. The subtitle should say what you want, not what the system does. Put the version here so comments can be tied to a specific pack.
+
+  - layout: agenda
+    title: Agenda
+    items:
+      - The decision we need
+      - Context and scope
+      - Proposed architecture
+      - Options considered
+      - Principles and standards
+      - Risks, cost and delivery
+      - Decision and next steps
+    notes: Keep the agenda to the main sections. If the board slot is short, say which slides you will skip and leave them in as pre-read.
+
+  - layout: message
+    label: Decision requested
+    message: '[State the decision you need from the board in one sentence. For example: approve option B as the target design for phase 1.]'
+    attribution: '[Approve / Approve with conditions / Reject / Defer]'
+    notes: Lead with the ask. Boards make better decisions when they know from the start what they are being asked to decide. Name the outcome options you expect, including approval with conditions.
+
+  - layout: section
+    number: '01'
+    title: Context and scope
+    notes: Section divider. Use these to keep a long pack navigable; delete them in a short slot.
+
+  - layout: content
+    title: Business context and drivers
+    bullets:
+      - '[The business problem or opportunity, in the business''s words]'
+      - '[What triggers this now: a contract end, a regulation, a growth target]'
+      - '[Who is affected, and how many]'
+      - '[What happens if we do nothing]'
+    notes: Two or three drivers the board will recognise. Link each to a strategy or objective if your organisation has them. Avoid technology in this slide; that comes next.
+
+  - layout: two
+    title: Scope
+    left: { heading: In scope, bullets: ['[Capability or system]', '[Capability or system]', '[Integration]'] }
+    right: { heading: Out of scope, bullets: ['[Item and why it is out]', '[Item deferred to a later phase]'] }
+    notes: Be explicit about what is out of scope. Most board questions come from assumptions about scope that were never written down.
+
+  - layout: section
+    number: '02'
+    title: Proposed architecture
+    notes: Section divider.
+
+  - layout: comparison
+    title: Current state and target state
+    left: { heading: Today, bullets: ['[How it works now]', '[Pain points]', '[Technical debt or risk]'] }
+    right: { heading: Target, bullets: ['[How it will work]', '[What improves, and how you will measure it]', '[What is retired]'] }
+    notes: Keep both columns at the same level of detail so the board can compare them line by line.
+
+  - layout: diagram
+    title: Architecture overview
+    caption: '[Figure 1: Context or container view. Show users, the system, the systems it talks to and the main data flows.]'
+    notes: Paste a diagram onto the grid, or build it from the toolkit icons. A C4 context or container view, or an ArchiMate layered view, works well. Label every box and every line; the board will read the diagram before they listen to you.
+
+  - layout: table
+    title: Options considered
+    columns: [Option, Summary, Benefits, Drawbacks, Indicative cost]
+    rows:
+      - ['A: [Do minimum]', '[What it involves]', '[Benefits]', '[Drawbacks]', '[£ / $]']
+      - ['B: [Recommended]', '[What it involves]', '[Benefits]', '[Drawbacks]', '[£ / $]']
+      - ['C: [Alternative]', '[What it involves]', '[Benefits]', '[Drawbacks]', '[£ / $]']
+    notes: Show at least one real alternative and the do-minimum option. Say clearly which option you recommend and why. If you record the decision as an ADR, link it in the appendix.
+
+  - layout: table
+    title: Principles and standards
+    columns: [Principle or standard, Alignment, Notes]
+    rows:
+      - ['[Cloud first]', '[Aligned]', '[How the design meets it]']
+      - ['[Reuse before buy before build]', '[Partly aligned]', '[What differs and why]']
+      - ['[Security by design]', '[Aligned]', '[Controls, threat model reference]']
+      - ['[Data ownership]', '[Exception requested]', '[The exception and its expiry]']
+    notes: List the principles and standards your board holds you to. Call out exceptions plainly and say when each one will be closed; boards approve exceptions more readily when they are time-bound.
+
+  - layout: sidebar
+    title: Quality attributes
+    bullets:
+      - '[Availability target and how it is achieved]'
+      - '[Performance under normal and peak load]'
+      - '[Recovery point and recovery time objectives]'
+      - '[Security: identity, data protection, logging]'
+      - '[Operability: monitoring, support model]'
+    sidebar: { heading: Watch out for, bullets: ['[Single points of failure]', '[Unproven technology]', '[Skills the team does not have yet]'] }
+    notes: Pick the non-functional requirements that drive the design. Each should be measurable. Use the sidebar for the things you want the board's view on.
+
+  - layout: section
+    number: '03'
+    title: Risks, cost and delivery
+    notes: Section divider.
+
+  - layout: table
+    title: Risks and mitigations
+    columns: [Risk, Likelihood, Impact, Mitigation, Owner]
+    rows:
+      - ['[Risk]', '[High]', '[High]', '[Mitigation]', '[Name]']
+      - ['[Risk]', '[Medium]', '[High]', '[Mitigation]', '[Name]']
+      - ['[Risk]', '[Low]', '[Medium]', '[Mitigation]', '[Name]']
+    notes: The top risks only, each with a named owner. Include delivery risks as well as technical ones.
+
+  - layout: chart
+    title: Cost profile
+    chart:
+      categories: ['Year 1', 'Year 2', 'Year 3']
+      series:
+        - { name: One-off, values: [120, 40, 10] }
+        - { name: Run, values: [30, 55, 60] }
+      valueTitle: '[£k / $k]'
+    commentary:
+      - '[Total over three years]'
+      - '[What drives the run cost]'
+      - '[Savings or costs avoided]'
+    notes: The numbers here are placeholders. Right-click the chart → Edit Data to enter your own. Split one-off and run costs; boards often approve the build and are surprised by the run.
+
+  - layout: number
+    number: '[£0.0m]'
+    label: '[Three-year total cost of ownership]'
+    bullets: ['[One sentence on what this buys]', '[How it compares to doing nothing]']
+    notes: One headline number the board will remember. Use the same figure that appears in your business case.
+
+  - layout: timeline
+    title: Delivery plan
+    milestones:
+      - { when: '[Month 1]', what: '[Design approved]' }
+      - { when: '[Month 2]', what: '[Platform ready]' }
+      - { when: '[Month 4]', what: '[Pilot live]' }
+      - { when: '[Month 6]', what: '[Full rollout]' }
+      - { when: '[Month 7]', what: '[Legacy retired]' }
+    notes: Five or so milestones are enough. Mark the points where you will come back to the board, for example before go-live.
+
+  - layout: two
+    title: Dependencies and assumptions
+    left: { heading: Dependencies, bullets: ['[Team, system or contract we depend on]', '[Dependency]'] }
+    right: { heading: Assumptions, bullets: ['[Assumption the design relies on]', '[Assumption]'] }
+    notes: Anything that would change the recommendation if it turned out to be wrong belongs here.
+
+  - layout: closing
+    title: Decision and next steps
+    bullets:
+      - '[Decision requested, repeated from the start]'
+      - '[Conditions you expect, and how you will meet them]'
+      - '[Next step, owner, date]'
+      - '[When you will report back]'
+    notes: Repeat the ask word for word, then the next steps. Record the board's decision and any conditions in your decision log or ADR straight after the meeting.
+
+  - layout: toolkit
+    title: Toolkit
+    notes: Editable line icons drawn by techieshelp.com. Copy an icon to any slide, then change its colour with Shape Outline and its weight with Shape Outline → Weight. Delete this slide before you present.

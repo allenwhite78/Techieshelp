@@ -1,0 +1,59 @@
+/**
+ * Templates: Word and PowerPoint files in the techieshelp clean house look. The files are built from YAML in
+ * templates/content by templates/build (GitHub Actions, never the droplet) and shipped in the site image under
+ * public/templates/<slug>/ with a manifest.json. Page copy is curated in src/templates/pages.ts.
+ */
+
+export type TemplateFormat = 'word' | 'powerpoint'
+export type TemplateCategory = 'architecture' | 'projects-change' | 'operations-incidents' | 'security-risk' | 'strategy-leadership' | 'policies'
+
+export const FORMAT_LABELS: Record<TemplateFormat, string> = { word: 'Word', powerpoint: 'PowerPoint' }
+export const CATEGORY_LABELS: Record<TemplateCategory, string> = {
+  architecture: 'Architecture',
+  'projects-change': 'Projects and change',
+  'operations-incidents': 'Operations and incidents',
+  'security-risk': 'Security and risk',
+  'strategy-leadership': 'Strategy and leadership',
+  policies: 'Policies',
+}
+
+export type CatalogueEntry = { slug: string; title: string; format: TemplateFormat; category: TemplateCategory; summary: string; status: 'live' | 'planned' }
+
+/** Curated copy for a template's page. Written by hand, never generated. */
+export type TemplatePage = {
+  slug: string
+  /** 2–3 sentences that answer "what is this and when do I use it" on their own. */
+  inShort: string
+  /** "What it is and when to use it": a paragraph or two. */
+  about: string[]
+  faqs: { question: string; answer: string }[]
+  tools?: string[]
+  walkthroughs?: string[]
+  cheatsheets?: string[]
+  articles?: string[]
+  /** Other template slugs. */
+  related?: string[]
+}
+
+/** Written by scripts/templates/build.ts next to the files. */
+export type TemplateManifest = {
+  slug: string
+  name: string
+  format: TemplateFormat
+  version: string
+  /** Section titles (Word) or slide titles (PowerPoint). */
+  contents: string[]
+  files: { file: string; label: string; kind: 'docx' | 'dotx' | 'pptx' | 'potx'; size: 'a4' | 'letter' | 'wide'; bytes: number }[]
+  pdf: string | null
+  previews: string[]
+  builtAt: string
+}
+
+export const MIME: Record<TemplateManifest['files'][number]['kind'], string> = {
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  dotx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.template',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  potx: 'application/vnd.openxmlformats-officedocument.presentationml.template',
+}
+
+export const LICENCE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }

@@ -8,9 +8,9 @@ const NAV = [
   { href: '/walkthroughs', label: 'Walkthroughs' },
   { href: '/patch-tuesday', label: 'Patch Tuesday' },
   { href: '/cheat-sheets', label: 'Cheat sheets' },
+  { href: '/templates', label: 'Templates' },
   { href: '/topics', label: 'Topics' },
   { href: '/roadmap', label: 'Roadmap' },
-  { href: '/advertise', label: 'Advertise' },
 ]
 
 export default function SiteHeader({ settings }: { settings: SiteSetting }) {

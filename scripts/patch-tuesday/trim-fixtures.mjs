@@ -45,9 +45,9 @@ for (const f of files.filter((f) => KEEP_DOCS.includes(f))) {
   const keep = new Set()
   const flags = (v) => threat(v, 1).join(';')
   for (const [v, i] of ms) if (/Exploited:Yes|Publicly Disclosed:Yes/.test(flags(v))) keep.add(i)
-  for (const [v, i] of ms.filter(([v]) => threat(v, 3).includes('Critical')).slice(0, 15)) keep.add(i)
-  for (const [v, i] of ms.filter(([v]) => /More Likely/.test(flags(v))).slice(0, 8)) keep.add(i)
-  for (const [v, i] of ms.filter(([v]) => car(v) && car(v) !== 'Yes').slice(0, 6)) keep.add(i)
+  for (const [, i] of ms.filter(([v]) => threat(v, 3).includes('Critical')).slice(0, 15)) keep.add(i)
+  for (const [, i] of ms.filter(([v]) => /More Likely/.test(flags(v))).slice(0, 8)) keep.add(i)
+  for (const [, i] of ms.filter(([v]) => car(v) && car(v) !== 'Yes').slice(0, 6)) keep.add(i)
   // One per product tag (Type 7 note), so every family appears.
   const seenTag = new Set()
   for (const [v, i] of ms) { const t = note(v, 7)[0]; if (t && !seenTag.has(t)) { seenTag.add(t); keep.add(i) } }

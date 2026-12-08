@@ -542,7 +542,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. All 50 built across identity, networking, email, cloud, ArchiMate, data, AI, ITSM and developer topics, with MP4, GIF and PNG export. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
-| **Templates** | `/templates` | 12 | 📋 Planned | Word and PowerPoint templates for IT work in one clean house style. About 36 templates. |
+| **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | 📋 Planned | ArchiMate 3.2, C4 and TOGAF explained element by element, with tooltips in every walkthrough and starter walkthroughs. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
 
@@ -645,6 +645,49 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 34 | **ArchiMate 3.2 notation** <br>`/cheat-sheets/archimate-notation` | Architecture | ✅ Live |
 | 35 | **C4 model notation** <br>`/cheat-sheets/c4-model` | Architecture | ✅ Live |
 | 36 | **TOGAF ADM at a glance** <br>`/cheat-sheets/togaf-adm` | Architecture | ✅ Live |
+
+### Templates
+
+3 of 36 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
+
+| # | Template | Format | Category | Status |
+|---|---|---|---|---|
+| 1 | **Solution Architecture Document** <br>`/templates/solution-architecture-document` | Word | Architecture | ✅ Live |
+| 2 | **High-Level Design** <br>`/templates/high-level-design` | Word | Architecture | 📋 Planned |
+| 3 | **Low-Level Design** <br>`/templates/low-level-design` | Word | Architecture | 📋 Planned |
+| 4 | **Architecture Decision Record** <br>`/templates/architecture-decision-record` | Word | Architecture | 📋 Planned |
+| 5 | **Post-Incident Review** <br>`/templates/post-incident-review` | Word | Operations and incidents | ✅ Live |
+| 6 | **Change Request (CAB submission)** <br>`/templates/change-request` | Word | Projects and change | 📋 Planned |
+| 7 | **Disaster Recovery Plan** <br>`/templates/disaster-recovery-plan` | Word | Operations and incidents | 📋 Planned |
+| 8 | **Business Continuity Plan** <br>`/templates/business-continuity-plan` | Word | Operations and incidents | 📋 Planned |
+| 9 | **Runbook / Standard Operating Procedure** <br>`/templates/runbook` | Word | Operations and incidents | 📋 Planned |
+| 10 | **Cutover Plan** <br>`/templates/cutover-plan` | Word | Projects and change | 📋 Planned |
+| 11 | **Migration Plan** <br>`/templates/migration-plan` | Word | Projects and change | 📋 Planned |
+| 12 | **Business Case** <br>`/templates/business-case` | Word | Strategy and leadership | 📋 Planned |
+| 13 | **RFP and Vendor Evaluation** <br>`/templates/rfp-vendor-evaluation` | Word | Projects and change | 📋 Planned |
+| 14 | **Project Initiation Document** <br>`/templates/project-initiation-document` | Word | Projects and change | 📋 Planned |
+| 15 | **Service Catalogue Entry** <br>`/templates/service-catalogue-entry` | Word | Operations and incidents | 📋 Planned |
+| 16 | **Data Protection Impact Assessment** <br>`/templates/dpia` | Word | Security and risk | 📋 Planned |
+| 17 | **Security Incident Response Plan** <br>`/templates/security-incident-response-plan` | Word | Security and risk | 📋 Planned |
+| 18 | **Acceptable Use Policy** <br>`/templates/acceptable-use-policy` | Word | Policies | 📋 Planned |
+| 19 | **Password and Authentication Policy** <br>`/templates/password-authentication-policy` | Word | Policies | 📋 Planned |
+| 20 | **Test Plan** <br>`/templates/test-plan` | Word | Projects and change | 📋 Planned |
+| 21 | **Service Handover Document** <br>`/templates/service-handover` | Word | Operations and incidents | 📋 Planned |
+| 22 | **Architecture Review Board Pack** <br>`/templates/architecture-review-board-pack` | PowerPoint | Architecture | ✅ Live |
+| 23 | **IT Strategy and Roadmap** <br>`/templates/it-strategy-roadmap` | PowerPoint | Strategy and leadership | 📋 Planned |
+| 24 | **Project Status / Steering Committee Report** <br>`/templates/project-status-report` | PowerPoint | Projects and change | 📋 Planned |
+| 25 | **Executive Incident Briefing** <br>`/templates/executive-incident-briefing` | PowerPoint | Operations and incidents | 📋 Planned |
+| 26 | **Business Case Pitch** <br>`/templates/business-case-pitch` | PowerPoint | Strategy and leadership | 📋 Planned |
+| 27 | **Project Kick-off** <br>`/templates/project-kick-off` | PowerPoint | Projects and change | 📋 Planned |
+| 28 | **Quarterly IT Update (KPIs)** <br>`/templates/quarterly-it-update` | PowerPoint | Strategy and leadership | 📋 Planned |
+| 29 | **Vendor Selection Outcome** <br>`/templates/vendor-selection-outcome` | PowerPoint | Projects and change | 📋 Planned |
+| 30 | **Cloud Migration Plan** <br>`/templates/cloud-migration-plan` | PowerPoint | Projects and change | 📋 Planned |
+| 31 | **Security Posture Board Report** <br>`/templates/security-posture-report` | PowerPoint | Security and risk | 📋 Planned |
+| 32 | **Tech Radar** <br>`/templates/tech-radar` | PowerPoint | Architecture | 📋 Planned |
+| 33 | **Post-Mortem Readout** <br>`/templates/post-mortem-readout` | PowerPoint | Operations and incidents | 📋 Planned |
+| 34 | **New Starter IT Onboarding** <br>`/templates/it-onboarding` | PowerPoint | Operations and incidents | 📋 Planned |
+| 35 | **Architecture Principles** <br>`/templates/architecture-principles` | PowerPoint | Architecture | 📋 Planned |
+| 36 | **ArchiMate and C4 Diagram Kit** <br>`/templates/archimate-c4-diagram-kit` | PowerPoint | Architecture | 📋 Planned |
 
 ### Site-wide work
 
