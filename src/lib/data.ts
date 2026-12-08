@@ -2,7 +2,10 @@ import 'server-only'
 import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
-import type { Ad, App, Article, Integration, SiteSetting, Walkthrough } from '@/payload-types'
+import { unstable_cache } from 'next/cache'
+import type { Ad, App, Article, Integration, PatchRelease as PatchReleaseRow, SiteSetting, Walkthrough } from '@/payload-types'
+import { PATCH_TAG } from '@/collections/PatchReleases'
+import type { PatchRelease as PatchReleaseData } from '@/patch-tuesday/types'
 
 export const getClient = cache(async () => getPayload({ config }))
 
@@ -121,12 +124,66 @@ export async function getWalkthroughsForApp(appId: number): Promise<Walkthrough[
 export async function search(q: string) {
   const p = await getClient()
   const like = { like: q }
-  const [apps, articles, cats, tags, walkthroughs] = await Promise.all([
+  // "patch tuesday" lists the months; "november 2026" finds one.
+  const ptWhere: Where = /patch|tuesday/i.test(q) ? {} : { title: like }
+  const [apps, articles, cats, tags, walkthroughs, patches] = await Promise.all([
     p.find({ collection: 'apps', where: { and: [published, { or: [{ name: like }, { tagline: like }, { summary: like }] }] }, limit: 20, depth: 1 }),
     p.find({ collection: 'articles', where: { and: [published, { or: [{ title: like }, { excerpt: like }] }] }, limit: 20, depth: 1 }),
     p.find({ collection: 'categories', where: { name: like }, limit: 10 }),
     p.find({ collection: 'tags', where: { name: like }, limit: 20 }),
     p.find({ collection: 'walkthroughs', where: { and: [shown, { or: [{ title: like }, { summary: like }] }] }, limit: 20, depth: 0 }),
+    p.find({ collection: 'patch-releases', where: { and: [{ status: { equals: 'published' } }, ptWhere] }, sort: '-releaseDate', limit: 12, depth: 0, select: { title: true, slug: true, releaseDate: true } }).catch(() => ({ docs: [] })),
   ])
-  return { apps: apps.docs, articles: articles.docs, categories: cats.docs, tags: tags.docs, walkthroughs: walkthroughs.docs }
+  return { apps: apps.docs, articles: articles.docs, categories: cats.docs, tags: tags.docs, walkthroughs: walkthroughs.docs, patches: patches.docs as { title: string; slug: string; releaseDate: string }[] }
 }
+
+/* ---------------------------------------------------------------- Patch Tuesday */
+
+/** A release as the pages use it: the bot's data plus the few CMS fields people can edit. */
+export type PatchReleaseDoc = {
+  slug: string
+  title: string
+  releaseDate: string
+  contentUpdatedAt: string | null
+  updatedAt: string
+  createdAt: string
+  editorNote: unknown
+  meta?: { title?: string | null; description?: string | null; image?: unknown } | null
+  data: PatchReleaseData
+}
+
+const toDoc = (d: PatchReleaseRow): PatchReleaseDoc => ({
+  slug: d.slug,
+  title: d.title,
+  releaseDate: d.releaseDate,
+  contentUpdatedAt: d.contentUpdatedAt ?? null,
+  updatedAt: d.updatedAt,
+  createdAt: d.createdAt,
+  editorNote: d.editorNote ?? null,
+  meta: d.meta ?? null,
+  data: d.data as PatchReleaseData,
+})
+
+/** Published releases, newest first, without the heavy CVE data (for the hub, archive, sitemap and feeds). */
+export const getPatchReleaseList = unstable_cache(
+  async (): Promise<{ slug: string; title: string; releaseDate: string; contentUpdatedAt: string | null; updatedAt: string; stats: PatchReleaseData['stats']; inShort: string }[]> => {
+    const p = await getPayload({ config })
+    const res = await p.find({ collection: 'patch-releases', where: { status: { equals: 'published' } }, sort: '-releaseDate', limit: 240, depth: 0, overrideAccess: false })
+    return res.docs.map((d) => {
+      const data = d.data as PatchReleaseData
+      return { slug: d.slug, title: d.title, releaseDate: d.releaseDate, contentUpdatedAt: d.contentUpdatedAt ?? null, updatedAt: d.updatedAt, stats: data.stats, inShort: data.inShort }
+    })
+  },
+  ['patch-release-list'],
+  { tags: [PATCH_TAG], revalidate: 3600 },
+)
+
+export const getPatchRelease = unstable_cache(
+  async (slug: string): Promise<PatchReleaseDoc | null> => {
+    const p = await getPayload({ config })
+    const res = await p.find({ collection: 'patch-releases', where: { and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }] }, limit: 1, depth: 1, overrideAccess: false })
+    return res.docs[0] ? toDoc(res.docs[0]) : null
+  },
+  ['patch-release'],
+  { tags: [PATCH_TAG], revalidate: 3600 },
+)

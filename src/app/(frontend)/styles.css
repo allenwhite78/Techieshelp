@@ -1389,3 +1389,77 @@ a.wt-card:hover, a.wt-card:focus-visible { border-color: var(--accent); transfor
 :root[data-theme='light'] .chip.live { color: #3f6212; }
 a.accent { text-decoration: underline; text-underline-offset: 2px; }
 pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* Patch Tuesday */
+.pt section { margin-top: 40px; }
+.pt-stats .pt-bad b { color: var(--rose); }
+.pt-stats .pt-warn b { color: var(--amber); }
+.pt-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.pt-bars { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: rgb(var(--tint) / 0.02); }
+.pt-bars figcaption { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px; }
+.pt-bars ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pt-bars li { display: grid; grid-template-columns: minmax(0, 9em) 1fr auto; gap: 8px; align-items: center; font-size: 13.5px; }
+.pt-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pt-bar { height: 8px; border-radius: 4px; background: rgb(var(--tint) / 0.06); overflow: hidden; }
+.pt-bar > span { display: block; height: 100%; background: var(--cyan); border-radius: 4px; }
+.pt-bar-n { font-family: var(--mono); font-size: 12.5px; color: var(--text-2); }
+.pt-tier { border: 1px solid var(--line); border-left: 3px solid var(--c, var(--line-2)); border-radius: 12px; padding: 14px 18px; margin: 12px 0; }
+.pt-tier.t1 { --c: var(--rose); } .pt-tier.t2 { --c: var(--amber); }
+.pt-tier h3 { margin: 0 0 8px; font-size: 17px; }
+.pt-tier ol, .pt-tier ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.pt-tier li .chip { margin-left: 6px; }
+.pt-why { display: block; font-size: 13px; }
+.chip.pt-sev-critical, .chip.pt-bad { color: var(--rose); border-color: color-mix(in oklab, var(--rose) 40%, transparent); }
+.chip.pt-sev-important, .chip.pt-warn { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 40%, transparent); }
+.chip.pt-sev-moderate { color: var(--blue); border-color: color-mix(in oklab, var(--blue) 40%, transparent); }
+.chip.pt-ok { color: var(--lime); border-color: color-mix(in oklab, var(--lime) 40%, transparent); }
+:root[data-theme='light'] .chip.pt-ok { color: #3f6212; }
+.pt-family { border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; background: rgb(var(--tint) / 0.015); }
+.pt-family > summary { display: flex; gap: 12px; align-items: baseline; padding: 14px 18px; cursor: pointer; list-style: none; }
+.pt-family > summary::-webkit-details-marker { display: none; }
+.pt-family > summary::before { content: '▸'; color: var(--muted); transition: transform 0.15s; }
+.pt-family[open] > summary::before { transform: rotate(90deg); }
+.pt-family > summary h3 { margin: 0; font-size: 18px; }
+.pt-family > :not(summary) { margin: 0 18px 16px; }
+.pt-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.pt-table th, .pt-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pt-table thead th { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+.pt-table tbody th { font-weight: 600; }
+.pt-table .mono { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+.pt-table tr.pt-hot td:first-child { box-shadow: inset 3px 0 0 var(--rose); }
+.pt-life { display: block; font-weight: 400; font-size: 12.5px; margin-top: 2px; }
+.pt-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.pt-detail { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.pt-detail h4 { margin: 0 0 6px; font-size: 15px; }
+.pt-detail ul { margin: 0 0 8px; padding-left: 1.2em; font-size: 14px; }
+.pt-detail p { font-size: 14px; margin: 6px 0; }
+.pt-playbook { border-top: 1px dashed var(--line); padding-top: 8px; }
+.pt-playbook h4 { font-size: 15.5px; margin: 14px 0 6px; }
+.pt-rings ol { padding-left: 1.2em; display: grid; gap: 6px; }
+.pt-filters { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: end; margin: 8px 0 12px; }
+.pt-filter { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.pt-filter select, .pt-filter input { font: inherit; font-size: 14px; color: var(--text); background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 10px; min-height: 38px; max-width: 220px; }
+.pt-cves { max-height: 70vh; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+.pt-cves thead th { position: sticky; top: 0; background: var(--bg); z-index: 1; }
+.pt-cves tr[hidden] { display: none; }
+.pt-issues { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.pt-issues li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; scroll-margin-top: 90px; }
+.pt-issues h3 { margin: 6px 0 4px; font-size: 16.5px; }
+.pt-issues p { margin: 4px 0; font-size: 14.5px; }
+.pt-issue-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.pt-changes { font-size: 14.5px; }
+.pt-changes time { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-right: 6px; }
+.pt-hero-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 16px 0; }
+.pt-hero-cols h3 { font-size: 17px; margin: 0 0 8px; }
+.pt-archive ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 20px; }
+.pt-archive li { display: grid; gap: 2px; }
+.pt-archive .muted { font-size: 13px; }
+.pt-prevnext { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.pt-sources { font-size: 14.5px; }
+:root[data-theme='light'] .chip.pt-sev-important, :root[data-theme='light'] .chip.pt-warn { color: #92400e; }
+:root[data-theme='light'] .chip.pt-sev-critical, :root[data-theme='light'] .chip.pt-bad { color: #9f1239; }
+.pt .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pt-detail .codeblock, .pt-playbook .codeblock { margin: 8px 0 0; max-width: 100%; }
+.pt-detail pre { font-size: 12px; overflow-x: auto; }
+.pt-details { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.pt-tier li > a, .pt-hero-cols li > a { font-family: var(--mono); font-size: 0.92em; }

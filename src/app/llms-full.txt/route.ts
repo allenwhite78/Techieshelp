@@ -1,4 +1,5 @@
-import { getApps, getArticles, getSettings, getWalkthroughs } from '@/lib/data'
+import { getApps, getArticles, getPatchRelease, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
+import { releaseMarkdown } from '@/patch-tuesday/view'
 import { articleMarkdown, toolMarkdown, walkthroughMarkdown } from '@/lib/twins'
 import { absoluteUrl } from '@/lib/site'
 
@@ -12,8 +13,10 @@ const CAP = 1_500_000
  * for AI assistants that want the full text. Later content types append their own sections.
  */
 export async function GET() {
-  const [s, apps, articles, walks] = await Promise.all([getSettings(), getApps(), getArticles({ limit: 5000 }), getWalkthroughs()])
+  const [s, apps, articles, walks, patches] = await Promise.all([getSettings(), getApps(), getArticles({ limit: 5000 }), getWalkthroughs(), getPatchReleaseList()])
+  const latest = patches[0] ? await getPatchRelease(patches[0].slug) : null
   const sections: { label: string; docs: string[] }[] = [
+    { label: 'Patch Tuesday (latest month)', docs: latest ? [releaseMarkdown(latest.data, absoluteUrl(`/patch-tuesday/${latest.slug}`), latest.contentUpdatedAt ?? latest.updatedAt)] : [] },
     { label: 'Walkthroughs', docs: walks.filter((w) => w.status !== 'planned').map(walkthroughMarkdown).filter((m): m is string => !!m) },
     { label: 'Tools', docs: apps.filter((a) => a.status === 'live' || a.status === 'beta').map(toolMarkdown) },
     { label: 'Articles', docs: articles.docs.map(articleMarkdown) },

@@ -540,7 +540,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
 | **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. All 50 built across identity, networking, email, cloud, ArchiMate, data, AI, ITSM and developer topics, with MP4, GIF and PNG export. |
-| **Patch Tuesday** | `/patch-tuesday` | 10b | 📋 Planned | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. |
+| **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 📋 Planned | Dense one- or two-page references with copy buttons, print layouts and PDFs. About 36 sheets. |
 | **Templates** | `/templates` | 12 | 📋 Planned | Word and PowerPoint templates for IT work in one clean house style. About 36 templates. |
 | **Reference pages** | `/reference` | 13 | 📋 Planned | ArchiMate 3.2, C4 and TOGAF explained element by element, with tooltips in every walkthrough and starter walkthroughs. |

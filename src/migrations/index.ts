@@ -1,36 +1,37 @@
-import * as migration_20261204_071801_initial from './20261204_071801_initial';
-import * as migration_20261204_104612_wave3_tool_components from './20261204_104612_wave3_tool_components';
-import * as migration_20261204_105853_wave3b_tool_components from './20261204_105853_wave3b_tool_components';
-import * as migration_20261204_112157_wave4a_tool_components from './20261204_112157_wave4a_tool_components';
-import * as migration_20261204_113233_wave4b_tool_components from './20261204_113233_wave4b_tool_components';
-import * as migration_20261204_114230_wave4c_tool_components from './20261204_114230_wave4c_tool_components';
-import * as migration_20261204_115051_wave4d_tool_components from './20261204_115051_wave4d_tool_components';
-import * as migration_20261204_123519_search_verification from './20261204_123519_search_verification';
-import * as migration_20261204_131705_wave5a_tools_and_wave from './20261204_131705_wave5a_tools_and_wave';
-import * as migration_20261205_213712_release_2026_12_05 from './20261205_213712_release_2026_12_05';
-import * as migration_20261205_221231_wave5e_tools from './20261205_221231_wave5e_tools';
-import * as migration_20261206_090901_wave5f_tools from './20261206_090901_wave5f_tools';
-import * as migration_20261206_103019_wave5g_tools from './20261206_103019_wave5g_tools';
-import * as migration_20261206_110009_architecture_diagram from './20261206_110009_architecture_diagram';
-import * as migration_20261206_113342_new_categories_wave7a from './20261206_113342_new_categories_wave7a';
-import * as migration_20261206_203408_wave7b_tools from './20261206_203408_wave7b_tools';
-import * as migration_20261206_211242_wave7c_tools from './20261206_211242_wave7c_tools';
-import * as migration_20261206_214734_wave7d_tools from './20261206_214734_wave7d_tools';
-import * as migration_20261206_221511_wave7e_tools from './20261206_221511_wave7e_tools';
-import * as migration_20261206_224003_wave8a_tools from './20261206_224003_wave8a_tools';
-import * as migration_20261206_230558_wave8b_tools from './20261206_230558_wave8b_tools';
-import * as migration_20261207_092305_wave8c_tools from './20261207_092305_wave8c_tools';
-import * as migration_20261207_095423_wave8d_tools from './20261207_095423_wave8d_tools';
-import * as migration_20261207_101908_wave8e_tools from './20261207_101908_wave8e_tools';
-import * as migration_20261207_104500_wave8f_tools from './20261207_104500_wave8f_tools';
-import * as migration_20261207_110304_wave9_serial from './20261207_110304_wave9_serial';
-import * as migration_20261207_140928_wave9_ble from './20261207_140928_wave9_ble';
-import * as migration_20261207_142832_wave9_semantic from './20261207_142832_wave9_semantic';
-import * as migration_20261207_143442_wave9_pii from './20261207_143442_wave9_pii';
-import * as migration_20261207_144534_wave9_logexplainer from './20261207_144534_wave9_logexplainer';
-import * as migration_20261207_145249_wave9_speech from './20261207_145249_wave9_speech';
-import * as migration_20261207_212511_wave10a_walkthroughs from './20261207_212511_wave10a_walkthroughs';
-import * as migration_20261207_231036_seo_ai_retrofit from './20261207_231036_seo_ai_retrofit';
+import * as migration_20261204_071801_initial from './20261204_071801_initial'
+import * as migration_20261204_104612_wave3_tool_components from './20261204_104612_wave3_tool_components'
+import * as migration_20261204_105853_wave3b_tool_components from './20261204_105853_wave3b_tool_components'
+import * as migration_20261204_112157_wave4a_tool_components from './20261204_112157_wave4a_tool_components'
+import * as migration_20261204_113233_wave4b_tool_components from './20261204_113233_wave4b_tool_components'
+import * as migration_20261204_114230_wave4c_tool_components from './20261204_114230_wave4c_tool_components'
+import * as migration_20261204_115051_wave4d_tool_components from './20261204_115051_wave4d_tool_components'
+import * as migration_20261204_123519_search_verification from './20261204_123519_search_verification'
+import * as migration_20261204_131705_wave5a_tools_and_wave from './20261204_131705_wave5a_tools_and_wave'
+import * as migration_20261205_213712_release_2026_12_05 from './20261205_213712_release_2026_12_05'
+import * as migration_20261205_221231_wave5e_tools from './20261205_221231_wave5e_tools'
+import * as migration_20261206_090901_wave5f_tools from './20261206_090901_wave5f_tools'
+import * as migration_20261206_103019_wave5g_tools from './20261206_103019_wave5g_tools'
+import * as migration_20261206_110009_architecture_diagram from './20261206_110009_architecture_diagram'
+import * as migration_20261206_113342_new_categories_wave7a from './20261206_113342_new_categories_wave7a'
+import * as migration_20261206_203408_wave7b_tools from './20261206_203408_wave7b_tools'
+import * as migration_20261206_211242_wave7c_tools from './20261206_211242_wave7c_tools'
+import * as migration_20261206_214734_wave7d_tools from './20261206_214734_wave7d_tools'
+import * as migration_20261206_221511_wave7e_tools from './20261206_221511_wave7e_tools'
+import * as migration_20261206_224003_wave8a_tools from './20261206_224003_wave8a_tools'
+import * as migration_20261206_230558_wave8b_tools from './20261206_230558_wave8b_tools'
+import * as migration_20261207_092305_wave8c_tools from './20261207_092305_wave8c_tools'
+import * as migration_20261207_095423_wave8d_tools from './20261207_095423_wave8d_tools'
+import * as migration_20261207_101908_wave8e_tools from './20261207_101908_wave8e_tools'
+import * as migration_20261207_104500_wave8f_tools from './20261207_104500_wave8f_tools'
+import * as migration_20261207_110304_wave9_serial from './20261207_110304_wave9_serial'
+import * as migration_20261207_140928_wave9_ble from './20261207_140928_wave9_ble'
+import * as migration_20261207_142832_wave9_semantic from './20261207_142832_wave9_semantic'
+import * as migration_20261207_143442_wave9_pii from './20261207_143442_wave9_pii'
+import * as migration_20261207_144534_wave9_logexplainer from './20261207_144534_wave9_logexplainer'
+import * as migration_20261207_145249_wave9_speech from './20261207_145249_wave9_speech'
+import * as migration_20261207_212511_wave10a_walkthroughs from './20261207_212511_wave10a_walkthroughs'
+import * as migration_20261207_231036_seo_ai_retrofit from './20261207_231036_seo_ai_retrofit'
+import * as migration_20261208_080738_patch_tuesday from './20261208_080738_patch_tuesday'
 
 export const migrations = [
   {
@@ -196,6 +197,11 @@ export const migrations = [
   {
     up: migration_20261207_231036_seo_ai_retrofit.up,
     down: migration_20261207_231036_seo_ai_retrofit.down,
-    name: '20261207_231036_seo_ai_retrofit'
+    name: '20261207_231036_seo_ai_retrofit',
   },
-];
+  {
+    up: migration_20261208_080738_patch_tuesday.up,
+    down: migration_20261208_080738_patch_tuesday.down,
+    name: '20261208_080738_patch_tuesday',
+  },
+]

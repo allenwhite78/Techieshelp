@@ -29,13 +29,25 @@ export function pageMeta(opts: {
   noindex?: boolean
   /** Advertise the page's Markdown twin (`<path>.md`). */
   markdown?: boolean
+  /** Other machine-readable alternates, e.g. { 'application/json': '/patch-tuesday/2027-jan.json' }. */
+  alternateTypes?: Record<string, string>
 }): Metadata {
   const img = mediaUrl(opts.image) ?? ogImage(opts.title, opts.kicker)
   const full = opts.fullTitle?.trim()
   return {
     title: full ? { absolute: full } : opts.title,
     description: opts.description,
-    alternates: { canonical: absoluteUrl(opts.path), ...(opts.markdown && !opts.noindex ? { types: { 'text/markdown': absoluteUrl(`${opts.path}.md`) } } : {}) },
+    alternates: {
+      canonical: absoluteUrl(opts.path),
+      ...((opts.markdown || opts.alternateTypes) && !opts.noindex
+        ? {
+            types: {
+              ...(opts.markdown ? { 'text/markdown': absoluteUrl(`${opts.path}.md`) } : {}),
+              ...Object.fromEntries(Object.entries(opts.alternateTypes ?? {}).map(([t, p]) => [t, absoluteUrl(p)])),
+            },
+          }
+        : {}),
+    },
     robots: opts.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: opts.type ?? 'website',
@@ -252,4 +264,52 @@ export function walkthroughLd(w: {
     publisher: { '@id': orgId },
     isPartOf: { '@id': siteId },
   }
+}
+
+/** Patch Tuesday month: TechArticle (author = organisation, dateModified = last real change) + Dataset for the CVE table. */
+export function patchReleaseLd(r: {
+  slug: string; title: string; description: string; datePublished: string; dateModified: string
+  monthLabel: string; total: number; releaseDate: string
+}) {
+  const url = absoluteUrl(`/patch-tuesday/${r.slug}`)
+  return [
+    {
+      '@type': 'TechArticle',
+      '@id': `${url}#article`,
+      headline: r.title,
+      name: r.title,
+      description: r.description,
+      url,
+      mainEntityOfPage: url,
+      image: ogImage(r.title, 'Patch Tuesday'),
+      articleSection: 'Patch Tuesday',
+      about: [{ '@type': 'Thing', name: 'Patch Tuesday' }, { '@type': 'Thing', name: 'Microsoft security updates' }],
+      inLanguage: 'en-GB',
+      isAccessibleForFree: true,
+      datePublished: r.datePublished,
+      dateModified: r.dateModified,
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isPartOf: { '@id': siteId },
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${url}#dataset`,
+      name: `Microsoft security updates, ${r.monthLabel}`,
+      description: `The ${r.total.toLocaleString('en-GB')} Microsoft vulnerabilities fixed in the ${r.monthLabel} Patch Tuesday release, with severity, impact, CVSS score, exploitation status, CISA KEV listing and the KB that fixes each one.`,
+      url,
+      license: absoluteUrl('/patch-tuesday/about#licence'),
+      isAccessibleForFree: true,
+      creator: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isBasedOn: 'https://msrc.microsoft.com/update-guide',
+      temporalCoverage: r.releaseDate.slice(0, 7),
+      dateModified: r.dateModified,
+      inLanguage: 'en-GB',
+      distribution: [
+        { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absoluteUrl(`/patch-tuesday/${r.slug}.csv`) },
+        { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: absoluteUrl(`/patch-tuesday/${r.slug}.json`) },
+      ],
+    },
+  ]
 }

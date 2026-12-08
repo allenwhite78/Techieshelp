@@ -1,0 +1,37 @@
+# Captures real Microsoft source data (MSRC CVRF, CISA KEV, support and release-health pages) as test fixtures.
+# Runs in GitHub Actions only. The raw capture is kept as an artifact for 14 days.
+name: Patch Tuesday fixture capture
+
+# Run by hand (Actions → Patch Tuesday fixture capture → Run workflow) on a feature branch when the
+# scrapers need fresh real pages. It commits the trimmed fixtures back to that branch, never to main.
+on:
+  workflow_dispatch:
+
+# Writes the trimmed fixtures back to the branch that ran it (never main).
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/patch-tuesday/capture-fixtures.mjs pt-capture
+      - run: node scripts/patch-tuesday/trim-fixtures.mjs pt-capture scripts/patch-tuesday/fixtures
+      - name: Commit trimmed fixtures to this branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "patch-tuesday-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scripts/patch-tuesday/fixtures
+          git diff --cached --quiet || git commit -m "Patch Tuesday: refresh captured fixtures"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pt-capture
+          path: pt-capture
+          retention-days: 14

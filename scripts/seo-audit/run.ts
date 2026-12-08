@@ -59,7 +59,8 @@ async function main() {
   const llms = await get('/llms.txt')
   const live = reports.filter((r) => r.indexable && CONTENT_TYPES.includes(r.type))
   if (llms.status !== 200) site.push(`llms.txt returned ${llms.status}`)
-  else for (const r of live) if (!llms.text.includes(`${r.path}.md)`)) site.push(`llms.txt is missing ${r.path}.md`)
+  // llms.txt lists the latest six Patch Tuesday months by design (standard §5.6), so months aren't checked here.
+  else for (const r of live.filter((x) => x.type !== 'patch-month')) if (!llms.text.includes(`${r.path}.md)`)) site.push(`llms.txt is missing ${r.path}.md`)
   for (const r of reports.filter((x) => !x.indexable && x.type !== 'search' && x.type !== 'embed')) if (llms.text.includes(`${r.path}.md)`) || llms.text.includes(`${r.path})`)) site.push(`llms.txt lists unlisted ${r.path}`)
   const full = await get('/llms-full.txt')
   if (full.status !== 200) site.push(`llms-full.txt returned ${full.status}`)
