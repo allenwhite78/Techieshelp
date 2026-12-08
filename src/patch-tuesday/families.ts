@@ -50,7 +50,7 @@ export const RULES: Rule[] = [
   },
   {
     family: 'dotnet-dev',
-    re: /^\.NET\b|^ASP\.NET|^Microsoft Visual Studio|^Visual Studio|^Microsoft\.TestPlatform|^PowerShell|^NuGet|^Microsoft Authentication Library|^@azure\/msal|^Microsoft Agent Framework|^Azure DevOps Server|^Team Foundation Server|^Microsoft \.NET Framework|^Git for Windows|^Python extension|^Microsoft Agents SDK|^Microsoft\.AspNet(Core)?\.|^Microsoft\.(Data|Extensions|IdentityModel|DotNet|Diagnostics|Native)\.|^Aspire\b|^SkiaSharp|^Microsoft Identity Client|^Spring Cloud Azure|^Microsoft Azure CLI|^Azure CLI|^Microsoft Kiota|^TypeScript|^Microsoft\.VisualStudio\.|^System\.[A-Z][\w.]+ on \.NET|^Microsoft Live Share|^Microsoft\.dotnet-|^azure_[a-z_]+ \(Rust\)/i,
+    re: /^\.NET\b|^ASP\.NET|^Microsoft Visual Studio|^Visual Studio|^Microsoft\.TestPlatform|^PowerShell|^NuGet|^Microsoft Authentication Library|^@azure\/msal|^Microsoft Agent Framework|^Azure DevOps Server|^Team Foundation Server|^Microsoft \.NET Framework|^Git for Windows|^Python extension|^Microsoft Agents SDK|^Microsoft\.AspNet(Core)?\.|^Microsoft\.(Data|Extensions|IdentityModel|DotNet|Diagnostics|Native)\.|^Aspire\b|^SkiaSharp|^Microsoft Identity Client|^Spring Cloud Azure|^Microsoft Azure CLI|^Azure CLI|^Microsoft Kiota|^TypeScript|^Microsoft\.VisualStudio\.|^System\.[A-Z][\w.]+ on \.NET|^Microsoft Live Share|^Microsoft\.dotnet-|^azure_[a-z_]+ \(Rust\)|^System\.[A-Z]\w*\.[A-Z]|^microsoft-identity-web/i,
     version: (n) => clean(n).replace(/ installed on (Windows|Linux|Mac OS)$/i, '').replace(/^Microsoft\.TestPlatform\.CLI version .*/i, 'Microsoft.TestPlatform.CLI'),
   },
   { family: 'store-apps', re: /^(HEIF|HEVC|Raw|VP9|AV1|MPEG-2|Web Media|Webp) (Image |Video )?Extensions?\b|^Windows App\b|^Microsoft Store\b|^Paint 3D|^Microsoft Paint\b|^Snipping Tool|^Windows Notepad|^App Installer|^Remote Desktop client for Windows|^Windows Remote Help|^Windows Terminal|^Windows Subsystem for Linux|^Windows Security App/i, version: (n) => clean(n).replace(/ on Windows (10|11) version \w+$/i, '') },
@@ -61,7 +61,7 @@ export const RULES: Rule[] = [
     version: (n) => clean(n),
   },
   // Known products with no install playbook of their own. Listed so they don't raise "unknown product" issues.
-  { family: 'other', re: /^Microsoft Configuration Manager|^System Center|^(Microsoft )?Surface\b|^Microsoft PC Manager|Definitive Edition|^Xbox|^Minecraft|^Microsoft Malware Protection|^Microsoft GDK|^Microsoft HPC Pack|^Microsoft Dynamics|^Dynamics 365|^Skype for Business|^Power BI Report Server|^Microsoft PowerToys|^Microsoft Authenticator|^OneDrive|^Linux 3P|^Windows App for Mac|^Sysinternals|^Windows Admin Center|^Microsoft Bing|^Nuance|^PowerScribe|^Linux kernel|^azl3 kernel|^Windows Narrator|^Windows Sysinternals/i },
+  { family: 'other', re: /^Microsoft Configuration Manager|^System Center|^(Microsoft )?Surface\b|^Microsoft PC Manager|Definitive Edition|^Xbox|^Minecraft|^Microsoft Malware Protection|^Microsoft GDK|^Microsoft HPC Pack|^Microsoft Dynamics|^Dynamics 365|^Skype for Business|^Power BI Report Server|^Microsoft PowerToys|^Microsoft Authenticator|^OneDrive|^Linux 3P|^Windows App for Mac|^Sysinternals|^Windows Admin Center|^Microsoft Bing|^Nuance|^PowerScribe|^Linux kernel|^azl\d |^Windows Sandbox|^Windows Narrator|^Windows Sysinternals/i },
 ]
 
 export type Classified = { family: FamilyId; version: string; known: boolean }

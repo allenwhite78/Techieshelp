@@ -54,6 +54,16 @@ Any URL that doesn't exist on the new site goes **in one hop**:
 
 ---
 
+## Patch Tuesday (automated)
+
+`/patch-tuesday` is written by a bot, not by hand. `.github/workflows/patch-tuesday.yml` runs `scripts/patch-tuesday/run.ts` in GitHub Actions every Tuesday from 17:00 to 21:00 UTC and every morning at 06:30 UTC. It reads Microsoft's public CVRF API, CISA KEV, the Windows update history and KB pages and Windows release health, builds the month with fixed rules (`src/patch-tuesday/guidance.ts`) and publishes it through the Payload API as the `patch-bot` user (secret `PAYLOAD_PATCH_BOT_KEY`). Problems open a GitHub issue labelled `patch-tuesday`.
+
+- Install steps per product are curated in `playbooks/*.md`; run `npm run playbooks` after editing.
+- Product names → families: `src/patch-tuesday/families.ts` (an unknown product raises an issue).
+- Rebuild a month or backfill: **Actions → Patch Tuesday → Run workflow** (`month` = `2027-Jan`, or `backfill` = `6`, optional dry run).
+- Local preview with fixture data: `npm run seed:patch-fixture`.
+- Each month also has `.md`, `.json` and `.csv` versions and its own feed at `/patch-tuesday/feed.xml`.
+
 ## Deploy on the SAFC Stats droplet
 
 Follow **[DEPLOY.md](DEPLOY.md)**: a step-by-step guide covering the snapshot, DNS, git, `.env`, build, Caddy or Traefik, admin user, analytics and backups. Techies Help runs as its own Compose project on `127.0.0.1:3100` with its own database, so SAFC Stats isn't affected.
