@@ -118,6 +118,18 @@ describe('step state', () => {
 })
 
 describe('geometry and drawing', () => {
+  it('shows a morphed label from the step it changes in', () => {
+    const s = SCENES['resilience-patterns']!
+    const svg0 = toSvg(baseTree(s, THEMES.light, 'm-'))
+    expect(svg0).toContain('Circuit breaker: open')
+    const at = (n: number) => frameOps(s, finalFrame(s, n, false), THEMES.light, 'm-')
+    const open = s.steps.findIndex((st) => st.id === 'open')
+    const variants = ['Circuit breaker: closed', 'Circuit breaker: open', 'Circuit breaker: half-open']
+    const shown = (n: number) => variants.filter((_, i) => at(n)[`m-n-cb-v${i}`]?.opacity === '1')
+    expect(shown(open)).toEqual(['Circuit breaker: open'])
+    expect(shown(open + 1)).toEqual(['Circuit breaker: closed'])
+  })
+
   it('routes orthogonally and finds points along a route', () => {
     const pts = route({ id: 'e', from: 'a', to: 'b', kind: 'net:link' }, { x: 0, y: 0, w: 100, h: 50 }, { x: 300, y: 200, w: 100, h: 50 })
     expect(pts[0]).toEqual([100, 25])

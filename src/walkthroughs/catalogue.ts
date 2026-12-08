@@ -308,13 +308,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('monolith-to-microservices', 'Monolith to microservices decomposition', 'archimate', 'archimate', 'beta'),
     intro: 'Splitting a monolith is mostly about where to cut. This walkthrough takes a shop monolith apart along business capabilities, gives each service its own database, connects them with calls and events, and shows how to avoid a distributed monolith, and when not to split at all.',
   },
-  W('ddd-bounded-contexts', 'Domain-driven design: bounded contexts', 'archimate', 'archimate'),
-  W('cqrs-event-sourcing', 'CQRS and event sourcing', 'archimate', 'archimate'),
-  W('saga-pattern', 'Saga pattern: orchestration vs choreography', 'archimate', 'archimate'),
-  W('resilience-patterns', 'Resilience patterns: retry, circuit breaker, bulkhead', 'archimate', 'archimate'),
-  W('multi-tenancy-models', 'Multi-tenancy models: silo, pool, bridge', 'archimate', 'archimate'),
-  W('cloud-migration-7rs', 'Cloud migration strategies: the 7 Rs', 'archimate', 'archimate'),
-  W('well-architected-tradeoffs', 'Well-Architected trade-offs', 'archimate', 'archimate'),
+  {
+    ...W('ddd-bounded-contexts', 'Domain-driven design: bounded contexts', 'archimate', 'archimate', 'beta'),
+    intro: 'When one shared model of the customer serves every team, it slowly becomes unchangeable. This walkthrough shows domain-driven design’s answer: bounded contexts with their own language and model, and a context map with customer/supplier, published language and anticorruption layer relationships.',
+  },
+  {
+    ...W('cqrs-event-sourcing', 'CQRS and event sourcing', 'archimate', 'archimate', 'beta'),
+    intro: 'This walkthrough separates writes from reads with CQRS, stores every change as an event with event sourcing, and follows one order from a PlaceOrder command through the event store and a projector to a read model, including eventual consistency, replay and when the extra complexity is worth it.',
+  },
+  {
+    ...W('saga-pattern', 'Saga pattern: orchestration vs choreography', 'archimate', 'archimate', 'beta'),
+    intro: 'An order that touches four services can’t use one database transaction. This walkthrough runs the same order as a saga twice, once with an orchestrator and once by choreography, including a failure and the compensating actions that undo the earlier steps.',
+  },
+  {
+    ...W('resilience-patterns', 'Resilience patterns: retry, circuit breaker, bulkhead', 'archimate', 'archimate', 'beta'),
+    intro: 'One failing dependency can take a whole system down. This walkthrough adds the standard defences one at a time to a checkout service: timeouts, retries with backoff and jitter, a circuit breaker through its closed, open and half-open states, bulkheads and fallbacks.',
+  },
+  {
+    ...W('multi-tenancy-models', 'Multi-tenancy models: silo, pool, bridge', 'archimate', 'archimate', 'beta'),
+    intro: 'A SaaS product has to decide how much its customers share. This walkthrough serves the same three tenants with a silo model, a pool model and a bridge model, shows the noisy neighbour problem, and explains why many products mix models by tier.',
+  },
+  {
+    ...W('cloud-migration-7rs', 'Cloud migration strategies: the 7 Rs', 'archimate', 'archimate', 'beta'),
+    intro: 'Every application in a cloud migration gets one of seven treatments. This walkthrough applies each of the 7 Rs, retire, retain, rehost, relocate, repurchase, replatform and refactor, to the same on-premises order system so you can compare what changes and what it costs.',
+  },
+  {
+    ...W('well-architected-tradeoffs', 'Well-Architected trade-offs', 'archimate', 'archimate', 'beta'),
+    intro: 'The Well-Architected pillars pull against each other. This walkthrough makes one change at a time to an online booking workload, from a second region to caching and automation, and shows which pillars gain and which pay.',
+  },
   W('aws-vpc-packet-path', 'AWS VPC packet path', 'cloud-infrastructure', 'aws'),
   W('aws-organizations-scp-inheritance', 'AWS Organizations, OUs and SCP inheritance', 'cloud-infrastructure', 'aws'),
   W('aws-control-tower-landing-zone', 'AWS Control Tower landing zone', 'cloud-infrastructure', 'aws'),
