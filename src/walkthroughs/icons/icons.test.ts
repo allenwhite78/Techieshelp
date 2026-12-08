@@ -9,6 +9,7 @@ import { baseTree, legend, THEMES, toSvg, vendorIconSvg } from '../render'
 import { validateScene } from '../validate'
 import { SCENES } from '../scenes'
 import type { Scene } from '../types'
+import { comparisonScene, type PaneDef } from '../comparison'
 
 const tiny = (over: Partial<Scene> = {}): Scene => ({
   slug: 'icon-test', title: 'Icon test', summary: 's', category: 'cloud-infrastructure', notation: 'azure', canvas: { w: 600, h: 400 },
@@ -75,6 +76,19 @@ describe('vendor icons', () => {
     expect(validateScene(tiny({ notation: 'network' })).some((i) => i.msg.includes('may only be used'))).toBe(true)
     const bad = tiny({ nodes: [{ id: 'a', kind: 'azure:not-a-thing', label: 'x', x: 10, y: 10 }], edges: [] })
     expect(validateScene(bad).some((i) => i.msg.includes('unknown kind'))).toBe(true)
+  })
+
+  it('switches AWS and Azure panes to official icons only when iconStyle is vendor', () => {
+    const pane = (vendor?: string): PaneDef => ({ nodes: [{ id: 'vm', kind: 'archimate:node', label: 'VM', x: 10, y: 10, vendor: vendor as never }], edges: [] })
+    const def = (iconStyle: 'archimate' | 'vendor') => comparisonScene({
+      slug: 'cmp-test', title: 't', summary: 's', category: 'cloud-infrastructure', iconStyle, related: {},
+      panes: { aws: pane('aws:ec2'), azure: pane('azure:virtual-machine'), gcp: pane('aws:ec2') },
+      steps: [{ id: 's1', title: 'One', caption: 'c', lines: { aws: 'a', azure: 'b', gcp: 'c' }, actions: {} }],
+    })
+    expect(def('archimate').nodes.map((n) => n.kind)).toEqual(['archimate:node', 'archimate:node', 'archimate:node'])
+    const v = withIcons(def('vendor'))
+    expect(v.nodes.map((n) => n.kind)).toEqual(['aws:ec2', 'azure:virtual-machine', 'archimate:node'])
+    expect(validateScene(v).filter((i) => i.level === 'error')).toEqual([])
   })
 
   it('never ships the icon library to the browser', () => {

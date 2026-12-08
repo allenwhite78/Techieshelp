@@ -162,11 +162,7 @@ function vendorGroup(label: string, b: Box, th: Theme, kind: string, ic: VendorI
     textLines([label], textX, b.y + (vendor === 'aws' ? 17.5 : 20), 12, key === 'grp-cloud' || vendor === 'azure' ? th.text : stroke, { anchor: 'start', weight: 600 }),
     // Azure asks for the product name near each icon; AWS group boundaries are labelled with what they contain.
     ...(vendor === 'azure' && ic && !label.toLowerCase().includes(ic.name.toLowerCase())
-      ? [(() => {
-          const besideX = textX + textW(label, 12, true) + 10
-          const fits = besideX + textW(ic.name, 10.5) <= b.x + b.w - 8
-          return textLines([ic.name], fits ? besideX : textX, b.y + (fits ? 20 : 34), 10.5, th.muted, { anchor: 'start' })
-        })()] : []),
+      ? [textLines([ic.name], textX, b.y + 34, 10.5, th.muted, { anchor: 'start' })] : []),
   ])
 }
 
