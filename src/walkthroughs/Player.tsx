@@ -77,7 +77,7 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
       const id = paneRef.current ?? (root.clientWidth < 720 ? cmp.panes[0]!.id : null)
       const r = id ? cmp.panes.find((p) => p.id === id) : null
       if (r) f.view = { x: r.x - 8, y: r.y - 8, w: r.w + 16, h: r.h + 16 }
-    } else if (follow.current && root.clientWidth < 720) {
+    } else if (follow.current && root.clientWidth < 720 && !scene.decision) {
       // On narrow screens, follow the action so labels stay readable.
       f.view = focusView(scene, n, ms, scene.canvas.w * 0.55, reduced)
     }
@@ -320,7 +320,7 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
           <label className="wt-reduced" title="Show each step without movement">
             <input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} /> Reduce motion
           </label>
-          {narrow && (
+          {narrow && !scene.decision && !scene.comparison && (
             <label className="wt-reduced" title="Zoom in on each step">
               <input type="checkbox" checked={following} onChange={(e) => { follow.current = e.target.checked; setFollowing(e.target.checked); paint(step, t.current) }} /> Zoom to step
             </label>
