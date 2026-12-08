@@ -1,4 +1,5 @@
-import { getArticles, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
+import { getArticles, getCheatSheets, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
+import { getSheet } from '@/cheatsheets'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
@@ -6,11 +7,12 @@ export const dynamic = 'force-dynamic'
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export async function GET() {
-  const [s, res, walks, patches] = await Promise.all([getSettings(), getArticles({ limit: 30 }), getWalkthroughs(), getPatchReleaseList()])
+  const [s, res, walks, patches, sheetDocs] = await Promise.all([getSettings(), getArticles({ limit: 30 }), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
   // Articles and walkthroughs together, newest first.
   const entries = [
     ...res.docs.map((a) => ({ title: a.title, url: absoluteUrl(`/articles/${a.slug}`), date: a.publishedAt ?? a.createdAt, text: a.excerpt, cat: 'Article' })),
     ...patches.slice(0, 6).map((r) => ({ title: r.title, url: absoluteUrl(`/patch-tuesday/${r.slug}`), date: `${r.releaseDate.slice(0, 10)}T18:00:00Z`, text: r.inShort, cat: 'Patch Tuesday' })),
+    ...sheetDocs.filter((c) => getSheet(c.slug)).map((c) => ({ title: `Cheat sheet: ${c.title}`, url: absoluteUrl(`/cheat-sheets/${c.slug}`), date: c.createdAt, text: getSheet(c.slug)!.summary, cat: 'Cheat sheet' })),
     ...walks.map((w) => ({ title: `Walkthrough: ${w.title}`, url: absoluteUrl(`/walkthroughs/${w.slug}`), date: w.createdAt, text: w.summary ?? '', cat: 'Walkthrough' })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 40)
   const items = entries

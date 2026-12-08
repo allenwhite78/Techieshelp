@@ -313,3 +313,36 @@ export function patchReleaseLd(r: {
     },
   ]
 }
+
+/** Cheat sheet: TechArticle with the PDF as associatedMedia (standard §2). */
+export function cheatSheetLd(c: { slug: string; title: string; description: string; datePublished: string; dateModified: string; area: string; version: string; pdf?: boolean; body: string }) {
+  const url = absoluteUrl(`/cheat-sheets/${c.slug}`)
+  return {
+    '@type': 'TechArticle',
+    '@id': `${url}#sheet`,
+    headline: c.title,
+    name: c.title,
+    description: c.description,
+    url,
+    mainEntityOfPage: url,
+    image: ogImage(c.title, 'Cheat sheet'),
+    articleSection: c.area,
+    articleBody: c.body,
+    version: c.version,
+    inLanguage: 'en-GB',
+    isAccessibleForFree: true,
+    datePublished: c.datePublished,
+    dateModified: c.dateModified,
+    author: { '@id': orgId },
+    publisher: { '@id': orgId },
+    isPartOf: { '@id': siteId },
+    ...(c.pdf
+      ? {
+          associatedMedia: [
+            { '@type': 'MediaObject', name: `${c.title} (A4 PDF)`, contentUrl: absoluteUrl(`/cheat-sheets/pdf/${c.slug}.pdf`), encodingFormat: 'application/pdf' },
+            { '@type': 'MediaObject', name: `${c.title} (US Letter PDF)`, contentUrl: absoluteUrl(`/cheat-sheets/pdf/${c.slug}-letter.pdf`), encodingFormat: 'application/pdf' },
+          ],
+        }
+      : {}),
+  }
+}

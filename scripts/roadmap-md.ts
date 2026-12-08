@@ -1,6 +1,7 @@
 /** Regenerates ROADMAP.md from src/seed/roadmap.ts:  npm run roadmap */
 import { writeFileSync } from 'fs'
-import { CATEGORIES, CONTENT_TYPES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
+import { CATEGORIES, CHEATSHEETS, CONTENT_TYPES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
+import { AREA_LABELS } from '../src/cheatsheets/types'
 import { CATEGORY_LABELS } from '../src/walkthroughs/types'
 
 const STATUS: Record<string, string> = { live: '✅ Live', beta: '🧪 Beta', 'coming-soon': '🛠 In development', planned: '📋 Planned' }
@@ -38,6 +39,9 @@ for (const c of CONTENT_TYPES) lines.push(`| **${c.name}** | \`${c.path}\` | ${c
 lines.push('')
 lines.push('### Walkthroughs', '', `${WALKTHROUGHS.filter((w) => w.status !== 'planned').length} of ${WALKTHROUGHS.length} built. Scenes live in \`src/walkthroughs/scenes\`; run \`npm run sync:walkthroughs\` after a release.`, '', '| # | Walkthrough | Category | Notation | Status |', '|---|---|---|---|---|')
 WALKTHROUGHS.forEach((w, i) => lines.push(`| ${i + 1} | **${w.title}** <br>\`/walkthroughs/${w.slug}\` | ${CATEGORY_LABELS[w.category]} | ${w.notation} | ${CSTATUS[w.status]} |`))
+lines.push('')
+lines.push('### Cheat sheets', '', `${CHEATSHEETS.filter((c) => c.status === 'live').length} of ${CHEATSHEETS.length} built. Content lives in \`src/cheatsheets/sheets\`; run \`npm run sync:cheatsheets\` after a release.`, '', '| # | Cheat sheet | Area | Status |', '|---|---|---|---|')
+CHEATSHEETS.forEach((c, i) => lines.push(`| ${i + 1} | **${c.title}** <br>\`/cheat-sheets/${c.slug}\` | ${AREA_LABELS[c.area]} | ${CSTATUS[c.status]} |`))
 lines.push('')
 lines.push('### Site-wide work', '', '| Item | Status | What it is |', '|---|---|---|')
 for (const w of SITE_WORK) lines.push(`| **${w.name}** | ${CSTATUS[w.status]} | ${w.summary} |`)

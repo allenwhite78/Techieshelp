@@ -541,7 +541,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 |---|---|---|---|---|
 | **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. All 50 built across identity, networking, email, cloud, ArchiMate, data, AI, ITSM and developer topics, with MP4, GIF and PNG export. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
-| **Cheat sheets** | `/cheat-sheets` | 11 | 📋 Planned | Dense one- or two-page references with copy buttons, print layouts and PDFs. About 36 sheets. |
+| **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 📋 Planned | Word and PowerPoint templates for IT work in one clean house style. About 36 templates. |
 | **Reference pages** | `/reference` | 13 | 📋 Planned | ArchiMate 3.2, C4 and TOGAF explained element by element, with tooltips in every walkthrough and starter walkthroughs. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
@@ -602,6 +602,49 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 48 | **Git branching: trunk-based vs GitFlow** <br>`/walkthroughs/git-branching-strategies` | Developer | c4 | 🧪 Beta |
 | 49 | **CI/CD pipeline stages** <br>`/walkthroughs/cicd-pipeline-stages` | Developer | c4 | 🧪 Beta |
 | 50 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | 🧪 Beta |
+
+### Cheat sheets
+
+12 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
+
+| # | Cheat sheet | Area | Status |
+|---|---|---|---|
+| 1 | **Subnetting and CIDR** <br>`/cheat-sheets/subnetting-cidr` | Networking | ✅ Live |
+| 2 | **Common ports and protocols** <br>`/cheat-sheets/common-ports` | Networking | ✅ Live |
+| 3 | **DNS record types** <br>`/cheat-sheets/dns-record-types` | Networking | ✅ Live |
+| 4 | **OSI and TCP/IP models** <br>`/cheat-sheets/osi-tcp-ip-models` | Networking | ✅ Live |
+| 5 | **HTTP status codes** <br>`/cheat-sheets/http-status-codes` | Networking | ✅ Live |
+| 6 | **TLS versions and cipher suites** <br>`/cheat-sheets/tls-versions-cipher-suites` | Networking | ✅ Live |
+| 7 | **SPF, DKIM and DMARC syntax** <br>`/cheat-sheets/spf-dkim-dmarc` | Networking | ✅ Live |
+| 8 | **PowerShell essentials** <br>`/cheat-sheets/powershell-essentials` | Windows and Microsoft 365 | 📋 Planned |
+| 9 | **Microsoft Graph PowerShell for M365 admins** <br>`/cheat-sheets/graph-powershell-m365` | Windows and Microsoft 365 | 📋 Planned |
+| 10 | **Exchange Online PowerShell** <br>`/cheat-sheets/exchange-online-powershell` | Windows and Microsoft 365 | 📋 Planned |
+| 11 | **Windows security event IDs** <br>`/cheat-sheets/windows-security-event-ids` | Windows and Microsoft 365 | 📋 Planned |
+| 12 | **Kerberos and NTLM: ports and flow** <br>`/cheat-sheets/kerberos-ntlm` | Windows and Microsoft 365 | ✅ Live |
+| 13 | **Robocopy** <br>`/cheat-sheets/robocopy` | Windows and Microsoft 365 | 📋 Planned |
+| 14 | **Group Policy processing order** <br>`/cheat-sheets/group-policy-processing` | Windows and Microsoft 365 | 📋 Planned |
+| 15 | **Conditional Access building blocks** <br>`/cheat-sheets/conditional-access-building-blocks` | Windows and Microsoft 365 | 📋 Planned |
+| 16 | **Windows build numbers and servicing** <br>`/cheat-sheets/windows-build-numbers` | Windows and Microsoft 365 | ✅ Live |
+| 17 | **Linux file permissions and chmod** <br>`/cheat-sheets/linux-permissions-chmod` | Linux and DevOps | 📋 Planned |
+| 18 | **systemd and journalctl** <br>`/cheat-sheets/systemd-journalctl` | Linux and DevOps | 📋 Planned |
+| 19 | **Vim** <br>`/cheat-sheets/vim` | Linux and DevOps | 📋 Planned |
+| 20 | **Git** <br>`/cheat-sheets/git` | Linux and DevOps | 📋 Planned |
+| 21 | **Docker** <br>`/cheat-sheets/docker` | Linux and DevOps | 📋 Planned |
+| 22 | **kubectl** <br>`/cheat-sheets/kubectl` | Linux and DevOps | 📋 Planned |
+| 23 | **Cron syntax** <br>`/cheat-sheets/cron-syntax` | Linux and DevOps | 📋 Planned |
+| 24 | **Bash one-liners** <br>`/cheat-sheets/bash-one-liners` | Linux and DevOps | 📋 Planned |
+| 25 | **SSH and SSH config** <br>`/cheat-sheets/ssh-config` | Linux and DevOps | 📋 Planned |
+| 26 | **Azure CLI** <br>`/cheat-sheets/azure-cli` | Cloud | 📋 Planned |
+| 27 | **AWS CLI** <br>`/cheat-sheets/aws-cli` | Cloud | 📋 Planned |
+| 28 | **Azure ↔ AWS ↔ Google Cloud equivalents** <br>`/cheat-sheets/cloud-service-equivalents` | Cloud | 📋 Planned |
+| 29 | **Bicep** <br>`/cheat-sheets/bicep` | Cloud | 📋 Planned |
+| 30 | **Terraform** <br>`/cheat-sheets/terraform` | Cloud | 📋 Planned |
+| 31 | **KQL (Kusto)** <br>`/cheat-sheets/kql` | Data | 📋 Planned |
+| 32 | **SQL joins** <br>`/cheat-sheets/sql-joins` | Data | 📋 Planned |
+| 33 | **Regular expressions** <br>`/cheat-sheets/regular-expressions` | Data | 📋 Planned |
+| 34 | **ArchiMate 3.2 notation** <br>`/cheat-sheets/archimate-notation` | Architecture | ✅ Live |
+| 35 | **C4 model notation** <br>`/cheat-sheets/c4-model` | Architecture | ✅ Live |
+| 36 | **TOGAF ADM at a glance** <br>`/cheat-sheets/togaf-adm` | Architecture | ✅ Live |
 
 ### Site-wide work
 

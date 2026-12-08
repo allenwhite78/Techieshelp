@@ -7,9 +7,9 @@ const NAV = [
   { href: '/articles', label: 'Articles' },
   { href: '/walkthroughs', label: 'Walkthroughs' },
   { href: '/patch-tuesday', label: 'Patch Tuesday' },
+  { href: '/cheat-sheets', label: 'Cheat sheets' },
   { href: '/topics', label: 'Topics' },
   { href: '/roadmap', label: 'Roadmap' },
-  { href: '/vision', label: 'Vision' },
   { href: '/advertise', label: 'Advertise' },
 ]
 

@@ -1,4 +1,5 @@
-import { getApps, getArticles, getIntegrations, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
+import { getApps, getArticles, getCheatSheets, getIntegrations, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
+import { getSheet } from '@/cheatsheets'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
@@ -6,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 /** llms.txt — a plain-markdown map of the site for AI assistants and agents (https://llmstxt.org). */
 export async function GET() {
-  const [s, i, apps, articles, topics, walks, patches] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getWalkthroughs(), getPatchReleaseList()])
+  const [s, i, apps, articles, topics, walks, patches, sheetDocs] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
   const lines = [
     `# ${s.siteName}`,
     '',
@@ -21,6 +22,9 @@ export async function GET() {
     `- [Roadmap of upcoming tools](${absoluteUrl('/roadmap')})`,
     '',
     ...(walks.length ? ['## Walkthroughs', ...walks.filter((w) => w.status !== 'planned').map((w) => `- [${w.title}](${absoluteUrl(`/walkthroughs/${w.slug}.md`)}): ${(w.summary ?? '').replace(/\s+/g, ' ')}`), ''] : []),
+    ...(sheetDocs.length
+      ? ['## Cheat sheets', ...sheetDocs.map((c) => getSheet(c.slug)).filter((x) => x !== null).map((x) => `- [${x.title}](${absoluteUrl(`/cheat-sheets/${x.slug}.md`)}): ${x.summary}`), '']
+      : []),
     ...(patches.length
       ? [
           '## Patch Tuesday',

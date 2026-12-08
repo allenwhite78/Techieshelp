@@ -103,6 +103,19 @@ export function icon(el: string, x: number, y: number, fill: string, s = 1): str
     case 'work-package': return g(`<path d="M13 8A5 5 0 1 1 8 3" ${ln}/><path d="M7 1L9.5 3L7 5" ${ln}/>`)
     case 'location': return g(`<path d="M8 15C3.5 9.5 3 8 3 6A5 5 0 0 1 13 6C13 8 12.5 9.5 8 15Z" ${st}/><circle cx="8" cy="6" r="1.6" fill="${INK}"/>`)
     case 'grouping': return ''
+    // Elements the diagram generator doesn't place yet, drawn for the reference pages and cheat sheets.
+    case 'business-contract': return g(`<rect x="1.5" y="2.5" width="13" height="11" ${st}/><path d="M1.5 5.8H14.5M1.5 9.6H14.5" ${ln}/>`)
+    case 'representation': case 'deliverable': return g(`<path d="M1.5 2.5H14.5V12C11.5 10 8 14.5 1.5 12.5Z" ${st}/>`)
+    case 'product': return g(`<rect x="1.5" y="2.5" width="13" height="11" ${st}/><path d="M1.5 5.8H8V2.5" ${ln}/>`)
+    case 'path': return g(`<path d="M3 8H13" ${ln} stroke-dasharray="2 1.6"/><path d="M4.5 5L1.5 8L4.5 11M11.5 5L14.5 8L11.5 11" ${ln}/>`)
+    case 'distribution-network': return g(`<path d="M3 6.5H13M3 9.5H13" ${ln}/><path d="M4.5 4L1.5 8L4.5 12M11.5 4L14.5 8L11.5 12" ${ln}/>`)
+    case 'material': return g(`<path d="M4.5 2H11.5L15 8L11.5 14H4.5L1 8Z" ${st}/><path d="M5.5 4H10.5M3.2 9.5L5.6 13.3M12.8 9.5L10.4 13.3" ${ln}/>`)
+    case 'course-of-action': return g(`<circle cx="10" cy="6" r="4.5" ${st}/><circle cx="10" cy="6" r="2" ${st}/><path d="M1.5 14.5C2.5 10.5 4.5 8.5 7.5 7.5" ${ln}/><path d="M5.5 6.2L7.8 7.4L6.4 9.6" ${ln}/>`)
+    case 'value': return g(`<ellipse cx="8" cy="8" rx="7" ry="4.5" ${st}/>`)
+    case 'meaning': return g(`<path d="M4 12.5A3 3 0 0 1 3 6.8A3.5 3.5 0 0 1 8.5 4A3.2 3.2 0 0 1 13.6 6.5A2.8 2.8 0 0 1 12.5 12.5Z" ${st}/>`)
+    case 'implementation-event': return g(`<path d="M1.5 4H11A4 4 0 0 1 11 12H1.5L4.5 8Z" ${st}/>`)
+    case 'gap': return g(`<circle cx="8" cy="8" r="5.5" ${st}/><path d="M1 6.5H15M1 9.5H15" ${ln}/>`)
+    case 'junction': return g(`<circle cx="8" cy="8" r="4" fill="${INK}"/>`)
   }
   switch (base) {
     case 'role': case 'stakeholder': return g(`<path d="M12 4H5A2.5 4 0 0 0 5 12H12" ${st}/><ellipse cx="12" cy="8" rx="2.5" ry="4" ${st}/>`)

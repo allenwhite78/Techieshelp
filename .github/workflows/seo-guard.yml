@@ -51,7 +51,12 @@ jobs:
           npm run sync:tools
           npm run import:articles
           npm run sync:walkthroughs
+          npm run sync:cheatsheets
           npm run seed:patch-fixture
+      - name: Render cheat sheet PDFs (same step as the image build)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run cheatsheets:pdf
       - name: Build
         run: npm run build
       - name: Start

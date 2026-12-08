@@ -341,13 +341,14 @@ export const WAVES: Record<Wave, { name: string; goal: string }> = {
 // ---------- Content beyond tools (claude/build-handoff-content-expansion.md) ----------
 
 export { WALKTHROUGHS } from '../walkthroughs/catalogue'
+export { CHEATSHEETS } from '../cheatsheets/catalogue'
 
 export type ContentStatus = 'live' | 'beta' | 'in-development' | 'planned'
 /** Content types beyond tools, and the wave that builds each. */
 export const CONTENT_TYPES: { slug: string; name: string; path: string; wave: string; status: ContentStatus; summary: string }[] = [
   { slug: 'walkthroughs', name: 'Animated walkthroughs', path: '/walkthroughs', wave: '10a', status: 'beta', summary: 'Step-by-step animated explainers drawn in ArchiMate, C4, network or sequence notation. All 50 built across identity, networking, email, cloud, ArchiMate, data, AI, ITSM and developer topics, with MP4, GIF and PNG export.' },
   { slug: 'patch-tuesday', name: 'Patch Tuesday', path: '/patch-tuesday', wave: '10b', status: 'beta', summary: 'Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027.' },
-  { slug: 'cheat-sheets', name: 'Cheat sheets', path: '/cheat-sheets', wave: '11', status: 'planned', summary: 'Dense one- or two-page references with copy buttons, print layouts and PDFs. About 36 sheets.' },
+  { slug: 'cheat-sheets', name: 'Cheat sheets', path: '/cheat-sheets', wave: '11', status: 'beta', summary: 'Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF.' },
   { slug: 'templates', name: 'Templates', path: '/templates', wave: '12', status: 'planned', summary: 'Word and PowerPoint templates for IT work in one clean house style. About 36 templates.' },
   { slug: 'reference', name: 'Reference pages', path: '/reference', wave: '13', status: 'planned', summary: 'ArchiMate 3.2, C4 and TOGAF explained element by element, with tooltips in every walkthrough and starter walkthroughs.' },
   { slug: 'guides', name: 'Setup guides', path: '/guides', wave: 'Part 3', status: 'planned', summary: 'Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks.' },
