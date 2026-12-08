@@ -51,6 +51,7 @@ jobs:
           npm run sync:tools
           npm run import:articles
           npm run sync:walkthroughs
+          npm run seed:patch-fixture
       - name: Build
         run: npm run build
       - name: Start

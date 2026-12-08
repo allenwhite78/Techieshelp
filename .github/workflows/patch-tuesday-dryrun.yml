@@ -23,10 +23,6 @@ jobs:
       - run: npx tsx scripts/patch-tuesday/run.ts --backfill 6 --dry-run --out pt-out
         env:
           PT_CACHE_DIR: .pt-cache
-      - name: Print the latest month (gzip+base64) for local page testing
-        run: |
-          f=$(ls pt-out/20*.json | sort | tail -1); echo "$f"
-          echo "BEGIN-PT-B64"; gzip -9c "$f" | base64 -w 0; echo; echo "END-PT-B64"
       - uses: actions/upload-artifact@v4
         with:
           name: pt-dryrun

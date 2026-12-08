@@ -32,7 +32,8 @@ export type BuildInput = {
   kev: KevEntry[]
   history: HistoryEntry[]
   /** KB → parsed page (null when the page couldn't be read). */
-  kbPages: Map<string, { url: string; page: KbPage | null; reason?: string }>
+  /** `blocked`: Microsoft refused the request (HTTP 403/404), as opposed to a page we read but couldn't parse. */
+  kbPages: Map<string, { url: string; page: KbPage | null; reason?: string; blocked?: boolean }>
   /** Version ("Windows 11, version 24H2") → issues from its release-health page; null when unreadable. */
   health: Map<string, { url: string; issues: HealthIssue[] | null; reason?: string }>
   lifecycle: Win11Lifecycle[]
@@ -205,7 +206,9 @@ export function buildRelease(input: BuildInput): { release: PatchRelease; proble
 
   // Unreadable sources: say so on the page rather than showing nothing.
   const unread = "Couldn't read Microsoft's known-issues page automatically. Check the linked page."
-  for (const [kbId, info] of input.kbPages) if (!info.page) problems.push({ level: 'error', source: `KB article ${kbId}`, message: info.reason ? `${unread} (${info.reason})` : unread, url: info.url })
+  // A page we read but couldn't parse means the layout changed: hold the release back. A page Microsoft refused
+  // (some ESU-only KBs answer 403) is shown as a warning with the link, and doesn't block the month.
+  for (const [kbId, info] of input.kbPages) if (!info.page) problems.push({ level: info.blocked ? 'warning' : 'error', source: `KB article ${kbId}`, message: info.reason ? `${unread} (${info.reason})` : unread, url: info.url })
   for (const [v, info] of input.health) if (!info.issues) problems.push({ level: 'error', source: `Release health: ${v}`, message: info.reason ? `${unread} (${info.reason})` : unread, url: info.url })
   if (norm.unknownProducts.length) problems.push({ source: 'Product families', level: 'warning', message: `Products not in the family table yet: ${norm.unknownProducts.slice(0, 20).join(', ')}${norm.unknownProducts.length > 20 ? '…' : ''}`, url: null })
 

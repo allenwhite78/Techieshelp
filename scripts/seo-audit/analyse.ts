@@ -5,7 +5,7 @@
  */
 
 export type PageType =
-  | 'home' | 'tool' | 'article' | 'walkthrough' | 'index' | 'topic' | 'tag' | 'static' | 'search' | 'embed'
+  | 'home' | 'tool' | 'article' | 'walkthrough' | 'patch-month' | 'index' | 'topic' | 'tag' | 'static' | 'search' | 'embed'
 
 export type Level = 'hard' | 'soft'
 export type Finding = { rule: string; level: Level; detail: string }
@@ -38,14 +38,15 @@ export type PageReport = {
 }
 
 /** Content page types that must carry an "In short" block and a Markdown twin. */
-export const CONTENT_TYPES: PageType[] = ['tool', 'article', 'walkthrough']
+export const CONTENT_TYPES: PageType[] = ['tool', 'article', 'walkthrough', 'patch-month']
 
 export function pageTypeOf(path: string): PageType {
   const p = path.split(/[?#]/)[0].replace(/\/$/, '') || '/'
   if (p === '/') return 'home'
   if (p.startsWith('/embed/')) return 'embed'
   if (p === '/search') return 'search'
-  if (p === '/apps' || p === '/articles' || p === '/walkthroughs' || p === '/topics' || p === '/tags') return 'index'
+  if (p === '/apps' || p === '/articles' || p === '/walkthroughs' || p === '/topics' || p === '/tags' || p === '/patch-tuesday') return 'index'
+  if (/^\/patch-tuesday\/\d{4}-[a-z]{3}$/.test(p)) return 'patch-month'
   if (p.startsWith('/apps/')) return 'tool'
   if (p.startsWith('/articles/')) return 'article'
   if (p.startsWith('/walkthroughs/')) return 'walkthrough'
@@ -60,6 +61,7 @@ export const EXPECTED_LD: Partial<Record<PageType, string[]>> = {
   tool: ['WebApplication', 'FAQPage', 'BreadcrumbList'],
   article: ['TechArticle', 'BreadcrumbList'],
   walkthrough: ['TechArticle', 'LearningResource', 'FAQPage', 'BreadcrumbList'],
+  'patch-month': ['TechArticle', 'Dataset', 'FAQPage', 'BreadcrumbList'],
   index: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   topic: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   tag: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
@@ -202,7 +204,7 @@ function rules(r: PageReport, mdStatus: number | null): Finding[] {
     for (const t of EXPECTED_LD[r.type] ?? []) if (!r.ldTypes.includes(t)) hard('jsonld-type', `missing ${t}`)
     if (content && !r.dateModified) hard('date-modified', 'JSON-LD has no dateModified')
     if (content && !r.inShort) hard('in-short', 'no "In short" block')
-    if ((r.type === 'tool' || r.type === 'walkthrough') && r.faqCount < 3) hard('faqs', `${r.faqCount} FAQs (min 3)`)
+    if ((r.type === 'tool' || r.type === 'walkthrough' || r.type === 'patch-month') && r.faqCount < 3) hard('faqs', `${r.faqCount} FAQs (min 3)`)
     if (r.faqCount > 0 && !r.faqMarkedUp) hard('faqs', 'FAQs not marked up as FAQPage')
     if (content && mdStatus !== null && mdStatus !== 200) hard('markdown-twin', `.md returned ${mdStatus}`)
     if (content && !r.markdownAlternate) hard('markdown-twin', 'no rel=alternate text/markdown link')

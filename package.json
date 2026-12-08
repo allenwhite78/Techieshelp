@@ -19,7 +19,8 @@
     "sync:walkthroughs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-walkthroughs.ts",
     "import:articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-articles.ts",
     "playbooks": "tsx scripts/playbooks.ts",
-    "patch-tuesday": "tsx scripts/patch-tuesday/run.ts"
+    "patch-tuesday": "tsx scripts/patch-tuesday/run.ts",
+    "seed:patch-fixture": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/patch-tuesday/seed-fixture.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

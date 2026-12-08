@@ -78,7 +78,7 @@ export default function CveTable({ slug, query, rows, families, severities, impa
         {shown.length === rows.length ? `${rows.length.toLocaleString('en-GB')} CVEs` : `${shown.length.toLocaleString('en-GB')} of ${rows.length.toLocaleString('en-GB')} CVEs`}
         {visible.length < shown.length ? `, showing the first ${visible.length.toLocaleString('en-GB')}` : ''}
       </p>
-      <div className="table-wrap pt-cves" tabIndex={0} role="region" aria-label="All CVEs">
+      <div className="table-wrap pt-cves" tabIndex={0} role="region" aria-label="CVE table">
         <table className="pt-table">
           <thead>
             <tr>

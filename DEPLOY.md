@@ -332,6 +332,38 @@ docker image rm ghcr.io/allenwhite78/techieshelp:seed
 
 It ends with `[walkthroughs] done ✓ … created, … updated`. Run it after `sync:tools` and `import:articles`, so related tools and articles can be linked.
 
+**Patch Tuesday bot (one-off set-up).** The monthly Patch Tuesday pages are written by a bot that runs in GitHub Actions, never on the droplet. It signs in to the site's API as its own limited user:
+
+1. In the admin, go to **Users → Create new**. Email `patch-bot@techieshelp.com` (it never receives mail), any long random password, **Role: Patch Tuesday bot (API only)**. Tick **Enable API key**, then save and copy the key it shows.
+2. On GitHub: **Settings → Secrets and variables → Actions → New repository secret**, name `PAYLOAD_PATCH_BOT_KEY`, value the key. Never paste it anywhere else.
+3. **Actions → Patch Tuesday → Run workflow**, `backfill` = `6`. After about five minutes the last six months appear at `/patch-tuesday`.
+
+From then on it runs by itself: hourly from 17:00 to 21:00 UTC every Tuesday, and every morning at 06:30 UTC. If something needs a look it opens a GitHub issue labelled `patch-tuesday`, and GitHub emails you. The bot user can only read and write Patch Tuesday releases: it can't open the admin or touch anything else. To revoke it, untick **Enable API key** on that user.
+
+---
+
+## Restoring from a backup
+
+Backups are in `/opt/techieshelp/backups` (`db-<date>.sql.gz` and `media-<date>.tgz`). Restoring replaces the Techies Help database only; SAFC Stats has its own and is untouched.
+
+```bash
+cd /opt/techieshelp
+ls -lt backups | head                                  # pick the file to restore
+docker compose stop techieshelp                        # stop the site, keep the database running
+docker exec techieshelp-db psql -U techieshelp -d postgres -c "DROP DATABASE techieshelp WITH (FORCE);"
+docker exec techieshelp-db psql -U techieshelp -d postgres -c "CREATE DATABASE techieshelp OWNER techieshelp;"
+gunzip -c backups/db-YYYYMMDD-HHMM.sql.gz | docker exec -i techieshelp-db psql -U techieshelp -d techieshelp -q
+docker compose up -d techieshelp                       # migrations newer than the backup run on start
+```
+
+To restore uploads as well:
+
+```bash
+docker run --rm -v techieshelp_techieshelp_media:/m -v "$PWD/backups":/b alpine sh -c "rm -rf /m/* && tar xzf /b/media-YYYYMMDD-HHMM.tgz -C /m"
+```
+
+Check the site, then `docker compose logs --tail 50 techieshelp` for errors.
+
 ---
 
 ## If something goes wrong

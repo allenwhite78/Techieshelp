@@ -1456,3 +1456,10 @@ pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px 
 .pt-archive .muted { font-size: 13px; }
 .pt-prevnext { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .pt-sources { font-size: 14.5px; }
+:root[data-theme='light'] .chip.pt-sev-important, :root[data-theme='light'] .chip.pt-warn { color: #92400e; }
+:root[data-theme='light'] .chip.pt-sev-critical, :root[data-theme='light'] .chip.pt-bad { color: #9f1239; }
+.pt .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pt-detail .codeblock, .pt-playbook .codeblock { margin: 8px 0 0; max-width: 100%; }
+.pt-detail pre { font-size: 12px; overflow-x: auto; }
+.pt-details { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.pt-tier li > a, .pt-hero-cols li > a { font-family: var(--mono); font-size: 0.92em; }

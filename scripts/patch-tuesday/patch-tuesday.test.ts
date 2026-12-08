@@ -233,6 +233,17 @@ describe('layout changed: the run must not fail silently', () => {
   })
 })
 
+describe('a KB page Microsoft refuses (HTTP 403)', () => {
+  it('is a warning with the link, and the month still publishes', () => {
+    const base = input('2026-Nov')
+    const kbPages = new Map(base.kbPages)
+    kbPages.set('KB5131080', { url: 'https://support.microsoft.com/help/5131080', page: null, reason: 'HTTP 403', blocked: true })
+    const { valid, problems } = buildRelease({ ...base, kbPages })
+    expect(valid).toBe(true)
+    expect(problems).toEqual([expect.objectContaining({ level: 'warning', source: 'KB article KB5131080', message: expect.stringContaining('HTTP 403') })])
+  })
+})
+
 describe('building a release', () => {
   const { release, valid, problems } = buildRelease(input('2026-Nov'))
 
