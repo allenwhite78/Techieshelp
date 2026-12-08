@@ -18,7 +18,7 @@ export function transcriptMarkdown(scene: Scene): string {
     const d = scene.decision
     return [
       '## Scenarios',
-      ...d.scenarios.flatMap((sc) => ['', `### ${sc.title} (${sc.outcome === 'allow' ? 'allowed' : 'denied'})`, '', ...scene.steps.slice(sc.first, sc.first + sc.count).map((s, i) => `${i + 1}. **${s.title}.** ${s.caption}`)]),
+      ...d.scenarios.flatMap((sc) => ['', `### ${sc.title} (${sc.result ?? (sc.outcome === 'allow' ? 'allowed' : 'denied')})`, '', ...scene.steps.slice(sc.first, sc.first + sc.count).map((s, i) => `${i + 1}. **${s.title}.** ${s.caption}`)]),
       '',
       `Evaluation logic: [${d.source.title}](${d.source.url})`,
     ].join('\n')

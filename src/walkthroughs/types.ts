@@ -115,7 +115,7 @@ export type Decision = {
   /** The policy documents shown in the code panel. */
   documents: { id: string; title: string; lang: 'json' | 'text'; code: string }[]
   /** Preset scenarios; each is a run of steps starting at `first`. */
-  scenarios: { id: string; title: string; outcome: 'allow' | 'deny'; first: number; count: number }[]
+  scenarios: { id: string; title: string; outcome: 'allow' | 'deny'; result?: string; first: number; count: number }[]
   /** For each step id: which document to show and which lines decide it (1-based, inclusive). */
   code: Record<string, { doc: string; lines?: [number, number] }>
   /** The vendor's documentation of the evaluation logic. */

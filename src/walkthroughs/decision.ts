@@ -27,7 +27,8 @@ export type DecisionDef = {
   nodes: Node[]
   edges: Edge[]
   documents: { id: string; title: string; lang: 'json' | 'text'; code: string }[]
-  scenarios: { id: string; title: string; outcome: 'allow' | 'deny'; steps: DecisionStep[] }[]
+  /** `result`: the outcome's wording when it isn't allow or deny, such as “Use RAG” in a choose-an-approach tree. */
+  scenarios: { id: string; title: string; outcome: 'allow' | 'deny'; result?: string; steps: DecisionStep[] }[]
   source: { title: string; url: string }
   transcript?: string
   related: Scene['related']
@@ -49,14 +50,14 @@ export function decisionScene(def: DecisionDef): Scene {
   const scenarios: NonNullable<Scene['decision']>['scenarios'] = []
   const code: NonNullable<Scene['decision']>['code'] = {}
   for (const sc of def.scenarios) {
-    scenarios.push({ id: sc.id, title: sc.title, outcome: sc.outcome, first: steps.length, count: sc.steps.length })
+    scenarios.push({ id: sc.id, title: sc.title, outcome: sc.outcome, result: sc.result, first: steps.length, count: sc.steps.length })
     for (const st of sc.steps) {
       const id = `${sc.id}-${st.id}`
       const current = st.path[st.path.length - 1]
       const actions: Action[] = [
         { do: 'highlight', target: st.path, colour: 'cyan' },
         ...(current && !st.outcome ? [{ do: 'highlight' as const, target: current, colour: 'amber' as const, pulse: true }] : []),
-        ...(st.outcome ? [{ do: 'highlight' as const, target: st.outcome, colour: sc.outcome === 'allow' ? ('lime' as const) : ('rose' as const), pulse: true }, { do: 'badge' as const, target: st.outcome, text: sc.outcome === 'allow' ? 'Allowed' : 'Denied', tone: sc.outcome === 'allow' ? ('ok' as const) : ('fail' as const), at: 300 }] : []),
+        ...(st.outcome ? [{ do: 'highlight' as const, target: st.outcome, colour: sc.outcome === 'allow' ? ('lime' as const) : ('rose' as const), pulse: true }, { do: 'badge' as const, target: st.outcome, text: sc.result ?? (sc.outcome === 'allow' ? 'Allowed' : 'Denied'), tone: sc.outcome === 'allow' ? ('ok' as const) : ('fail' as const), at: 300 }] : []),
       ]
       steps.push({ id, title: st.title, caption: st.caption, actions })
       if (st.code) {
