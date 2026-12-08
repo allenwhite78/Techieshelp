@@ -263,6 +263,13 @@ function edgeStyle(kind: string): { dash?: string; start?: string; end?: string 
   return ARROWS[kind] ?? {}
 }
 
+/** The labels a node shows over the scene: its own, then any set by morph actions, in order. */
+function labelVariants(scene: Scene, n: Node): string[] {
+  const out = [n.label]
+  for (const st of scene.steps) for (const a of st.actions) if (a.do === 'morph' && a.target === n.id && a.to.label !== undefined && !out.includes(a.to.label)) out.push(a.to.label)
+  return out
+}
+
 // ---------- Geometry with overrides ----------
 
 export function edgePoints(scene: Scene, e: Edge, over: Record<string, Partial<Node>> = {}): Pt[] {
@@ -317,7 +324,12 @@ export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
   const ordered = [...scene.nodes].sort((a, b) => (a.layer ?? (a.container ? 0 : 1)) - (b.layer ?? (b.container ? 0 : 1)))
   for (const n of ordered) {
     const b = boxOf(n)
-    nodesL.push(g({ id: ID.node(uid, n.id), 'data-kind': n.kind, 'data-label': n.label }, [nodeShape(n, b, th, scene.canvas.h, scene.icons, `${uid}n-${n.id}-`)]))
+    // A node whose label is morphed gets one drawing per label; frames show the current one.
+    const variants = labelVariants(scene, n)
+    const shape = (label: string, i: number) => nodeShape({ ...n, label }, b, th, scene.canvas.h, scene.icons, `${uid}n-${n.id}-${i}-`)
+    nodesL.push(g({ id: ID.node(uid, n.id), 'data-kind': n.kind, 'data-label': n.label }, variants.length > 1
+      ? variants.map((label, i) => g({ id: `${ID.node(uid, n.id)}-v${i}`, opacity: i === 0 ? 1 : 0 }, [shape(label, i)]))
+      : [nodeShape(n, b, th, scene.canvas.h, scene.icons, `${uid}n-${n.id}-`)]))
     hlL.push({ t: 'rect', a: { id: ID.hl(uid, n.id), x: r1(b.x - 6), y: r1(b.y - 6), width: r1(b.w + 12), height: r1(b.h + 12), rx: 12, fill: 'none', stroke: th.accents.cyan, 'stroke-width': 3, opacity: 0 } })
   }
 
@@ -408,6 +420,11 @@ export function frameOps(scene: Scene, f: Frame, th: Theme, uid = 'wt-'): Ops {
     set(ID.node(uid, n.id), 'transform', `translate(${r1(dx)},${r1(dy)})`)
     set(ID.hl(uid, n.id), 'transform', `translate(${r1(dx)},${r1(dy)})`)
     set(ID.hl(uid, n.id), 'opacity', '0')
+    const variants = labelVariants(scene, n)
+    if (variants.length > 1) {
+      const current = o?.label ?? n.label
+      variants.forEach((label, i) => set(`${ID.node(uid, n.id)}-v${i}`, 'opacity', label === current ? '1' : '0'))
+    }
   }
   for (const e of scene.edges) {
     const pts = edgePoints(scene, e, f.over)
