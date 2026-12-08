@@ -5,7 +5,7 @@
  */
 
 export type PageType =
-  | 'home' | 'tool' | 'article' | 'walkthrough' | 'patch-month' | 'cheat-sheet' | 'template' | 'index' | 'topic' | 'tag' | 'static' | 'search' | 'embed'
+  | 'home' | 'tool' | 'article' | 'walkthrough' | 'patch-month' | 'cheat-sheet' | 'template' | 'reference' | 'index' | 'topic' | 'tag' | 'static' | 'search' | 'embed'
 
 export type Level = 'hard' | 'soft'
 export type Finding = { rule: string; level: Level; detail: string }
@@ -38,14 +38,15 @@ export type PageReport = {
 }
 
 /** Content page types that must carry an "In short" block and a Markdown twin. */
-export const CONTENT_TYPES: PageType[] = ['tool', 'article', 'walkthrough', 'patch-month', 'cheat-sheet', 'template']
+export const CONTENT_TYPES: PageType[] = ['tool', 'article', 'walkthrough', 'patch-month', 'cheat-sheet', 'template', 'reference']
 
 export function pageTypeOf(path: string): PageType {
   const p = path.split(/[?#]/)[0].replace(/\/$/, '') || '/'
   if (p === '/') return 'home'
   if (p.startsWith('/embed/')) return 'embed'
   if (p === '/search') return 'search'
-  if (p === '/apps' || p === '/articles' || p === '/walkthroughs' || p === '/topics' || p === '/tags' || p === '/patch-tuesday' || p === '/cheat-sheets' || p === '/templates') return 'index'
+  if (p === '/apps' || p === '/articles' || p === '/walkthroughs' || p === '/topics' || p === '/tags' || p === '/patch-tuesday' || p === '/cheat-sheets' || p === '/templates' || p === '/reference') return 'index'
+  if (p.startsWith('/reference/')) return 'reference'
   if (p.startsWith('/cheat-sheets/')) return 'cheat-sheet'
   if (p.startsWith('/templates/')) return 'template'
   if (/^\/patch-tuesday\/\d{4}-[a-z]{3}$/.test(p)) return 'patch-month'
@@ -66,6 +67,7 @@ export const EXPECTED_LD: Partial<Record<PageType, string[]>> = {
   'patch-month': ['TechArticle', 'Dataset', 'FAQPage', 'BreadcrumbList'],
   'cheat-sheet': ['TechArticle', 'FAQPage', 'BreadcrumbList'],
   template: ['CreativeWork', 'FAQPage', 'BreadcrumbList'],
+  reference: ['TechArticle', 'DefinedTermSet', 'FAQPage', 'BreadcrumbList'],
   index: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   topic: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   tag: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
@@ -208,7 +210,7 @@ function rules(r: PageReport, mdStatus: number | null): Finding[] {
     for (const t of EXPECTED_LD[r.type] ?? []) if (!r.ldTypes.includes(t)) hard('jsonld-type', `missing ${t}`)
     if (content && !r.dateModified) hard('date-modified', 'JSON-LD has no dateModified')
     if (content && !r.inShort) hard('in-short', 'no "In short" block')
-    if ((r.type === 'tool' || r.type === 'walkthrough' || r.type === 'patch-month' || r.type === 'cheat-sheet' || r.type === 'template') && r.faqCount < 3) hard('faqs', `${r.faqCount} FAQs (min 3)`)
+    if ((r.type === 'tool' || r.type === 'walkthrough' || r.type === 'patch-month' || r.type === 'cheat-sheet' || r.type === 'template' || r.type === 'reference') && r.faqCount < 3) hard('faqs', `${r.faqCount} FAQs (min 3)`)
     if (r.faqCount > 0 && !r.faqMarkedUp) hard('faqs', 'FAQs not marked up as FAQPage')
     if (content && mdStatus !== null && mdStatus !== 200) hard('markdown-twin', `.md returned ${mdStatus}`)
     if (content && !r.markdownAlternate) hard('markdown-twin', 'no rel=alternate text/markdown link')

@@ -9,6 +9,7 @@ import { textW } from '../apps/Archi.layout'
 import { boxOf, length, pathD, pointAt, r1, route, type Box, type Pt } from './geometry'
 import type { Frame } from './state'
 import type { Accent, Edge, Node, Scene } from './types'
+import { admPhase } from '../reference/togaf'
 
 export type Theme = {
   name: 'light' | 'dark'
@@ -136,6 +137,17 @@ function nodeShape(n: Node, b: Box, th: Theme, canvasH = 2000): El {
     if (n.sublabel) body.push(textLines([`[${n.sublabel}]`], b.x + b.w / 2, ty + 22, 10.5, ink))
     return g({}, body)
   }
+  if (ns === 'togaf') {
+    // An ADM phase: a rounded panel with the phase letter large and its name below (our own drawing).
+    const p = admPhase(kind)
+    const centre = kind === 'requirements'
+    const letter = p && p.key.length === 1 ? p.key : ''
+    return g({}, [
+      { t: 'rect', a: { x: r1(b.x), y: r1(b.y), width: r1(b.w), height: r1(b.h), rx: r1(Math.min(b.w, b.h) / 2), fill: centre ? th.paper : th.panel, stroke: th.accents.cyan, 'stroke-width': centre ? 2.2 : 1.6 } },
+      ...(letter ? [textLines([letter], b.x + b.w / 2, b.y + b.h / 2 - 4, 24, th.accents.cyan, { weight: 700 })] : []),
+      textLines(wrap(n.label, b.w - 14, 11.5, 2, true), b.x + b.w / 2, letter ? b.y + b.h / 2 + 16 : b.y + b.h / 2 + 4, 11.5, th.text, { weight: 600 }),
+    ])
+  }
   // Sequence lifeline: a header box and a dashed line down the canvas.
   return g({}, [
     { t: 'path', a: { d: `M${r1(b.x + b.w / 2)} ${r1(b.y + b.h)}V${r1(canvasH - 16)}`, stroke: th.muted, 'stroke-width': 1.2, 'stroke-dasharray': '5 5' } },
@@ -207,6 +219,13 @@ function padlock(x: number, y: number, ink: string): El {
 
 // ---------- The base drawing ----------
 
+/** Where an edge's always-on label sits: the middle of the line, just above it. */
+function textPos(pts: Pt[]): Pt {
+  const horiz = pts.length === 2 && Math.abs(pts[0]![1] - pts[1]![1]) < 1
+  const { p: [x, y] } = pointAt(pts, 0.5)
+  return [x, horiz ? y - 8 : y - 6]
+}
+
 export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
   const mk = `${uid}mk`
   const defs: (El | string)[] = []
@@ -222,7 +241,7 @@ export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
   const ordered = [...scene.nodes].sort((a, b) => (a.layer ?? (a.container ? 0 : 1)) - (b.layer ?? (b.container ? 0 : 1)))
   for (const n of ordered) {
     const b = boxOf(n)
-    nodesL.push(g({ id: ID.node(uid, n.id) }, [nodeShape(n, b, th, scene.canvas.h)]))
+    nodesL.push(g({ id: ID.node(uid, n.id), 'data-kind': n.kind, 'data-label': n.label }, [nodeShape(n, b, th, scene.canvas.h)]))
     hlL.push({ t: 'rect', a: { id: ID.hl(uid, n.id), x: r1(b.x - 6), y: r1(b.y - 6), width: r1(b.w + 12), height: r1(b.h + 12), rx: 12, fill: 'none', stroke: th.accents.cyan, 'stroke-width': 3, opacity: 0 } })
   }
 
@@ -244,10 +263,8 @@ export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
 
   for (const e of scene.edges) {
     if (!e.text) continue
-    const pts = edgePoints(scene, e)
-    const horiz = pts.length === 2 && Math.abs(pts[0][1] - pts[1][1]) < 1
-    const { p: [x, y] } = pointAt(pts, 0.5)
-    overlay.push({ t: 'text', a: { id: ID.text(uid, e.id), x: r1(x), y: r1(horiz ? y - 8 : y - 6), 'font-size': 12.5, 'font-weight': 600, 'text-anchor': 'middle', fill: th.text, stroke: th.paper, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round', opacity: 0 }, c: [e.text] })
+    const [x, y] = textPos(edgePoints(scene, e))
+    overlay.push({ t: 'text', a: { id: ID.text(uid, e.id), x: r1(x), y: r1(y), 'font-size': 12.5, 'font-weight': 600, 'text-anchor': 'middle', fill: th.text, stroke: th.paper, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round', opacity: 0 }, c: [e.text] })
   }
   const dyn = dynamicItems(scene)
   for (const l of dyn.labels) {
@@ -327,6 +344,12 @@ export function frameOps(scene: Scene, f: Frame, th: Theme, uid = 'wt-'): Ops {
       const d = pathD(pts)
       set(ID.edgePath(uid, e.id), 'd', d); set(`${ID.edgePath(uid, e.id)}-halo`, 'd', d); set(ID.maskPath(uid, e.id), 'd', d); set(ID.glow(uid, e.id), 'd', d)
       set(ID.maskPath(uid, e.id), 'stroke-dasharray', `${r1(L)} ${r1(L + 40)}`)
+      // The label travels with the line when an end moves.
+      if (e.text) {
+        const [x, y] = textPos(pts)
+        set(ID.text(uid, e.id), 'x', r1(x))
+        set(ID.text(uid, e.id), 'y', r1(y))
+      }
     }
   }
   for (const hl of f.highlights) {
@@ -385,6 +408,10 @@ export function legend(scene: Scene): { label: string; kind: 'element' | 'relati
     if (ns === 'archimate' && EL[k]) out.push({ label: EL[k].label, kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true">${icon(k, 3, 0, '#FFFFFF')}</svg>` })
     else if (ns === 'net') out.push({ label: k.replace('-', ' '), kind: 'icon', key: n.kind, svg: `<svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true">${netIcon(k, 0, 0, 'currentColor', 'none')}</svg>` })
     else if (ns === 'c4') out.push({ label: `C4 ${k}`, kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="3" fill="${C4_FILL[k]}"/></svg>` })
+    else if (ns === 'togaf' && !seen.has('togaf')) {
+      seen.add('togaf')
+      out.push({ label: 'ADM phase', kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="7" fill="none" stroke="currentColor"/></svg>` })
+    }
   }
   for (const gr of scene.groups ?? []) if (!seen.has(gr.kind)) {
     seen.add(gr.kind)

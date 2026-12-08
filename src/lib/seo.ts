@@ -384,3 +384,36 @@ export function templateLd(t: {
     associatedMedia: t.files.map((f) => ({ '@type': 'MediaObject', name: f.name, contentUrl: absoluteUrl(f.path), encodingFormat: f.mime, contentSize: `${f.bytes} B` })),
   }
 }
+
+/** Reference page: TechArticle with a DefinedTermSet of its elements or phases (standard §2). */
+export function referenceLd(r: { path: string; title: string; description: string; dateModified: string; setName: string; terms: { name: string; description: string; anchor: string }[]; body: string }) {
+  const url = absoluteUrl(r.path)
+  const setId = `${url}#terms`
+  return [
+    {
+      '@type': 'TechArticle',
+      '@id': `${url}#article`,
+      headline: r.title,
+      name: r.title,
+      description: r.description,
+      url,
+      mainEntityOfPage: url,
+      image: ogImage(r.title, 'Reference'),
+      articleBody: r.body,
+      inLanguage: 'en-GB',
+      isAccessibleForFree: true,
+      dateModified: r.dateModified,
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
+      isPartOf: { '@id': siteId },
+      about: { '@id': setId },
+    },
+    {
+      '@type': 'DefinedTermSet',
+      '@id': setId,
+      name: r.setName,
+      url,
+      hasDefinedTerm: r.terms.map((t) => ({ '@type': 'DefinedTerm', name: t.name, description: t.description, termCode: t.anchor, url: `${url}#${t.anchor}`, inDefinedTermSet: { '@id': setId } })),
+    },
+  ]
+}

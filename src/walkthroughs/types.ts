@@ -5,10 +5,10 @@
 
 export type Accent = 'cyan' | 'violet' | 'lime' | 'amber' | 'rose' | 'blue'
 export type WalkthroughCategory = 'identity-security' | 'networking' | 'email' | 'cloud-infrastructure' | 'archimate' | 'data-integration' | 'ai' | 'itsm-sre' | 'developer'
-export type Notation = 'archimate' | 'c4' | 'network' | 'sequence'
+export type Notation = 'archimate' | 'c4' | 'network' | 'sequence' | 'togaf'
 
-/** `archimate:<element key from Archi.model>` · `net:<icon>` · `c4:<shape>` · `seq:lifeline`. */
-export type NodeKind = `archimate:${string}` | `net:${NetIcon}` | `c4:${'person' | 'system' | 'external' | 'container' | 'database' | 'component'}` | 'seq:lifeline'
+/** `archimate:<element key from Archi.model>` · `net:<icon>` · `c4:<shape>` · `seq:lifeline` · `togaf:<ADM phase id>`. */
+export type NodeKind = `archimate:${string}` | `net:${NetIcon}` | `c4:${'person' | 'system' | 'external' | 'container' | 'database' | 'component'}` | 'seq:lifeline' | `togaf:${'preliminary' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'requirements'}`
 export type NetIcon = 'client' | 'server' | 'router' | 'firewall' | 'switch' | 'load-balancer' | 'cloud' | 'database' | 'dns' | 'certificate' | 'user'
 
 export type Node = {
@@ -104,7 +104,7 @@ export const CATEGORY_LABELS: Record<WalkthroughCategory, string> = {
   networking: 'Networking',
   email: 'Email',
   'cloud-infrastructure': 'Cloud and infrastructure',
-  archimate: 'ArchiMate specials',
+  archimate: 'Architecture',
   'data-integration': 'Data and integration',
   ai: 'AI',
   'itsm-sre': 'ITSM and SRE',

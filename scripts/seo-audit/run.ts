@@ -93,7 +93,7 @@ const esc = (s: string) => s.replace(/\|/g, '\\|')
 
 function report(pages: PageReport[]): string {
   const live = pages.filter((p) => p.indexable && p.status === 200)
-  const types: PageType[] = ['home', 'tool', 'article', 'walkthrough', 'patch-month', 'cheat-sheet', 'template', 'index', 'topic', 'tag', 'static']
+  const types: PageType[] = ['home', 'tool', 'article', 'walkthrough', 'patch-month', 'cheat-sheet', 'template', 'reference', 'index', 'topic', 'tag', 'static']
   const L: string[] = []
   const hardAll = pages.flatMap((p) => p.findings.filter((f) => f.level === 'hard').map((f) => ({ p, f })))
   const softAll = pages.flatMap((p) => p.findings.filter((f) => f.level === 'soft').map((f) => ({ p, f })))

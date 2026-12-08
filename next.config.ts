@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         ...['apps', 'articles', 'walkthroughs', 'cheat-sheets', 'templates'].map((t) => ({ source: `/${t}/:slug([a-z0-9-]+)\\.md`, destination: `/md/${t}/:slug` })),
+        { source: '/reference/:framework(archimate|c4|togaf)\\.md', destination: '/md/reference/:framework' },
         // Patch Tuesday month twins: Markdown, plus the normalised data as JSON and the CVE table as CSV.
         { source: '/patch-tuesday/:month(\\d{4}-[a-z]{3})\\.md', destination: '/md/patch-tuesday/:month' },
         { source: '/patch-tuesday/:month(\\d{4}-[a-z]{3})\\.json', destination: '/data/patch-tuesday/:month/json' },

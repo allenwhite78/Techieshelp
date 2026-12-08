@@ -3,6 +3,7 @@ import type { MetadataRoute } from 'next'
 import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getWalkthroughs } from '@/lib/data'
 import { getSheet } from '@/cheatsheets'
 import { getPublicTemplates } from '@/templates/public'
+import { FRAMEWORKS } from '@/reference/pages'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
@@ -20,6 +21,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/patch-tuesday'), lastModified: patches[0] ? new Date(patches[0].contentUpdatedAt ?? patches[0].updatedAt) : now, changeFrequency: 'daily', priority: 0.8 },
     { url: absoluteUrl('/cheat-sheets'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/templates'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
+    { url: absoluteUrl('/reference'), changeFrequency: 'monthly', priority: 0.7 },
+    ...FRAMEWORKS.map((f) => ({ url: absoluteUrl(`/reference/${f.id}`), lastModified: new Date(f.updated), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: absoluteUrl('/patch-tuesday/about'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/topics'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: absoluteUrl('/tags'), lastModified: now, changeFrequency: 'weekly', priority: 0.4 },

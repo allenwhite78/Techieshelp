@@ -128,6 +128,18 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'Disaster recovery is two journeys: failing over when a region goes down, and failing back once it returns. This walkthrough follows a warm-standby design through replication, a regional outage, promoting the replica, redirecting users and the careful reverse replication that a safe failback needs.',
   },
   {
+    ...W('archimate-in-5-minutes', 'ArchiMate in 5 minutes', 'archimate', 'archimate', 'beta'),
+    intro: 'New to ArchiMate? This starter builds one small model one element at a time, from a customer and the business service they use, through the business process and the application behind it, down to the server it runs on, and ends with a goal that explains why it exists. Each caption says what the element means and how to recognise its shape. Hover any shape for its definition and a link to its card on the ArchiMate reference page.',
+  },
+  {
+    ...W('c4-in-5-minutes', 'C4 in 5 minutes', 'archimate', 'c4', 'beta'),
+    intro: 'The C4 model describes software at four zoom levels, like a map. This starter takes one fictional online shop from a System Context diagram, through the containers inside it, to the components inside its API, then explains why most teams never draw the fourth level, code. Hover any shape for its definition and a link to the C4 reference page.',
+  },
+  {
+    ...W('togaf-in-5-minutes', 'TOGAF in 5 minutes', 'archimate', 'togaf', 'beta'),
+    intro: 'TOGAF’s Architecture Development Method is a cycle you run for each piece of architecture work. This starter walks round it phase by phase, with one sentence on each phase’s purpose and its key output, then shows Requirements Management at the centre and why every team tailors the method. It summarises the TOGAF Standard, 10th Edition, in our own words; hover any phase for more.',
+  },
+  {
     ...W('request-through-all-layers', 'One request through all ArchiMate layers', 'archimate', 'archimate', 'beta'),
     intro: 'The fastest way to understand ArchiMate’s layers is to follow one request through them. This walkthrough traces a customer order from a business service through a process, an application service and component, down to the technology that hosts it, then reads the model bottom-up to show what an outage would affect.',
   },

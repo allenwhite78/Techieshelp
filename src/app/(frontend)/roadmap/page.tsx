@@ -92,7 +92,7 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
               <section key={c.id} className="cat-section" data-accent={c.accent ?? 'cyan'}>
                 <h2><span aria-hidden="true">{c.icon}</span><Link href={`/topics/${c.slug}`}>{c.name}</Link> <span className="muted mono" style={{ fontSize: 14 }}>{done}/{list.length}</span></h2>
                 {c.description && <p>{c.description}</p>}
-                <div className="table-wrap" tabIndex={0} role="region" aria-label="Scrollable table">
+                <div className="table-wrap" tabIndex={0} role="region" aria-label={`${c.name} tools`}>
                   <table className="result roadmap">
                     <thead><tr><th>Tool</th><th>Wave</th><th>Status</th></tr></thead>
                     <tbody>{list.map((a) => <Row key={a.id} a={a} />)}</tbody>
@@ -108,7 +108,7 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
               <section key={w.key} className="cat-section">
                 <h2><span className="mono accent">{w.name}</span> {w.label}</h2>
                 <p>{w.goal}</p>
-                <div className="table-wrap" tabIndex={0} role="region" aria-label="Scrollable table">
+                <div className="table-wrap" tabIndex={0} role="region" aria-label={`${w.name} ${w.label}`}>
                   <table className="result roadmap">
                     <thead><tr><th>Tool</th><th>Wave</th><th>Status</th></tr></thead>
                     <tbody>{list.map((a) => <Row key={a.id} a={a} />)}</tbody>

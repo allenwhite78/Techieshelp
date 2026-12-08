@@ -1,5 +1,6 @@
 import { EL, REL } from '../apps/Archi.model'
 import type { Action, Scene } from './types'
+import { admPhase } from '../reference/togaf'
 
 export type SceneIssue = { level: 'error' | 'warn'; where: string; msg: string }
 
@@ -12,6 +13,7 @@ function kindOk(kind: string): boolean {
   if (ns === 'archimate') return !!EL[k]
   if (ns === 'net') return NET.has(k)
   if (ns === 'c4') return C4.has(k)
+  if (ns === 'togaf') return !!admPhase(k)
   return kind === 'seq:lifeline'
 }
 function edgeKindOk(kind: string): boolean {
