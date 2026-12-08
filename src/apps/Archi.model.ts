@@ -75,6 +75,9 @@ export const ELEMENTS: ElementDef[] = [
   E('constraint', 'Constraint', 'motivation', 'motivation', 'Constraint', 'Motivation_Constraint', app('constraint', 'square')),
   E('work-package', 'Work Package', 'implementation', 'behaviour', 'WorkPackage', 'Implementation_WorkPackage', app('workPackage', 'rounded')),
   E('plateau', 'Plateau', 'implementation', 'composite', 'Plateau', 'Implementation_Plateau', app('plateau', 'square')),
+  E('deliverable', 'Deliverable', 'implementation', 'passive', 'Deliverable', 'Implementation_Deliverable', app('deliverable', 'square')),
+  E('implementation-event', 'Implementation Event', 'implementation', 'behaviour', 'ImplementationEvent', 'Implementation_Event', app('event', 'rounded')),
+  E('gap', 'Gap', 'implementation', 'passive', 'Gap', 'Implementation_Gap', app('gap', 'square')),
   E('location', 'Location', 'other', 'composite', 'Location', 'Other_Location', app('location', 'square')),
   E('grouping', 'Grouping', 'other', 'composite', 'Grouping', 'Grouping', 'shape=mxgraph.archimate3.application;appType=grouping;'),
 ]

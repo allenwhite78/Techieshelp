@@ -14,6 +14,13 @@ import { buildingBlocksAbbSbb } from './building-blocks-abb-sbb'
 import { architectureRepositoryContinuum } from './architecture-repository-continuum'
 import { arbDecisionFlow } from './arb-decision-flow'
 import { stakeholdersViewpoints } from './stakeholders-viewpoints'
+import { implementationMigration } from './implementation-migration'
+import { businessProcessInArchimate } from './business-process-in-archimate'
+import { c4Zoom } from './c4-zoom'
+import { applicationPortfolioTime } from './application-portfolio-time'
+import { integrationStylesEvolution } from './integration-styles-evolution'
+import { stranglerFigMigration } from './strangler-fig-migration'
+import { monolithToMicroservices } from './monolith-to-microservices'
 import { archimateIn5Minutes } from './archimate-in-5-minutes'
 import { c4In5Minutes } from './c4-in-5-minutes'
 import { togafIn5Minutes } from './togaf-in-5-minutes'
@@ -72,7 +79,7 @@ import { whatHappensWhenYouTypeAUrl } from './what-happens-when-you-type-a-url'
 
 /** Built scenes by slug, with the official icons each uses attached. Add each new scene file here. */
 export const SCENES: Record<string, Scene> = Object.fromEntries(
-  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, archimateIn5Minutes, c4In5Minutes, togafIn5Minutes, cloudResourceHierarchy, cloudInternetToPrivateVm, cloudPolicyEvaluationOverview, cloudLandingZonesCompared, cloudPrivateConnectivity, cloudServerlessRequest, awsIamPolicyEvaluation, azureRbacEvaluation, ociIamPolicyEvaluation, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture, apiGatewayLifecycle, medallionLakehouse, llmRequestFlow, ragRetrievalAugmentedGeneration, embeddingsVectorSearch, aiAgentToolCalls, incidentLifecycle, changeAdvisoryBoard, sloErrorBudgetBurn, alertOnCallPostmortem, gitBranchingStrategies, cicdPipelineStages, whatHappensWhenYouTypeAUrl, togafAdmCycle, togafPhaseA, gapAnalysis, buildingBlocksAbbSbb, architectureRepositoryContinuum, arbDecisionFlow, stakeholdersViewpoints].map((s) => [s.slug, withIcons(s)]),
+  [kerberosAuthentication, ntlmChallengeResponse, oauth2Pkce, samlSingleSignOn, openidConnectTokens, conditionalAccessEvaluation, mfaNumberMatching, zeroTrustRequestPath, ransomwareKillChain, pkiCertificateChain, dnsResolution, tls13Handshake, tcpHandshake, dhcpDora, natPortForwarding, bgpRoutePropagation, vpnVsZtna, loadBalancerBackendChoice, cdnCacheHitMiss, mailFlowSpfDkimDmarc, exchangeHybridMailRouting, azureHubSpokePacketPath, privateEndpointDns, autoscalingUnderLoad, kubernetesServiceRequest, containerBuildDeploy, blueGreenVsCanary, backup321Restore, drFailoverFailback, archimateIn5Minutes, c4In5Minutes, togafIn5Minutes, cloudResourceHierarchy, cloudInternetToPrivateVm, cloudPolicyEvaluationOverview, cloudLandingZonesCompared, cloudPrivateConnectivity, cloudServerlessRequest, awsIamPolicyEvaluation, azureRbacEvaluation, ociIamPolicyEvaluation, requestThroughAllLayers, capabilityToApplicationMap, valueStream, baselineToTargetArchitecture, motivationChain, etlVsElt, eventDrivenPubSub, changeDataCapture, apiGatewayLifecycle, medallionLakehouse, llmRequestFlow, ragRetrievalAugmentedGeneration, embeddingsVectorSearch, aiAgentToolCalls, incidentLifecycle, changeAdvisoryBoard, sloErrorBudgetBurn, alertOnCallPostmortem, gitBranchingStrategies, cicdPipelineStages, whatHappensWhenYouTypeAUrl, togafAdmCycle, togafPhaseA, gapAnalysis, buildingBlocksAbbSbb, architectureRepositoryContinuum, arbDecisionFlow, stakeholdersViewpoints, implementationMigration, businessProcessInArchimate, c4Zoom, applicationPortfolioTime, integrationStylesEvolution, stranglerFigMigration, monolithToMicroservices].map((s) => [s.slug, withIcons(s)]),
 )
 
 export const getScene = (slug: string): Scene | undefined => SCENES[slug]
