@@ -4,11 +4,12 @@ import { NETWORKING_EMAIL } from './networking-email'
 import { CLOUD } from './cloud'
 import { ARCHITECTURE_DATA } from './architecture-data'
 import { AI_OPS_DEV } from './ai-ops-dev'
+import { ARCHITECTURE_TOGAF } from './architecture-togaf'
 
 export type { WalkthroughContent } from './types'
 
 /** Answer-first page content by walkthrough slug. */
-export const CONTENT: Record<string, WalkthroughContent> = { ...IDENTITY_SECURITY, ...NETWORKING_EMAIL, ...CLOUD, ...ARCHITECTURE_DATA, ...AI_OPS_DEV }
+export const CONTENT: Record<string, WalkthroughContent> = { ...IDENTITY_SECURITY, ...NETWORKING_EMAIL, ...CLOUD, ...ARCHITECTURE_DATA, ...AI_OPS_DEV, ...ARCHITECTURE_TOGAF }
 
 export const getContent = (slug: string): WalkthroughContent | undefined => CONTENT[slug]
 

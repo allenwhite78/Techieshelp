@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees: 62 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and the first TOGAF and architecture set from wave 15: 69 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-62 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+69 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -612,13 +612,13 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 58 | **X4. Landing zones, four clouds compared** <br>`/walkthroughs/cloud-landing-zones-compared` | Cloud and infrastructure | archimate | 🧪 Beta |
 | 59 | **X5. Private connectivity to on-premises, four clouds compared** <br>`/walkthroughs/cloud-private-connectivity` | Cloud and infrastructure | archimate | 🧪 Beta |
 | 60 | **X6. A serverless request, four clouds compared** <br>`/walkthroughs/cloud-serverless-request` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 61 | **The TOGAF ADM cycle** <br>`/walkthroughs/togaf-adm-cycle` | Architecture | archimate | 📋 Planned |
-| 62 | **ADM Phase A: request to Statement of Architecture Work** <br>`/walkthroughs/togaf-phase-a` | Architecture | archimate | 📋 Planned |
-| 63 | **Gap analysis: baseline vs target** <br>`/walkthroughs/gap-analysis` | Architecture | archimate | 📋 Planned |
-| 64 | **Architecture Building Blocks to Solution Building Blocks** <br>`/walkthroughs/building-blocks-abb-sbb` | Architecture | archimate | 📋 Planned |
-| 65 | **Architecture Repository and the Enterprise Continuum** <br>`/walkthroughs/architecture-repository-continuum` | Architecture | archimate | 📋 Planned |
-| 66 | **Architecture governance: an ARB decision** <br>`/walkthroughs/arb-decision-flow` | Architecture | archimate | 📋 Planned |
-| 67 | **Stakeholders, concerns and viewpoints** <br>`/walkthroughs/stakeholders-viewpoints` | Architecture | archimate | 📋 Planned |
+| 61 | **The TOGAF ADM cycle** <br>`/walkthroughs/togaf-adm-cycle` | Architecture | togaf | 🧪 Beta |
+| 62 | **ADM Phase A: request to Statement of Architecture Work** <br>`/walkthroughs/togaf-phase-a` | Architecture | archimate | 🧪 Beta |
+| 63 | **Gap analysis: baseline vs target** <br>`/walkthroughs/gap-analysis` | Architecture | archimate | 🧪 Beta |
+| 64 | **Architecture Building Blocks to Solution Building Blocks** <br>`/walkthroughs/building-blocks-abb-sbb` | Architecture | archimate | 🧪 Beta |
+| 65 | **Architecture Repository and the Enterprise Continuum** <br>`/walkthroughs/architecture-repository-continuum` | Architecture | archimate | 🧪 Beta |
+| 66 | **Architecture governance: an ARB decision** <br>`/walkthroughs/arb-decision-flow` | Architecture | archimate | 🧪 Beta |
+| 67 | **Stakeholders, concerns and viewpoints** <br>`/walkthroughs/stakeholders-viewpoints` | Architecture | archimate | 🧪 Beta |
 | 68 | **Work packages, deliverables and plateaus** <br>`/walkthroughs/implementation-migration` | Architecture | archimate | 📋 Planned |
 | 69 | **A business process in ArchiMate** <br>`/walkthroughs/business-process-in-archimate` | Architecture | archimate | 📋 Planned |
 | 70 | **C4 zoom: context to code** <br>`/walkthroughs/c4-zoom` | Architecture | c4 | 📋 Planned |
