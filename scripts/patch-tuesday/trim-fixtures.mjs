@@ -4,6 +4,10 @@
 // reference. HTML pages lose <script>, <style>, <svg> and comments; their structure is kept intact.
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+
+// Three real documents are enough for the normaliser tests (the backfill itself runs live in Actions).
+const KEEP_DOCS = ['cvrf-2026-Nov.json', 'cvrf-2026-Jul.json', 'cvrf-2017-May-B.json']
 
 const [IN = 'pt-capture', OUT = 'scripts/patch-tuesday/fixtures'] = process.argv.slice(2)
 await mkdir(join(OUT, 'cvrf'), { recursive: true })
@@ -12,7 +16,7 @@ await mkdir(join(OUT, 'html'), { recursive: true })
 const files = await readdir(IN)
 const probe = { docs: {}, car: {}, remediationShapes: {}, severities: {}, threatTypes: {}, remediationTypes: {}, noteTypes: {}, noteTitles: {}, scoreKeys: {}, sample: null }
 
-for (const f of files.filter((f) => f.startsWith('cvrf-') && f !== 'cvrf-updates.json')) {
+for (const f of files.filter((f) => KEEP_DOCS.includes(f))) {
   const doc = JSON.parse(await readFile(join(IN, f), 'utf8'))
   const vulns = doc.Vulnerability ?? []
   for (const v of vulns) {
@@ -48,7 +52,7 @@ for (const f of files.filter((f) => f.startsWith('cvrf-') && f !== 'cvrf-updates
   for (const [v, i] of ms) { const t = note(v, 7)[0]; if (t && !seenTag.has(t)) { seenTag.add(t); keep.add(i) } }
   // A few non-Microsoft CNA records (Chrome/Edge, Mariner) so the filter is tested.
   for (const cna of ['Chrome', 'Mariner', 'Linux']) { const hit = vulns.findIndex((v) => note(v, 8)[0] === cna || note(v, 7)[0] === cna); if (hit >= 0) keep.add(hit) }
-  const kept = vulns.filter((_, i) => keep.has(i))
+  const kept = vulns.filter((_, i) => keep.has(i)).slice(0, 160)
   const msFlags = ms.map(([v]) => flags(v))
   const totals = {
     all: vulns.length,
@@ -67,7 +71,7 @@ for (const f of files.filter((f) => f.startsWith('cvrf-') && f !== 'cvrf-updates
   }
   probe.docs[f] = { title: doc.DocumentTitle?.Value, totals, kept: kept.length, tracking: doc.DocumentTracking }
   if (!probe.sample) probe.sample = kept.find((v) => /Exploited:Yes/.test(flags(v)))
-  await writeFile(join(OUT, 'cvrf', f), JSON.stringify(out))
+  await writeFile(join(OUT, 'cvrf', f + '.gz'), gzipSync(JSON.stringify(out), { level: 9 }))
 }
 
 await writeFile(join(OUT, 'cvrf', 'cvrf-updates.json'), await readFile(join(IN, 'cvrf-updates.json'), 'utf8'))

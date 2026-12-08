@@ -40,7 +40,8 @@ for (const d of recent) {
   if (body) docs.push({ id: d.ID, title: d.DocumentTitle, doc: JSON.parse(body) })
 }
 // Also one older out-of-band / "Early" document if the list has one, for the normaliser tests.
-const early = list.filter((d) => /early|out-of-band|oob/i.test(d.DocumentTitle ?? '')).slice(-1)
+// The only non-monthly Microsoft document in the list is 2017-May-B ("May 8 2017 Security Updates", out-of-band).
+const early = list.filter((d) => d.ID === '2017-May-B' || /early|out-of-band|oob/i.test(d.DocumentTitle ?? '')).slice(-1)
 for (const d of early) if (!docs.some((x) => x.id === d.ID)) await get(d.CvrfUrl, `cvrf-${d.ID}.json`, 'application/json')
 
 // 2. CISA KEV.
