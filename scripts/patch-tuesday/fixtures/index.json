@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T07:50:26.161Z",
+  "capturedAt": "2026-12-08T07:52:00.804Z",
   "files": [
     {
       "url": "https://api.msrc.microsoft.com/cvrf/v3.0/updates",
@@ -96,7 +96,7 @@
       "file": "history-win11-24h2.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-11/2024/09/windows-11-version-24h2-update-history",
-      "bytes": 170309,
+      "bytes": 170314,
       "etag": null,
       "lastModified": null
     },
@@ -105,7 +105,7 @@
       "file": "history-win11-25h2.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-11/2025/07/windows-11-version-25h2-update-history",
-      "bytes": 172179,
+      "bytes": 172185,
       "etag": null,
       "lastModified": null
     },
@@ -114,7 +114,7 @@
       "file": "history-win10-22h2.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-10/2022/09/windows-10-update-history",
-      "bytes": 373165,
+      "bytes": 373166,
       "etag": null,
       "lastModified": null
     },
@@ -123,7 +123,7 @@
       "file": "history-server-2025.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/10/windows-server-2025-update-history",
-      "bytes": 124240,
+      "bytes": 124233,
       "etag": null,
       "lastModified": null
     },
@@ -132,7 +132,7 @@
       "file": "history-server-2022.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/07/windows-server-2022-update-history",
-      "bytes": 121001,
+      "bytes": 121010,
       "etag": null,
       "lastModified": null
     },
@@ -141,7 +141,7 @@
       "file": "history-server-2019.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-10/2020/11/windows-10-and-windows-server-2019-update-history",
-      "bytes": 380557,
+      "bytes": 380574,
       "etag": null,
       "lastModified": null
     },
@@ -151,7 +151,7 @@
       "status": 200,
       "finalUrl": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2",
       "bytes": 65869,
-      "etag": "\"6r4o0ftVZBcXWNW8BGmNg6k+6i8=\"",
+      "etag": "\"4crA5LrvhwpDV92mzAFJ9DZYAhY=\"",
       "lastModified": "Mon, 07 Dec 2026 18:13:56 GMT"
     },
     {
@@ -169,7 +169,7 @@
       "status": 200,
       "finalUrl": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2025",
       "bytes": 58223,
-      "etag": "\"ahV7enHVRDZAkDk6NwGuJPnplEY=\"",
+      "etag": "\"bwBSfrCbEXtJqSSqB8s1lgasO6c=\"",
       "lastModified": "Mon, 07 Dec 2026 18:13:56 GMT"
     },
     {
@@ -187,7 +187,7 @@
       "status": 200,
       "finalUrl": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-22h2",
       "bytes": 50343,
-      "etag": "\"vYsDC1f0dh7Fgxl11v7l+hXunLo=\"",
+      "etag": "\"eIy5shPHflv/iB4noM3EFASuNXE=\"",
       "lastModified": "Mon, 07 Dec 2026 18:13:56 GMT"
     },
     {
@@ -213,7 +213,7 @@
       "file": "kb-1.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/11/kb5132061-windows-11-24h2-25h2-26h2-security-update",
-      "bytes": 213108,
+      "bytes": 213115,
       "etag": null,
       "lastModified": null
     },
@@ -222,7 +222,7 @@
       "file": "kb-2.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131080-windows-server-2025-security-update",
-      "bytes": 144693,
+      "bytes": 144709,
       "etag": null,
       "lastModified": null
     },
@@ -231,7 +231,7 @@
       "file": "kb-3.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131090-windows-server-2022-security-update",
-      "bytes": 138625,
+      "bytes": 138629,
       "etag": null,
       "lastModified": null
     },
@@ -240,7 +240,7 @@
       "file": "kb-5131096.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/os/windows-10/2026/11/kb5131096-windows-10-21h2-22h2-security-update",
-      "bytes": 396485,
+      "bytes": 396486,
       "etag": null,
       "lastModified": null
     },
@@ -249,7 +249,7 @@
       "file": "kb-5.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/exchange/server/update/2026/5133453",
-      "bytes": 84918,
+      "bytes": 84923,
       "etag": null,
       "lastModified": null
     },
@@ -258,7 +258,7 @@
       "file": "kb-6.html",
       "status": 200,
       "finalUrl": "https://support.microsoft.com/en-us/servicing/office/hotfix/sharepoint/5002945",
-      "bytes": 93786,
+      "bytes": 93772,
       "etag": null,
       "lastModified": null
     }
