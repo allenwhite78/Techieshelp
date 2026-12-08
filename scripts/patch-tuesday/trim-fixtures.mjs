@@ -40,7 +40,8 @@ for (const f of files.filter((f) => KEEP_DOCS.includes(f))) {
     }
     for (const sev of threat(v, 3)) probe.severities[sev] = (probe.severities[sev] ?? 0) + 1
   }
-  const ms = vulns.map((v, i) => [v, i]).filter(([v]) => note(v, 8)[0] === 'Microsoft')
+  // Older documents (2017) carry no CNA note; everything in them is Microsoft's.
+  const ms = vulns.map((v, i) => [v, i]).filter(([v]) => (note(v, 8)[0] ?? 'Microsoft') === 'Microsoft')
   const keep = new Set()
   const flags = (v) => threat(v, 1).join(';')
   for (const [v, i] of ms) if (/Exploited:Yes|Publicly Disclosed:Yes/.test(flags(v))) keep.add(i)
@@ -52,7 +53,8 @@ for (const f of files.filter((f) => KEEP_DOCS.includes(f))) {
   for (const [v, i] of ms) { const t = note(v, 7)[0]; if (t && !seenTag.has(t)) { seenTag.add(t); keep.add(i) } }
   // A few non-Microsoft CNA records (Chrome/Edge, Mariner) so the filter is tested.
   for (const cna of ['Chrome', 'Mariner', 'Linux']) { const hit = vulns.findIndex((v) => note(v, 8)[0] === cna || note(v, 7)[0] === cna); if (hit >= 0) keep.add(hit) }
-  const kept = vulns.filter((_, i) => keep.has(i)).slice(0, 160)
+  // Set insertion order is priority order (flags first), so the cap drops the least interesting records.
+  const kept = [...keep].slice(0, 160).sort((a, b) => a - b).map((i) => vulns[i])
   const msFlags = ms.map(([v]) => flags(v))
   const totals = {
     all: vulns.length,
