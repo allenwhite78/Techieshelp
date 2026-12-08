@@ -87,7 +87,7 @@ export const Walkthroughs: CollectionConfig = {
     {
       name: 'notation',
       type: 'select',
-      options: ['archimate', 'c4', 'network', 'sequence', 'togaf'].map((v) => ({ label: v, value: v })),
+      options: ['archimate', 'c4', 'network', 'sequence', 'togaf', 'decision', 'aws', 'azure'].map((v) => ({ label: v, value: v })),
       admin: { position: 'sidebar' },
     },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },

@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-53 of 53 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+55 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -605,6 +605,153 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 51 | **Git branching: trunk-based vs GitFlow** <br>`/walkthroughs/git-branching-strategies` | Developer | c4 | 🧪 Beta |
 | 52 | **CI/CD pipeline stages** <br>`/walkthroughs/cicd-pipeline-stages` | Developer | c4 | 🧪 Beta |
 | 53 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | 🧪 Beta |
+| 54 | **X1. Resource hierarchy: AWS, Azure, Google Cloud and OCI compared** <br>`/walkthroughs/cloud-resource-hierarchy` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 55 | **AWS IAM policy evaluation logic** <br>`/walkthroughs/aws-iam-policy-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
+| 56 | **X2. A packet from the internet to a private VM, four clouds compared** <br>`/walkthroughs/cloud-internet-to-private-vm` | Cloud and infrastructure | archimate | 📋 Planned |
+| 57 | **X3. Policy evaluation at a glance, four clouds compared** <br>`/walkthroughs/cloud-policy-evaluation-overview` | Cloud and infrastructure | archimate | 📋 Planned |
+| 58 | **X4. Landing zones, four clouds compared** <br>`/walkthroughs/cloud-landing-zones-compared` | Cloud and infrastructure | archimate | 📋 Planned |
+| 59 | **X5. Private connectivity to on-premises, four clouds compared** <br>`/walkthroughs/cloud-private-connectivity` | Cloud and infrastructure | archimate | 📋 Planned |
+| 60 | **X6. A serverless request, four clouds compared** <br>`/walkthroughs/cloud-serverless-request` | Cloud and infrastructure | archimate | 📋 Planned |
+| 61 | **The TOGAF ADM cycle** <br>`/walkthroughs/togaf-adm-cycle` | Architecture | archimate | 📋 Planned |
+| 62 | **ADM Phase A: request to Statement of Architecture Work** <br>`/walkthroughs/togaf-phase-a` | Architecture | archimate | 📋 Planned |
+| 63 | **Gap analysis: baseline vs target** <br>`/walkthroughs/gap-analysis` | Architecture | archimate | 📋 Planned |
+| 64 | **Architecture Building Blocks to Solution Building Blocks** <br>`/walkthroughs/building-blocks-abb-sbb` | Architecture | archimate | 📋 Planned |
+| 65 | **Architecture Repository and the Enterprise Continuum** <br>`/walkthroughs/architecture-repository-continuum` | Architecture | archimate | 📋 Planned |
+| 66 | **Architecture governance: an ARB decision** <br>`/walkthroughs/arb-decision-flow` | Architecture | archimate | 📋 Planned |
+| 67 | **Stakeholders, concerns and viewpoints** <br>`/walkthroughs/stakeholders-viewpoints` | Architecture | archimate | 📋 Planned |
+| 68 | **Work packages, deliverables and plateaus** <br>`/walkthroughs/implementation-migration` | Architecture | archimate | 📋 Planned |
+| 69 | **A business process in ArchiMate** <br>`/walkthroughs/business-process-in-archimate` | Architecture | archimate | 📋 Planned |
+| 70 | **C4 zoom: context to code** <br>`/walkthroughs/c4-zoom` | Architecture | c4 | 📋 Planned |
+| 71 | **Application portfolio rationalisation with TIME** <br>`/walkthroughs/application-portfolio-time` | Architecture | archimate | 📋 Planned |
+| 72 | **How integration styles evolved** <br>`/walkthroughs/integration-styles-evolution` | Architecture | archimate | 📋 Planned |
+| 73 | **Strangler fig migration of a legacy system** <br>`/walkthroughs/strangler-fig-migration` | Architecture | archimate | 📋 Planned |
+| 74 | **Monolith to microservices decomposition** <br>`/walkthroughs/monolith-to-microservices` | Architecture | archimate | 📋 Planned |
+| 75 | **Domain-driven design: bounded contexts** <br>`/walkthroughs/ddd-bounded-contexts` | Architecture | archimate | 📋 Planned |
+| 76 | **CQRS and event sourcing** <br>`/walkthroughs/cqrs-event-sourcing` | Architecture | archimate | 📋 Planned |
+| 77 | **Saga pattern: orchestration vs choreography** <br>`/walkthroughs/saga-pattern` | Architecture | archimate | 📋 Planned |
+| 78 | **Resilience patterns: retry, circuit breaker, bulkhead** <br>`/walkthroughs/resilience-patterns` | Architecture | archimate | 📋 Planned |
+| 79 | **Multi-tenancy models: silo, pool, bridge** <br>`/walkthroughs/multi-tenancy-models` | Architecture | archimate | 📋 Planned |
+| 80 | **Cloud migration strategies: the 7 Rs** <br>`/walkthroughs/cloud-migration-7rs` | Architecture | archimate | 📋 Planned |
+| 81 | **Well-Architected trade-offs** <br>`/walkthroughs/well-architected-tradeoffs` | Architecture | archimate | 📋 Planned |
+| 82 | **AWS VPC packet path** <br>`/walkthroughs/aws-vpc-packet-path` | Cloud and infrastructure | aws | 📋 Planned |
+| 83 | **AWS Organizations, OUs and SCP inheritance** <br>`/walkthroughs/aws-organizations-scp-inheritance` | Cloud and infrastructure | aws | 📋 Planned |
+| 84 | **AWS Control Tower landing zone** <br>`/walkthroughs/aws-control-tower-landing-zone` | Cloud and infrastructure | aws | 📋 Planned |
+| 85 | **AWS Transit Gateway hub with Direct Connect and VPN** <br>`/walkthroughs/aws-transit-gateway-hub` | Cloud and infrastructure | aws | 📋 Planned |
+| 86 | **AWS PrivateLink and VPC endpoints** <br>`/walkthroughs/aws-privatelink-endpoints` | Cloud and infrastructure | aws | 📋 Planned |
+| 87 | **AWS serverless request: API Gateway, Lambda, DynamoDB** <br>`/walkthroughs/aws-serverless-request` | Cloud and infrastructure | aws | 📋 Planned |
+| 88 | **CloudFront and S3 with Origin Access Control** <br>`/walkthroughs/aws-cloudfront-s3-oac` | Cloud and infrastructure | aws | 📋 Planned |
+| 89 | **Route 53 routing policies** <br>`/walkthroughs/aws-route53-routing-policies` | Cloud and infrastructure | aws | 📋 Planned |
+| 90 | **RDS Multi-AZ failover and Aurora Global Database** <br>`/walkthroughs/aws-rds-multi-az-failover` | Cloud and infrastructure | aws | 📋 Planned |
+| 91 | **EventBridge fan-out and Step Functions** <br>`/walkthroughs/aws-eventbridge-step-functions` | Cloud and infrastructure | aws | 📋 Planned |
+| 92 | **Cross-account access with STS role assumption** <br>`/walkthroughs/aws-cross-account-sts` | Cloud and infrastructure | aws | 📋 Planned |
+| 93 | **Azure management groups, subscriptions and resource groups** <br>`/walkthroughs/azure-management-hierarchy` | Cloud and infrastructure | azure | 📋 Planned |
+| 94 | **Azure RBAC evaluation, including deny assignments** <br>`/walkthroughs/azure-rbac-evaluation` | Cloud and infrastructure | decision | 📋 Planned |
+| 95 | **Azure Policy effects** <br>`/walkthroughs/azure-policy-effects` | Cloud and infrastructure | decision | 📋 Planned |
+| 96 | **Azure landing zone build-out** <br>`/walkthroughs/azure-landing-zone` | Cloud and infrastructure | azure | 📋 Planned |
+| 97 | **Front Door, Application Gateway WAF and App Service** <br>`/walkthroughs/azure-front-door-app-gateway` | Cloud and infrastructure | azure | 📋 Planned |
+| 98 | **Azure Virtual WAN and ExpressRoute** <br>`/walkthroughs/azure-virtual-wan-expressroute` | Cloud and infrastructure | azure | 📋 Planned |
+| 99 | **Managed identity token flow to Key Vault** <br>`/walkthroughs/azure-managed-identity-key-vault` | Cloud and infrastructure | azure | 📋 Planned |
+| 100 | **Entra Connect and Cloud Sync: AD to Entra ID** <br>`/walkthroughs/entra-connect-sync` | Identity and security | azure | 📋 Planned |
+| 101 | **Privileged Identity Management: just-in-time activation** <br>`/walkthroughs/entra-pim-activation` | Identity and security | azure | 📋 Planned |
+| 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Identity and security | azure | 📋 Planned |
+| 103 | **AKS: ingress to pod** <br>`/walkthroughs/aks-ingress-to-pod` | Cloud and infrastructure | azure | 📋 Planned |
+| 104 | **Azure Arc for on-premises servers** <br>`/walkthroughs/azure-arc-servers` | Cloud and infrastructure | azure | 📋 Planned |
+| 105 | **Google Cloud resource hierarchy and organisation policies** <br>`/walkthroughs/gcp-resource-hierarchy-org-policy` | Cloud and infrastructure | archimate | 📋 Planned |
+| 106 | **Google Cloud Shared VPC** <br>`/walkthroughs/gcp-shared-vpc` | Cloud and infrastructure | archimate | 📋 Planned |
+| 107 | **Cloud Run: request and scale to zero** <br>`/walkthroughs/gcp-cloud-run-scale-to-zero` | Cloud and infrastructure | archimate | 📋 Planned |
+| 108 | **Identity-Aware Proxy and BeyondCorp** <br>`/walkthroughs/gcp-identity-aware-proxy` | Cloud and infrastructure | archimate | 📋 Planned |
+| 109 | **BigQuery query execution** <br>`/walkthroughs/gcp-bigquery-query-execution` | Data and integration | archimate | 📋 Planned |
+| 110 | **OCI tenancy and compartments** <br>`/walkthroughs/oci-tenancy-compartments` | Cloud and infrastructure | archimate | 📋 Planned |
+| 111 | **OCI IAM policy evaluation** <br>`/walkthroughs/oci-iam-policy-evaluation` | Cloud and infrastructure | decision | 📋 Planned |
+| 112 | **OCI VCN packet path** <br>`/walkthroughs/oci-vcn-packet-path` | Cloud and infrastructure | archimate | 📋 Planned |
+| 113 | **OCI dynamic groups and instance principals** <br>`/walkthroughs/oci-dynamic-groups-instance-principals` | Cloud and infrastructure | archimate | 📋 Planned |
+| 114 | **OCI FastConnect and DRG hub** <br>`/walkthroughs/oci-fastconnect-drg` | Cloud and infrastructure | archimate | 📋 Planned |
+| 115 | **OCI landing zone** <br>`/walkthroughs/oci-landing-zone` | Cloud and infrastructure | archimate | 📋 Planned |
+| 116 | **Autonomous Database: provisioning, scaling and Data Guard** <br>`/walkthroughs/oci-autonomous-database` | Cloud and infrastructure | archimate | 📋 Planned |
+| 117 | **Oracle Fusion security model** <br>`/walkthroughs/fusion-security-model` | Enterprise applications (Oracle, SAP) | decision | 📋 Planned |
+| 118 | **Oracle Fusion Procure-to-Pay** <br>`/walkthroughs/fusion-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 119 | **Oracle Fusion Order-to-Cash** <br>`/walkthroughs/fusion-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 120 | **Oracle Fusion Record-to-Report** <br>`/walkthroughs/fusion-record-to-report` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 121 | **Hire-to-Retire in Oracle Fusion HCM** <br>`/walkthroughs/fusion-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 122 | **Bulk load with FBDI** <br>`/walkthroughs/fusion-fbdi-bulk-load` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 123 | **Integration via Oracle Integration (OIC)** <br>`/walkthroughs/fusion-oracle-integration` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 124 | **Fusion reporting: OTBI, BI Publisher, BICC** <br>`/walkthroughs/fusion-reporting-paths` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 125 | **The Fusion quarterly update cycle** <br>`/walkthroughs/fusion-quarterly-updates` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 126 | **SSO into Oracle Fusion with Entra ID** <br>`/walkthroughs/fusion-sso-entra` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 127 | **Passkeys and FIDO2 WebAuthn** <br>`/walkthroughs/passkeys-webauthn` | Identity and security | archimate | 📋 Planned |
+| 128 | **Adversary-in-the-middle phishing and token theft** <br>`/walkthroughs/aitm-phishing-token-theft` | Identity and security | archimate | 📋 Planned |
+| 129 | **Active Directory attack paths: the defender’s view** <br>`/walkthroughs/ad-attack-paths-defender-view` | Identity and security | archimate | 📋 Planned |
+| 130 | **Tiered admin model and privileged access workstations** <br>`/walkthroughs/tiered-admin-paws` | Identity and security | archimate | 📋 Planned |
+| 131 | **Windows LAPS** <br>`/walkthroughs/windows-laps` | Identity and security | archimate | 📋 Planned |
+| 132 | **EDR: detect, contain, remediate** <br>`/walkthroughs/edr-detect-contain-remediate` | Identity and security | archimate | 📋 Planned |
+| 133 | **SIEM to SOAR pipeline** <br>`/walkthroughs/siem-soar-pipeline` | Identity and security | archimate | 📋 Planned |
+| 134 | **The vulnerability management lifecycle** <br>`/walkthroughs/vulnerability-management-lifecycle` | Identity and security | archimate | 📋 Planned |
+| 135 | **Certificate automation with ACME** <br>`/walkthroughs/acme-certificate-automation` | Identity and security | archimate | 📋 Planned |
+| 136 | **Secrets management and rotation** <br>`/walkthroughs/secrets-management-rotation` | Identity and security | archimate | 📋 Planned |
+| 137 | **mTLS in a service mesh** <br>`/walkthroughs/service-mesh-mtls` | Identity and security | archimate | 📋 Planned |
+| 138 | **Software supply chain: SBOM, signing, provenance** <br>`/walkthroughs/software-supply-chain` | Identity and security | archimate | 📋 Planned |
+| 139 | **Sensitivity labels and DLP** <br>`/walkthroughs/sensitivity-labels-dlp` | Identity and security | archimate | 📋 Planned |
+| 140 | **DDoS mitigation layers** <br>`/walkthroughs/ddos-mitigation-layers` | Identity and security | archimate | 📋 Planned |
+| 141 | **A star schema query** <br>`/walkthroughs/star-schema-query` | Data and integration | archimate | 📋 Planned |
+| 142 | **Kafka partitions, consumer groups and offsets** <br>`/walkthroughs/kafka-partitions-consumer-groups` | Data and integration | archimate | 📋 Planned |
+| 143 | **Stream processing windows** <br>`/walkthroughs/stream-processing-windows` | Data and integration | archimate | 📋 Planned |
+| 144 | **Lambda vs Kappa architecture** <br>`/walkthroughs/lambda-vs-kappa` | Data and integration | archimate | 📋 Planned |
+| 145 | **Data mesh** <br>`/walkthroughs/data-mesh` | Data and integration | archimate | 📋 Planned |
+| 146 | **Data mesh vs data fabric** <br>`/walkthroughs/data-mesh-vs-fabric` | Data and integration | archimate | 📋 Planned |
+| 147 | **Lakehouse table formats: snapshots and time travel** <br>`/walkthroughs/lakehouse-table-formats` | Data and integration | archimate | 📋 Planned |
+| 148 | **A dbt model DAG run** <br>`/walkthroughs/dbt-model-dag` | Data and integration | archimate | 📋 Planned |
+| 149 | **Data lineage from source to dashboard** <br>`/walkthroughs/data-lineage` | Data and integration | archimate | 📋 Planned |
+| 150 | **Master data management: the golden record** <br>`/walkthroughs/master-data-golden-record` | Data and integration | archimate | 📋 Planned |
+| 151 | **Data quality checks in a pipeline** <br>`/walkthroughs/data-quality-checks` | Data and integration | archimate | 📋 Planned |
+| 152 | **An iPaaS integration flow** <br>`/walkthroughs/ipaas-integration-flow` | Data and integration | archimate | 📋 Planned |
+| 153 | **A GDPR subject access request** <br>`/walkthroughs/gdpr-subject-access-request` | Data and integration | archimate | 📋 Planned |
+| 154 | **Database replication and failover** <br>`/walkthroughs/database-replication-failover` | Data and integration | archimate | 📋 Planned |
+| 155 | **B-tree index lookup vs a full table scan** <br>`/walkthroughs/btree-index-vs-scan` | Data and integration | archimate | 📋 Planned |
+| 156 | **Sharding and consistent hashing** <br>`/walkthroughs/sharding-consistent-hashing` | Data and integration | archimate | 📋 Planned |
+| 157 | **Transaction isolation levels and locking** <br>`/walkthroughs/transaction-isolation-levels` | Data and integration | archimate | 📋 Planned |
+| 158 | **The CAP theorem during a network partition** <br>`/walkthroughs/cap-theorem-partition` | Data and integration | archimate | 📋 Planned |
+| 159 | **Transformer attention, visualised** <br>`/walkthroughs/transformer-attention` | AI | archimate | 📋 Planned |
+| 160 | **Prompting vs RAG vs fine-tuning** <br>`/walkthroughs/prompting-rag-fine-tuning` | AI | decision | 📋 Planned |
+| 161 | **Tokenisation and the context window** <br>`/walkthroughs/tokenisation-context-window` | AI | archimate | 📋 Planned |
+| 162 | **Chunking strategies for RAG** <br>`/walkthroughs/rag-chunking-strategies` | AI | archimate | 📋 Planned |
+| 163 | **Hybrid search and reranking** <br>`/walkthroughs/hybrid-search-reranking` | AI | archimate | 📋 Planned |
+| 164 | **Vector index (HNSW) search** <br>`/walkthroughs/hnsw-vector-index` | AI | archimate | 📋 Planned |
+| 165 | **GraphRAG** <br>`/walkthroughs/graphrag` | AI | archimate | 📋 Planned |
+| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | AI | archimate | 📋 Planned |
+| 167 | **Multi-agent orchestration** <br>`/walkthroughs/multi-agent-orchestration` | AI | archimate | 📋 Planned |
+| 168 | **Prompt injection and guardrails** <br>`/walkthroughs/prompt-injection-guardrails` | AI | archimate | 📋 Planned |
+| 169 | **LLM evaluation pipeline** <br>`/walkthroughs/llm-evaluation-pipeline` | AI | archimate | 📋 Planned |
+| 170 | **LoRA fine-tuning** <br>`/walkthroughs/lora-fine-tuning` | AI | archimate | 📋 Planned |
+| 171 | **Quantisation and models in the browser with WebGPU** <br>`/walkthroughs/quantisation-webgpu` | AI | archimate | 📋 Planned |
+| 172 | **The MLOps lifecycle** <br>`/walkthroughs/mlops-lifecycle` | AI | archimate | 📋 Planned |
+| 173 | **How diffusion image generation works** <br>`/walkthroughs/diffusion-image-generation` | AI | archimate | 📋 Planned |
+| 174 | **The shared responsibility model** <br>`/walkthroughs/shared-responsibility-model` | Cloud and infrastructure | archimate | 📋 Planned |
+| 175 | **Active-active vs active-passive multi-region** <br>`/walkthroughs/active-active-vs-passive` | Cloud and infrastructure | archimate | 📋 Planned |
+| 176 | **Infrastructure as code: plan, apply, drift** <br>`/walkthroughs/iac-plan-apply-drift` | Cloud and infrastructure | archimate | 📋 Planned |
+| 177 | **GitOps reconcile loop** <br>`/walkthroughs/gitops-reconcile-loop` | Cloud and infrastructure | archimate | 📋 Planned |
+| 178 | **VMs vs containers vs serverless** <br>`/walkthroughs/vms-containers-serverless` | Cloud and infrastructure | archimate | 📋 Planned |
+| 179 | **FinOps: cost allocation and showback** <br>`/walkthroughs/finops-cost-allocation` | Cloud and infrastructure | archimate | 📋 Planned |
+| 180 | **A trace with OpenTelemetry** <br>`/walkthroughs/opentelemetry-trace` | Cloud and infrastructure | archimate | 📋 Planned |
+| 181 | **MQTT publish and subscribe** <br>`/walkthroughs/mqtt-publish-subscribe` | Cloud and infrastructure | archimate | 📋 Planned |
+| 182 | **IoT device provisioning at scale** <br>`/walkthroughs/iot-device-provisioning` | Cloud and infrastructure | archimate | 📋 Planned |
+| 183 | **Edge processing vs cloud** <br>`/walkthroughs/edge-vs-cloud-processing` | Cloud and infrastructure | archimate | 📋 Planned |
+| 184 | **A digital twin updating from telemetry** <br>`/walkthroughs/digital-twin-telemetry` | Cloud and infrastructure | archimate | 📋 Planned |
+| 185 | **Problem management: from incidents to known error** <br>`/walkthroughs/problem-management` | ITSM and SRE | archimate | 📋 Planned |
+| 186 | **A chaos engineering experiment** <br>`/walkthroughs/chaos-engineering-experiment` | ITSM and SRE | archimate | 📋 Planned |
+| 187 | **S/4HANA clean core and SAP BTP extensions** <br>`/walkthroughs/sap-clean-core` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 188 | **Procure-to-Pay in S/4HANA** <br>`/walkthroughs/sap-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 189 | **Order-to-Cash in S/4HANA** <br>`/walkthroughs/sap-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 190 | **Record-to-Report and the Universal Journal** <br>`/walkthroughs/sap-universal-journal` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 191 | **Plan-to-Produce in S/4HANA** <br>`/walkthroughs/sap-plan-to-produce` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 192 | **Hire-to-Retire with SAP SuccessFactors** <br>`/walkthroughs/sap-successfactors-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 193 | **The SAP authorisation concept** <br>`/walkthroughs/sap-authorisation-concept` | Enterprise applications (Oracle, SAP) | decision | 📋 Planned |
+| 194 | **SAP transport management: DEV to QAS to PRD** <br>`/walkthroughs/sap-transport-management` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 195 | **SAP integration options: IDoc, BAPI, OData, Integration Suite** <br>`/walkthroughs/sap-integration-options` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 196 | **Fiori request path to S/4HANA** <br>`/walkthroughs/sap-fiori-request-path` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 197 | **The SAP Business Partner model** <br>`/walkthroughs/sap-business-partner` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 198 | **Migration paths to S/4HANA** <br>`/walkthroughs/sap-s4hana-migration-paths` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 199 | **RISE with SAP: who runs what** <br>`/walkthroughs/rise-with-sap` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 200 | **Events with SAP Event Mesh** <br>`/walkthroughs/sap-event-mesh` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
 
 ### Cheat sheets
 

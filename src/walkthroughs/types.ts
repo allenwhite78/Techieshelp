@@ -4,11 +4,11 @@
  */
 
 export type Accent = 'cyan' | 'violet' | 'lime' | 'amber' | 'rose' | 'blue'
-export type WalkthroughCategory = 'identity-security' | 'networking' | 'email' | 'cloud-infrastructure' | 'archimate' | 'data-integration' | 'ai' | 'itsm-sre' | 'developer'
-export type Notation = 'archimate' | 'c4' | 'network' | 'sequence' | 'togaf'
+export type WalkthroughCategory = 'identity-security' | 'networking' | 'email' | 'cloud-infrastructure' | 'archimate' | 'data-integration' | 'ai' | 'itsm-sre' | 'developer' | 'enterprise-apps'
+export type Notation = 'archimate' | 'c4' | 'network' | 'sequence' | 'togaf' | 'decision' | 'aws' | 'azure'
 
 /** `archimate:<element key from Archi.model>` · `net:<icon>` · `c4:<shape>` · `seq:lifeline` · `togaf:<ADM phase id>`. */
-export type NodeKind = `archimate:${string}` | `net:${NetIcon}` | `c4:${'person' | 'system' | 'external' | 'container' | 'database' | 'component'}` | 'seq:lifeline' | `togaf:${'preliminary' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'requirements'}`
+export type NodeKind = `archimate:${string}` | `net:${NetIcon}` | `c4:${'person' | 'system' | 'external' | 'container' | 'database' | 'component'}` | 'seq:lifeline' | `flow:${'start' | 'check' | 'allow' | 'deny'}` | `togaf:${'preliminary' | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'requirements'}`
 export type NetIcon = 'client' | 'server' | 'router' | 'firewall' | 'switch' | 'load-balancer' | 'cloud' | 'database' | 'dns' | 'certificate' | 'user'
 
 export type Node = {
@@ -97,6 +97,35 @@ export type Scene = {
   steps: Step[]
   transcript?: string
   related: { tools?: string[]; cheatSheets?: string[]; articles?: string[]; walkthroughs?: string[] }
+  /** Comparison mode (part 2 §2.1): set by `comparisonScene()`, which lays the panes out on this canvas. */
+  comparison?: Comparison
+  /** Decision mode (part 2 §2.2): set by `decisionScene()`. */
+  decision?: Decision
+}
+
+export type Decision = {
+  /** The policy documents shown in the code panel. */
+  documents: { id: string; title: string; lang: 'json' | 'text'; code: string }[]
+  /** Preset scenarios; each is a run of steps starting at `first`. */
+  scenarios: { id: string; title: string; outcome: 'allow' | 'deny'; first: number; count: number }[]
+  /** For each step id: which document to show and which lines decide it (1-based, inclusive). */
+  code: Record<string, { doc: string; lines?: [number, number] }>
+  /** The vendor's documentation of the evaluation logic. */
+  source: { title: string; url: string }
+}
+
+export type CloudId = 'aws' | 'azure' | 'gcp' | 'oci'
+export const CLOUD_LABELS: Record<CloudId, string> = { aws: 'AWS', azure: 'Azure', gcp: 'Google Cloud', oci: 'OCI' }
+
+export type Comparison = {
+  /** Each pane's rectangle on the shared canvas, in reading order. */
+  panes: { id: CloudId; label: string; x: number; y: number; w: number; h: number }[]
+  /** One short line per pane for each step id: "AWS: …". */
+  lines: Record<string, Partial<Record<CloudId, string>>>
+  /** Prefixed node ids with no equivalent in the other clouds (the "Differences" toggle). */
+  differences: string[]
+  /** 'archimate' by default; 'vendor' switches AWS and Azure panes to official icons once those are available. */
+  iconStyle: 'archimate' | 'vendor'
 }
 
 export const CATEGORY_LABELS: Record<WalkthroughCategory, string> = {
@@ -109,4 +138,5 @@ export const CATEGORY_LABELS: Record<WalkthroughCategory, string> = {
   ai: 'AI',
   'itsm-sre': 'ITSM and SRE',
   developer: 'Developer',
+  'enterprise-apps': 'Enterprise applications (Oracle, SAP)',
 }

@@ -42,6 +42,15 @@ export function kindHelp(kind: string): KindHelp | null {
     const p = admPhase(k)
     return p ? { name: p.key.length === 1 ? `Phase ${p.key}: ${p.name}` : p.name, type: 'TOGAF ADM', meaning: p.purpose, href: `/reference/togaf#${p.id}` } : null
   }
+  if (ns === 'flow') {
+    const FLOW: Record<string, [string, string]> = {
+      start: ['Request', 'The request being evaluated: who is asking to do what, to which resource.'],
+      check: ['Check', 'One step of the evaluation. The answer decides whether evaluation continues or stops.'],
+      allow: ['Allow', 'The final decision: the request is allowed.'],
+      deny: ['Deny', 'The final decision: the request is refused.'],
+    }
+    return FLOW[k] ? { name: FLOW[k][0], type: 'Decision tree', meaning: FLOW[k][1] } : null
+  }
   if (ns === 'net' && NET[k]) return { name: NET[k][0], type: 'Network', meaning: NET[k][1] }
   if (kind === 'seq:lifeline') return { name: 'Lifeline', type: 'Sequence diagram', meaning: 'One participant; time runs down the dashed line.' }
   return null

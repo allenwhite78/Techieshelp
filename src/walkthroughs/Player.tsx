@@ -2,10 +2,11 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useUrlState } from '@/apps/kit'
 import { track } from '@/lib/track'
-import { applyOps, baseTree, frameOps, frameSvg, THEMES, toSvg, type Theme } from './render'
+import { applyOps, baseTree, frameOps, frameSvg, ID, THEMES, toSvg, type Theme } from './render'
 import { finalFrame, focusView, frameAt, stateAfter, stepDuration, type Persist } from './state'
-import type { Scene } from './types'
+import type { CloudId, Scene } from './types'
 import { kindHelp, type KindHelp } from '../reference/kinds'
+import CodePanel from './CodePanel'
 
 type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean }
 const SPEEDS = [0.5, 1, 1.5, 2]
@@ -36,6 +37,12 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
   const stepRef = useRef(step)
   useEffect(() => { stepRef.current = step }, [step])
   const setStep = useCallback((n: number) => setUrl({ step: n + 1 }), [setUrl])
+  // Comparison mode: which pane is in focus (null = all), and the Differences toggle.
+  const cmp = scene.comparison
+  const [pane, setPane] = useState<CloudId | null>(null)
+  const [diffs, setDiffs] = useState(false)
+  const paneRef = useRef<CloudId | null>(null)
+  const diffRef = useRef(false)
   // Hover, tap or focus a shape: what it is and where to learn more (handoff part 2 §4.5).
   const [tip, setTip] = useState<{ help: KindHelp; label: string; x: number; y: number; below: boolean } | null>(null)
   const tipTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -65,12 +72,29 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
     const root = host.current
     if (!root) return
     const f = reduced ? finalFrame(scene, n, true) : frameAt(scene, n, ms, { prev: prevState(n) })
-    // On narrow screens, follow the action so labels stay readable.
-    if (follow.current && root.clientWidth < 720) f.view = focusView(scene, n, ms, scene.canvas.w * 0.55, reduced)
+    if (cmp) {
+      // Comparison: show one pane when focused, and always one at a time on narrow screens.
+      const id = paneRef.current ?? (root.clientWidth < 720 ? cmp.panes[0]!.id : null)
+      const r = id ? cmp.panes.find((p) => p.id === id) : null
+      if (r) f.view = { x: r.x - 8, y: r.y - 8, w: r.w + 16, h: r.h + 16 }
+    } else if (follow.current && root.clientWidth < 720 && !scene.decision) {
+      // On narrow screens, follow the action so labels stay readable.
+      f.view = focusView(scene, n, ms, scene.canvas.w * 0.55, reduced)
+    }
     applyOps(root, frameOps(scene, f, theme.current, uid))
-    // Only visible shapes take keyboard focus.
-    root.querySelectorAll('[data-kind]').forEach((n) => n.setAttribute('tabindex', n.getAttribute('opacity') === '0' ? '-1' : '0'))
-  }, [scene, reduced, prevState, uid])
+    if (cmp) {
+      // Differences: a dashed amber ring around elements with no equivalent in the other clouds (never a recolour).
+      for (const id of cmp.differences) {
+        const hl = root.querySelector(`#${CSS.escape(ID.hl(uid, id))}`)
+        if (!hl) continue
+        if (diffRef.current && (f.opacity[id] ?? 1) > 0) {
+          hl.setAttribute('opacity', '1')
+          hl.setAttribute('stroke', theme.current.accents.amber)
+          hl.setAttribute('stroke-dasharray', '6 4')
+        } else hl.removeAttribute('stroke-dasharray')
+      }
+    }
+  }, [scene, reduced, prevState, uid, cmp])
 
   const build = useCallback(() => {
     const root = host.current
@@ -197,6 +221,19 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
   const s = scene.steps[step]
   return (
     <div className={`wt-player${embed ? ' wt-embed' : ''}`} onKeyDown={onKey} role="region" aria-label={`${scene.title}: animated walkthrough`} tabIndex={-1}>
+      {scene.decision && (
+        <div className="wt-scenarios" role="group" aria-label="Scenarios">
+          {scene.decision.scenarios.map((sc) => {
+            const on = step >= sc.first && step < sc.first + sc.count
+            return (
+              <button key={sc.id} type="button" className={`chip-btn${on ? ' on' : ''}`} aria-pressed={on} onClick={() => go(sc.first)}>
+                <span className={`wt-outcome ${sc.outcome}`} aria-hidden="true">{sc.outcome === 'allow' ? '✓' : '✕'}</span> {sc.title}
+              </button>
+            )
+          })}
+        </div>
+      )}
+      <div className={scene.decision ? 'wt-decision' : undefined}>
       <div className="wt-stage" style={{ aspectRatio: `${scene.canvas.w} / ${scene.canvas.h}` }}>
         <div
           ref={host}
@@ -230,10 +267,32 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
         )}
       </div>
 
+      {scene.decision && <CodePanel decision={scene.decision} stepId={s.id} />}
+      </div>
+
       <div className="wt-caption" aria-live="polite">
         <div className="wt-caption-head"><span className="wt-count mono">{step + 1} / {total}</span><h2 className="wt-step-title">{s.title}</h2></div>
         <p>{s.caption}</p>
+        {cmp && (
+          <ul className="wt-lines">
+            {cmp.panes.map((p) => <li key={p.id} className={pane && pane !== p.id ? 'dim' : ''}><b>{p.label}:</b> {cmp.lines[s.id]?.[p.id]}</li>)}
+          </ul>
+        )}
       </div>
+      {cmp && (
+        <div className="wt-panes" role="group" aria-label="Clouds">
+          <button type="button" className={`chip-btn wt-all${pane === null ? ' on' : ''}`} aria-pressed={pane === null} onClick={() => { paneRef.current = null; setPane(null); paint(step, t.current) }}>All</button>
+          {cmp.panes.map((p, i) => {
+            const on = pane === p.id || (pane === null && narrow && i === 0)
+            return <button key={p.id} type="button" className={`chip-btn${on ? ' on' : ''}`} aria-pressed={on} onClick={() => { paneRef.current = p.id; setPane(p.id); paint(step, t.current) }}>{p.label}</button>
+          })}
+          {cmp.differences.length > 0 && (
+            <label className="wt-reduced wt-diff">
+              <input type="checkbox" checked={diffs} onChange={(e) => { diffRef.current = e.target.checked; setDiffs(e.target.checked); paint(step, t.current) }} /> Differences
+            </label>
+          )}
+        </div>
+      )}
 
       <div className="wt-controls">
         <div className="wt-buttons">
@@ -261,7 +320,7 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
           <label className="wt-reduced" title="Show each step without movement">
             <input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} /> Reduce motion
           </label>
-          {narrow && (
+          {narrow && !scene.decision && !scene.comparison && (
             <label className="wt-reduced" title="Zoom in on each step">
               <input type="checkbox" checked={following} onChange={(e) => { follow.current = e.target.checked; setFollowing(e.target.checked); paint(step, t.current) }} /> Zoom to step
             </label>

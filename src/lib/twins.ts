@@ -7,6 +7,7 @@ import { absoluteUrl } from './site'
 import { contentDate } from './contentDate'
 import { lexicalToMarkdown } from './lexicalMarkdown'
 import { getScene } from '@/walkthroughs/scenes'
+import { transcriptMarkdown } from '@/walkthroughs/transcript'
 import { getContent } from '@/walkthroughs/content'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '@/walkthroughs/types'
 
@@ -63,7 +64,7 @@ export function walkthroughMarkdown(w: Walkthrough): string | null {
     `${CATEGORY_LABELS[w.category as WalkthroughCategory] ?? ''} · Animated walkthrough · ${scene.steps.length} steps. Watch it at ${absoluteUrl(path)}`,
     keyPoints?.length && ['## Key points', ...keyPoints.map((k) => `- ${k}`)].join('\n'),
     w.intro,
-    ['## Step by step', ...scene.steps.map((s, i) => `${i + 1}. **${s.title}.** ${s.caption}`)].join('\n'),
+    transcriptMarkdown(scene),
     faqsMd(w.faqs?.length ? w.faqs : c?.faqs),
     footer(path, contentDate(w)),
   ])

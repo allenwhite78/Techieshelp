@@ -137,6 +137,16 @@ function nodeShape(n: Node, b: Box, th: Theme, canvasH = 2000): El {
     if (n.sublabel) body.push(textLines([`[${n.sublabel}]`], b.x + b.w / 2, ty + 22, 10.5, ink))
     return g({}, body)
   }
+  if (ns === 'flow') {
+    // Decision trees: a request (start), checks, and Allow / Deny outcomes as pills.
+    const tone = kind === 'allow' ? th.accents.lime : kind === 'deny' ? th.accents.rose : null
+    const isCheck = kind === 'check'
+    return g({}, [
+      { t: 'rect', a: { x: r1(b.x), y: r1(b.y), width: r1(b.w), height: r1(b.h), rx: isCheck ? 8 : r1(b.h / 2), fill: tone ? `${tone}22` : th.panel, stroke: tone ?? (isCheck ? th.accents.cyan : th.ink), 'stroke-width': tone ? 2 : 1.4 } },
+      ...(isCheck ? [{ t: 'rect', a: { x: r1(b.x), y: r1(b.y), width: 5, height: r1(b.h), rx: 2, fill: th.accents.cyan } } as El] : []),
+      textLines(wrap(n.label, b.w - 18, 12.5, 2, true), b.x + b.w / 2, b.y + b.h / 2 + (wrap(n.label, b.w - 18, 12.5, 2, true).length > 1 ? -3 : 4), 12.5, tone ?? th.text, { weight: tone ? 700 : 600 }),
+    ])
+  }
   if (ns === 'togaf') {
     // An ADM phase: a rounded panel with the phase letter large and its name below (our own drawing).
     const p = admPhase(kind)
@@ -408,6 +418,10 @@ export function legend(scene: Scene): { label: string; kind: 'element' | 'relati
     if (ns === 'archimate' && EL[k]) out.push({ label: EL[k].label, kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true">${icon(k, 3, 0, '#FFFFFF')}</svg>` })
     else if (ns === 'net') out.push({ label: k.replace('-', ' '), kind: 'icon', key: n.kind, svg: `<svg viewBox="0 0 40 40" width="22" height="22" aria-hidden="true">${netIcon(k, 0, 0, 'currentColor', 'none')}</svg>` })
     else if (ns === 'c4') out.push({ label: `C4 ${k}`, kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="3" fill="${C4_FILL[k]}"/></svg>` })
+    else if (ns === 'flow' && !seen.has('flow')) {
+      seen.add('flow')
+      out.push({ label: 'Check', kind: 'element', key: 'flow:check', svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect x="1" y="2" width="20" height="12" rx="2" fill="none" stroke="currentColor"/><rect x="1" y="2" width="3" height="12" fill="#0E7490"/></svg>` })
+    }
     else if (ns === 'togaf' && !seen.has('togaf')) {
       seen.add('togaf')
       out.push({ label: 'ADM phase', kind: 'element', key: n.kind, svg: `<svg viewBox="0 0 22 16" width="22" height="16" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="7" fill="none" stroke="currentColor"/></svg>` })

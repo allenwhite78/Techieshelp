@@ -1308,8 +1308,8 @@ table.result.le-codes td:first-child { white-space: nowrap; }
 .wt-buttons .icon-btn { width: 44px; height: 44px; color: var(--text-2); }
 .wt-buttons .icon-btn:hover:not(:disabled) { color: var(--accent); border-color: var(--accent); }
 .wt-buttons .icon-btn:disabled { opacity: 0.4; cursor: default; }
-.wt-timeline { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex: 1 1 220px; min-width: 180px; }
-.wt-timeline li { flex: 1; }
+.wt-timeline { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex: 1 1 220px; min-width: 180px; overflow-x: auto; scrollbar-width: thin; }
+.wt-timeline li { flex: 1; min-width: 24px; }
 .wt-timeline button { position: relative; display: block; width: 100%; height: 44px; background: none; border: 0; padding: 0; cursor: pointer; }
 .wt-timeline button::before { content: ''; position: absolute; left: 0; right: 0; top: 19px; height: 6px; border-radius: 3px; background: var(--line-2); }
 .wt-timeline button.done::before { background: var(--accent); opacity: 0.55; }
@@ -1478,3 +1478,38 @@ pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px 
 .wt-tip a { color: var(--cyan); font-weight: 600; }
 :root[data-theme='light'] .wt-tip { background: #FFFFFF; box-shadow: 0 8px 24px rgb(15 23 42 / 0.15); }
 :root[data-theme='light'] .chip.beta { color: #92400e; border-color: color-mix(in oklab, #92400e 40%, transparent); }
+
+/* Comparison walkthroughs: per-cloud caption lines and pane switcher */
+.wt-lines { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); font-size: 14px; color: var(--text-2); }
+.wt-lines b { color: var(--text); font-weight: 600; }
+.wt-lines li.dim { opacity: 0.45; }
+.wt-panes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 14px; border-top: 1px solid var(--line); }
+.wt-panes .wt-diff { margin-left: auto; }
+.chip-btn { font: inherit; font-family: var(--mono); font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--text-2); background: transparent; cursor: pointer; }
+.chip-btn:hover { border-color: var(--cyan); color: var(--text); }
+.chip-btn.on { border-color: var(--cyan); color: var(--text); background: color-mix(in oklab, var(--cyan) 14%, transparent); }
+@media (max-width: 719px) { .wt-panes .wt-all { display: none; } }
+
+/* Decision walkthroughs: scenario tabs, tree + code panel */
+.wt-scenarios { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.wt-outcome { font-weight: 700; }
+.wt-outcome.allow { color: var(--lime); }
+.wt-outcome.deny { color: var(--rose, #fb7185); }
+.wt-decision { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.wt-decision .wt-stage { min-width: 0; }
+@media (max-width: 960px) { .wt-decision { grid-template-columns: 1fr; } }
+.wt-code { display: flex; flex-direction: column; min-width: 0; border-left: 1px solid var(--line); background: #0B1020; color: #DCE3EE; }
+@media (max-width: 960px) { .wt-code { border-left: 0; border-top: 1px solid var(--line); } }
+.wt-code-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px; border-bottom: 1px solid #1F2940; }
+.wt-code-tabs span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; color: #9AA6B8; }
+.wt-code-tabs span.on { background: #16213A; color: #E8EDF5; }
+.wt-code pre { margin: 0; padding: 10px 0; overflow: auto; flex: 1; max-height: 520px; font-family: var(--mono); font-size: 12.5px; line-height: 1.55; }
+.wt-code pre > span { display: block; padding: 0 12px 0 0; border-left: 3px solid transparent; }
+.wt-code pre > span.on { background: rgb(251 191 36 / 0.14); border-left-color: #FBBF24; }
+.wt-code pre i { display: inline-block; width: 34px; text-align: right; margin-right: 12px; color: #5B6780; font-style: normal; user-select: none; }
+.wt-code .k { color: #7DD3FC; }
+.wt-code .s { color: #BEF264; }
+.wt-code .l { color: #F9A8D4; }
+.wt-code-empty { padding: 16px; color: #AEB8C8; }
+.wt-code-src { margin: 0; padding: 8px 12px; font-size: 12px; border-top: 1px solid #1F2940; }
+.wt-code-src a { color: #67E8F9; }

@@ -76,7 +76,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
   const more = objs<Walkthrough>(w.relatedWalkthroughs)
   const url = absoluteUrl(`/walkthroughs/${w.slug}`)
   const keys = legend(scene)
-  const notation = { archimate: 'ArchiMate 3.2', c4: 'C4', network: 'Network', sequence: 'Sequence diagram', togaf: 'TOGAF ADM' }[scene.notation]
+  const notation = { archimate: 'ArchiMate 3.2', c4: 'C4', network: 'Network', sequence: 'Sequence diagram', togaf: 'TOGAF ADM', decision: 'Decision tree', aws: 'AWS architecture icons', azure: 'Azure architecture icons' }[scene.notation]
 
   const c = getContent(w.slug)
   const modified = contentDate(w)
@@ -138,11 +138,41 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
           <KeyPoints items={keyPoints} />
           <section className="wt-transcript prose" aria-labelledby="transcript">
             <h2 id="transcript">Step by step</h2>
-            <ol>
-              {scene.steps.map((s, i) => (
-                <li key={s.id} id={`step-${i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{s.title}</Link></strong>{s.caption}</li>
-              ))}
-            </ol>
+            {scene.comparison ? (
+              <div className="table-wrap" tabIndex={0} role="region" aria-label="Steps compared across clouds">
+                <table>
+                  <thead><tr><th scope="col">Step</th>{scene.comparison.panes.map((p) => <th key={p.id} scope="col">{p.label}</th>)}</tr></thead>
+                  <tbody>
+                    {scene.steps.map((s, i) => (
+                      <tr key={s.id} id={`step-${i + 1}`}>
+                        <th scope="row"><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{i + 1}. {s.title}</Link><br /><span className="muted">{s.caption}</span></th>
+                        {scene.comparison!.panes.map((p) => <td key={p.id}>{scene.comparison!.lines[s.id]?.[p.id]}</td>)}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : scene.decision ? (
+              <>
+                {scene.decision.scenarios.map((sc) => (
+                  <div key={sc.id}>
+                    <h3>{sc.title} <span className="muted">({sc.outcome === 'allow' ? 'allowed' : 'denied'})</span></h3>
+                    <ol>
+                      {scene.steps.slice(sc.first, sc.first + sc.count).map((s, i) => (
+                        <li key={s.id} id={`step-${sc.first + i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${sc.first + i + 1}`}>{s.title}</Link></strong>{s.caption}</li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+                <p>Evaluation logic: <a href={scene.decision.source.url} rel="noopener" target="_blank">{scene.decision.source.title}</a></p>
+              </>
+            ) : (
+              <ol>
+                {scene.steps.map((s, i) => (
+                  <li key={s.id} id={`step-${i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{s.title}</Link></strong>{s.caption}</li>
+                ))}
+              </ol>
+            )}
             {scene.transcript && <p>{scene.transcript}</p>}
           </section>
 
