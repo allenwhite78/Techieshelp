@@ -48,6 +48,7 @@ async function main() {
   const browser = await chromium.launch()
   const page = await browser.newPage({ viewport: { width: 1123, height: 794 } })
   const report: string[] = []
+  const over: string[] = []
   for (const slug of Object.keys(SHEETS)) {
     const s = SHEETS[slug]!
     await page.setContent(html(slug), { waitUntil: 'load' })
@@ -58,7 +59,7 @@ async function main() {
       writeFileSync(join(OUT, 'pdf', `${slug}${suffix}.pdf`), pdf)
       const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length
       report.push(`${slug}${suffix}: ${pages} page(s), ${(pdf.length / 1024).toFixed(0)} KB`)
-      if (pages > s.pages) console.warn(`  ! ${slug}${suffix} is ${pages} pages; the target is ${s.pages}`)
+      if (pages > s.pages) over.push(`${slug}${suffix} is ${pages} pages; the target is ${s.pages}`)
     }
     // Thumbnail: the top of the first page, as the print layout looks.
     await page.setViewportSize({ width: 1123, height: 794 })
@@ -66,6 +67,11 @@ async function main() {
   }
   await browser.close()
   console.log(report.join('\n'))
+  // A sheet that spills onto an extra page prints badly: fail so it gets trimmed before release.
+  if (over.length) {
+    console.error(`Too long:\n  ${over.join('\n  ')}`)
+    process.exit(1)
+  }
 }
 
 main().catch((e) => {

@@ -122,15 +122,6 @@ export const sheet: Sheet = {
       ],
     },
     {
-      kind: 'kv',
-      title: 'Port ranges (RFC 6335)',
-      items: [
-        { k: '0–1023', v: 'System (well-known) ports' },
-        { k: '1024–49151', v: 'User (registered) ports' },
-        { k: '49152–65535', v: 'Dynamic or private (ephemeral) ports' },
-      ],
-    },
-    {
       kind: 'gotchas',
       title: 'Gotchas',
       items: [
@@ -138,6 +129,7 @@ export const sheet: Sheet = {
         'Linux defaults to ephemeral ports 32768–60999 (net.ipv4.ip_local_port_range), not the IANA range.',
         'Active FTP opens a connection back to the client; firewalls and NAT break it. Use SFTP.',
         'UDP has no handshake, so scanners can’t always tell open from filtered.',
+        'IANA ranges (RFC 6335): 0–1023 system, 1024–49151 registered, 49152–65535 dynamic.',
       ],
     },
   ],
