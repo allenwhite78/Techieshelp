@@ -280,13 +280,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('stakeholders-viewpoints', 'Stakeholders, concerns and viewpoints', 'archimate', 'archimate', 'beta'),
     intro: 'One architecture model can’t answer every question in one picture. This walkthrough introduces stakeholders and their concerns, viewpoints as recipes for answering them, and three views of the same small ArchiMate model for an executive, a security officer and an operations engineer.',
   },
-  W('implementation-migration', 'Work packages, deliverables and plateaus', 'archimate', 'archimate'),
-  W('business-process-in-archimate', 'A business process in ArchiMate', 'archimate', 'archimate'),
-  W('c4-zoom', 'C4 zoom: context to code', 'archimate', 'c4'),
-  W('application-portfolio-time', 'Application portfolio rationalisation with TIME', 'archimate', 'archimate'),
-  W('integration-styles-evolution', 'How integration styles evolved', 'archimate', 'archimate'),
-  W('strangler-fig-migration', 'Strangler fig migration of a legacy system', 'archimate', 'archimate'),
-  W('monolith-to-microservices', 'Monolith to microservices decomposition', 'archimate', 'archimate'),
+  {
+    ...W('implementation-migration', 'Work packages, deliverables and plateaus', 'archimate', 'archimate', 'beta'),
+    intro: 'Architecture changes through projects, and ArchiMate has elements to model that. This walkthrough follows an email migration: plateaus and the gap between them, work packages assigned to a team, the deliverables they produce, a transition plateau, and implementation events as milestones.',
+  },
+  {
+    ...W('business-process-in-archimate', 'A business process in ArchiMate', 'archimate', 'archimate', 'beta'),
+    intro: 'This walkthrough models one business process in ArchiMate from start to finish: the event that starts it, its steps linked by triggering, the role that performs it, the order it handles, the service the customer sees, and the applications and infrastructure underneath, ending with a quick impact analysis.',
+  },
+  {
+    ...W('c4-zoom', 'C4 zoom: context to code', 'archimate', 'c4', 'beta'),
+    intro: 'The C4 model is a set of maps at different zoom levels. This walkthrough keeps you in one picture and moves the camera: a shop in its system context, into its containers, into the API’s components and into the code of one component, then back out, with the supplementary diagrams at the end.',
+  },
+  {
+    ...W('application-portfolio-time', 'Application portfolio rationalisation with TIME', 'archimate', 'archimate', 'beta'),
+    intro: 'Most organisations run more applications than they need. This walkthrough sorts a portfolio with the TIME model: scoring business value and technical fit, moving each application into Tolerate, Invest, Migrate or Eliminate, and turning the result into a plan.',
+  },
+  {
+    ...W('integration-styles-evolution', 'How integration styles evolved', 'archimate', 'archimate', 'beta'),
+    intro: 'Five applications, connected five ways. This walkthrough redraws the same estate as point-to-point links, a hub, an enterprise service bus, API-led layers and an event mesh, showing what each style fixed and what it cost.',
+  },
+  {
+    ...W('strangler-fig-migration', 'Strangler fig migration of a legacy system', 'archimate', 'archimate', 'beta'),
+    intro: 'Big-bang rewrites of legacy systems often fail. This walkthrough shows the strangler fig pattern instead: a routing facade in front of a legacy order system, capabilities moved to new services one at a time, data kept in step, and the old system retired when nothing uses it.',
+  },
+  {
+    ...W('monolith-to-microservices', 'Monolith to microservices decomposition', 'archimate', 'archimate', 'beta'),
+    intro: 'Splitting a monolith is mostly about where to cut. This walkthrough takes a shop monolith apart along business capabilities, gives each service its own database, connects them with calls and events, and shows how to avoid a distributed monolith, and when not to split at all.',
+  },
   W('ddd-bounded-contexts', 'Domain-driven design: bounded contexts', 'archimate', 'archimate'),
   W('cqrs-event-sourcing', 'CQRS and event sourcing', 'archimate', 'archimate'),
   W('saga-pattern', 'Saga pattern: orchestration vs choreography', 'archimate', 'archimate'),
