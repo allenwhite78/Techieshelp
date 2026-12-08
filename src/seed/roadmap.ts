@@ -349,6 +349,17 @@ export const CONTENT_TYPES: { slug: string; name: string; path: string; wave: st
   { slug: 'patch-tuesday', name: 'Patch Tuesday', path: '/patch-tuesday', wave: '10b', status: 'planned', summary: 'Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data.' },
   { slug: 'cheat-sheets', name: 'Cheat sheets', path: '/cheat-sheets', wave: '11', status: 'planned', summary: 'Dense one- or two-page references with copy buttons, print layouts and PDFs. About 36 sheets.' },
   { slug: 'templates', name: 'Templates', path: '/templates', wave: '12', status: 'planned', summary: 'Word and PowerPoint templates for IT work in one clean house style. About 36 templates.' },
+  { slug: 'reference', name: 'Reference pages', path: '/reference', wave: '13', status: 'planned', summary: 'ArchiMate 3.2, C4 and TOGAF explained element by element, with tooltips in every walkthrough and starter walkthroughs.' },
+  { slug: 'guides', name: 'Setup guides', path: '/guides', wave: 'Part 3', status: 'planned', summary: 'Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks.' },
+]
+
+/** Site-wide improvements that aren't a tool or content type. */
+export const SITE_WORK: { name: string; status: ContentStatus; summary: string }[] = [
+  { name: 'SEO and AI audit (R1)', status: 'live', summary: 'scripts/seo-audit crawls every page against the SEO/schema standard; baseline in reports/seo-audit-2026-12-07.md.' },
+  { name: 'SEO and AI retrofit (R2)', status: 'live', summary: '“In short” blocks, stable anchors, upgraded JSON-LD, Markdown twins (.md), llms.txt and llms-full.txt, content-change dates, every tool in the sitemap.' },
+  { name: 'Tool content pass (R3)', status: 'planned', summary: 'Answer-first summaries, 3–6 FAQs, question-style guide headings and current product names for every tool, in batches of about 25.' },
+  { name: 'Article content pass (R4)', status: 'planned', summary: '“In short”, key takeaways, FAQs and internal links for every article, in batches of about 15.' },
+  { name: 'SEO guard in CI (R5)', status: 'live', summary: 'Every pull request seeds a database, builds the site and fails on hard-rule SEO/AI regressions.' },
 ]
 
 /** Ideas parked for later. Listed so they aren't lost; nothing here is being built. */

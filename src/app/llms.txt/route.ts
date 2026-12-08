@@ -6,24 +6,26 @@ export const dynamic = 'force-dynamic'
 
 /** llms.txt — a plain-markdown map of the site for AI assistants and agents (https://llmstxt.org). */
 export async function GET() {
-  const [s, i, apps, articles, topics, walks] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 50 }), getTopicsWithCounts(), getWalkthroughs()])
+  const [s, i, apps, articles, topics, walks] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getWalkthroughs()])
   const lines = [
     `# ${s.siteName}`,
     '',
     `> ${i.llmsIntro || s.description}`,
     '',
-    'Free browser-based tools and practitioner-written analysis for IT engineers, sysadmins and solution architects. Sponsored content is always labelled.',
+    'Free browser-based tools, animated walkthroughs and practitioner-written analysis for IT engineers, sysadmins and solution architects. Sponsored content is always labelled.',
+    '',
+    'Each tool, walkthrough and article below links to a clean Markdown version of its page. The HTML page is the same URL without `.md`.',
     '',
     '## Tools',
-    ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => `- [${a.name}](${absoluteUrl(`/apps/${a.slug}`)}): ${a.summary.replace(/\s+/g, ' ')}`),
+    ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => `- [${a.name}](${absoluteUrl(`/apps/${a.slug}.md`)}): ${a.tagline.replace(/\s+/g, ' ')}`),
     `- [Roadmap of upcoming tools](${absoluteUrl('/roadmap')})`,
     '',
-    ...(walks.length ? ['## Walkthroughs', ...walks.map((w) => `- [${w.title}](${absoluteUrl(`/walkthroughs/${w.slug}`)}): ${(w.summary ?? '').replace(/\s+/g, ' ')}`), ''] : []),
+    ...(walks.length ? ['## Walkthroughs', ...walks.filter((w) => w.status !== 'planned').map((w) => `- [${w.title}](${absoluteUrl(`/walkthroughs/${w.slug}.md`)}): ${(w.summary ?? '').replace(/\s+/g, ' ')}`), ''] : []),
     '## Topics',
     ...topics.map((t) => `- [${t.name}](${absoluteUrl(`/topics/${t.slug}`)}): ${(t.description ?? '').replace(/\s+/g, ' ')}`),
     '',
     '## Articles',
-    ...articles.docs.map((a) => `- [${a.title}](${absoluteUrl(`/articles/${a.slug}`)}): ${a.excerpt.replace(/\s+/g, ' ')}`),
+    ...articles.docs.map((a) => `- [${a.title}](${absoluteUrl(`/articles/${a.slug}.md`)}): ${a.excerpt.replace(/\s+/g, ' ')}`),
     '',
     '## About',
     `- [The vision](${absoluteUrl('/vision')}): what Techies Help is and how it is funded`,
@@ -33,6 +35,7 @@ export async function GET() {
     '## Optional',
     `- [RSS feed](${absoluteUrl('/feed.xml')})`,
     `- [Sitemap](${absoluteUrl('/sitemap.xml')})`,
+    `- [Full text of guides, walkthroughs and articles](${absoluteUrl('/llms-full.txt')})`,
   ]
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
 }

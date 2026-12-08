@@ -47,6 +47,10 @@ Any URL that doesn't exist on the new site goes **in one hop**:
 - Content patterns AI answers like to quote: Key takeaways boxes, FAQ sections, visible "Updated" dates, named author with credentials, and a table of contents.
 - Fast pages: server-rendered, self-hosted fonts (Geist), no CSS framework, minimal client JS, and animations that respect `prefers-reduced-motion`.
 - Sponsored links always use `rel="sponsored"`, and paid content is always labelled.
+- **Answer-first pages:** every tool, article and walkthrough opens with an “In short” summary, has stable `#anchors` on headings, steps and FAQs, and a clean Markdown twin at the same URL plus `.md` (noindex, linked with `rel="alternate"`). `llms.txt` links to the twins; `/llms-full.txt` has the full text. Rules: `claude/seo-schema-standard.md` in the Project.
+- **“Updated” dates** come from `contentUpdatedAt`, which only moves when the content really changes (`src/lib/contentDate.ts`), so syncs and no-op saves don't make pages look new.
+- **SEO guard:** `npx tsx scripts/seo-audit/run.ts [--base URL] [--ci]` crawls the site and writes `reports/seo-audit-<date>.md`. The *SEO guard* workflow runs it on every pull request against a freshly seeded build.
+- **Measuring AI referrals (GA4, set up once in GA4 itself):** Admin → Data display → Channel groups → create “AI assistants”, matching source `chatgpt.com`, `chat.openai.com`, `perplexity.ai`, `claude.ai`, `copilot.microsoft.com`, `gemini.google.com` and similar, placed above Referral.
 
 ---
 

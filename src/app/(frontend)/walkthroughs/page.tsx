@@ -3,8 +3,7 @@ import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import { getWalkthroughs } from '@/lib/data'
-import { pageMeta } from '@/lib/seo'
-import { absoluteUrl } from '@/lib/site'
+import { collectionLd, pageMeta } from '@/lib/seo'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '@/walkthroughs/types'
 
@@ -34,9 +33,7 @@ export default async function WalkthroughsPage({ searchParams }: { searchParams:
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          name: 'Techies Help animated walkthroughs',
-          itemListElement: all.filter((w) => w.status !== 'planned').map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(`/walkthroughs/${w.slug}`), name: w.title })),
+          ...collectionLd({ path: '/walkthroughs', name: 'Techies Help animated walkthroughs', items: all.filter((w) => w.status !== 'planned').map((w) => ({ name: w.title, path: `/walkthroughs/${w.slug}` })) }),
         }}
       />
       <header className="page-head">

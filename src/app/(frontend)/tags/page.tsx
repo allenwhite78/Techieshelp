@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { TagCloud } from '@/components/Taxonomy'
 import { getTagsWithCounts } from '@/lib/taxonomy'
-import { pageMeta } from '@/lib/seo'
+import { collectionLd, pageMeta } from '@/lib/seo'
+import JsonLd from '@/components/JsonLd'
 
 export const metadata: Metadata = pageMeta({
   title: 'All tags',
@@ -20,6 +21,7 @@ export default async function TagsPage() {
   }
   return (
     <div className="wrap">
+      <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/tags', name: 'All tags', items: tags.map((t) => ({ name: t.name, path: `/tags/${t.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Tags', href: '/tags' }]} />
         <span className="eyebrow">Tags</span>

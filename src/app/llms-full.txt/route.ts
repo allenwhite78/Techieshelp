@@ -1,0 +1,43 @@
+import { getApps, getArticles, getSettings, getWalkthroughs } from '@/lib/data'
+import { articleMarkdown, toolMarkdown, walkthroughMarkdown } from '@/lib/twins'
+import { absoluteUrl } from '@/lib/site'
+
+export const dynamic = 'force-dynamic'
+
+/** About 1.5 MB, per the SEO/AI standard §5.6. */
+const CAP = 1_500_000
+
+/**
+ * llms-full.txt: the Markdown twins of every walkthrough, tool guide and article (newest first) in one file,
+ * for AI assistants that want the full text. Later content types append their own sections.
+ */
+export async function GET() {
+  const [s, apps, articles, walks] = await Promise.all([getSettings(), getApps(), getArticles({ limit: 5000 }), getWalkthroughs()])
+  const sections: { label: string; docs: string[] }[] = [
+    { label: 'Walkthroughs', docs: walks.filter((w) => w.status !== 'planned').map(walkthroughMarkdown).filter((m): m is string => !!m) },
+    { label: 'Tools', docs: apps.filter((a) => a.status === 'live' || a.status === 'beta').map(toolMarkdown) },
+    { label: 'Articles', docs: articles.docs.map(articleMarkdown) },
+  ]
+  const enc = new TextEncoder()
+  let size = 0
+  let dropped = 0
+  const body: string[] = []
+  for (const sec of sections) {
+    const kept: string[] = []
+    for (const d of sec.docs) {
+      const n = enc.encode(d).length + 2
+      if (size + n > CAP) { dropped++; continue }
+      size += n
+      kept.push(d)
+    }
+    if (kept.length) body.push(`# ${sec.label}\n`, ...kept)
+  }
+  const head = [
+    `# ${s.siteName}: full text`,
+    '',
+    `> Every walkthrough, tool guide and article on ${absoluteUrl('/')} as Markdown. The index is ${absoluteUrl('/llms.txt')}.`,
+    ...(dropped ? ['', `Note: capped at about 1.5 MB, so the ${dropped} oldest items are left out. Each page’s own Markdown version is listed in llms.txt.`] : []),
+    '',
+  ]
+  return new Response([...head, ...body].join('\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } })
+}

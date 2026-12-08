@@ -122,7 +122,7 @@ export function OutputBox(p: {
           )}
         </span>
       </div>
-      <pre aria-live="polite" style={{ minHeight: `${(p.minRows ?? 4) * 1.6 + 2}em`, whiteSpace: p.wrap ? 'pre-wrap' : 'pre' }}>
+      <pre aria-live="polite" tabIndex={0} aria-label={p.label} style={{ minHeight: `${(p.minRows ?? 4) * 1.6 + 2}em`, whiteSpace: p.wrap ? 'pre-wrap' : 'pre' }}>
         {empty ? <span className="muted">{p.placeholder ?? 'Output appears here'}</span> : p.value}
       </pre>
     </figure>

@@ -154,6 +154,10 @@ export interface Article {
    * One or two sentences. Used on cards, in feeds and as the default meta description.
    */
   excerpt: string;
+  /**
+   * Two or three plain sentences that answer the article’s main question on their own. Shown at the top as “In short” and quoted by AI assistants. Leave blank to use the excerpt.
+   */
+  inShort?: string | null;
   heroImage?: (number | null) | Media;
   /**
    * The short answer, up front. A "TL;DR" box readers love and that AI search engines quote directly.
@@ -222,6 +226,11 @@ export interface Article {
    * Minutes (calculated automatically).
    */
   readingTime?: number | null;
+  /**
+   * When the content last really changed. Shown as “Updated” and used in the sitemap.
+   */
+  contentUpdatedAt?: string | null;
+  contentHash?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -694,6 +703,11 @@ export interface App {
      */
     label?: string | null;
   };
+  /**
+   * When the content last really changed. Shown as “Updated” and used in the sitemap.
+   */
+  contentUpdatedAt?: string | null;
+  contentHash?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -735,6 +749,19 @@ export interface Walkthrough {
    */
   summary?: string | null;
   /**
+   * Two or three sentences that answer the topic on their own. Shown at the top of the page and quoted by AI assistants.
+   */
+  inShort?: string | null;
+  /**
+   * Three to five bullets shown after the intro.
+   */
+  keyPoints?:
+    | {
+        point: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * The paragraph above the transcript: what this explains and why it matters.
    */
   intro?: string | null;
@@ -745,6 +772,16 @@ export interface Walkthrough {
    * Cheat sheet slugs. Shown once those sheets exist.
    */
   relatedCheatSheets?: string[] | null;
+  /**
+   * Shown on the page and output as FAQ structured data. Write answers that stand on their own — AI search engines quote them.
+   */
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -824,6 +861,11 @@ export interface Walkthrough {
     | 'developer';
   notation?: ('archimate' | 'c4' | 'network' | 'sequence') | null;
   order?: number | null;
+  /**
+   * When the content last really changed. Shown as “Updated” and used in the sitemap.
+   */
+  contentUpdatedAt?: string | null;
+  contentHash?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1097,6 +1139,7 @@ export interface PayloadMigration {
 export interface ArticlesSelect<T extends boolean = true> {
   title?: T;
   excerpt?: T;
+  inShort?: T;
   heroImage?: T;
   keyTakeaways?:
     | T
@@ -1134,6 +1177,8 @@ export interface ArticlesSelect<T extends boolean = true> {
         label?: T;
       };
   readingTime?: T;
+  contentUpdatedAt?: T;
+  contentHash?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1200,6 +1245,8 @@ export interface AppsSelect<T extends boolean = true> {
         sponsor?: T;
         label?: T;
       };
+  contentUpdatedAt?: T;
+  contentHash?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1211,11 +1258,25 @@ export interface AppsSelect<T extends boolean = true> {
 export interface WalkthroughsSelect<T extends boolean = true> {
   title?: T;
   summary?: T;
+  inShort?: T;
+  keyPoints?:
+    | T
+    | {
+        point?: T;
+        id?: T;
+      };
   intro?: T;
   relatedApps?: T;
   relatedArticles?: T;
   relatedWalkthroughs?: T;
   relatedCheatSheets?: T;
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   meta?:
     | T
     | {
@@ -1229,6 +1290,8 @@ export interface WalkthroughsSelect<T extends boolean = true> {
   category?: T;
   notation?: T;
   order?: T;
+  contentUpdatedAt?: T;
+  contentHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -11,7 +11,7 @@ type P = { params: Promise<{ slug: string }>; searchParams: Promise<Record<strin
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const slug = (await params).slug
   const scene = getScene(slug)
-  return { title: scene ? `${scene.title} · Techies Help` : 'Techies Help', alternates: { canonical: absoluteUrl(`/walkthroughs/${slug}`) } }
+  return { title: scene ? `${scene.title} · Techies Help` : 'Techies Help', alternates: { canonical: absoluteUrl(`/walkthroughs/${slug}`) }, robots: { index: false, follow: true } }
 }
 
 export default async function EmbedWalkthrough({ params, searchParams }: P) {

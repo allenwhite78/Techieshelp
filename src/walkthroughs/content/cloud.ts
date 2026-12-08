@@ -1,0 +1,148 @@
+import type { WalkthroughContent } from './types'
+
+export const CLOUD: Record<string, WalkthroughContent> = {
+  'azure-hub-spoke-packet-path': {
+    topic: 'Azure hub-and-spoke routing',
+    description: 'See how a packet travels between Azure spoke networks through a hub firewall: VNet peering, user-defined routes, firewall rules and symmetric return traffic.',
+    inShort: 'In an Azure hub-and-spoke network, spokes are peered only to the hub, and peering doesn’t pass traffic on to other peerings. User-defined routes send spoke traffic to the firewall in the hub, which inspects it and forwards it to the other spoke, with matching routes so replies come back the same way.',
+    keyPoints: [
+      'VNet peering is not transitive: two spokes can’t talk through the hub by default.',
+      'Route tables on spoke subnets point other spokes and 0.0.0.0/0 at the firewall’s private IP.',
+      'Return traffic must also pass through the firewall, or the stateful firewall drops it.',
+      'The hub’s VPN gateway serves spokes through gateway transit.',
+    ],
+    faqs: [
+      { question: 'Why can’t two Azure spokes talk to each other?', answer: 'VNet peering is not transitive, so traffic can’t pass from one peering through the hub to another without a router or firewall and user-defined routes.' },
+      { question: 'What next hop type do I use to send traffic to Azure Firewall?', answer: 'Use a route with next hop type Virtual appliance and the firewall’s private IP address.' },
+      { question: 'How do I troubleshoot Azure routing?', answer: 'Check the effective routes on the VM’s network interface, make sure both directions route through the firewall, and confirm firewall and NSG rules allow the traffic.' },
+    ],
+    teaches: ['VNet peering', 'User-defined routes', 'Hub firewall inspection'],
+    level: 'Intermediate',
+  },
+  'private-endpoint-dns': {
+    topic: 'Private endpoint DNS',
+    description: 'See why Azure private endpoints depend on DNS: how a name resolves to a private IP inside Azure, and how to fix on-premises clients getting the public IP.',
+    inShort: 'An Azure private endpoint gives a PaaS service a private IP, but clients still connect by the normal name, so DNS must return that private IP. Inside Azure, a privatelink private DNS zone linked to the network does it; on-premises DNS needs a conditional forwarder to Azure DNS Private Resolver.',
+    keyPoints: [
+      'Public DNS answers the service name with a CNAME to the privatelink name.',
+      'A private DNS zone linked to the VNet returns the private endpoint’s IP.',
+      'On-premises DNS should forward the public zone name, such as blob.core.windows.net, to the resolver’s inbound endpoint.',
+      'TLS still uses the normal name, so no certificate changes are needed.',
+    ],
+    faqs: [
+      { question: 'Why do on-premises clients get the public IP for a private endpoint?', answer: 'On-premises DNS asks public DNS, which knows nothing about the private zone. Add a conditional forwarder to Azure DNS Private Resolver.' },
+      { question: 'Should I forward the privatelink zone or the public zone?', answer: 'Forward the public zone name, such as blob.core.windows.net, so names without a private endpoint still resolve normally.' },
+      { question: 'How do I check private endpoint DNS is working?', answer: 'Run nslookup on the service name: you should see a CNAME to the privatelink name and a private 10.x or similar address.' },
+    ],
+    teaches: ['Private endpoints and privatelink zones', 'Azure DNS Private Resolver', 'Hybrid DNS forwarding'],
+    level: 'Intermediate',
+  },
+  'autoscaling-under-load': {
+    topic: 'Autoscaling under load',
+    description: 'See how an autoscaling group adds servers when load rises and removes them when it falls, with metrics, rules, warm-up time, cooldown and safe scale-in.',
+    inShort: 'Autoscaling adds identical servers when a metric such as average CPU stays above a threshold, and removes them when it stays low. New servers only receive traffic once they pass health checks, and cooldowns stop the group adding and removing servers too often.',
+    keyPoints: [
+      'Rules average a metric over a time window so brief spikes don’t trigger scaling.',
+      'Minimum and maximum instance counts protect availability and cap cost.',
+      'New instances take minutes to be ready, so scale on early signals.',
+      'Scale in slowly and drain servers before removing them.',
+    ],
+    faqs: [
+      { question: 'What metric should I autoscale on?', answer: 'Scale on the metric that actually limits the service, such as requests per instance or queue length; CPU is a common default but not always the right one.' },
+      { question: 'What is an autoscaling cooldown?', answer: 'A cooldown is a waiting period after a scaling action during which further actions are paused, so metrics can settle and the group doesn’t flap.' },
+      { question: 'Why must autoscaled servers be stateless?', answer: 'Servers can be removed at any time, so session data and files must live in shared services, not on the server itself.' },
+    ],
+    teaches: ['Metric-based scaling rules', 'Warm-up and health checks', 'Cooldowns and scale-in'],
+    level: 'Beginner',
+  },
+  'kubernetes-service-request': {
+    topic: 'Kubernetes scheduling and Services',
+    description: 'See how Kubernetes places a new pod on a node and adds it to a Service, then how a request travels from the cluster edge to one ready pod, step by step.',
+    inShort: 'The Kubernetes scheduler places each new pod on a node with enough resources, and the kubelet on that node starts it. Once the pod passes its readiness probe it joins the Service’s endpoints, and node-level rules send requests for the Service’s stable IP to one of the ready pods.',
+    keyPoints: [
+      'A Service gives a changing set of pods a stable name and virtual IP.',
+      'Only pods that pass their readiness probe receive traffic.',
+      'kube-proxy (iptables or IPVS) or an eBPF data plane picks the pod for each connection.',
+      'Gateway API is the newer successor to Ingress for traffic entering the cluster.',
+    ],
+    faqs: [
+      { question: 'What is the difference between a readiness probe and a liveness probe?', answer: 'A failing readiness probe removes the pod from Service endpoints; a failing liveness probe makes the kubelet restart the container.' },
+      { question: 'What is a ClusterIP?', answer: 'A ClusterIP is the virtual IP address of a Service inside the cluster; no process listens on it, and node rules redirect its traffic to pods.' },
+      { question: 'How does the Kubernetes scheduler choose a node?', answer: 'It filters out nodes that can’t run the pod, for example because of insufficient CPU or memory, taints or affinity rules, then scores the rest and binds the pod to the best one.' },
+    ],
+    teaches: ['Pod scheduling', 'Services, endpoints and kube-proxy', 'Readiness and liveness probes'],
+    level: 'Intermediate',
+  },
+  'container-build-deploy': {
+    topic: 'Container build to deploy',
+    description: 'See how code becomes a running container: CI builds, tests, scans and signs an image, pushes it to a registry, and the cluster pulls that image by digest.',
+    inShort: 'A CI pipeline builds a container image from the Dockerfile, tests and scans it, signs it and pushes it to a registry, where it gets an immutable digest. The deployment then references that digest, so every environment runs exactly the bytes that were tested.',
+    keyPoints: [
+      'Tag images with the commit, not just latest, and deploy by digest.',
+      'Scan images for known vulnerabilities and record an SBOM before publishing.',
+      'Signing lets the cluster refuse images the pipeline didn’t build.',
+      'Build once and promote the same image through every environment.',
+    ],
+    faqs: [
+      { question: 'What is the difference between an image tag and a digest?', answer: 'A tag is a movable label that can be pointed at a different image later; a digest (sha256:…) identifies one exact image and never changes.' },
+      { question: 'Why shouldn’t I deploy the latest tag?', answer: 'latest can change at any time, so you can’t tell which version is running or roll back reliably; deploy a specific tag or, better, a digest.' },
+      { question: 'What is GitOps?', answer: 'GitOps is deploying by changing configuration in Git, with a tool in the cluster such as Argo CD or Flux applying it, so Git always shows what is running.' },
+    ],
+    teaches: ['Container image supply chain', 'Tags vs digests', 'GitOps deployment'],
+    level: 'Intermediate',
+  },
+  'blue-green-vs-canary': {
+    topic: 'Blue/green vs canary deployment',
+    description: 'See two ways to release without downtime: switch all traffic between two identical environments, or let a small share of users try the new version first.',
+    inShort: 'Blue/green deployment runs the new version in a second full environment and switches all traffic to it at once, keeping the old one for instant rollback. A canary release sends a small share of traffic to the new version, compares its metrics with the old one, and ramps up only if it stays healthy.',
+    keyPoints: [
+      'Blue/green switches instantly but exposes every user to a bad release at once.',
+      'Canary limits the blast radius but needs good metrics and traffic splitting.',
+      'Both need database changes that work with the old and new versions.',
+      'Automated metric analysis can decide when to ramp up or roll back.',
+    ],
+    faqs: [
+      { question: 'What is the difference between blue/green and canary deployment?', answer: 'Blue/green moves all traffic to the new version at once; canary moves a small percentage first and increases it gradually.' },
+      { question: 'How do you roll back a blue/green deployment?', answer: 'Switch traffic back to the previous environment, which is still running the old version.' },
+      { question: 'What percentage should a canary start at?', answer: 'Small enough that a failure affects few users, commonly 1–5%, then steps such as 25%, 50% and 100% while metrics stay healthy.' },
+    ],
+    teaches: ['Blue/green deployment', 'Canary releases', 'Rollback strategies'],
+    level: 'Beginner',
+  },
+  'backup-3-2-1-restore': {
+    topic: 'The 3-2-1 backup rule',
+    description: 'See how the 3-2-1 backup rule protects data, why one copy must be immutable, and what restoring after a ransomware attack actually involves, step by step.',
+    inShort: 'The 3-2-1 rule means keeping three copies of important data, on two different kinds of storage, with one copy offsite. Ransomware has added a fourth need: one copy that nobody, not even an administrator, can delete until its retention expires, plus regular restore tests.',
+    keyPoints: [
+      'Attackers often delete local backups before encrypting.',
+      'Immutable storage such as object lock refuses deletes until the retention date.',
+      'RPO is how much data you can lose; RTO is how long recovery can take.',
+      '3-2-1-1-0 adds one immutable copy and zero errors in restore tests.',
+    ],
+    faqs: [
+      { question: 'What is the 3-2-1 backup rule?', answer: 'Keep three copies of your data, on two different types of media, with one copy offsite.' },
+      { question: 'What is an immutable backup?', answer: 'An immutable backup can’t be changed or deleted until its retention period ends, even by an administrator, which protects it from ransomware.' },
+      { question: 'What is the difference between RPO and RTO?', answer: 'The recovery point objective (RPO) is how much data you can afford to lose; the recovery time objective (RTO) is how long you can afford to be down.' },
+    ],
+    teaches: ['3-2-1 and 3-2-1-1-0 backup rules', 'Immutable backups', 'RPO and RTO'],
+    level: 'Beginner',
+  },
+  'dr-failover-failback': {
+    topic: 'Disaster recovery failover and failback',
+    description: 'See how a service keeps running when a region fails: replication to a standby region, failing over traffic and data, and the careful process of failing back.',
+    inShort: 'Disaster recovery keeps a copy of a service ready in a second region. When the primary fails, the replica database is promoted, the standby is scaled up and traffic is redirected; failing back later needs data replicated in reverse first, so nothing written during the outage is lost.',
+    keyPoints: [
+      'Asynchronous replication keeps the replica slightly behind; that lag is the real RPO.',
+      'Failover is a deliberate decision, to avoid moving on a brief glitch.',
+      'DNS-based failover depends on short TTLs.',
+      'Failback needs reverse replication and a planned switch, and should be rehearsed.',
+    ],
+    faqs: [
+      { question: 'What is the difference between failover and failback?', answer: 'Failover moves a service to the standby site during an outage; failback returns it to the original site once that site is healthy again.' },
+      { question: 'Why can data be lost in a disaster recovery failover?', answer: 'With asynchronous replication, changes not yet copied to the replica when the primary failed are stranded, which is why RPO is never zero.' },
+      { question: 'How often should disaster recovery be tested?', answer: 'Regularly, at least once a year and after major changes, including the failback, because untested plans usually fail when needed.' },
+    ],
+    teaches: ['Warm-standby disaster recovery', 'Replica promotion and DNS failover', 'Safe failback'],
+    level: 'Intermediate',
+  },
+}

@@ -25,7 +25,7 @@ export async function getApps(opts: { featured?: boolean; limit?: number; includ
   if (!opts.includePlanned) and.push({ status: { not_equals: 'planned' } })
   if (opts.featured) and.push({ featured: { equals: true } })
   const where: Where = { and }
-  const res = await p.find({ collection: 'apps', where, sort: 'order', limit: opts.limit ?? 100, depth: 1 })
+  const res = await p.find({ collection: 'apps', where, sort: 'order', limit: opts.limit ?? 2000, depth: 1 })
   return res.docs
 }
 

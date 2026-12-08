@@ -7,7 +7,12 @@ import ShareBar from '@/components/ShareBar'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { getWalkthrough } from '@/lib/data'
 import { objs } from '@/lib/taxonomy'
-import { breadcrumbLd, orgId, pageMeta } from '@/lib/seo'
+import { faqLd, pageMeta, walkthroughLd } from '@/lib/seo'
+import { Faq, InShort, KeyPoints } from '@/components/Blocks'
+import { contentDate } from '@/lib/contentDate'
+import { formatDate } from '@/lib/site'
+import { defaultTitle, getContent } from '@/walkthroughs/content'
+import { stepDuration } from '@/walkthroughs/state'
 import { absoluteUrl, siteUrl } from '@/lib/site'
 import EmbedButton from '@/walkthroughs/EmbedButton'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
@@ -23,14 +28,19 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const w = await getWalkthrough((await params).slug)
   if (!w) return {}
   const scene = getScene(w.slug)
+  const c = getContent(w.slug)
   return pageMeta({
-    title: w.title,
+    title: c ? defaultTitle(c) : w.title,
     fullTitle: w.meta?.title,
-    description: w.meta?.description || w.summary || scene?.summary || `An animated walkthrough: ${w.title}.`,
+    description: w.meta?.description || c?.description || w.summary || scene?.summary || `An animated walkthrough: ${w.title}.`,
     path: `/walkthroughs/${w.slug}`,
     image: w.meta?.image,
     kicker: 'Walkthrough',
+    type: 'article',
+    publishedTime: w.createdAt,
+    modifiedTime: contentDate(w),
     noindex: w.status === 'planned' || !scene,
+    markdown: true,
   })
 }
 
@@ -39,7 +49,11 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
   if (!w) notFound()
   const scene = getScene(w.slug)
   const cat = CATEGORY_LABELS[w.category as WalkthroughCategory]
-  const crumbs = [{ name: 'Walkthroughs', href: '/walkthroughs' }, { name: w.title, href: `/walkthroughs/${w.slug}` }]
+  const crumbs = [
+    { name: 'Walkthroughs', href: '/walkthroughs' },
+    ...(cat ? [{ name: cat, href: `/walkthroughs?category=${w.category}` }] : []),
+    { name: w.title, href: `/walkthroughs/${w.slug}` },
+  ]
 
   if (w.status === 'planned' || !scene) {
     return (
@@ -63,25 +77,30 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
   const keys = legend(scene)
   const notation = { archimate: 'ArchiMate 3.2', c4: 'C4', network: 'Network', sequence: 'Sequence diagram' }[scene.notation]
 
+  const c = getContent(w.slug)
+  const modified = contentDate(w)
+  const inShort = w.inShort || c?.inShort
+  const keyPoints = w.keyPoints?.length ? w.keyPoints : c?.keyPoints
+  const faqs = w.faqs?.length ? w.faqs : c?.faqs
+  const transcript = scene.steps.map((s, i) => `${i + 1}. ${s.title}. ${s.caption}`).join('\n')
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': ['HowTo', 'LearningResource'],
-        '@id': `${url}#walkthrough`,
-        name: w.title,
-        description: w.summary || scene.summary,
-        url,
-        inLanguage: 'en-GB',
-        learningResourceType: 'Animated walkthrough',
-        educationalLevel: 'Intermediate',
-        isAccessibleForFree: true,
-        publisher: { '@id': orgId },
-        dateModified: w.updatedAt,
-        step: scene.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.caption, url: `${url}?step=${i + 1}` })),
-      },
-      breadcrumbLd(crumbs.map((c) => ({ name: c.name, path: c.href }))),
-    ],
+      walkthroughLd({
+        slug: w.slug,
+        title: w.title,
+        description: w.meta?.description || c?.description || w.summary || scene.summary,
+        datePublished: w.createdAt,
+        dateModified: modified,
+        transcript,
+        teaches: c?.teaches ?? [w.title],
+        level: c?.level ?? 'Intermediate',
+        timeRequiredMs: scene.steps.reduce((t, s) => t + stepDuration(s), 0),
+        topic: c?.topic ?? w.title,
+        category: cat,
+      }),
+      faqLd(faqs, url),
+    ].filter(Boolean),
   }
 
   return (
@@ -92,7 +111,10 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
         <span className="eyebrow">{cat} · {notation} walkthrough{w.status === 'beta' ? ' · Beta' : ''}</span>
         <h1>{w.title}</h1>
         <p className="lede">{w.summary || scene.summary}</p>
+        <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
       </header>
+
+      <InShort text={inShort} />
 
       <WalkthroughPlayer scene={scene} query={query} />
 
@@ -106,15 +128,23 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
       <div className="with-aside" style={{ marginTop: 32 }}>
         <div>
           {w.intro && <div className="prose"><p>{w.intro}</p></div>}
+          <KeyPoints items={keyPoints} />
           <section className="wt-transcript prose" aria-labelledby="transcript">
             <h2 id="transcript">Step by step</h2>
             <ol>
               {scene.steps.map((s, i) => (
-                <li key={s.id}><strong><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{s.title}</Link></strong>{s.caption}</li>
+                <li key={s.id} id={`step-${i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{s.title}</Link></strong>{s.caption}</li>
               ))}
             </ol>
             {scene.transcript && <p>{scene.transcript}</p>}
           </section>
+
+          {!!faqs?.length && (
+            <section aria-labelledby="faqs">
+              <h2 className="sub" id="faqs">Questions people ask</h2>
+              <Faq items={faqs} />
+            </section>
+          )}
 
           {tools.length > 0 && (
             <section aria-labelledby="try">

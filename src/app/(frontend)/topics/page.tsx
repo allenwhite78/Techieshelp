@@ -4,8 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import { TagCloud, TopicGrid } from '@/components/Taxonomy'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
-import { pageMeta } from '@/lib/seo'
-import { absoluteUrl } from '@/lib/site'
+import { collectionLd, pageMeta } from '@/lib/seo'
 
 export const metadata: Metadata = pageMeta({
   title: 'Topics: cloud, Microsoft, virtualisation, data & more',
@@ -21,9 +20,7 @@ export default async function TopicsPage() {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'CollectionPage',
-          name: 'Topics',
-          hasPart: topics.map((t) => ({ '@type': 'CollectionPage', name: t.name, url: absoluteUrl(`/topics/${t.slug}`) })),
+          ...collectionLd({ path: '/topics', name: 'Topics', items: topics.map((t) => ({ name: t.name, path: `/topics/${t.slug}` })) }),
         }}
       />
       <header className="page-head">

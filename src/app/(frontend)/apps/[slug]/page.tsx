@@ -6,7 +6,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import { AppCard, ArticleCard, StatusChip } from '@/components/Cards'
-import { Faq, SponsorDisclosure } from '@/components/Blocks'
+import { Faq, InShort, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips, TopicChips } from '@/components/Taxonomy'
 import TrustBadge from '@/components/TrustBadge'
 import ShareBar from '@/components/ShareBar'
@@ -17,6 +17,8 @@ import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import { getAppsWhere, getArticlesWhere, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
 import { appLd, faqLd, howToLd, pageMeta } from '@/lib/seo'
 import { formatDate } from '@/lib/site'
+import { contentDate } from '@/lib/contentDate'
+import { slugify } from '@/lib/slug'
 import type { App, Category, Tag } from '@/payload-types'
 
 type P = { params: Promise<{ slug: string }>; searchParams?: Promise<Record<string, string | string[] | undefined>> }
@@ -33,6 +35,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     kicker: 'Free tool',
     // Only finished tools are indexed; roadmap / in-development pages would be thin content
     noindex: app.status !== 'live' && app.status !== 'beta',
+    markdown: true,
   })
 }
 
@@ -62,8 +65,8 @@ export default async function AppPage({ params, searchParams }: P) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { ...appLd(app), keywords: tags.map((t) => t.name).join(', ') || undefined, about: cats.map((c) => ({ '@type': 'Thing', name: c.name })) },
-      faqLd(app.faqs),
+      { ...appLd(app), keywords: tags.map((t) => t.name).join(', ') || undefined, about: cats.map((c) => ({ '@type': 'Thing', name: c.name, url: absoluteUrl(`/topics/${c.slug}`) })) },
+      faqLd(app.faqs, absoluteUrl(`/apps/${app.slug}`)),
       howToLd(app),
     ].filter(Boolean),
   }
@@ -89,7 +92,7 @@ export default async function AppPage({ params, searchParams }: P) {
             <h1>{app.name}</h1>
           </div>
         </div>
-        <p className="app-summary">{app.summary}</p>
+        <p className="app-summary">{isSoon ? app.summary : app.tagline}</p>
         {!isSoon && <div style={{ marginBottom: 14 }}><TrustBadge processing={app.processing} /></div>}
         <div style={{ display: 'grid', gap: 8 }}>
           <TopicChips items={cats} />
@@ -135,31 +138,32 @@ export default async function AppPage({ params, searchParams }: P) {
       <div className="with-aside">
         <div>
           <AdSlot slot="app-below" appId={app.id} categoryIds={catIds} />
+          {!isSoon && <InShort text={app.summary} />}
           {!!app.features?.length && (
             <>
-              <h2 className="sub">What it does</h2>
+              <h2 className="sub" id="what-it-does">What it does</h2>
               <ul className="features">
-                {app.features.map((f) => <li key={f.id}><b>{f.title}</b><span>{f.description}</span></li>)}
+                {app.features.map((f) => <li key={f.id} id={`feature-${slugify(f.title)}`}><b>{f.title}</b><span>{f.description}</span></li>)}
               </ul>
             </>
           )}
           {!!app.howTo?.length && (
             <>
-              <h2 className="sub">How to use it</h2>
+              <h2 className="sub" id="how-to-use">How to use it</h2>
               <ol className="steps">
-                {app.howTo.map((s) => <li key={s.id}><div><b>{s.step}</b>{s.detail && <p>{s.detail}</p>}</div></li>)}
+                {app.howTo.map((s, i) => <li key={s.id} id={`step-${i + 1}`}><div><b>{s.step}</b>{s.detail && <p>{s.detail}</p>}</div></li>)}
               </ol>
             </>
           )}
           {app.body && (
             <>
-              <h2 className="sub">The guide</h2>
+              <h2 className="sub" id="the-guide">The guide</h2>
               <div className="prose"><RichText data={app.body} ctx={{ appId: app.id, categoryIds: catIds, selfHref: `/apps/${app.slug}` }} /></div>
             </>
           )}
           {!!app.faqs?.length && (
             <>
-              <h2 className="sub">Questions people ask</h2>
+              <h2 className="sub" id="faqs">Questions people ask</h2>
               <Faq items={app.faqs} />
             </>
           )}
@@ -170,7 +174,7 @@ export default async function AppPage({ params, searchParams }: P) {
             </div>
           )}
           <p className="muted" style={{ marginTop: 32, fontSize: 14 }}>
-            Last updated {formatDate(app.updatedAt)}
+            Last updated <time dateTime={contentDate(app)}>{formatDate(contentDate(app))}</time>
             {primary && <> · More in <Link className="accent" href={`/topics/${primary.slug}`}>{primary.name}</Link></>}
           </p>
         </div>

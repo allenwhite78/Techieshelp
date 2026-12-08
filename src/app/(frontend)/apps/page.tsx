@@ -7,8 +7,7 @@ import JsonLd from '@/components/JsonLd'
 import { TagCloud } from '@/components/Taxonomy'
 import { getApps } from '@/lib/data'
 import { getTagsWithCounts, getTopicsWithCounts, ids } from '@/lib/taxonomy'
-import { pageMeta } from '@/lib/seo'
-import { absoluteUrl } from '@/lib/site'
+import { collectionLd, pageMeta } from '@/lib/seo'
 
 type SP = Promise<{ status?: string; category?: string }>
 
@@ -51,9 +50,7 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'ItemList',
-          name: 'Techies Help tools',
-          itemListElement: all.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(`/apps/${a.slug}`), name: a.name })),
+          ...collectionLd({ path: '/apps', name: 'Techies Help tools', items: all.map((a) => ({ name: a.name, path: `/apps/${a.slug}` })) }),
         }}
       />
       <header className="page-head">
