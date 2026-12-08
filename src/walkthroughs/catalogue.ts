@@ -425,12 +425,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('data-mesh-vs-fabric', 'Data mesh vs data fabric', 'data-integration', 'archimate', 'beta'),
     intro: 'Data mesh and data fabric are often confused. This walkthrough solves the same problem, data spread across a CRM, an ERP and web analytics, both ways side by side, then shows why they answer different questions and how organisations combine them.',
   },
-  W('lakehouse-table-formats', 'Lakehouse table formats: snapshots and time travel', 'data-integration', 'archimate'),
-  W('dbt-model-dag', 'A dbt model DAG run', 'data-integration', 'archimate'),
-  W('data-lineage', 'Data lineage from source to dashboard', 'data-integration', 'archimate'),
-  W('master-data-golden-record', 'Master data management: the golden record', 'data-integration', 'archimate'),
-  W('data-quality-checks', 'Data quality checks in a pipeline', 'data-integration', 'archimate'),
-  W('ipaas-integration-flow', 'An iPaaS integration flow', 'data-integration', 'archimate'),
+  {
+    ...W('lakehouse-table-formats', 'Lakehouse table formats: snapshots and time travel', 'data-integration', 'archimate', 'beta'),
+    intro: 'A data lake is just files until a table format adds a log of snapshots. This walkthrough follows an orders table in object storage through commits, an update, concurrent readers and writers, time travel and cleanup, the ideas shared by Delta Lake, Apache Iceberg and Apache Hudi.',
+  },
+  {
+    ...W('dbt-model-dag', 'A dbt model DAG run', 'data-integration', 'archimate', 'beta'),
+    intro: 'This walkthrough runs a small dbt project: raw sources, staging, intermediate and mart models linked by ref() into a DAG, built in dependency order with different materialisations, a failing test that stops bad data spreading, and a selective rebuild after the fix.',
+  },
+  {
+    ...W('data-lineage', 'Data lineage from source to dashboard', 'data-integration', 'archimate', 'beta'),
+    intro: 'When a dashboard number looks wrong, lineage is how you find out why. This walkthrough traces net revenue from a dashboard back to the CRM, showing automated capture, column-level lineage, impact analysis before a change and root-cause analysis after a fault.',
+  },
+  {
+    ...W('master-data-golden-record', 'Master data management: the golden record', 'data-integration', 'archimate', 'beta'),
+    intro: 'The same customer often exists three different ways in three systems. This walkthrough shows master data management turning them into one golden record: matching, survivorship rules, a cross-reference, a data steward for uncertain matches, and sharing the result.',
+  },
+  {
+    ...W('data-quality-checks', 'Data quality checks in a pipeline', 'data-integration', 'archimate', 'beta'),
+    intro: 'Bad data travels until something stops it. This walkthrough places checks along an orders pipeline, from a data contract and arrival checks through row rules with quarantine and reconciliation to volume anomaly alerts, and shows what each one catches.',
+  },
+  {
+    ...W('ipaas-integration-flow', 'An iPaaS integration flow', 'data-integration', 'archimate', 'beta'),
+    intro: 'This walkthrough follows one web order through an integration platform as a service: a webhook trigger, field mapping, a CRM lookup through a connector, routing, creating the ERP order, and what happens when the ERP is down: retries, an error handler and replay.',
+  },
   W('gdpr-subject-access-request', 'A GDPR subject access request', 'data-integration', 'archimate'),
   W('database-replication-failover', 'Database replication and failover', 'data-integration', 'archimate'),
   W('btree-index-vs-scan', 'B-tree index lookup vs a full table scan', 'data-integration', 'archimate'),
