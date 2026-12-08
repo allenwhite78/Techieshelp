@@ -35,9 +35,9 @@ async function main() {
   const listed = new Set([...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace(/\/$/, '') || '/'))
   const indexes = ['/', '/apps', '/articles', '/walkthroughs', '/topics', '/tags', '/roadmap', '/vision', '/about', '/advertise']
   const discovered = new Set<string>()
-  for (const p of ['/apps', '/tags', '/walkthroughs', '/roadmap']) {
+  for (const p of ['/apps', '/tags', '/walkthroughs', '/roadmap', '/templates']) {
     const r = await get(p)
-    for (const m of r.text.matchAll(/href="(\/(?:apps|tags|walkthroughs|topics|articles|cheat-sheets)\/[a-z0-9-]+)"/g)) discovered.add(m[1])
+    for (const m of r.text.matchAll(/href="(\/(?:apps|tags|walkthroughs|topics|articles|cheat-sheets|templates)\/[a-z0-9-]+)"/g)) discovered.add(m[1])
   }
   const paths = [...new Set([...listed, ...indexes, ...discovered, '/search', '/embed/walkthroughs/kerberos-authentication'])].sort()
 
@@ -93,7 +93,7 @@ const esc = (s: string) => s.replace(/\|/g, '\\|')
 
 function report(pages: PageReport[]): string {
   const live = pages.filter((p) => p.indexable && p.status === 200)
-  const types: PageType[] = ['home', 'tool', 'article', 'walkthrough', 'index', 'topic', 'tag', 'static']
+  const types: PageType[] = ['home', 'tool', 'article', 'walkthrough', 'patch-month', 'cheat-sheet', 'template', 'index', 'topic', 'tag', 'static']
   const L: string[] = []
   const hardAll = pages.flatMap((p) => p.findings.filter((f) => f.level === 'hard').map((f) => ({ p, f })))
   const softAll = pages.flatMap((p) => p.findings.filter((f) => f.level === 'soft').map((f) => ({ p, f })))

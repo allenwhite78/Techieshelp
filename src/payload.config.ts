@@ -14,6 +14,7 @@ import { Articles } from './collections/Articles'
 import { Walkthroughs } from './collections/Walkthroughs'
 import { PatchReleases } from './collections/PatchReleases'
 import { CheatSheets } from './collections/CheatSheets'
+import { Templates } from './collections/Templates'
 import { Authors } from './collections/Authors'
 import { Categories } from './collections/Categories'
 import { LegacyHits } from './collections/LegacyHits'
@@ -39,7 +40,7 @@ export default buildConfig({
     theme: 'dark',
     avatar: 'default',
   },
-  collections: [Articles, Apps, Walkthroughs, CheatSheets, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, Users],
+  collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, Users],
   globals: [SiteSettings, Integrations],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',

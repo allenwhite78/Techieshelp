@@ -1,0 +1,33 @@
+import { FORMAT_LABELS, LICENCE, type CatalogueEntry, type TemplateManifest, type TemplatePage } from './types'
+
+/** Markdown twin of a template page (standard §5.5): the same content as the HTML page, no scripts or navigation. */
+export function templateMarkdown(entry: CatalogueEntry, page: TemplatePage, m: TemplateManifest, url: string, updated: string, origin: string): string {
+  const lines = [
+    `# ${entry.title} template (${FORMAT_LABELS[entry.format]})`,
+    '',
+    `> In short: ${page.inShort}`,
+    '',
+    '## What it is and when to use it',
+    '',
+    ...page.about.flatMap((p) => [p, '']),
+    `## What's inside`,
+    '',
+    ...m.contents.map((c, i) => `${i + 1}. ${c}`),
+    '',
+    '## Downloads',
+    '',
+    ...m.files.map((f) => `- [${f.label}](${origin}/templates/${entry.slug}/${f.file})`),
+    ...(m.pdf ? [`- [PDF preview](${origin}/templates/${entry.slug}/${m.pdf})`] : []),
+    '',
+    `Version ${m.version}. Licence: [${LICENCE.name}](${LICENCE.url}).`,
+    '',
+    '## Questions people ask',
+    '',
+    ...page.faqs.flatMap((f) => [`### ${f.question}`, '', f.answer, '']),
+    `Updated: ${updated.slice(0, 10)}`,
+    '',
+    `Canonical: ${url}`,
+    '',
+  ]
+  return lines.join('\n')
+}

@@ -1,5 +1,6 @@
 import { getApps, getArticles, getCheatSheets, getIntegrations, getPatchReleaseList, getSettings, getWalkthroughs } from '@/lib/data'
 import { getSheet } from '@/cheatsheets'
+import { getPublicTemplates } from '@/templates/public'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 
@@ -8,6 +9,7 @@ export const dynamic = 'force-dynamic'
 /** llms.txt — a plain-markdown map of the site for AI assistants and agents (https://llmstxt.org). */
 export async function GET() {
   const [s, i, apps, articles, topics, walks, patches, sheetDocs] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
+  const templates = await getPublicTemplates()
   const lines = [
     `# ${s.siteName}`,
     '',
@@ -25,6 +27,7 @@ export async function GET() {
     ...(sheetDocs.length
       ? ['## Cheat sheets', ...sheetDocs.map((c) => getSheet(c.slug)).filter((x) => x !== null).map((x) => `- [${x.title}](${absoluteUrl(`/cheat-sheets/${x.slug}.md`)}): ${x.summary}`), '']
       : []),
+    ...(templates.length ? ['## Templates', ...templates.map(({ entry, inShort }) => `- [${entry.title} template](${absoluteUrl(`/templates/${entry.slug}.md`)}): ${inShort.split('. ')[0]}.`), ''] : []),
     ...(patches.length
       ? [
           '## Patch Tuesday',

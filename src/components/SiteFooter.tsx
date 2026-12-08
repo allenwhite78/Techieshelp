@@ -39,6 +39,7 @@ export default function SiteFooter({ settings, showCookieButton, topics, tools }
               <li><Link href="/walkthroughs">Walkthroughs</Link></li>
               <li><Link href="/patch-tuesday">Patch Tuesday</Link></li>
               <li><Link href="/cheat-sheets">Cheat sheets</Link></li>
+              <li><Link href="/templates">Templates</Link></li>
               <li><Link href="/roadmap">Roadmap</Link></li>
               <li><Link href="/vision">The vision</Link></li>
               <li><Link href="/about">About</Link></li>

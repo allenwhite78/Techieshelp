@@ -11,7 +11,7 @@ import { type Cve, type FamilyId, type PatchRelease, type Update } from './types
 export const SEVERITY_ORDER = ['Critical', 'Important', 'Moderate', 'Low'] as const
 
 export { FILTER_DEFAULTS, FLAG_OPTIONS, SORT_OPTIONS, type CveFilter } from './filters'
-import { FILTER_DEFAULTS, type CveFilter } from './filters'
+import type { CveFilter } from './filters'
 
 export function cveTier(c: Cve): 0 | 1 | 2 | 3 {
   return c.customerAction === 'not-required' ? 0 : tierOf(c).tier

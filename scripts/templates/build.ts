@@ -4,7 +4,7 @@
  * Builds every template in templates/content/*.yaml into public/templates/<slug>/ (gitignored):
  *   Word:        <slug>-a4.docx, <slug>-a4.dotx, <slug>-letter.docx, <slug>-letter.dotx
  *   PowerPoint:  <slug>.pptx, <slug>.potx
- * plus <slug>.pdf (rendered by LibreOffice from the A4/16:9 file) and preview-1..6.png.
+ * plus <slug>.pdf (rendered by LibreOffice from the A4/16:9 file), preview-1..6.png and manifest.json for the site.
  * Runs in GitHub Actions; needs LibreOffice and poppler-utils for previews. SOFFICE overrides the binary.
  */
 import { execFileSync } from 'node:child_process'
@@ -13,6 +13,7 @@ import path from 'node:path'
 import { parse } from 'yaml'
 import { buildWord, type WordTemplate } from '../../templates/build/word'
 import { buildPowerPoint, type DeckTemplate } from '../../templates/build/powerpoint'
+import type { TemplateManifest } from '../../src/templates/types'
 
 const ROOT = process.cwd()
 const CONTENT = path.join(ROOT, 'templates/content')
@@ -48,16 +49,40 @@ async function main() {
     rmSync(dir, { recursive: true, force: true })
     mkdirSync(dir, { recursive: true })
     let source: string
+    const files: TemplateManifest['files'] = []
+    const write = (file: string, buf: Buffer, entry: Omit<TemplateManifest['files'][number], 'file' | 'bytes'>) => {
+      writeFileSync(path.join(dir, file), buf)
+      files.push({ file, bytes: buf.length, ...entry })
+    }
+    let contents: string[]
     if (t.format === 'word') {
-      for (const size of ['a4', 'letter'] as const) {
-        for (const kind of ['docx', 'dotx'] as const) writeFileSync(path.join(dir, `${t.slug}-${size}.${kind}`), await buildWord(t, size, kind))
+      for (const kind of ['docx', 'dotx'] as const) {
+        for (const size of ['a4', 'letter'] as const) {
+          write(`${t.slug}-${size}.${kind}`, await buildWord(t, size, kind), { kind, size, label: `${kind === 'docx' ? 'Word document' : 'Word template'} (${size === 'a4' ? 'A4' : 'US Letter'})` })
+        }
       }
       source = path.join(dir, `${t.slug}-a4.docx`)
+      contents = t.sections.map((s) => s.title)
     } else {
-      for (const kind of ['pptx', 'potx'] as const) writeFileSync(path.join(dir, `${t.slug}.${kind}`), await buildPowerPoint(t, kind))
+      write(`${t.slug}.pptx`, await buildPowerPoint(t, 'pptx'), { kind: 'pptx', size: 'wide', label: 'PowerPoint deck (16:9)' })
+      write(`${t.slug}.potx`, await buildPowerPoint(t, 'potx'), { kind: 'potx', size: 'wide', label: 'PowerPoint template (16:9)' })
       source = path.join(dir, `${t.slug}.pptx`)
+      // Name slides by what they are, not by their [prompts].
+      contents = t.slides.map((s) => (s.layout === 'title' ? 'Title slide' : s.layout === 'number' ? 'Headline number' : 'title' in s ? s.title : 'label' in s ? s.label : ''))
     }
     if (!noPreview) preview(dir, source, t.slug)
+    const manifest: TemplateManifest = {
+      slug: t.slug,
+      name: t.name,
+      format: t.format,
+      version: t.version,
+      contents: contents.filter(Boolean),
+      files,
+      pdf: existsSync(path.join(dir, `${t.slug}.pdf`)) ? `${t.slug}.pdf` : null,
+      previews: readdirSync(dir).filter((f) => /^preview-\d+\.png$/.test(f)).sort((a, b) => parseInt(a.slice(8)) - parseInt(b.slice(8))),
+      builtAt: new Date().toISOString(),
+    }
+    writeFileSync(path.join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2))
     console.log(`built ${t.slug} (${t.format})`)
     built++
   }

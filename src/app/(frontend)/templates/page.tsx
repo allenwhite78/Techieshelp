@@ -1,0 +1,76 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import JsonLd from '@/components/JsonLd'
+import { getTemplates, isPublicTemplate } from '@/lib/data'
+import { collectionLd, pageMeta } from '@/lib/seo'
+import { CATEGORY_LABELS, FORMAT_LABELS, TEMPLATES, getTemplatePage, type TemplateCategory } from '@/templates'
+import { getManifest } from '@/templates/files'
+import TemplateFilter from '@/templates/TemplateFilter'
+import '@/templates/template.css'
+
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = pageMeta({
+  title: 'Free IT templates for Word and PowerPoint',
+  description: 'Free, clean Word and PowerPoint templates for IT teams: solution architecture, review board packs, post-incident reviews and more. Re-brand in one click.',
+  path: '/templates',
+  kicker: 'Templates',
+})
+
+export default async function TemplatesIndex() {
+  const docs = await getTemplates({ includeUnpublished: true })
+  const byslug = new Map(docs.map((d) => [d.slug, d]))
+  const ready = (slug: string) => {
+    const d = byslug.get(slug)
+    return Boolean(d && isPublicTemplate(d) && getTemplatePage(slug) && getManifest(slug))
+  }
+  const live = TEMPLATES.filter((t) => ready(t.slug))
+  const cats = (Object.keys(CATEGORY_LABELS) as TemplateCategory[]).filter((c) => TEMPLATES.some((t) => t.category === c))
+  return (
+    <div className="wrap">
+      <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/templates', name: 'Techies Help templates', items: live.map((t) => ({ name: `${t.title} template`, path: `/templates/${t.slug}` })) }) }} />
+      <header className="page-head">
+        <Breadcrumbs items={[{ name: 'Templates', href: '/templates' }]} />
+        <span className="eyebrow">Templates</span>
+        <h1>Documents and decks that look finished before you start.</h1>
+        <p className="lede">
+          Free Word and PowerPoint templates for the documents IT teams write again and again. One clean house style, built on real styles, layouts and placeholders, with guidance in every section. Use them at work under CC BY 4.0, and switch them to your company colours in one click with Design → Colors.
+        </p>
+      </header>
+      <TemplateFilter formats={Object.entries(FORMAT_LABELS)} categories={cats.map((c) => [c, CATEGORY_LABELS[c]])} />
+      {cats.map((c) => (
+        <section key={c} id={c} className="tpl-group" data-tpl-group aria-labelledby={`h-${c}`}>
+          <h2 className="sub" id={`h-${c}`}>{CATEGORY_LABELS[c]}</h2>
+          <div className="tpl-cards">
+            {TEMPLATES.filter((t) => t.category === c).sort((a, b) => Number(ready(b.slug)) - Number(ready(a.slug))).map((t) => {
+              const attrs = { 'data-tpl': '', 'data-format': t.format, 'data-category': t.category }
+              if (!ready(t.slug))
+                return (
+                  <div key={t.slug} className="tpl-card soon" {...attrs}>
+                    <span className="chip soon">Coming soon</span>
+                    <h3>{t.title}</h3>
+                    <p>{FORMAT_LABELS[t.format]}</p>
+                  </div>
+                )
+              const m = getManifest(t.slug)!
+              // Decks open on a "How to use" slide: show the title slide instead.
+              const thumb = t.format === 'powerpoint' ? (m.previews[1] ?? m.previews[0]) : m.previews[0]
+              return (
+                <Link key={t.slug} href={`/templates/${t.slug}`} className="tpl-card" {...attrs}>
+                  {thumb && (
+                    // eslint-disable-next-line @next/next/no-img-element -- pre-rendered preview
+                    <img className={t.format} src={`/templates/${t.slug}/${thumb}`} alt="" loading="lazy" />
+                  )}
+                  <span className="chip">{FORMAT_LABELS[t.format]}</span>
+                  <h3>{t.title}</h3>
+                  <p>{byslug.get(t.slug)?.summary || t.summary}</p>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}

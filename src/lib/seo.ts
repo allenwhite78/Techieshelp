@@ -346,3 +346,41 @@ export function cheatSheetLd(c: { slug: string; title: string; description: stri
       : {}),
   }
 }
+
+/** Template: CreativeWork with the licence and one MediaObject per downloadable file (standard §2). */
+export function templateLd(t: {
+  slug: string
+  title: string
+  description: string
+  datePublished: string
+  dateModified: string
+  category: string
+  version: string
+  licenceUrl: string
+  files: { name: string; path: string; mime: string; bytes: number }[]
+  images: string[]
+}) {
+  const url = absoluteUrl(`/templates/${t.slug}`)
+  return {
+    '@type': 'CreativeWork',
+    '@id': `${url}#template`,
+    name: t.title,
+    headline: t.title,
+    description: t.description,
+    url,
+    mainEntityOfPage: url,
+    genre: t.category,
+    version: t.version,
+    license: t.licenceUrl,
+    isAccessibleForFree: true,
+    inLanguage: 'en-GB',
+    datePublished: t.datePublished,
+    dateModified: t.dateModified,
+    creator: { '@id': orgId },
+    publisher: { '@id': orgId },
+    isPartOf: { '@id': siteId },
+    encodingFormat: [...new Set(t.files.map((f) => f.mime))],
+    image: t.images.length ? t.images.map((p) => absoluteUrl(p)) : ogImage(t.title, 'Template'),
+    associatedMedia: t.files.map((f) => ({ '@type': 'MediaObject', name: f.name, contentUrl: absoluteUrl(f.path), encodingFormat: f.mime, contentSize: `${f.bytes} B` })),
+  }
+}

@@ -52,11 +52,17 @@ jobs:
           npm run import:articles
           npm run sync:walkthroughs
           npm run sync:cheatsheets
+          CI_MARK_TEMPLATES_QA=1 npm run sync:templates
           npm run seed:patch-fixture
       - name: Render cheat sheet PDFs (same step as the image build)
         run: |
           npx playwright install --with-deps chromium
           npm run cheatsheets:pdf
+      - name: Build templates (same step as the image build)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer libreoffice-impress poppler-utils > /dev/null
+          npm run templates:build
       - name: Build
         run: npm run build
       - name: Start

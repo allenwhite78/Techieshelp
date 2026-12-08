@@ -1,7 +1,8 @@
 /** Regenerates ROADMAP.md from src/seed/roadmap.ts:  npm run roadmap */
 import { writeFileSync } from 'fs'
-import { CATEGORIES, CHEATSHEETS, CONTENT_TYPES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
+import { CATEGORIES, CHEATSHEETS, CONTENT_TYPES, TEMPLATES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
 import { AREA_LABELS } from '../src/cheatsheets/types'
+import { CATEGORY_LABELS as TEMPLATE_CATEGORIES, FORMAT_LABELS } from '../src/templates/types'
 import { CATEGORY_LABELS } from '../src/walkthroughs/types'
 
 const STATUS: Record<string, string> = { live: '✅ Live', beta: '🧪 Beta', 'coming-soon': '🛠 In development', planned: '📋 Planned' }
@@ -42,6 +43,9 @@ WALKTHROUGHS.forEach((w, i) => lines.push(`| ${i + 1} | **${w.title}** <br>\`/wa
 lines.push('')
 lines.push('### Cheat sheets', '', `${CHEATSHEETS.filter((c) => c.status === 'live').length} of ${CHEATSHEETS.length} built. Content lives in \`src/cheatsheets/sheets\`; run \`npm run sync:cheatsheets\` after a release.`, '', '| # | Cheat sheet | Area | Status |', '|---|---|---|---|')
 CHEATSHEETS.forEach((c, i) => lines.push(`| ${i + 1} | **${c.title}** <br>\`/cheat-sheets/${c.slug}\` | ${AREA_LABELS[c.area]} | ${CSTATUS[c.status]} |`))
+lines.push('')
+lines.push('### Templates', '', `${TEMPLATES.filter((t) => t.status === 'live').length} of ${TEMPLATES.length} built. Content lives in \`templates/content\`; build with \`npm run templates:build\`, run \`npm run sync:templates\` after a release, then tick "QA checked" in the admin after testing in real Office.`, '', '| # | Template | Format | Category | Status |', '|---|---|---|---|---|')
+TEMPLATES.forEach((t, i) => lines.push(`| ${i + 1} | **${t.title}** <br>\`/templates/${t.slug}\` | ${FORMAT_LABELS[t.format]} | ${TEMPLATE_CATEGORIES[t.category]} | ${CSTATUS[t.status]} |`))
 lines.push('')
 lines.push('### Site-wide work', '', '| Item | Status | What it is |', '|---|---|---|')
 for (const w of SITE_WORK) lines.push(`| **${w.name}** | ${CSTATUS[w.status]} | ${w.summary} |`)
