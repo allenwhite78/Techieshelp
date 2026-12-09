@@ -360,11 +360,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('aws-serverless-request', 'AWS serverless request: API Gateway, Lambda, DynamoDB', 'cloud-infrastructure', 'aws', 'beta'),
     intro: 'A serverless API still has a lot going on behind one call. This walkthrough follows a request through API Gateway and Lambda to DynamoDB, through a cold start and a warm one, with the function’s IAM role and what happens when traffic bursts.',
   },
-  W('aws-cloudfront-s3-oac', 'CloudFront and S3 with Origin Access Control', 'cloud-infrastructure', 'aws'),
-  W('aws-route53-routing-policies', 'Route 53 routing policies', 'cloud-infrastructure', 'aws'),
-  W('aws-rds-multi-az-failover', 'RDS Multi-AZ failover and Aurora Global Database', 'cloud-infrastructure', 'aws'),
-  W('aws-eventbridge-step-functions', 'EventBridge fan-out and Step Functions', 'cloud-infrastructure', 'aws'),
-  W('aws-cross-account-sts', 'Cross-account access with STS role assumption', 'cloud-infrastructure', 'aws'),
+  {
+    ...W('aws-cloudfront-s3-oac', 'CloudFront and S3 with Origin Access Control', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'The safe way to host a site in S3 is to keep the bucket private and let only CloudFront in. This walkthrough follows a request from a visitor to the edge and on to the bucket with Origin Access Control, then shows a cache hit, a blocked direct request and AWS WAF.',
+  },
+  {
+    ...W('aws-route53-routing-policies', 'Route 53 routing policies', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Route 53 can do much more than map a name to one address. This walkthrough adds health checks, fails over to a backup page, routes visitors to the fastest Region and sends 10% of them to a new version, explaining why TTLs matter each time.',
+  },
+  {
+    ...W('aws-rds-multi-az-failover', 'RDS Multi-AZ failover and Aurora Global Database', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Database resilience on AWS starts with Multi-AZ. This walkthrough writes to a primary and its standby, loses an Availability Zone, fails over and reconnects, then moves to Aurora’s shared storage and an Aurora Global Database in a second Region.',
+  },
+  {
+    ...W('aws-eventbridge-step-functions', 'EventBridge fan-out and Step Functions', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Events and workflows solve different problems. This walkthrough fans an OrderPlaced event out to three consumers with EventBridge, then runs fulfilment as a Step Functions state machine that retries a timeout and compensates when a card is declined.',
+  },
+  {
+    ...W('aws-cross-account-sts', 'Cross-account access with STS role assumption', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Role assumption is how AWS accounts work together without shared users or long-lived keys. This walkthrough lets a CI pipeline deploy into a prod account: the trust policy, both sides’ permissions, STS credentials, the session’s limits, logging and external IDs.',
+  },
   W('azure-management-hierarchy', 'Azure management groups, subscriptions and resource groups', 'cloud-infrastructure', 'azure'),
   {
     ...W('azure-rbac-evaluation', 'Azure RBAC evaluation, including deny assignments', 'cloud-infrastructure', 'decision', 'beta'),
