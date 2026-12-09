@@ -493,11 +493,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('hybrid-search-reranking', 'Hybrid search and reranking', 'ai', 'archimate', 'beta'),
     intro: 'Keyword search and vector search each miss things the other finds. This walkthrough runs a question containing an error code through both, merges the rankings with reciprocal rank fusion, reranks the shortlist and sends only the best chunks to the model.',
   },
-  W('hnsw-vector-index', 'Vector index (HNSW) search', 'ai', 'archimate'),
-  W('graphrag', 'GraphRAG', 'ai', 'archimate'),
-  W('model-context-protocol', 'Model Context Protocol (MCP)', 'ai', 'archimate'),
-  W('multi-agent-orchestration', 'Multi-agent orchestration', 'ai', 'archimate'),
-  W('prompt-injection-guardrails', 'Prompt injection and guardrails', 'ai', 'archimate'),
+  {
+    ...W('hnsw-vector-index', 'Vector index (HNSW) search', 'ai', 'archimate', 'beta'),
+    intro: 'Vector databases don’t compare a query with every stored embedding. This walkthrough follows a search through an HNSW index: greedy hops across sparse upper layers, a wider search at the bottom, how new vectors are added and the settings that trade speed for recall.',
+  },
+  {
+    ...W('graphrag', 'GraphRAG', 'ai', 'archimate', 'beta'),
+    intro: 'Some questions need the whole collection, not the closest few chunks. This walkthrough builds a GraphRAG index from incident reports, with entities, a knowledge graph, communities and summaries, then answers a big-picture question with map-reduce and a specific one from the graph.',
+  },
+  {
+    ...W('model-context-protocol', 'Model Context Protocol (MCP)', 'ai', 'archimate', 'beta'),
+    intro: 'MCP is how many AI apps now connect to tools. This walkthrough follows a question from a user to a ticketing tool and back: the host and its clients, tool discovery, the model choosing a call, the user approving it, and why every server is treated as untrusted.',
+  },
+  {
+    ...W('multi-agent-orchestration', 'Multi-agent orchestration', 'ai', 'archimate', 'beta'),
+    intro: 'Some AI tasks are better split across several agents. This walkthrough follows a lead agent planning a product comparison, three workers researching in parallel, a reviewer catching a mistake, and the extra cost that comes with it.',
+  },
+  {
+    ...W('prompt-injection-guardrails', 'Prompt injection and guardrails', 'ai', 'archimate', 'beta'),
+    intro: 'An AI assistant that reads email can be told what to do by the email. This walkthrough follows an indirect prompt injection through an email assistant and shows the layers that stop it doing harm: input checks, output checks, least privilege and human approval.',
+  },
   W('llm-evaluation-pipeline', 'LLM evaluation pipeline', 'ai', 'archimate'),
   W('lora-fine-tuning', 'LoRA fine-tuning', 'ai', 'archimate'),
   W('quantisation-webgpu', 'Quantisation and models in the browser with WebGPU', 'ai', 'archimate'),

@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71) all of wave 16’s data walkthroughs (132–149) and the first AI set: 106 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data walkthroughs (132–149) and AI walkthroughs 150–159: 111 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-106 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+111 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -715,11 +715,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 161 | **Tokenisation and the context window** <br>`/walkthroughs/tokenisation-context-window` | AI | archimate | 🧪 Beta |
 | 162 | **Chunking strategies for RAG** <br>`/walkthroughs/rag-chunking-strategies` | AI | archimate | 🧪 Beta |
 | 163 | **Hybrid search and reranking** <br>`/walkthroughs/hybrid-search-reranking` | AI | archimate | 🧪 Beta |
-| 164 | **Vector index (HNSW) search** <br>`/walkthroughs/hnsw-vector-index` | AI | archimate | 📋 Planned |
-| 165 | **GraphRAG** <br>`/walkthroughs/graphrag` | AI | archimate | 📋 Planned |
-| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | AI | archimate | 📋 Planned |
-| 167 | **Multi-agent orchestration** <br>`/walkthroughs/multi-agent-orchestration` | AI | archimate | 📋 Planned |
-| 168 | **Prompt injection and guardrails** <br>`/walkthroughs/prompt-injection-guardrails` | AI | archimate | 📋 Planned |
+| 164 | **Vector index (HNSW) search** <br>`/walkthroughs/hnsw-vector-index` | AI | archimate | 🧪 Beta |
+| 165 | **GraphRAG** <br>`/walkthroughs/graphrag` | AI | archimate | 🧪 Beta |
+| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | AI | archimate | 🧪 Beta |
+| 167 | **Multi-agent orchestration** <br>`/walkthroughs/multi-agent-orchestration` | AI | archimate | 🧪 Beta |
+| 168 | **Prompt injection and guardrails** <br>`/walkthroughs/prompt-injection-guardrails` | AI | archimate | 🧪 Beta |
 | 169 | **LLM evaluation pipeline** <br>`/walkthroughs/llm-evaluation-pipeline` | AI | archimate | 📋 Planned |
 | 170 | **LoRA fine-tuning** <br>`/walkthroughs/lora-fine-tuning` | AI | archimate | 📋 Planned |
 | 171 | **Quantisation and models in the browser with WebGPU** <br>`/walkthroughs/quantisation-webgpu` | AI | archimate | 📋 Planned |
