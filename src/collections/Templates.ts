@@ -69,7 +69,7 @@ export const Templates: CollectionConfig = {
       defaultValue: false,
       admin: {
         position: 'sidebar',
-        description: 'Tick after opening the current files in real Office: fonts, placeholders, numbering, contents update, re-colour test and print preview. The sync never sets this.',
+        description: 'Tick after opening the current files in real Office: fonts, placeholders, numbering, contents update, re-colour test and print preview. The normal sync never sets this; npm run approve:templates ticks every live template in one go.',
       },
     },
     { name: 'qaNotes', label: 'QA notes', type: 'textarea', admin: { position: 'sidebar', description: 'What you checked, in which apps and versions.' } },

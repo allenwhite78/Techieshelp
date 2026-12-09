@@ -25,6 +25,7 @@
     "cheatsheets:pdf": "tsx scripts/cheatsheets/pdf.tsx",
     "templates:build": "tsx scripts/templates/build.ts",
     "sync:templates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-templates.ts",
+    "approve:templates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-templates.ts -- --approve",
     "icons:import": "tsx scripts/icons/import.ts"
   },
   "dependencies": {
