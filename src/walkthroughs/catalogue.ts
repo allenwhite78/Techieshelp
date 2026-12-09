@@ -336,12 +336,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('well-architected-tradeoffs', 'Well-Architected trade-offs', 'archimate', 'archimate', 'beta'),
     intro: 'The Well-Architected pillars pull against each other. This walkthrough makes one change at a time to an online booking workload, from a second region to caching and automation, and shows which pillars gain and which pay.',
   },
-  W('aws-vpc-packet-path', 'AWS VPC packet path', 'cloud-infrastructure', 'aws'),
-  W('aws-organizations-scp-inheritance', 'AWS Organizations, OUs and SCP inheritance', 'cloud-infrastructure', 'aws'),
-  W('aws-control-tower-landing-zone', 'AWS Control Tower landing zone', 'cloud-infrastructure', 'aws'),
-  W('aws-transit-gateway-hub', 'AWS Transit Gateway hub with Direct Connect and VPN', 'cloud-infrastructure', 'aws'),
-  W('aws-privatelink-endpoints', 'AWS PrivateLink and VPC endpoints', 'cloud-infrastructure', 'aws'),
-  W('aws-serverless-request', 'AWS serverless request: API Gateway, Lambda, DynamoDB', 'cloud-infrastructure', 'aws'),
+  {
+    ...W('aws-vpc-packet-path', 'AWS VPC packet path', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Most AWS networking problems come down to routes, security groups or network ACLs. This walkthrough follows packets into a web server through the internet gateway, on to a private app server, and out through a NAT gateway, explaining each control on the way.',
+  },
+  {
+    ...W('aws-organizations-scp-inheritance', 'AWS Organizations, OUs and SCP inheritance', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Service control policies are how AWS organisations put guardrails on every account at once. This walkthrough attaches a Region-restricting SCP to an OU and shows why an administrator is still denied, how account-level SCPs add up and what SCPs don’t cover.',
+  },
+  {
+    ...W('aws-control-tower-landing-zone', 'AWS Control Tower landing zone', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'AWS Control Tower builds a governed multi-account setup in a few steps. This walkthrough follows a landing zone from the shared Log Archive and Audit accounts through single sign-on and controls to a new account created by Account Factory, logging from its first minute.',
+  },
+  {
+    ...W('aws-transit-gateway-hub', 'AWS Transit Gateway hub with Direct Connect and VPN', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Once you have more than a few VPCs, a transit gateway becomes the centre of the network. This walkthrough attaches prod, dev and shared services VPCs, keeps dev away from prod with route tables, and connects the data centre over Direct Connect with a VPN as backup.',
+  },
+  {
+    ...W('aws-privatelink-endpoints', 'AWS PrivateLink and VPC endpoints', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'Private subnets still need to reach S3, Secrets Manager and partner APIs. This walkthrough adds a gateway endpoint, an interface endpoint with private DNS, and a PrivateLink connection to a partner’s service, all without an internet route.',
+  },
+  {
+    ...W('aws-serverless-request', 'AWS serverless request: API Gateway, Lambda, DynamoDB', 'cloud-infrastructure', 'aws', 'beta'),
+    intro: 'A serverless API still has a lot going on behind one call. This walkthrough follows a request through API Gateway and Lambda to DynamoDB, through a cold start and a warm one, with the function’s IAM role and what happens when traffic bursts.',
+  },
   W('aws-cloudfront-s3-oac', 'CloudFront and S3 with Origin Access Control', 'cloud-infrastructure', 'aws'),
   W('aws-route53-routing-policies', 'Route 53 routing policies', 'cloud-infrastructure', 'aws'),
   W('aws-rds-multi-az-failover', 'RDS Multi-AZ failover and Aurora Global Database', 'cloud-infrastructure', 'aws'),
