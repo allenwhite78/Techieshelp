@@ -408,11 +408,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('azure-managed-identity-key-vault', 'Managed identity token flow to Key Vault', 'cloud-infrastructure', 'azure', 'beta'),
     intro: 'Managed identity is how Azure apps avoid storing passwords. This walkthrough follows a web app getting a token from Microsoft Entra ID through its local identity endpoint and using it to read a secret from Key Vault, with the RBAC check on the way.',
   },
-  W('entra-connect-sync', 'Entra Connect and Cloud Sync: AD to Entra ID', 'identity-security', 'azure'),
-  W('entra-pim-activation', 'Privileged Identity Management: just-in-time activation', 'identity-security', 'azure'),
-  W('intune-compliance-conditional-access', 'Intune enrolment, compliance and Conditional Access', 'identity-security', 'azure'),
-  W('aks-ingress-to-pod', 'AKS: ingress to pod', 'cloud-infrastructure', 'azure'),
-  W('azure-arc-servers', 'Azure Arc for on-premises servers', 'cloud-infrastructure', 'azure'),
+  {
+    ...W('entra-connect-sync', 'Entra Connect and Cloud Sync: AD to Entra ID', 'identity-security', 'azure', 'beta'),
+    intro: 'Most organisations still create accounts in Active Directory and need them in Microsoft Entra ID. This walkthrough follows a new starter through scoping, the sync cycle, the source anchor and password hash sync to her first Microsoft 365 sign-in, and then a leaver being disabled.',
+  },
+  {
+    ...W('entra-pim-activation', 'Privileged Identity Management: just-in-time activation', 'identity-security', 'azure', 'beta'),
+    intro: 'Just-in-time admin access is one of the most effective ways to protect privileged accounts. This walkthrough follows an admin activating an eligible role in Privileged Identity Management, with MFA, a ticket and approval, using it, and watching it expire.',
+  },
+  {
+    ...W('intune-compliance-conditional-access', 'Intune enrolment, compliance and Conditional Access', 'identity-security', 'azure', 'beta'),
+    intro: 'Requiring a compliant device is a core Zero Trust control in Microsoft 365. This walkthrough enrols a laptop in Intune, checks it against a compliance policy, writes the result to Entra ID and follows two sign-ins: one allowed and one blocked until it is fixed.',
+  },
+  {
+    ...W('aks-ingress-to-pod', 'AKS: ingress to pod', 'cloud-infrastructure', 'azure', 'beta'),
+    intro: 'A request into Kubernetes passes several layers before it reaches your code. This walkthrough follows one through an AKS cluster: the Azure load balancer, the ingress controller, a Service and a ready pod, then how pods are addressed and protected.',
+  },
+  {
+    ...W('azure-arc-servers', 'Azure Arc for on-premises servers', 'cloud-infrastructure', 'azure', 'beta'),
+    intro: 'Azure Arc lets one set of tools manage servers wherever they run. This walkthrough connects an on-premises VMware server with the Connected Machine agent, turns it into an Azure resource and then applies policy, logging, Defender and scheduled patching.',
+  },
   W('gcp-resource-hierarchy-org-policy', 'Google Cloud resource hierarchy and organisation policies', 'cloud-infrastructure', 'archimate'),
   W('gcp-shared-vpc', 'Google Cloud Shared VPC', 'cloud-infrastructure', 'archimate'),
   W('gcp-cloud-run-scale-to-zero', 'Cloud Run: request and scale to zero', 'cloud-infrastructure', 'archimate'),
