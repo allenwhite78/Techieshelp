@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), and all of the AWS walkthroughs (72–83): 127 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of the AWS walkthroughs (72–83) and the first Azure set (84, 86–90): 133 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-127 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+133 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -644,13 +644,13 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 90 | **RDS Multi-AZ failover and Aurora Global Database** <br>`/walkthroughs/aws-rds-multi-az-failover` | Cloud and infrastructure | aws | 🧪 Beta |
 | 91 | **EventBridge fan-out and Step Functions** <br>`/walkthroughs/aws-eventbridge-step-functions` | Cloud and infrastructure | aws | 🧪 Beta |
 | 92 | **Cross-account access with STS role assumption** <br>`/walkthroughs/aws-cross-account-sts` | Cloud and infrastructure | aws | 🧪 Beta |
-| 93 | **Azure management groups, subscriptions and resource groups** <br>`/walkthroughs/azure-management-hierarchy` | Cloud and infrastructure | azure | 📋 Planned |
+| 93 | **Azure management groups, subscriptions and resource groups** <br>`/walkthroughs/azure-management-hierarchy` | Cloud and infrastructure | azure | 🧪 Beta |
 | 94 | **Azure RBAC evaluation, including deny assignments** <br>`/walkthroughs/azure-rbac-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
-| 95 | **Azure Policy effects** <br>`/walkthroughs/azure-policy-effects` | Cloud and infrastructure | decision | 📋 Planned |
-| 96 | **Azure landing zone build-out** <br>`/walkthroughs/azure-landing-zone` | Cloud and infrastructure | azure | 📋 Planned |
-| 97 | **Front Door, Application Gateway WAF and App Service** <br>`/walkthroughs/azure-front-door-app-gateway` | Cloud and infrastructure | azure | 📋 Planned |
-| 98 | **Azure Virtual WAN and ExpressRoute** <br>`/walkthroughs/azure-virtual-wan-expressroute` | Cloud and infrastructure | azure | 📋 Planned |
-| 99 | **Managed identity token flow to Key Vault** <br>`/walkthroughs/azure-managed-identity-key-vault` | Cloud and infrastructure | azure | 📋 Planned |
+| 95 | **Azure Policy effects** <br>`/walkthroughs/azure-policy-effects` | Cloud and infrastructure | decision | 🧪 Beta |
+| 96 | **Azure landing zone build-out** <br>`/walkthroughs/azure-landing-zone` | Cloud and infrastructure | azure | 🧪 Beta |
+| 97 | **Front Door, Application Gateway WAF and App Service** <br>`/walkthroughs/azure-front-door-app-gateway` | Cloud and infrastructure | azure | 🧪 Beta |
+| 98 | **Azure Virtual WAN and ExpressRoute** <br>`/walkthroughs/azure-virtual-wan-expressroute` | Cloud and infrastructure | azure | 🧪 Beta |
+| 99 | **Managed identity token flow to Key Vault** <br>`/walkthroughs/azure-managed-identity-key-vault` | Cloud and infrastructure | azure | 🧪 Beta |
 | 100 | **Entra Connect and Cloud Sync: AD to Entra ID** <br>`/walkthroughs/entra-connect-sync` | Identity and security | azure | 📋 Planned |
 | 101 | **Privileged Identity Management: just-in-time activation** <br>`/walkthroughs/entra-pim-activation` | Identity and security | azure | 📋 Planned |
 | 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Identity and security | azure | 📋 Planned |
