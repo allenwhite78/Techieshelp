@@ -496,11 +496,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('fusion-hire-to-retire', 'Hire-to-Retire in Oracle Fusion HCM', 'enterprise-apps', 'archimate', 'beta'),
     intro: 'Hire-to-Retire covers an employee’s whole time with the organisation. This walkthrough follows one hire in Oracle Fusion HCM from requisition to the core HR records, onboarding, a promotion, pay and finally leaving, with access removed.',
   },
-  W('fusion-fbdi-bulk-load', 'Bulk load with FBDI', 'enterprise-apps', 'archimate'),
-  W('fusion-oracle-integration', 'Integration via Oracle Integration (OIC)', 'enterprise-apps', 'archimate'),
-  W('fusion-reporting-paths', 'Fusion reporting: OTBI, BI Publisher, BICC', 'enterprise-apps', 'archimate'),
-  W('fusion-quarterly-updates', 'The Fusion quarterly update cycle', 'enterprise-apps', 'archimate'),
-  W('fusion-sso-entra', 'SSO into Oracle Fusion with Entra ID', 'enterprise-apps', 'archimate'),
+  {
+    ...W('fusion-fbdi-bulk-load', 'Bulk load with FBDI', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'FBDI is how most data gets into Oracle Fusion in bulk. This walkthrough loads 2,000 supplier invoices: template, CSV zip, upload to UCM, the load job into interface tables, the import job into the real tables and fixing the rows that fail.',
+  },
+  {
+    ...W('fusion-oracle-integration', 'Integration via Oracle Integration (OIC)', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Oracle Integration is the usual way to connect Fusion to everything else. This walkthrough follows a purchase order approval event through an integration to a warehouse system, then reaches an on-premises database and loads invoices back into Fusion.',
+  },
+  {
+    ...W('fusion-reporting-paths', 'Fusion reporting: OTBI, BI Publisher, BICC', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Choosing the right Fusion reporting tool saves a lot of pain. This walkthrough shows what OTBI, BI Publisher and BICC are each for, with an example of each, why bulk extracts belong in BICC, and where prebuilt analytics fit.',
+  },
+  {
+    ...W('fusion-quarterly-updates', 'The Fusion quarterly update cycle', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Fusion changes four times a year whether you are ready or not. This walkthrough follows a release from announcement through the test environment, regression testing and production two weeks later, to opting in to new features.',
+  },
+  {
+    ...W('fusion-sso-entra', 'SSO into Oracle Fusion with Entra ID', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Most organisations sign in to Oracle Fusion with Microsoft Entra ID. This walkthrough sets up SAML trust, matches user names, follows a sign-in through Conditional Access to a signed assertion, and covers the two mistakes that lock people out.',
+  },
   {
     ...W('passkeys-webauthn', 'Passkeys and FIDO2 WebAuthn', 'identity-security', 'archimate', 'beta'),
     intro: 'Passkeys are replacing passwords across major platforms and services. This walkthrough registers a passkey, signs in with it, and shows the moment a look-alike phishing site is offered nothing, then explains synced and device-bound passkeys.',
