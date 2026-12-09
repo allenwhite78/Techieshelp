@@ -1102,7 +1102,7 @@ export interface Template {
    */
   status: 'planned' | 'live';
   /**
-   * Tick after opening the current files in real Office: fonts, placeholders, numbering, contents update, re-colour test and print preview. The sync never sets this.
+   * Tick after opening the current files in real Office: fonts, placeholders, numbering, contents update, re-colour test and print preview. The normal sync never sets this; npm run approve:templates ticks every live template in one go.
    */
   qaChecked?: boolean | null;
   /**
