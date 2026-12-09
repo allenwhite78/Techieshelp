@@ -448,16 +448,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('gcp-bigquery-query-execution', 'BigQuery query execution', 'data-integration', 'archimate', 'beta'),
     intro: 'BigQuery can scan billions of rows in seconds, and its costs follow how much it reads. This walkthrough runs one query through jobs, stages and slots, reads only the columns and partitions it needs, then returns and caches the result.',
   },
-  W('oci-tenancy-compartments', 'OCI tenancy and compartments', 'cloud-infrastructure', 'archimate'),
+  {
+    ...W('oci-tenancy-compartments', 'OCI tenancy and compartments', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Compartments are the backbone of access and cost control in Oracle Cloud. This walkthrough builds a tenancy’s compartments, places resources in them, then grants a group access with a plain-English policy and shows how it flows down, what the verbs mean and where quotas fit.',
+  },
   {
     ...W('oci-iam-policy-evaluation', 'OCI IAM policy evaluation', 'cloud-infrastructure', 'decision', 'beta'),
     intro: 'OCI denies everything by default. This decision walkthrough follows how OCI IAM decides a request: opt-in Deny statements first, then an Allow statement that must match the caller’s group, the compartment or one of its parents, a verb that includes the permission, and any where clause, for four preset scenarios with the deciding policy line highlighted.',
   },
-  W('oci-vcn-packet-path', 'OCI VCN packet path', 'cloud-infrastructure', 'archimate'),
-  W('oci-dynamic-groups-instance-principals', 'OCI dynamic groups and instance principals', 'cloud-infrastructure', 'archimate'),
-  W('oci-fastconnect-drg', 'OCI FastConnect and DRG hub', 'cloud-infrastructure', 'archimate'),
-  W('oci-landing-zone', 'OCI landing zone', 'cloud-infrastructure', 'archimate'),
-  W('oci-autonomous-database', 'Autonomous Database: provisioning, scaling and Data Guard', 'cloud-infrastructure', 'archimate'),
+  {
+    ...W('oci-vcn-packet-path', 'OCI VCN packet path', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'OCI networking has its own mix of gateways and rules. This walkthrough follows a request in through the internet gateway to a load balancer and a private instance, explains how security lists and NSGs combine, then sends traffic out through a NAT gateway and a service gateway.',
+  },
+  {
+    ...W('oci-dynamic-groups-instance-principals', 'OCI dynamic groups and instance principals', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Instance principals are how OCI workloads avoid storing API keys. This walkthrough puts a payroll instance in a dynamic group, grants it read access to a vault secret, and follows its automatically rotated credentials from the metadata service to a signed, authorised request.',
+  },
+  {
+    ...W('oci-fastconnect-drg', 'OCI FastConnect and DRG hub', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'The dynamic routing gateway is the hub of most OCI networks. This walkthrough attaches three VCNs, separates dev from prod with DRG route tables, connects the data centre over FastConnect with a VPN backup, and reaches a second region over remote peering.',
+  },
+  {
+    ...W('oci-landing-zone', 'OCI landing zone', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Oracle publishes a Terraform landing zone so new tenancies start secure. This walkthrough deploys it: an enclosing compartment, compartments and admin groups by job, a three-tier network, Cloud Guard and other CIS-aligned services, then logging and budgets.',
+  },
+  {
+    ...W('oci-autonomous-database', 'Autonomous Database: provisioning, scaling and Data Guard', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Autonomous Database hands most database operations to Oracle. This walkthrough provisions one for payroll, connects it privately, scales it for month-end, lets Oracle patch and back it up, and protects it with local and cross-region Data Guard standbys.',
+  },
   W('fusion-security-model', 'Oracle Fusion security model', 'enterprise-apps', 'decision'),
   W('fusion-procure-to-pay', 'Oracle Fusion Procure-to-Pay', 'enterprise-apps', 'archimate'),
   W('fusion-order-to-cash', 'Oracle Fusion Order-to-Cash', 'enterprise-apps', 'archimate'),
