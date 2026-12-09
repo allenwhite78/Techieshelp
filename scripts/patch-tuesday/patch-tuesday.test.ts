@@ -8,6 +8,7 @@ import { parseBlocks } from '../../src/patch-tuesday/markdownBlocks'
 import { knownIssueSummary } from '../../src/patch-tuesday/text'
 import { msrcCveUrl, releaseSchema, type Cve } from '../../src/patch-tuesday/types'
 import { matches, releaseMarkdown, toCsv, FILTER_DEFAULTS } from '../../src/patch-tuesday/view'
+import { cabSummary } from '../../src/patch-tuesday/cab'
 import { generate } from '../playbooks'
 import { buildRelease, compareBuild, diffReleases, prerequisiteText, type BuildInput } from './build'
 import { documentsForMonth, isMicrosoftCve, monthlyReleases, normalise, parseFlags, rawTotals, type CvrfDoc, type UpdateListItem } from './cvrf'
@@ -307,6 +308,14 @@ describe('building a release', () => {
     expect(md).toContain('## In short')
     expect(md).toContain('## Questions people ask')
     expect(md).toContain('| CVE | Title |')
+  })
+  it('the CAB summary lists every Patch now item with its numbers and the source', () => {
+    const text = cabSummary(release, 'https://techieshelp.com/patch-tuesday/2026-nov')
+    expect(text).toMatch(/^Microsoft Patch Tuesday: November 2026/)
+    expect(text).toContain(`Fixes: ${release.stats.total.toLocaleString('en-GB')}`)
+    for (const p of release.priorities.filter((x) => x.tier === 1)) expect(text).toContain(p.cve)
+    expect(text).toContain('Suggested rollout:')
+    expect(text).toContain('https://techieshelp.com/patch-tuesday/2026-nov')
   })
 })
 

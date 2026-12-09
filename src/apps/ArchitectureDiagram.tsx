@@ -102,7 +102,7 @@ export default function ArchitectureDiagram(_: ToolProps) {
         for (const f of list) sheets[f.name.replace(/\.csv$/i, '')] = csvParse(await f.text())
         m = fromSheets(sheets)
       } else if (list.length === 1 && /\.(txt|arch|md)$/i.test(first.name)) { setText(await first.text()); setImportMsg(`Imported ${first.name}.`); return }
-      else throw new Error('Drop a Chalkimate .xlsx or .json file, or all the CSV files (Groups.csv, Components.csv…) at once')
+      else throw new Error('Drop a landscape .xlsx or .json file, or all the CSV files (Groups.csv, Components.csv…) at once')
       setText(toText(m))
       setImportMsg(`Imported ${list.length === 1 ? first.name : `${list.length} CSV files`}: ${m.groups.length} groups, ${m.components.length} components, ${m.functions.length} functions, ${m.actors.length} actors, ${m.technology.length} technology items, ${m.relationships.length} relationships.`)
       track('app_use', { app: TOOL, action: 'import' })
@@ -193,7 +193,7 @@ export default function ArchitectureDiagram(_: ToolProps) {
         </Field>
         <div className="ad-side">
           <div className="ad-drop" onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); void importFiles(e.dataTransfer.files) }}>
-            <strong>Import a Chalkimate file</strong>
+            <strong>Import a landscape file</strong>
             <span className="muted">Excel template, JSON, or all the CSVs at once. Drop here or</span>
             <button type="button" className="btn ghost sm" onClick={() => fileRef.current?.click()}>Choose files…</button>
             <input ref={fileRef} type="file" hidden multiple accept=".xlsx,.json,.csv,.txt" onChange={(e) => { if (e.target.files) void importFiles(e.target.files); e.target.value = '' }} />
@@ -239,7 +239,7 @@ export default function ArchitectureDiagram(_: ToolProps) {
         </div>
         <div className="ad-controls">
           <Segmented label="Style" value={style} onChange={setStyle} options={[{ value: 'archimate', label: 'ArchiMate view' }, { value: 'coloured', label: 'Coloured systems map' }]} />
-          {style === 'archimate' && <Segmented label="Colours" value={palette} onChange={setPalette} options={[{ value: 'standard', label: 'ArchiMate standard' }, { value: 'chalkimate', label: 'Chalkimate' }]} />}
+          {style === 'archimate' && <Segmented label="Colours" value={palette} onChange={setPalette} options={[{ value: 'standard', label: 'ArchiMate standard' }, { value: 'chalkimate', label: 'Soft' }]} />}
           <Segmented label="Zoom" value={zoom} onChange={setZoom} options={[{ value: 'fit', label: 'Fit' }, { value: '100', label: '100%' }]} />
           <Check label="Line labels" checked={labels} onChange={setLabels} />
         </div>
@@ -259,17 +259,17 @@ export default function ArchitectureDiagram(_: ToolProps) {
         <h3>Export</h3>
         <Segmented label="Format" value={out} onChange={setOut} options={[
           { value: 'exchange', label: 'Archi / Exchange XML' }, { value: 'drawio', label: 'draw.io' }, { value: 'puml', label: 'PlantUML ArchiMate' },
-          { value: 'mermaid', label: 'Mermaid C4' }, { value: 'c4puml', label: 'C4-PlantUML' }, { value: 'json', label: 'Chalkimate JSON' },
+          { value: 'mermaid', label: 'Mermaid C4' }, { value: 'c4puml', label: 'C4-PlantUML' }, { value: 'json', label: 'Landscape JSON' },
         ]} />
         {(out === 'mermaid' || out === 'c4puml') && <Segmented label="C4 level" value={c4} onChange={setC4} options={[{ value: 'context', label: 'System context' }, { value: 'container', label: 'Containers' }]} />}
         <p className="muted ad-msg">{OUT_HELP[out]}</p>
         <OutputBox tool={TOOL} label={OUT_FILE[out][0]} value={outText} filename={OUT_FILE[out][0]} mime={OUT_FILE[out][1]} minRows={10} />
       </>}
-      {!L && !text.trim() && <div className="err-card"><strong>Start with the sample, or describe your landscape</strong><span className="muted">Load sample shows a fictional retailer with 24 systems. You can also import a Chalkimate Excel or JSON file.</span></div>}
+      {!L && !text.trim() && <div className="err-card"><strong>Start with the sample, or describe your landscape</strong><span className="muted">Load sample shows a fictional retailer with 24 systems. You can also import a landscape Excel or JSON file.</span></div>}
 
       <p className="note">
-        Draws the ArchiMate 3.2 notation (shapes, corner icons, colours and line ends) from the published specification, lays the page out like Chalkimate, and routes every line round boxes on a grid in a background worker.
-        Files are interchangeable with Chalkimate. ArchiMate® is a registered trademark of The Open Group.
+        Draws the ArchiMate 3.2 notation (shapes, corner icons, colours and line ends) from the published specification, lays the page out automatically, and routes every line round boxes on a grid in a background worker.
+        ArchiMate® is a registered trademark of The Open Group.
       </p>
     </div>
   )
@@ -281,7 +281,7 @@ const OUT_HELP: Record<Out, string> = {
   puml: 'PlantUML with the built-in ArchiMate library. PlantUML does its own layout, so positions aren’t kept.',
   mermaid: 'Mermaid C4: systems become containers inside their capability boundaries, actors become people, and flows between functions are merged per system. Paste into GitHub, GitLab, Notion or Confluence.',
   c4puml: 'C4-PlantUML using the standard library include, with the same mapping as Mermaid C4.',
-  json: 'Chalkimate’s JSON landscape, which Chalkimate.exe opens directly. Use the Excel button above for the workbook.',
+  json: 'The landscape as JSON, to keep and import again later. Use the Excel button above for the workbook.',
 }
 
 const SYNTAX = `title / subtitle <text>

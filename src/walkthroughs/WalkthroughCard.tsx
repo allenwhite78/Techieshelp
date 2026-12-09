@@ -29,7 +29,7 @@ export default function WalkthroughCard({ w }: { w: Pick<Walkthrough, 'slug' | '
         {img(scene.steps.length, 'light', 'wt-ssr-light wt-still wt-still-end')}
       </div>
       <div className="wt-body">
-        <span className="eyebrow">{cat}{w.status === 'beta' ? ' · Beta' : ''}</span>
+        <span className="eyebrow">{cat}</span>
         <h3>{w.title}</h3>
         {w.summary && <p className="muted">{w.summary}</p>}
         <span className="muted">{scene.steps.length} steps · {scene.notation === 'archimate' ? 'ArchiMate notation' : scene.notation === 'c4' ? 'C4 notation' : scene.notation === 'sequence' ? 'Sequence diagram' : scene.notation === 'togaf' ? 'TOGAF ADM' : scene.notation === 'decision' ? 'Decision tree' : scene.notation === 'aws' ? 'AWS architecture icons' : scene.notation === 'azure' ? 'Azure architecture icons' : scene.comparison ? `${scene.comparison.panes.length} clouds compared` : 'Network diagram'}</span>

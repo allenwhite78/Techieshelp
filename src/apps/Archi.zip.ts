@@ -149,7 +149,7 @@ function sheetXml(rows: string[][], widths: number[]): string {
 export function writeXlsx(sheets: Record<string, string[][]>): Uint8Array {
   const names = ['Instructions', ...SHEETS.map((s) => s.name)]
   const data: Record<string, string[][]> = {
-    Instructions: [['Chalkimate landscape workbook', ''], ['', ''], ['Sheet', 'What goes in it'], ...INSTRUCTIONS.map(([a, b]) => [a, b]), ['', ''], ['IDs must be unique across all sheets. Blank rows are ignored. Lines are routed automatically around boxes.', ''], ['Made with the C4 & ArchiMate Diagram Generator at techieshelp.com. ArchiMate® is a registered trademark of The Open Group.', '']],
+    Instructions: [['Landscape workbook', ''], ['', ''], ['Sheet', 'What goes in it'], ...INSTRUCTIONS.map(([a, b]) => [a, b]), ['', ''], ['IDs must be unique across all sheets. Blank rows are ignored. Lines are routed automatically around boxes.', ''], ['Made with the C4 & ArchiMate Diagram Generator at techieshelp.com. ArchiMate® is a registered trademark of The Open Group.', '']],
     ...sheets,
   }
   const width = (rows: string[][], i: number) => Math.min(60, Math.max(12, ...rows.map((r) => (r[i] ?? '').length * 1.1 + 2)))

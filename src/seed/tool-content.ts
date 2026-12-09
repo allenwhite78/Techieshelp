@@ -2463,10 +2463,10 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { title: 'Real ArchiMate notation', description: 'Every element is drawn with its ArchiMate 3.2 shape, corner icon and layer colour, and every relationship with the right line style and ends: dashed flows, open serving arrows, hollow realization triangles, composition diamonds and the rest.' },
       { title: 'Laid out and routed for you', description: 'Business actors on top, capability groups in rows, technology below and a legend of only the types you used. Lines are routed round boxes on a fine grid, with few bends and even spacing, in a background worker so large landscapes don’t freeze the page.' },
       { title: 'Opens in the tools architects use', description: 'Export Open Group Exchange XML with positions and bendpoints for Archi, BiZZdesign and Sparx, draw.io files for diagrams.net and Confluence, PlantUML ArchiMate, Mermaid C4 and C4-PlantUML, plus SVG and PNG.' },
-      { title: 'Works with Chalkimate files', description: 'Import and export the Chalkimate landscape as Excel, CSV or JSON, so the same file works here and in the Chalkimate desktop app. Landscapes stay in your browser; share links carry the model compressed after the #.' },
+      { title: 'Import and export as a spreadsheet', description: 'Import and export the landscape as Excel, CSV or JSON, so it can be edited in a spreadsheet and loaded again. Landscapes stay in your browser; share links carry the model compressed after the #.' },
     ],
     howTo: [
-      { step: 'Load the sample or describe your landscape', detail: 'Groups, systems and their functions, actors, technology and relationships, one line each. Or import a Chalkimate Excel, CSV or JSON file.' },
+      { step: 'Load the sample or describe your landscape', detail: 'Groups, systems and their functions, actors, technology and relationships, one line each. Or import an Excel, CSV or JSON landscape file.' },
       { step: 'Fix anything flagged', detail: 'Unknown IDs, duplicates and relationships that ArchiMate doesn’t allow are listed with the reason.' },
       { step: 'Pick the ArchiMate view or the coloured systems map', detail: 'Click a box to highlight its lines.' },
       { step: 'Export', detail: 'Download SVG or PNG, or the Exchange XML, draw.io, PlantUML or C4 files to keep editing elsewhere.' },

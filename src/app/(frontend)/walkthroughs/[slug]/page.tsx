@@ -109,7 +109,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
       <JsonLd data={ld} />
       <header className="page-head">
         <Breadcrumbs items={crumbs} />
-        <span className="eyebrow">{cat} · {notation} walkthrough{w.status === 'beta' ? ' · Beta' : ''}</span>
+        <span className="eyebrow">{cat} · {notation} walkthrough</span>
         <h1>{w.title}</h1>
         <p className="lede">{w.summary || scene.summary}</p>
         <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
