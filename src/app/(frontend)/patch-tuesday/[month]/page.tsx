@@ -19,6 +19,7 @@ import { DISCLAIMER, SOURCE_LINE, descriptionFor } from '@/patch-tuesday/text'
 import { monthLabel, type Cve, type PatchRelease } from '@/patch-tuesday/types'
 import { FILTER_DEFAULTS, cveTier, filterOptions, updatesByFamily, verifySnippet } from '@/patch-tuesday/view'
 import { BarList, SevChip, StatTiles, StatusChip } from '@/patch-tuesday/parts'
+import { cabSummary } from '@/patch-tuesday/cab'
 
 type P = { params: Promise<{ month: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
@@ -105,6 +106,10 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
       </header>
 
       <InShort text={r.inShort} />
+      <div className="pt-cab">
+        <CopyButton text={cabSummary(r, url)} label="Copy CAB / Teams summary" className="btn primary sm" />
+        <span className="muted">Plain text with the numbers, Patch now and Patch this week lists, KBs, known issues and rollout rings, ready for a change ticket.</span>
+      </div>
 
       {doc.editorNote ? (
         <aside className="callout info" aria-label="Editor note">

@@ -260,7 +260,7 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **Architecture Decision Record (ADR) Generator** <br>`/apps/adr-generator` | A structured form for context, options, decision and consequences that outputs a clean Markdown ADR for Git repos, Confluence or SharePoint. | 3 | ✅ Live |  | documentation |
 | **Cloud Resource Naming Generator** <br>`/apps/cloud-naming-generator` | Builds a naming convention from your organisation, environment, region and workload, in line with Azure CAF and AWS tagging guidance, and generates names that fit each resource’s length and character rules. | 2 | ✅ Live | Cloud & FinOps | azure, aws, automation |
 | **Well-Architected Review Checklist** <br>`/apps/well-architected-checklist` | An interactive review covering operations, security, reliability, performance, cost and sustainability, aligned to the AWS and Azure Well-Architected frameworks, with an exportable action list. | 3 | ✅ Live | Cloud & FinOps | aws, azure, high-availability, cost |
-| **C4 & ArchiMate Diagram Generator** <br>`/apps/architecture-diagram-generator` | Describe a landscape once as simple text, or import a Chalkimate Excel or JSON file, and get an ArchiMate 3.2 view in the real notation with auto-layout and routed lines, plus C4, PlantUML, Archi Exchange XML and draw.io exports. | 5 | ✅ Live |  | documentation |
+| **C4 & ArchiMate Diagram Generator** <br>`/apps/architecture-diagram-generator` | Describe a landscape once as simple text, or import an Excel or JSON landscape file, and get an ArchiMate 3.2 view in the real notation with auto-layout and routed lines, plus C4, PlantUML, Archi Exchange XML and draw.io exports. | 5 | ✅ Live |  | documentation |
 | **RACI Matrix Builder** <br>`/apps/raci-matrix-builder` | Build a RACI matrix for a project or service, with checks for missing or multiple Accountables, and export it to CSV, Markdown or Excel-ready tables. | 5 | ✅ Live |  | governance, documentation |
 | **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need, with headroom and N+1. | 5 | ✅ Live | Infrastructure & Capacity | high-availability, cost |
 | **Migration Wave Planner** <br>`/apps/migration-wave-planner` | List your applications, pick a 7 Rs strategy for each with guidance, record dependencies, and get migration waves that keep dependent apps together. | 5 | ✅ Live | Cloud & FinOps | azure, aws, cost |
@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131) and the Oracle Fusion walkthroughs (108–117): 173 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131) and the Oracle Fusion walkthroughs (108–117): 173 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -552,179 +552,179 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
-| 1 | **Kerberos authentication, step by step** <br>`/walkthroughs/kerberos-authentication` | Identity and security | archimate | 🧪 Beta |
-| 2 | **NTLM challenge/response, and why it’s being retired** <br>`/walkthroughs/ntlm-challenge-response` | Identity and security | sequence | 🧪 Beta |
-| 3 | **OAuth 2.0 authorisation code + PKCE** <br>`/walkthroughs/oauth2-authorisation-code-pkce` | Identity and security | sequence | 🧪 Beta |
-| 4 | **SAML single sign-on: SP- and IdP-initiated** <br>`/walkthroughs/saml-single-sign-on` | Identity and security | sequence | 🧪 Beta |
-| 5 | **OpenID Connect: ID tokens vs access tokens** <br>`/walkthroughs/openid-connect-tokens` | Identity and security | sequence | 🧪 Beta |
-| 6 | **Entra ID Conditional Access policy evaluation** <br>`/walkthroughs/conditional-access-evaluation` | Identity and security | archimate | 🧪 Beta |
-| 7 | **MFA push with number matching** <br>`/walkthroughs/mfa-number-matching` | Identity and security | sequence | 🧪 Beta |
-| 8 | **Zero Trust request path** <br>`/walkthroughs/zero-trust-request-path` | Identity and security | archimate | 🧪 Beta |
-| 9 | **Ransomware kill chain and where each control stops it** <br>`/walkthroughs/ransomware-kill-chain` | Identity and security | archimate | 🧪 Beta |
-| 10 | **PKI and certificate chain validation** <br>`/walkthroughs/pki-certificate-chain` | Identity and security | network | 🧪 Beta |
-| 11 | **DNS resolution: recursive vs iterative, caching and TTL** <br>`/walkthroughs/dns-resolution` | Networking | network | 🧪 Beta |
-| 12 | **TLS 1.3 handshake** <br>`/walkthroughs/tls-13-handshake` | Networking | sequence | 🧪 Beta |
-| 13 | **TCP three-way handshake and teardown** <br>`/walkthroughs/tcp-handshake` | Networking | sequence | 🧪 Beta |
-| 14 | **DHCP DORA** <br>`/walkthroughs/dhcp-dora` | Networking | sequence | 🧪 Beta |
-| 15 | **NAT and port forwarding** <br>`/walkthroughs/nat-port-forwarding` | Networking | network | 🧪 Beta |
-| 16 | **BGP route propagation and a route leak** <br>`/walkthroughs/bgp-route-propagation` | Networking | network | 🧪 Beta |
-| 17 | **Site-to-site VPN vs ZTNA** <br>`/walkthroughs/vpn-vs-ztna` | Networking | network | 🧪 Beta |
-| 18 | **How a load balancer chooses a backend** <br>`/walkthroughs/load-balancer-backend-choice` | Networking | network | 🧪 Beta |
-| 19 | **CDN cache hit vs miss** <br>`/walkthroughs/cdn-cache-hit-miss` | Networking | network | 🧪 Beta |
-| 20 | **Mail flow with SPF, DKIM and DMARC checks** <br>`/walkthroughs/mail-flow-spf-dkim-dmarc` | Email | archimate | 🧪 Beta |
-| 21 | **Exchange hybrid mail routing** <br>`/walkthroughs/exchange-hybrid-mail-routing` | Email | archimate | 🧪 Beta |
-| 22 | **Azure hub-and-spoke packet path** <br>`/walkthroughs/azure-hub-spoke-packet-path` | Cloud and infrastructure | azure | 🧪 Beta |
-| 23 | **Private endpoint DNS resolution** <br>`/walkthroughs/private-endpoint-dns` | Cloud and infrastructure | azure | 🧪 Beta |
-| 24 | **Autoscaling under load** <br>`/walkthroughs/autoscaling-under-load` | Cloud and infrastructure | network | 🧪 Beta |
-| 25 | **Kubernetes: pod scheduling and a Service request** <br>`/walkthroughs/kubernetes-service-request` | Cloud and infrastructure | network | 🧪 Beta |
-| 26 | **Container build → registry → deploy** <br>`/walkthroughs/container-build-deploy` | Cloud and infrastructure | c4 | 🧪 Beta |
-| 27 | **Blue/green vs canary deployment** <br>`/walkthroughs/blue-green-vs-canary` | Cloud and infrastructure | network | 🧪 Beta |
-| 28 | **Backup 3-2-1 and a restore** <br>`/walkthroughs/backup-3-2-1-restore` | Cloud and infrastructure | network | 🧪 Beta |
-| 29 | **Disaster recovery failover and failback** <br>`/walkthroughs/dr-failover-failback` | Cloud and infrastructure | network | 🧪 Beta |
-| 30 | **ArchiMate in 5 minutes** <br>`/walkthroughs/archimate-in-5-minutes` | Architecture | archimate | 🧪 Beta |
-| 31 | **C4 in 5 minutes** <br>`/walkthroughs/c4-in-5-minutes` | Architecture | c4 | 🧪 Beta |
-| 32 | **TOGAF in 5 minutes** <br>`/walkthroughs/togaf-in-5-minutes` | Architecture | togaf | 🧪 Beta |
-| 33 | **One request through all ArchiMate layers** <br>`/walkthroughs/request-through-all-layers` | Architecture | archimate | 🧪 Beta |
-| 34 | **Capability map to application mapping** <br>`/walkthroughs/capability-to-application-map` | Architecture | archimate | 🧪 Beta |
-| 35 | **Value stream walkthrough** <br>`/walkthroughs/value-stream` | Architecture | archimate | 🧪 Beta |
-| 36 | **Baseline → transition → target architecture** <br>`/walkthroughs/baseline-to-target-architecture` | Architecture | archimate | 🧪 Beta |
-| 37 | **Motivation chain: stakeholder to requirement** <br>`/walkthroughs/motivation-chain` | Architecture | archimate | 🧪 Beta |
-| 38 | **ETL vs ELT** <br>`/walkthroughs/etl-vs-elt` | Data and integration | c4 | 🧪 Beta |
-| 39 | **Event-driven architecture: publish/subscribe fan-out** <br>`/walkthroughs/event-driven-pub-sub` | Data and integration | c4 | 🧪 Beta |
-| 40 | **Change data capture (CDC) replication** <br>`/walkthroughs/change-data-capture` | Data and integration | c4 | 🧪 Beta |
-| 41 | **API gateway request lifecycle** <br>`/walkthroughs/api-gateway-lifecycle` | Data and integration | c4 | 🧪 Beta |
-| 42 | **Medallion lakehouse: bronze → silver → gold** <br>`/walkthroughs/medallion-lakehouse` | Data and integration | c4 | 🧪 Beta |
-| 43 | **How an LLM request flows** <br>`/walkthroughs/llm-request-flow` | AI | c4 | 🧪 Beta |
-| 44 | **Retrieval-augmented generation (RAG)** <br>`/walkthroughs/rag-retrieval-augmented-generation` | AI | c4 | 🧪 Beta |
-| 45 | **Embeddings and vector search** <br>`/walkthroughs/embeddings-vector-search` | AI | c4 | 🧪 Beta |
-| 46 | **An AI agent calling tools** <br>`/walkthroughs/ai-agent-tool-calls` | AI | sequence | 🧪 Beta |
-| 47 | **Incident lifecycle and escalation** <br>`/walkthroughs/incident-lifecycle` | ITSM and SRE | archimate | 🧪 Beta |
-| 48 | **Change advisory board (CAB) flow** <br>`/walkthroughs/change-advisory-board` | ITSM and SRE | archimate | 🧪 Beta |
-| 49 | **SLOs and error budget burn** <br>`/walkthroughs/slo-error-budget-burn` | ITSM and SRE | c4 | 🧪 Beta |
-| 50 | **Alert → on-call → post-mortem** <br>`/walkthroughs/alert-on-call-postmortem` | ITSM and SRE | sequence | 🧪 Beta |
-| 51 | **Git branching: trunk-based vs GitFlow** <br>`/walkthroughs/git-branching-strategies` | Developer | c4 | 🧪 Beta |
-| 52 | **CI/CD pipeline stages** <br>`/walkthroughs/cicd-pipeline-stages` | Developer | c4 | 🧪 Beta |
-| 53 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | 🧪 Beta |
-| 54 | **X1. Resource hierarchy: AWS, Azure, Google Cloud and OCI compared** <br>`/walkthroughs/cloud-resource-hierarchy` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 55 | **AWS IAM policy evaluation logic** <br>`/walkthroughs/aws-iam-policy-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
-| 56 | **X2. A packet from the internet to a private VM, four clouds compared** <br>`/walkthroughs/cloud-internet-to-private-vm` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 57 | **X3. Policy evaluation at a glance, four clouds compared** <br>`/walkthroughs/cloud-policy-evaluation-overview` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 58 | **X4. Landing zones, four clouds compared** <br>`/walkthroughs/cloud-landing-zones-compared` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 59 | **X5. Private connectivity to on-premises, four clouds compared** <br>`/walkthroughs/cloud-private-connectivity` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 60 | **X6. A serverless request, four clouds compared** <br>`/walkthroughs/cloud-serverless-request` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 61 | **The TOGAF ADM cycle** <br>`/walkthroughs/togaf-adm-cycle` | Architecture | togaf | 🧪 Beta |
-| 62 | **ADM Phase A: request to Statement of Architecture Work** <br>`/walkthroughs/togaf-phase-a` | Architecture | archimate | 🧪 Beta |
-| 63 | **Gap analysis: baseline vs target** <br>`/walkthroughs/gap-analysis` | Architecture | archimate | 🧪 Beta |
-| 64 | **Architecture Building Blocks to Solution Building Blocks** <br>`/walkthroughs/building-blocks-abb-sbb` | Architecture | archimate | 🧪 Beta |
-| 65 | **Architecture Repository and the Enterprise Continuum** <br>`/walkthroughs/architecture-repository-continuum` | Architecture | archimate | 🧪 Beta |
-| 66 | **Architecture governance: an ARB decision** <br>`/walkthroughs/arb-decision-flow` | Architecture | archimate | 🧪 Beta |
-| 67 | **Stakeholders, concerns and viewpoints** <br>`/walkthroughs/stakeholders-viewpoints` | Architecture | archimate | 🧪 Beta |
-| 68 | **Work packages, deliverables and plateaus** <br>`/walkthroughs/implementation-migration` | Architecture | archimate | 🧪 Beta |
-| 69 | **A business process in ArchiMate** <br>`/walkthroughs/business-process-in-archimate` | Architecture | archimate | 🧪 Beta |
-| 70 | **C4 zoom: context to code** <br>`/walkthroughs/c4-zoom` | Architecture | c4 | 🧪 Beta |
-| 71 | **Application portfolio rationalisation with TIME** <br>`/walkthroughs/application-portfolio-time` | Architecture | archimate | 🧪 Beta |
-| 72 | **How integration styles evolved** <br>`/walkthroughs/integration-styles-evolution` | Architecture | archimate | 🧪 Beta |
-| 73 | **Strangler fig migration of a legacy system** <br>`/walkthroughs/strangler-fig-migration` | Architecture | archimate | 🧪 Beta |
-| 74 | **Monolith to microservices decomposition** <br>`/walkthroughs/monolith-to-microservices` | Architecture | archimate | 🧪 Beta |
-| 75 | **Domain-driven design: bounded contexts** <br>`/walkthroughs/ddd-bounded-contexts` | Architecture | archimate | 🧪 Beta |
-| 76 | **CQRS and event sourcing** <br>`/walkthroughs/cqrs-event-sourcing` | Architecture | archimate | 🧪 Beta |
-| 77 | **Saga pattern: orchestration vs choreography** <br>`/walkthroughs/saga-pattern` | Architecture | archimate | 🧪 Beta |
-| 78 | **Resilience patterns: retry, circuit breaker, bulkhead** <br>`/walkthroughs/resilience-patterns` | Architecture | archimate | 🧪 Beta |
-| 79 | **Multi-tenancy models: silo, pool, bridge** <br>`/walkthroughs/multi-tenancy-models` | Architecture | archimate | 🧪 Beta |
-| 80 | **Cloud migration strategies: the 7 Rs** <br>`/walkthroughs/cloud-migration-7rs` | Architecture | archimate | 🧪 Beta |
-| 81 | **Well-Architected trade-offs** <br>`/walkthroughs/well-architected-tradeoffs` | Architecture | archimate | 🧪 Beta |
-| 82 | **AWS VPC packet path** <br>`/walkthroughs/aws-vpc-packet-path` | Cloud and infrastructure | aws | 🧪 Beta |
-| 83 | **AWS Organizations, OUs and SCP inheritance** <br>`/walkthroughs/aws-organizations-scp-inheritance` | Cloud and infrastructure | aws | 🧪 Beta |
-| 84 | **AWS Control Tower landing zone** <br>`/walkthroughs/aws-control-tower-landing-zone` | Cloud and infrastructure | aws | 🧪 Beta |
-| 85 | **AWS Transit Gateway hub with Direct Connect and VPN** <br>`/walkthroughs/aws-transit-gateway-hub` | Cloud and infrastructure | aws | 🧪 Beta |
-| 86 | **AWS PrivateLink and VPC endpoints** <br>`/walkthroughs/aws-privatelink-endpoints` | Cloud and infrastructure | aws | 🧪 Beta |
-| 87 | **AWS serverless request: API Gateway, Lambda, DynamoDB** <br>`/walkthroughs/aws-serverless-request` | Cloud and infrastructure | aws | 🧪 Beta |
-| 88 | **CloudFront and S3 with Origin Access Control** <br>`/walkthroughs/aws-cloudfront-s3-oac` | Cloud and infrastructure | aws | 🧪 Beta |
-| 89 | **Route 53 routing policies** <br>`/walkthroughs/aws-route53-routing-policies` | Cloud and infrastructure | aws | 🧪 Beta |
-| 90 | **RDS Multi-AZ failover and Aurora Global Database** <br>`/walkthroughs/aws-rds-multi-az-failover` | Cloud and infrastructure | aws | 🧪 Beta |
-| 91 | **EventBridge fan-out and Step Functions** <br>`/walkthroughs/aws-eventbridge-step-functions` | Cloud and infrastructure | aws | 🧪 Beta |
-| 92 | **Cross-account access with STS role assumption** <br>`/walkthroughs/aws-cross-account-sts` | Cloud and infrastructure | aws | 🧪 Beta |
-| 93 | **Azure management groups, subscriptions and resource groups** <br>`/walkthroughs/azure-management-hierarchy` | Cloud and infrastructure | azure | 🧪 Beta |
-| 94 | **Azure RBAC evaluation, including deny assignments** <br>`/walkthroughs/azure-rbac-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
-| 95 | **Azure Policy effects** <br>`/walkthroughs/azure-policy-effects` | Cloud and infrastructure | decision | 🧪 Beta |
-| 96 | **Azure landing zone build-out** <br>`/walkthroughs/azure-landing-zone` | Cloud and infrastructure | azure | 🧪 Beta |
-| 97 | **Front Door, Application Gateway WAF and App Service** <br>`/walkthroughs/azure-front-door-app-gateway` | Cloud and infrastructure | azure | 🧪 Beta |
-| 98 | **Azure Virtual WAN and ExpressRoute** <br>`/walkthroughs/azure-virtual-wan-expressroute` | Cloud and infrastructure | azure | 🧪 Beta |
-| 99 | **Managed identity token flow to Key Vault** <br>`/walkthroughs/azure-managed-identity-key-vault` | Cloud and infrastructure | azure | 🧪 Beta |
-| 100 | **Entra Connect and Cloud Sync: AD to Entra ID** <br>`/walkthroughs/entra-connect-sync` | Identity and security | azure | 🧪 Beta |
-| 101 | **Privileged Identity Management: just-in-time activation** <br>`/walkthroughs/entra-pim-activation` | Identity and security | azure | 🧪 Beta |
-| 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Identity and security | azure | 🧪 Beta |
-| 103 | **AKS: ingress to pod** <br>`/walkthroughs/aks-ingress-to-pod` | Cloud and infrastructure | azure | 🧪 Beta |
-| 104 | **Azure Arc for on-premises servers** <br>`/walkthroughs/azure-arc-servers` | Cloud and infrastructure | azure | 🧪 Beta |
-| 105 | **Google Cloud resource hierarchy and organisation policies** <br>`/walkthroughs/gcp-resource-hierarchy-org-policy` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 106 | **Google Cloud Shared VPC** <br>`/walkthroughs/gcp-shared-vpc` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 107 | **Cloud Run: request and scale to zero** <br>`/walkthroughs/gcp-cloud-run-scale-to-zero` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 108 | **Identity-Aware Proxy and BeyondCorp** <br>`/walkthroughs/gcp-identity-aware-proxy` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 109 | **BigQuery query execution** <br>`/walkthroughs/gcp-bigquery-query-execution` | Data and integration | archimate | 🧪 Beta |
-| 110 | **OCI tenancy and compartments** <br>`/walkthroughs/oci-tenancy-compartments` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 111 | **OCI IAM policy evaluation** <br>`/walkthroughs/oci-iam-policy-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
-| 112 | **OCI VCN packet path** <br>`/walkthroughs/oci-vcn-packet-path` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 113 | **OCI dynamic groups and instance principals** <br>`/walkthroughs/oci-dynamic-groups-instance-principals` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 114 | **OCI FastConnect and DRG hub** <br>`/walkthroughs/oci-fastconnect-drg` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 115 | **OCI landing zone** <br>`/walkthroughs/oci-landing-zone` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 116 | **Autonomous Database: provisioning, scaling and Data Guard** <br>`/walkthroughs/oci-autonomous-database` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 117 | **Oracle Fusion security model** <br>`/walkthroughs/fusion-security-model` | Enterprise applications (Oracle, SAP) | decision | 🧪 Beta |
-| 118 | **Oracle Fusion Procure-to-Pay** <br>`/walkthroughs/fusion-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 119 | **Oracle Fusion Order-to-Cash** <br>`/walkthroughs/fusion-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 120 | **Oracle Fusion Record-to-Report** <br>`/walkthroughs/fusion-record-to-report` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 121 | **Hire-to-Retire in Oracle Fusion HCM** <br>`/walkthroughs/fusion-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 122 | **Bulk load with FBDI** <br>`/walkthroughs/fusion-fbdi-bulk-load` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 123 | **Integration via Oracle Integration (OIC)** <br>`/walkthroughs/fusion-oracle-integration` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 124 | **Fusion reporting: OTBI, BI Publisher, BICC** <br>`/walkthroughs/fusion-reporting-paths` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 125 | **The Fusion quarterly update cycle** <br>`/walkthroughs/fusion-quarterly-updates` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 126 | **SSO into Oracle Fusion with Entra ID** <br>`/walkthroughs/fusion-sso-entra` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
-| 127 | **Passkeys and FIDO2 WebAuthn** <br>`/walkthroughs/passkeys-webauthn` | Identity and security | archimate | 🧪 Beta |
-| 128 | **Adversary-in-the-middle phishing and token theft** <br>`/walkthroughs/aitm-phishing-token-theft` | Identity and security | archimate | 🧪 Beta |
-| 129 | **Active Directory attack paths: the defender’s view** <br>`/walkthroughs/ad-attack-paths-defender-view` | Identity and security | archimate | 🧪 Beta |
-| 130 | **Tiered admin model and privileged access workstations** <br>`/walkthroughs/tiered-admin-paws` | Identity and security | archimate | 🧪 Beta |
-| 131 | **Windows LAPS** <br>`/walkthroughs/windows-laps` | Identity and security | archimate | 🧪 Beta |
-| 132 | **EDR: detect, contain, remediate** <br>`/walkthroughs/edr-detect-contain-remediate` | Identity and security | archimate | 🧪 Beta |
-| 133 | **SIEM to SOAR pipeline** <br>`/walkthroughs/siem-soar-pipeline` | Identity and security | archimate | 🧪 Beta |
-| 134 | **The vulnerability management lifecycle** <br>`/walkthroughs/vulnerability-management-lifecycle` | Identity and security | archimate | 🧪 Beta |
-| 135 | **Certificate automation with ACME** <br>`/walkthroughs/acme-certificate-automation` | Identity and security | archimate | 🧪 Beta |
-| 136 | **Secrets management and rotation** <br>`/walkthroughs/secrets-management-rotation` | Identity and security | archimate | 🧪 Beta |
-| 137 | **mTLS in a service mesh** <br>`/walkthroughs/service-mesh-mtls` | Identity and security | archimate | 🧪 Beta |
-| 138 | **Software supply chain: SBOM, signing, provenance** <br>`/walkthroughs/software-supply-chain` | Identity and security | archimate | 🧪 Beta |
-| 139 | **Sensitivity labels and DLP** <br>`/walkthroughs/sensitivity-labels-dlp` | Identity and security | archimate | 🧪 Beta |
-| 140 | **DDoS mitigation layers** <br>`/walkthroughs/ddos-mitigation-layers` | Identity and security | archimate | 🧪 Beta |
-| 141 | **A star schema query** <br>`/walkthroughs/star-schema-query` | Data and integration | archimate | 🧪 Beta |
-| 142 | **Kafka partitions, consumer groups and offsets** <br>`/walkthroughs/kafka-partitions-consumer-groups` | Data and integration | archimate | 🧪 Beta |
-| 143 | **Stream processing windows** <br>`/walkthroughs/stream-processing-windows` | Data and integration | archimate | 🧪 Beta |
-| 144 | **Lambda vs Kappa architecture** <br>`/walkthroughs/lambda-vs-kappa` | Data and integration | archimate | 🧪 Beta |
-| 145 | **Data mesh** <br>`/walkthroughs/data-mesh` | Data and integration | archimate | 🧪 Beta |
-| 146 | **Data mesh vs data fabric** <br>`/walkthroughs/data-mesh-vs-fabric` | Data and integration | archimate | 🧪 Beta |
-| 147 | **Lakehouse table formats: snapshots and time travel** <br>`/walkthroughs/lakehouse-table-formats` | Data and integration | archimate | 🧪 Beta |
-| 148 | **A dbt model DAG run** <br>`/walkthroughs/dbt-model-dag` | Data and integration | archimate | 🧪 Beta |
-| 149 | **Data lineage from source to dashboard** <br>`/walkthroughs/data-lineage` | Data and integration | archimate | 🧪 Beta |
-| 150 | **Master data management: the golden record** <br>`/walkthroughs/master-data-golden-record` | Data and integration | archimate | 🧪 Beta |
-| 151 | **Data quality checks in a pipeline** <br>`/walkthroughs/data-quality-checks` | Data and integration | archimate | 🧪 Beta |
-| 152 | **An iPaaS integration flow** <br>`/walkthroughs/ipaas-integration-flow` | Data and integration | archimate | 🧪 Beta |
-| 153 | **A GDPR subject access request** <br>`/walkthroughs/gdpr-subject-access-request` | Data and integration | archimate | 🧪 Beta |
-| 154 | **Database replication and failover** <br>`/walkthroughs/database-replication-failover` | Data and integration | archimate | 🧪 Beta |
-| 155 | **B-tree index lookup vs a full table scan** <br>`/walkthroughs/btree-index-vs-scan` | Data and integration | archimate | 🧪 Beta |
-| 156 | **Sharding and consistent hashing** <br>`/walkthroughs/sharding-consistent-hashing` | Data and integration | archimate | 🧪 Beta |
-| 157 | **Transaction isolation levels and locking** <br>`/walkthroughs/transaction-isolation-levels` | Data and integration | archimate | 🧪 Beta |
-| 158 | **The CAP theorem during a network partition** <br>`/walkthroughs/cap-theorem-partition` | Data and integration | archimate | 🧪 Beta |
-| 159 | **Transformer attention, visualised** <br>`/walkthroughs/transformer-attention` | AI | archimate | 🧪 Beta |
-| 160 | **Prompting vs RAG vs fine-tuning** <br>`/walkthroughs/prompting-rag-fine-tuning` | AI | decision | 🧪 Beta |
-| 161 | **Tokenisation and the context window** <br>`/walkthroughs/tokenisation-context-window` | AI | archimate | 🧪 Beta |
-| 162 | **Chunking strategies for RAG** <br>`/walkthroughs/rag-chunking-strategies` | AI | archimate | 🧪 Beta |
-| 163 | **Hybrid search and reranking** <br>`/walkthroughs/hybrid-search-reranking` | AI | archimate | 🧪 Beta |
-| 164 | **Vector index (HNSW) search** <br>`/walkthroughs/hnsw-vector-index` | AI | archimate | 🧪 Beta |
-| 165 | **GraphRAG** <br>`/walkthroughs/graphrag` | AI | archimate | 🧪 Beta |
-| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | AI | archimate | 🧪 Beta |
-| 167 | **Multi-agent orchestration** <br>`/walkthroughs/multi-agent-orchestration` | AI | archimate | 🧪 Beta |
-| 168 | **Prompt injection and guardrails** <br>`/walkthroughs/prompt-injection-guardrails` | AI | archimate | 🧪 Beta |
-| 169 | **LLM evaluation pipeline** <br>`/walkthroughs/llm-evaluation-pipeline` | AI | archimate | 🧪 Beta |
-| 170 | **LoRA fine-tuning** <br>`/walkthroughs/lora-fine-tuning` | AI | archimate | 🧪 Beta |
-| 171 | **Quantisation and models in the browser with WebGPU** <br>`/walkthroughs/quantisation-webgpu` | AI | archimate | 🧪 Beta |
-| 172 | **The MLOps lifecycle** <br>`/walkthroughs/mlops-lifecycle` | AI | archimate | 🧪 Beta |
-| 173 | **How diffusion image generation works** <br>`/walkthroughs/diffusion-image-generation` | AI | archimate | 🧪 Beta |
+| 1 | **Kerberos authentication, step by step** <br>`/walkthroughs/kerberos-authentication` | Identity and security | archimate | ✅ Live |
+| 2 | **NTLM challenge/response, and why it’s being retired** <br>`/walkthroughs/ntlm-challenge-response` | Identity and security | sequence | ✅ Live |
+| 3 | **OAuth 2.0 authorisation code + PKCE** <br>`/walkthroughs/oauth2-authorisation-code-pkce` | Identity and security | sequence | ✅ Live |
+| 4 | **SAML single sign-on: SP- and IdP-initiated** <br>`/walkthroughs/saml-single-sign-on` | Identity and security | sequence | ✅ Live |
+| 5 | **OpenID Connect: ID tokens vs access tokens** <br>`/walkthroughs/openid-connect-tokens` | Identity and security | sequence | ✅ Live |
+| 6 | **Entra ID Conditional Access policy evaluation** <br>`/walkthroughs/conditional-access-evaluation` | Identity and security | archimate | ✅ Live |
+| 7 | **MFA push with number matching** <br>`/walkthroughs/mfa-number-matching` | Identity and security | sequence | ✅ Live |
+| 8 | **Zero Trust request path** <br>`/walkthroughs/zero-trust-request-path` | Identity and security | archimate | ✅ Live |
+| 9 | **Ransomware kill chain and where each control stops it** <br>`/walkthroughs/ransomware-kill-chain` | Identity and security | archimate | ✅ Live |
+| 10 | **PKI and certificate chain validation** <br>`/walkthroughs/pki-certificate-chain` | Identity and security | network | ✅ Live |
+| 11 | **DNS resolution: recursive vs iterative, caching and TTL** <br>`/walkthroughs/dns-resolution` | Networking | network | ✅ Live |
+| 12 | **TLS 1.3 handshake** <br>`/walkthroughs/tls-13-handshake` | Networking | sequence | ✅ Live |
+| 13 | **TCP three-way handshake and teardown** <br>`/walkthroughs/tcp-handshake` | Networking | sequence | ✅ Live |
+| 14 | **DHCP DORA** <br>`/walkthroughs/dhcp-dora` | Networking | sequence | ✅ Live |
+| 15 | **NAT and port forwarding** <br>`/walkthroughs/nat-port-forwarding` | Networking | network | ✅ Live |
+| 16 | **BGP route propagation and a route leak** <br>`/walkthroughs/bgp-route-propagation` | Networking | network | ✅ Live |
+| 17 | **Site-to-site VPN vs ZTNA** <br>`/walkthroughs/vpn-vs-ztna` | Networking | network | ✅ Live |
+| 18 | **How a load balancer chooses a backend** <br>`/walkthroughs/load-balancer-backend-choice` | Networking | network | ✅ Live |
+| 19 | **CDN cache hit vs miss** <br>`/walkthroughs/cdn-cache-hit-miss` | Networking | network | ✅ Live |
+| 20 | **Mail flow with SPF, DKIM and DMARC checks** <br>`/walkthroughs/mail-flow-spf-dkim-dmarc` | Email | archimate | ✅ Live |
+| 21 | **Exchange hybrid mail routing** <br>`/walkthroughs/exchange-hybrid-mail-routing` | Email | archimate | ✅ Live |
+| 22 | **Azure hub-and-spoke packet path** <br>`/walkthroughs/azure-hub-spoke-packet-path` | Cloud and infrastructure | azure | ✅ Live |
+| 23 | **Private endpoint DNS resolution** <br>`/walkthroughs/private-endpoint-dns` | Cloud and infrastructure | azure | ✅ Live |
+| 24 | **Autoscaling under load** <br>`/walkthroughs/autoscaling-under-load` | Cloud and infrastructure | network | ✅ Live |
+| 25 | **Kubernetes: pod scheduling and a Service request** <br>`/walkthroughs/kubernetes-service-request` | Cloud and infrastructure | network | ✅ Live |
+| 26 | **Container build → registry → deploy** <br>`/walkthroughs/container-build-deploy` | Cloud and infrastructure | c4 | ✅ Live |
+| 27 | **Blue/green vs canary deployment** <br>`/walkthroughs/blue-green-vs-canary` | Cloud and infrastructure | network | ✅ Live |
+| 28 | **Backup 3-2-1 and a restore** <br>`/walkthroughs/backup-3-2-1-restore` | Cloud and infrastructure | network | ✅ Live |
+| 29 | **Disaster recovery failover and failback** <br>`/walkthroughs/dr-failover-failback` | Cloud and infrastructure | network | ✅ Live |
+| 30 | **ArchiMate in 5 minutes** <br>`/walkthroughs/archimate-in-5-minutes` | Architecture | archimate | ✅ Live |
+| 31 | **C4 in 5 minutes** <br>`/walkthroughs/c4-in-5-minutes` | Architecture | c4 | ✅ Live |
+| 32 | **TOGAF in 5 minutes** <br>`/walkthroughs/togaf-in-5-minutes` | Architecture | togaf | ✅ Live |
+| 33 | **One request through all ArchiMate layers** <br>`/walkthroughs/request-through-all-layers` | Architecture | archimate | ✅ Live |
+| 34 | **Capability map to application mapping** <br>`/walkthroughs/capability-to-application-map` | Architecture | archimate | ✅ Live |
+| 35 | **Value stream walkthrough** <br>`/walkthroughs/value-stream` | Architecture | archimate | ✅ Live |
+| 36 | **Baseline → transition → target architecture** <br>`/walkthroughs/baseline-to-target-architecture` | Architecture | archimate | ✅ Live |
+| 37 | **Motivation chain: stakeholder to requirement** <br>`/walkthroughs/motivation-chain` | Architecture | archimate | ✅ Live |
+| 38 | **ETL vs ELT** <br>`/walkthroughs/etl-vs-elt` | Data and integration | c4 | ✅ Live |
+| 39 | **Event-driven architecture: publish/subscribe fan-out** <br>`/walkthroughs/event-driven-pub-sub` | Data and integration | c4 | ✅ Live |
+| 40 | **Change data capture (CDC) replication** <br>`/walkthroughs/change-data-capture` | Data and integration | c4 | ✅ Live |
+| 41 | **API gateway request lifecycle** <br>`/walkthroughs/api-gateway-lifecycle` | Data and integration | c4 | ✅ Live |
+| 42 | **Medallion lakehouse: bronze → silver → gold** <br>`/walkthroughs/medallion-lakehouse` | Data and integration | c4 | ✅ Live |
+| 43 | **How an LLM request flows** <br>`/walkthroughs/llm-request-flow` | AI | c4 | ✅ Live |
+| 44 | **Retrieval-augmented generation (RAG)** <br>`/walkthroughs/rag-retrieval-augmented-generation` | AI | c4 | ✅ Live |
+| 45 | **Embeddings and vector search** <br>`/walkthroughs/embeddings-vector-search` | AI | c4 | ✅ Live |
+| 46 | **An AI agent calling tools** <br>`/walkthroughs/ai-agent-tool-calls` | AI | sequence | ✅ Live |
+| 47 | **Incident lifecycle and escalation** <br>`/walkthroughs/incident-lifecycle` | ITSM and SRE | archimate | ✅ Live |
+| 48 | **Change advisory board (CAB) flow** <br>`/walkthroughs/change-advisory-board` | ITSM and SRE | archimate | ✅ Live |
+| 49 | **SLOs and error budget burn** <br>`/walkthroughs/slo-error-budget-burn` | ITSM and SRE | c4 | ✅ Live |
+| 50 | **Alert → on-call → post-mortem** <br>`/walkthroughs/alert-on-call-postmortem` | ITSM and SRE | sequence | ✅ Live |
+| 51 | **Git branching: trunk-based vs GitFlow** <br>`/walkthroughs/git-branching-strategies` | Developer | c4 | ✅ Live |
+| 52 | **CI/CD pipeline stages** <br>`/walkthroughs/cicd-pipeline-stages` | Developer | c4 | ✅ Live |
+| 53 | **What happens when you type a URL** <br>`/walkthroughs/what-happens-when-you-type-a-url` | Developer | network | ✅ Live |
+| 54 | **X1. Resource hierarchy: AWS, Azure, Google Cloud and OCI compared** <br>`/walkthroughs/cloud-resource-hierarchy` | Cloud and infrastructure | archimate | ✅ Live |
+| 55 | **AWS IAM policy evaluation logic** <br>`/walkthroughs/aws-iam-policy-evaluation` | Cloud and infrastructure | decision | ✅ Live |
+| 56 | **X2. A packet from the internet to a private VM, four clouds compared** <br>`/walkthroughs/cloud-internet-to-private-vm` | Cloud and infrastructure | archimate | ✅ Live |
+| 57 | **X3. Policy evaluation at a glance, four clouds compared** <br>`/walkthroughs/cloud-policy-evaluation-overview` | Cloud and infrastructure | archimate | ✅ Live |
+| 58 | **X4. Landing zones, four clouds compared** <br>`/walkthroughs/cloud-landing-zones-compared` | Cloud and infrastructure | archimate | ✅ Live |
+| 59 | **X5. Private connectivity to on-premises, four clouds compared** <br>`/walkthroughs/cloud-private-connectivity` | Cloud and infrastructure | archimate | ✅ Live |
+| 60 | **X6. A serverless request, four clouds compared** <br>`/walkthroughs/cloud-serverless-request` | Cloud and infrastructure | archimate | ✅ Live |
+| 61 | **The TOGAF ADM cycle** <br>`/walkthroughs/togaf-adm-cycle` | Architecture | togaf | ✅ Live |
+| 62 | **ADM Phase A: request to Statement of Architecture Work** <br>`/walkthroughs/togaf-phase-a` | Architecture | archimate | ✅ Live |
+| 63 | **Gap analysis: baseline vs target** <br>`/walkthroughs/gap-analysis` | Architecture | archimate | ✅ Live |
+| 64 | **Architecture Building Blocks to Solution Building Blocks** <br>`/walkthroughs/building-blocks-abb-sbb` | Architecture | archimate | ✅ Live |
+| 65 | **Architecture Repository and the Enterprise Continuum** <br>`/walkthroughs/architecture-repository-continuum` | Architecture | archimate | ✅ Live |
+| 66 | **Architecture governance: an ARB decision** <br>`/walkthroughs/arb-decision-flow` | Architecture | archimate | ✅ Live |
+| 67 | **Stakeholders, concerns and viewpoints** <br>`/walkthroughs/stakeholders-viewpoints` | Architecture | archimate | ✅ Live |
+| 68 | **Work packages, deliverables and plateaus** <br>`/walkthroughs/implementation-migration` | Architecture | archimate | ✅ Live |
+| 69 | **A business process in ArchiMate** <br>`/walkthroughs/business-process-in-archimate` | Architecture | archimate | ✅ Live |
+| 70 | **C4 zoom: context to code** <br>`/walkthroughs/c4-zoom` | Architecture | c4 | ✅ Live |
+| 71 | **Application portfolio rationalisation with TIME** <br>`/walkthroughs/application-portfolio-time` | Architecture | archimate | ✅ Live |
+| 72 | **How integration styles evolved** <br>`/walkthroughs/integration-styles-evolution` | Architecture | archimate | ✅ Live |
+| 73 | **Strangler fig migration of a legacy system** <br>`/walkthroughs/strangler-fig-migration` | Architecture | archimate | ✅ Live |
+| 74 | **Monolith to microservices decomposition** <br>`/walkthroughs/monolith-to-microservices` | Architecture | archimate | ✅ Live |
+| 75 | **Domain-driven design: bounded contexts** <br>`/walkthroughs/ddd-bounded-contexts` | Architecture | archimate | ✅ Live |
+| 76 | **CQRS and event sourcing** <br>`/walkthroughs/cqrs-event-sourcing` | Architecture | archimate | ✅ Live |
+| 77 | **Saga pattern: orchestration vs choreography** <br>`/walkthroughs/saga-pattern` | Architecture | archimate | ✅ Live |
+| 78 | **Resilience patterns: retry, circuit breaker, bulkhead** <br>`/walkthroughs/resilience-patterns` | Architecture | archimate | ✅ Live |
+| 79 | **Multi-tenancy models: silo, pool, bridge** <br>`/walkthroughs/multi-tenancy-models` | Architecture | archimate | ✅ Live |
+| 80 | **Cloud migration strategies: the 7 Rs** <br>`/walkthroughs/cloud-migration-7rs` | Architecture | archimate | ✅ Live |
+| 81 | **Well-Architected trade-offs** <br>`/walkthroughs/well-architected-tradeoffs` | Architecture | archimate | ✅ Live |
+| 82 | **AWS VPC packet path** <br>`/walkthroughs/aws-vpc-packet-path` | Cloud and infrastructure | aws | ✅ Live |
+| 83 | **AWS Organizations, OUs and SCP inheritance** <br>`/walkthroughs/aws-organizations-scp-inheritance` | Cloud and infrastructure | aws | ✅ Live |
+| 84 | **AWS Control Tower landing zone** <br>`/walkthroughs/aws-control-tower-landing-zone` | Cloud and infrastructure | aws | ✅ Live |
+| 85 | **AWS Transit Gateway hub with Direct Connect and VPN** <br>`/walkthroughs/aws-transit-gateway-hub` | Cloud and infrastructure | aws | ✅ Live |
+| 86 | **AWS PrivateLink and VPC endpoints** <br>`/walkthroughs/aws-privatelink-endpoints` | Cloud and infrastructure | aws | ✅ Live |
+| 87 | **AWS serverless request: API Gateway, Lambda, DynamoDB** <br>`/walkthroughs/aws-serverless-request` | Cloud and infrastructure | aws | ✅ Live |
+| 88 | **CloudFront and S3 with Origin Access Control** <br>`/walkthroughs/aws-cloudfront-s3-oac` | Cloud and infrastructure | aws | ✅ Live |
+| 89 | **Route 53 routing policies** <br>`/walkthroughs/aws-route53-routing-policies` | Cloud and infrastructure | aws | ✅ Live |
+| 90 | **RDS Multi-AZ failover and Aurora Global Database** <br>`/walkthroughs/aws-rds-multi-az-failover` | Cloud and infrastructure | aws | ✅ Live |
+| 91 | **EventBridge fan-out and Step Functions** <br>`/walkthroughs/aws-eventbridge-step-functions` | Cloud and infrastructure | aws | ✅ Live |
+| 92 | **Cross-account access with STS role assumption** <br>`/walkthroughs/aws-cross-account-sts` | Cloud and infrastructure | aws | ✅ Live |
+| 93 | **Azure management groups, subscriptions and resource groups** <br>`/walkthroughs/azure-management-hierarchy` | Cloud and infrastructure | azure | ✅ Live |
+| 94 | **Azure RBAC evaluation, including deny assignments** <br>`/walkthroughs/azure-rbac-evaluation` | Cloud and infrastructure | decision | ✅ Live |
+| 95 | **Azure Policy effects** <br>`/walkthroughs/azure-policy-effects` | Cloud and infrastructure | decision | ✅ Live |
+| 96 | **Azure landing zone build-out** <br>`/walkthroughs/azure-landing-zone` | Cloud and infrastructure | azure | ✅ Live |
+| 97 | **Front Door, Application Gateway WAF and App Service** <br>`/walkthroughs/azure-front-door-app-gateway` | Cloud and infrastructure | azure | ✅ Live |
+| 98 | **Azure Virtual WAN and ExpressRoute** <br>`/walkthroughs/azure-virtual-wan-expressroute` | Cloud and infrastructure | azure | ✅ Live |
+| 99 | **Managed identity token flow to Key Vault** <br>`/walkthroughs/azure-managed-identity-key-vault` | Cloud and infrastructure | azure | ✅ Live |
+| 100 | **Entra Connect and Cloud Sync: AD to Entra ID** <br>`/walkthroughs/entra-connect-sync` | Identity and security | azure | ✅ Live |
+| 101 | **Privileged Identity Management: just-in-time activation** <br>`/walkthroughs/entra-pim-activation` | Identity and security | azure | ✅ Live |
+| 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Identity and security | azure | ✅ Live |
+| 103 | **AKS: ingress to pod** <br>`/walkthroughs/aks-ingress-to-pod` | Cloud and infrastructure | azure | ✅ Live |
+| 104 | **Azure Arc for on-premises servers** <br>`/walkthroughs/azure-arc-servers` | Cloud and infrastructure | azure | ✅ Live |
+| 105 | **Google Cloud resource hierarchy and organisation policies** <br>`/walkthroughs/gcp-resource-hierarchy-org-policy` | Cloud and infrastructure | archimate | ✅ Live |
+| 106 | **Google Cloud Shared VPC** <br>`/walkthroughs/gcp-shared-vpc` | Cloud and infrastructure | archimate | ✅ Live |
+| 107 | **Cloud Run: request and scale to zero** <br>`/walkthroughs/gcp-cloud-run-scale-to-zero` | Cloud and infrastructure | archimate | ✅ Live |
+| 108 | **Identity-Aware Proxy and BeyondCorp** <br>`/walkthroughs/gcp-identity-aware-proxy` | Cloud and infrastructure | archimate | ✅ Live |
+| 109 | **BigQuery query execution** <br>`/walkthroughs/gcp-bigquery-query-execution` | Data and integration | archimate | ✅ Live |
+| 110 | **OCI tenancy and compartments** <br>`/walkthroughs/oci-tenancy-compartments` | Cloud and infrastructure | archimate | ✅ Live |
+| 111 | **OCI IAM policy evaluation** <br>`/walkthroughs/oci-iam-policy-evaluation` | Cloud and infrastructure | decision | ✅ Live |
+| 112 | **OCI VCN packet path** <br>`/walkthroughs/oci-vcn-packet-path` | Cloud and infrastructure | archimate | ✅ Live |
+| 113 | **OCI dynamic groups and instance principals** <br>`/walkthroughs/oci-dynamic-groups-instance-principals` | Cloud and infrastructure | archimate | ✅ Live |
+| 114 | **OCI FastConnect and DRG hub** <br>`/walkthroughs/oci-fastconnect-drg` | Cloud and infrastructure | archimate | ✅ Live |
+| 115 | **OCI landing zone** <br>`/walkthroughs/oci-landing-zone` | Cloud and infrastructure | archimate | ✅ Live |
+| 116 | **Autonomous Database: provisioning, scaling and Data Guard** <br>`/walkthroughs/oci-autonomous-database` | Cloud and infrastructure | archimate | ✅ Live |
+| 117 | **Oracle Fusion security model** <br>`/walkthroughs/fusion-security-model` | Enterprise applications (Oracle, SAP) | decision | ✅ Live |
+| 118 | **Oracle Fusion Procure-to-Pay** <br>`/walkthroughs/fusion-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 119 | **Oracle Fusion Order-to-Cash** <br>`/walkthroughs/fusion-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 120 | **Oracle Fusion Record-to-Report** <br>`/walkthroughs/fusion-record-to-report` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 121 | **Hire-to-Retire in Oracle Fusion HCM** <br>`/walkthroughs/fusion-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 122 | **Bulk load with FBDI** <br>`/walkthroughs/fusion-fbdi-bulk-load` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 123 | **Integration via Oracle Integration (OIC)** <br>`/walkthroughs/fusion-oracle-integration` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 124 | **Fusion reporting: OTBI, BI Publisher, BICC** <br>`/walkthroughs/fusion-reporting-paths` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 125 | **The Fusion quarterly update cycle** <br>`/walkthroughs/fusion-quarterly-updates` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 126 | **SSO into Oracle Fusion with Entra ID** <br>`/walkthroughs/fusion-sso-entra` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 127 | **Passkeys and FIDO2 WebAuthn** <br>`/walkthroughs/passkeys-webauthn` | Identity and security | archimate | ✅ Live |
+| 128 | **Adversary-in-the-middle phishing and token theft** <br>`/walkthroughs/aitm-phishing-token-theft` | Identity and security | archimate | ✅ Live |
+| 129 | **Active Directory attack paths: the defender’s view** <br>`/walkthroughs/ad-attack-paths-defender-view` | Identity and security | archimate | ✅ Live |
+| 130 | **Tiered admin model and privileged access workstations** <br>`/walkthroughs/tiered-admin-paws` | Identity and security | archimate | ✅ Live |
+| 131 | **Windows LAPS** <br>`/walkthroughs/windows-laps` | Identity and security | archimate | ✅ Live |
+| 132 | **EDR: detect, contain, remediate** <br>`/walkthroughs/edr-detect-contain-remediate` | Identity and security | archimate | ✅ Live |
+| 133 | **SIEM to SOAR pipeline** <br>`/walkthroughs/siem-soar-pipeline` | Identity and security | archimate | ✅ Live |
+| 134 | **The vulnerability management lifecycle** <br>`/walkthroughs/vulnerability-management-lifecycle` | Identity and security | archimate | ✅ Live |
+| 135 | **Certificate automation with ACME** <br>`/walkthroughs/acme-certificate-automation` | Identity and security | archimate | ✅ Live |
+| 136 | **Secrets management and rotation** <br>`/walkthroughs/secrets-management-rotation` | Identity and security | archimate | ✅ Live |
+| 137 | **mTLS in a service mesh** <br>`/walkthroughs/service-mesh-mtls` | Identity and security | archimate | ✅ Live |
+| 138 | **Software supply chain: SBOM, signing, provenance** <br>`/walkthroughs/software-supply-chain` | Identity and security | archimate | ✅ Live |
+| 139 | **Sensitivity labels and DLP** <br>`/walkthroughs/sensitivity-labels-dlp` | Identity and security | archimate | ✅ Live |
+| 140 | **DDoS mitigation layers** <br>`/walkthroughs/ddos-mitigation-layers` | Identity and security | archimate | ✅ Live |
+| 141 | **A star schema query** <br>`/walkthroughs/star-schema-query` | Data and integration | archimate | ✅ Live |
+| 142 | **Kafka partitions, consumer groups and offsets** <br>`/walkthroughs/kafka-partitions-consumer-groups` | Data and integration | archimate | ✅ Live |
+| 143 | **Stream processing windows** <br>`/walkthroughs/stream-processing-windows` | Data and integration | archimate | ✅ Live |
+| 144 | **Lambda vs Kappa architecture** <br>`/walkthroughs/lambda-vs-kappa` | Data and integration | archimate | ✅ Live |
+| 145 | **Data mesh** <br>`/walkthroughs/data-mesh` | Data and integration | archimate | ✅ Live |
+| 146 | **Data mesh vs data fabric** <br>`/walkthroughs/data-mesh-vs-fabric` | Data and integration | archimate | ✅ Live |
+| 147 | **Lakehouse table formats: snapshots and time travel** <br>`/walkthroughs/lakehouse-table-formats` | Data and integration | archimate | ✅ Live |
+| 148 | **A dbt model DAG run** <br>`/walkthroughs/dbt-model-dag` | Data and integration | archimate | ✅ Live |
+| 149 | **Data lineage from source to dashboard** <br>`/walkthroughs/data-lineage` | Data and integration | archimate | ✅ Live |
+| 150 | **Master data management: the golden record** <br>`/walkthroughs/master-data-golden-record` | Data and integration | archimate | ✅ Live |
+| 151 | **Data quality checks in a pipeline** <br>`/walkthroughs/data-quality-checks` | Data and integration | archimate | ✅ Live |
+| 152 | **An iPaaS integration flow** <br>`/walkthroughs/ipaas-integration-flow` | Data and integration | archimate | ✅ Live |
+| 153 | **A GDPR subject access request** <br>`/walkthroughs/gdpr-subject-access-request` | Data and integration | archimate | ✅ Live |
+| 154 | **Database replication and failover** <br>`/walkthroughs/database-replication-failover` | Data and integration | archimate | ✅ Live |
+| 155 | **B-tree index lookup vs a full table scan** <br>`/walkthroughs/btree-index-vs-scan` | Data and integration | archimate | ✅ Live |
+| 156 | **Sharding and consistent hashing** <br>`/walkthroughs/sharding-consistent-hashing` | Data and integration | archimate | ✅ Live |
+| 157 | **Transaction isolation levels and locking** <br>`/walkthroughs/transaction-isolation-levels` | Data and integration | archimate | ✅ Live |
+| 158 | **The CAP theorem during a network partition** <br>`/walkthroughs/cap-theorem-partition` | Data and integration | archimate | ✅ Live |
+| 159 | **Transformer attention, visualised** <br>`/walkthroughs/transformer-attention` | AI | archimate | ✅ Live |
+| 160 | **Prompting vs RAG vs fine-tuning** <br>`/walkthroughs/prompting-rag-fine-tuning` | AI | decision | ✅ Live |
+| 161 | **Tokenisation and the context window** <br>`/walkthroughs/tokenisation-context-window` | AI | archimate | ✅ Live |
+| 162 | **Chunking strategies for RAG** <br>`/walkthroughs/rag-chunking-strategies` | AI | archimate | ✅ Live |
+| 163 | **Hybrid search and reranking** <br>`/walkthroughs/hybrid-search-reranking` | AI | archimate | ✅ Live |
+| 164 | **Vector index (HNSW) search** <br>`/walkthroughs/hnsw-vector-index` | AI | archimate | ✅ Live |
+| 165 | **GraphRAG** <br>`/walkthroughs/graphrag` | AI | archimate | ✅ Live |
+| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | AI | archimate | ✅ Live |
+| 167 | **Multi-agent orchestration** <br>`/walkthroughs/multi-agent-orchestration` | AI | archimate | ✅ Live |
+| 168 | **Prompt injection and guardrails** <br>`/walkthroughs/prompt-injection-guardrails` | AI | archimate | ✅ Live |
+| 169 | **LLM evaluation pipeline** <br>`/walkthroughs/llm-evaluation-pipeline` | AI | archimate | ✅ Live |
+| 170 | **LoRA fine-tuning** <br>`/walkthroughs/lora-fine-tuning` | AI | archimate | ✅ Live |
+| 171 | **Quantisation and models in the browser with WebGPU** <br>`/walkthroughs/quantisation-webgpu` | AI | archimate | ✅ Live |
+| 172 | **The MLOps lifecycle** <br>`/walkthroughs/mlops-lifecycle` | AI | archimate | ✅ Live |
+| 173 | **How diffusion image generation works** <br>`/walkthroughs/diffusion-image-generation` | AI | archimate | ✅ Live |
 | 174 | **The shared responsibility model** <br>`/walkthroughs/shared-responsibility-model` | Cloud and infrastructure | archimate | 📋 Planned |
 | 175 | **Active-active vs active-passive multi-region** <br>`/walkthroughs/active-active-vs-passive` | Cloud and infrastructure | archimate | 📋 Planned |
 | 176 | **Infrastructure as code: plan, apply, drift** <br>`/walkthroughs/iac-plan-apply-drift` | Cloud and infrastructure | archimate | 📋 Planned |
