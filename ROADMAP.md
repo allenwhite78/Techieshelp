@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), and all of wave 16’s data and AI walkthroughs (132–164): 116 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), and the first AWS walkthroughs (72, 74–78): 122 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-116 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+122 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -633,12 +633,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 79 | **Multi-tenancy models: silo, pool, bridge** <br>`/walkthroughs/multi-tenancy-models` | Architecture | archimate | 🧪 Beta |
 | 80 | **Cloud migration strategies: the 7 Rs** <br>`/walkthroughs/cloud-migration-7rs` | Architecture | archimate | 🧪 Beta |
 | 81 | **Well-Architected trade-offs** <br>`/walkthroughs/well-architected-tradeoffs` | Architecture | archimate | 🧪 Beta |
-| 82 | **AWS VPC packet path** <br>`/walkthroughs/aws-vpc-packet-path` | Cloud and infrastructure | aws | 📋 Planned |
-| 83 | **AWS Organizations, OUs and SCP inheritance** <br>`/walkthroughs/aws-organizations-scp-inheritance` | Cloud and infrastructure | aws | 📋 Planned |
-| 84 | **AWS Control Tower landing zone** <br>`/walkthroughs/aws-control-tower-landing-zone` | Cloud and infrastructure | aws | 📋 Planned |
-| 85 | **AWS Transit Gateway hub with Direct Connect and VPN** <br>`/walkthroughs/aws-transit-gateway-hub` | Cloud and infrastructure | aws | 📋 Planned |
-| 86 | **AWS PrivateLink and VPC endpoints** <br>`/walkthroughs/aws-privatelink-endpoints` | Cloud and infrastructure | aws | 📋 Planned |
-| 87 | **AWS serverless request: API Gateway, Lambda, DynamoDB** <br>`/walkthroughs/aws-serverless-request` | Cloud and infrastructure | aws | 📋 Planned |
+| 82 | **AWS VPC packet path** <br>`/walkthroughs/aws-vpc-packet-path` | Cloud and infrastructure | aws | 🧪 Beta |
+| 83 | **AWS Organizations, OUs and SCP inheritance** <br>`/walkthroughs/aws-organizations-scp-inheritance` | Cloud and infrastructure | aws | 🧪 Beta |
+| 84 | **AWS Control Tower landing zone** <br>`/walkthroughs/aws-control-tower-landing-zone` | Cloud and infrastructure | aws | 🧪 Beta |
+| 85 | **AWS Transit Gateway hub with Direct Connect and VPN** <br>`/walkthroughs/aws-transit-gateway-hub` | Cloud and infrastructure | aws | 🧪 Beta |
+| 86 | **AWS PrivateLink and VPC endpoints** <br>`/walkthroughs/aws-privatelink-endpoints` | Cloud and infrastructure | aws | 🧪 Beta |
+| 87 | **AWS serverless request: API Gateway, Lambda, DynamoDB** <br>`/walkthroughs/aws-serverless-request` | Cloud and infrastructure | aws | 🧪 Beta |
 | 88 | **CloudFront and S3 with Origin Access Control** <br>`/walkthroughs/aws-cloudfront-s3-oac` | Cloud and infrastructure | aws | 📋 Planned |
 | 89 | **Route 53 routing policies** <br>`/walkthroughs/aws-route53-routing-policies` | Cloud and infrastructure | aws | 📋 Planned |
 | 90 | **RDS Multi-AZ failover and Aurora Global Database** <br>`/walkthroughs/aws-rds-multi-az-failover` | Cloud and infrastructure | aws | 📋 Planned |
