@@ -380,16 +380,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('aws-cross-account-sts', 'Cross-account access with STS role assumption', 'cloud-infrastructure', 'aws', 'beta'),
     intro: 'Role assumption is how AWS accounts work together without shared users or long-lived keys. This walkthrough lets a CI pipeline deploy into a prod account: the trust policy, both sides’ permissions, STS credentials, the session’s limits, logging and external IDs.',
   },
-  W('azure-management-hierarchy', 'Azure management groups, subscriptions and resource groups', 'cloud-infrastructure', 'azure'),
+  {
+    ...W('azure-management-hierarchy', 'Azure management groups, subscriptions and resource groups', 'cloud-infrastructure', 'azure', 'beta'),
+    intro: 'Every Azure resource sits in a hierarchy that decides who can manage it and what rules apply. This walkthrough builds that hierarchy from the tenant root down to a VM, then shows a policy and a role assignment flowing down and a request that one allows and the other denies.',
+  },
   {
     ...W('azure-rbac-evaluation', 'Azure RBAC evaluation, including deny assignments', 'cloud-infrastructure', 'decision', 'beta'),
     intro: 'Azure decides every request by checking deny assignments first, then the role assignments for the user and their groups at the resource’s scope or inherited from above, then whether a role includes the action, then any role assignment condition. This decision walkthrough lights up that path for four preset scenarios, with the deciding role definition, assignment or condition highlighted beside the tree.',
   },
-  W('azure-policy-effects', 'Azure Policy effects', 'cloud-infrastructure', 'decision'),
-  W('azure-landing-zone', 'Azure landing zone build-out', 'cloud-infrastructure', 'azure'),
-  W('azure-front-door-app-gateway', 'Front Door, Application Gateway WAF and App Service', 'cloud-infrastructure', 'azure'),
-  W('azure-virtual-wan-expressroute', 'Azure Virtual WAN and ExpressRoute', 'cloud-infrastructure', 'azure'),
-  W('azure-managed-identity-key-vault', 'Managed identity token flow to Key Vault', 'cloud-infrastructure', 'azure'),
+  {
+    ...W('azure-policy-effects', 'Azure Policy effects', 'cloud-infrastructure', 'decision', 'beta'),
+    intro: 'Azure Policy effects run in a fixed order, which decides what you see when a deployment fails or a resource changes. This decision walkthrough follows four requests through it, from a region that is denied to a missing tag that is added and logs that are switched on after creation.',
+  },
+  {
+    ...W('azure-landing-zone', 'Azure landing zone build-out', 'cloud-infrastructure', 'azure', 'beta'),
+    intro: 'Microsoft’s landing zone design is the usual starting point for an Azure estate. This walkthrough builds it up: the management groups, the platform subscriptions for identity, management and connectivity, policies by group, and a new subscription vended for an application team.',
+  },
+  {
+    ...W('azure-front-door-app-gateway', 'Front Door, Application Gateway WAF and App Service', 'cloud-infrastructure', 'azure', 'beta'),
+    intro: 'Many Azure web apps sit behind both Front Door and Application Gateway. This walkthrough follows a shopper’s request from the edge to the region and over a private endpoint to App Service, showing what each layer does and how each one only accepts traffic from the last.',
+  },
+  {
+    ...W('azure-virtual-wan-expressroute', 'Azure Virtual WAN and ExpressRoute', 'cloud-infrastructure', 'azure', 'beta'),
+    intro: 'Virtual WAN takes over the hub-and-spoke networking you would otherwise build yourself. This walkthrough connects spokes, a branch over VPN and a data centre over ExpressRoute to a managed hub, then adds a firewall and a second region.',
+  },
+  {
+    ...W('azure-managed-identity-key-vault', 'Managed identity token flow to Key Vault', 'cloud-infrastructure', 'azure', 'beta'),
+    intro: 'Managed identity is how Azure apps avoid storing passwords. This walkthrough follows a web app getting a token from Microsoft Entra ID through its local identity endpoint and using it to read a secret from Key Vault, with the RBAC check on the way.',
+  },
   W('entra-connect-sync', 'Entra Connect and Cloud Sync: AD to Entra ID', 'identity-security', 'azure'),
   W('entra-pim-activation', 'Privileged Identity Management: just-in-time activation', 'identity-security', 'azure'),
   W('intune-compliance-conditional-access', 'Intune enrolment, compliance and Conditional Access', 'identity-security', 'azure'),
