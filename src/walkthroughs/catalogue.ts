@@ -514,13 +514,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('siem-soar-pipeline', 'SIEM to SOAR pipeline', 'identity-security', 'archimate', 'beta'),
     intro: 'A SIEM finds threats; SOAR acts on them. This walkthrough follows a suspicious sign-in from log collection through a detection rule, an incident, automatic enrichment and an approved playbook that contains it in seconds.',
   },
-  W('vulnerability-management-lifecycle', 'The vulnerability management lifecycle', 'identity-security', 'archimate'),
-  W('acme-certificate-automation', 'Certificate automation with ACME', 'identity-security', 'archimate'),
-  W('secrets-management-rotation', 'Secrets management and rotation', 'identity-security', 'archimate'),
-  W('service-mesh-mtls', 'mTLS in a service mesh', 'identity-security', 'archimate'),
-  W('software-supply-chain', 'Software supply chain: SBOM, signing, provenance', 'identity-security', 'archimate'),
-  W('sensitivity-labels-dlp', 'Sensitivity labels and DLP', 'identity-security', 'archimate'),
-  W('ddos-mitigation-layers', 'DDoS mitigation layers', 'identity-security', 'archimate'),
+  {
+    ...W('vulnerability-management-lifecycle', 'The vulnerability management lifecycle', 'identity-security', 'archimate', 'beta'),
+    intro: 'Most teams have more vulnerabilities than time. This walkthrough follows one finding through the lifecycle, from inventory and scanning to prioritising by real-world risk with EPSS and the KEV catalog, fixing, verifying and handling an exception.',
+  },
+  {
+    ...W('acme-certificate-automation', 'Certificate automation with ACME', 'identity-security', 'archimate', 'beta'),
+    intro: 'Short certificate lifetimes make manual renewals unworkable. This walkthrough follows ACME as a server gets a certificate on its own: placing an order, passing an HTTP-01 or DNS-01 challenge, sending a CSR and renewing on schedule.',
+  },
+  {
+    ...W('secrets-management-rotation', 'Secrets management and rotation', 'identity-security', 'archimate', 'beta'),
+    intro: 'Leaked keys are behind many breaches. This walkthrough moves an application’s secrets into a secrets manager, authenticates with workload identity, issues a short-lived database user, rotates a static API key with no downtime and blocks leaks in commits.',
+  },
+  {
+    ...W('service-mesh-mtls', 'mTLS in a service mesh', 'identity-security', 'archimate', 'beta'),
+    intro: 'Service meshes make encrypting and authenticating every internal call routine. This walkthrough issues workload certificates, follows a call through two proxies doing mutual TLS, applies an identity-based policy and shows strict mode refusing an outsider.',
+  },
+  {
+    ...W('software-supply-chain', 'Software supply chain: SBOM, signing, provenance', 'identity-security', 'archimate', 'beta'),
+    intro: 'Proving where software came from is now a core security control. This walkthrough follows a commit through a CI build that produces an SBOM and SLSA provenance, keyless signing with Sigstore and a deploy-time check that refuses anything unsigned.',
+  },
+  {
+    ...W('sensitivity-labels-dlp', 'Sensitivity labels and DLP', 'identity-security', 'archimate', 'beta'),
+    intro: 'Labels and DLP protect data wherever it goes. This walkthrough labels a salary spreadsheet, then follows three attempts to move it, by email, by upload and by copy, and shows what Microsoft Purview stops each time.',
+  },
+  {
+    ...W('ddos-mitigation-layers', 'DDoS mitigation layers', 'identity-security', 'archimate', 'beta'),
+    intro: 'DDoS attacks come at several layers at once. This walkthrough follows a flood through a provider’s network, the edge, a WAF and CDN to a protected origin, showing which layer handles which kind of attack and why a plan matters.',
+  },
   {
     ...W('star-schema-query', 'A star schema query', 'data-integration', 'archimate', 'beta'),
     intro: 'Star schemas are how most data warehouses are shaped. This walkthrough builds one for a retailer, a sales fact table with date, product, store and customer dimensions, and follows one business question through it: filtering dimensions, joining to the facts and adding up the result.',
