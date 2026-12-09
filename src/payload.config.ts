@@ -36,7 +36,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' · Techies Help admin' },
+    meta: { titleSuffix: ' · Techies Help admin', icons: [{ rel: 'icon', type: 'image/x-icon', url: '/favicon.ico' }, { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' }] },
     theme: 'dark',
     avatar: 'default',
   },

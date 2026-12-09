@@ -45,7 +45,10 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     verification: siteVerification(i),
     other: i.adsenseEnabled && i.adsenseClientId ? { 'google-adsense-account': i.adsenseClientId } : undefined,
-    icons: { icon: '/icon.svg' },
+    icons: {
+      icon: [{ url: '/favicon.ico', sizes: '16x16 32x32 48x48' }, { url: '/icon.png', type: 'image/png', sizes: '160x160' }],
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+    },
   }
 }
 
