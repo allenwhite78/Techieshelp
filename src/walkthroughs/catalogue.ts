@@ -486,13 +486,34 @@ export const WALKTHROUGHS: CatalogueItem[] = [
   W('fusion-reporting-paths', 'Fusion reporting: OTBI, BI Publisher, BICC', 'enterprise-apps', 'archimate'),
   W('fusion-quarterly-updates', 'The Fusion quarterly update cycle', 'enterprise-apps', 'archimate'),
   W('fusion-sso-entra', 'SSO into Oracle Fusion with Entra ID', 'enterprise-apps', 'archimate'),
-  W('passkeys-webauthn', 'Passkeys and FIDO2 WebAuthn', 'identity-security', 'archimate'),
-  W('aitm-phishing-token-theft', 'Adversary-in-the-middle phishing and token theft', 'identity-security', 'archimate'),
-  W('ad-attack-paths-defender-view', 'Active Directory attack paths: the defender’s view', 'identity-security', 'archimate'),
-  W('tiered-admin-paws', 'Tiered admin model and privileged access workstations', 'identity-security', 'archimate'),
-  W('windows-laps', 'Windows LAPS', 'identity-security', 'archimate'),
-  W('edr-detect-contain-remediate', 'EDR: detect, contain, remediate', 'identity-security', 'archimate'),
-  W('siem-soar-pipeline', 'SIEM to SOAR pipeline', 'identity-security', 'archimate'),
+  {
+    ...W('passkeys-webauthn', 'Passkeys and FIDO2 WebAuthn', 'identity-security', 'archimate', 'beta'),
+    intro: 'Passkeys are replacing passwords across major platforms and services. This walkthrough registers a passkey, signs in with it, and shows the moment a look-alike phishing site is offered nothing, then explains synced and device-bound passkeys.',
+  },
+  {
+    ...W('aitm-phishing-token-theft', 'Adversary-in-the-middle phishing and token theft', 'identity-security', 'archimate', 'beta'),
+    intro: 'Adversary-in-the-middle phishing is how many accounts with MFA still get taken over. This walkthrough follows a relayed sign-in and a stolen session cookie from the defender’s side, then shows the controls that break it.',
+  },
+  {
+    ...W('ad-attack-paths-defender-view', 'Active Directory attack paths: the defender’s view', 'identity-security', 'archimate', 'beta'),
+    intro: 'Most Active Directory compromises follow a few well-known paths. This walkthrough explains Kerberoasting, pass-the-hash and Golden Tickets at concept level, from a defender’s point of view, and the control that breaks each one.',
+  },
+  {
+    ...W('tiered-admin-paws', 'Tiered admin model and privileged access workstations', 'identity-security', 'archimate', 'beta'),
+    intro: 'Tiering is how you stop one stolen laptop becoming a stolen domain. This walkthrough sets up Tier 0, 1 and 2 with separate admin accounts, blocks a sign-in down a tier, adds a privileged access workstation and links it to Microsoft’s enterprise access model.',
+  },
+  {
+    ...W('windows-laps', 'Windows LAPS', 'identity-security', 'archimate', 'beta'),
+    intro: 'Shared local admin passwords are one of the easiest ways for attackers to spread. This walkthrough turns on Windows LAPS: unique passwords per device, backup to Entra ID or AD, rotation, controlled read access and reset after use.',
+  },
+  {
+    ...W('edr-detect-contain-remediate', 'EDR: detect, contain, remediate', 'identity-security', 'archimate', 'beta'),
+    intro: 'EDR is how most security teams spot and stop attacks on devices. This walkthrough follows a malicious macro from the first suspicious process through detection, incident, process tree investigation, isolation, clean-up and hunting.',
+  },
+  {
+    ...W('siem-soar-pipeline', 'SIEM to SOAR pipeline', 'identity-security', 'archimate', 'beta'),
+    intro: 'A SIEM finds threats; SOAR acts on them. This walkthrough follows a suspicious sign-in from log collection through a detection rule, an incident, automatic enrichment and an approved playbook that contains it in seconds.',
+  },
   W('vulnerability-management-lifecycle', 'The vulnerability management lifecycle', 'identity-security', 'archimate'),
   W('acme-certificate-automation', 'Certificate automation with ACME', 'identity-security', 'archimate'),
   W('secrets-management-rotation', 'Secrets management and rotation', 'identity-security', 'archimate'),
