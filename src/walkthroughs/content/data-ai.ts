@@ -629,4 +629,23 @@ export const DATA_AI: Record<string, WalkthroughContent> = {
     teaches: ['Diffusion models', 'Latent diffusion', 'Classifier-free guidance'],
     level: 'Intermediate',
   },
+  'gcp-bigquery-query-execution': {
+    topic: 'BigQuery query execution',
+    description: 'See what happens when BigQuery runs a query: separate storage and compute, slots and stages, columnar reads, partition pruning, the cache and costs.',
+    inShort: 'BigQuery keeps storage and compute separate. A query becomes a job with a plan of stages that run in parallel on slots, units of compute. Columnar storage means only the columns a query names are read, and partitioning and clustering skip data the filters rule out. On-demand pricing charges per byte read, results are cached for about 24 hours, and capacity pricing buys slots instead.',
+    keyPoints: [
+      'Storage and compute scale separately.',
+      'A query runs as stages spread across many slots.',
+      'Only the columns a query names are read.',
+      'Partitioning and clustering skip data a filter excludes.',
+      'On-demand cost depends on bytes read; repeats can hit the cache.',
+    ],
+    faqs: [
+      { question: 'What is a slot in BigQuery?', answer: 'A unit of compute that BigQuery uses to run part of a query. Queries are split into stages that run across many slots in parallel.' },
+      { question: 'How is a BigQuery query charged?', answer: 'Under on-demand pricing, by the bytes the query reads. Under capacity pricing, you pay for reserved slots instead of per query.' },
+      { question: 'How do I make BigQuery queries cheaper?', answer: 'Select only the columns you need, filter on partition and cluster columns, and check the bytes a query will process before running it.' },
+    ],
+    teaches: ['Columnar query engines', 'Partition pruning', 'Query cost'],
+    level: 'Intermediate',
+  },
 }

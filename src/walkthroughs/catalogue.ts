@@ -428,11 +428,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('azure-arc-servers', 'Azure Arc for on-premises servers', 'cloud-infrastructure', 'azure', 'beta'),
     intro: 'Azure Arc lets one set of tools manage servers wherever they run. This walkthrough connects an on-premises VMware server with the Connected Machine agent, turns it into an Azure resource and then applies policy, logging, Defender and scheduled patching.',
   },
-  W('gcp-resource-hierarchy-org-policy', 'Google Cloud resource hierarchy and organisation policies', 'cloud-infrastructure', 'archimate'),
-  W('gcp-shared-vpc', 'Google Cloud Shared VPC', 'cloud-infrastructure', 'archimate'),
-  W('gcp-cloud-run-scale-to-zero', 'Cloud Run: request and scale to zero', 'cloud-infrastructure', 'archimate'),
-  W('gcp-identity-aware-proxy', 'Identity-Aware Proxy and BeyondCorp', 'cloud-infrastructure', 'archimate'),
-  W('gcp-bigquery-query-execution', 'BigQuery query execution', 'data-integration', 'archimate'),
+  {
+    ...W('gcp-resource-hierarchy-org-policy', 'Google Cloud resource hierarchy and organisation policies', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Google Cloud’s hierarchy decides both who can act and what can be built. This walkthrough builds an organisation with folders and projects, grants an inherited IAM role, then adds an organisation policy that blocks a bucket in the wrong region, even for an admin.',
+  },
+  {
+    ...W('gcp-shared-vpc', 'Google Cloud Shared VPC', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Shared VPC is how many organisations run one network for many Google Cloud projects. This walkthrough sets up a host project, attaches two service projects, grants one team a single subnet and lets their VMs talk on internal addresses under central firewall rules.',
+  },
+  {
+    ...W('gcp-cloud-run-scale-to-zero', 'Cloud Run: request and scale to zero', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Cloud Run charges only while containers handle requests. This walkthrough starts from zero instances, follows a cold start, scales out for a month-end burst with a traffic split between revisions, and scales back to zero.',
+  },
+  {
+    ...W('gcp-identity-aware-proxy', 'Identity-Aware Proxy and BeyondCorp', 'cloud-infrastructure', 'archimate', 'beta'),
+    intro: 'Identity-Aware Proxy replaces the VPN for internal web apps on Google Cloud. This walkthrough follows a user to an expenses app through sign-in, a role check and a device check, then shows the signed header, the firewall lockdown and SSH without a bastion.',
+  },
+  {
+    ...W('gcp-bigquery-query-execution', 'BigQuery query execution', 'data-integration', 'archimate', 'beta'),
+    intro: 'BigQuery can scan billions of rows in seconds, and its costs follow how much it reads. This walkthrough runs one query through jobs, stages and slots, reads only the columns and partitions it needs, then returns and caches the result.',
+  },
   W('oci-tenancy-compartments', 'OCI tenancy and compartments', 'cloud-infrastructure', 'archimate'),
   {
     ...W('oci-iam-policy-evaluation', 'OCI IAM policy evaluation', 'cloud-infrastructure', 'decision', 'beta'),

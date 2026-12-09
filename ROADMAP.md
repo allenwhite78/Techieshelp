@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), and all of the AWS and Azure walkthroughs (72–95): 138 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of the AWS and Azure walkthroughs (72–95) and Google Cloud (96–100): 143 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-138 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+143 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -656,11 +656,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Identity and security | azure | 🧪 Beta |
 | 103 | **AKS: ingress to pod** <br>`/walkthroughs/aks-ingress-to-pod` | Cloud and infrastructure | azure | 🧪 Beta |
 | 104 | **Azure Arc for on-premises servers** <br>`/walkthroughs/azure-arc-servers` | Cloud and infrastructure | azure | 🧪 Beta |
-| 105 | **Google Cloud resource hierarchy and organisation policies** <br>`/walkthroughs/gcp-resource-hierarchy-org-policy` | Cloud and infrastructure | archimate | 📋 Planned |
-| 106 | **Google Cloud Shared VPC** <br>`/walkthroughs/gcp-shared-vpc` | Cloud and infrastructure | archimate | 📋 Planned |
-| 107 | **Cloud Run: request and scale to zero** <br>`/walkthroughs/gcp-cloud-run-scale-to-zero` | Cloud and infrastructure | archimate | 📋 Planned |
-| 108 | **Identity-Aware Proxy and BeyondCorp** <br>`/walkthroughs/gcp-identity-aware-proxy` | Cloud and infrastructure | archimate | 📋 Planned |
-| 109 | **BigQuery query execution** <br>`/walkthroughs/gcp-bigquery-query-execution` | Data and integration | archimate | 📋 Planned |
+| 105 | **Google Cloud resource hierarchy and organisation policies** <br>`/walkthroughs/gcp-resource-hierarchy-org-policy` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 106 | **Google Cloud Shared VPC** <br>`/walkthroughs/gcp-shared-vpc` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 107 | **Cloud Run: request and scale to zero** <br>`/walkthroughs/gcp-cloud-run-scale-to-zero` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 108 | **Identity-Aware Proxy and BeyondCorp** <br>`/walkthroughs/gcp-identity-aware-proxy` | Cloud and infrastructure | archimate | 🧪 Beta |
+| 109 | **BigQuery query execution** <br>`/walkthroughs/gcp-bigquery-query-execution` | Data and integration | archimate | 🧪 Beta |
 | 110 | **OCI tenancy and compartments** <br>`/walkthroughs/oci-tenancy-compartments` | Cloud and infrastructure | archimate | 📋 Planned |
 | 111 | **OCI IAM policy evaluation** <br>`/walkthroughs/oci-iam-policy-evaluation` | Cloud and infrastructure | decision | 🧪 Beta |
 | 112 | **OCI VCN packet path** <br>`/walkthroughs/oci-vcn-packet-path` | Cloud and infrastructure | archimate | 📋 Planned |
