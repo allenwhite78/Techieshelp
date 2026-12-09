@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), and the security walkthroughs (118–131): 163 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | 🧪 Beta | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131) and the first Oracle Fusion set (108–112): 168 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-163 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+168 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -668,11 +668,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 114 | **OCI FastConnect and DRG hub** <br>`/walkthroughs/oci-fastconnect-drg` | Cloud and infrastructure | archimate | 🧪 Beta |
 | 115 | **OCI landing zone** <br>`/walkthroughs/oci-landing-zone` | Cloud and infrastructure | archimate | 🧪 Beta |
 | 116 | **Autonomous Database: provisioning, scaling and Data Guard** <br>`/walkthroughs/oci-autonomous-database` | Cloud and infrastructure | archimate | 🧪 Beta |
-| 117 | **Oracle Fusion security model** <br>`/walkthroughs/fusion-security-model` | Enterprise applications (Oracle, SAP) | decision | 📋 Planned |
-| 118 | **Oracle Fusion Procure-to-Pay** <br>`/walkthroughs/fusion-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 119 | **Oracle Fusion Order-to-Cash** <br>`/walkthroughs/fusion-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 120 | **Oracle Fusion Record-to-Report** <br>`/walkthroughs/fusion-record-to-report` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 121 | **Hire-to-Retire in Oracle Fusion HCM** <br>`/walkthroughs/fusion-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 117 | **Oracle Fusion security model** <br>`/walkthroughs/fusion-security-model` | Enterprise applications (Oracle, SAP) | decision | 🧪 Beta |
+| 118 | **Oracle Fusion Procure-to-Pay** <br>`/walkthroughs/fusion-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
+| 119 | **Oracle Fusion Order-to-Cash** <br>`/walkthroughs/fusion-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
+| 120 | **Oracle Fusion Record-to-Report** <br>`/walkthroughs/fusion-record-to-report` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
+| 121 | **Hire-to-Retire in Oracle Fusion HCM** <br>`/walkthroughs/fusion-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | 🧪 Beta |
 | 122 | **Bulk load with FBDI** <br>`/walkthroughs/fusion-fbdi-bulk-load` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
 | 123 | **Integration via Oracle Integration (OIC)** <br>`/walkthroughs/fusion-oracle-integration` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
 | 124 | **Fusion reporting: OTBI, BI Publisher, BICC** <br>`/walkthroughs/fusion-reporting-paths` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |

@@ -476,11 +476,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('oci-autonomous-database', 'Autonomous Database: provisioning, scaling and Data Guard', 'cloud-infrastructure', 'archimate', 'beta'),
     intro: 'Autonomous Database hands most database operations to Oracle. This walkthrough provisions one for payroll, connects it privately, scales it for month-end, lets Oracle patch and back it up, and protects it with local and cross-region Data Guard standbys.',
   },
-  W('fusion-security-model', 'Oracle Fusion security model', 'enterprise-apps', 'decision'),
-  W('fusion-procure-to-pay', 'Oracle Fusion Procure-to-Pay', 'enterprise-apps', 'archimate'),
-  W('fusion-order-to-cash', 'Oracle Fusion Order-to-Cash', 'enterprise-apps', 'archimate'),
-  W('fusion-record-to-report', 'Oracle Fusion Record-to-Report', 'enterprise-apps', 'archimate'),
-  W('fusion-hire-to-retire', 'Hire-to-Retire in Oracle Fusion HCM', 'enterprise-apps', 'archimate'),
+  {
+    ...W('fusion-security-model', 'Oracle Fusion security model', 'enterprise-apps', 'decision', 'beta'),
+    intro: 'Most Oracle Fusion access problems come down to roles or data access. This decision walkthrough follows three people through the security model, one allowed, one missing a privilege and one missing a business unit, showing exactly which check fails.',
+  },
+  {
+    ...W('fusion-procure-to-pay', 'Oracle Fusion Procure-to-Pay', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Procure-to-Pay is the backbone of Oracle Fusion Procurement and Payables. This walkthrough follows a laptop order from requisition and approval to purchase order, receipt, three-way match, payment and the journals it creates.',
+  },
+  {
+    ...W('fusion-order-to-cash', 'Oracle Fusion Order-to-Cash', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Order-to-Cash connects selling to getting paid in Oracle Fusion. This walkthrough follows a customer order through a credit check, fulfilment and shipping, AutoInvoice, revenue recognition and the customer’s payment being applied.',
+  },
+  {
+    ...W('fusion-record-to-report', 'Oracle Fusion Record-to-Report', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Record-to-Report is how Oracle Fusion produces the numbers the business reports. This walkthrough follows transactions from the subledgers through Subledger Accounting into the General Ledger and on through reconciliation and the period close.',
+  },
+  {
+    ...W('fusion-hire-to-retire', 'Hire-to-Retire in Oracle Fusion HCM', 'enterprise-apps', 'archimate', 'beta'),
+    intro: 'Hire-to-Retire covers an employee’s whole time with the organisation. This walkthrough follows one hire in Oracle Fusion HCM from requisition to the core HR records, onboarding, a promotion, pay and finally leaving, with access removed.',
+  },
   W('fusion-fbdi-bulk-load', 'Bulk load with FBDI', 'enterprise-apps', 'archimate'),
   W('fusion-oracle-integration', 'Integration via Oracle Integration (OIC)', 'enterprise-apps', 'archimate'),
   W('fusion-reporting-paths', 'Fusion reporting: OTBI, BI Publisher, BICC', 'enterprise-apps', 'archimate'),
