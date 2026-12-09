@@ -513,11 +513,26 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('prompt-injection-guardrails', 'Prompt injection and guardrails', 'ai', 'archimate', 'beta'),
     intro: 'An AI assistant that reads email can be told what to do by the email. This walkthrough follows an indirect prompt injection through an email assistant and shows the layers that stop it doing harm: input checks, output checks, least privilege and human approval.',
   },
-  W('llm-evaluation-pipeline', 'LLM evaluation pipeline', 'ai', 'archimate'),
-  W('lora-fine-tuning', 'LoRA fine-tuning', 'ai', 'archimate'),
-  W('quantisation-webgpu', 'Quantisation and models in the browser with WebGPU', 'ai', 'archimate'),
-  W('mlops-lifecycle', 'The MLOps lifecycle', 'ai', 'archimate'),
-  W('diffusion-image-generation', 'How diffusion image generation works', 'ai', 'archimate'),
+  {
+    ...W('llm-evaluation-pipeline', 'LLM evaluation pipeline', 'ai', 'archimate', 'beta'),
+    intro: 'Without tests, every prompt tweak is a gamble. This walkthrough runs a change to a helpdesk assistant through an evaluation pipeline: a test set, code checks, an LLM judge, human spot-checks, a comparison with the baseline, a release gate and feedback from production.',
+  },
+  {
+    ...W('lora-fine-tuning', 'LoRA fine-tuning', 'ai', 'archimate', 'beta'),
+    intro: 'LoRA is the most common way to fine-tune large models on modest hardware. This walkthrough follows one layer: the frozen original weights, two small matrices that learn the change, training only those, adapter files, merging and QLoRA.',
+  },
+  {
+    ...W('quantisation-webgpu', 'Quantisation and models in the browser with WebGPU', 'ai', 'archimate', 'beta'),
+    intro: 'Language models can run in a web page, with nothing sent to a server. This walkthrough shrinks a model by storing its weights in fewer bits, then downloads it into the browser, runs it on the GPU with WebGPU and keeps a pasted log on the device.',
+  },
+  {
+    ...W('mlops-lifecycle', 'The MLOps lifecycle', 'ai', 'archimate', 'beta'),
+    intro: 'A model that works in a notebook still has to be deployed, watched and retrained. This walkthrough follows a ticket-routing model through an MLOps pipeline, from validated data to registry, deployment, drift and automated retraining.',
+  },
+  {
+    ...W('diffusion-image-generation', 'How diffusion image generation works', 'ai', 'archimate', 'beta'),
+    intro: 'Text-to-image models create pictures by removing noise. This walkthrough shows how a diffusion model is trained, then generates an image from a prompt: random noise, a text encoder, step-by-step denoising with guidance, and a decoder.',
+  },
   W('shared-responsibility-model', 'The shared responsibility model', 'cloud-infrastructure', 'archimate'),
   W('active-active-vs-passive', 'Active-active vs active-passive multi-region', 'cloud-infrastructure', 'archimate'),
   W('iac-plan-apply-drift', 'Infrastructure as code: plan, apply, drift', 'cloud-infrastructure', 'archimate'),

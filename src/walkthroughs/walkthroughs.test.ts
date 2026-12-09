@@ -130,6 +130,16 @@ describe('geometry and drawing', () => {
     expect(shown(open + 1)).toEqual(['Circuit breaker: closed'])
   })
 
+  it('shows a morphed sublabel too', () => {
+    const s = SCENES['quantisation-webgpu']!
+    expect(toSvg(baseTree(s, THEMES.light, 'm-'))).toContain('7 billion × ½ byte ≈ 3.5 GB')
+    const at = (n: number) => frameOps(s, finalFrame(s, n, false), THEMES.light, 'm-')
+    const q4 = s.steps.findIndex((st) => st.id === 'q4')
+    const on = (n: number) => [0, 1, 2, 3, 4].filter((i) => at(n)[`m-n-model-v${i}`]?.opacity === '1')
+    expect(on(0)).toEqual([0])
+    expect(on(q4)).toEqual([3])
+  })
+
   it('routes orthogonally and finds points along a route', () => {
     const pts = route({ id: 'e', from: 'a', to: 'b', kind: 'net:link' }, { x: 0, y: 0, w: 100, h: 50 }, { x: 300, y: 200, w: 100, h: 50 })
     expect(pts[0]).toEqual([100, 25])

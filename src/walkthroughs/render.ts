@@ -264,9 +264,17 @@ function edgeStyle(kind: string): { dash?: string; start?: string; end?: string 
 }
 
 /** The labels a node shows over the scene: its own, then any set by morph actions, in order. */
-function labelVariants(scene: Scene, n: Node): string[] {
-  const out = [n.label]
-  for (const st of scene.steps) for (const a of st.actions) if (a.do === 'morph' && a.target === n.id && a.to.label !== undefined && !out.includes(a.to.label)) out.push(a.to.label)
+type LabelVariant = { label: string; sublabel?: string }
+const variantKey = (v: LabelVariant) => `${v.label}\u0000${v.sublabel ?? ''}`
+/** Every label and sublabel pair a node shows over the walkthrough, in order: morphs carry the other half forward. */
+function labelVariants(scene: Scene, n: Node): LabelVariant[] {
+  const out: LabelVariant[] = [{ label: n.label, sublabel: n.sublabel }]
+  let cur = out[0]
+  for (const st of scene.steps) for (const a of st.actions) {
+    if (a.do !== 'morph' || a.target !== n.id || (a.to.label === undefined && a.to.sublabel === undefined)) continue
+    cur = { label: a.to.label ?? cur.label, sublabel: a.to.sublabel ?? cur.sublabel }
+    if (!out.some((v) => variantKey(v) === variantKey(cur))) out.push(cur)
+  }
   return out
 }
 
@@ -326,9 +334,9 @@ export function baseTree(scene: Scene, th: Theme, uid = 'wt-'): El {
     const b = boxOf(n)
     // A node whose label is morphed gets one drawing per label; frames show the current one.
     const variants = labelVariants(scene, n)
-    const shape = (label: string, i: number) => nodeShape({ ...n, label }, b, th, scene.canvas.h, scene.icons, `${uid}n-${n.id}-${i}-`)
+    const shape = (v: LabelVariant, i: number) => nodeShape({ ...n, label: v.label, sublabel: v.sublabel }, b, th, scene.canvas.h, scene.icons, `${uid}n-${n.id}-${i}-`)
     nodesL.push(g({ id: ID.node(uid, n.id), 'data-kind': n.kind, 'data-label': n.label }, variants.length > 1
-      ? variants.map((label, i) => g({ id: `${ID.node(uid, n.id)}-v${i}`, opacity: i === 0 ? 1 : 0 }, [shape(label, i)]))
+      ? variants.map((v, i) => g({ id: `${ID.node(uid, n.id)}-v${i}`, opacity: i === 0 ? 1 : 0 }, [shape(v, i)]))
       : [nodeShape(n, b, th, scene.canvas.h, scene.icons, `${uid}n-${n.id}-`)]))
     hlL.push({ t: 'rect', a: { id: ID.hl(uid, n.id), x: r1(b.x - 6), y: r1(b.y - 6), width: r1(b.w + 12), height: r1(b.h + 12), rx: 12, fill: 'none', stroke: th.accents.cyan, 'stroke-width': 3, opacity: 0 } })
   }
@@ -422,8 +430,8 @@ export function frameOps(scene: Scene, f: Frame, th: Theme, uid = 'wt-'): Ops {
     set(ID.hl(uid, n.id), 'opacity', '0')
     const variants = labelVariants(scene, n)
     if (variants.length > 1) {
-      const current = o?.label ?? n.label
-      variants.forEach((label, i) => set(`${ID.node(uid, n.id)}-v${i}`, 'opacity', label === current ? '1' : '0'))
+      const current = variantKey({ label: o?.label ?? n.label, sublabel: o?.sublabel ?? n.sublabel })
+      variants.forEach((v, i) => set(`${ID.node(uid, n.id)}-v${i}`, 'opacity', variantKey(v) === current ? '1' : '0'))
     }
   }
   for (const e of scene.edges) {
