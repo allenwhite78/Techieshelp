@@ -239,4 +239,23 @@ export const IDENTITY_SECURITY: Record<string, WalkthroughContent> = {
     teaches: ['Device compliance', 'Conditional Access', 'Zero Trust device checks'],
     level: 'Intermediate',
   },
+  'gcp-identity-aware-proxy': {
+    topic: 'Identity-Aware Proxy and BeyondCorp',
+    description: 'See how Google Cloud Identity-Aware Proxy gives staff access to internal apps without a VPN: sign-in, IAM roles, device checks and a signed header.',
+    inShort: 'Identity-Aware Proxy applies Google’s BeyondCorp model: access depends on identity and device, not network location. IAP sits on the load balancer in front of an app, makes users sign in, checks the IAP-secured Web App User role and any context-aware access level, then forwards the request with a signed header the app can verify. TCP forwarding gives SSH to VMs without public IPs.',
+    keyPoints: [
+      'Access is based on identity and device, not the network.',
+      'IAP makes users sign in before the app sees anything.',
+      'An IAM role decides who can use each app.',
+      'Access levels add device and location conditions.',
+      'The app should verify IAP’s signed JWT header.',
+    ],
+    faqs: [
+      { question: 'What is Google Cloud Identity-Aware Proxy?', answer: 'A service that controls access to web apps and VMs on Google Cloud by checking the user’s identity, IAM role and context, instead of relying on a VPN or network location.' },
+      { question: 'What is BeyondCorp?', answer: 'Google’s zero trust security model, where every request is checked on identity and device state, whatever network it comes from.' },
+      { question: 'How do I SSH to a VM with no public IP on Google Cloud?', answer: 'Use IAP TCP forwarding, which tunnels SSH through Identity-Aware Proxy, and allow IAP’s range 35.235.240.0/20 in the firewall.' },
+    ],
+    teaches: ['Identity-Aware Proxy', 'BeyondCorp zero trust', 'Context-aware access'],
+    level: 'Intermediate',
+  },
 }
