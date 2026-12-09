@@ -61,7 +61,7 @@ export default function TechDebt(_: ToolProps) {
         </div>
       )}
       <Segmented label="Export format" value={fmt} onChange={setFmt} options={[{ value: 'md', label: 'Markdown' }, { value: 'csv', label: 'CSV (Excel, Jira)' }]} />
-      <OutputBox tool={TOOL} label={fmt === 'md' ? 'Markdown' : 'CSV'} value={r.length ? (fmt === 'md' ? toMarkdown(list) : toCsv(list)) : ''} filename={fmt === 'md' ? 'tech-debt.md' : 'tech-debt.csv'} mime={fmt === 'csv' ? 'text/csv' : 'text/markdown'} minRows={6} />
+      <OutputBox tool={TOOL} label={fmt === 'md' ? 'Markdown' : 'CSV'} value={r.length ? (fmt === 'md' ? toMarkdown(list) : toCsv(list)) : ''} filename={fmt === 'md' ? 'tech-debt.md' : 'tech-debt.csv'} mime={fmt === 'csv' ? 'text/csv' : 'text/markdown'} minRows={6} exports={{ image: { markdown: r.length ? toMarkdown(list) : '' } }} />
       <p className="note">Priority = (impact + risk) ÷ effort, a simple form of weighted shortest job first. Items scoring 6 or more for impact plus risk count as high value. Rebalance the scores with the people who own each system.</p>
     </div>
   )

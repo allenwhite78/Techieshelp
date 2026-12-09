@@ -101,7 +101,7 @@ export default function MigrationWaves(_: ToolProps) {
       </details>
 
       <Segmented label="Export" value={format} onChange={setFormat} options={[{ value: 'md', label: 'Wave plan (Markdown)' }, { value: 'csv', label: 'Inventory (CSV)' }]} />
-      <OutputBox tool={TOOL} label={format === 'md' ? 'Markdown' : 'CSV'} value={format === 'md' ? toMarkdown(plan) : toCsv(plan)} filename={format === 'md' ? 'migration-waves.md' : 'migration-inventory.csv'} mime={format === 'csv' ? 'text/csv' : 'text/markdown'} minRows={10} />
+      <OutputBox tool={TOOL} label={format === 'md' ? 'Markdown' : 'CSV'} value={format === 'md' ? toMarkdown(plan) : toCsv(plan)} filename={format === 'md' ? 'migration-waves.md' : 'migration-inventory.csv'} mime={format === 'csv' ? 'text/csv' : 'text/markdown'} minRows={10} exports={{ image: { markdown: toMarkdown(plan) } }} />
       <p className="note">Apps that depend on each other move in the same wave so nothing is split across the network mid-migration. Waves go from least to most critical. Effort is relative (strategy × complexity), for comparing waves rather than estimating days. Your plan is saved in this browser only.</p>
     </div>
   )

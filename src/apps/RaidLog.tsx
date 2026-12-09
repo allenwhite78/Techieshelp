@@ -91,7 +91,7 @@ export default function RaidLog(_: ToolProps) {
       ) : <div className="callout tip"><strong>Looks good</strong>Every open item has an owner, and every high risk has an action.</div>}
 
       <Segmented label="Export" value={format} onChange={setFormat} options={[{ value: 'md', label: 'Markdown (Confluence, Teams, wikis)' }, { value: 'csv', label: 'CSV (Excel)' }]} />
-      <OutputBox tool={TOOL} label={format === 'md' ? 'Markdown' : 'CSV'} value={format === 'md' ? toMarkdown(log, today) : toCsv(log)} filename={format === 'md' ? 'raid-log.md' : 'raid-log.csv'} mime={format === 'csv' ? 'text/csv' : 'text/markdown'} minRows={10} />
+      <OutputBox tool={TOOL} label={format === 'md' ? 'Markdown' : 'CSV'} value={format === 'md' ? toMarkdown(log, today) : toCsv(log)} filename={format === 'md' ? 'raid-log.md' : 'raid-log.csv'} mime={format === 'csv' ? 'text/csv' : 'text/markdown'} minRows={10} exports={{ image: { markdown: toMarkdown(log, today) } }} />
       <p className="note">Score = likelihood × impact on a 5×5 scale: 1–3 low, 4–6 medium, 8–12 high, 15–25 critical. Issues have already happened, so they score on impact alone. Review the log at every project board and close items rather than deleting them. Your log is saved in this browser only.</p>
     </div>
   )

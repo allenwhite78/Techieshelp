@@ -104,7 +104,7 @@ export default function IncidentPriority(_: ToolProps) {
       </>}
 
       {warn.length > 0 && <div className="callout warning"><strong>Check your matrix</strong><ul>{warn.map((w, i) => <li key={i}>{w}</li>)}</ul></div>}
-      <OutputBox tool={TOOL} label="Markdown" value={matrixMarkdown(c)} filename="incident-priority-matrix.md" mime="text/markdown" minRows={8} />
+      <OutputBox tool={TOOL} label="Markdown" value={matrixMarkdown(c)} filename="incident-priority-matrix.md" mime="text/markdown" minRows={8} exports={{ image: true }} />
       <p className="note">Priority follows the ITIL impact × urgency model. Business-hours due times skip weekends and England and Wales bank holidays for 2026–27 (check gov.uk for later years). Your matrix and targets are saved in this browser only.</p>
     </div>
   )

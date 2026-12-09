@@ -1,23 +1,16 @@
 'use client'
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { track } from '@/lib/track'
+import { downloadText } from './download'
+import ExportButtons, { type ExportSpec } from './export/ExportButtons'
 
 export { useUrlState, readQuery, readHash, urlHas, toQueryString, type Query, type UrlMode } from './url-state'
 
 /** Props every coded tool receives. `query` is the page's search params (for shared links). */
 export type ToolProps = { query?: Record<string, string | string[] | undefined>; slug?: string }
 
-export function downloadText(filename: string, text: string, mime = 'text/plain') {
-  const blob = new Blob([text], { type: `${mime};charset=utf-8` })
-  const url = URL.createObjectURL(blob)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
-}
+export { downloadText, downloadBlob } from './download'
+export type { ExportSpec }
 
 async function copyText(text: string) {
   try {
@@ -85,9 +78,14 @@ export function OutputBox(p: {
   minRows?: number
   placeholder?: string
   wrap?: boolean
+  /** Extra formats. Markdown output gets Word automatically; PowerPoint and images are opt-in. */
+  exports?: ExportSpec
 }) {
   const [copied, setCopied] = useState(false)
   const empty = !p.value
+  const isMd = p.mime === 'text/markdown' || /\.md$/i.test(p.filename ?? '')
+  const spec: ExportSpec = { ...p.exports, word: isMd && p.exports?.word !== false, slides: isMd && !!p.exports?.slides }
+  const showExports = !!p.filename && (spec.word || spec.slides || !!spec.image)
   return (
     <figure className="output">
       <div className="output-bar">
@@ -120,6 +118,7 @@ export function OutputBox(p: {
               Download
             </button>
           )}
+          {showExports && <ExportButtons tool={p.tool} markdown={isMd ? p.value : ''} filename={p.filename!} spec={spec} />}
         </span>
       </div>
       <pre aria-live="polite" tabIndex={0} aria-label={p.label} style={{ minHeight: `${(p.minRows ?? 4) * 1.6 + 2}em`, whiteSpace: p.wrap ? 'pre-wrap' : 'pre' }}>

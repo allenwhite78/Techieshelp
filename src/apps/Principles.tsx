@@ -45,7 +45,7 @@ export default function Principles(_: ToolProps) {
         </details>
       ))}
       {warnings.length > 0 && <ul className="findings">{warnings.map((w) => <li key={w} className="warn">{w}</li>)}</ul>}
-      <OutputBox tool={TOOL} label="Principles (Markdown for a wiki, Confluence or a design authority pack)" value={d.list.length ? markdown(d.org, d.list) : ''} placeholder="Pick some principles above" filename="architecture-principles.md" mime="text/markdown" minRows={12} />
+      <OutputBox tool={TOOL} label="Principles (Markdown for a wiki, Confluence or a design authority pack)" value={d.list.length ? markdown(d.org, d.list) : ''} placeholder="Pick some principles above" filename="architecture-principles.md" mime="text/markdown" minRows={12} exports={{ slides: true }} />
       <p className="note">Good principles are few, specific to your organisation and change how decisions are made; each one should be able to rule an option out. Saved in this browser only.</p>
     </div>
   )
