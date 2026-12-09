@@ -637,4 +637,42 @@ export const CLOUD: Record<string, WalkthroughContent> = {
     teaches: ['Managed identities', 'Access tokens', 'Key Vault RBAC'],
     level: 'Intermediate',
   },
+  'aks-ingress-to-pod': {
+    topic: 'AKS: ingress to pod',
+    description: 'Follow a request into Azure Kubernetes Service: the load balancer, the ingress controller, a Service choosing a ready pod, pod addressing and network policy.',
+    inShort: 'In AKS, a request reaches an Azure Load Balancer created for the ingress controller’s LoadBalancer Service. The ingress controller terminates TLS and routes by host and path to a ClusterIP Service, which sends it to one of the ready pods behind it. Readiness probes keep unready pods out, Azure CNI Overlay gives pods their own address range, and network policy limits pod-to-pod traffic.',
+    keyPoints: [
+      'A LoadBalancer Service makes AKS create an Azure load balancer.',
+      'The ingress controller routes by host and path.',
+      'A ClusterIP Service gives pods a stable address.',
+      'Only pods passing readiness probes receive traffic.',
+      'Network policies restrict which pods can talk.',
+    ],
+    faqs: [
+      { question: 'How does traffic reach a pod in AKS?', answer: 'Through an Azure Load Balancer to the ingress controller, which matches the host and path to a Kubernetes Service, which forwards to a ready pod.' },
+      { question: 'What is the difference between a Service and an Ingress?', answer: 'A Service gives a set of pods a stable address inside the cluster. An Ingress describes HTTP routing rules from outside the cluster to Services.' },
+      { question: 'What is Azure CNI Overlay?', answer: 'An AKS networking mode where nodes use virtual network addresses and pods get addresses from a separate private range, saving subnet space.' },
+    ],
+    teaches: ['Kubernetes ingress', 'Services and endpoints', 'AKS networking'],
+    level: 'Intermediate',
+  },
+  'azure-arc-servers': {
+    topic: 'Azure Arc for on-premises servers',
+    description: 'See how Azure Arc brings an on-premises server under Azure management: the Connected Machine agent, outbound-only links, policy, monitoring and patching.',
+    inShort: 'Azure Arc-enabled servers let you manage machines outside Azure with Azure tools. The Azure Connected Machine agent connects the server over outbound HTTPS only, and the server appears as an Azure resource with tags, role assignments and a managed identity. Azure Policy machine configuration, the Azure Monitor Agent, Defender for Servers and Azure Update Manager then manage it like an Azure VM.',
+    keyPoints: [
+      'The Connected Machine agent links the server to Azure.',
+      'Only outbound HTTPS on port 443 is needed.',
+      'The server becomes an Azure resource with RBAC and tags.',
+      'Policy, monitoring and Defender work through extensions.',
+      'Update Manager patches Arc servers and Azure VMs together.',
+    ],
+    faqs: [
+      { question: 'What is Azure Arc for servers?', answer: 'A service that represents servers outside Azure, on-premises or in other clouds, as Azure resources so they can be managed with Azure Policy, monitoring, security and update tools.' },
+      { question: 'Does Azure Arc need inbound firewall ports?', answer: 'No. The Connected Machine agent only makes outbound HTTPS connections on port 443, directly, through a proxy or over Azure Arc Private Link Scope.' },
+      { question: 'Is Azure Arc free?', answer: 'Connecting servers to Azure Arc has no charge, but services used through it, such as Defender for Servers or some management features, are charged.' },
+    ],
+    teaches: ['Hybrid server management', 'Azure Arc', 'Machine configuration'],
+    level: 'Intermediate',
+  },
 }
