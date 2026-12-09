@@ -36,7 +36,7 @@ export default function Hld(_: ToolProps) {
           </div>
         )
       })}
-      <OutputBox tool={TOOL} label="High-level design (Markdown)" value={markdown(h)} filename={`${(h.name || 'hld').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hld.md`} mime="text/markdown" minRows={14} />
+      <OutputBox tool={TOOL} label="High-level design (Markdown)" value={markdown(h)} filename={`${(h.name || 'hld').toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hld.md`} mime="text/markdown" minRows={14} exports={{ slides: true }} />
       <p className="note">Empty sections become TODO prompts so reviewers can see what’s missing. Lines written as “a – b – c” in Components and Integrations become tables. Paste the Markdown into Confluence, SharePoint, a Git repo or Word. Saved in this browser only.</p>
     </div>
   )

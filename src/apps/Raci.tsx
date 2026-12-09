@@ -1,5 +1,6 @@
 'use client'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { raciTone } from './kit/export/image'
 import { useLocalDraft } from './kit/local'
 import { useState } from 'react'
 import { CODES, CODE_HELP, TEMPLATES, addRole, addTask, check, nextCode, removeRole, toCsv, toMarkdown, type Code, type Matrix } from './Raci.logic'
@@ -67,7 +68,7 @@ export default function Raci(_: ToolProps) {
       ) : <div className="callout tip"><strong>Looks good</strong>Every task has one Accountable owner and someone Responsible.</div>}
 
       <Segmented label="Export" value={format} onChange={setFormat} options={[{ value: 'md', label: 'Markdown (Confluence, wikis, Teams)' }, { value: 'csv', label: 'CSV (Excel)' }]} />
-      <OutputBox tool={TOOL} label={format === 'md' ? 'Markdown' : 'CSV'} value={format === 'md' ? toMarkdown(m) : toCsv(m)} filename={format === 'md' ? 'raci.md' : 'raci.csv'} mime={format === 'csv' ? 'text/csv' : 'text/markdown'} minRows={8} />
+      <OutputBox tool={TOOL} label={format === 'md' ? 'Markdown' : 'CSV'} value={format === 'md' ? toMarkdown(m) : toCsv(m)} filename={format === 'md' ? 'raci.md' : 'raci.csv'} mime={format === 'csv' ? 'text/csv' : 'text/markdown'} minRows={8} exports={{ slides: true, image: { markdown: toMarkdown(m), tone: raciTone } }} />
       <p className="note">Use roles rather than named people where you can, so the matrix survives staff changes. Your matrix is saved in this browser only.</p>
     </div>
   )

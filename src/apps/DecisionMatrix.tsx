@@ -92,7 +92,7 @@ export default function DecisionMatrix(_: ToolProps) {
             </div>
           ) : <p className="note">The result is robust: removing or doubling any single weight doesn’t change the winner.</p>}
           <Segmented label="Export format" value={fmt} onChange={setFmt} options={[{ value: 'md', label: 'Markdown' }, { value: 'csv', label: 'CSV' }]} />
-          <OutputBox tool={TOOL} label={fmt === 'md' ? 'Markdown (for a wiki, ADR or Confluence)' : 'CSV (for Excel)'} value={fmt === 'md' ? toMarkdown(m) : toCsv(m)} filename={fmt === 'md' ? 'decision-matrix.md' : 'decision-matrix.csv'} mime={fmt === 'csv' ? 'text/csv' : 'text/markdown'} minRows={8} />
+          <OutputBox tool={TOOL} label={fmt === 'md' ? 'Markdown (for a wiki, ADR or Confluence)' : 'CSV (for Excel)'} value={fmt === 'md' ? toMarkdown(m) : toCsv(m)} filename={fmt === 'md' ? 'decision-matrix.md' : 'decision-matrix.csv'} mime={fmt === 'csv' ? 'text/csv' : 'text/markdown'} minRows={8} exports={{ slides: true, image: { markdown: toMarkdown(m) } }} />
         </>
       )}
     </div>

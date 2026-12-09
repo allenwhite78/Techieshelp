@@ -104,7 +104,7 @@ export default function Strategy(_: ToolProps) {
       <div className="field"><span className="field-label">Output</span>
         <Segmented label="Output" value={out} onChange={(v) => setOut(v as typeof out)} options={[{ value: 'html', label: 'One page (print to PDF)' }, { value: 'md', label: 'Markdown' }]} />
       </div>
-      <OutputBox tool={TOOL} label={out === 'html' ? 'HTML page (A4 landscape)' : 'Markdown'} value={out === 'html' ? onePage(s) : markdown(s)} filename={out === 'html' ? 'it-strategy-on-a-page.html' : 'it-strategy.md'} mime={out === 'html' ? 'text/html' : 'text/markdown'} minRows={10} />
+      <OutputBox tool={TOOL} label={out === 'html' ? 'HTML page (A4 landscape)' : 'Markdown'} value={out === 'html' ? onePage(s) : markdown(s)} filename={out === 'html' ? 'it-strategy-on-a-page.html' : 'it-strategy.md'} mime={out === 'html' ? 'text/html' : 'text/markdown'} minRows={10} exports={{ slides: true, image: { markdown: markdown(s) } }} />
       <p className="note">Download the page, open it in a browser and print or save as PDF. Runs in your browser; drafts stay on this device.</p>
       <p className="note">Related: cost the plan with the <Link href="/apps/it-budget-planner">IT budget planner</Link>, see the skills you’ll need with the <Link href="/apps/skills-matrix">skills matrix</Link>, and track supplier commitments with the <Link href="/apps/contract-renewal-calendar">contract renewal calendar</Link>.</p>
     </div>

@@ -4,12 +4,21 @@ import Terminal, { type TermLine } from '@/components/Terminal'
 import AdSlot from '@/components/AdSlot'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { TagCloud, TopicGrid } from '@/components/Taxonomy'
-import { getApps, getArticles, getSettings, getSupporters, getWalkthroughs } from '@/lib/data'
+import { getApps, getArticles, getCheatSheets, getPatchRelease, getPatchReleaseList, getSettings, getSupporters, getTemplates, getWalkthroughs } from '@/lib/data'
+import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
+import { getScene } from '@/walkthroughs/scenes'
+import { FORMAT_LABELS, TEMPLATES, getTemplatePage } from '@/templates'
+import { getManifest } from '@/templates/files'
+import { getSheet } from '@/cheatsheets'
+import { hasThumb } from '@/cheatsheets/files'
+import { StatTiles } from '@/patch-tuesday/parts'
+import { TIER_LABELS } from '@/patch-tuesday/guidance'
+import { monthLabel } from '@/patch-tuesday/types'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
 
 export default async function HomePage() {
-  const [settings, apps, allApps, articles, supporters, topics, tags, walks] = await Promise.all([
+  const [settings, apps, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList] = await Promise.all([
     getSettings(),
     getApps({ featured: true, limit: 6 }),
     getApps({ includePlanned: true, limit: 500 }),
@@ -18,7 +27,11 @@ export default async function HomePage() {
     getTopicsWithCounts(),
     getTagsWithCounts(),
     getWalkthroughs(),
+    getCheatSheets(),
+    getTemplates(),
+    getPatchReleaseList(),
   ])
+  const patch = patchList[0] ? (await getPatchRelease(patchList[0].slug))?.data ?? null : null
   // Counts come from the whole catalogue (not the 6 featured cards), so they update with every release.
   const live = allApps.filter((a) => a.status === 'live' || a.status === 'beta')
   const soon = allApps.filter((a) => a.status === 'coming-soon')
@@ -30,15 +43,45 @@ export default async function HomePage() {
     ...(live.length ? live.slice(0, 3).map((a) => ({ k: 'h' as const, t: `✓ ${a.name}` })) : [{ k: 'o' as const, t: '  first tools shipping soon' }]),
     ...(soon.length ? [{ k: 'p' as const, t: '$ techieshelp tools --next' }, ...soon.slice(0, 3).map((a) => ({ k: 'o' as const, t: `○ ${a.name}` }))] : []),
   ]
+  // Built walkthroughs, newest first; the home page shows three.
+  const builtWalks = walks.filter((w) => w.status !== 'planned' && getScene(w.slug)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  // Ready-made: published templates (with previews) and live cheat sheets, newest first, mixed.
+  const tplItems = templates
+    .map((d) => ({ d, t: TEMPLATES.find((t) => t.slug === d.slug), m: getManifest(d.slug) }))
+    .filter((x) => x.t && x.m && getTemplatePage(x.d.slug))
+    .map(({ d, t, m }) => ({
+      kind: FORMAT_LABELS[t!.format],
+      title: t!.title,
+      summary: d.summary || t!.summary,
+      href: `/templates/${d.slug}`,
+      img: `/templates/${d.slug}/${t!.format === 'powerpoint' ? (m!.previews[1] ?? m!.previews[0]) : m!.previews[0]}`,
+      at: d.createdAt,
+    }))
+  const sheetItems = sheets
+    .filter((c) => c.status === 'live' && getSheet(c.slug))
+    .map((c) => ({
+      kind: 'Cheat sheet',
+      title: getSheet(c.slug)!.title.replace(/ cheat sheet$/, ''),
+      summary: c.summary || getSheet(c.slug)!.summary,
+      href: `/cheat-sheets/${c.slug}`,
+      img: hasThumb(c.slug) ? `/cheat-sheets/thumbs/${c.slug}.png` : null,
+      at: c.createdAt,
+    }))
+  const byNew = (a: { at: string }, b: { at: string }) => b.at.localeCompare(a.at)
+  const readyMade = [...tplItems.sort(byNew).slice(0, 2), ...sheetItems.sort(byNew).slice(0, 2)]
+  const patchNow = patch ? patch.priorities.filter((p) => p.tier === 1) : []
+  const cveById = new Map(patch?.cves.map((c) => [c.id, c]) ?? [])
   const words = (settings.heroTitle ?? '').split(' ')
 
-  // "New on Techies Help": the latest of each content type. Patch Tuesday, templates and cheat sheets join as they ship.
+  // "New on Techies Help": the latest of each content type.
   const latestWalk = [...walks].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
   const latestTool = [...live].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
   const newest: NewItem[] = [
     ...(latestWalk ? [{ kind: 'Walkthrough', title: latestWalk.title, href: `/walkthroughs/${latestWalk.slug}`, more: '/walkthroughs' }] : []),
     ...(articles.docs[0] ? [{ kind: 'Article', title: articles.docs[0].title, href: `/articles/${articles.docs[0].slug}`, more: '/articles' }] : []),
     ...(latestTool ? [{ kind: 'Tool', title: latestTool.name, href: `/apps/${latestTool.slug}`, more: '/apps' }] : []),
+    ...[...tplItems].sort(byNew).slice(0, 1).map((t) => ({ kind: 'Template', title: t.title, href: t.href, more: '/templates' })),
+    ...[...sheetItems].sort(byNew).slice(0, 1).map((t) => ({ kind: 'Cheat sheet', title: t.title, href: t.href, more: '/cheat-sheets' })),
   ]
 
   return (
@@ -61,10 +104,10 @@ export default async function HomePage() {
 
       <div className="wrap">
         <div className="stats reveal">
-          <div><b className="grad-text">Free</b><span>no sign-up, no paywall</span></div>
-          <div><b>In-browser</b><span>your data stays on your machine</span></div>
+          <div><b className="grad-text">Free</b><span>no sign-up, and your data stays in your browser</span></div>
           <div><b>{live.length}</b><span>tools live{roadmapCount > 0 ? `, ${roadmapCount} more on the roadmap` : ''}</span></div>
-          <div><b>{topics.length}</b><span>topics across cloud, Microsoft, data &amp; more</span></div>
+          <div><b>{builtWalks.length}</b><span>animated walkthroughs</span></div>
+          <div><b>{tplItems.length + sheetItems.length}</b><span>templates &amp; cheat sheets</span></div>
         </div>
         <div style={{ marginTop: 32 }}><AdSlot slot="home-below-hero" /></div>
         <NewStrip items={newest} />
@@ -86,6 +129,21 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {builtWalks.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Walkthroughs</span>
+                <h2>See how it fits together.</h2>
+                <p>Step-by-step animated diagrams of real architectures and flows, from Entra sign-in to Oracle Fusion. Play, pause, export.</p>
+              </div>
+              <Link href="/walkthroughs" className="link-arrow">All {builtWalks.length} walkthroughs →</Link>
+            </div>
+            <div className="wt-grid">{builtWalks.slice(0, 3).map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
+          </div>
+        </section>
+      )}
       {topics.length > 0 && (
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
@@ -101,6 +159,65 @@ export default async function HomePage() {
         </section>
       )}
 
+      {patch && (
+        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="home-pt">
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Patch Tuesday</span>
+                <h2 id="home-pt">{monthLabel(patch.slug)}: what to patch first.</h2>
+                <p>Microsoft&rsquo;s monthly security updates, sorted into what to patch now, with KBs, known issues and a summary you can paste into a change ticket.</p>
+              </div>
+              <Link href="/patch-tuesday" className="link-arrow">All months →</Link>
+            </div>
+            <div className="home-pt">
+              <StatTiles stats={patch.stats} />
+              <div className="home-pt-now">
+                <h3>{TIER_LABELS[1]} <span className="muted">({patchNow.length})</span></h3>
+                {patchNow.length ? (
+                  <ul>
+                    {patchNow.slice(0, 4).map((p) => {
+                      const c = cveById.get(p.cve)
+                      return c ? <li key={p.cve}><b>{c.id}</b> {c.title}</li> : null
+                    })}
+                  </ul>
+                ) : (
+                  <p className="muted">Nothing reported as exploited in the wild.</p>
+                )}
+                <Link href={`/patch-tuesday/${patch.slug}`} className="btn primary sm">Read {monthLabel(patch.slug)} <span className="arrow">→</span></Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+      {readyMade.length > 0 && (
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="wrap">
+            <div className="section-head">
+              <div>
+                <span className="eyebrow">Ready-made</span>
+                <h2>Templates and cheat sheets.</h2>
+                <p>Word and PowerPoint templates for the documents IT teams write again and again, and printable references for the keyboard.</p>
+              </div>
+              <div className="home-links">
+                <Link href="/templates" className="link-arrow">Templates →</Link>
+                <Link href="/cheat-sheets" className="link-arrow">Cheat sheets →</Link>
+              </div>
+            </div>
+            <div className="home-ready">
+              {readyMade.map((r) => (
+                <Link key={r.href} href={r.href} className="home-ready-card">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- pre-rendered preview */}
+                  {r.img ? <img src={r.img} alt="" loading="lazy" /> : <div className="ph" />}
+                  <span className="chip">{r.kind}</span>
+                  <h3>{r.title}</h3>
+                  <p>{r.summary}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="section-head">

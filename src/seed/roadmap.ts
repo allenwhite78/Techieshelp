@@ -362,6 +362,8 @@ export const SITE_WORK: { name: string; status: ContentStatus; summary: string }
   { name: 'Tool content pass (R3)', status: 'planned', summary: 'Answer-first summaries, 3–6 FAQs, question-style guide headings and current product names for every tool, in batches of about 25.' },
   { name: 'Article content pass (R4)', status: 'planned', summary: '“In short”, key takeaways, FAQs and internal links for every article, in batches of about 15.' },
   { name: 'SEO guard in CI (R5)', status: 'live', summary: 'Every pull request seeds a database, builds the site and fails on hard-rule SEO/AI regressions.' },
+  { name: 'Document exports', status: 'live', summary: 'Every tool with Markdown output also downloads as Word; Principles, RACI, Decision Matrix, Strategy, HLD and Business Case as PowerPoint; RACI, Decision Matrix, RAID log, Tech Debt, Migration Waves, Incident Priority, Strategy and Business Case tables as PNG or SVG. All built in the browser.' },
+  { name: 'Home page for all content', status: 'live', summary: 'Walkthroughs, Patch Tuesday (mid-page), templates and cheat sheets on the home page, with counts in the stats bar and in “New on Techies Help”.' },
 ]
 
 /** Ideas parked for later. Listed so they aren't lost; nothing here is being built. */

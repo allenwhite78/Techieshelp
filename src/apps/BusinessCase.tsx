@@ -106,7 +106,7 @@ export default function BusinessCase(_: ToolProps) {
         <summary><span>Commercial and management case</span></summary>
         <div className="ca-section-body">{txt('procurement', 'How will you buy it?', 2)}<div className="tool-grid">{txt('milestones', 'Milestones (one per line)', 4)}{txt('risks', 'Risks and mitigations (one per line)', 4)}</div></div>
       </details>
-      <OutputBox tool={TOOL} label="Business case (Markdown)" value={markdown(c)} filename={`${(c.title || 'business-case').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.md`} mime="text/markdown" minRows={12} />
+      <OutputBox tool={TOOL} label="Business case (Markdown)" value={markdown(c)} filename={`${(c.title || 'business-case').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.md`} mime="text/markdown" minRows={12} exports={{ slides: true, image: true }} />
       <p className="note">Uses the five-case model from HM Treasury’s Green Book: strategic, economic, commercial, financial and management. Each option is judged against the first (the do-nothing baseline), because the baseline has costs too. NPV discounts each year’s net cash flow; payback uses undiscounted totals. Saved in this browser only. Not financial advice.</p>
     </div>
   )

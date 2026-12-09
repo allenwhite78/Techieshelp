@@ -848,6 +848,8 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Tool content pass (R3)** | 📋 Planned | Answer-first summaries, 3–6 FAQs, question-style guide headings and current product names for every tool, in batches of about 25. |
 | **Article content pass (R4)** | 📋 Planned | “In short”, key takeaways, FAQs and internal links for every article, in batches of about 15. |
 | **SEO guard in CI (R5)** | ✅ Live | Every pull request seeds a database, builds the site and fails on hard-rule SEO/AI regressions. |
+| **Document exports** | ✅ Live | Every tool with Markdown output also downloads as Word; Principles, RACI, Decision Matrix, Strategy, HLD and Business Case as PowerPoint; RACI, Decision Matrix, RAID log, Tech Debt, Migration Waves, Incident Priority, Strategy and Business Case tables as PNG or SVG. All built in the browser. |
+| **Home page for all content** | ✅ Live | Walkthroughs, Patch Tuesday (mid-page), templates and cheat sheets on the home page, with counts in the stats bar and in “New on Techies Help”. |
 
 ### Future ideas (backlog only)
 
