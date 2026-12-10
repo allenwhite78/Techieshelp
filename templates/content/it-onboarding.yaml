@@ -1,0 +1,89 @@
+# New Starter IT Onboarding (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: it-onboarding
+name: New Starter IT Onboarding
+format: powerpoint
+category: operations
+version: '1.0'
+summary: 'A 16:9 welcome deck for new starters: your accounts and devices, signing in with MFA, where files live, how to get help, staying secure, key policies and a first-week checklist.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Replace screenshots and links with your own; keep it friendly and short.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Welcome
+  title: 'Welcome to [Organisation]: IT essentials'
+  subtitle: Everything you need to get started
+  meta: '[IT service desk]   ·   [Date]'
+  notes: Use in induction sessions or send as a pre-read.
+- layout: agenda
+  title: What we'll cover
+  items:
+  - Your accounts and devices
+  - Signing in safely
+  - Where your files live
+  - Getting help
+  - Staying secure
+  - Your first week
+  notes: About 20 minutes.
+- layout: content
+  title: Your accounts and devices
+  bullets:
+  - '[Your username is firstname.lastname@contoso.com]'
+  - '[Laptop: Windows 11, managed by IT]'
+  - '[Phone: company apps via the Company Portal]'
+  - '[Printers: badge to release]'
+  notes: What they have been given.
+- layout: content
+  title: Signing in safely
+  bullets:
+  - '[Set up the Microsoft Authenticator app (or a passkey) on day one]'
+  - '[Only approve sign-in prompts you started]'
+  - '[Use the password manager; never reuse passwords]'
+  notes: MFA setup is the most common day-one ticket.
+- layout: table
+  title: Where your files live
+  columns:
+  - What
+  - Where
+  rows:
+  - - '[Your own work]'
+    - '[OneDrive]'
+  - - '[Team documents]'
+    - '[Teams / SharePoint]'
+  - - '[Company policies]'
+    - '[Intranet]'
+  notes: Discourage local-only files.
+- layout: sidebar
+  title: Getting help
+  bullets:
+  - '[Self-service portal: link]'
+  - '[Service desk phone: number, hours]'
+  - '[Teams chat: channel]'
+  sidebar:
+    heading: Urgent?
+    bullets:
+    - '[Lost or stolen device: call immediately]'
+    - '[Suspected phishing: use the Report button]'
+  notes: Make it easy to ask.
+- layout: content
+  title: Staying secure
+  bullets:
+  - '[Report suspicious emails with the Report button]'
+  - '[Lock your screen: Windows + L]'
+  - '[Don''t put company data into unapproved apps or AI tools]'
+  - '[Complete security training in your first month]'
+  notes: Positive and practical.
+- layout: closing
+  title: Your first week
+  bullets:
+  - '[Set up MFA]'
+  - '[Read the acceptable use policy]'
+  - '[Complete security training]'
+  - '[Join your team''s Teams channel]'
+  notes: A checklist they can tick off.

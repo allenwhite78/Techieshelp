@@ -1,0 +1,134 @@
+# Security Posture Board Report (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: security-posture-report
+name: Security Posture Report
+format: powerpoint
+category: security
+version: '1.0'
+summary: 'A 16:9 board report on cyber security: headline risk position, key metrics, incidents, progress on the improvement plan, top risks, compliance status and the decisions or support needed.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Charts are native. Right-click → Edit Data to change the numbers.
+  - 'Write for directors: risk and decisions, not tools and jargon.'
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Security posture
+  title: 'Cyber security report: [period]'
+  subtitle: '[One line on the overall position]'
+  meta: '[CISO or head of security]   ·   [Board date]'
+  notes: Same structure each time so trends are visible.
+- layout: message
+  label: Overall position
+  message: '[e.g. Risk is reducing. Two of five priority actions are complete; ransomware recovery is the main gap.]'
+  attribution: '[Trend: improving / stable / worsening]'
+  notes: The board should be able to stop here.
+- layout: table
+  title: Key measures
+  columns:
+  - Measure
+  - Last period
+  - This period
+  - Target
+  rows:
+  - - '[Critical patches within 14 days]'
+    - '[82%]'
+    - '[94%]'
+    - '[95%]'
+  - - '[Accounts with phishing-resistant MFA]'
+    - '[40%]'
+    - '[65%]'
+    - '[100% admins]'
+  - - '[Phishing simulation click rate]'
+    - '[7%]'
+    - '[4%]'
+    - '[< 5%]'
+  - - '[Backups tested in period]'
+    - '[2 of 6]'
+    - '[5 of 6]'
+    - '[All]'
+  notes: Few, meaningful measures linked to risk.
+- layout: two
+  title: Incidents this period
+  left:
+    heading: What happened
+    bullets:
+    - '[n incidents; most serious and outcome]'
+  right:
+    heading: What we learned
+    bullets:
+    - '[Improvement made as a result]'
+  notes: Be open; boards trust candour.
+- layout: table
+  title: Top risks
+  columns:
+  - Risk
+  - Rating
+  - Trend
+  - Action
+  - Owner
+  rows:
+  - - '[Ransomware disrupts operations]'
+    - '[High]'
+    - '[↓]'
+    - '[Immutable backups, EDR on servers]'
+    - '[Name]'
+  - - '[Supplier compromise]'
+    - '[Medium]'
+    - '[→]'
+    - '[Supplier assurance programme]'
+    - '[Name]'
+  notes: Linked to the corporate risk register.
+- layout: chart
+  title: Improvement plan progress
+  chart:
+    categories:
+    - Identity
+    - Endpoints
+    - Backups
+    - Network
+    - Awareness
+    series:
+    - name: Done
+      values:
+      - 70
+      - 80
+      - 50
+      - 40
+      - 90
+    - name: Remaining
+      values:
+      - 30
+      - 20
+      - 50
+      - 60
+      - 10
+    valueTitle: '[% of actions]'
+  commentary:
+  - '[What was completed]'
+  - '[What slipped and why]'
+  notes: Placeholder numbers.
+- layout: table
+  title: Compliance
+  columns:
+  - Framework
+  - Status
+  - Next step
+  rows:
+  - - '[Cyber Essentials Plus]'
+    - '[Certified]'
+    - '[Renewal date]'
+  - - '[ISO 27001]'
+    - '[Gap analysis done]'
+    - '[Target certification date]'
+  notes: Only frameworks that matter to this board.
+- layout: closing
+  title: Decisions and support needed
+  bullets:
+  - '[Decision or funding needed]'
+  - '[Risk acceptance requested]'
+  notes: Ask for what you need.

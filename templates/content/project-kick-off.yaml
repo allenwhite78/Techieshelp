@@ -1,0 +1,125 @@
+# Project Kick-off (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: project-kick-off
+name: Project Kick-off
+format: powerpoint
+category: projects
+version: '1.0'
+summary: 'A 16:9 kick-off deck that gets a team aligned: why the project exists, objectives, scope, ways of working, roles, the plan, risks and the first steps.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Project kick-off
+  title: '[Project name]'
+  subtitle: '[One line on what we will deliver]'
+  meta: '[Sponsor and project manager]   ·   [Date]'
+  notes: Have the sponsor open the meeting if you can.
+- layout: agenda
+  title: Agenda
+  items:
+  - Why we are doing this
+  - What success looks like
+  - Scope
+  - How we will work
+  - Who does what
+  - Plan and next steps
+  notes: Leave time for questions.
+- layout: message
+  label: Why this project
+  message: '[The problem or opportunity in one or two sentences, in business language.]'
+  attribution: '[Sponsor]'
+  notes: People commit to the why.
+- layout: table
+  title: Objectives and success measures
+  columns:
+  - Objective
+  - Measure
+  - Target
+  rows:
+  - - '[Objective]'
+    - '[Measure]'
+    - '[Target]'
+  - - '[Objective]'
+    - '[Measure]'
+    - '[Target]'
+  notes: Measurable outcomes.
+- layout: two
+  title: Scope
+  left:
+    heading: In scope
+    bullets:
+    - '[Item]'
+    - '[Item]'
+  right:
+    heading: Out of scope
+    bullets:
+    - '[Item]'
+    - '[Item]'
+  notes: Out of scope prevents surprises later.
+- layout: table
+  title: Who does what
+  columns:
+  - Role
+  - Name
+  - Responsibilities
+  rows:
+  - - '[Sponsor]'
+    - '[Name]'
+    - '[Owns the outcome; decisions]'
+  - - '[Project manager]'
+    - '[Name]'
+    - '[Delivery, reporting]'
+  - - '[Technical lead]'
+    - '[Name]'
+    - '[Design and build]'
+  - - '[Business lead]'
+    - '[Name]'
+    - '[Requirements, testing, adoption]'
+  notes: Consider a RACI for key activities.
+- layout: content
+  title: How we will work
+  bullets:
+  - '[Cadence: daily stand-up, fortnightly sprint review]'
+  - '[Tools: board, chat channel, document library]'
+  - '[Decisions: how they are made and recorded]'
+  - '[Escalation: when and to whom]'
+  notes: Agree working norms early.
+- layout: timeline
+  title: Plan
+  milestones:
+  - when: '[Week 2]'
+    what: '[Requirements agreed]'
+  - when: '[Week 6]'
+    what: '[Design approved]'
+  - when: '[Week 14]'
+    what: '[Testing complete]'
+  - when: '[Week 16]'
+    what: '[Go-live]'
+  notes: High level; the detail lives in the plan.
+- layout: table
+  title: Key risks
+  columns:
+  - Risk
+  - Mitigation
+  - Owner
+  rows:
+  - - '[Risk]'
+    - '[Mitigation]'
+    - '[Name]'
+  - - '[Risk]'
+    - '[Mitigation]'
+    - '[Name]'
+  notes: Invite the team to add risks.
+- layout: closing
+  title: First steps
+  bullets:
+  - '[Action, owner, date]'
+  - '[Action, owner, date]'
+  - '[Next meeting]'
+  notes: Leave with clear actions.

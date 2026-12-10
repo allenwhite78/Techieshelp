@@ -1,0 +1,127 @@
+# Tech Radar (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: tech-radar
+name: Tech Radar
+format: powerpoint
+category: architecture
+version: '1.0'
+summary: 'A 16:9 deck for publishing a technology radar: how to read it, the four rings from adopt to hold, blips by quadrant with the reasons for each move, and how teams can propose changes.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Place blips on the radar slide by copying the dots; keep the lists in the tables in step.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Technology radar
+  title: '[Organisation] tech radar: [edition]'
+  subtitle: '[Our view of the tools, platforms and techniques teams should use]'
+  meta: '[Architecture team]   ·   [Date]'
+  notes: Publish a new edition regularly, for example twice a year.
+- layout: content
+  title: How to read the radar
+  bullets:
+  - 'Adopt: proven here; use it by default.'
+  - 'Trial: use on a real project with support, and share what you learn.'
+  - 'Assess: worth exploring; not for production yet.'
+  - 'Hold: don''t start new work with it; plan to move off.'
+  notes: The rings describe our recommendation, not industry hype.
+- layout: diagram
+  title: The radar
+  caption: '[Figure: four rings (Adopt, Trial, Assess, Hold) and four quadrants (Techniques, Platforms, Tools, Languages and frameworks) with numbered blips]'
+  notes: Draw the rings with shapes or paste a generated radar; number each blip to match the tables.
+- layout: table
+  title: Platforms
+  columns:
+  - '#'
+  - Blip
+  - Ring
+  - Why
+  - Moved
+  rows:
+  - - '[1]'
+    - '[Managed Kubernetes]'
+    - '[Adopt]'
+    - '[Standard for containers]'
+    - '[—]'
+  - - '[2]'
+    - '[Serverless containers]'
+    - '[Trial]'
+    - '[Simpler for small services]'
+    - '[New]'
+  - - '[3]'
+    - '[Self-hosted VMs for new apps]'
+    - '[Hold]'
+    - '[Prefer PaaS]'
+    - '[↓ from Trial]'
+  notes: Explain every move.
+- layout: table
+  title: Tools
+  columns:
+  - '#'
+  - Blip
+  - Ring
+  - Why
+  - Moved
+  rows:
+  - - '[4]'
+    - '[Terraform]'
+    - '[Adopt]'
+    - '[Standard IaC]'
+    - '[—]'
+  - - '[5]'
+    - '[OpenTelemetry]'
+    - '[Trial]'
+    - '[Vendor-neutral tracing]'
+    - '[New]'
+  notes: One table per quadrant.
+- layout: table
+  title: Techniques
+  columns:
+  - '#'
+  - Blip
+  - Ring
+  - Why
+  - Moved
+  rows:
+  - - '[6]'
+    - '[Architecture decision records]'
+    - '[Adopt]'
+    - '[Decisions stay findable]'
+    - '[—]'
+  - - '[7]'
+    - '[GitOps]'
+    - '[Trial]'
+    - '[Auditable deployments]'
+    - '[New]'
+  notes: Practices count as much as products.
+- layout: table
+  title: Languages and frameworks
+  columns:
+  - '#'
+  - Blip
+  - Ring
+  - Why
+  - Moved
+  rows:
+  - - '[8]'
+    - '[TypeScript]'
+    - '[Adopt]'
+    - '[Default for web]'
+    - '[—]'
+  - - '[9]'
+    - '[Legacy framework]'
+    - '[Hold]'
+    - '[End of support]'
+    - '[—]'
+  notes: Keep the list short.
+- layout: closing
+  title: Propose a change
+  bullets:
+  - '[How to suggest a blip or a move]'
+  - '[When the next edition is published]'
+  - '[Contact]'
+  notes: The radar works when teams contribute.

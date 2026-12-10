@@ -1,0 +1,121 @@
+# Vendor Selection Outcome (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: vendor-selection-outcome
+name: Vendor Selection Outcome
+format: powerpoint
+category: projects
+version: '1.0'
+summary: 'A 16:9 deck presenting the result of a supplier selection: the need, the process, the shortlist, scores against weighted criteria, the recommended supplier, commercials, risks and next steps.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Pair it with the RFP and Vendor Evaluation document for the full scoring.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Supplier selection
+  title: '[What we are buying]: selection outcome'
+  subtitle: '[Recommendation in one line]'
+  meta: '[Evaluation lead]   ·   [Date]'
+  notes: The subtitle should name the recommended supplier.
+- layout: message
+  label: Recommendation
+  message: '[Award the contract to Supplier B for [term] at [£ total], subject to [conditions].]'
+  attribution: '[Approve / Approve with conditions / Reject]'
+  notes: Lead with the recommendation.
+- layout: content
+  title: What we needed
+  bullets:
+  - '[Business need]'
+  - '[Key requirements]'
+  - '[Budget and timescale]'
+  notes: Remind the audience why we went to market.
+- layout: timeline
+  title: Process
+  milestones:
+  - when: '[Date]'
+    what: '[RFP issued to n suppliers]'
+  - when: '[Date]'
+    what: '[n responses received]'
+  - when: '[Date]'
+    what: '[Shortlist and demos]'
+  - when: '[Date]'
+    what: '[Scoring and moderation]'
+  notes: Shows the process was fair.
+- layout: table
+  title: Evaluation results
+  columns:
+  - Criterion
+  - Weight
+  - Supplier A
+  - Supplier B
+  - Supplier C
+  rows:
+  - - '[Functional fit]'
+    - '[35%]'
+    - '[3]'
+    - '[5]'
+    - '[3]'
+  - - '[Security]'
+    - '[20%]'
+    - '[3]'
+    - '[5]'
+    - '[1]'
+  - - '[Cost]'
+    - '[25%]'
+    - '[5]'
+    - '[3]'
+    - '[3]'
+  - - '[Supplier strength]'
+    - '[10%]'
+    - '[3]'
+    - '[3]'
+    - '[5]'
+  - - '[Implementation]'
+    - '[10%]'
+    - '[3]'
+    - '[5]'
+    - '[3]'
+  - - '[Weighted total]'
+    - '[100%]'
+    - '[3.5]'
+    - '[4.3]'
+    - '[2.9]'
+  notes: Scores are illustrative. Show weights so the reasoning is visible.
+- layout: comparison
+  title: Why Supplier B
+  left:
+    heading: Strengths
+    bullets:
+    - '[Strength]'
+    - '[Strength]'
+  right:
+    heading: Watch points
+    bullets:
+    - '[Weakness and how we will manage it]'
+  notes: Be balanced; it builds trust.
+- layout: table
+  title: Commercials
+  columns:
+  - Item
+  - Value
+  rows:
+  - - '[Contract term]'
+    - '[3 years + 1]'
+  - - '[One-off cost]'
+    - '[£]'
+  - - '[Annual cost]'
+    - '[£]'
+  - - '[Total contract value]'
+    - '[£]'
+  notes: Agreed with procurement and finance.
+- layout: closing
+  title: Next steps
+  bullets:
+  - '[Approval]'
+  - '[Contract negotiation and signature]'
+  - '[Mobilisation date]'
+  notes: Ask for the decision.

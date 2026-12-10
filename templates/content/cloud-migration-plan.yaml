@@ -1,0 +1,142 @@
+# Cloud Migration Plan (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: cloud-migration-plan
+name: Cloud Migration Plan
+format: powerpoint
+category: projects
+version: '1.0'
+summary: 'A 16:9 deck for presenting a cloud migration: drivers, the estate, the target landing zone, approach per workload, waves, costs, risks, governance and the decisions needed.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Charts are native. Right-click → Edit Data to change the numbers.
+  - Pair it with the Migration Plan document for the inventory and wave detail.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Cloud migration
+  title: '[Organisation] move to [cloud provider]'
+  subtitle: '[Outcome, e.g. exit the Leeds datacentre by March 2028]'
+  meta: '[Programme lead]   ·   [Date]'
+  notes: Lead with the business outcome and deadline.
+- layout: content
+  title: Why we are moving
+  bullets:
+  - '[Datacentre lease or hardware end of life]'
+  - '[Resilience and recovery gaps]'
+  - '[Speed of delivery]'
+  - '[Cost transparency]'
+  notes: Drivers the board recognises, with evidence.
+- layout: number
+  number: '[140]'
+  label: '[Workloads in scope]'
+  bullets:
+  - '[n servers, n TB of data, n applications]'
+  notes: Size of the job in one number.
+- layout: diagram
+  title: Target landing zone
+  caption: '[Figure: management groups or accounts, hub network, identity, security and logging, workload areas]'
+  notes: Show the foundations that must exist before the first workload moves.
+- layout: table
+  title: Approach per workload
+  columns:
+  - Approach
+  - Workloads
+  - Example
+  rows:
+  - - '[Rehost]'
+    - '[n]'
+    - '[File servers]'
+  - - '[Replatform]'
+    - '[n]'
+    - '[SQL to managed database]'
+  - - '[Repurchase]'
+    - '[n]'
+    - '[Email archive to SaaS]'
+  - - '[Retire]'
+    - '[n]'
+    - '[Old reporting tool]'
+  - - '[Retain]'
+    - '[n]'
+    - '[Factory control systems]'
+  notes: The Rs make the scale of change clear.
+- layout: timeline
+  title: Waves
+  milestones:
+  - when: '[Q1]'
+    what: '[Landing zone and pilot wave]'
+  - when: '[Q2]'
+    what: '[Wave 1: infrastructure services]'
+  - when: '[Q3]'
+    what: '[Wave 2: business apps]'
+  - when: '[Q4]'
+    what: '[Wave 3 and datacentre exit]'
+  notes: Group dependent workloads together.
+- layout: chart
+  title: Run cost during migration
+  chart:
+    categories:
+    - Q1
+    - Q2
+    - Q3
+    - Q4
+    - Q5
+    series:
+    - name: Datacentre
+      values:
+      - 300
+      - 280
+      - 200
+      - 120
+      - 0
+    - name: Cloud
+      values:
+      - 40
+      - 90
+      - 160
+      - 220
+      - 240
+    valueTitle: '[£k per quarter]'
+  commentary:
+  - '[Double running peaks in Q3]'
+  - '[Steady-state saving after exit]'
+  - '[Reservations and rightsizing assumptions]'
+  notes: Placeholder numbers. Show double running honestly.
+- layout: table
+  title: Risks
+  columns:
+  - Risk
+  - Mitigation
+  - Owner
+  rows:
+  - - '[Hidden dependencies]'
+    - '[Traffic analysis before each wave]'
+    - '[Name]'
+  - - '[Skills gap]'
+    - '[Training, partner support]'
+    - '[Name]'
+  - - '[Cost overrun]'
+    - '[Budgets, alerts, FinOps reviews]'
+    - '[Name]'
+  notes: Top risks only.
+- layout: content
+  title: Governance
+  bullets:
+  - '[Design authority approves each wave]'
+  - '[Change board for cutovers]'
+  - '[Monthly steering group]'
+  - '[Cost and security reviews per wave]'
+  notes: How decisions and quality are controlled.
+- layout: closing
+  title: Decisions needed
+  bullets:
+  - '[Approve landing zone design]'
+  - '[Approve wave 1 budget]'
+  - '[Confirm datacentre exit date]'
+  notes: End with the ask.
+- layout: toolkit
+  title: Toolkit
+  notes: Editable line icons. Copy what you need, then delete this slide.

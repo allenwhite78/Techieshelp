@@ -753,6 +753,468 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     cheatsheets: ['kerberos-ntlm'],
     related: ['acceptable-use-policy', 'security-incident-response-plan', 'dpia'],
   },
+  {
+    slug: 'it-strategy-roadmap',
+    inShort:
+      'An IT strategy deck explains where the organisation is going, what IT must make possible, where IT is today, the priorities, the roadmap, the investment and how progress will be measured. This free PowerPoint template gives you that story slide by slide.',
+    about: [
+      'Use it to present a three-to-five-year IT strategy to an executive team or board, or to refresh one. Start from the business strategy rather than technology, keep to a handful of priorities, and finish with the decision you need.',
+      'The deck runs from ambition and business needs through strengths and gaps, priorities with measures, a roadmap, an investment chart split into change and run, risks and a progress scorecard. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'How long should an IT strategy deck be?',
+        answer: 'Ten to fifteen slides for the main story, with detail in an appendix. Directors remember the ambition, the priorities and the ask.',
+      },
+      {
+        question: 'How many strategic priorities should there be?',
+        answer: 'Three to five. More than that and none of them feels like a priority.',
+      },
+      {
+        question: 'How do I show progress on the strategy later?',
+        answer: 'Reuse the measures slide as the scorecard in a quarterly IT update, with the same measures each time.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['it-strategy-on-a-page', 'it-budget-planner', 'business-case-builder'],
+    articles: ['it-strategy-on-a-page', 'it-budget-run-change-capex-opex'],
+    walkthroughs: ['togaf-phase-a', 'baseline-to-target-architecture'],
+    cheatsheets: ['togaf-adm'],
+    related: ['quarterly-it-update', 'business-case-pitch', 'architecture-principles'],
+  },
+  {
+    slug: 'project-status-report',
+    inShort:
+      'A project status report tells a steering committee where a project stands: overall RAG status, progress against milestones, budget, risks and issues, and the decisions it needs. This free PowerPoint template is built to be updated every reporting period with the same structure.',
+    about: [
+      'Use it for fortnightly or monthly steering committee meetings. Lead with the overall status and the headline, explain any amber or red, and be specific about the decisions you need; a clear ask is the fastest route through the meeting.',
+      'The deck covers overall status, status by area, milestones, progress this period and next, a budget chart with actuals and forecast, top risks and issues, decisions needed and next steps. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What does RAG status mean?',
+        answer: 'Red, amber, green. Green is on track, amber is at risk but with a recovery plan, and red is off track and needs help or a decision. Define it once and use it consistently.',
+      },
+      {
+        question: 'What should go in a steering committee report?',
+        answer: 'The overall position, what changed since last time, the risks and issues the committee should know about, and the decisions you need from them.',
+      },
+      {
+        question: 'How do I avoid long status meetings?',
+        answer: 'Send the deck before the meeting, lead with the headline and the decisions needed, and only walk through slides where something has changed.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['raid-log-generator', 'raci-matrix-builder', 'decision-matrix'],
+    articles: ['raid-log-risk-register-guide', 'raci-matrix-guide'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['project-kick-off', 'project-initiation-document', 'business-case-pitch'],
+  },
+  {
+    slug: 'executive-incident-briefing',
+    inShort:
+      'An executive incident briefing tells senior leaders what they need during or after a major incident: what happened, the impact, what is being done, the customer and regulatory position, the decisions needed and when the next update will come. This free PowerPoint template keeps it short and clear.',
+    about: [
+      'Use it for briefings during a severity 1 incident and for the first summary afterwards. Executives need impact in business terms, confidence that the incident is under control, and a clear ask; keep the technical detail for the response team.',
+      'The deck covers a summary, impact, a timeline, actions under way, communications and regulatory obligations including the 72-hour ICO duty for personal data breaches, decisions needed, and the time of the next update. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What should executives be told during an incident?',
+        answer: 'The business impact, what is being done and by whom, when it is expected to be resolved, any legal or regulatory obligations, and what decisions or help are needed from them.',
+      },
+      {
+        question: 'How often should executives be updated?',
+        answer: 'At a time you commit to, often hourly during a severe incident, even if there is nothing new to report.',
+      },
+      {
+        question: 'Should we speculate about the cause?',
+        answer: 'No. Say what is known and what is not. The cause is confirmed later in the post-incident review.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['incident-comms-builder', 'incident-priority-matrix', 'incident-response-playbooks'],
+    articles: ['major-incident-communication-templates', 'incident-response-first-hour-m365-phishing-ransomware', 'incident-priority-matrix-impact-urgency'],
+    walkthroughs: ['incident-lifecycle'],
+    cheatsheets: [],
+    related: ['post-mortem-readout', 'post-incident-review', 'security-incident-response-plan'],
+  },
+  {
+    slug: 'business-case-pitch',
+    inShort:
+      'A business case pitch presents an investment to the people who approve it: the problem, the cost of doing nothing, the options, the recommendation, costs and benefits, risks, the plan and the decision you are asking for. This free PowerPoint template follows that order.',
+    about: [
+      'Use it alongside a written business case when you present to an investment board, executive team or budget holder. Lead with the ask, make the cost of the problem concrete, and always show the do-nothing option.',
+      'The deck covers the decision requested, the problem, a headline number for the cost of doing nothing, options, a net benefit chart with payback and NPV, risks, the plan and a closing ask. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between the business case document and the pitch?',
+        answer: 'The document holds the full analysis and numbers. The pitch tells the story in ten slides for the meeting and points to the document for detail.',
+      },
+      {
+        question: 'Should the pitch start with the recommendation?',
+        answer: 'Yes. Decision makers listen better when they know from the start what they are being asked to approve.',
+      },
+      {
+        question: 'Which numbers should appear in the pitch?',
+        answer: 'A few: total cost, the cost of doing nothing, payback and NPV. Agree them with finance first.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['business-case-builder', 'ai-roi-calculator', 'cloud-vs-onprem-tco'],
+    articles: ['it-business-case-npv-payback-five-case-model', 'ai-copilot-roi-business-case'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['business-case', 'it-strategy-roadmap', 'vendor-selection-outcome'],
+  },
+  {
+    slug: 'project-kick-off',
+    inShort:
+      'A project kick-off deck gets a new team and its stakeholders aligned: why the project exists, what success looks like, the scope, how the team will work, who does what, the plan, the risks and the first steps. This free PowerPoint template follows that order.',
+    about: [
+      'Use it for the first meeting of a project with the team, the sponsor and key stakeholders. Have the sponsor explain the why, be explicit about what is out of scope, and leave the meeting with named actions.',
+      'The deck covers why the project exists, objectives and measures, scope, roles and responsibilities, ways of working, a plan, key risks and first steps. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'Who should attend a project kick-off?',
+        answer: 'The sponsor, the project team, business leads, key suppliers and anyone whose work will change. A short one for the core team can follow.',
+      },
+      {
+        question: 'How long should a kick-off meeting be?',
+        answer: 'About an hour for most projects, with time for questions. Longer workshops on requirements or design can follow.',
+      },
+      {
+        question: 'What should come out of a kick-off?',
+        answer: 'Shared understanding of the goal and scope, agreed ways of working, named owners and a list of first actions.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['raci-matrix-builder', 'raid-log-generator', 'decision-matrix'],
+    articles: ['raci-matrix-guide', 'raid-log-risk-register-guide'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['project-initiation-document', 'project-status-report', 'test-plan'],
+  },
+  {
+    slug: 'quarterly-it-update',
+    inShort:
+      'A quarterly IT update reports to leadership on how IT is performing: headline KPIs, service performance, security, the project portfolio, spend against budget, highlights and next quarter’s priorities. This free PowerPoint template keeps the same structure every quarter so trends are easy to see.',
+    about: [
+      'Use it for quarterly reports to an executive team or board. Keep the same measures each quarter, lead with a one-line summary, and end with the priorities and any decisions or support you need.',
+      'The deck covers the quarter in one line, a KPI table with trends, a service performance chart, security posture and events, the project portfolio, spend against budget, highlights and next quarter. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'Which KPIs should an IT update include?',
+        answer: 'A few that leadership cares about: availability of key services, major incidents, service desk performance, user satisfaction, security measures and spend against budget.',
+      },
+      {
+        question: 'How do I show trends?',
+        answer: 'Keep the same measures every quarter and show last quarter beside this one, with a trend arrow.',
+      },
+      {
+        question: 'How is this different from the IT strategy deck?',
+        answer: 'The strategy sets direction for several years. The quarterly update reports progress against it and on day-to-day services.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['golden-signals-dashboard', 'it-budget-planner', 'slo-error-budget'],
+    articles: ['golden-signals-monitoring', 'it-budget-run-change-capex-opex'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['it-strategy-roadmap', 'security-posture-report', 'project-status-report'],
+  },
+  {
+    slug: 'vendor-selection-outcome',
+    inShort:
+      'A vendor selection outcome deck presents the result of choosing a supplier: what was needed, how the selection ran, the weighted scores, why the recommended supplier won, the commercials, the risks and the next steps. This free PowerPoint template makes the decision easy to approve and defend.',
+    about: [
+      'Use it after an RFP or competitive selection to get approval to award the contract. Lead with the recommendation, show the weights and scores so the reasoning is visible, and be balanced about the winner’s weak points.',
+      'The deck covers the recommendation, the need, the process timeline, evaluation results by weighted criterion, strengths and watch points, commercials and next steps. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'How do I show that a supplier selection was fair?',
+        answer: 'Show the process, the criteria and weights agreed before responses arrived, the scores, and how the panel moderated them.',
+      },
+      {
+        question: 'Should I show the losing suppliers’ scores?',
+        answer: 'Inside the organisation, yes, so the decision is understood. Do not share one supplier’s scores or pricing with another.',
+      },
+      {
+        question: 'What should happen after approval?',
+        answer: 'Contract negotiation and signature, then notifying unsuccessful suppliers and agreeing a mobilisation plan.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['decision-matrix', 'vendor-security-questionnaire', 'raci-matrix-builder'],
+    articles: ['weighted-decision-matrix-guide', 'vendor-security-assessment-questionnaire', 'it-contract-renewals'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['rfp-vendor-evaluation', 'business-case-pitch', 'project-kick-off'],
+  },
+  {
+    slug: 'cloud-migration-plan',
+    inShort:
+      'A cloud migration plan deck presents how an organisation will move its workloads to the cloud: why, how big the estate is, the target landing zone, the approach per workload, the waves, the cost during migration, risks, governance and the decisions needed. This free PowerPoint template covers each part.',
+    about: [
+      'Use it to get approval for a cloud migration programme or to brief stakeholders on its plan. Be honest about double-running costs and dependencies, and show that the landing zone comes before the first workload.',
+      'The deck covers drivers, the size of the estate, a landing zone frame, approach per workload using the Rs, waves, a run-cost chart across the migration, risks, governance and decisions needed. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What is a landing zone?',
+        answer: 'The foundation in the cloud that workloads move into: the account or subscription structure, network, identity, security, logging and policies.',
+      },
+      {
+        question: 'Why do costs rise during a migration?',
+        answer: 'You pay for the old datacentre and the new cloud at the same time until the exit is complete. Plan and budget for this double running.',
+      },
+      {
+        question: 'How are migration waves chosen?',
+        answer: 'By grouping workloads that depend on each other, starting with low-risk ones to prove the process, and avoiding business peaks.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['migration-wave-planner', 'cloud-vs-onprem-tco', 'reservation-breakeven'],
+    articles: ['cloud-migration-waves-7-rs', 'cloud-vs-on-premises-tco-comparison', 'reserved-instances-savings-plans-breakeven'],
+    walkthroughs: ['cloud-migration-7rs', 'cloud-landing-zones-compared', 'azure-landing-zone'],
+    cheatsheets: [],
+    related: ['migration-plan', 'cutover-plan', 'business-case-pitch'],
+  },
+  {
+    slug: 'security-posture-report',
+    inShort:
+      'A security posture report tells a board how exposed the organisation is to cyber risk and what is being done about it: the overall position, key measures, incidents, top risks, progress on the improvement plan, compliance and the decisions needed. This free PowerPoint template is written for directors, not specialists.',
+    about: [
+      'Use it for regular board or audit committee reports on cyber security. Lead with an overall position and trend, keep the measures few and linked to risk, be open about incidents, and finish with the decisions or support you need.',
+      'The deck covers the overall position, key measures with targets, incidents and lessons, top risks linked to the risk register, an improvement plan progress chart, compliance status and decisions needed. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'Which security measures should a board see?',
+        answer: 'A few that reflect real risk, such as patching speed, MFA coverage, phishing results, backup testing and incident numbers, with targets and trends.',
+      },
+      {
+        question: 'How often should the board get a security report?',
+        answer: 'Quarterly is common, with an immediate briefing for serious incidents.',
+      },
+      {
+        question: 'Should the report mention incidents?',
+        answer: 'Yes. Boards need to know what happened and what was learned, and openness builds trust.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['cvss-calculator', 'compliance-readiness-mapper', 'vendor-security-questionnaire'],
+    articles: ['cyber-essentials-iso-27001-soc2-gap-analysis', 'cvss-4-vs-3-1-vulnerability-scoring', 'it-security-policies-cyber-essentials-iso-27001'],
+    walkthroughs: ['vulnerability-management-lifecycle', 'ransomware-kill-chain'],
+    cheatsheets: [],
+    related: ['security-incident-response-plan', 'quarterly-it-update', 'executive-incident-briefing'],
+  },
+  {
+    slug: 'tech-radar',
+    inShort:
+      'A tech radar shows which technologies, tools and techniques an organisation recommends, in four rings from adopt to hold, and why each one sits where it does. This free PowerPoint template gives you the reading guide, a radar frame and a table per quadrant for the blips and their moves.',
+    about: [
+      'Use a tech radar to guide teams’ technology choices without a review for every decision. Publish a new edition regularly, explain every move between rings, and invite teams to propose changes.',
+      'The deck covers how to read the radar, a radar frame with four rings and quadrants, tables for platforms, tools, techniques, and languages and frameworks with the ring, reason and movement for each blip, and how to propose a change. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What do the rings in a tech radar mean?',
+        answer: 'Adopt means use it by default; trial means use it on a real project with support; assess means explore it; hold means don’t start new work with it.',
+      },
+      {
+        question: 'How often should a tech radar be updated?',
+        answer: 'Twice a year is common, with each edition showing what moved and why.',
+      },
+      {
+        question: 'Who decides what goes on the radar?',
+        answer: 'Usually an architecture group or community of practice, with proposals from delivery teams.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['decision-matrix', 'adr-generator', 'architecture-principles'],
+    articles: ['architecture-decision-records-guide', 'writing-architecture-principles', 'managing-technical-debt'],
+    walkthroughs: [],
+    cheatsheets: ['c4-model'],
+    related: ['architecture-principles', 'architecture-review-board-pack', 'it-strategy-roadmap'],
+  },
+  {
+    slug: 'post-mortem-readout',
+    inShort:
+      'A post-mortem readout presents the findings of a post-incident review: what happened, the impact, the timeline, the root cause and contributing factors, what went well and badly, and the actions that will follow. This free PowerPoint template keeps the readout blameless and focused on learning.',
+    about: [
+      'Use it to share the results of a post-incident review with stakeholders, leadership or the wider engineering team, ideally within two weeks of the incident. Keep it about systems and decisions, not individuals, and make sure every action has an owner and a date.',
+      'The deck covers a summary, impact, timeline, root cause with contributing factors and five whys, what went well and what did not, actions with owners and tickets, and how progress will be tracked. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between the post-incident review and the readout?',
+        answer: 'The review document records the full analysis. The readout presents its key findings and actions to a wider audience.',
+      },
+      {
+        question: 'How do I keep a readout blameless?',
+        answer: 'Describe what happened and why each decision made sense at the time, focus on systems and processes, and avoid naming individuals as causes.',
+      },
+      {
+        question: 'How many actions should a readout have?',
+        answer: 'A few high-value actions that change systems or processes, each with an owner, a date and a ticket.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['postmortem-generator', 'root-cause-worksheet', 'incident-comms-builder'],
+    articles: ['blameless-postmortem-template', 'root-cause-analysis-5-whys-fishbone'],
+    walkthroughs: ['alert-on-call-postmortem', 'incident-lifecycle'],
+    cheatsheets: [],
+    related: ['post-incident-review', 'executive-incident-briefing', 'change-request'],
+  },
+  {
+    slug: 'it-onboarding',
+    inShort:
+      'A new starter IT onboarding deck welcomes people and gets them working safely: their accounts and devices, signing in with MFA, where files live, how to get help, staying secure and a first-week checklist. This free PowerPoint template is friendly, short and easy to adapt.',
+    about: [
+      'Use it in induction sessions or send it to new starters before day one. Replace the examples with your own systems and links, keep it positive, and make the first-week checklist something people can actually tick off.',
+      'The deck covers accounts and devices, signing in safely with MFA, where files live, getting help with urgent contacts, staying secure, and a first-week checklist. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What should IT onboarding cover?',
+        answer: 'Accounts and devices, MFA setup, where to store files, how to get help, the main security habits and the policies people must read.',
+      },
+      {
+        question: 'When should new starters see this?',
+        answer: 'Before or on their first day, ideally with MFA set up in the first hour.',
+      },
+      {
+        question: 'Should onboarding include security training?',
+        answer: 'Briefly, then point to the full training. The most useful habits are reporting suspicious emails, locking screens and using approved tools.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['jml-access-checklist', 'm365-license-matrix', 'intune-compliance-baseline'],
+    articles: ['joiners-movers-leavers-process', 'windows-11-readiness-and-autopilot', 'password-policy-nist-ncsc-2026'],
+    walkthroughs: ['mfa-number-matching', 'intune-compliance-conditional-access'],
+    cheatsheets: [],
+    related: ['acceptable-use-policy', 'password-authentication-policy', 'service-catalogue-entry'],
+  },
+  {
+    slug: 'architecture-principles',
+    inShort:
+      'An architecture principles deck publishes the principles that guide technology decisions: why they exist, each principle with its statement, rationale and implications, how they are applied and how exceptions work. This free PowerPoint template has one slide per principle.',
+    about: [
+      'Use it to launch or refresh a set of architecture principles, or as the reference slides for a review board. Generate a first draft with our Architecture Principles tool, then put each principle on its own slide with its statement, rationale and implications.',
+      'The deck covers why principles matter, an at-a-glance table, a section per category, one slide per principle with its implications in a sidebar, how principles are applied, and how exceptions are requested and approved. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'What makes a good architecture principle?',
+        answer: 'A short statement, a rationale specific to your organisation, and implications that say what teams must actually do differently.',
+      },
+      {
+        question: 'How many architecture principles should we have?',
+        answer: 'Ten to fifteen. Too many and they are ignored; too few and they cannot guide real decisions.',
+      },
+      {
+        question: 'Can I generate the principles first?',
+        answer: 'Yes. The Architecture Principles tool on techieshelp.com drafts a set from a curated library, which you can then refine and paste into this deck.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['architecture-principles', 'adr-generator', 'well-architected-checklist'],
+    articles: ['writing-architecture-principles', 'architecture-decision-records-guide'],
+    walkthroughs: ['motivation-chain', 'arb-decision-flow'],
+    cheatsheets: ['togaf-adm'],
+    related: ['architecture-review-board-pack', 'tech-radar', 'solution-architecture-document'],
+  },
+  {
+    slug: 'archimate-c4-diagram-kit',
+    inShort:
+      'The ArchiMate and C4 diagram kit gives you ready-made slide frames for architecture diagrams: C4 context, container and component levels, ArchiMate layered and application cooperation views, a legend and editable line icons. This free PowerPoint template helps you present diagrams consistently.',
+    about: [
+      'Use the kit when you need architecture diagrams in a deck: draw them with PowerPoint shapes on the frames, or paste them from your modelling tool. Keep one level of detail per slide and always include a legend when sharing outside the architecture team.',
+      'The deck covers a C4 section with system context, container and component frames, an ArchiMate section with layered and application cooperation views, a legend slide and a toolkit of editable line icons. It contains frames and guidance only, not third-party stencils. It is built on the same fourteen named layouts as all our decks, with real placeholders, native charts you can edit with Edit Data, and speaker notes on every slide saying what the audience will look for.',
+    ],
+    faqs: [
+      {
+        question: 'Should I use ArchiMate or C4?',
+        answer: 'C4 is simpler and suits software and delivery teams. ArchiMate covers business, application and technology layers and suits enterprise and cross-domain views. Many organisations use both.',
+      },
+      {
+        question: 'Does the kit include ArchiMate symbols?',
+        answer: 'It provides frames and guidance. For the notation, use the free ArchiMate and C4 cheat sheets, or our Architecture Diagram Generator, which draws both notations.',
+      },
+      {
+        question: 'How much should one diagram show?',
+        answer: 'About ten to twenty elements at one level of detail. Split larger diagrams by level or by domain.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('PowerPoint'),
+      COMMON.fonts,
+      COMMON.google('Slides'),
+      COMMON.template('potx'),
+    ],
+    tools: ['architecture-diagram-generator', 'hld-generator', 'architecture-principles'],
+    articles: ['c4-vs-archimate-architecture-diagrams', 'high-level-design-document-template'],
+    walkthroughs: ['archimate-in-5-minutes', 'c4-in-5-minutes', 'c4-zoom'],
+    cheatsheets: ['archimate-notation', 'c4-model'],
+    related: ['architecture-review-board-pack', 'high-level-design', 'solution-architecture-document'],
+  },
 ]
 
 export const getTemplatePage = (slug: string) => TEMPLATE_PAGES.find((p) => p.slug === slug) ?? null

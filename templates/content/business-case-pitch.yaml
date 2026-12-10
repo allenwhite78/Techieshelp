@@ -1,0 +1,113 @@
+# Business Case Pitch (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: business-case-pitch
+name: Business Case Pitch
+format: powerpoint
+category: strategy
+version: '1.0'
+summary: 'A 16:9 deck for pitching an investment: the problem, the opportunity, options, the recommendation, costs and benefits, risks, the plan and the decision you are asking for.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Charts are native. Right-click → Edit Data to change the numbers.
+  - Pair it with the Business Case document, which holds the full numbers.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Business case
+  title: '[Investment name]'
+  subtitle: '[One line on the outcome it delivers]'
+  meta: '[Sponsor]   ·   [Date]'
+  notes: The subtitle is the benefit, not the technology.
+- layout: message
+  label: Decision requested
+  message: '[Approve £[x] to [do what] so that [outcome] by [date].]'
+  attribution: '[Approve / Approve with conditions / Reject]'
+  notes: Lead with the ask.
+- layout: content
+  title: The problem
+  bullets:
+  - '[What is wrong today, with evidence]'
+  - '[Who it affects and how much it costs]'
+  - '[Why it matters now]'
+  notes: Make the cost of the problem concrete.
+- layout: number
+  number: '[£0.0m]'
+  label: '[Cost of doing nothing over 3 years]'
+  bullets:
+  - '[What makes up this figure]'
+  notes: One number that frames the decision.
+- layout: table
+  title: Options
+  columns:
+  - Option
+  - Cost (3 yr)
+  - Benefit
+  - Risk
+  rows:
+  - - '[Do nothing]'
+    - '[£]'
+    - '[None]'
+    - '[High]'
+  - - '[Option B: recommended]'
+    - '[£]'
+    - '[Summary]'
+    - '[Medium]'
+  - - '[Option C]'
+    - '[£]'
+    - '[Summary]'
+    - '[Medium]'
+  notes: Always include doing nothing.
+- layout: chart
+  title: Costs and benefits
+  chart:
+    categories:
+    - Year 0
+    - Year 1
+    - Year 2
+    - Year 3
+    series:
+    - name: Net benefit (benefits minus costs)
+      values:
+      - -300
+      - 80
+      - 230
+      - 280
+    valueTitle: '[£k]'
+  commentary:
+  - '[Payback in n years]'
+  - '[NPV £x at y% discount rate]'
+  - '[Non-financial benefits]'
+  notes: Placeholder numbers, agreed with finance.
+- layout: table
+  title: Risks
+  columns:
+  - Risk
+  - Mitigation
+  rows:
+  - - '[Benefits arrive later]'
+    - '[Phased rollout, benefits tracking]'
+  - - '[Adoption is slow]'
+    - '[Training and champions]'
+  notes: Show you have thought about what could go wrong.
+- layout: timeline
+  title: Plan
+  milestones:
+  - when: '[Month 1]'
+    what: '[Approval and procurement]'
+  - when: '[Month 3]'
+    what: '[Pilot]'
+  - when: '[Month 6]'
+    what: '[Full rollout]'
+  - when: '[Month 12]'
+    what: '[Benefits review]'
+  notes: Include a benefits review.
+- layout: closing
+  title: Our ask
+  bullets:
+  - '[Decision requested, repeated]'
+  - '[Next step if approved]'
+  notes: Repeat the ask.

@@ -1,0 +1,146 @@
+# Quarterly IT Update (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: quarterly-it-update
+name: Quarterly IT Update
+format: powerpoint
+category: strategy
+version: '1.0'
+summary: 'A 16:9 quarterly update for leadership: headline KPIs, service performance, security, project portfolio, spend against budget, highlights and the priorities for next quarter.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Charts are native. Right-click → Edit Data to change the numbers.
+  - Keep the same KPIs every quarter so trends are visible.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Quarterly IT update
+  title: 'IT update: [Q1 2027]'
+  subtitle: '[One line on the quarter]'
+  meta: '[Head of IT]   ·   [Date]'
+  notes: Same structure every quarter.
+- layout: message
+  label: The quarter in one line
+  message: '[e.g. Services stable, two major projects delivered, one security risk needs a decision.]'
+  attribution: '[Overall: Green / Amber / Red]'
+  notes: The headline for busy readers.
+- layout: table
+  title: Headline KPIs
+  columns:
+  - Measure
+  - Last quarter
+  - This quarter
+  - Target
+  - Trend
+  rows:
+  - - '[Availability of key services]'
+    - '[99.8%]'
+    - '[99.9%]'
+    - '[99.9%]'
+    - '[↑]'
+  - - '[Priority 1 incidents]'
+    - '[3]'
+    - '[1]'
+    - '[≤ 2]'
+    - '[↑]'
+  - - '[Tickets resolved within SLA]'
+    - '[88%]'
+    - '[91%]'
+    - '[90%]'
+    - '[↑]'
+  - - '[User satisfaction]'
+    - '[4.1/5]'
+    - '[4.2/5]'
+    - '[4.0/5]'
+    - '[→]'
+  notes: Same measures as the IT strategy scorecard.
+- layout: chart
+  title: Service performance
+  chart:
+    categories:
+    - Month 1
+    - Month 2
+    - Month 3
+    series:
+    - name: Resolved within SLA
+      values:
+      - 1050
+      - 1010
+      - 1060
+    - name: Resolved outside SLA
+      values:
+      - 150
+      - 90
+      - 90
+    valueTitle: '[Tickets]'
+  commentary:
+  - '[Total tickets and what drove volume]'
+  - '[Share resolved within SLA]'
+  - '[Improvements made]'
+  notes: Placeholder numbers.
+- layout: two
+  title: Security
+  left:
+    heading: Posture
+    bullets:
+    - '[Patching compliance: 96%]'
+    - '[Phishing simulation click rate: 4%]'
+  right:
+    heading: Events
+    bullets:
+    - '[Incidents this quarter and outcome]'
+    - '[Audit or certification status]'
+  notes: Keep it factual and non-alarming; flag decisions needed.
+- layout: table
+  title: Project portfolio
+  columns:
+  - Project
+  - RAG
+  - Status
+  - Next milestone
+  rows:
+  - - '[Project]'
+    - '[Green]'
+    - '[On track]'
+    - '[Milestone, date]'
+  - - '[Project]'
+    - '[Amber]'
+    - '[2 weeks late]'
+    - '[Milestone, date]'
+  notes: One line per major project.
+- layout: chart
+  title: Spend against budget
+  chart:
+    categories:
+    - Run
+    - Change
+    series:
+    - name: Spent YTD
+      values:
+      - 880
+      - 260
+    - name: Budget remaining
+      values:
+      - 320
+      - 140
+    valueTitle: '[£k]'
+  commentary:
+  - '[Variance and reason]'
+  - '[Forecast for the year]'
+  notes: Placeholder numbers, agreed with finance.
+- layout: content
+  title: Highlights
+  bullets:
+  - '[Delivery or improvement worth celebrating]'
+  - '[Recognition for a team]'
+  notes: Short; credit people.
+- layout: closing
+  title: Next quarter
+  bullets:
+  - '[Priority]'
+  - '[Priority]'
+  - '[Decision or support needed]'
+  notes: Finish with what you need.
