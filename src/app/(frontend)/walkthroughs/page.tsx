@@ -6,10 +6,11 @@ import { getWalkthroughs } from '@/lib/data'
 import { collectionLd, pageMeta } from '@/lib/seo'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import ListControls from '@/components/engage/ListControls'
-import { applyList, listHref, readListParams } from '@/lib/listing'
+import { PAGE_SIZE, applyList, listHref, readListParams, readShow } from '@/lib/listing'
+import LoadMore from '@/components/LoadMore'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '@/walkthroughs/types'
 
-type SP = Promise<{ category?: string; sort?: string; for?: string }>
+type SP = Promise<{ category?: string; sort?: string; for?: string; show?: string }>
 const SORTS = ['recommended', 'newest'] as const
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
@@ -20,7 +21,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
     description: '50 step-by-step animated explainers of Kerberos, DNS, OAuth, TLS, Kubernetes, RAG and more, drawn in ArchiMate, C4, network and sequence notation. Pause, step through, export and embed.',
     path: '/walkthroughs',
     kicker: 'Walkthroughs',
-    noindex: Boolean(category || sp.sort || sp.for),
+    noindex: Boolean(category || sp.sort || sp.for || sp.show),
   })
 }
 
@@ -33,7 +34,10 @@ export default async function WalkthroughsPage({ searchParams }: { searchParams:
   const active = cats.includes(category as WalkthroughCategory) ? (category as WalkthroughCategory) : null
   const list = all.filter((w) => !active || w.category === active)
   const ready = applyList(list.filter((w) => w.status !== 'planned'), lp, { date: (w) => w.createdAt })
-  const planned = lp.isDefault ? list.filter((w) => w.status === 'planned') : []
+  const show = readShow(sp.show)
+  const shown = ready.slice(0, show)
+  // Coming-soon cards only once every ready one is on the page.
+  const planned = lp.isDefault && shown.length === ready.length ? list.filter((w) => w.status === 'planned') : []
   return (
     <div className="wrap">
       <JsonLd
@@ -64,7 +68,8 @@ export default async function WalkthroughsPage({ searchParams }: { searchParams:
       {ready.length > 0 && (
         <section style={{ marginTop: 24 }} aria-labelledby="ready">
           <h2 className="sub" id="ready">Ready to watch</h2>
-          <div className="wt-grid">{ready.map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
+          <div className="wt-grid">{shown.map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
+          {ready.length > shown.length && <LoadMore href={listHref('/walkthroughs', { category: active ?? undefined, sort: sp.sort, for: sp.for }, { show: String(show + PAGE_SIZE) })} next={PAGE_SIZE} remaining={ready.length - shown.length} />}
         </section>
       )}
       {planned.length > 0 && (
