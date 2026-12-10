@@ -1,14 +1,17 @@
 import Link from 'next/link'
 import type { Ad, Media, Sponsor } from '@/payload-types'
 import { getAdsForSlot, getIntegrations } from '@/lib/data'
-import type { AdSlotName } from '@/lib/adSlots'
+import { isAllowed, slotId, type PageType, type Position } from '@/lib/adSlots'
 import { AdSenseUnit, AdView } from './AdClient'
 
 type Props = {
-  slot: AdSlotName
+  /** Page type × position (advertising v2 §2). Only the placements in ALLOWED render. */
+  pageType: PageType
+  position: Position
   appId?: number
   categoryIds?: number[]
-  variant?: 'inline' | 'sidebar'
+  /** Show the "Your product here" house card when nothing is booked. Off for second and later listing cards. */
+  house?: boolean
   className?: string
 }
 
@@ -27,7 +30,14 @@ const asMedia = (m: unknown) => (m && typeof m === 'object' ? (m as Media) : nul
 const asSponsor = (s: unknown) => (s && typeof s === 'object' ? (s as Sponsor) : null)
 
 /** Server-rendered ad slot. Picks a scheduled ad for this slot (weighted rotation) or shows a house ad. */
-export default async function AdSlot({ slot, appId, categoryIds, variant = 'inline', className }: Props) {
+export default async function AdSlot({ pageType, position, appId, categoryIds, house = true, className }: Props) {
+  if (!isAllowed(pageType, position)) {
+    if (process.env.NODE_ENV !== 'production') console.warn(`[AdSlot] ${pageType}-${position} isn't an allowed placement`)
+    return null
+  }
+  const slot = slotId(pageType, position)
+  const variant = position === 'sidebar' ? 'sidebar' : 'inline'
+  const cls = `ad ad-pos-${position} ${className ?? ''}`
   const [ads, integ] = await Promise.all([getAdsForSlot(slot, { appId, categoryIds }), getIntegrations()])
   const adsenseOn = Boolean(integ.adsenseEnabled && integ.adsenseClientId)
   const eligible = ads.filter((a) => a.source !== 'adsense' || adsenseOn)
@@ -41,9 +51,9 @@ export default async function AdSlot({ slot, appId, categoryIds, variant = 'inli
   )
 
   if (!ad) {
-    if (!integ.showHouseAds) return null
+    if (!integ.showHouseAds || !house) return null
     return (
-      <div className={`ad ${className ?? ''}`} data-slot={slot}>
+      <div className={cls} data-slot={slot} data-house="">
         <Link href="/advertise" className="ad-house">
           <span>
             <b>Your product here.</b> Reach IT engineers and architects who use these tools.
@@ -56,7 +66,7 @@ export default async function AdSlot({ slot, appId, categoryIds, variant = 'inli
 
   if (ad.source === 'adsense') {
     return (
-      <div className={`ad ${className ?? ''}`} data-slot={slot} data-source="adsense" data-variant={variant}>
+      <div className={cls} data-slot={slot} data-source="adsense" data-variant={variant}>
         <div className="ad-label"><span>Advertisement</span></div>
         <AdSenseUnit
           client={integ.adsenseClientId!}
@@ -70,7 +80,7 @@ export default async function AdSlot({ slot, appId, categoryIds, variant = 'inli
 
   if (ad.source === 'html') {
     return (
-      <AdView id={ad.id} className={`ad ${className ?? ''}`} slot={slot}>
+      <AdView id={ad.id} className={cls} slot={slot}>
         {label}
         <iframe
           className="ad-frame"
@@ -90,7 +100,7 @@ export default async function AdSlot({ slot, appId, categoryIds, variant = 'inli
   const image = asMedia(d.image) ?? asMedia(sponsor?.logo)
   const href = `/ad/${ad.id}/click`
   return (
-    <AdView id={ad.id} className={`ad ${className ?? ''}`} slot={slot}>
+    <AdView id={ad.id} className={cls} slot={slot}>
       {label}
       {d.format === 'banner' && image?.url ? (
         <a href={href} target="_blank" rel="sponsored noopener" className="ad-banner">

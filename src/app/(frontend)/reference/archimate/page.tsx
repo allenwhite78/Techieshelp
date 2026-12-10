@@ -28,6 +28,7 @@ import { archimateMarkdownBody } from '@/reference/markdown'
 import { relScene } from '@/reference/relScenes'
 import MiniPlayer from '@/walkthroughs/MiniPlayer'
 import '@/reference/reference.css'
+import { EndAd } from '@/components/ads/PageAds'
 
 const f = getFramework('archimate')!
 const PATH = '/reference/archimate'
@@ -160,6 +161,8 @@ export default function ArchiMateReference() {
           {ARCHI_MISTAKES.map((m) => <li key={m.title}><strong>{m.title}</strong>{m.text}</li>)}
         </ul>
       </section>
+
+      <EndAd pageType="reference" />
 
       <RefFooter f={f} extra={<Link className="btn ghost sm" href="/apps/architecture-diagram-generator">Now draw one yourself</Link>} />
     </div>

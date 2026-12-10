@@ -115,7 +115,7 @@ const converters =
             </aside>
           )
         },
-        adBreak: () => <AdSlot slot="article-inline" categoryIds={ctx.categoryIds} appId={ctx.appId} className="slot-pad" />,
+        adBreak: () => <AdSlot pageType="article" position="inline" categoryIds={ctx.categoryIds} appId={ctx.appId} className="slot-pad" />,
       },
     }
   }

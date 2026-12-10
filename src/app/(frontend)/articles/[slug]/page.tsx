@@ -111,7 +111,7 @@ export default async function ArticlePage({ params }: P) {
 
       <div className="with-aside">
         <div>
-          <AdSlot slot="article-top" categoryIds={catIds} className="slot-pad" />
+          <AdSlot pageType="article" position="top" categoryIds={catIds} className="slot-pad" />
           <InShort text={a.inShort || a.excerpt} />
           {!!a.keyTakeaways?.length && (
             <section className="tldr" aria-labelledby="tldr">
@@ -134,7 +134,7 @@ export default async function ArticlePage({ params }: P) {
             <p>Know someone who’d find this useful?</p>
             <ShareBar title={a.title} url={absoluteUrl(`/articles/${a.slug}`)} />
           </div>
-          <AdSlot slot="article-end" categoryIds={catIds} className="slot-pad" />
+          <AdSlot pageType="article" position="end" categoryIds={catIds} className="slot-pad" />
           {author && <div style={{ marginTop: 32 }}><AuthorBox author={author} /></div>}
           {(adj.prev || adj.next) && (
             <nav className="prevnext" aria-label="More articles">
@@ -151,7 +151,7 @@ export default async function ArticlePage({ params }: P) {
             </nav>
           )}
           {tools.map((app) => <AppCard key={app.id} app={app} />)}
-          <AdSlot slot="article-sidebar" categoryIds={catIds} variant="sidebar" />
+          <AdSlot pageType="article" position="sidebar" categoryIds={catIds} />
         </aside>
       </div>
 

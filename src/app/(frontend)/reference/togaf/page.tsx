@@ -12,6 +12,7 @@ import { HashOpen } from '@/reference/RefTools'
 import { RefFooter, RefEngage } from '@/reference/Parts'
 import { togafMarkdownBody } from '@/reference/markdown'
 import '@/reference/reference.css'
+import { EndAd } from '@/components/ads/PageAds'
 
 const f = getFramework('togaf')!
 const PATH = '/reference/togaf'
@@ -108,6 +109,8 @@ export default function TogafReference() {
         <h2 className="sub" id="mistakes">Common mistakes</h2>
         <ul className="ref-points">{TOGAF_MISTAKES.map((m) => <li key={m}>{m}</li>)}</ul>
       </section>
+
+      <EndAd pageType="reference" />
 
       <RefFooter f={f} extra={<a className="btn ghost sm" href="https://www.opengroup.org/togaf" rel="noopener" target="_blank">The Open Group: TOGAF</a>} />
     </div>

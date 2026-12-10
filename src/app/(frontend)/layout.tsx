@@ -10,6 +10,7 @@ import Spotlight from '@/components/Spotlight'
 import { themeBootScript } from '@/components/ThemeToggle'
 import JsonLd from '@/components/JsonLd'
 import AdSlot from '@/components/AdSlot'
+import RouteGate from '@/components/ads/RouteGate'
 import { getIntegrations, getSettings } from '@/lib/data'
 import { siteLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
@@ -73,9 +74,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <JsonLd data={siteLd(settings.siteName, settings.description ?? '')} />
         <SiteHeader settings={settings} />
         <main id="main">{children}</main>
-        <aside className="wrap" style={{ marginTop: 48 }} aria-label="Advertisement">
-          <AdSlot slot="footer-banner" />
-        </aside>
+        <RouteGate>
+          <aside className="wrap" style={{ marginTop: 48 }} aria-label="Advertisement">
+            <AdSlot pageType="siteWide" position="banner" />
+          </aside>
+        </RouteGate>
         <SiteFooter settings={settings} showCookieButton={(integ.consentMode ?? 'builtin') === 'builtin'} />
         <Analytics
           ga4Id={integ.ga4MeasurementId}

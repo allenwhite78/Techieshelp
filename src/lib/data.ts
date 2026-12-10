@@ -1,4 +1,5 @@
 import 'server-only'
+import { slotKeys } from './adSlots'
 import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
@@ -125,12 +126,14 @@ export const getPrimaryAuthor = cache(async () => {
 export async function getAdsForSlot(slot: string, ctx: { appId?: number; categoryIds?: number[] } = {}): Promise<Ad[]> {
   const p = await getClient()
   const now = new Date().toISOString()
+  // An ad must never take a page down: if the query fails (for example, a slot value the database
+  // enum doesn't know yet because the migration hasn't run), log it and render no ad.
   const res = await p.find({
     collection: 'ads',
     where: {
       and: [
         { active: { equals: true } },
-        { slots: { contains: slot } },
+        { or: slotKeys(slot).map((k) => ({ slots: { contains: k } })) },
         { or: [{ startDate: { exists: false } }, { startDate: { less_than_equal: now } }] },
         { or: [{ endDate: { exists: false } }, { endDate: { greater_than_equal: now } }] },
       ],
@@ -138,6 +141,9 @@ export async function getAdsForSlot(slot: string, ctx: { appId?: number; categor
     limit: 50,
     depth: 2,
     overrideAccess: true,
+  }).catch((err: unknown) => {
+    console.error(`[ads] slot ${slot} query failed:`, err instanceof Error ? err.message : err)
+    return { docs: [] as Ad[] }
   })
   const idOf = (v: unknown) => (typeof v === 'object' && v !== null ? (v as { id: number }).id : (v as number))
   return res.docs.filter((ad) => {

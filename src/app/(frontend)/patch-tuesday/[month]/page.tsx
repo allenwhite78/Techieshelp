@@ -11,6 +11,7 @@ import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import ShareBar from '@/components/ShareBar'
 import { Faq, InShort } from '@/components/Blocks'
+import { EndAd } from '@/components/ads/PageAds'
 import { getPatchRelease, getPatchReleaseList } from '@/lib/data'
 import { faqLd, pageMeta, patchReleaseLd } from '@/lib/seo'
 import { absoluteUrl, formatDate } from '@/lib/site'
@@ -358,6 +359,8 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
         <h2 className="sub" id="faqs">Questions people ask</h2>
         <Faq items={r.faqs} />
       </section>
+
+      <EndAd pageType="patchTuesday" nearDownloads />
 
       <section aria-labelledby="sources" className="pt-sources">
         <h2 className="sub" id="sources">Sources</h2>

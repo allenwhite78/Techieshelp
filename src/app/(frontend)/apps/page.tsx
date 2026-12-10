@@ -11,6 +11,8 @@ import { collectionLd, pageMeta } from '@/lib/seo'
 import ListControls from '@/components/engage/ListControls'
 import { PAGE_SIZE, applyList, listHref, readListParams, readShow } from '@/lib/listing'
 import LoadMore from '@/components/LoadMore'
+import { WithListingAds } from '@/components/ads/PageAds'
+import { gridHasAds as hasGridAds } from '@/lib/adSlots'
 
 type SP = Promise<{ status?: string; category?: string; sort?: string; for?: string; show?: string }>
 const SORTS = ['recommended', 'newest'] as const
@@ -59,6 +61,7 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
   const grouped = !status && !activeCat && lp.isDefault
   const show = readShow(sp.show)
   const PER_CAT = 3
+  const gridHasAds = !grouped && hasGridAds(Math.min(show, filtered.length))
 
   return (
     <div className="wrap">
@@ -111,14 +114,14 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
               Showing {filtered.length} tool{filtered.length === 1 ? '' : 's'} in <Link prefetch={false} className="accent" href={`/topics/${activeCat.slug}`}>{activeCat.name}</Link>. See the full topic page for related articles.
             </p>
           )}
-          <div className="grid">{filtered.slice(0, show).map((a) => <AppCard key={a.id} app={a} />)}</div>
+          <div className="grid"><WithListingAds items={filtered.slice(0, show)} render={(a) => <AppCard key={a.id} app={a} />} /></div>
           {filtered.length > show && <LoadMore href={listHref('/apps', { status: status || undefined, category: category || undefined, sort: sp.sort, for: sp.for }, { show: String(show + PAGE_SIZE) })} next={PAGE_SIZE} remaining={filtered.length - show} />}
           {!filtered.length && <p className="muted">No tools match those filters yet.</p>}
         </>
       )}
 
       <p className="muted" style={{ marginTop: 32 }}>More tools are on the way. <Link prefetch={false} className="accent" href="/roadmap">See the full roadmap →</Link></p>
-      <div style={{ marginTop: 32 }}><AdSlot slot="listing-inline" /></div>
+      {!gridHasAds && <div style={{ marginTop: 32 }}><AdSlot pageType="listing" position="listingCard" /></div>}
 
       {tags.some((t) => t.apps > 0) && (
         <section className="section" style={{ paddingBottom: 0 }}>

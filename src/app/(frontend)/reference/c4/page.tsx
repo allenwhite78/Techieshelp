@@ -13,6 +13,7 @@ import { HashOpen } from '@/reference/RefTools'
 import { RefFooter, RefEngage } from '@/reference/Parts'
 import { c4MarkdownBody } from '@/reference/markdown'
 import '@/reference/reference.css'
+import { EndAd } from '@/components/ads/PageAds'
 
 const f = getFramework('c4')!
 const PATH = '/reference/c4'
@@ -121,6 +122,8 @@ export default function C4Reference() {
         </table></div>
         <p><Link href="/reference/archimate">ArchiMate explained →</Link></p>
       </section>
+
+      <EndAd pageType="reference" />
 
       <RefFooter f={f} extra={<><Link className="btn ghost sm" href="/apps/architecture-diagram-generator">Now draw one yourself</Link><a className="btn ghost sm" href="https://c4model.com/" rel="noopener" target="_blank">c4model.com</a></>} />
     </div>
