@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131) the Oracle Fusion walkthroughs (108–117), and the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186): 186 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131), the Oracle Fusion walkthroughs (108–117), the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186) and the SAP walkthroughs (187–200): all 200 built. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-186 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+200 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -738,20 +738,20 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 184 | **A digital twin updating from telemetry** <br>`/walkthroughs/digital-twin-telemetry` | Cloud and infrastructure | archimate | ✅ Live |
 | 185 | **Problem management: from incidents to known error** <br>`/walkthroughs/problem-management` | ITSM and SRE | archimate | ✅ Live |
 | 186 | **A chaos engineering experiment** <br>`/walkthroughs/chaos-engineering-experiment` | ITSM and SRE | archimate | ✅ Live |
-| 187 | **S/4HANA clean core and SAP BTP extensions** <br>`/walkthroughs/sap-clean-core` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 188 | **Procure-to-Pay in S/4HANA** <br>`/walkthroughs/sap-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 189 | **Order-to-Cash in S/4HANA** <br>`/walkthroughs/sap-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 190 | **Record-to-Report and the Universal Journal** <br>`/walkthroughs/sap-universal-journal` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 191 | **Plan-to-Produce in S/4HANA** <br>`/walkthroughs/sap-plan-to-produce` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 192 | **Hire-to-Retire with SAP SuccessFactors** <br>`/walkthroughs/sap-successfactors-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 193 | **The SAP authorisation concept** <br>`/walkthroughs/sap-authorisation-concept` | Enterprise applications (Oracle, SAP) | decision | 📋 Planned |
-| 194 | **SAP transport management: DEV to QAS to PRD** <br>`/walkthroughs/sap-transport-management` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 195 | **SAP integration options: IDoc, BAPI, OData, Integration Suite** <br>`/walkthroughs/sap-integration-options` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 196 | **Fiori request path to S/4HANA** <br>`/walkthroughs/sap-fiori-request-path` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 197 | **The SAP Business Partner model** <br>`/walkthroughs/sap-business-partner` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 198 | **Migration paths to S/4HANA** <br>`/walkthroughs/sap-s4hana-migration-paths` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 199 | **RISE with SAP: who runs what** <br>`/walkthroughs/rise-with-sap` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
-| 200 | **Events with SAP Event Mesh** <br>`/walkthroughs/sap-event-mesh` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
+| 187 | **S/4HANA clean core and SAP BTP extensions** <br>`/walkthroughs/sap-clean-core` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 188 | **Procure-to-Pay in S/4HANA** <br>`/walkthroughs/sap-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 189 | **Order-to-Cash in S/4HANA** <br>`/walkthroughs/sap-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 190 | **Record-to-Report and the Universal Journal** <br>`/walkthroughs/sap-universal-journal` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 191 | **Plan-to-Produce in S/4HANA** <br>`/walkthroughs/sap-plan-to-produce` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 192 | **Hire-to-Retire with SAP SuccessFactors** <br>`/walkthroughs/sap-successfactors-hire-to-retire` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 193 | **The SAP authorisation concept** <br>`/walkthroughs/sap-authorisation-concept` | Enterprise applications (Oracle, SAP) | decision | ✅ Live |
+| 194 | **SAP transport management: DEV to QAS to PRD** <br>`/walkthroughs/sap-transport-management` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 195 | **SAP integration options: IDoc, BAPI, OData, Integration Suite** <br>`/walkthroughs/sap-integration-options` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 196 | **Fiori request path to S/4HANA** <br>`/walkthroughs/sap-fiori-request-path` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 197 | **The SAP Business Partner model** <br>`/walkthroughs/sap-business-partner` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 198 | **Migration paths to S/4HANA** <br>`/walkthroughs/sap-s4hana-migration-paths` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 199 | **RISE with SAP: who runs what** <br>`/walkthroughs/rise-with-sap` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
+| 200 | **Events with SAP Event Mesh** <br>`/walkthroughs/sap-event-mesh` | Enterprise applications (Oracle, SAP) | archimate | ✅ Live |
 
 ### Cheat sheets
 
