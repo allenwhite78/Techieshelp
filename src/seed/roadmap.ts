@@ -383,6 +383,7 @@ export const SITE_WORK: { name: string; status: ContentStatus; summary: string }
   { name: 'SEO guard in CI (R5)', status: 'live', summary: 'Every pull request seeds a database, builds the site and fails on hard-rule SEO/AI regressions.' },
   { name: 'Document exports', status: 'live', summary: 'Every tool with Markdown output also downloads as Word; Principles, RACI, Decision Matrix, Strategy, HLD and Business Case as PowerPoint; RACI, Decision Matrix, RAID log, Tech Debt, Migration Waves, Incident Priority, Strategy and Business Case tables as PNG or SVG. All built in the browser.' },
   { name: 'Home page for all content', status: 'live', summary: 'Walkthroughs, Patch Tuesday (mid-page), templates and cheat sheets on the home page, with counts in the stats bar and in “New on Techies Help”.' },
+  { name: 'Tool embed mode', status: 'live', summary: 'About 50 calculators and generators can be embedded in wikis, intranets and blogs with “Embed this tool” (an <iframe> snippet with a height choice). Embedded tools show no ads, link back to the full tool and aren’t indexed. Tools that take logs, tokens, passwords or personal data, or call outside services, can’t be embedded.' },
 ]
 
 /** Diagram Studio (claude/build-handoff-diagram-studio.md §12–13): the generator grows into a full modelling app. */

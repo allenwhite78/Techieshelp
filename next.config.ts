@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
   // Old WordPress-style URLs end in "/": let the legacy catch-all redirect them in a single 301 hop
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
+  async redirects() {
+    // Tool embed mode (competitive §6): /apps/<slug>?embed=1 is the chrome-less /embed/tools/<slug>, which 404s
+    // for tools not on the embed allow-list (src/apps/embeddable.ts). Temporary, so it never replaces the tool page in search.
+    return [{ source: '/apps/:slug([a-z0-9-]+)', has: [{ type: 'query', key: 'embed', value: '1' }], destination: '/embed/tools/:slug', permanent: false }]
+  },
   async rewrites() {
     // Markdown twins (SEO/AI standard §5.5): /apps/<slug>.md etc. are served by route handlers under /md.
     return {
