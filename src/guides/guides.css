@@ -3,9 +3,9 @@
 .gd-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; padding: 0; margin: 12px 0 4px; font-family: var(--mono); font-size: 13.5px; color: var(--text-2); }
 .gd-before { max-width: var(--read); margin: 8px 0 28px; }
 .gd-before ul { padding-left: 20px; }
-.gd-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; }
+.gd-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 12px 0; }
 .gd-facts dt { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 3px; }
-.gd-facts dd { margin: 0; }
+.gd-facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .gd-before .callout, .gd-after .callout { margin: 12px 0; }
 
 /* Page: content plus the shared .with-aside sidebar; the diagram sits full width at the top of the content. */
