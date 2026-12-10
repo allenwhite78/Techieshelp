@@ -6,6 +6,7 @@ import { mergeNav, type NavConfig, type NavData, type NavSource } from './nav'
 import { FRAMEWORKS } from '../reference/pages'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '../walkthroughs/types'
 import { monthLabel } from '../patch-tuesday/types'
+import { CATEGORY_LABELS as TEMPLATE_CATEGORY_LABELS, type TemplateCategory } from '../templates/types'
 
 type Count = (args: Record<string, unknown>) => Promise<{ totalDocs: number }>
 
@@ -15,12 +16,12 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
   const count = (collection: string, where: Record<string, unknown>) =>
     (p.count as unknown as Count)({ collection, where }).then((r) => r.totalDocs).catch(() => 0)
 
-  const [apps, walks, sheets, articles, tplAll, tplWord, tplPpt, patches, topics, latest, guides] = await Promise.all([
+  const [apps, walks, sheets, articles, tplDocs, tplWord, tplPpt, patches, topics, latest, guides] = await Promise.all([
     p.find({ collection: 'apps', where: { and: [{ _status: { equals: 'published' } }, { status: { in: ['live', 'beta'] } }] }, limit: 1000, depth: 0, select: { slug: true } as never, draft: false } as never),
     p.find({ collection: 'walkthroughs', where: { status: { in: ['live', 'beta'] } }, limit: 1000, depth: 0, select: { category: true } as never } as never),
     count('cheat-sheets', { status: { equals: 'live' } }),
     count('articles', { _status: { equals: 'published' } }),
-    count('templates', { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }] }),
+    p.find({ collection: 'templates', where: { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }] }, limit: 1000, depth: 0, select: { category: true } as never } as never).catch(() => ({ docs: [] })),
     count('templates', { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }, { format: { equals: 'word' } }] }),
     count('templates', { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }, { format: { equals: 'powerpoint' } }] }),
     count('patch-releases', { status: { equals: 'published' } }),
@@ -33,6 +34,8 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
   const liveTools = (apps.docs as unknown as { slug: string }[]).map((d) => d.slug)
   const perCat = new Map<string, number>()
   for (const w of walks.docs as unknown as { category: string }[]) perCat.set(w.category, (perCat.get(w.category) ?? 0) + 1)
+  const tplCats = (tplDocs.docs as unknown as { category: TemplateCategory }[]).map((d) => d.category)
+  const tplAll = tplCats.length
   const latestSlug = (latest.docs as unknown as { slug: string }[])[0]?.slug
 
   const counts: Record<NavSource, number> = {
@@ -57,6 +60,9 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
       .map(([key, n]) => ({ key, label: CATEGORY_LABELS[key as WalkthroughCategory] ?? key, count: n }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 6),
+    templateCategories: (Object.keys(TEMPLATE_CATEGORY_LABELS) as TemplateCategory[])
+      .map((key) => ({ key, label: TEMPLATE_CATEGORY_LABELS[key], count: tplCats.filter((c) => c === key).length }))
+      .filter((c) => c.count > 0),
     latestPatch: latestSlug ? { slug: latestSlug, label: monthLabel(latestSlug) } : null,
   }
 })

@@ -72,11 +72,11 @@ describe('buildMenus', () => {
   })
   it('drops menus and sections with nothing published', () => {
     expect(buildMenus(DEFAULT_NAV, data()).map((m) => m.key)).toEqual(['learn'])
-    const m = buildMenus(DEFAULT_NAV, data({ apps: 5, templates: 2, templatesWord: 2 }))
+    const m = buildMenus(DEFAULT_NAV, { ...data({ apps: 5, templates: 2 }), templateCategories: [{ key: 'architecture', label: 'Architecture', count: 2 }] })
     expect(m.map((x) => x.key)).toEqual(['tools', 'learn', 'guides'])
     const guides = m.find((x) => x.key === 'guides')!
     expect(guides.columns.map((c) => c.heading)).toEqual(['Templates'])
-    expect(guides.columns[0].links.map((l) => l.label)).toEqual(['Word'])
+    expect(guides.columns[0].links.map((l) => [l.label, l.href])).toEqual([['Architecture', '/templates?category=architecture']])
   })
   it('only features live tools', () => {
     const tools = buildMenus(DEFAULT_NAV, data({ apps: 5 })).find((x) => x.key === 'tools')!
