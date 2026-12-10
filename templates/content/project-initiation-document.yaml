@@ -1,0 +1,112 @@
+# Project Initiation Document (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: project-initiation-document
+name: Project Initiation Document
+format: word
+category: projects
+version: '1.0'
+summary: A project initiation document (PID) setting out the objectives, scope, deliverables, approach, organisation, plan, budget, risks, quality, communication and controls agreed at the start.
+cover:
+  label: Project initiation
+  title: '[Project name]'
+  subtitle: Project Initiation Document
+  fields:
+    - [Sponsor, '[Name]']
+    - [Project manager, '[Name]']
+    - [Status, '[Draft / Approved]']
+howToUse:
+  - Write it with the sponsor and key stakeholders, then get it approved before significant spend.
+  - Replace each grey prompt by clicking it and typing. Link to the business case rather than repeating it.
+  - Revisit it at each stage boundary, and when scope, cost or dates change beyond tolerance.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Background
+    blocks:
+      - prompt: '[Why the project exists, and a link to the approved business case.]'
+  - title: Objectives and success measures
+    blocks:
+      - table:
+          columns: [Objective, Measure, Target, By when]
+          rows:
+            - ['[Replace the legacy order system]', '[Orders processed on the new system]', '[100%]', '[Date]']
+            - ['[Reduce order errors]', '[Errors per 1,000 orders]', '[Below 2]', '[6 months after go-live]']
+  - title: Scope
+    blocks:
+      - table:
+          columns: [In scope, Out of scope]
+          rows:
+            - ['[Order capture and approval]', '[Warehouse management]']
+            - ['[Migration of open orders]', '[Archive of closed orders older than 7 years]']
+      - bullets: ['[Assumption: ERP interfaces stay unchanged]', '[Constraint: go-live before the contract ends]']
+  - title: Deliverables
+    blocks:
+      - table:
+          columns: [Deliverable, Description, Acceptance by]
+          rows:
+            - ['[Configured system]', '[Live order system meeting the agreed requirements]', '[Business owner]']
+            - ['[Trained users]', '[All order staff trained]', '[Sales manager]']
+            - ['[Support handover]', '[Service accepted by the run team]', '[Service owner]']
+  - title: Approach
+    blocks:
+      - prompt: '[How the work will be delivered (agile, staged, supplier-led) and why.]'
+  - title: Organisation and roles
+    blocks:
+      - table:
+          columns: [Role, Name, Responsibilities]
+          rows:
+            - ['[Sponsor]', '[Name]', '[Owns the business case, chairs the board]']
+            - ['[Project manager]', '[Name]', '[Day-to-day delivery within tolerances]']
+            - ['[Senior user]', '[Name]', '[Represents the people who will use it]']
+            - ['[Senior supplier]', '[Name]', '[Commits delivery resources]']
+            - ['[Architect]', '[Name]', '[Design authority]']
+  - title: Plan and milestones
+    blocks:
+      - table:
+          columns: [Milestone, Date, Owner]
+          rows:
+            - ['[Design approved]', '[Date]', '[Name]']
+            - ['[Build complete]', '[Date]', '[Name]']
+            - ['[User acceptance complete]', '[Date]', '[Name]']
+            - ['[Go-live]', '[Date]', '[Name]']
+  - title: Budget
+    blocks:
+      - table:
+          columns: [Item, Capital, Operating, Notes]
+          rows:
+            - ['[Licences]', '[£]', '[£ a year]', '[3-year term]']
+            - ['[Implementation partner]', '[£]', '[—]', '[Fixed price]']
+            - ['[Internal staff]', '[£]', '[—]', '[Backfill]']
+            - ['[Contingency]', '[£]', '[—]', '[10%]']
+  - title: Tolerances
+    blocks:
+      - guidance: How far time, cost or scope can move before the project manager must escalate to the board.
+      - table:
+          columns: [Measure, Tolerance, Escalate to]
+          rows:
+            - ['[Time]', '[± 2 weeks]', '[Project board]']
+            - ['[Cost]', '[± 10%]', '[Project board]']
+            - ['[Scope]', '[No change to must-have requirements]', '[Sponsor]']
+  - title: Risks and issues
+    blocks:
+      - table:
+          columns: [Risk, Likelihood, Impact, Response, Owner]
+          rows:
+            - ['[Key users unavailable for testing]', '[Medium]', '[High]', '[Agree time with line managers now]', '[Name]']
+      - prompt: '[Where the full RAID log is kept and how often it is reviewed.]'
+  - title: Quality and acceptance
+    blocks:
+      - prompt: '[Quality standards, reviews and how deliverables are accepted.]'
+  - title: Communication and reporting
+    blocks:
+      - table:
+          columns: [Report or meeting, Audience, Frequency, Owner]
+          rows:
+            - ['[Status report]', '[Project board]', '[Fortnightly]', '[Project manager]']
+            - ['[Project board]', '[Sponsor, senior user, senior supplier]', '[Monthly]', '[Sponsor]']
+            - ['[Staff update]', '[Affected teams]', '[Monthly]', '[Change lead]']
+  - title: Approval
+    blocks:
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Sponsor]', '[Name]', '[Approved]', '[Date]']
+            - ['[Senior user]', '[Name]', '[Approved]', '[Date]']

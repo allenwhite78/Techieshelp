@@ -1,0 +1,93 @@
+# Test Plan (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: test-plan
+name: Test Plan
+format: word
+category: projects
+version: '1.0'
+summary: A test plan for a change or project, covering scope, approach by test level, environments and data, entry and exit criteria, defect management, schedule, roles and sign-off.
+cover:
+  label: Test plan
+  title: '[Project or change name]'
+  subtitle: Test Plan
+  fields:
+    - [Test lead, '[Name]']
+    - [Release, '[Release or version]']
+    - [Status, '[Draft / Approved]']
+howToUse:
+  - Agree the exit criteria with the business before testing starts, not when the deadline arrives.
+  - Replace each grey prompt by clicking it and typing.
+  - Keep test cases in your test tool; this document sets the approach and the rules.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Scope
+    blocks:
+      - prompt: '[What is being tested, which release, and the business processes it supports.]'
+      - table:
+          columns: [In scope, Out of scope]
+          rows:
+            - ['[Order entry and approval]', '[Reporting, tested in a later release]']
+            - ['[Integration with ERP]', '[Third-party payment provider internals]']
+  - title: Test approach
+    blocks:
+      - guidance: Say which kinds of testing you will do, who does each and with what tools. Focus effort where failure would hurt most.
+      - table:
+          columns: [Level, Purpose, Who, Tool]
+          rows:
+            - ['[Unit]', '[Code works as written]', '[Developers]', '[Pipeline]']
+            - ['[System]', '[Features meet requirements]', '[Test team]', '[Test management tool]']
+            - ['[Integration]', '[Interfaces work end to end]', '[Test team]', '[—]']
+            - ['[Performance]', '[Meets response and load targets]', '[Performance engineer]', '[Load tool]']
+            - ['[Security]', '[No significant vulnerabilities]', '[Security team]', '[Scanner, pen test]']
+            - ['[User acceptance]', '[Business can do its work]', '[Business users]', '[Scripts]']
+  - title: Environments and test data
+    blocks:
+      - table:
+          columns: [Environment, Used for, Data]
+          rows:
+            - ['[Test]', '[System and integration]', '[Synthetic data]']
+            - ['[Pre-production]', '[Performance and UAT]', '[Masked copy of production]']
+      - note: 'Never use unmasked personal data in test environments without a documented reason and approval.'
+  - title: Entry and exit criteria
+    blocks:
+      - table:
+          columns: [Stage, Entry criteria, Exit criteria]
+          rows:
+            - ['[System test]', '[Build deployed, smoke test passed]', '[95% of cases passed, no open Sev 1 or 2]']
+            - ['[UAT]', '[System test exit met, users trained]', '[Business sign-off, no open Sev 1, agreed workarounds for Sev 2]']
+  - title: Defect management
+    blocks:
+      - table:
+          columns: [Severity, Meaning, Response]
+          rows:
+            - ['[Sev 1]', '[Blocks testing or a critical process, no workaround]', '[Fix immediately]']
+            - ['[Sev 2]', '[Major function wrong, workaround exists]', '[Fix before go-live]']
+            - ['[Sev 3]', '[Minor problem]', '[Fix if time allows]']
+            - ['[Sev 4]', '[Cosmetic]', '[Backlog]']
+      - prompt: '[Where defects are logged, who triages them and how often.]'
+  - title: Schedule
+    blocks:
+      - table:
+          columns: [Activity, Start, End, Owner]
+          rows:
+            - ['[Test preparation]', '[Date]', '[Date]', '[Name]']
+            - ['[System test]', '[Date]', '[Date]', '[Name]']
+            - ['[UAT]', '[Date]', '[Date]', '[Name]']
+  - title: Roles
+    blocks:
+      - table:
+          columns: [Role, Name, Responsibilities]
+          rows:
+            - ['[Test lead]', '[Name]', '[Plan, report, coordinate]']
+            - ['[Testers]', '[Names]', '[Write and run cases, log defects]']
+            - ['[Business UAT lead]', '[Name]', '[Organise users, sign off]']
+  - title: Risks and assumptions
+    blocks:
+      - bullets: ['[Risk: test environment not ready on time]', '[Assumption: business users available 2 days a week]']
+  - title: Reporting and sign-off
+    blocks:
+      - prompt: '[How progress is reported (daily during execution) and to whom.]'
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Test lead]', '[Name]', '[Exit criteria met / not met]', '[Date]']
+            - ['[Business owner]', '[Name]', '[Accept / reject]', '[Date]']

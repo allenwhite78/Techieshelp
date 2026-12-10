@@ -1,0 +1,90 @@
+# Migration Plan (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: migration-plan
+name: Migration Plan
+format: word
+category: projects
+version: '1.0'
+summary: A migration plan for systems or data, covering scope and inventory, approach per workload, waves and dependencies, data migration, testing, cutover, risks and sign-off.
+cover:
+  label: Migration plan
+  title: '[Migration name]'
+  subtitle: Migration Plan
+  fields:
+    - [Source, '[Current platform]']
+    - [Target, '[Target platform]']
+    - [Owner, '[Migration lead]']
+howToUse:
+  - Build the inventory first. You can't plan waves for workloads you haven't found.
+  - Replace each grey prompt by clicking it and typing.
+  - Keep wave dates as targets until each wave's readiness is confirmed.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Objectives and scope
+    blocks:
+      - prompt: '[Why the migration is happening, the deadline that drives it and what success looks like.]'
+      - bullets: ['[In scope: e.g. 140 servers in the Leeds datacentre]', '[Out of scope: e.g. mainframe, covered by a separate project]']
+  - title: Inventory
+    blocks:
+      - guidance: Every workload with its owner, criticality and dependencies. Discovery tools help, but confirm with owners.
+      - table:
+          columns: [Workload, Owner, Criticality, Dependencies, Approach]
+          rows:
+            - ['[Intranet]', '[Name]', '[Low]', '[SQL cluster, AD]', '[Rehost]']
+            - ['[Order system]', '[Name]', '[High]', '[ERP, payment gateway]', '[Replatform]']
+            - ['[Old reporting tool]', '[Name]', '[Low]', '[—]', '[Retire]']
+  - title: Migration approach
+    blocks:
+      - table:
+          columns: [Approach, When we use it, Workloads]
+          rows:
+            - ['[Rehost (lift and shift)]', '[Works as is; speed matters most]', '[n]']
+            - ['[Replatform]', '[Small changes give big gains, e.g. managed database]', '[n]']
+            - ['[Refactor]', '[The app must change to meet goals]', '[n]']
+            - ['[Repurchase]', '[A SaaS product replaces it]', '[n]']
+            - ['[Retire / retain]', '[No longer needed / must stay for now]', '[n]']
+  - title: Waves
+    blocks:
+      - guidance: Group workloads that depend on each other into the same wave. Start with a low-risk pilot wave to prove the process.
+      - table:
+          columns: [Wave, Workloads, Target date, Readiness, Owner]
+          rows:
+            - ['[0: pilot]', '[Intranet, test servers]', '[Date]', '[Ready]', '[Name]']
+            - ['[1]', '[File services, print]', '[Date]', '[Planning]', '[Name]']
+            - ['[2]', '[Order system and its database]', '[Date]', '[Planning]', '[Name]']
+  - title: Data migration
+    blocks:
+      - prompt: '[How data is copied or synchronised, how long it takes, and how it is reconciled.]'
+      - table:
+          columns: [Data set, Size, Method, Validation]
+          rows:
+            - ['[Order database]', '[400 GB]', '[Replication, then final sync at cutover]', '[Row counts and checksums]']
+            - ['[File shares]', '[6 TB]', '[Pre-seed, then delta copy]', '[File counts and spot checks]']
+  - title: Testing
+    blocks:
+      - table:
+          columns: [Test, Purpose, Owner]
+          rows:
+            - ['[Smoke test]', '[Starts and key functions work]', '[Name]']
+            - ['[Integration test]', '[Connections to other systems work]', '[Name]']
+            - ['[Performance test]', '[Meets response times on the new platform]', '[Name]']
+            - ['[User acceptance]', '[Business confirms it works]', '[Business owner]']
+  - title: Cutover and rollback
+    blocks:
+      - prompt: '[Summarise how each wave cuts over and how it rolls back, or link to each wave''s cutover plan.]'
+  - title: Risks
+    blocks:
+      - table:
+          columns: [Risk, Likelihood, Impact, Mitigation, Owner]
+          rows:
+            - ['[Undocumented dependency breaks after move]', '[Medium]', '[High]', '[Traffic analysis before each wave]', '[Name]']
+            - ['[Licences not valid on the new platform]', '[Low]', '[Medium]', '[Licence review in discovery]', '[Name]']
+  - title: Decommissioning
+    blocks:
+      - bullets: ['[Keep source systems read-only for n weeks]', '[Final backup and archive]', '[Remove from monitoring, backup and CMDB]', '[Cancel contracts and recover hardware]']
+  - title: Sign-off
+    blocks:
+      - table:
+          columns: [Wave, Business owner, Technical owner, Date]
+          rows:
+            - ['[0]', '[Name]', '[Name]', '[Date]']
+            - ['[1]', '[Name]', '[Name]', '[Date]']

@@ -1,0 +1,89 @@
+# Cutover Plan (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: cutover-plan
+name: Cutover Plan
+format: word
+category: projects
+version: '1.0'
+summary: A go-live cutover plan with readiness criteria, the team and contacts, an hour-by-hour runbook with go/no-go points, rollback, communications and hypercare.
+cover:
+  label: Cutover plan
+  title: '[System or project name] go-live'
+  subtitle: Cutover Plan
+  fields:
+    - [Cutover window, '[Date, start and end time, time zone]']
+    - [Cutover lead, '[Name]']
+    - [Status, '[Draft / Rehearsed / Approved]']
+howToUse:
+  - Rehearse the cutover at least once and record the real timings in the runbook table.
+  - Replace each grey prompt by clicking it and typing.
+  - Agree the go/no-go criteria before the day, so the decision is quick and not personal.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Overview
+    blocks:
+      - prompt: '[What is going live, what is being switched off and what users will notice.]'
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - [Systems going live, '[New system and integrations]']
+            - [Systems retired or frozen, '[Old system, read-only from cutover]']
+            - [Downtime for users, '[Saturday 18:00 to Sunday 12:00]']
+            - [Point of no return, '[Step 14, after data load is accepted]']
+  - title: Readiness criteria
+    blocks:
+      - guidance: Everything that must be true before the cutover starts. Each needs an owner and evidence.
+      - table:
+          columns: [Criterion, Owner, Status, Evidence]
+          rows:
+            - ['[User acceptance testing signed off]', '[Business lead]', '[Done]', '[Link]']
+            - ['[Rehearsal completed within the window]', '[Cutover lead]', '[Done]', '[Link]']
+            - ['[Support team trained and rota in place]', '[Service owner]', '[Open]', '[Link]']
+            - ['[Change approved]', '[Change manager]', '[Open]', '[CHG-0000]']
+  - title: Team and contacts
+    blocks:
+      - table:
+          columns: [Role, Name, Phone, On duty]
+          rows:
+            - ['[Cutover lead]', '[Name]', '[Number]', '[Whole window]']
+            - ['[Technical lead]', '[Name]', '[Number]', '[Whole window]']
+            - ['[Business decision maker]', '[Name]', '[Number]', '[At go/no-go points]']
+            - ['[Supplier support]', '[Name]', '[Number]', '[On call]']
+      - prompt: '[Bridge or chat channel for the cutover.]'
+  - title: Cutover runbook
+    blocks:
+      - guidance: One row per step, in order, with planned times from the rehearsal. Mark go/no-go decision points clearly.
+      - table:
+          columns: ['#', Time, Step, Owner, Duration, Check]
+          rows:
+            - ['1', '[18:00]', '[Announce start; freeze old system]', '[Cutover lead]', '[15 min]', '[No new transactions]']
+            - ['2', '[18:15]', '[Final backup of old system]', '[DBA]', '[45 min]', '[Backup verified]']
+            - ['3', '[19:00]', '[Extract and load data]', '[Data lead]', '[4 h]', '[Row counts match]']
+            - ['4', '[23:00]', '[GO / NO-GO 1: data accepted?]', '[Business decision maker]', '[15 min]', '[Reconciliation signed]']
+            - ['5', '[23:15]', '[Switch integrations to the new system]', '[Integration lead]', '[1 h]', '[Test messages flow]']
+            - ['6', '[08:00]', '[GO / NO-GO 2: smoke tests passed?]', '[Business decision maker]', '[15 min]', '[Test log]']
+            - ['7', '[09:00]', '[Open to users]', '[Cutover lead]', '[—]', '[Users can sign in]']
+  - title: Rollback plan
+    blocks:
+      - note: 'Rollback is possible until [step and time]. After that we fix forward.'
+      - table:
+          columns: ['#', Step, Owner, Duration]
+          rows:
+            - ['1', '[Point integrations back to the old system]', '[Integration lead]', '[30 min]']
+            - ['2', '[Unfreeze the old system]', '[Technical lead]', '[15 min]']
+            - ['3', '[Tell users the go-live is postponed]', '[Communications]', '[15 min]']
+  - title: Communications
+    blocks:
+      - table:
+          columns: [When, Audience, Message, Owner]
+          rows:
+            - ['[1 week before]', '[All users]', '[Dates, downtime, what to do]', '[Communications]']
+            - ['[At each go/no-go]', '[Steering group]', '[Decision and status]', '[Cutover lead]']
+            - ['[Go-live]', '[All users]', '[It is live; how to get help]', '[Communications]']
+  - title: Hypercare
+    blocks:
+      - prompt: '[How long extra support lasts, who staffs it, how issues are triaged and when it ends.]'
+      - table:
+          columns: [Measure, Target, Exit criterion]
+          rows:
+            - ['[Open priority 1 or 2 issues]', '[0]', '[None for 5 working days]']
+            - ['[Ticket volume]', '[Falling]', '[Back to normal levels]']

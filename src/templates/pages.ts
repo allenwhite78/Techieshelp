@@ -324,6 +324,237 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     cheatsheets: ['common-ports', 'tls-versions-cipher-suites'],
     related: ['change-request', 'disaster-recovery-plan', 'service-handover'],
   },
+  {
+    slug: 'business-continuity-plan',
+    inShort:
+      'A business continuity plan (BCP) says how the business keeps its most important activities running when it loses people, premises, technology or a key supplier. It sets the order of priorities, the workarounds and who decides. This free Word template takes you from critical activities to invocation, communication and testing.',
+    about: [
+      'Write a BCP for each part of the organisation whose work cannot simply stop for a few days. Base it on a business impact analysis, so the critical activities and their tolerances are agreed with the people who own them, and keep it short enough to use in a crisis.',
+      'The template covers scope, critical activities with their maximum tolerable disruption and recovery targets, the four loss scenarios (premises, people, technology and suppliers), roles and contacts, invocation, a response checklist, communication, return to normal, and testing.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between business continuity and disaster recovery?',
+        answer: 'Business continuity keeps the organisation’s critical activities going through any disruption. Disaster recovery is the technology part: restoring systems and data. A BCP usually refers to the DR plan for IT.',
+      },
+      {
+        question: 'What is a maximum tolerable period of disruption?',
+        answer: 'The longest an activity can be stopped before the harm to the organisation becomes unacceptable. Recovery targets are set well inside it.',
+      },
+      {
+        question: 'Is there a standard for business continuity?',
+        answer: 'ISO 22301 sets out requirements for a business continuity management system. This template follows the same ideas in a practical form but does not by itself make you certified.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['ha-dr-planner', 'raci-matrix-builder', 'incident-comms-builder'],
+    articles: ['rpo-rto-disaster-recovery-strategy', 'major-incident-communication-templates'],
+    walkthroughs: ['dr-failover-failback', 'backup-3-2-1-restore'],
+    cheatsheets: [],
+    related: ['disaster-recovery-plan', 'security-incident-response-plan', 'runbook'],
+  },
+  {
+    slug: 'cutover-plan',
+    inShort:
+      'A cutover plan is the minute-by-minute script for a go-live: what is switched off, what is switched on, who does each step, when to stop and how to roll back. It turns a risky weekend into a rehearsed routine. This free Word template has readiness criteria, a runbook table with go/no-go points, rollback, communications and hypercare.',
+    about: [
+      'Use a cutover plan for any go-live where systems, data or integrations switch over in a fixed window: a new ERP, a data centre exit, a CRM replacement. Rehearse it at least once, record the real timings, and agree the go/no-go criteria before the day.',
+      'The template covers an overview with the point of no return, readiness criteria with evidence, the team and bridge, an hour-by-hour runbook with marked decision points, the rollback plan, communications at each stage, and hypercare with exit criteria.',
+    ],
+    faqs: [
+      {
+        question: 'What is a go/no-go decision?',
+        answer: 'A planned checkpoint where a named decision maker confirms the agreed criteria are met before the cutover carries on. If they are not, the plan says whether to wait, fix or roll back.',
+      },
+      {
+        question: 'What is the point of no return?',
+        answer: 'The step after which rolling back is no longer practical, usually once new data is being created in the new system. After it, problems are fixed forward.',
+      },
+      {
+        question: 'What is hypercare?',
+        answer: 'A short period after go-live with extra support, faster triage and daily check-ins, ending when agreed measures such as open high-priority issues are back to normal.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['migration-wave-planner', 'change-risk-assessment', 'raci-matrix-builder'],
+    articles: ['cloud-migration-waves-7-rs', 'change-risk-assessment-cab'],
+    walkthroughs: ['blue-green-vs-canary', 'change-advisory-board'],
+    cheatsheets: [],
+    related: ['migration-plan', 'change-request', 'test-plan'],
+  },
+  {
+    slug: 'migration-plan',
+    inShort:
+      'A migration plan sets out how systems or data move from one platform to another: the inventory, the approach for each workload, the waves, data migration, testing, cutover and decommissioning. It keeps a long programme ordered and visible. This free Word template gives you each part with prompts and example rows.',
+    about: [
+      'Use a migration plan for a data centre exit, a move to the cloud, a platform upgrade or a consolidation. Start with a complete inventory confirmed by owners, group dependent workloads into waves, and prove the process with a low-risk pilot wave first.',
+      'The template covers objectives and scope, the workload inventory with dependencies, the approach per workload (rehost, replatform, refactor, repurchase, retire or retain), waves with readiness, data migration and validation, testing, cutover and rollback, risks, decommissioning and sign-off by wave.',
+    ],
+    faqs: [
+      {
+        question: 'What are the 7 Rs of migration?',
+        answer: 'Rehost, replatform, refactor, repurchase, relocate, retire and retain: the common options for each workload, from moving it as it is to switching it off.',
+      },
+      {
+        question: 'How do I decide what goes in each wave?',
+        answer: 'Keep workloads that talk to each other in the same wave, start with low-risk ones to prove the process, and avoid business peaks such as month end.',
+      },
+      {
+        question: 'When can the old systems be switched off?',
+        answer: 'After the business signs off the migrated workload, a period of running read-only has passed, and a final backup or archive has been taken.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['migration-wave-planner', 'cloud-vs-onprem-tco', 'vmware-exit-calculator'],
+    articles: ['cloud-migration-waves-7-rs', 'vmware-exit-cost-comparison-hyper-v-proxmox', 'data-transfer-time-bandwidth-calculation'],
+    walkthroughs: ['cloud-migration-7rs', 'strangler-fig-migration'],
+    cheatsheets: ['subnetting-cidr'],
+    related: ['cutover-plan', 'test-plan', 'service-handover'],
+  },
+  {
+    slug: 'test-plan',
+    inShort:
+      'A test plan sets out how a change or project will be tested: what is in scope, which kinds of testing happen, the environments and data, the entry and exit criteria, how defects are handled and who signs off. It makes "is it ready?" a question with a clear answer. This free Word template covers each part with examples.',
+    about: [
+      'Write a test plan at the start of delivery and agree its exit criteria with the business owner before testing begins. Keep the individual test cases in your test management tool; the plan sets the approach, the rules and the responsibilities.',
+      'The template covers scope, the approach by test level from unit to user acceptance, environments and test data (with a reminder about personal data), entry and exit criteria, defect severities and triage, the schedule, roles, risks and assumptions, and reporting and sign-off.',
+    ],
+    faqs: [
+      {
+        question: 'What are entry and exit criteria in testing?',
+        answer: 'Entry criteria are what must be true before a test stage starts, such as a stable build. Exit criteria say when it is finished, such as a pass rate and no open severe defects.',
+      },
+      {
+        question: 'Can I use production data for testing?',
+        answer: 'Only with care. Mask or synthesise personal data where you can; if real data is truly needed, document why, get approval and protect the environment like production.',
+      },
+      {
+        question: 'Who signs off user acceptance testing?',
+        answer: 'The business owner or a named senior user, based on the agreed exit criteria and the test results, not the delivery team.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['nfr-builder', 'change-risk-assessment', 'synthetic-check-planner'],
+    articles: ['writing-non-functional-requirements', 'synthetic-monitoring-guide'],
+    walkthroughs: ['cicd-pipeline-stages', 'blue-green-vs-canary'],
+    cheatsheets: [],
+    related: ['cutover-plan', 'change-request', 'migration-plan'],
+  },
+  {
+    slug: 'service-handover',
+    inShort:
+      'A service handover document gives the run team everything it needs to take over a service from a project: what the service is, the support model, documentation, monitoring, access, suppliers, known issues and the criteria for accepting it. It stops projects ending with a service nobody can support. This free Word template covers each item.',
+    about: [
+      'Start the handover document early in the project and agree the acceptance criteria with the receiving team then, not in the last week. Handover happens when the criteria are met and both sides sign, not just because the project end date has arrived.',
+      'The template covers the service summary, the support model by line, the documentation set, monitoring and alert routing, access and accounts, backup and maintenance, suppliers and contracts, known issues with workarounds, acceptance criteria and sign-off.',
+    ],
+    faqs: [
+      {
+        question: 'What is early life support?',
+        answer: 'A period after go-live where the project team stays involved and support is reinforced, before full handover to business-as-usual operations.',
+      },
+      {
+        question: 'What should be in the handover pack?',
+        answer: 'At least the design, runbooks, DR plan, monitoring and alert details, access model, supplier contacts and known issues, all reviewed by the receiving team.',
+      },
+      {
+        question: 'Who accepts a service into operations?',
+        answer: 'The service owner or head of the receiving team, against acceptance criteria agreed with the project in advance.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['service-catalogue-entry', 'sla-ola-builder', 'kb-article-builder'],
+    articles: ['service-catalogue-entries', 'sla-ola-uc-explained', 'writing-knowledge-base-articles'],
+    walkthroughs: ['incident-lifecycle', 'alert-on-call-postmortem'],
+    cheatsheets: [],
+    related: ['runbook', 'service-catalogue-entry', 'low-level-design'],
+  },
+  {
+    slug: 'service-catalogue-entry',
+    inShort:
+      'A service catalogue entry describes one IT service the way its customers see it: what it does, who can have it, how to request it, what it costs, the support hours and service levels, and who owns it. This free Word template gives you a consistent entry you can repeat for every service.',
+    about: [
+      'Write an entry for every service people can request or rely on, in plain language, and publish them together as your catalogue. Keep the technical detail in the service design and link to it; the catalogue is for customers.',
+      'The template covers the description and benefits, eligibility and approval, how to request it and fulfilment times, cost, support hours and service levels, user responsibilities, dependencies, and ownership with a review date.',
+    ],
+    faqs: [
+      {
+        question: 'What is a service catalogue?',
+        answer: 'A list of the services IT provides, written for the people who use them, with what each does, how to get it and what support to expect.',
+      },
+      {
+        question: 'What is the difference between a service catalogue and a CMDB?',
+        answer: 'The catalogue describes services for customers. A configuration management database records the technical components behind them and how they connect.',
+      },
+      {
+        question: 'How detailed should a catalogue entry be?',
+        answer: 'A page or two. Enough for someone to decide whether they need the service and how to get it, without technical detail they do not need.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['service-catalogue-entry', 'sla-ola-builder', 'raci-matrix-builder'],
+    articles: ['service-catalogue-entries', 'sla-ola-uc-explained'],
+    walkthroughs: ['incident-lifecycle'],
+    cheatsheets: [],
+    related: ['service-handover', 'runbook', 'business-case'],
+  },
+  {
+    slug: 'project-initiation-document',
+    inShort:
+      'A project initiation document (PID) records what a project has agreed to deliver and how: objectives, scope, deliverables, approach, roles, plan, budget, tolerances, risks and controls. It is the baseline the project is managed against. This free Word template follows the structure most project boards expect.',
+    about: [
+      'Write the PID with the sponsor and key stakeholders once the business case is approved, and get it signed before significant spend. Revisit it at each stage boundary or when a change pushes time, cost or scope beyond the agreed tolerances.',
+      'The template covers background, objectives with measures, scope with assumptions and constraints, deliverables and who accepts them, the delivery approach, organisation and roles, milestones, budget, tolerances, risks, quality and acceptance, communication and approval.',
+    ],
+    faqs: [
+      {
+        question: 'What is a project initiation document?',
+        answer: 'A document agreed at the start of a project that sets out what it will deliver, how, by when, for how much and who is responsible. It is common in PRINCE2 but useful for any method.',
+      },
+      {
+        question: 'What are project tolerances?',
+        answer: 'The amount time, cost or scope can vary before the project manager must escalate to the project board, such as plus or minus 10% on cost.',
+      },
+      {
+        question: 'How is a PID different from a business case?',
+        answer: 'The business case justifies why the investment is worth making. The PID describes how the project will deliver it and how it will be controlled.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['raid-log-generator', 'raci-matrix-builder', 'business-case-builder'],
+    articles: ['raid-log-risk-register-guide', 'raci-matrix-guide', 'it-business-case-npv-payback-five-case-model'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['business-case', 'test-plan', 'migration-plan'],
+  },
 ]
 
 export const getTemplatePage = (slug: string) => TEMPLATE_PAGES.find((p) => p.slug === slug) ?? null

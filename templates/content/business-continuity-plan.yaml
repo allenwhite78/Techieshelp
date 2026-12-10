@@ -1,0 +1,91 @@
+# Business Continuity Plan (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: business-continuity-plan
+name: Business Continuity Plan
+format: word
+category: operations
+version: '1.0'
+summary: A business continuity plan covering critical activities and their tolerances, the impact of losing people, premises, systems or suppliers, workarounds, roles, invocation and testing.
+cover:
+  label: Business continuity
+  title: '[Business area or organisation]'
+  subtitle: Business Continuity Plan
+  fields:
+    - [Plan owner, '[Name, role]']
+    - [Approved by, '[Name, role]']
+    - [Next review, '[Date]']
+howToUse:
+  - Start from a business impact analysis. The activities that matter most decide everything else in the plan.
+  - Replace each grey prompt by clicking it and typing. Write for a stressed reader with no time.
+  - Keep printed or offline copies with the people named in it.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Purpose and scope
+    blocks:
+      - prompt: '[Describe which parts of the organisation, sites and activities this plan covers.]'
+      - note: 'Technology recovery is covered by the Disaster Recovery Plan: [link]. This plan covers how the business keeps working meanwhile.'
+  - title: Critical activities
+    blocks:
+      - guidance: List the activities that would cause serious harm if they stopped. The maximum tolerable period of disruption (MTPD) is how long before the harm becomes unacceptable; recover well inside it.
+      - table:
+          columns: [Activity, Owner, MTPD, Recovery target, Minimum resources]
+          rows:
+            - ['[Take customer orders]', '[Sales manager]', '[24 hours]', '[4 hours]', '[4 staff, laptops, order system or paper forms]']
+            - ['[Pay suppliers]', '[Finance manager]', '[5 days]', '[3 days]', '[2 staff, banking portal]']
+            - ['[Payroll]', '[HR manager]', '[Before payday]', '[2 days before payday]', '[Payroll provider access]']
+  - title: Loss scenarios
+    subsections:
+      - title: Loss of premises
+        blocks:
+          - prompt: '[Where people work instead (home, another office, a recovery site) and how quickly.]'
+      - title: Loss of people
+        blocks:
+          - prompt: '[Cover for key roles, cross-training and minimum staffing during illness, strikes or travel disruption.]'
+      - title: Loss of technology
+        blocks:
+          - prompt: '[Manual workarounds while systems are down, and how work is caught up afterwards.]'
+      - title: Loss of a key supplier
+        blocks:
+          - table:
+              columns: [Supplier, What they provide, Alternative, Contact]
+              rows:
+                - ['[Courier]', '[Deliveries]', '[Second courier on account]', '[Number]']
+                - ['[Payroll provider]', '[Payroll]', '[Manual BACS file]', '[Number]']
+  - title: Roles and contacts
+    blocks:
+      - table:
+          columns: [Role, Name, Deputy, Phone]
+          rows:
+            - ['[Incident manager]', '[Name]', '[Name]', '[Number]']
+            - ['[Communications]', '[Name]', '[Name]', '[Number]']
+            - ['[HR and welfare]', '[Name]', '[Name]', '[Number]']
+            - ['[IT liaison]', '[Name]', '[Name]', '[Number]']
+  - title: Invocation and escalation
+    blocks:
+      - table:
+          columns: [Step, Detail]
+          rows:
+            - ['[Who can invoke]', '[Incident manager or any director]']
+            - ['[Triggers]', '[Site unusable, critical activity stopped beyond its recovery target]']
+            - ['[How people are contacted]', '[Call tree, mass notification tool]']
+            - ['[Where the team meets]', '[Bridge link or alternative location]']
+  - title: Response checklist
+    blocks:
+      - bullets: ['[Account for everyone’s safety first]', '[Assess what is affected and for how long]', '[Invoke workarounds for critical activities]', '[Tell staff, customers and suppliers what to expect]', '[Keep a log of decisions and actions]']
+  - title: Communication
+    blocks:
+      - table:
+          columns: [Audience, Message, Owner, Channel]
+          rows:
+            - ['[Staff]', '[Where to work, what to do]', '[Communications]', '[SMS, email to personal addresses]']
+            - ['[Customers]', '[Service status]', '[Communications]', '[Website, social media]']
+            - ['[Regulators or insurers]', '[Notification if required]', '[Plan owner]', '[As agreed]']
+  - title: Recovery and return to normal
+    blocks:
+      - prompt: '[How you decide the incident is over, catch up backlogs and return to normal working.]'
+  - title: Testing and review
+    blocks:
+      - table:
+          columns: [Exercise, Frequency, Last done, Actions]
+          rows:
+            - ['[Tabletop exercise]', '[Yearly]', '[Date]', '[Link to actions]']
+            - ['[Call tree test]', '[Twice a year]', '[Date]', '[Result]']

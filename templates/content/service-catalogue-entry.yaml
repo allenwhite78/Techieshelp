@@ -1,0 +1,74 @@
+# Service Catalogue Entry (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: service-catalogue-entry
+name: Service Catalogue Entry
+format: word
+category: operations
+version: '1.0'
+summary: A service catalogue entry describing what a service does, who can use it, what it costs, how to request it, support hours, service levels, dependencies and ownership.
+cover:
+  label: Service catalogue
+  title: '[Service name]'
+  subtitle: Service Catalogue Entry
+  fields:
+    - [Service owner, '[Name]']
+    - [Category, '[e.g. Collaboration, Hosting, Security]']
+    - [Status, '[Live / Pipeline / Retiring]']
+howToUse:
+  - Write the description in the customer's words. Say what they get, not how it is built.
+  - Replace each grey prompt by clicking it and typing.
+  - Keep one entry per service and review it at least once a year.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Service description
+    blocks:
+      - guidance: Two or three sentences a non-technical person understands. Start with the outcome they get.
+      - prompt: '[What the service gives people and the problems it solves.]'
+      - bullets: ['[Feature or benefit]', '[Feature or benefit]', '[Feature or benefit]']
+  - title: Who can use it
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - [Eligible users, '[All staff / named departments / contractors with approval]']
+            - [Approval needed, '[None / line manager / budget holder]']
+            - [Not included, '[What people sometimes expect but is not part of it]']
+  - title: How to request it
+    blocks:
+      - prompt: '[Where to request it (portal link), what information is needed and how long fulfilment takes.]'
+      - table:
+          columns: [Request, Fulfilment time]
+          rows:
+            - ['[New access]', '[1 working day]']
+            - ['[Change or remove]', '[1 working day]']
+  - title: Cost
+    blocks:
+      - prompt: '[Free at the point of use, or the charge and how it is billed (per user, per month).]'
+  - title: Support and service levels
+    blocks:
+      - table:
+          columns: [Measure, Target]
+          rows:
+            - ['[Support hours]', '[08:00–18:00 weekdays]']
+            - ['[Availability]', '[99.5% within service hours]']
+            - ['[Priority 1 response / resolution]', '[15 minutes / 4 hours]']
+            - ['[Priority 3 response / resolution]', '[1 day / 5 days]']
+      - prompt: '[How to get help: service desk number, portal, chat.]'
+  - title: User responsibilities
+    blocks:
+      - bullets: ['[Follow the acceptable use policy]', '[Report faults through the service desk]', '[Tell us when you no longer need access]']
+  - title: Dependencies
+    blocks:
+      - table:
+          columns: [Depends on, Type, Owner]
+          rows:
+            - ['[Identity service]', '[Internal service]', '[Name]']
+            - ['[Supplier platform]', '[External]', '[Supplier]']
+  - title: Ownership and review
+    blocks:
+      - table:
+          columns: [Role, Name]
+          rows:
+            - ['[Service owner]', '[Name]']
+            - ['[Technical owner]', '[Name]']
+            - ['[Supplier manager]', '[Name]']
+            - ['[Next review]', '[Date]']
