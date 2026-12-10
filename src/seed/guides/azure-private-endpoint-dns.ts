@@ -1,0 +1,171 @@
+/**
+ * G2: Azure private endpoint and private DNS (deploy). Sources checked 10 Dec 2026 against Microsoft Learn: Azure
+ * private endpoint DNS zone values (zone names per service, public CNAME to privatelink, don't override a zone in use
+ * for public resolution, one zone per service type), Azure private endpoint DNS integration (168.63.129.16 for VNet
+ * workloads, link the zone to every VNet with clients, create zones once in the hub, on-premises conditional forwarder
+ * to the public zone name via a forwarder or Private Resolver, DNS zone groups delete records with the endpoint, five
+ * zones per group), and the az network private-endpoint / private-dns / dns-zone-group / storage account references.
+ */
+import type { GuideSeed } from '.'
+
+const LEARN = 'https://learn.microsoft.com/en-us'
+const S = {
+  zones: { title: 'Azure Private Endpoint private DNS zone values', url: `${LEARN}/azure/private-link/private-endpoint-dns` },
+  integration: { title: 'Azure Private Endpoint DNS integration', url: `${LEARN}/azure/private-link/private-endpoint-dns-integration` },
+  peCli: { title: 'az network private-endpoint', url: `${LEARN}/cli/azure/network/private-endpoint` },
+  zoneGroupCli: { title: 'az network private-endpoint dns-zone-group', url: `${LEARN}/cli/azure/network/private-endpoint/dns-zone-group` },
+  dnsCli: { title: 'az network private-dns zone', url: `${LEARN}/cli/azure/network/private-dns/zone` },
+  linkCli: { title: 'az network private-dns link vnet', url: `${LEARN}/cli/azure/network/private-dns/link/vnet` },
+  storageCli: { title: 'az storage account', url: `${LEARN}/cli/azure/storage/account` },
+}
+
+export const azurePrivateEndpointDns: GuideSeed = {
+  slug: 'azure-private-endpoint-dns',
+  title: 'Azure private endpoint and private DNS',
+  summary: 'Reach an Azure PaaS service (a storage account here) over a private IP in your own network, with DNS that resolves the normal name to that private IP from Azure and from on-premises, then switch the public endpoint off.',
+  outcome: 'By the end the storage account’s blob service has a private endpoint in your VNet, its usual name resolves to a private IP through a privatelink DNS zone linked to your VNets, on-premises clients resolve it through a forwarder, and public network access is off.',
+  inShort: 'To use a private endpoint with working DNS, create the private DNS zone for the service (privatelink.blob.core.windows.net for blob storage), link it to every VNet whose clients need it, create the private endpoint in a subnet, and add a DNS zone group so the A record is managed for you. On-premises DNS needs a conditional forwarder for the public name (blob.core.windows.net, not privatelink) to a forwarder or Private Resolver in a linked VNet. Then disable public network access.',
+  keyPoints: [
+    { point: 'Apps keep using the normal name: public DNS returns a CNAME to privatelink, and your private zone answers it with the private IP.' },
+    { point: 'Link the private DNS zone to every VNet (hub and spokes) whose clients connect to the service.' },
+    { point: 'Create each zone once, in the hub, and use a DNS zone group so records come and go with the endpoint.' },
+    { point: 'On-premises forwarders target the public zone name (blob.core.windows.net), never the privatelink one.' },
+    { point: 'Test resolution before you turn public access off.' },
+  ],
+  guideType: 'deploy',
+  category: 'azure',
+  vendors: ['azure'],
+  product: 'Azure Private Link',
+  difficulty: 'intermediate',
+  timeMinutes: 45,
+  costNote: 'Private endpoints are charged per hour and per GB processed, and private DNS zones per zone and per million queries. Check the Azure pricing calculator for your Region',
+  costGbp: null,
+  freeToTry: false,
+  worksWith: 'Azure CLI, Azure portal, Azure Storage (blob) as the example service (December 2026)',
+  licences: 'None beyond your Azure subscription.',
+  roles: [{ role: 'Network Contributor on the VNets and resource group' }, { role: 'Private DNS Zone Contributor on the DNS zone’s resource group' }, { role: 'Storage Account Contributor on the storage account' }],
+  prerequisites: [
+    { item: 'A VNet {{vnetName}} with a subnet for private endpoints, {{peSubnet}}.' },
+    { item: 'A storage account {{storageName}} (or another service: the zone name changes).' },
+    { item: 'A VM or other client in a linked VNet to test from.' },
+  ],
+  blastRadius: 'Changes how every client in the linked VNets resolves *.blob.core.windows.net names that have private endpoints. Turning public access off cuts off anything still connecting over the internet.',
+  productionWarning: 'Linking a privatelink zone to a VNet changes resolution for that service type for every client in it. Check no client relies on public access before step 6, and do on-premises DNS changes in a change window.',
+  sceneSlug: 'guide-azure-private-endpoint',
+  variables: [
+    { key: 'rg', label: 'Resource group', default: 'rg-hub-uks-001', pattern: '^[A-Za-z0-9._()-]{1,89}[A-Za-z0-9_()-]$' },
+    { key: 'location', label: 'Azure Region', default: 'uksouth', pattern: '^[a-z0-9]{3,30}$' },
+    { key: 'vnetName', label: 'Virtual network for the endpoint', default: 'vnet-hub-uks-001', pattern: '^[A-Za-z0-9._-]{2,64}$' },
+    { key: 'peSubnet', label: 'Private endpoint subnet', default: 'snet-privateendpoints', pattern: '^[A-Za-z0-9._-]{1,80}$' },
+    { key: 'spokeVnetId', label: 'Spoke VNet resource ID', default: '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-spoke-uks-001/providers/Microsoft.Network/virtualNetworks/vnet-spoke-uks-001', pattern: '^/subscriptions/[^\\s]+/virtualNetworks/[A-Za-z0-9._-]+$' },
+    { key: 'storageName', label: 'Storage account name', default: 'stappuks001', pattern: '^[a-z0-9]{3,24}$' },
+  ],
+  steps: [
+    {
+      key: 'zone',
+      title: 'Create the private DNS zone (once, in the hub)',
+      diagramFocus: ['zone'],
+      why: 'The zone holds the private IP records for every blob private endpoint. Microsoft recommends creating each zone once in the hub and letting spokes use it, and one zone per service type.',
+      cli: { tool: 'az', code: 'az network private-dns zone create --resource-group {{rg}} --name privatelink.blob.core.windows.net' },
+      watchOut: 'Use the exact recommended zone name, or the endpoint’s DNS settings aren’t generated for you. Other services use other zones (Key Vault: privatelink.vaultcore.azure.net; SQL: privatelink.database.windows.net).',
+      verify: { shell: 'bash', code: 'az network private-dns zone show --resource-group {{rg}} --name privatelink.blob.core.windows.net --query name --output tsv', expected: 'privatelink.blob.core.windows.net' },
+      rollback: 'az network private-dns zone delete --resource-group {{rg}} --name privatelink.blob.core.windows.net (only once no endpoints use it)',
+      sources: [S.zones, S.integration, S.dnsCli],
+    },
+    {
+      key: 'links',
+      title: 'Link the zone to every VNet with clients',
+      diagramFocus: ['zone', 'hub', 'spoke'],
+      why: 'Clients only see the zone if their VNet is linked to it. In hub-and-spoke, link the hub and each spoke whose workloads use the service.',
+      cli: { tool: 'az', code: 'az network private-dns link vnet create --resource-group {{rg}} --zone-name privatelink.blob.core.windows.net \\\n  --name link-hub --virtual-network {{vnetName}} --registration-enabled false\naz network private-dns link vnet create --resource-group {{rg}} --zone-name privatelink.blob.core.windows.net \\\n  --name link-spoke --virtual-network {{spokeVnetId}} --registration-enabled false' },
+      verify: { shell: 'bash', code: 'az network private-dns link vnet list --resource-group {{rg}} --zone-name privatelink.blob.core.windows.net --query "[].{name:name, state:virtualNetworkLinkState}" --output table', expected: 'Both links with state Completed.' },
+      rollback: 'az network private-dns link vnet delete --resource-group {{rg}} --zone-name privatelink.blob.core.windows.net --name link-spoke',
+      sources: [S.integration, S.linkCli],
+    },
+    {
+      key: 'endpoint',
+      title: 'Create the private endpoint',
+      diagramFocus: ['pe', 'storage'],
+      why: 'The endpoint gives the storage account’s blob service a private IP in your subnet.',
+      cli: { tool: 'az', code: 'storageId=$(az storage account show --resource-group {{rg}} --name {{storageName}} --query id --output tsv)\naz network private-endpoint create --resource-group {{rg}} --name pe-{{storageName}}-blob --location {{location}} \\\n  --vnet-name {{vnetName}} --subnet {{peSubnet}} --private-connection-resource-id "$storageId" \\\n  --group-id blob --connection-name pec-{{storageName}}-blob' },
+      verify: { shell: 'bash', code: 'az network private-endpoint show --resource-group {{rg}} --name pe-{{storageName}}-blob --query "privateLinkServiceConnections[0].privateLinkServiceConnectionState.status" --output tsv', expected: 'Approved' },
+      rollback: 'az network private-endpoint delete --resource-group {{rg}} --name pe-{{storageName}}-blob',
+      sources: [S.peCli],
+    },
+    {
+      key: 'zone-group',
+      title: 'Add a DNS zone group so the record looks after itself',
+      diagramFocus: ['pe', 'zone'],
+      why: 'A DNS zone group writes the endpoint’s A record into the zone and removes it when the endpoint is deleted, so DNS never points at an IP that’s gone.',
+      cli: { tool: 'az', code: 'az network private-endpoint dns-zone-group create --resource-group {{rg}} --endpoint-name pe-{{storageName}}-blob \\\n  --name default --zone-name blob --private-dns-zone privatelink.blob.core.windows.net' },
+      verify: { shell: 'bash', code: 'az network private-dns record-set a list --resource-group {{rg}} --zone-name privatelink.blob.core.windows.net --query "[].{name:name, ip:aRecords[0].ipv4Address}" --output table', expected: '{{storageName}} with a private IP from {{peSubnet}}.' },
+      rollback: 'az network private-endpoint dns-zone-group delete --resource-group {{rg}} --endpoint-name pe-{{storageName}}-blob --name default',
+      sources: [S.integration, S.zoneGroupCli],
+    },
+    {
+      key: 'test',
+      title: 'Check the normal name resolves to the private IP',
+      diagramFocus: ['spoke', 'zone', 'pe'],
+      why: 'Apps should keep using {{storageName}}.blob.core.windows.net. From a linked VNet it should now resolve, via the privatelink CNAME, to the private IP.',
+      powershell: '# From a VM in a linked VNet\nResolve-DnsName {{storageName}}.blob.core.windows.net',
+      verify: { shell: 'bash', code: '# From a Linux VM in a linked VNet\nnslookup {{storageName}}.blob.core.windows.net', expected: 'A CNAME to {{storageName}}.privatelink.blob.core.windows.net and a private IP address.' },
+      rollback: 'Nothing to undo: this step only reads.',
+      sources: [S.zones, S.integration],
+    },
+    {
+      key: 'onprem',
+      title: 'Let on-premises clients resolve it too',
+      diagramFocus: ['onprem', 'resolver'],
+      why: 'On-premises DNS can’t see Azure private zones directly. Queries have to be forwarded into a VNet that is linked to the zone.',
+      portal: {
+        settings: [
+          { setting: 'In Azure', value: 'A DNS Private Resolver inbound endpoint (or a DNS forwarder VM or Azure Firewall DNS proxy) in a linked VNet' },
+          { setting: 'On-premises DNS', value: 'Conditional forwarder for blob.core.windows.net to that address', note: 'The public zone name, not privatelink' },
+        ],
+      },
+      watchOut: 'Forward the public zone name (blob.core.windows.net). Forwarding privatelink.blob.core.windows.net is a common mistake and doesn’t work for the normal name.',
+      verify: { expected: 'From an on-premises client, {{storageName}}.blob.core.windows.net resolves to the private IP.' },
+      rollback: 'Remove the conditional forwarder; on-premises clients go back to public resolution.',
+      sources: [S.integration],
+    },
+    {
+      key: 'public-off',
+      title: 'Turn off public network access',
+      diagramFocus: ['storage'],
+      why: 'Until you do, the service is still reachable over the internet. Once every client uses the private path, close the public one.',
+      cli: { tool: 'az', code: 'az storage account update --resource-group {{rg}} --name {{storageName}} --public-network-access Disabled' },
+      watchOut: 'Anything still connecting over the public endpoint (a SaaS tool, a developer laptop off VPN, an Azure service without private access) stops working. Azure Files shares mounted through the public endpoint must be remounted.',
+      verify: { shell: 'bash', code: 'az storage account show --resource-group {{rg}} --name {{storageName}} --query publicNetworkAccess --output tsv', expected: 'Disabled' },
+      rollback: 'az storage account update --resource-group {{rg}} --name {{storageName}} --public-network-access Enabled',
+      sources: [S.storageCli, S.zones],
+    },
+  ],
+  goodLooksLike: [
+    { item: 'One privatelink zone per service type, created in the hub and linked to every VNet with clients.' },
+    { item: 'Every private endpoint has a DNS zone group, so no stale records.' },
+    { item: 'On-premises forwards the public zone names to a resolver in a linked VNet.' },
+    { item: 'Public network access is off on services that only private clients use.' },
+  ],
+  teardown: 'To remove a trial:\n\naz storage account update --resource-group {{rg}} --name {{storageName}} --public-network-access Enabled\naz network private-endpoint delete --resource-group {{rg}} --name pe-{{storageName}}-blob\n\nDeleting the endpoint removes its DNS records (through the zone group). Delete the VNet links and the zone only if no other endpoints use them, and remove any on-premises conditional forwarder.',
+  related: {
+    tools: ['cidr-subnet-planner', 'address-overlap-checker', 'dns-record-generator'],
+    walkthroughs: ['private-endpoint-dns', 'azure-hub-spoke-packet-path', 'dns-resolution'],
+    articles: ['overlapping-ip-ranges-vnet-vpc-peering', 'dns-records-explained'],
+    cheatSheets: ['azure-cli', 'dns-record-types'],
+    guides: ['azure-hub-and-spoke-network', 'azure-key-vault-managed-identity'],
+  },
+  nextSteps: [
+    { label: 'Private endpoint DNS (walkthrough)', href: '/walkthroughs/private-endpoint-dns' },
+    { label: 'Azure hub-and-spoke network', href: '/guides/azure-hub-and-spoke-network' },
+    { label: 'Azure Key Vault with managed identity', href: '/guides/azure-key-vault-managed-identity' },
+  ],
+  faqs: [
+    { question: 'Why does my private endpoint still resolve to a public IP?', answer: 'Usually the privatelink zone isn’t linked to the client’s VNet, the zone name is wrong, or the A record is missing. A DNS zone group adds the record for you.' },
+    { question: 'What DNS zone does blob storage use for private endpoints?', answer: 'privatelink.blob.core.windows.net. Key Vault uses privatelink.vaultcore.azure.net and Azure SQL Database uses privatelink.database.windows.net.' },
+    { question: 'How do on-premises clients resolve private endpoints?', answer: 'Through a conditional forwarder for the public zone name (for example blob.core.windows.net) pointing at a DNS Private Resolver or DNS forwarder in a VNet linked to the private zone.' },
+    { question: 'Should I create private DNS zones in each spoke?', answer: 'No. Microsoft’s hub-and-spoke guidance is to create each zone once in the hub and link it to the hub and every spoke with clients.' },
+    { question: 'Do apps need to change their connection strings?', answer: 'No. They keep using the normal name; DNS returns the private IP instead.' },
+  ],
+  status: 'published',
+  reviewNotes: 'Written 10 Dec 2026 from Microsoft Learn: Private endpoint DNS zone values (zone names for blob/Key Vault/SQL, CNAME to privatelink, recommended naming to auto-generate config, don’t override a zone used for public resolution, one service per zone, Azure Files remount), Private endpoint DNS integration (168.63.129.16, links for all VNets with clients, hub zones, forwarder or Private Resolver in a linked VNet, conditional forwarding to the public zone name, zone groups delete records with the endpoint). CLI flags per the az network private-endpoint, dns-zone-group, private-dns zone/link vnet and az storage account references; the freshness CI checks each against --help. Cost left unknown (depends on Region and traffic).',
+}
