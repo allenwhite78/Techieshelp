@@ -77,7 +77,7 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'azure-budgets-cost-alerts', title: 'Azure budgets and cost alerts', wave: 'G2', category: 'azure', guideType: 'operate', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'defender-for-cloud-baseline', title: 'Microsoft Defender for Cloud baseline', wave: 'G2', category: 'azure', guideType: 'baseline', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-log-analytics-alerts', title: 'Log Analytics workspace and alerts', wave: 'G2', category: 'monitoring', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
-  { slug: 'azure-static-web-apps-entra-sign-in', title: 'Static Web Apps with Microsoft Entra sign-in', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
+  { slug: 'azure-static-web-apps-entra-sign-in', title: 'Static Web Apps with Microsoft Entra sign-in', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-arc-servers', title: 'Azure Arc-enabled servers', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
 ]
 
