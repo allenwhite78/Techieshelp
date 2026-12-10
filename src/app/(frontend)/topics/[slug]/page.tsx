@@ -69,7 +69,7 @@ export default async function TopicPage({ params }: P) {
 
       <div style={{ marginTop: 40 }}><AdSlot slot="listing-inline" categoryIds={[c.id]} /></div>
 
-      <section style={{ marginTop: 48 }}>
+      <section id="articles" style={{ marginTop: 48 }}>
         <div className="section-head" style={{ marginBottom: 20 }}><h2 style={{ fontSize: 26 }}>Articles</h2></div>
         <div className="grid">{articles.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
         {!articles.length && <p className="muted">No articles in this topic yet.</p>}

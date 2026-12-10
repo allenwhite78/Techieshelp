@@ -61,16 +61,18 @@ export default function ArchiMateReference() {
     <div className="wrap">
       <JsonLd data={ld} />
       <HashOpen />
-      <header className="page-head">
-        <Breadcrumbs items={[{ name: 'Reference', href: '/reference' }, { name: 'ArchiMate', href: PATH }]} />
-        <span className="eyebrow">Reference · ArchiMate {ARCHIMATE_VERSION}</span>
-        <h1>{f.title}</h1>
-        <p className="lede">{f.tagline} Open any card for its symbol in both forms, an example, the elements it’s confused with and walkthroughs that use it.</p>
-        <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time> · {ARCHI_ELEMENTS.length} elements · {ARCHI_RELATIONSHIPS.length} relationships</p>
-        <RefEngage f={f} />
-      </header>
+      <div className="head-split">
+        <header className="page-head">
+          <Breadcrumbs items={[{ name: 'Reference', href: '/reference' }, { name: 'ArchiMate', href: PATH }]} />
+          <span className="eyebrow">Reference · ArchiMate {ARCHIMATE_VERSION}</span>
+          <h1>{f.title}</h1>
+          <p className="lede">{f.tagline} Open any card for its symbol in both forms, an example, the elements it’s confused with and walkthroughs that use it.</p>
+          <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time> · {ARCHI_ELEMENTS.length} elements · {ARCHI_RELATIONSHIPS.length} relationships</p>
+          <RefEngage f={f} />
+        </header>
 
-      <InShort text={f.inShort} />
+        <InShort text={f.inShort} />
+      </div>
 
       <section aria-labelledby="reading">
         <h2 className="sub" id="reading">How to read an ArchiMate diagram</h2>

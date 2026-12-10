@@ -124,21 +124,23 @@ export default async function TemplatePageView({ params }: P) {
   return (
     <div className="wrap">
       <JsonLd data={ld} />
-      <header className="page-head">
-        <Breadcrumbs items={crumbs} />
-        <span className="eyebrow">Template · {FORMAT_LABELS[entry.format]} · {category} · v{manifest.version}</span>
-        <h1>{heading}</h1>
-        <p className="lede">{doc.summary || entry.summary}</p>
-        <ul className="tpl-facts">
-          <li>Updated <time dateTime={modified}>{formatDate(modified)}</time></li>
-          <li>{isWord ? 'A4 and US Letter' : '16:9'}</li>
-          <li>{formatBytes(primary.bytes)}</li>
-          <li>Licence: <a href={LICENCE.url} rel="license noopener" target="_blank">{LICENCE.name}</a></li>
-        </ul>
-        <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.createdAt)} /><ItemEngage itemType="template" slug={slug} title={`${heading}`} /></div>
-      </header>
+      <div className="head-split">
+        <header className="page-head">
+          <Breadcrumbs items={crumbs} />
+          <span className="eyebrow">Template · {FORMAT_LABELS[entry.format]} · {category} · v{manifest.version}</span>
+          <h1>{heading}</h1>
+          <p className="lede">{doc.summary || entry.summary}</p>
+          <ul className="tpl-facts">
+            <li>Updated <time dateTime={modified}>{formatDate(modified)}</time></li>
+            <li>{isWord ? 'A4 and US Letter' : '16:9'}</li>
+            <li>{formatBytes(primary.bytes)}</li>
+            <li>Licence: <a href={LICENCE.url} rel="license noopener" target="_blank">{LICENCE.name}</a></li>
+          </ul>
+          <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.createdAt)} /><ItemEngage itemType="template" slug={slug} title={`${heading}`} /></div>
+        </header>
 
-      <InShort text={page.inShort} />
+        <InShort text={page.inShort} />
+      </div>
 
       <section aria-labelledby="download">
         <h2 className="sub" id="download">Download</h2>

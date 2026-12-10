@@ -64,6 +64,7 @@ export const Navigation: GlobalConfig = {
                     { name: 'tools', type: 'text', defaultValue: DEFAULT_NAV.labels.tools },
                     { name: 'studio', label: 'Diagram Studio button', type: 'text', defaultValue: DEFAULT_NAV.labels.studio },
                     { name: 'learn', type: 'text', defaultValue: DEFAULT_NAV.labels.learn },
+                    { name: 'read', type: 'text', defaultValue: DEFAULT_NAV.labels.read },
                     { name: 'guides', label: 'Guides & templates', type: 'text', defaultValue: DEFAULT_NAV.labels.guides },
                   ],
                 },

@@ -73,7 +73,17 @@ export const getApp = cache(async (slug: string): Promise<App | null> => {
 /** Article lists don't need the body; only article pages and llms-full.txt load it (`full`). */
 export const ARTICLE_LIST_SELECT = { content: false, keyTakeaways: false, relatedApps: false, meta: false } as const
 
-export async function getArticles(opts: { limit?: number; page?: number; category?: string | number; exclude?: number; full?: boolean; audience?: string | null; sort?: 'newest' | 'recommended' } = {}) {
+type ArticlesOpts = { limit?: number; page?: number; category?: string | number; exclude?: number; full?: boolean; audience?: string | null; sort?: 'newest' | 'recommended' }
+const cachedArticles = cachedQuery('articles-list', (key: string) => queryArticles(JSON.parse(key) as ArticlesOpts))
+
+/** Article lists (lean and cached). `full` loads complete documents uncached: only llms-full.txt needs that. */
+export async function getArticles(opts: ArticlesOpts = {}) {
+  if (opts.full) return queryArticles(opts)
+  const { limit, page, category, exclude, audience, sort } = opts
+  return cachedArticles(JSON.stringify({ limit, page, category, exclude, audience, sort }))
+}
+
+async function queryArticles(opts: ArticlesOpts) {
   const p = await getClient()
   const and: Where[] = [published]
   if (opts.category) and.push({ categories: { in: [opts.category] } })
@@ -142,10 +152,18 @@ export async function getAdsForSlot(slot: string, ctx: { appId?: number; categor
 const shown: Where = { status: { in: ['beta', 'live'] } }
 
 /** Walkthroughs, ordered. Planned ones only when asked for (the index lists them as coming soon). */
-export async function getWalkthroughs(opts: { includePlanned?: boolean; limit?: number } = {}): Promise<Walkthrough[]> {
+/**
+ * Walkthrough lists (cached, depth 0). Populating relations here pulled about 7 MB of related tools and
+ * articles for 200 walkthroughs on every request, which made the walkthroughs page and its filters slow.
+ * List pages and feeds only need the walkthrough's own fields.
+ */
+const cachedWalkthroughs = cachedQuery('walkthroughs-list', async (includePlanned: boolean, limit: number): Promise<Walkthrough[]> => {
   const p = await getClient()
-  const res = await p.find({ collection: 'walkthroughs', where: opts.includePlanned ? {} : shown, sort: 'order', limit: opts.limit ?? 200, depth: 1 })
+  const res = await p.find({ collection: 'walkthroughs', where: includePlanned ? {} : shown, sort: 'order', limit, depth: 0 })
   return res.docs
+})
+export async function getWalkthroughs(opts: { includePlanned?: boolean; limit?: number } = {}): Promise<Walkthrough[]> {
+  return cachedWalkthroughs(Boolean(opts.includePlanned), opts.limit ?? 500)
 }
 export const getWalkthrough = cache(async (slug: string): Promise<Walkthrough | null> => {
   const p = await getClient()
@@ -165,14 +183,14 @@ export async function search(q: string) {
   // "patch tuesday" lists the months; "november 2026" finds one.
   const ptWhere: Where = /patch|tuesday/i.test(q) ? {} : { title: like }
   const [apps, articles, cats, tags, walkthroughs, patches] = await Promise.all([
-    p.find({ collection: 'apps', where: { and: [published, { or: [{ name: like }, { tagline: like }, { summary: like }] }] }, limit: 20, depth: 1 }),
-    p.find({ collection: 'articles', where: { and: [published, { or: [{ title: like }, { excerpt: like }] }] }, limit: 20, depth: 1 }),
+    p.find({ collection: 'apps', where: { and: [published, { or: [{ name: like }, { tagline: like }, { summary: like }] }] }, limit: 20, depth: 1, populate: LIST_POPULATE as never, select: APP_LIST_SELECT as never }),
+    p.find({ collection: 'articles', where: { and: [published, { or: [{ title: like }, { excerpt: like }] }] }, limit: 20, depth: 1, populate: LIST_POPULATE as never, select: ARTICLE_LIST_SELECT as never }),
     p.find({ collection: 'categories', where: { name: like }, limit: 10 }),
     p.find({ collection: 'tags', where: { name: like }, limit: 20 }),
     p.find({ collection: 'walkthroughs', where: { and: [shown, { or: [{ title: like }, { summary: like }] }] }, limit: 20, depth: 0 }),
     p.find({ collection: 'patch-releases', where: { and: [{ status: { equals: 'published' } }, ptWhere] }, sort: '-releaseDate', limit: 12, depth: 0, select: { title: true, slug: true, releaseDate: true } }).catch(() => ({ docs: [] })),
   ])
-  return { apps: apps.docs, articles: articles.docs, categories: cats.docs, tags: tags.docs, walkthroughs: walkthroughs.docs, patches: patches.docs as { title: string; slug: string; releaseDate: string }[] }
+  return { apps: apps.docs as App[], articles: articles.docs as Article[], categories: cats.docs, tags: tags.docs, walkthroughs: walkthroughs.docs, patches: patches.docs as { title: string; slug: string; releaseDate: string }[] }
 }
 
 /* ---------------------------------------------------------------- Patch Tuesday */

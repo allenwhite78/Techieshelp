@@ -16,7 +16,7 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
   const count = (collection: string, where: Record<string, unknown>) =>
     (p.count as unknown as Count)({ collection, where }).then((r) => r.totalDocs).catch(() => 0)
 
-  const [apps, walks, sheets, articles, tplDocs, tplWord, tplPpt, patches, topics, latest, guides] = await Promise.all([
+  const [apps, walks, sheets, articles, tplDocs, tplWord, tplPpt, patches, topics, latest, guides, newestArticles] = await Promise.all([
     p.find({ collection: 'apps', where: { and: [{ _status: { equals: 'published' } }, { status: { in: ['live', 'beta'] } }] }, limit: 1000, depth: 0, select: { slug: true } as never, draft: false } as never),
     p.find({ collection: 'walkthroughs', where: { status: { in: ['live', 'beta'] } }, limit: 1000, depth: 0, select: { category: true } as never } as never),
     count('cheat-sheets', { status: { equals: 'live' } }),
@@ -29,6 +29,7 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
     p.find({ collection: 'patch-releases', where: { status: { equals: 'published' } }, sort: '-releaseDate', limit: 1, depth: 0, select: { slug: true } as never } as never).catch(() => ({ docs: [] })),
     // Setup guides (build chat 2) use a `status` select (planned | draft | published), not Payload drafts.
     count('guides', { status: { equals: 'published' } }),
+    p.find({ collection: 'articles', where: { _status: { equals: 'published' } }, sort: '-publishedAt', limit: 5, depth: 0, select: { title: true, slug: true } as never, draft: false } as never).catch(() => ({ docs: [] })),
   ])
 
   const liveTools = (apps.docs as unknown as { slug: string }[]).map((d) => d.slug)
@@ -63,6 +64,8 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
     templateCategories: (Object.keys(TEMPLATE_CATEGORY_LABELS) as TemplateCategory[])
       .map((key) => ({ key, label: TEMPLATE_CATEGORY_LABELS[key], count: tplCats.filter((c) => c === key).length }))
       .filter((c) => c.count > 0),
+    articleTopics: topics.filter((t) => t.articles > 0 && t.slug).sort((a, b) => b.articles - a.articles).map((t) => ({ slug: t.slug ?? '', name: t.name, count: t.articles })),
+    latestArticles: (newestArticles.docs as unknown as { slug: string; title: string }[]).map((a) => ({ slug: a.slug, title: a.title })),
     latestPatch: latestSlug ? { slug: latestSlug, label: monthLabel(latestSlug) } : null,
   }
 })

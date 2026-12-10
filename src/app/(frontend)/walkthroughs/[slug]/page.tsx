@@ -110,16 +110,18 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
   return (
     <div className="wrap">
       <JsonLd data={ld} />
-      <header className="page-head">
-        <Breadcrumbs items={crumbs} />
-        <span className="eyebrow">{cat} · {notation} walkthrough</span>
-        <h1>{w.title}</h1>
-        <p className="lede">{w.summary || scene.summary}</p>
-        <div className="item-actions"><Badges pick={w.editorsPick} note={w.editorsPickNote} isNew={isNew(w.createdAt)} /><ItemEngage itemType="walkthrough" slug={w.slug} title={w.title} /></div>
-        <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
-      </header>
+      <div className="head-split">
+        <header className="page-head">
+          <Breadcrumbs items={crumbs} />
+          <span className="eyebrow">{cat} · {notation} walkthrough</span>
+          <h1>{w.title}</h1>
+          <p className="lede">{w.summary || scene.summary}</p>
+          <div className="item-actions"><Badges pick={w.editorsPick} note={w.editorsPickNote} isNew={isNew(w.createdAt)} /><ItemEngage itemType="walkthrough" slug={w.slug} title={w.title} /></div>
+          <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
+        </header>
 
-      <InShort text={inShort} />
+        <InShort text={inShort} />
+      </div>
 
       <WalkthroughPlayer scene={scene} query={query} />
 
