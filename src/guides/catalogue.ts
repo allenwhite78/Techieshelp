@@ -51,7 +51,7 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'intune-compliance-conditional-access', title: 'Intune device compliance with Conditional Access', wave: 'G2', category: 'endpoint', guideType: 'integrate', vendors: ['microsoft'], status: 'planned', lockoutRisk: true, notation: 'azure' },
   { slug: 'intune-bitlocker', title: 'BitLocker with Intune', wave: 'G2', category: 'endpoint', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'intune-windows-laps', title: 'Windows LAPS with Intune', wave: 'G2', category: 'endpoint', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
-  { slug: 'intune-windows-update-rings-autopatch', title: 'Windows update rings and Autopatch', wave: 'G2', category: 'endpoint', guideType: 'operate', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
+  { slug: 'intune-windows-update-rings-autopatch', title: 'Windows update rings and Autopatch', wave: 'G2', category: 'endpoint', guideType: 'operate', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'intune-app-protection-policies', title: 'iOS and Android app protection (MAM) policies', wave: 'G2', category: 'endpoint', guideType: 'baseline', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
   { slug: 'intune-macos-enrolment', title: 'macOS enrolment basics with Intune', wave: 'G2', category: 'endpoint', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
   { slug: 'defender-endpoint-onboarding-intune', title: 'Defender for Endpoint onboarding with Intune', wave: 'G2', category: 'endpoint-security', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
