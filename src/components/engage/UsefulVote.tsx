@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { useEffect, useId, useState } from 'react'
 import { AUDIENCES } from '@/lib/audiences'
 import { DOWN_REASONS, type ItemType } from '@/lib/engage'
@@ -91,6 +92,9 @@ export default function UsefulVote({ itemType, itemId }: { itemType: ItemType; i
           <label className="uv-label" htmlFor={`${ids}-t`}>Tell us more (optional)</label>
           <textarea id={`${ids}-t`} className="uv-text" maxLength={500} rows={3} value={text} onChange={(e) => setText(e.target.value)} placeholder="Don’t include passwords, names or anything personal." />
           <span className="uv-count">{500 - text.length} characters left</span>
+          <p className="uv-privacy">
+            We keep what you send only to fix this page, and we don’t store your IP address with it. <Link href="/privacy#what-our-server-receives">Privacy notice</Link>
+          </p>
           <fieldset className="uv-chips">
             <legend className="uv-label">What best describes you? (optional)</legend>
             {AUDIENCES.map((a) => (
