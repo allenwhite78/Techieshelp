@@ -54,7 +54,7 @@ export function guideMarkdown(g: PublicGuide, opts: { url: string; vendorNames?:
     g.outcome,
     `${DIFFICULTY_LABELS[g.difficulty]} · about ${g.timeMinutes} minutes · ${g.costNote}${g.worksWith ? ` · Works with ${g.worksWith}` : ''}`,
     g.keyPoints?.length && ['## Key points', list(g.keyPoints.map((k) => k.point))].join('\n\n'),
-    ['## Before you start', list((g.prerequisites ?? []).map((p) => f(p.item))), g.licences && `**Licences:** ${f(g.licences)}`, g.roles?.length && `**Roles needed (least privilege):** ${g.roles.map((r) => r.role).join(', ')}`, g.blastRadius && `**What it changes:** ${f(g.blastRadius)}`, g.productionWarning && `> **If this is production:** ${f(g.productionWarning)}`, g.lockout?.beforeYouStart && `> **Before you start:** ${f(g.lockout.beforeYouStart)}`].filter(Boolean).join('\n\n'),
+    ['## Before you start', list((g.prerequisites ?? []).map((p) => f(p.item))), g.licences && `**Licences:** ${f(g.licences)}`, g.roles?.length && `**Roles needed (least privilege):** ${g.roles.map((r) => f(r.role)).join(', ')}`, g.blastRadius && `**What it changes:** ${f(g.blastRadius)}`, g.productionWarning && `> **If this is production:** ${f(g.productionWarning)}`, g.lockout?.beforeYouStart && `> **Before you start:** ${f(g.lockout.beforeYouStart)}`].filter(Boolean).join('\n\n'),
     vars.length && ['## Your values', 'The commands below use these example values. On the web page you can enter your own; they stay in your browser.', ['| Value | Example |', '| --- | --- |', ...vars.map((v) => `| ${cell(v.label)} | \`${cell(v.default)}\` |`)].join('\n')].join('\n\n'),
     '## Steps',
     ...g.steps.map((s, i) => stepMarkdown(s, i, vars, {}, { url: opts.url })),

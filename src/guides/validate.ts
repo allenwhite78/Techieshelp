@@ -103,6 +103,7 @@ export function validateGuide(g: Partial<GuideData>): GuideIssue[] {
     ['licences', g.licences], ['blastRadius', g.blastRadius], ['productionWarning', g.productionWarning],
     ['lockout.beforeYouStart', g.lockout?.beforeYouStart], ['lockout.undo', g.lockout?.undo],
     ...(g.prerequisites ?? []).map((p, i) => [`prerequisite ${i + 1}`, p.item] as [string, string]),
+    ...(g.roles ?? []).map((r, i) => [`role ${i + 1}`, r.role] as [string, string]),
     ...(g.goodLooksLike ?? []).map((p, i) => [`what good looks like ${i + 1}`, p.item] as [string, string]),
   ]
   for (const [field, text] of guideTexts) {

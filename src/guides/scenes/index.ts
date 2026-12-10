@@ -18,7 +18,8 @@ import { azureHubAndSpokeScene } from './azure-hub-and-spoke'
 import { opnsenseBaselineScene } from './opnsense-baseline'
 import { fortigateAzureVpnScene } from './fortigate-azure-vpn'
 import { caddyReverseProxyScene } from './caddy-reverse-proxy'
+import { githubPullOnlyDeployScene } from './github-pull-only-deploy'
 
-export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene].map((s) => [s.slug, withIcons(s)]))
+export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene].map((s) => [s.slug, withIcons(s)]))
 
 export const getGuideScene = (slug?: string | null): Scene | undefined => (slug ? GUIDE_SCENES[slug] : undefined)

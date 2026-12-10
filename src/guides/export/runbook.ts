@@ -52,7 +52,7 @@ export async function buildRunbook(g: PublicGuide, values: Record<string, string
   out.push(h('Before you start', 1))
   if (g.prerequisites?.length) out.push(...bullets(g.prerequisites.map((x) => f(x.item))))
   if (g.licences) out.push(label('Licences:', f(g.licences)))
-  if (g.roles?.length) out.push(label('Roles (least privilege):', g.roles.map((r) => r.role).join(', ')))
+  if (g.roles?.length) out.push(label('Roles (least privilege):', g.roles.map((r) => f(r.role)).join(', ')))
   if (g.blastRadius) out.push(label('What it changes:', f(g.blastRadius)))
   if (g.productionWarning) out.push(p(`If this is production: ${f(g.productionWarning)}`, 'Warning'))
   if (g.lockout?.beforeYouStart) out.push(p(`Before you start: ${f(g.lockout.beforeYouStart)}`, 'Warning'))

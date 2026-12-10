@@ -70,7 +70,7 @@ export function guideLd(g: PublicGuide, opts: { vendorNames?: string[] } = {}) {
       totalTime: `PT${Math.max(1, Math.round(g.timeMinutes))}M`,
       ...(typeof g.costGbp === 'number' ? { estimatedCost: { '@type': 'MonetaryAmount', currency: 'GBP', value: g.costGbp } } : {}),
       tool: howToTools(g).map((name) => ({ '@type': 'HowToTool', name })),
-      ...(g.prerequisites?.length ? { supply: g.prerequisites.map((p) => ({ '@type': 'HowToSupply', name: plain(p.item) })) } : {}),
+      ...(g.prerequisites?.length ? { supply: g.prerequisites.map((p) => ({ '@type': 'HowToSupply', name: plain(fill(p.item, vars)) })) } : {}),
       step: steps,
     },
     faqLd(g.faqs, url),

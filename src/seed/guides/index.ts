@@ -23,6 +23,7 @@ import { azureHubAndSpokeNetwork } from './azure-hub-and-spoke-network'
 import { opnsenseBaseline } from './opnsense-baseline'
 import { fortigateAzureSiteToSiteVpn } from './fortigate-azure-site-to-site-vpn'
 import { caddyReverseProxyAutomaticHttps } from './caddy-reverse-proxy-automatic-https'
+import { githubActionsPullOnlyDeploy } from './github-actions-pull-only-deploy'
 
-/** Wave G1, batch 1 (GC2). Guides 1–3 are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps]
+/** Wave G1: guides 1–5 (GC2) and 6–10 (GC3). Guides 1–3 and OPNsense are lock-out risk: seeded as drafts for Chalks' review. */
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy]

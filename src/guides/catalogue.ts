@@ -25,11 +25,11 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'conditional-access-baseline', title: 'Conditional Access baseline policy set', wave: 'G1', category: 'identity', guideType: 'baseline', vendors: ['microsoft'], status: 'in-development', lockoutRisk: true, notation: 'azure' },
   { slug: 'exchange-online-spf-dkim-dmarc', title: 'Exchange Online SPF, DKIM and DMARC', wave: 'G1', category: 'email', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'aws-new-account-lockdown', title: 'AWS new-account lockdown', wave: 'G1', category: 'aws', guideType: 'baseline', vendors: ['aws'], status: 'live', notation: 'aws' },
-  { slug: 'azure-hub-and-spoke-network', title: 'Azure hub-and-spoke network', wave: 'G1', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
-  { slug: 'opnsense-baseline', title: 'OPNsense firewall baseline', wave: 'G1', category: 'firewalls-vpn', guideType: 'baseline', vendors: ['opnsense'], status: 'planned', lockoutRisk: true, notation: 'network' },
-  { slug: 'fortigate-azure-site-to-site-vpn', title: 'FortiGate to Azure site-to-site VPN', wave: 'G1', category: 'firewalls-vpn', guideType: 'integrate', vendors: ['fortinet', 'azure'], status: 'planned', notation: 'azure' },
-  { slug: 'caddy-reverse-proxy-automatic-https', title: 'Caddy reverse proxy with automatic HTTPS', wave: 'G1', category: 'linux-devops', guideType: 'deploy', vendors: ['caddy'], status: 'planned', notation: 'network' },
-  { slug: 'github-actions-pull-only-deploy', title: 'GitHub Actions: build a container and deploy by pull-only', wave: 'G1', category: 'linux-devops', guideType: 'deploy', vendors: ['github'], status: 'planned', notation: 'archimate' },
+  { slug: 'azure-hub-and-spoke-network', title: 'Azure hub-and-spoke network', wave: 'G1', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
+  { slug: 'opnsense-baseline', title: 'OPNsense firewall baseline', wave: 'G1', category: 'firewalls-vpn', guideType: 'baseline', vendors: ['opnsense'], status: 'in-development', lockoutRisk: true, notation: 'network' },
+  { slug: 'fortigate-azure-site-to-site-vpn', title: 'FortiGate to Azure site-to-site VPN', wave: 'G1', category: 'firewalls-vpn', guideType: 'integrate', vendors: ['fortinet', 'azure'], status: 'live', notation: 'azure' },
+  { slug: 'caddy-reverse-proxy-automatic-https', title: 'Caddy reverse proxy with automatic HTTPS', wave: 'G1', category: 'linux-devops', guideType: 'deploy', vendors: ['caddy'], status: 'live', notation: 'network' },
+  { slug: 'github-actions-pull-only-deploy', title: 'GitHub Actions: build a container and deploy by pull-only', wave: 'G1', category: 'linux-devops', guideType: 'deploy', vendors: ['github'], status: 'live', notation: 'archimate' },
 ]
 
 export const guidePlan = (slug: string) => GUIDE_PLAN.find((g) => g.slug === slug)

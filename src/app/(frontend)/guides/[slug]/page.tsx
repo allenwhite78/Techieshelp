@@ -125,7 +125,7 @@ export default async function GuidePage({ params }: P) {
         {!!g.prerequisites?.length && <ul>{g.prerequisites.map((p, i) => <li key={i}><Inline text={fill(p.item, vars)} /></li>)}</ul>}
         <dl className="gd-facts">
           {g.licences && <><dt>Licences</dt><dd>{fill(g.licences, vars)}</dd></>}
-          {!!g.roles?.length && <><dt>Roles (least privilege)</dt><dd>{g.roles.map((r) => r.role).join(', ')}</dd></>}
+          {!!g.roles?.length && <><dt>Roles (least privilege)</dt><dd>{g.roles.map((r) => fill(r.role, vars)).join(', ')}</dd></>}
           {g.blastRadius && <><dt>What it changes</dt><dd>{fill(g.blastRadius, vars)}</dd></>}
         </dl>
         {g.productionWarning && <p className="callout warning"><strong>If this is production</strong><Inline text={fill(g.productionWarning, vars)} /></p>}

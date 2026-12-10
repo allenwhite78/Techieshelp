@@ -10,6 +10,8 @@ import { buildRunbook } from './export/runbook'
 import { scriptFiles } from './export/scripts'
 import { timeline } from '../walkthroughs/state'
 import { GUIDE_SEEDS } from '../seed/guides'
+import { guideMarkdown } from './markdown'
+import { guideLd } from './ld'
 import { validateGuide } from './validate'
 
 const scene = GUIDE_SCENES['guide-engine-fixture']!
@@ -61,6 +63,24 @@ describe('seed guides', () => {
       const s = GUIDE_SCENES[g.sceneSlug ?? '']
       expect(s, `${g.slug}: needs a "What you'll build" scene`).toBeTruthy()
       expect(unknownFocus(s!, g.steps), g.slug).toEqual([])
+    }
+  })
+})
+
+describe('seed guides render with every placeholder filled', () => {
+  it('the Markdown twin of every seed has no {{…}} left in it', () => {
+    for (const g of GUIDE_SEEDS) {
+      const md = guideMarkdown(toPublicGuide({ ...g, vendors: [] } as never), { url: `https://example.test/guides/${g.slug}` })
+      expect(md.match(/\{\{\s*[a-zA-Z][a-zA-Z0-9_]*\s*\}\}/g), g.slug).toBeNull()
+    }
+  })
+  it('the JSON-LD and the filled diagram of every seed have no {{…}} left in them', () => {
+    const left = /\{\{\s*[a-zA-Z][a-zA-Z0-9_]*\s*\}\}/g
+    for (const g of GUIDE_SEEDS) {
+      const pub = toPublicGuide({ ...g, vendors: [] } as never)
+      expect(JSON.stringify(guideLd(pub, { vendorNames: [] })).match(left), `${g.slug} JSON-LD`).toBeNull()
+      const scene = GUIDE_SCENES[g.sceneSlug ?? '']!
+      expect(JSON.stringify(sceneWithValues(scene, g.variables ?? [], {})).match(left), `${g.slug} diagram`).toBeNull()
     }
   })
 })
