@@ -9,9 +9,10 @@ import { getApps } from '@/lib/data'
 import { getTagsWithCounts, getTopicsWithCounts, ids } from '@/lib/taxonomy'
 import { collectionLd, pageMeta } from '@/lib/seo'
 import ListControls from '@/components/engage/ListControls'
-import { applyList, readListParams } from '@/lib/listing'
+import { PAGE_SIZE, applyList, listHref, readListParams, readShow } from '@/lib/listing'
+import LoadMore from '@/components/LoadMore'
 
-type SP = Promise<{ status?: string; category?: string; sort?: string; for?: string }>
+type SP = Promise<{ status?: string; category?: string; sort?: string; for?: string; show?: string }>
 const SORTS = ['recommended', 'newest'] as const
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
@@ -23,7 +24,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
     path: '/apps',
     kicker: 'Tools',
     // filtered views are useful to people but shouldn't compete with topic pages in search
-    noindex: Boolean(status || category || sp.sort || sp.for),
+    noindex: Boolean(status || category || sp.sort || sp.for || sp.show),
   })
 }
 
@@ -56,6 +57,8 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
     return qs ? `/apps?${qs}` : '/apps'
   }
   const grouped = !status && !activeCat && lp.isDefault
+  const show = readShow(sp.show)
+  const PER_CAT = 3
 
   return (
     <div className="wrap">
@@ -96,7 +99,8 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
             <section key={t.id} className="cat-section" data-accent={t.accent ?? 'cyan'}>
               <h2><span aria-hidden="true">{t.icon}</span><Link prefetch={false} href={`/topics/${t.slug}`}>{t.name}</Link></h2>
               {t.description && <p>{t.description}</p>}
-              <div className="grid">{inCat.map((a) => <AppCard key={a.id} app={a} />)}</div>
+              <div className="grid">{inCat.slice(0, PER_CAT).map((a) => <AppCard key={a.id} app={a} />)}</div>
+              {inCat.length > PER_CAT && <p className="cat-more"><Link prefetch={false} className="link-arrow" href={href('', t.slug!)}>All {t.apps} {t.name} tools →</Link></p>}
             </section>
           )
         })
@@ -107,7 +111,8 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
               Showing {filtered.length} tool{filtered.length === 1 ? '' : 's'} in <Link prefetch={false} className="accent" href={`/topics/${activeCat.slug}`}>{activeCat.name}</Link>. See the full topic page for related articles.
             </p>
           )}
-          <div className="grid">{filtered.map((a) => <AppCard key={a.id} app={a} />)}</div>
+          <div className="grid">{filtered.slice(0, show).map((a) => <AppCard key={a.id} app={a} />)}</div>
+          {filtered.length > show && <LoadMore href={listHref('/apps', { status: status || undefined, category: category || undefined, sort: sp.sort, for: sp.for }, { show: String(show + PAGE_SIZE) })} next={PAGE_SIZE} remaining={filtered.length - show} />}
           {!filtered.length && <p className="muted">No tools match those filters yet.</p>}
         </>
       )}

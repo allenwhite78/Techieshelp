@@ -37,3 +37,10 @@ export function listHref(base: string, current: Record<string, string | undefine
   const s = q.toString()
   return s ? `${base}?${s}` : base
 }
+
+/** Index pages show this many cards at first, then "Load more" adds the same again (`?show=48`). */
+export const PAGE_SIZE = 24
+export function readShow(v?: string): number {
+  const n = Number(v)
+  return Number.isFinite(n) && n > PAGE_SIZE ? Math.min(2000, Math.ceil(n / PAGE_SIZE) * PAGE_SIZE) : PAGE_SIZE
+}

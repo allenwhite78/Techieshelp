@@ -256,7 +256,7 @@ export function buildMenus(cfg: NavConfig, data: NavData): Menu[] {
       links: [{ label: `Latest: ${data.latestPatch.label}`, href: `/patch-tuesday/${data.latestPatch.slug}` }],
       more: { label: 'All months', href: '/patch-tuesday' },
     })
-  if (read.length) menus.push({ key: 'read', label: cfg.labels.read, href: data.counts.articles > 0 ? '/articles' : '/patch-tuesday', columns: read })
+  if (read.length) menus.push({ key: 'read', label: cfg.labels.read || DEFAULT_NAV.labels.read, href: data.counts.articles > 0 ? '/articles' : '/patch-tuesday', columns: read })
 
   const guides: MenuSection[] = []
   if (data.counts.guides > 0) guides.push({ heading: 'Setup guides', href: '/guides', links: show(cfg.guideVendors), more: { label: 'All guides', href: '/guides' } })
