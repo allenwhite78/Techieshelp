@@ -3,6 +3,9 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useUrlState } from '@/apps/kit'
 import { track } from '@/lib/track'
 import { applyOps, baseTree, frameOps, frameSvg, ID, THEMES, toSvg, type Theme } from './render'
+import ExploreBar, { exploreKey } from '@/viewer/ExploreBar'
+import { decodeExplore, encodeExplore, litFor, type ExploreState, type Lit } from '@/viewer/graph'
+import { exploreOps, sceneGraph } from '@/viewer/walkthrough'
 import { finalFrame, focusView, frameAt, stateAfter, stepDuration, type Persist } from './state'
 import type { CloudId, Scene } from './types'
 import { kindHelp, type KindHelp } from '../reference/kinds'
@@ -20,7 +23,7 @@ const themeNow = (): Theme => (typeof document !== 'undefined' && document.docum
 export default function WalkthroughPlayer({ scene, query, embed }: Props) {
   const uid = `wt${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
   const total = scene.steps.length
-  const [url, setUrl] = useUrlState({ step: 1 }, query as Record<string, string>)
+  const [url, setUrl] = useUrlState({ step: 1, x: '' }, query as Record<string, string>)
   const step = Math.min(total, Math.max(1, Math.round(url.step) || 1)) - 1
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
@@ -37,6 +40,22 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
   const stepRef = useRef(step)
   useEffect(() => { stepRef.current = step }, [step])
   const setStep = useCallback((n: number) => setUrl({ step: n + 1 }), [setUrl])
+  // Explore mode (Diagram Studio §3): focus, reach, route and impact over what's visible at this step.
+  const graph = useMemo(() => sceneGraph(scene, stateAfter(scene, step).visible), [scene, step])
+  const explore = useMemo(() => decodeExplore(url.x || undefined, (id) => graph.nodes.has(id)), [url.x, graph])
+  const setExplore = useCallback((x: ExploreState) => setUrl({ x: encodeExplore(x) }), [setUrl])
+  const litRef = useRef<Lit | null>(null)
+  const startRef = useRef<string | undefined>(undefined)
+  const [showHelp, setShowHelp] = useState(false)
+  const searchRef = useRef<HTMLInputElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [presenting, setPresenting] = useState(false)
+  const [laser, setLaser] = useState(false)
+  const laserRef = useRef<HTMLDivElement>(null)
+  const mini = useRef<HTMLDivElement>(null)
+  const viewRef = useRef<{ x: number; y: number; w: number; h: number } | null>(null)
+  const manualView = useRef<{ x: number; y: number; w: number; h: number } | null>(null)
+  const [zoomed, setZoomed] = useState(false)
   // Comparison mode: which pane is in focus (null = all), and the Differences toggle.
   const cmp = scene.comparison
   const [pane, setPane] = useState<CloudId | null>(null)
@@ -81,7 +100,18 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
       // On narrow screens, follow the action so labels stay readable.
       f.view = focusView(scene, n, ms, scene.canvas.w * 0.55, reduced)
     }
-    applyOps(root, frameOps(scene, f, theme.current, uid))
+    if (manualView.current) f.view = manualView.current
+    const ops = frameOps(scene, f, theme.current, uid)
+    exploreOps(ops, scene, f, litRef.current, theme.current, uid, startRef.current)
+    applyOps(root, ops)
+    // Mini-map: the part of the canvas in view, drawn as a box over the whole diagram.
+    viewRef.current = f.view
+    const z = f.view.w < scene.canvas.w * 0.92 || f.view.h < scene.canvas.h * 0.92
+    if (mini.current) {
+      const box = mini.current.querySelector<HTMLElement>('.wt-mini-view')
+      if (box) Object.assign(box.style, { left: `${(f.view.x / scene.canvas.w) * 100}%`, top: `${(f.view.y / scene.canvas.h) * 100}%`, width: `${(f.view.w / scene.canvas.w) * 100}%`, height: `${(f.view.h / scene.canvas.h) * 100}%` })
+    }
+    setZoomed((was) => (was === z ? was : z))
     if (cmp) {
       // Differences: a dashed amber ring around elements with no equivalent in the other clouds (never a recolour).
       for (const id of cmp.differences) {
@@ -125,10 +155,45 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
   // Jumping to a step while paused shows it finished; while playing, starts it from the beginning.
   useEffect(() => {
     if (!live) return
+    manualView.current = null
     t.current = playing ? 0 : stepDuration(scene.steps[step])
     setProgress(playing ? 0 : 1)
     paint(step, t.current)
   }, [step, live, reduced]) // eslint-disable-line react-hooks/exhaustive-deps -- only on step changes
+
+  // Exploring pauses the story and repaints with everything outside the lit set dimmed.
+  useEffect(() => {
+    const r = litFor(graph, explore)
+    litRef.current = r.lit
+    startRef.current = explore.mode === 'route' ? explore.from : explore.mode === 'off' ? undefined : explore.id
+    if (r.lit) setPlaying(false)
+    if (live) paint(stepRef.current, t.current)
+  }, [explore, graph, live]) // eslint-disable-line react-hooks/exhaustive-deps -- paint reads refs
+
+  useEffect(() => {
+    const onFs = () => setPresenting(document.fullscreenElement === rootRef.current)
+    document.addEventListener('fullscreenchange', onFs)
+    return () => document.removeEventListener('fullscreenchange', onFs)
+  }, [])
+  const present = () => {
+    const el = rootRef.current
+    if (!el) return
+    if (document.fullscreenElement) void document.exitFullscreen()
+    else if (el.requestFullscreen) { void el.requestFullscreen().catch(() => setPresenting((p) => !p)); track('app_use', { app: `walkthrough:${scene.slug}`, action: 'present' }) }
+    else setPresenting((p) => !p)
+  }
+
+  /** Click or Enter on a shape: focus it, or finish a route. */
+  const pick = (el: Element | null) => {
+    const node = el?.closest(`[id^="${uid}n-"]`)
+    if (!node) return false
+    const id = node.id.slice(`${uid}n-`.length)
+    if (!graph.nodes.has(id)) return false
+    if (explore.mode === 'route' && !explore.to && id !== explore.from) setExplore({ ...explore, to: id, index: 0 })
+    else if (explore.mode === 'focus' && explore.id === id) setExplore({ mode: 'off' })
+    else setExplore({ mode: 'focus', id })
+    return true
+  }
 
   useEffect(() => {
     if (!playing || !live) return
@@ -157,6 +222,7 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
 
   const play = () => {
     if (playing) { setPlaying(false); return }
+    if (explore.mode !== 'off') setExplore({ mode: 'off' })
     if (step === total - 1 && t.current >= stepDuration(scene.steps[step])) { setStep(0); t.current = 0 }
     else if (t.current >= stepDuration(scene.steps[step])) t.current = 0
     setPlaying(true)
@@ -167,6 +233,13 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
 
   const onKey = (e: React.KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('select, input, a')) return
+    if (e.key === 'Enter' && pick(e.target as Element)) { e.preventDefault(); return }
+    const x = embed ? null : exploreKey(e.key, explore)
+    if (x === 'help') { e.preventDefault(); e.stopPropagation(); setShowHelp((v) => !v); return }
+    if (x === 'search') { e.preventDefault(); e.stopPropagation(); searchRef.current?.focus(); return }
+    if (x) { e.preventDefault(); e.stopPropagation(); setExplore(x); return }
+    if (e.key === 'Escape' && showHelp) { setShowHelp(false); return }
+    if (!embed && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); present(); return }
     if (e.key === ' ' || e.key === 'k') { e.preventDefault(); play() }
     else if (e.key === 'ArrowRight') { e.preventDefault(); go(step + 1) }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1) }
@@ -218,9 +291,17 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
     return { dark: frameSvg(scene, f, THEMES.dark, `${uid}sd-`), light: frameSvg(scene, f, THEMES.light, `${uid}sl-`) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- first paint only
 
+  // The mini-map shows the whole canvas at this step (only while zoomed in).
+  const miniSvg = useMemo(() => {
+    if (!zoomed) return null
+    const f = finalFrame(scene, step, true)
+    f.view = { x: 0, y: 0, w: scene.canvas.w, h: scene.canvas.h }
+    return { dark: frameSvg(scene, f, THEMES.dark, `${uid}md-`), light: frameSvg(scene, f, THEMES.light, `${uid}ml-`) }
+  }, [zoomed, step, scene, uid])
+
   const s = scene.steps[step]
   return (
-    <div className={`wt-player${embed ? ' wt-embed' : ''}`} onKeyDown={onKey} role="region" aria-label={`${scene.title}: animated walkthrough`} tabIndex={-1}>
+    <div ref={rootRef} className={`wt-player${embed ? ' wt-embed' : ''}${presenting ? ' wt-present' : ''}${explore.mode !== 'off' ? ' vx-on' : ''}`} onKeyDown={onKey} role="region" aria-label={`${scene.title}: animated walkthrough`} tabIndex={-1}>
       {scene.decision && (
         <div className="wt-scenarios" role="group" aria-label="Scenarios">
           {scene.decision.scenarios.map((sc) => {
@@ -243,7 +324,40 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
           onPointerOut={hideTip}
           onFocus={(e) => showTip(e.target as Element)}
           onBlur={hideTip}
+          onClick={(e) => { if (!embed) pick(e.target as Element) }}
+          onPointerMove={(e) => {
+            if (!laser || !laserRef.current) return
+            const r = e.currentTarget.getBoundingClientRect()
+            laserRef.current.style.transform = `translate(${e.clientX - r.left}px, ${e.clientY - r.top}px)`
+          }}
         />
+        {laser && presenting && <div ref={laserRef} className="wt-laser" aria-hidden="true" />}
+        {!embed && live && zoomed && (
+          <div
+            ref={mini}
+            className="wt-mini"
+            style={{ aspectRatio: `${scene.canvas.w} / ${scene.canvas.h}` }}
+            role="button"
+            tabIndex={0}
+            aria-label="Mini-map: click to move the view"
+            title="Click to move the view"
+            onClick={(e) => {
+              const r = e.currentTarget.getBoundingClientRect()
+              const v = viewRef.current ?? { x: 0, y: 0, w: scene.canvas.w, h: scene.canvas.h }
+              const cx = ((e.clientX - r.left) / r.width) * scene.canvas.w
+              const cy = ((e.clientY - r.top) / r.height) * scene.canvas.h
+              follow.current = false
+              setFollowing(false)
+              manualView.current = { x: Math.max(0, Math.min(scene.canvas.w - v.w, cx - v.w / 2)), y: Math.max(0, Math.min(scene.canvas.h - v.h, cy - v.h / 2)), w: v.w, h: v.h }
+              paint(stepRef.current, t.current)
+            }}
+            onKeyDown={(e) => { if (e.key === 'Escape') { manualView.current = null; paint(stepRef.current, t.current) } }}
+          >
+            {miniSvg && <div className="wt-mini-svg wt-ssr-dark" dangerouslySetInnerHTML={{ __html: miniSvg.dark }} />}
+            {miniSvg && <div className="wt-mini-svg wt-ssr-light" dangerouslySetInnerHTML={{ __html: miniSvg.light }} />}
+            <span className="wt-mini-view" />
+          </div>
+        )}
         {tip && (
           <div
             className={`wt-tip${tip.below ? ' below' : ''}`}
@@ -279,6 +393,9 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
           </ul>
         )}
       </div>
+      {!embed && (
+        <ExploreBar g={graph} state={explore} set={setExplore} app={`walkthrough:${scene.slug}`} searchRef={searchRef} showHelp={showHelp} setShowHelp={setShowHelp} />
+      )}
       {cmp && (
         <div className="wt-panes" role="group" aria-label="Clouds">
           <button type="button" className={`chip-btn wt-all${pane === null ? ' on' : ''}`} aria-pressed={pane === null} onClick={() => { paneRef.current = null; setPane(null); paint(step, t.current) }}>All</button>
@@ -323,6 +440,14 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
           {narrow && !scene.decision && !scene.comparison && (
             <label className="wt-reduced" title="Zoom in on each step">
               <input type="checkbox" checked={following} onChange={(e) => { follow.current = e.target.checked; setFollowing(e.target.checked); paint(step, t.current) }} /> Zoom to step
+            </label>
+          )}
+          {!embed && (
+            <button type="button" className="btn ghost sm" onClick={present} aria-pressed={presenting} title="Present full screen (P)">{presenting ? 'Exit presentation' : 'Present'}</button>
+          )}
+          {presenting && (
+            <label className="wt-reduced" title="Show a pointer dot for your audience">
+              <input type="checkbox" checked={laser} onChange={(e) => setLaser(e.target.checked)} /> Laser pointer
             </label>
           )}
           {!embed && (

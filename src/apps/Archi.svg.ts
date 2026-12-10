@@ -260,7 +260,7 @@ export function renderSvg(m: Landscape, L: Layout, routes: RouteOut[] | null, p:
       if (o.showLabels && rel.label && r.label) {
         const lines = wrap(rel.label, 120, 10, 2)
         const w = Math.max(...lines.map((l) => textW(l, 10))) + 8, h = lines.length * 12.2 + 4
-        labels.push(`<rect x="${f1(r.label.x - w / 2)}" y="${f1(r.label.y - h / 2)}" width="${f1(w)}" height="${f1(h)}" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>${textBlock(lines, r.label.x, r.label.y, 10, { fill: hl ? '#0B6BCB' : '#3E4C59' })}`)
+        labels.push(`<g data-rel-label="${r.id}"><rect x="${f1(r.label.x - w / 2)}" y="${f1(r.label.y - h / 2)}" width="${f1(w)}" height="${f1(h)}" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>${textBlock(lines, r.label.x, r.label.y, 10, { fill: hl ? '#0B6BCB' : '#3E4C59' })}</g>`)
       }
     }
     parts.push(...labels)

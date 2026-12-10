@@ -1787,3 +1787,51 @@ button.uv-chip { font-family: var(--mono); }
 /* Load more on long index pages (src/components/LoadMore.tsx) */
 .load-more { display: flex; justify-content: center; margin: 28px 0 8px; }
 .cat-more { margin: 14px 0 0; }
+
+/* ---------- Shared viewer: Explore mode (src/viewer) ---------- */
+.vx-bar { display: grid; gap: 8px; margin: 10px 0 0; position: relative; }
+.wt-player .vx-bar { padding: 0 20px 10px; }
+.vx-impact .btn { justify-self: start; }
+.ad-canvas + .vx-bar { margin-top: 12px; }
+.vx-row { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
+.vx-search { position: relative; }
+.vx-search input { width: 190px; font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--surface); color: var(--text); }
+.vx-hits { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; min-width: 260px; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+.vx-hits li { padding: 0; }
+.vx-hits li.muted { padding: 8px 10px; }
+.vx-hits button { display: block; width: 100%; text-align: left; font: inherit; font-size: 14px; padding: 7px 10px; border: 0; border-radius: 7px; background: none; color: var(--text); cursor: pointer; }
+.vx-hits button:hover, .vx-hits button:focus-visible { background: color-mix(in oklab, var(--cyan) 14%, transparent); }
+.vx-hint { font-size: 13.5px; }
+.vx-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border: 1px solid color-mix(in oklab, var(--amber) 55%, transparent); border-radius: 999px; font-size: 14px; }
+.vx-x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 13px; padding: 2px 6px; border-radius: 6px; }
+.vx-x:hover, .vx-x:focus-visible { color: var(--text); }
+.vx-group { display: inline-flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.vx-group select { font: inherit; font-size: 13.5px; padding: 5px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--text); }
+.vx-help-btn { margin-left: auto; }
+.vx-detail p { margin: 0; font-size: 14.5px; }
+.vx-detail .chip-btn { margin: 2px 4px 2px 0; }
+.vx-impact { display: grid; gap: 8px; }
+.vx-affected { margin: 0; padding-left: 20px; columns: 2 220px; font-size: 14px; }
+.vx-note { font-size: 12.5px; }
+.vx-help { position: absolute; z-index: 30; right: 0; top: 44px; width: min(380px, 100%); padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4); }
+.vx-help-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.vx-help dl { margin: 0; display: grid; gap: 6px; }
+.vx-help dl > div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; font-size: 13.5px; }
+.vx-help dt { margin: 0; } .vx-help dd { margin: 0; color: var(--text-2); }
+.vx-help kbd { font: 12px var(--mono); padding: 1px 6px; border: 1px solid var(--line-2); border-radius: 5px; }
+.vx-help p { margin: 10px 0 0; font-size: 12.5px; }
+.vx-on .wt-svg [data-kind] { cursor: pointer; }
+.wt-svg [data-kind] { cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .wt-svg .vx-flow { stroke-dasharray: 10 8; animation: vx-flow 0.9s linear infinite; }
+}
+@keyframes vx-flow { to { stroke-dashoffset: -18; } }
+.wt-mini { position: absolute; z-index: 5; right: 10px; bottom: 10px; width: min(180px, 34%); border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; background: var(--surface); cursor: crosshair; opacity: 0.92; }
+.wt-mini-svg, .wt-mini-svg svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wt-mini-view { position: absolute; border: 2px solid var(--amber); border-radius: 3px; pointer-events: none; }
+.wt-laser { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 12px 4px rgba(255, 59, 59, 0.6); pointer-events: none; z-index: 6; }
+.wt-present { background: var(--bg); padding: 20px 28px; overflow: auto; display: flex; flex-direction: column; justify-content: center; }
+.wt-present .wt-stage { max-height: 72vh; margin: 0 auto; width: 100%; }
+.wt-present .wt-caption p { font-size: 22px; line-height: 1.5; }
+.wt-present .wt-step-title { font-size: 26px; }
+.wt-present.vx-on .vx-bar, .wt-present .vx-bar { display: none; }

@@ -23,6 +23,9 @@ function downloadBlob(name: string, data: BlobPart, type: string) {
 }
 const slugify = (s?: string) => (s || 'landscape').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').slice(0, 60) || 'landscape'
 
+import ExploreBar, { exploreKey } from '@/viewer/ExploreBar'
+import { buildGraph, litFor, type ExploreState } from '@/viewer/graph'
+
 export default function ArchitectureDiagram(_: ToolProps) {
   // Landscapes describe real systems: kept in this browser, shared only through the URL fragment.
   const [draft, setDraft, clearDraft] = useLocalDraft(TOOL, { text: '' })
@@ -34,7 +37,10 @@ export default function ArchitectureDiagram(_: ToolProps) {
   const [zoom, setZoom] = useState<'fit' | '100'>('fit')
   const [out, setOut] = useState<Out>('exchange')
   const [c4, setC4] = useState<C4Level>('container')
-  const [highlight, setHighlight] = useState<string | undefined>()
+  const [explore, setExplore] = useState<ExploreState>({ mode: 'off' })
+  const [showHelp, setShowHelp] = useState(false)
+  const canvasRef = useRef<HTMLDivElement>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
   const [routes, setRoutes] = useState<RouteOut[] | null>(null)
   const [progress, setProgress] = useState<[number, number] | null>(null)
   const [importMsg, setImportMsg] = useState<string | null>(null)
@@ -83,7 +89,38 @@ export default function ArchitectureDiagram(_: ToolProps) {
   }, [P])
   useEffect(() => () => workerRef.current?.terminate(), [])
 
+  // Explore (shared viewer, Diagram Studio §3): the landscape as a graph. Functions sit inside their system,
+  // which counts as composition for reach and impact.
+  const graph = useMemo(() => {
+    if (!L || !P) return buildGraph([], [])
+    const boxes = L.boxes.filter((b) => b.kind !== 'band' && b.kind !== 'group')
+    return buildGraph(
+      boxes.map((b) => ({ id: b.id, label: b.name, kind: `archimate:${b.el}` })),
+      [
+        ...P.rels.map((r) => ({ id: r.id, from: r.from, to: r.to, kind: `archimate:${r.key}`, label: r.label })),
+        ...boxes.filter((b) => b.parent && L.byId.get(b.parent)?.kind === 'component').map((b) => ({ id: `nest:${b.id}`, from: b.parent!, to: b.id, kind: 'archimate:composition' })),
+      ],
+    )
+  }, [L, P])
+  const ex = useMemo(() => (graph.nodes.size ? explore : ({ mode: 'off' } as ExploreState)), [graph, explore])
+  const lit = useMemo(() => litFor(graph, ex).lit, [graph, ex])
+  const highlight = ex.mode === 'off' ? undefined : ex.mode === 'route' ? ex.from : ex.id
   const svg = useMemo(() => (L && P ? renderSvg(model, L, routes, P, { style, palette, showLabels: labels, highlight }) : ''), [model, L, P, routes, style, palette, labels, highlight])
+  // Dim everything outside the explored set (the SVG is static, so plain styles are enough).
+  useEffect(() => {
+    const root = canvasRef.current
+    if (!root) return
+    root.querySelectorAll<SVGGElement>('[data-id]').forEach((el) => { el.style.opacity = lit && !lit.nodes.has(el.dataset.id ?? '') ? '0.15' : '' })
+    root.querySelectorAll<SVGGElement>('[data-rel]').forEach((el) => { el.style.opacity = lit && !lit.edges.has(el.dataset.rel ?? '') ? '0.08' : '' })
+    root.querySelectorAll<SVGGElement>('[data-rel-label]').forEach((el) => { el.style.opacity = lit && !lit.edges.has(el.dataset.relLabel ?? '') ? '0.1' : '' })
+  }, [svg, lit])
+  const pick = (el: Element | null) => {
+    const id = el?.closest('[data-id]')?.getAttribute('data-id')
+    if (!id || !graph.nodes.has(id)) return
+    if (ex.mode === 'route' && !ex.to && id !== ex.from) setExplore({ ...ex, to: id, index: 0 })
+    else if (ex.mode === 'focus' && ex.id === id) setExplore({ mode: 'off' })
+    else setExplore({ mode: 'focus', id })
+  }
   const failed = routes ? routes.filter((r) => r && !r.ok).length : 0
   const crossed = routes && L && P ? crossings(routes, L.obstacles, P.ends) : 0
   const st = useMemo(() => stats(model), [model])
@@ -182,7 +219,7 @@ export default function ArchitectureDiagram(_: ToolProps) {
   const errs = issues.filter((i) => i.level === 'error').length
   return (
     <div className="tool">
-      <ToolBar tool={TOOL} onSample={() => { setText(SAMPLE_TEXT); setHighlight(undefined); setImportMsg(null) }} onClear={() => { clearDraft(); setHighlight(undefined); setImportMsg(null); if (window.location.hash) window.history.replaceState(null, '', window.location.pathname) }}>
+      <ToolBar tool={TOOL} onSample={() => { setText(SAMPLE_TEXT); setExplore({ mode: 'off' }); setImportMsg(null) }} onClear={() => { clearDraft(); setExplore({ mode: 'off' }); setImportMsg(null); if (window.location.hash) window.history.replaceState(null, '', window.location.pathname) }}>
         <button type="button" className="btn ghost sm toolbar-end" disabled={!text.trim()} onClick={() => void share()}>🔗 Copy share link</button>
       </ToolBar>
       {shareMsg && <p className="muted ad-msg" role="status">{shareMsg}</p>}
@@ -244,11 +281,21 @@ export default function ArchitectureDiagram(_: ToolProps) {
           <Check label="Line labels" checked={labels} onChange={setLabels} />
         </div>
         <div className={`ad-canvas${zoom === 'fit' ? ' fit' : ''}${progress ? ' busy' : ''}`}
-          onClick={(e) => { const g = (e.target as Element).closest('[data-id]'); const id = g?.getAttribute('data-id') ?? undefined; setHighlight((h) => (h === id ? undefined : id)) }}
+          ref={canvasRef}
+          tabIndex={0}
+          aria-label="Diagram: click a box to explore it, or press ? for keys"
+          onClick={(e) => pick(e.target as Element)}
+          onKeyDown={(e) => {
+            const x = exploreKey(e.key, ex)
+            if (x === 'help') { e.preventDefault(); setShowHelp((v) => !v) }
+            else if (x === 'search') { e.preventDefault(); searchRef.current?.focus() }
+            else if (x) { e.preventDefault(); setExplore(x) }
+          }}
           dangerouslySetInnerHTML={{ __html: svg }} />
+        {graph.nodes.size > 0 && <ExploreBar g={graph} state={ex} set={setExplore} app={TOOL} searchRef={searchRef} showHelp={showHelp} setShowHelp={setShowHelp} />}
         <p className="muted ad-msg">
           {progress ? `Routing lines… ${progress[0]} of ${progress[1]}` : routes ? `${P.edges.length - failed} lines routed${failed ? `, ${failed} couldn’t be routed cleanly (shown in red)` : ''}${crossed ? `, ${crossed} cross a box` : ''}.` : ''}
-          {' '}Click a box to highlight its lines.{' '}
+          {' '}Click a box to explore its connections.{' '}
           {[...st.els.keys()].length} element types and {[...st.rels.keys()].length} relationship types in use.
         </p>
         <div className="ad-downloads">

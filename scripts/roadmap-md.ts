@@ -1,6 +1,6 @@
 /** Regenerates ROADMAP.md from src/seed/roadmap.ts:  npm run roadmap */
 import { writeFileSync } from 'fs'
-import { CATEGORIES, CHEATSHEETS, CONTENT_TYPES, GUIDE_PLAN, TEMPLATES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
+import { CATEGORIES, CHEATSHEETS, CONTENT_TYPES, DIAGRAM_STUDIO, GUIDE_PLAN, TEMPLATES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
 import { AREA_LABELS } from '../src/cheatsheets/types'
 import { CATEGORY_LABELS as TEMPLATE_CATEGORIES, FORMAT_LABELS } from '../src/templates/types'
 import { CATEGORY_LABELS } from '../src/walkthroughs/types'
@@ -52,6 +52,9 @@ GUIDE_PLAN.forEach((g, i) => lines.push(`| ${i + 1} | **${g.title}**${g.lockoutR
 lines.push('')
 lines.push('### Site-wide work', '', '| Item | Status | What it is |', '|---|---|---|')
 for (const w of SITE_WORK) lines.push(`| **${w.name}** | ${CSTATUS[w.status]} | ${w.summary} |`)
+lines.push('')
+lines.push('### Diagram Studio', '', '_The C4 & ArchiMate generator grows into a free, in-browser modelling app at /studio._', '', '| Step | Status | What |', '|---|---|---|')
+for (const w of DIAGRAM_STUDIO) lines.push(`| **${w.name}** | ${CSTATUS[w.status]} | ${w.summary} |`)
 lines.push('')
 lines.push('### Future ideas (backlog only)', '')
 for (const [n, d] of FUTURE_FEATURES) lines.push(`- 📋 **${n}**: ${d}`)
