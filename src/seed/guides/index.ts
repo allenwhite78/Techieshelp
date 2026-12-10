@@ -21,6 +21,7 @@ import { exchangeOnlineSpfDkimDmarc } from './exchange-online-spf-dkim-dmarc'
 import { awsNewAccountLockdown } from './aws-new-account-lockdown'
 import { azureHubAndSpokeNetwork } from './azure-hub-and-spoke-network'
 import { opnsenseBaseline } from './opnsense-baseline'
+import { fortigateAzureSiteToSiteVpn } from './fortigate-azure-site-to-site-vpn'
 
 /** Wave G1, batch 1 (GC2). Guides 1–3 are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline]
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn]
