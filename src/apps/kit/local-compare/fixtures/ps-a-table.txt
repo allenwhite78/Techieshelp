@@ -1,0 +1,5 @@
+
+Name                           Type   TTL   Section    IPAddress
+----                           ----   ---   -------    ---------
+www.contoso.com                A      60    Answer     10.20.0.15
+

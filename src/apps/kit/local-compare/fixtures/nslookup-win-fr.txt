@@ -1,0 +1,6 @@
+Serveur :   dc01.contoso.local
+Address:  10.0.0.5
+
+Réponse ne faisant pas autorité :
+Nom :    contoso.com
+Address:  192.0.2.10

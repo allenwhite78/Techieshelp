@@ -1,0 +1,14 @@
+
+Name                        : www.contoso.com
+Type                        : CNAME
+TTL                         : 3600
+Section                     : Answer
+NameHost                    : contoso.azurewebsites.net
+
+
+Name       : contoso.azurewebsites.net
+Type       : A
+TTL        : 30
+Section    : Answer
+IPAddress  : 198.51.100.20
+

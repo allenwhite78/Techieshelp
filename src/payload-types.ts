@@ -618,6 +618,11 @@ export interface App {
         | 'local-pii-detector'
         | 'local-log-explainer'
         | 'local-speech-to-text'
+        | 'dns-lookup'
+        | 'dns-propagation-checker'
+        | 'reverse-dns-checker'
+        | 'rdap-lookup'
+        | 'whats-my-ip'
         | 'placeholder'
       )
     | null;
@@ -689,11 +694,11 @@ export interface App {
   /**
    * Delivery wave on the public roadmap.
    */
-  wave?: ('1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9') | null;
+  wave?: ('1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10') | null;
   /**
    * Shown on the tool page so people know whether data leaves their browser.
    */
-  processing?: ('browser' | 'ai' | 'local-ai') | null;
+  processing?: ('browser' | 'ai' | 'local-ai' | 'lookup' | 'echo') | null;
   /**
    * Emoji or 1–2 characters shown as the app glyph.
    */

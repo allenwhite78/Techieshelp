@@ -3831,4 +3831,107 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Can I record a meeting?', answer: 'Tell people first and follow your organisation’s policy. Recordings of people are personal data under UK GDPR, even if they never leave your device.' },
     ],
   },
+  'dns-lookup': {
+    component: 'dns-lookup',
+    features: [
+      { title: 'Every record type', description: 'A, AAAA, CNAME, MX, NS, SOA, TXT, CAA, SRV, PTR, DS, DNSKEY, HTTPS and SVCB, or the eight common types in one go. Type an IP address and it looks up the reverse DNS name instead.' },
+      { title: 'Explained, not just listed', description: 'Each record gets a plain-English line: who handles the domain’s email, what an SPF or DMARC record is for, which certificate authorities may issue certificates, and what a DNSSEC key is.' },
+      { title: 'What you see vs what the internet sees', description: 'Run one command on your own computer and paste the output. The tool compares it with the public answer and tells you whether it looks like a cached old answer, split DNS or an internal-only name.' },
+      { title: 'From your browser, not our server', description: 'Lookups go straight from your browser to Cloudflare or Google public DNS over DNS-over-HTTPS. If your network blocks that, the tool says so and still explains your pasted output.' },
+    ],
+    howTo: [
+      { step: 'Enter a name and pick a record type', detail: 'Such as contoso.com and MX, or choose Common records to see the usual eight at once.' },
+      { step: 'Choose a resolver and press Look up', detail: 'Nothing is sent until you press the button.' },
+      { step: 'Read the Explained view', detail: 'Switch to Raw for dig-style output to copy into a ticket.' },
+      { step: 'Compare with your own DNS', detail: 'If the office sees something different, run the command shown and paste its output.' },
+    ],
+    faqs: [
+      { question: 'Why does my office see a different answer from this tool?', answer: 'Usually because your office DNS server still has an older answer cached, or because it has its own internal copy of the zone (split DNS). Paste the output of the command shown under “What you see” and the tool will tell you which it looks like.' },
+      { question: 'What does NXDOMAIN mean?', answer: 'It means the name doesn’t exist in DNS at all. Check the spelling, and that the record was created in the right zone. A name that exists but has no record of the type you asked for returns NOERROR with no answers instead.' },
+      { question: 'What does the DNSSEC tick mean?', answer: 'It means the resolver checked the DNSSEC signatures on the answer and they were valid (the AD flag). No tick means the zone isn’t signed or the resolver didn’t validate it; a broken signature usually shows as SERVFAIL instead.' },
+      { question: 'Is the name I look up sent to Techies Help?', answer: 'No. Your browser sends it straight to the resolver you chose, Cloudflare or Google, over HTTPS. Output you paste under “What you see” never leaves the page.' },
+    ],
+  },
+  'dns-propagation-checker': {
+    component: 'dns-propagation-checker',
+    features: [
+      { title: 'Several resolvers side by side', description: 'Cloudflare and Google public DNS, plus Google simulating clients in the UK, Frankfurt, Virginia, Oregon, Singapore, Tokyo and Sydney, with differences highlighted.' },
+      { title: 'Cache time left', description: 'Each answer shows how long the resolver will keep it, counting down, so you know when a stale answer should change.' },
+      { title: 'Honest about what it is', description: 'Regions are simulated with EDNS Client Subnet, not physical probes in those places, and the tool shows when an answer doesn’t vary by region at all.' },
+      { title: 'Add your own view', description: 'Paste the output of one command from your computer and your office DNS appears as an extra row in the grid.' },
+    ],
+    howTo: [
+      { step: 'Enter the name you changed', detail: 'And the record type, such as A for a website or MX for mail.' },
+      { step: 'Press Check propagation', detail: 'Nothing is sent until you do.' },
+      { step: 'Read the verdict', detail: 'Rows that differ from most are marked, with how long their cached copy has left.' },
+      { step: 'Check again later', detail: 'Press Check again once the countdown runs out.' },
+    ],
+    faqs: [
+      { question: 'How long does DNS propagation take?', answer: 'As long as the old record’s TTL. Resolvers keep an answer until its time to live runs out, so a record with a one-hour TTL can take up to an hour to change everywhere. Lower the TTL a day before a planned change to make it quicker.' },
+      { question: 'Are these real servers around the world?', answer: 'No. They’re public resolvers, plus Google Public DNS asked to answer as if the client were in each region (EDNS Client Subnet). That’s what geo-aware DNS services use to pick an answer, but it isn’t the same as testing from those places.' },
+      { question: 'Why do the regions give different answers?', answer: 'The domain probably uses geo-aware DNS, such as a CDN or traffic manager that sends people to the nearest server. Different answers by region are then expected, not a propagation problem.' },
+    ],
+  },
+  'reverse-dns-checker': {
+    component: 'reverse-dns-checker',
+    features: [
+      { title: 'PTR and forward check together', description: 'Looks up each address’s reverse DNS name, then checks that name resolves back to the same address: forward-confirmed reverse DNS (FCrDNS).' },
+      { title: 'Up to 20 addresses', description: 'IPv4 and IPv6, one per line, such as every outbound address of your mail servers.' },
+      { title: 'Spots what mail receivers dislike', description: 'Missing PTR records, more than one PTR, and generic ISP names containing the address or words like dynamic or pool.' },
+      { title: 'Private addresses handled', description: 'Internal addresses are skipped with a note, and you can compare against your internal DNS by pasting the output of one command.' },
+    ],
+    howTo: [
+      { step: 'Paste the IP addresses', detail: 'One per line, such as your mail server’s public address.' },
+      { step: 'Choose a resolver and press Check reverse DNS', detail: 'Nothing is sent until you do.' },
+      { step: 'Fix anything flagged', detail: 'The PTR record is set by whoever owns the address, usually your ISP or cloud provider.' },
+      { step: 'Copy the results', detail: 'Copy or download them as a table for your change request.' },
+    ],
+    faqs: [
+      { question: 'What is FCrDNS?', answer: 'Forward-confirmed reverse DNS: the address’s PTR name must resolve back to the same address. Many mail receivers check it, because it shows the owner of the address and the owner of the name agree.' },
+      { question: 'How do I change my reverse DNS?', answer: 'Ask whoever controls the address. For a home or office line that’s your ISP; in Azure set it on the public IP’s DNS settings, and in AWS request it for an Elastic IP. You can’t set it in your own domain’s DNS zone.' },
+      { question: 'Do I need reverse DNS for Microsoft 365?', answer: 'Not for mail sent by Exchange Online, because Microsoft’s servers already have it. You need it for any server that sends mail directly from your own address, such as an on-premises Exchange server or a relay.' },
+    ],
+  },
+  'rdap-lookup': {
+    component: 'rdap-lookup',
+    features: [
+      { title: 'Domains, IPs and AS numbers', description: 'Type contoso.com, an IPv4 or IPv6 address, or AS64500, and the tool finds the right registry from IANA’s official list.' },
+      { title: 'Expiry countdown', description: 'Registration and expiry dates, with a warning when a domain expires within 90 days.' },
+      { title: 'Status codes in plain English', description: 'clientTransferProhibited, clientHold, redemptionPeriod and the rest, explained, so you know whether a lock is normal or a problem.' },
+      { title: 'Straight from the registry', description: 'Your browser asks the registry’s RDAP server directly. Where a registry doesn’t allow that, you get a link to open the record instead.' },
+    ],
+    howTo: [
+      { step: 'Enter a domain, IP address or AS number', detail: 'Such as contoso.com, 192.0.2.1 or AS64500.' },
+      { step: 'Press Look up', detail: 'Nothing is sent until you do.' },
+      { step: 'Check the dates and status', detail: 'Expiry, locks and the registrar, or the network owner for an IP.' },
+      { step: 'Copy the raw record', detail: 'The full RDAP response is there to copy or download.' },
+    ],
+    faqs: [
+      { question: 'What is RDAP?', answer: 'The Registration Data Access Protocol, the structured replacement for WHOIS. It returns registration data as JSON over HTTPS, with standard fields, and since 2025 it’s the official lookup service for generic top-level domains.' },
+      { question: 'Why are the owner’s contact details missing?', answer: 'Most registries hide personal contact details for privacy, as GDPR requires. You’ll usually still see the registrar and an abuse contact, which is the right place to report a problem with a domain.' },
+      { question: 'What does clientTransferProhibited mean?', answer: 'The registrar has locked the domain against transfer to another registrar. It’s normal and recommended; unlock it at your registrar only when you mean to move the domain.' },
+      { question: 'Why can’t it look up my country-code domain?', answer: 'Some country-code registries don’t run RDAP yet, or don’t allow lookups from a web page. The tool says which, and links to where you can look it up instead.' },
+    ],
+  },
+  'whats-my-ip': {
+    component: 'whats-my-ip',
+    features: [
+      { title: 'Your public address', description: 'The IPv4 or IPv6 address your connection uses to reach the internet: your office’s or home’s outside address.' },
+      { title: 'IPv4 and IPv6 tested separately', description: 'Separate IPv4-only and IPv6-only checks show whether each works and which one your browser prefers.' },
+      { title: 'Secure DNS check', description: 'Tests whether your network lets the browser use DNS-over-HTTPS, which many corporate web filters block.' },
+      { title: 'Nothing logged', description: 'Our server only reads the address of your connection to show it back to you. It isn’t stored, logged or sent to analytics.' },
+    ],
+    howTo: [
+      { step: 'Open the page', detail: 'Your address and the IPv4 and IPv6 tests run straight away.' },
+      { step: 'Read the IPv6 result', detail: 'Ready, partly ready or not working, with what it means.' },
+      { step: 'Test secure DNS', detail: 'Press the button to see whether our DNS tools can work from this network.' },
+      { step: 'Copy the report', detail: 'Paste it into a ticket for your network team or ISP.' },
+    ],
+    faqs: [
+      { question: 'Why does it show a different IP from my computer?', answer: 'Your computer has a private address on your local network, such as 192.168.1.20. Your router or firewall shares one public address between everyone behind it (NAT), and that’s the address websites see.' },
+      { question: 'What is a 100.64 address?', answer: 'An address in 100.64.0.0/10 means carrier-grade NAT: your ISP shares one public address between many customers. Inbound connections and port forwarding won’t work without asking the ISP for a public address.' },
+      { question: 'How do I get IPv6?', answer: 'Most UK broadband providers and mobile networks offer IPv6; often it just needs turning on in the router. On a corporate network, ask the network team: IPv6 may be disabled on purpose.' },
+      { question: 'Do you log my IP address?', answer: 'No. The page asks our server to echo back the address it sees, and that request isn’t logged or stored. Behind a VPN or proxy you’ll see its address instead of yours.' },
+    ],
+  },
 }

@@ -1707,3 +1707,67 @@ button.uv-chip { font-family: var(--mono); }
   .site-header .search-btn, .toolkit-link, .site-header .theme-toggle { width: 36px; height: 36px; }
   .menu-btn { padding: 8px; }
 }
+
+/* ---------- Network & DNS lookup tools (src/apps/kit/doh-ui.tsx, local-compare) ---------- */
+.lk { display: grid; gap: 16px; }
+.lk-form { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .lk-form { grid-template-columns: minmax(0, 1fr); } }
+.lk-consent { display: grid; gap: 8px; }
+.lk-note { font-size: 13px; line-height: 1.5; margin: 0; }
+.lk-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lk-kbd { font-size: 13px; }
+.lk-results { display: grid; gap: 14px; min-height: 24px; }
+.lk-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lk-head h3 { margin: 0; font-size: 18px; }
+.lk-head .seg, .lk-head > .btn { margin-left: auto; }
+.lk-answer { display: grid; gap: 8px; }
+.lk-answer-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+.lk-type { font-weight: 700; color: var(--accent, var(--cyan)); min-width: 3.5em; }
+.lk-rcode { font: 12px var(--mono); padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line-2); }
+.lk-rcode.ok { color: var(--lime); border-color: color-mix(in oklab, var(--lime) 45%, transparent); }
+.lk-rcode.bad { color: var(--rose); border-color: color-mix(in oklab, var(--rose) 45%, transparent); }
+.lk-table td { vertical-align: top; }
+.lk-table td.lk-data, .lk-table td:last-child { white-space: normal; }
+.lk-data { overflow-wrap: anywhere; min-width: 16ch; max-width: 46ch; }
+.lk-table td:last-child { min-width: 22ch; }
+.lk-chain td { color: var(--text-2); }
+.lk-mlabel { display: none; font-family: var(--sans, inherit); color: var(--muted); }
+.lk-sub { display: block; font-size: 12px; line-height: 1.4; margin-top: 2px; }
+.lk-small { font-size: 15px; overflow-wrap: anywhere; }
+.lk-verdict { margin: 0; }
+.lk-you td { background: color-mix(in oklab, var(--cyan) 6%, transparent); }
+.lk-blocked { --c: var(--amber); }
+.lk-blocked ul { margin: 6px 0; }
+.lk-exp { margin: 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line-2); }
+.lk-exp.e-bad { border-color: color-mix(in oklab, var(--rose) 55%, transparent); }
+.lk-exp.e-warn { border-color: color-mix(in oklab, var(--amber) 55%, transparent); }
+.lk-myip { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); }
+.lk-bigip { font-size: clamp(22px, 5vw, 34px); font-weight: 600; overflow-wrap: anywhere; }
+.lk-score { --c: var(--blue); }
+.lk-score.sc-ready { --c: var(--lime); }
+.lk-score.sc-partial, .lk-score.sc-unknown { --c: var(--amber); }
+.lk-score.sc-not-ready { --c: var(--rose); }
+.lc .seg { margin-bottom: 10px; flex-wrap: wrap; }
+.lc-cmd pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lc-server { max-width: 360px; }
+.lc-result { display: grid; gap: 12px; }
+.lc-diag p { margin: 6px 0 0; }
+.lc-diag { --c: var(--blue); }
+.lc-diag.d-same { --c: var(--lime); }
+.lc-diag.d-cache, .lc-diag.d-split, .lc-diag.d-only-public { --c: var(--amber); }
+.lc-flush { margin: 8px 0 0; padding-left: 18px; }
+.lc-vals small { display: block; }
+.lc-st { white-space: nowrap; font-size: 14px; }
+.lc-st.s-same { color: var(--lime); }
+.lc-st.s-different { color: var(--amber); }
+.lc-st.s-ttl, .lc-st.s-only-internal, .lc-st.s-only-public { color: var(--cyan); }
+@media (max-width: 640px) {
+  /* lookup tables become one card per row on phones */
+  table.result.lk-table thead { display: none; }
+  table.result.lk-table, table.result.lk-table tbody, table.result.lk-table tr, table.result.lk-table td, table.result.lk-table th { display: block; width: auto; box-sizing: border-box; }
+  table.result.lk-table tr { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.result.lk-table td, table.result.lk-table th { padding: 2px 0; border: 0; white-space: normal; min-width: 0; max-width: none; text-align: left; overflow-wrap: anywhere; }
+  table.result.lk-table td:first-child, table.result.lk-table th:first-child { font-weight: 600; }
+  .lk-mlabel { display: inline; }
+  .lk .table-wrap { overflow-x: visible; }
+}

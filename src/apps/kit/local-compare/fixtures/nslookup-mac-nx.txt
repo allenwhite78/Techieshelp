@@ -1,0 +1,5 @@
+Server:		10.0.0.5
+Address:	10.0.0.5#53
+
+** server can't find nope.contoso.com: NXDOMAIN
+

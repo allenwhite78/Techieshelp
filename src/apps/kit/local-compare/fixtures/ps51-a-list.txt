@@ -1,0 +1,14 @@
+
+Name       : contoso.com
+Type       : A
+TTL        : 300
+Section    : Answer
+IPAddress  : 192.0.2.10
+
+
+Name       : contoso.com
+Type       : A
+TTL        : 300
+Section    : Answer
+IPAddress  : 192.0.2.11
+

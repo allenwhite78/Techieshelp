@@ -1,0 +1,8 @@
+
+Name         : contoso.com
+Type         : MX
+TTL          : 3600
+Section      : Answer
+NameExchange : contoso-com.mail.protection.outlook.com
+Preference   : 0
+

@@ -200,5 +200,10 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'local-pii-detector': dynamic(() => import('./PiiDetector')),
   'local-log-explainer': dynamic(() => import('./LogExplainer')),
   'local-speech-to-text': dynamic(() => import('./SpeechToText')),
+  'dns-lookup': dynamic(() => import('./DnsLookup')),
+  'dns-propagation-checker': dynamic(() => import('./DnsPropagation')),
+  'reverse-dns-checker': dynamic(() => import('./ReverseDns')),
+  'rdap-lookup': dynamic(() => import('./Rdap')),
+  'whats-my-ip': dynamic(() => import('./WhatsMyIp')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

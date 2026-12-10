@@ -133,6 +133,7 @@ export const Apps: CollectionConfig = {
         { label: 'Wave 7 · New frontiers: quick wins', value: '7' },
         { label: 'Wave 8 · New frontiers: depth', value: '8' },
         { label: 'Wave 9 · Flagships', value: '9' },
+        { label: 'Wave 10 · Network & DNS lookups', value: '10' },
       ],
     },
     {
@@ -144,6 +145,8 @@ export const Apps: CollectionConfig = {
         { label: 'Runs in the browser (nothing uploaded)', value: 'browser' },
         { label: 'Uses a server / AI service', value: 'ai' },
         { label: 'Runs an AI model on the device (downloads once)', value: 'local-ai' },
+        { label: 'Looks up public DNS / registry data from the browser', value: 'lookup' },
+        { label: 'Asks our server for the visitor’s own IP (nothing logged)', value: 'echo' },
       ],
     },
     { name: 'icon', type: 'text', defaultValue: '⌘', admin: { position: 'sidebar', description: 'Emoji or 1–2 characters shown as the app glyph.' } },

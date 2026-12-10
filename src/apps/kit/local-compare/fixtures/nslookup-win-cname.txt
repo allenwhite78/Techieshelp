@@ -1,0 +1,8 @@
+Server:  dc01.contoso.local
+Address:  10.0.0.5
+
+Non-authoritative answer:
+Name:    contoso.azurewebsites.net
+Address:  198.51.100.20
+Aliases:  www.contoso.com
+

@@ -191,5 +191,10 @@ export const appComponentOptions = [
   { label: 'Local PII Detector', value: 'local-pii-detector' },
   { label: 'Local Log & Error Explainer', value: 'local-log-explainer' },
   { label: 'Local Speech-to-Text', value: 'local-speech-to-text' },
+  { label: 'DNS Lookup', value: 'dns-lookup' },
+  { label: 'DNS Propagation Checker', value: 'dns-propagation-checker' },
+  { label: 'Reverse DNS & FCrDNS Check', value: 'reverse-dns-checker' },
+  { label: 'RDAP Domain & IP Lookup', value: 'rdap-lookup' },
+  { label: 'What’s My IP & IPv6 Test', value: 'whats-my-ip' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

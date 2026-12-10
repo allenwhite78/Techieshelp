@@ -1,0 +1,6 @@
+Resolve-DnsName : nope.contoso.com : DNS name does not exist
+At line:1 char:1
++ Resolve-DnsName nope.contoso.com -Type A | Format-List
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (nope.contoso.com:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : DNS_ERROR_RCODE_NAME_ERROR,Microsoft.DnsClient.Commands.ResolveDnsName
