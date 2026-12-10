@@ -7,6 +7,8 @@ import { FRAMEWORKS } from '@/reference/pages'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 import { guideSitemap } from '@/guides/sitemap'
+import { getForAudience } from '@/lib/shelves'
+import { MIN_INDEXABLE, ROLES } from '@/lib/roles'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,6 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [apps, articles, cats, tags, walkthroughs, patches, sheets] = await Promise.all([getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getTagsWithCounts(), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
   const templates = await getPublicTemplates()
   const guides = await guideSitemap()
+  // Role hubs that are indexable (enough items), as the page itself decides.
+  const roleHubs = (await Promise.all(ROLES.map(async (r) => ((await getForAudience(r.audience)).sections.reduce((n, x) => n + x.total, 0) >= MIN_INDEXABLE ? r.slug : null)))).filter((x): x is string => Boolean(x))
   const now = new Date()
   return [
     { url: absoluteUrl('/'), lastModified: now, changeFrequency: 'daily', priority: 1 },
@@ -40,6 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...guides,
     ...articles.docs.map((a) => ({ url: absoluteUrl(`/articles/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...cats.map((c) => ({ url: absoluteUrl(`/topics/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7 })),
+    { url: absoluteUrl('/for'), changeFrequency: 'monthly' as const, priority: 0.5 },
+    ...roleHubs.map((r) => ({ url: absoluteUrl(`/for/${r}`), changeFrequency: 'weekly' as const, priority: 0.6 })),
     // only tag pages with 2+ items (thinner ones are noindex)
     ...tags.filter((t) => t.apps + t.articles >= 2).map((t) => ({ url: absoluteUrl(`/tags/${t.slug}`), changeFrequency: 'weekly' as const, priority: 0.4 })),
   ]

@@ -68,13 +68,14 @@ export type NavData = {
   latestArticles?: { slug: string; title: string }[]
 }
 
+/** Role hubs (navigation handoff §5.2). */
 export const ROLE_LINKS: NavLink[] = [
-  { label: 'Architects', href: '/apps?for=architect', source: 'apps' },
-  { label: 'Administrators', href: '/apps?for=administrator', source: 'apps' },
-  { label: 'Engineers', href: '/apps?for=engineer', source: 'apps' },
-  { label: 'Security', href: '/apps?for=security', source: 'apps' },
-  { label: 'Developers', href: '/apps?for=developer', source: 'apps' },
-  { label: 'Managers', href: '/apps?for=manager', source: 'apps' },
+  { label: 'Architects', href: '/for/architects', source: 'apps' },
+  { label: 'Administrators', href: '/for/administrators', source: 'apps' },
+  { label: 'Engineers', href: '/for/engineers', source: 'apps' },
+  { label: 'Security', href: '/for/security', source: 'apps' },
+  { label: 'Developers', href: '/for/developers', source: 'apps' },
+  { label: 'Managers', href: '/for/managers', source: 'apps' },
 ]
 
 export const DEFAULT_NAV: NavConfig = {
@@ -127,6 +128,7 @@ export const DEFAULT_NAV: NavConfig = {
         { label: 'Articles', href: '/articles', source: 'articles' },
         { label: 'Topics', href: '/topics', source: 'topics' },
         { label: 'Tags', href: '/tags', source: 'topics' },
+        { label: 'Roles', href: '/for', source: 'apps' },
       ],
     },
     {
