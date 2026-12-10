@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, reviewDue, robotsDisallows, stateOf, worksWithMajor } from './checks'
+import { checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, reviewDue, robotsDisallows, setupProblem, stateOf, worksWithMajor } from './checks'
 import { scopeBotUpdate, BotScopeError } from '../../src/guides/botScope'
 import { FIXTURE_GUIDE } from '../../src/guides/fixtures'
 import { mergeReport, parseReport } from '../../src/guides/report'
@@ -189,5 +189,27 @@ describe('robots.txt', () => {
     const r = 'User-agent: Googlebot\nDisallow: /\n\nUser-agent: *\nDisallow: /private/\nAllow: /'
     expect(robotsDisallows(r, '/private/x')).toBe(true)
     expect(robotsDisallows(r, '/docs/x')).toBe(false)
+  })
+})
+
+describe('setup preflight', () => {
+  const url = 'https://techieshelp.com'
+  const bot = { collections: { guides: { update: true }, 'improvement-tasks': { create: { permission: true } } } }
+  it('passes only for the freshness-bot (writes guides and tasks, no admin panel)', () => {
+    expect(setupProblem({ url, key: 'k', status: 200, body: bot })).toBeNull()
+  })
+  it('explains a missing secret', () => {
+    expect(setupProblem({ url, key: '' })?.title).toMatch(/secret is missing/)
+  })
+  it('treats the public answer as a key the site didn’t accept', () => {
+    expect(setupProblem({ url, key: 'k', status: 200, body: { collections: { guides: { read: true } } } })?.title).toMatch(/didn’t accept/)
+  })
+  it('refuses a key that opens the admin panel, even with every permission', () => {
+    expect(setupProblem({ url, key: 'k', status: 200, body: { ...bot, canAccessAdmin: true } })?.title).toMatch(/admin-panel user/)
+  })
+  it('reports refused keys, server errors and network failures', () => {
+    expect(setupProblem({ url, key: 'k', status: 401 })?.title).toMatch(/refused/)
+    expect(setupProblem({ url, key: 'k', status: 502 })?.title).toMatch(/HTTP 502/)
+    expect(setupProblem({ url, key: 'k', error: 'fetch failed' })?.title).toMatch(/Couldn’t reach/)
   })
 })

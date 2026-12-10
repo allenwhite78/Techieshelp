@@ -5,6 +5,9 @@
 # least-privilege "freshness-bot" user (repository secret PAYLOAD_FRESHNESS_BOT_KEY), and keeps one pinned issue
 # "Guides freshness: week of <date>" up to date so GitHub emails the repo owner.
 #
+# Every live run starts with a setup check (site reachable, key set, key belongs to the freshness-bot and not to
+# an admin-panel user); if it fails, the job summary says exactly what to fix. Run with "setup_check" to test only that.
+#
 # On pull requests that touch guides it runs the same checks against the seed files (no API, no writes), so CLI
 # and IaC snippets must pass before merge (part 2 §2.2.6).
 name: Guides freshness
@@ -20,6 +23,10 @@ on:
         default: ''
       dry_run:
         description: 'Check and print only: write nothing, open no issue.'
+        type: boolean
+        default: false
+      setup_check:
+        description: 'Only check the setup (site reachable, key set, key is the freshness-bot): takes seconds.'
         type: boolean
         default: false
   pull_request:
@@ -84,8 +91,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           IN_GUIDE: ${{ inputs.guide }}
           IN_DRY_RUN: ${{ inputs.dry_run }}
+          IN_SETUP_CHECK: ${{ inputs.setup_check }}
         run: |
           args=()
+          if [ "$IN_SETUP_CHECK" = "true" ]; then args+=(--preflight); fi
           if [ -n "$IN_GUIDE" ]; then args+=(--guide "$IN_GUIDE"); fi
           if [ "$IN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           npx tsx scripts/guides-freshness/run.ts "${args[@]}"

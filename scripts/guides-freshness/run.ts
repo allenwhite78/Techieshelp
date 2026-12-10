@@ -4,6 +4,7 @@
  *   npm run guides:freshness                     every published guide: check, write `freshness`, raise tasks, update the digest issue
  *   npm run guides:freshness -- --guide <slug>   one guide
  *   npm run guides:freshness -- --dry-run        check and print, write nothing
+ *   npm run guides:freshness -- --preflight      check only that the site, key and bot role are set up
  *   npm run guides:freshness -- --seeds          PR mode: check src/seed/guides (standard, links, CLI, IaC); no API; exit 1 on errors or High
  *
  * Env: PAYLOAD_URL (the site), PAYLOAD_FRESHNESS_BOT_KEY (API key of the "freshness-bot" user: it can only write the
@@ -22,13 +23,14 @@ import { fill } from '../../src/guides/template'
 import type { Fingerprint, FreshnessSignal, GuideData, GuideStep, Severity, Signal } from '../../src/guides/types'
 import {
   RELEASE_WATCH, checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, newMajor, parseCli, parsePowerShell,
-  planTasks, reviewDue, robotsDisallows, stateOf, type CliHelp, type Hop, type PsCall,
+  planTasks, reviewDue, robotsDisallows, setupProblem, stateOf, type CliHelp, type Hop, type PsCall,
 } from './checks'
 
 const args = process.argv.slice(2)
 const flag = (f: string) => args.includes(f)
 const opt = (f: string) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined }
 const SEEDS = flag('--seeds')
+const PREFLIGHT_ONLY = flag('--preflight')
 const DRY = flag('--dry-run') || SEEDS
 const ONLY = opt('--guide')
 const NOW = new Date()
@@ -303,9 +305,31 @@ async function digest(items: { severity: Severity; title: string }[], summary: s
   }
 }
 
+// ---------- Setup preflight ----------
+
+/** Live runs only: prove the site answers, the key works and it's the freshness-bot's, before doing anything. */
+async function preflight() {
+  let status: number | undefined, body: unknown, error: string | undefined
+  if (BASE && KEY) {
+    try {
+      const r = await fetch(`${BASE}/api/access`, { headers: { Authorization: `users API-Key ${KEY}`, 'User-Agent': UA }, signal: AbortSignal.timeout(20000) })
+      status = r.status
+      body = await r.json().catch(() => undefined)
+    } catch (e) { error = (e as Error).message }
+  }
+  const problem = setupProblem({ url: BASE, key: KEY, status, body, error })
+  if (!problem) { log(`Setup OK: ${BASE} accepts the freshness-bot key.`); return }
+  console.log(`::error title=Guides freshness isn’t set up::${problem.title}`)
+  log(`✗ ${problem.title}\n  How to fix: ${problem.fix}`)
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Setup guides freshness: not set up\n\n**${problem.title}**\n\n**How to fix:** ${problem.fix}\n\nThen run the workflow again from the Actions tab (Guides freshness → Run workflow).\n`)
+  process.exit(1)
+}
+
 // ---------- Main ----------
 
 async function main() {
+  if (!SEEDS) await preflight()
+  if (PREFLIGHT_ONLY) return
   const guides = await loadGuides()
   log(`Checking ${guides.length} guide(s)${SEEDS ? ' from seed files' : ''}. CLIs: ${Object.entries(tools).filter(([, v]) => v).map(([k]) => k).join(', ') || 'none'}`)
   const tags = await latestTags()
