@@ -12,6 +12,13 @@ export const CONTENT_BATCHES: Record<string, string[]> = {
     'business-case-builder', 'capacity-planner', 'cert-path-planner', 'change-risk-assessment', 'chmod-calculator',
     'cicd-pipeline-generator', 'cidr-subnet-planner', 'cloud-naming-generator', 'cloud-service-selector', 'cloud-vs-onprem-tco',
   ],
+  'r3-2': [
+    'compliance-readiness-mapper', 'conditional-access-planner', 'config-diff', 'contract-renewal-calendar', 'copilot-readiness-checklist',
+    'cron-task-generator', 'cvss-calculator', 'data-contract-generator', 'data-pattern-advisor', 'data-product-canvas',
+    'data-quality-rules', 'data-retention-planner', 'data-size-converter', 'database-storage-selector', 'day-rate-salary-converter',
+    'decision-matrix', 'dev-test-shutdown-savings', 'dns-record-generator', 'docker-compose-builder', 'dockerfile-generator',
+    'dpia-screening', 'dscp-qos-reference', 'egress-cost-estimator', 'email-auth-record-generator', 'email-header-analyzer',
+  ],
 }
 
 /** Expand a SYNC_FORCE_CONTENT value ("1", "slug-a,slug-b", "batch:r3-1", or a mix) into a test. */
