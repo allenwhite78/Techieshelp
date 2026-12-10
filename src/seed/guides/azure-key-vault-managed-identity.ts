@@ -39,7 +39,7 @@ export const azureKeyVaultManagedIdentity: GuideSeed = {
   difficulty: 'beginner',
   timeMinutes: 30,
   costNote: 'Key Vault Standard charges a small amount per 10,000 operations; managed identities are free',
-  costGbp: 1,
+  costGbp: null,
   freeToTry: true,
   worksWith: 'Azure CLI, Azure portal, App Service (Windows or Linux) and Azure Functions (December 2026)',
   licences: 'None beyond your Azure subscription.',
