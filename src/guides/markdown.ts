@@ -46,6 +46,7 @@ const list = (items: (string | null | undefined)[]) => items.filter(Boolean).map
 /** The twin: title, In short, key points, every section and step (all method tabs), FAQs, sources, date. */
 export function guideMarkdown(g: PublicGuide, opts: { url: string; vendorNames?: string[] }): string {
   const vars = g.variables ?? []
+  const f = (t: string | null | undefined) => fill(t, vars)
   const allSources = [...new Map(g.steps.flatMap((s) => s.sources ?? []).map((s) => [s.url, s])).values()]
   return join([
     `# ${g.title}`,
@@ -53,12 +54,12 @@ export function guideMarkdown(g: PublicGuide, opts: { url: string; vendorNames?:
     g.outcome,
     `${DIFFICULTY_LABELS[g.difficulty]} · about ${g.timeMinutes} minutes · ${g.costNote}${g.worksWith ? ` · Works with ${g.worksWith}` : ''}`,
     g.keyPoints?.length && ['## Key points', list(g.keyPoints.map((k) => k.point))].join('\n\n'),
-    ['## Before you start', list((g.prerequisites ?? []).map((p) => p.item)), g.licences && `**Licences:** ${g.licences}`, g.roles?.length && `**Roles needed (least privilege):** ${g.roles.map((r) => r.role).join(', ')}`, g.blastRadius && `**What it changes:** ${g.blastRadius}`, g.productionWarning && `> **If this is production:** ${g.productionWarning}`, g.lockout?.beforeYouStart && `> **Before you start:** ${g.lockout.beforeYouStart}`].filter(Boolean).join('\n\n'),
+    ['## Before you start', list((g.prerequisites ?? []).map((p) => f(p.item))), g.licences && `**Licences:** ${f(g.licences)}`, g.roles?.length && `**Roles needed (least privilege):** ${g.roles.map((r) => r.role).join(', ')}`, g.blastRadius && `**What it changes:** ${f(g.blastRadius)}`, g.productionWarning && `> **If this is production:** ${f(g.productionWarning)}`, g.lockout?.beforeYouStart && `> **Before you start:** ${f(g.lockout.beforeYouStart)}`].filter(Boolean).join('\n\n'),
     vars.length && ['## Your values', 'The commands below use these example values. On the web page you can enter your own; they stay in your browser.', ['| Value | Example |', '| --- | --- |', ...vars.map((v) => `| ${cell(v.label)} | \`${cell(v.default)}\` |`)].join('\n')].join('\n\n'),
     '## Steps',
     ...g.steps.map((s, i) => stepMarkdown(s, i, vars, {}, { url: opts.url })),
     g.finalChecks && `## Final checks\n\n${fill(g.finalChecks, vars)}`,
-    g.goodLooksLike?.length && `## What good looks like\n\n${g.goodLooksLike.map((x) => `- [ ] ${x.item}`).join('\n')}`,
+    g.goodLooksLike?.length && `## What good looks like\n\n${g.goodLooksLike.map((x) => `- [ ] ${f(x.item)}`).join('\n')}`,
     g.lockout?.undo && `## How to undo if you lock yourself out\n\n${fill(g.lockout.undo, vars)}`,
     g.teardown && `## Tidy up and costs\n\n${fill(g.teardown, vars)}`,
     g.nextSteps?.length && `## Next steps\n\n${list(g.nextSteps.map((n) => `[${n.label}](${n.href.startsWith('/') ? new URL(n.href, opts.url).toString() : n.href})`))}`,

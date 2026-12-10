@@ -9,4 +9,11 @@ import type { GuideData } from '../../guides/types'
 
 export type GuideSeed = Omit<GuideData, 'vendors'> & { vendors: string[] }
 
-export const GUIDE_SEEDS: GuideSeed[] = []
+import { entraIdTenantSecurityBaseline } from './entra-id-tenant-security-baseline'
+import { entraBreakGlassAccounts } from './entra-break-glass-accounts'
+import { conditionalAccessBaseline } from './conditional-access-baseline'
+import { exchangeOnlineSpfDkimDmarc } from './exchange-online-spf-dkim-dmarc'
+import { awsNewAccountLockdown } from './aws-new-account-lockdown'
+
+/** Wave G1, batch 1 (GC2). Guides 1–3 are lock-out risk: seeded as drafts for Chalks' review. */
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown]

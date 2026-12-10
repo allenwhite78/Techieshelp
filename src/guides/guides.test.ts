@@ -70,6 +70,9 @@ describe('validateGuide', () => {
   it('passes the fixture', () => {
     expect(errors(FIXTURE_GUIDE)).toEqual([])
   })
+  it('keeps placeholders out of card, feed and meta text', () => {
+    expect(errors({ ...FIXTURE_GUIDE, summary: 'Create {{resourceGroup}}' }).join()).toMatch(/summary: placeholders aren’t filled/)
+  })
   it('rejects unknown placeholders', () => {
     const g = { ...FIXTURE_GUIDE, steps: [{ ...FIXTURE_GUIDE.steps[1]!, cli: { tool: 'az' as const, code: 'az group create -n {{rgName}}' } }] }
     expect(errors(g).join()).toMatch(/unknown placeholder \{\{rgName\}\}/)

@@ -91,7 +91,21 @@ export function validateGuide(g: Partial<GuideData>): GuideIssue[] {
     if (s.cli?.code && !s.cli.tool) warn(at, 'CLI snippet has no tool set (az, aws, gcloud, oci or other), so the freshness check can’t test it')
   })
 
-  for (const [field, text] of [['summary', g.summary], ['outcome', g.outcome], ['inShort', g.inShort], ['finalChecks', g.finalChecks], ['teardown', g.teardown]] as const) {
+  // Shown on cards, feeds, search and meta tags, where nothing fills placeholders: plain text only.
+  const plainOnly: [string, string | null | undefined][] = [
+    ['title', g.title], ['summary', g.summary], ['outcome', g.outcome], ['inShort', g.inShort],
+    ...(g.keyPoints ?? []).map((p, i) => [`key point ${i + 1}`, p.point] as [string, string]),
+    ...(g.faqs ?? []).flatMap((f, i) => [[`FAQ ${i + 1} question`, f.question], [`FAQ ${i + 1} answer`, f.answer]] as [string, string][]),
+  ]
+  for (const [field, text] of plainOnly) if (placeholders(text).length) err(field, 'placeholders aren’t filled in here: write it without {{…}}')
+  const guideTexts: [string, string | null | undefined][] = [
+    ['finalChecks', g.finalChecks], ['teardown', g.teardown],
+    ['licences', g.licences], ['blastRadius', g.blastRadius], ['productionWarning', g.productionWarning],
+    ['lockout.beforeYouStart', g.lockout?.beforeYouStart], ['lockout.undo', g.lockout?.undo],
+    ...(g.prerequisites ?? []).map((p, i) => [`prerequisite ${i + 1}`, p.item] as [string, string]),
+    ...(g.goodLooksLike ?? []).map((p, i) => [`what good looks like ${i + 1}`, p.item] as [string, string]),
+  ]
+  for (const [field, text] of guideTexts) {
     for (const key of placeholders(text)) if (!known.has(key)) err(field, `unknown placeholder {{${key}}}`)
   }
 
