@@ -237,12 +237,12 @@ _The rest of the new categories: decision tools, generators and planners._
 
 _AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial and Web Bluetooth._
 
-- 🧪 Beta **Local Log & Error Explainer** (AI & Automation)
-- 🧪 Beta **Local Speech-to-Text** (AI & Automation)
-- 🧪 Beta **Semantic Search Playground** (AI & Automation)
-- 🧪 Beta **Local PII Detector** (AI & Automation)
-- 🧪 Beta **Web Serial Terminal** (IoT & Edge)
-- 🧪 Beta **Web Bluetooth BLE Explorer** (IoT & Edge)
+- ✅ Live **Local Log & Error Explainer** (AI & Automation)
+- ✅ Live **Local Speech-to-Text** (AI & Automation)
+- ✅ Live **Semantic Search Playground** (AI & Automation)
+- ✅ Live **Local PII Detector** (AI & Automation)
+- ✅ Live **Web Serial Terminal** (IoT & Edge)
+- ✅ Live **Web Bluetooth BLE Explorer** (IoT & Edge)
 
 ## By category
 
@@ -446,10 +446,10 @@ Plan, build and govern AI safely: sizing, costs, prompts, agent configs and poli
 | **AI Vendor Security Questionnaire** <br>`/apps/ai-vendor-questionnaire` | Builds a security questionnaire for AI suppliers, sized to the risk of the use case, covering training on your data, retention, hosting, prompt injection, agent permissions and the EU AI Act. Each question shows a good answer and red flags, and scoring the replies gives a verdict and conditions for the contract. | 8 | ✅ Live | Security & Compliance | ai-governance, compliance |
 | **Prompt Injection Test Pack** <br>`/apps/prompt-injection-tests` | A checklist and categorised test prompts (direct, indirect, exfiltration, tool misuse) to run against your own AI feature, with mitigations. | 8 | ✅ Live | Security & Compliance | llm, ai-governance |
 | **Safe-to-Paste Redactor** <br>`/apps/ai-paste-redactor` | Strips secrets, IPs, hostnames, emails, usernames and IDs from text before you paste it into ChatGPT, Copilot or another AI chatbot. The same value always gets the same placeholder, and you can paste the reply back to restore your real values. Runs in your browser; nothing is uploaded. | 7 | ✅ Live | Security & Compliance | llm, ai-governance |
-| **Local Log & Error Explainer** <br>`/apps/local-log-explainer` | A small language model running on your GPU summarises a pasted log or error and suggests next steps. Nothing leaves your device. | 9 | 🧪 Beta | Sysadmin & Command Builders | local-ai, troubleshooting |
-| **Local Speech-to-Text** <br>`/apps/local-speech-to-text` | Whisper running in your browser turns recordings into timestamped transcripts, then optional incident notes or action lists. | 9 | 🧪 Beta |  | local-ai |
-| **Semantic Search Playground** <br>`/apps/semantic-search-playground` | Paste documents, chunk and embed them locally, then search and see similarity scores, nearest chunks and a 2D projection. | 9 | 🧪 Beta | Data & Integration | rag, local-ai |
-| **Local PII Detector** <br>`/apps/local-pii-detector` | A named-entity model running on your device finds people, organisations and locations to highlight and redact. | 9 | 🧪 Beta | Security & Compliance | local-ai, compliance |
+| **Local Log & Error Explainer** <br>`/apps/local-log-explainer` | A small language model running on your GPU summarises a pasted log or error and suggests next steps. Nothing leaves your device. | 9 | ✅ Live | Sysadmin & Command Builders | local-ai, troubleshooting |
+| **Local Speech-to-Text** <br>`/apps/local-speech-to-text` | Whisper running in your browser turns recordings into timestamped transcripts, then optional incident notes or action lists. | 9 | ✅ Live |  | local-ai |
+| **Semantic Search Playground** <br>`/apps/semantic-search-playground` | Paste documents, chunk and embed them locally, then search and see similarity scores, nearest chunks and a 2D projection. | 9 | ✅ Live | Data & Integration | rag, local-ai |
+| **Local PII Detector** <br>`/apps/local-pii-detector` | A named-entity model running on your device finds people, organisations and locations to highlight and redact. | 9 | ✅ Live | Security & Compliance | local-ai, compliance |
 
 ### ⌁ IoT & Edge
 
@@ -470,8 +470,8 @@ Battery, radio and data calculators, device config builders and security checks 
 | **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Convert hex registers to and from int16, uint16, int32, float32 and float64 in every byte and word order, plus Modbus RTU CRC and frames. | 7 | ✅ Live | Data & Developer Utilities | ot, encoding |
 | **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Place assets into Purdue and IEC 62443 zones, define conduits, and get an allowed-flow matrix and firewall rule outline. | 8 | ✅ Live | Security & Compliance | ot, firewall, networking |
 | **UK PSTI & ETSI EN 303 645 Readiness** <br>`/apps/psti-readiness` | Check the three PSTI requirements and the wider ETSI EN 303 645 provisions, and get a gap list and statement of compliance outline. | 7 | ✅ Live | Security & Compliance | compliance, iot |
-| **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | 🧪 Beta | Data & Developer Utilities | troubleshooting |
-| **Web Bluetooth BLE Explorer** <br>`/apps/ble-explorer` | Scan, connect, list services and characteristics with known names, read, write and subscribe to notifications. | 9 | 🧪 Beta | Data & Developer Utilities | troubleshooting |
+| **Web Serial Terminal** <br>`/apps/web-serial-terminal` | Connect to an ESP32, Arduino or console port over Web Serial with baud settings, timestamps, hex view, send history and log saving. | 9 | ✅ Live | Data & Developer Utilities | troubleshooting |
+| **Web Bluetooth BLE Explorer** <br>`/apps/ble-explorer` | Scan, connect, list services and characteristics with known names, read, write and subscribe to notifications. | 9 | ✅ Live | Data & Developer Utilities | troubleshooting |
 
 ### ⛁ Data & Integration
 
