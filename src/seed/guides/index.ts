@@ -19,6 +19,11 @@ import { entraBreakGlassAccounts } from './entra-break-glass-accounts'
 import { conditionalAccessBaseline } from './conditional-access-baseline'
 import { exchangeOnlineSpfDkimDmarc } from './exchange-online-spf-dkim-dmarc'
 import { awsNewAccountLockdown } from './aws-new-account-lockdown'
+import { azureHubAndSpokeNetwork } from './azure-hub-and-spoke-network'
+import { opnsenseBaseline } from './opnsense-baseline'
+import { fortigateAzureSiteToSiteVpn } from './fortigate-azure-site-to-site-vpn'
+import { caddyReverseProxyAutomaticHttps } from './caddy-reverse-proxy-automatic-https'
+import { githubActionsPullOnlyDeploy } from './github-actions-pull-only-deploy'
 
-/** Wave G1, batch 1 (GC2). Guides 1–3 are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown]
+/** Wave G1: guides 1–5 (GC2) and 6–10 (GC3). Guides 1–3 and OPNsense are lock-out risk: seeded as drafts for Chalks' review. */
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy]

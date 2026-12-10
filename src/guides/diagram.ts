@@ -29,7 +29,7 @@ export const unknownFocus = (scene: Scene, steps: Pick<GuideStep, 'diagramFocus'
   return steps.flatMap((s) => (s.diagramFocus ?? []).filter((id) => !known.has(id)).map((id) => `${s.key}: ${id}`))
 }
 
-/** Node, group and edge labels with the reader's values (or defaults) filled in. */
+/** Node, group and edge labels, step titles and captions, and packet and badge text with the reader's values (or defaults) filled in. */
 export function sceneWithValues(scene: Scene, vars: Variable[], values: Record<string, string>): Scene {
   const f = (t?: string) => (t ? fill(t, vars, values) : t)
   return {
@@ -37,6 +37,12 @@ export function sceneWithValues(scene: Scene, vars: Variable[], values: Record<s
     nodes: scene.nodes.map((n) => ({ ...n, label: f(n.label)!, sublabel: f(n.sublabel) })),
     groups: scene.groups?.map((g) => ({ ...g, label: f(g.label)! })),
     edges: scene.edges.map((e) => (e.text ? { ...e, text: f(e.text) } : e)),
+    steps: scene.steps.map((st) => ({
+      ...st,
+      title: f(st.title)!,
+      caption: f(st.caption)!,
+      actions: st.actions.map((a) => ('label' in a && a.label ? { ...a, label: f(a.label) } : 'text' in a && typeof a.text === 'string' ? { ...a, text: f(a.text)! } : a)) as typeof st.actions,
+    })),
   }
 }
 

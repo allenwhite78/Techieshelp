@@ -581,7 +581,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Cheat sheets** | `/cheat-sheets` | 11 | ✅ Live | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. All 36 live: networking, Windows and Microsoft 365, Linux and DevOps, cloud (Azure CLI, AWS CLI, service equivalents, Bicep, Terraform), data (KQL, SQL joins, regular expressions) and architecture (ArchiMate 3.2, C4, TOGAF). |
 | **Templates** | `/templates` | 12 | ✅ Live | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. All 36 built: 21 Word templates and 15 PowerPoint decks. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | ✅ Live | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
-| **Setup guides** | `/guides` | G1–G8 | 🛠 In development | Step-by-step setup instructions with portal, CLI, PowerShell and IaC tabs, the reader’s own values filled in, an animated “What you’ll build” diagram, checks and rollback for every step, a runbook (.docx) and scripts export, vendor hubs, and a weekly freshness check that raises tasks in the admin panel. Engine built (GC1). Wave G1 batch 1 (GC2): Exchange Online SPF/DKIM/DMARC and AWS new-account lockdown live; the Entra baseline, break-glass and Conditional Access guides are drafts awaiting Chalks’ review. Built by build chat 2. |
+| **Setup guides** | `/guides` | G1–G8 | 🛠 In development | Step-by-step setup instructions with portal, CLI, PowerShell and IaC tabs, the reader’s own values filled in, an animated “What you’ll build” diagram, checks and rollback for every step, a runbook (.docx) and scripts export, vendor hubs, and a weekly freshness check that raises tasks in the admin panel. Engine built (GC1). Wave G1 (GC2, GC3): Exchange Online SPF/DKIM/DMARC, AWS new-account lockdown, Azure hub-and-spoke, FortiGate to Azure VPN, Caddy reverse proxy and GitHub Actions pull-only deploy live; the Entra baseline, break-glass, Conditional Access and OPNsense baseline guides are drafts awaiting Chalks’ review. Every guide links related tools, walkthroughs and articles. Built by build chat 2. |
 
 ### Walkthroughs
 
@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-2 of 10 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+6 of 10 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -887,11 +887,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 3 | **Conditional Access baseline policy set** 🔒 <br>`/guides/conditional-access-baseline` | G1 | baseline | 🛠 In development |
 | 4 | **Exchange Online SPF, DKIM and DMARC** <br>`/guides/exchange-online-spf-dkim-dmarc` | G1 | baseline | ✅ Live |
 | 5 | **AWS new-account lockdown** <br>`/guides/aws-new-account-lockdown` | G1 | baseline | ✅ Live |
-| 6 | **Azure hub-and-spoke network** <br>`/guides/azure-hub-and-spoke-network` | G1 | deploy | 📋 Planned |
-| 7 | **OPNsense firewall baseline** 🔒 <br>`/guides/opnsense-baseline` | G1 | baseline | 📋 Planned |
-| 8 | **FortiGate to Azure site-to-site VPN** <br>`/guides/fortigate-azure-site-to-site-vpn` | G1 | integrate | 📋 Planned |
-| 9 | **Caddy reverse proxy with automatic HTTPS** <br>`/guides/caddy-reverse-proxy-automatic-https` | G1 | deploy | 📋 Planned |
-| 10 | **GitHub Actions: build a container and deploy by pull-only** <br>`/guides/github-actions-pull-only-deploy` | G1 | deploy | 📋 Planned |
+| 6 | **Azure hub-and-spoke network** <br>`/guides/azure-hub-and-spoke-network` | G1 | deploy | ✅ Live |
+| 7 | **OPNsense firewall baseline** 🔒 <br>`/guides/opnsense-baseline` | G1 | baseline | 🛠 In development |
+| 8 | **FortiGate to Azure site-to-site VPN** <br>`/guides/fortigate-azure-site-to-site-vpn` | G1 | integrate | ✅ Live |
+| 9 | **Caddy reverse proxy with automatic HTTPS** <br>`/guides/caddy-reverse-proxy-automatic-https` | G1 | deploy | ✅ Live |
+| 10 | **GitHub Actions: build a container and deploy by pull-only** <br>`/guides/github-actions-pull-only-deploy` | G1 | deploy | ✅ Live |
 
 ### Site-wide work
 
