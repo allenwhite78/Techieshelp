@@ -1,4 +1,4 @@
-import Badges, { isNew } from '@/components/engage/Badges'
+import { isNew } from '@/components/engage/Badges'
 import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
 import { audienceChip } from '@/lib/audiences'
@@ -11,7 +11,7 @@ import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import { AppCard, ArticleCard, StatusChip } from '@/components/Cards'
 import { Faq, InShort, SponsorDisclosure } from '@/components/Blocks'
-import { TagChips, TopicChips } from '@/components/Taxonomy'
+import { TagChips } from '@/components/Taxonomy'
 import TrustBadge from '@/components/TrustBadge'
 import ShareBar from '@/components/ShareBar'
 import { absoluteUrl } from '@/lib/site'
@@ -90,30 +90,29 @@ export default async function AppPage({ params, searchParams }: P) {
         <div className="app-hero">
           <div className="app-glyph" aria-hidden="true">{app.icon || '⌘'}</div>
           <div>
-            <div style={{ display: 'flex', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
-              <StatusChip status={app.status} />
-              <Badges pick={app.editorsPick} note={app.editorsPickNote} isNew={isNew(app.liveAt)} />
-              {audienceChip(app.audiences) ? (
-                <span className="chip chip-wrap">{audienceChip(app.audiences)}</span>
-              ) : app.audience ? (
-                <span className="chip chip-wrap">For {app.audience}</span>
-              ) : null}
-            </div>
+            {app.status !== 'live' && <div style={{ marginBottom: 10 }}><StatusChip status={app.status} /></div>}
             <h1>{app.name}</h1>
           </div>
         </div>
         <p className="app-summary">{isSoon ? app.summary : app.tagline}</p>
+        {/* One quiet line of facts instead of a row of pills: who it's for, where it lives, pick and New. */}
+        <p className="app-meta">
+          {(() => {
+            const who = audienceChip(app.audiences) || (app.audience ? `For ${app.audience}` : '')
+            const parts: React.ReactNode[] = []
+            if (who) parts.push(<span key="who">{who}</span>)
+            if (cats.length) parts.push(<span key="cats">in {cats.map((c, i) => <span key={c.id}>{i ? ', ' : ''}<Link href={`/topics/${c.slug}`}>{c.name}</Link></span>)}</span>)
+            if (!isSoon && isNew(app.liveAt)) parts.push(<span key="new" className="app-meta-new">New</span>)
+            return parts.map((part, i) => <span key={i}>{i ? <span className="app-meta-sep" aria-hidden="true"> · </span> : null}{part}</span>)
+          })()}
+        </p>
+        {app.editorsPick && app.editorsPickNote && <p className="pick-note"><span aria-hidden="true">✦</span> <b>Editor’s pick:</b> {app.editorsPickNote}</p>}
         {!isSoon && (
-          <div className="item-actions" style={{ marginBottom: 14 }}>
+          <div className="item-actions" style={{ marginBottom: 4 }}>
             <TrustBadge processing={app.processing} />
             <ItemEngage itemType="app" slug={app.slug ?? ''} title={app.name} />
           </div>
         )}
-        {app.editorsPick && app.editorsPickNote && <p className="pick-note"><span aria-hidden="true">✦</span> Editor’s pick: {app.editorsPickNote}</p>}
-        <div style={{ display: 'grid', gap: 8 }}>
-          <TopicChips items={cats} />
-          <TagChips items={tags} />
-        </div>
       </header>
 
       <div style={{ marginTop: 24 }}>
@@ -194,6 +193,7 @@ export default async function AppPage({ params, searchParams }: P) {
             Last updated <time dateTime={contentDate(app)}>{formatDate(contentDate(app))}</time>
             {primary && <> · More in <Link className="accent" href={`/topics/${primary.slug}`}>{primary.name}</Link></>}
           </p>
+          {tags.length > 0 && <div style={{ marginTop: 12 }}><TagChips items={tags} label /></div>}
         </div>
         <aside>
           {similar.length > 0 && (
