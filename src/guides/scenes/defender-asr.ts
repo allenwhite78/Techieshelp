@@ -13,7 +13,7 @@ export const defenderAsrScene: Scene = {
     { id: 'devices', kind: 'azure:devices', label: '{{pilotGroup}}', sublabel: 'Defender Antivirus active', x: 440, y: 200, w: 230, h: 104 },
     { id: 'block', kind: 'net:firewall', label: 'Standard rules', sublabel: 'Block', x: 440, y: 30, w: 230, h: 104 },
     { id: 'audit', kind: 'net:firewall', label: 'Other rules', sublabel: 'Audit → Block', x: 440, y: 400, w: 230, h: 104 },
-    { id: 'report', kind: 'azure:defender', label: 'ASR report', sublabel: 'Defender portal', x: 860, y: 200, w: 230, h: 104, hidden: true },
+    { id: 'report', kind: 'net:server', label: 'ASR report', sublabel: 'Microsoft Defender portal', x: 860, y: 200, w: 230, h: 104, hidden: true },
   ],
   edges: [
     { id: 'push', from: 'policy', to: 'devices', kind: 'net:flow', route: 'straight', text: 'policy' },

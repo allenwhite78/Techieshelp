@@ -123,3 +123,5 @@
 
 /* Long tokens (Key Vault references, role IDs) in prose must wrap on phones rather than widen the page. */
 .gd-page .in-short p, .gd-page .prose p, .gd-page li { overflow-wrap: anywhere; }
+.gd-values-grid > .field { min-width: 0; }
+.gd-values-grid .field small { overflow-wrap: anywhere; }
