@@ -33,6 +33,24 @@ export const SiteSettings: GlobalConfig = {
             { name: 'announcementEnabled', type: 'checkbox', defaultValue: false },
             { name: 'announcementText', type: 'text' },
             { name: 'announcementLink', type: 'text' },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'announcementSource',
+                  label: 'Set by',
+                  type: 'select',
+                  defaultValue: 'manual',
+                  options: [
+                    { label: 'You (manual)', value: 'manual' },
+                    { label: 'Patch Tuesday bot', value: 'patchTuesday' },
+                  ],
+                  admin: { description: 'The Patch Tuesday bot sets the bar for 7 days on release day, unless a manual announcement with a higher priority is showing.' },
+                },
+                { name: 'announcementPriority', label: 'Priority', type: 'number', defaultValue: 10, admin: { description: 'Patch Tuesday uses 5. Higher wins.' } },
+                { name: 'announcementExpiresAt', label: 'Expires', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' }, description: 'Leave empty to show until you switch it off.' } },
+              ],
+            },
           ],
         },
         {

@@ -4,6 +4,8 @@ import { revalidateTag } from 'next/cache'
 import { isAdmin, isAdminField, isEditor, isPatchBot } from '../access'
 import { seoTab } from '../lib/seoTab'
 import { contentDateFields, stampContentDate } from '../lib/contentDate'
+import { announcementActive, patchAnnouncement } from '../lib/nav'
+import { monthLabel } from '../patch-tuesday/types'
 
 type U = { role?: string | null } | null
 
@@ -15,6 +17,39 @@ const refresh: CollectionAfterChangeHook = ({ doc }) => {
     revalidateTag(PATCH_TAG, { expire: 0 })
   } catch {
     // Outside a Next.js request (seed scripts, migrations) there's no cache to clear.
+  }
+  return doc
+}
+
+/**
+ * Release day: when a month is first published, put it in the announcement bar for 7 days (navigation handoff §6),
+ * unless a manual announcement with a higher priority is still showing. Chalks can override or clear it any time.
+ */
+const ANNOUNCE_PRIORITY = 5
+const announce: CollectionAfterChangeHook = async ({ doc, previousDoc, operation, req }) => {
+  const nowPublished = doc?.status === 'published' && (operation === 'create' || previousDoc?.status !== 'published')
+  if (!nowPublished) return doc
+  try {
+    const s = (await req.payload.findGlobal({ slug: 'site-settings', depth: 0, req })) as unknown as {
+      announcementEnabled?: boolean | null; announcementText?: string | null; announcementExpiresAt?: string | null; announcementSource?: string | null; announcementPriority?: number | null
+    }
+    const manualShowing = s.announcementSource !== 'patchTuesday' && announcementActive(s) && (s.announcementPriority ?? 10) > ANNOUNCE_PRIORITY
+    const stats = (doc.data as { stats?: { total: number; critical: number; exploited: number } } | null)?.stats
+    if (manualShowing || !stats) return doc
+    await req.payload.updateGlobal({
+      slug: 'site-settings',
+      req,
+      data: {
+        announcementEnabled: true,
+        announcementText: patchAnnouncement(monthLabel(doc.slug), stats),
+        announcementLink: `/patch-tuesday/${doc.slug}`,
+        announcementSource: 'patchTuesday',
+        announcementPriority: ANNOUNCE_PRIORITY,
+        announcementExpiresAt: new Date(Date.now() + 7 * 86_400_000).toISOString(),
+      } as never,
+    })
+  } catch (e) {
+    req.payload.logger.warn(`[patch-tuesday] couldn't set the announcement bar: ${(e as Error).message}`)
   }
   return doc
 }
@@ -41,7 +76,7 @@ export const PatchReleases: CollectionConfig = {
     update: ({ req: { user } }) => isEditor(user as U) || isPatchBot(user as U),
     delete: isAdmin,
   },
-  hooks: { beforeChange: [stampContentDate], afterChange: [refresh] },
+  hooks: { beforeChange: [stampContentDate], afterChange: [refresh, announce] },
   fields: [
     { name: 'title', type: 'text', required: true },
     {

@@ -10,8 +10,7 @@ import Spotlight from '@/components/Spotlight'
 import { themeBootScript } from '@/components/ThemeToggle'
 import JsonLd from '@/components/JsonLd'
 import AdSlot from '@/components/AdSlot'
-import { getFooterTools, getIntegrations, getSettings } from '@/lib/data'
-import { getTopicsWithCounts } from '@/lib/taxonomy'
+import { getIntegrations, getSettings } from '@/lib/data'
 import { siteLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 import { gtagInlineScript, validGa4Id } from '@/lib/gtag'
@@ -55,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark light' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, integ, topics, tools] = await Promise.all([getSettings(), getIntegrations(), getTopicsWithCounts(), getFooterTools()])
+  const [settings, integ] = await Promise.all([getSettings(), getIntegrations()])
   const ga4 = validGa4Id(integ.ga4MeasurementId)
   return (
     <html lang="en-GB" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
@@ -77,7 +76,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <aside className="wrap" style={{ marginTop: 48 }} aria-label="Advertisement">
           <AdSlot slot="footer-banner" />
         </aside>
-        <SiteFooter settings={settings} showCookieButton={(integ.consentMode ?? 'builtin') === 'builtin'} topics={topics} tools={tools} />
+        <SiteFooter settings={settings} showCookieButton={(integ.consentMode ?? 'builtin') === 'builtin'} />
         <Analytics
           ga4Id={integ.ga4MeasurementId}
           gtmId={integ.gtmContainerId}
