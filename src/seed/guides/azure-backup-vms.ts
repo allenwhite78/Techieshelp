@@ -12,7 +12,7 @@ import type { GuideSeed } from '.'
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
   cli: { title: 'Back up a virtual machine in Azure with the Azure CLI', url: `${LEARN}/azure/backup/quick-backup-vm-cli` },
-  softDelete: { title: 'Soft delete for Azure Backup', url: `${LEARN}/azure/backup/backup-azure-security-feature-cloud` },
+  softDelete: { title: 'Soft delete for Azure Backup', url: `${LEARN}/azure/backup/secure-by-default` },
   restore: { title: 'Restore Azure VMs in the Azure portal', url: `${LEARN}/azure/backup/backup-azure-arm-restore-vms` },
   backupCli: { title: 'az backup', url: `${LEARN}/cli/azure/backup` },
   files: { title: 'Recover files from Azure virtual machine backup', url: `${LEARN}/azure/backup/backup-azure-restore-files-from-vm` },

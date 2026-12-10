@@ -13,10 +13,10 @@ import type { GuideSeed } from '.'
 
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
-  overview: { title: 'Attack surface reduction (ASR) rules overview', url: `${LEARN}/defender-endpoint/attack-surface-reduction` },
+  overview: { title: 'Attack surface reduction (ASR) rules overview', url: `${LEARN}/defender-endpoint/attack-surface-reduction-rules-overview` },
   deploy: { title: 'Attack surface reduction rules deployment overview', url: `${LEARN}/defender-endpoint/attack-surface-reduction-rules-deployment` },
   reference: { title: 'Attack surface reduction rules reference', url: `${LEARN}/defender-endpoint/attack-surface-reduction-rules-reference` },
-  enable: { title: 'Enable attack surface reduction rules', url: `${LEARN}/defender-endpoint/enable-attack-surface-reduction` },
+  enable: { title: 'Enable attack surface reduction rules', url: `${LEARN}/defender-endpoint/attack-surface-reduction-rules-configure` },
   report: { title: 'Attack surface reduction rules report', url: `${LEARN}/defender-endpoint/attack-surface-reduction-rules-report` },
   status: { title: 'Get-MpComputerStatus', url: `${LEARN}/powershell/module/defender/get-mpcomputerstatus` },
 }
