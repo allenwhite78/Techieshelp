@@ -111,12 +111,11 @@ export const sheet: Sheet = {
       kind: 'kv',
       title: 'umask',
       items: [
-        { k: 'umask', v: 'Show the current mask', mono: true },
+        { k: 'umask', v: 'Show the current mask. New files start from 666 and directories from 777, minus the mask’s bits', mono: true },
         { k: 'umask 022', v: 'New files 644, directories 755 (common default)', mono: true },
         { k: 'umask 027', v: 'New files 640, directories 750: nothing for others', mono: true },
         { k: 'umask 077', v: 'New files 600, directories 700: private', mono: true },
       ],
-      note: 'New files start from 666 and directories from 777; the mask’s bits are removed.',
     },
     {
       kind: 'commands',

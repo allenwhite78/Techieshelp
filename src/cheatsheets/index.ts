@@ -27,11 +27,19 @@ import { sheet as events } from './sheets/windows-security-event-ids'
 import { sheet as robo } from './sheets/robocopy'
 import { sheet as gpo } from './sheets/group-policy-processing'
 import { sheet as ca } from './sheets/conditional-access-building-blocks'
+import { sheet as azcli } from './sheets/azure-cli'
+import { sheet as awscli } from './sheets/aws-cli'
+import { sheet as equiv } from './sheets/cloud-service-equivalents'
+import { sheet as bicep } from './sheets/bicep'
+import { sheet as tf } from './sheets/terraform'
+import { sheet as kql } from './sheets/kql'
+import { sheet as joins } from './sheets/sql-joins'
+import { sheet as regex } from './sheets/regular-expressions'
 
 export { CHEATSHEETS } from './catalogue'
 export { AREA_LABELS, type Sheet, type SheetArea } from './types'
 
 /** Built sheets, by slug. */
-export const SHEETS: Record<string, Sheet> = Object.fromEntries([subnetting, ports, dns, osi, http, tls, email, kerberos, builds, archimate, c4, togaf, perms, systemd, vim, git, docker, kubectl, cron, bash, ssh, pwsh, graph, exo, events, robo, gpo, ca].map((s) => [s.slug, s]))
+export const SHEETS: Record<string, Sheet> = Object.fromEntries([subnetting, ports, dns, osi, http, tls, email, kerberos, builds, archimate, c4, togaf, perms, systemd, vim, git, docker, kubectl, cron, bash, ssh, pwsh, graph, exo, events, robo, gpo, ca, azcli, awscli, equiv, bicep, tf, kql, joins, regex].map((s) => [s.slug, s]))
 
 export const getSheet = (slug: string): Sheet | null => SHEETS[slug] ?? null

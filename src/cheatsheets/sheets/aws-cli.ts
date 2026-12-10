@@ -1,0 +1,105 @@
+import type { Sheet } from '../types'
+
+export const sheet: Sheet = {
+  slug: 'aws-cli',
+  title: 'AWS CLI cheat sheet',
+  area: 'cloud',
+  summary: 'AWS CLI v2 for everyday work: profiles and IAM Identity Center sign-in, checking who you are, EC2, S3, logs, SSM sessions, EKS and CloudFormation, and shaping output with --query.',
+  description: 'AWS CLI on one page: profiles and SSO sign-in, get-caller-identity, EC2 filters, S3 copy and sync, logs tail, SSM sessions, EKS, CloudFormation and --query.',
+  inShort:
+    'The AWS CLI (aws) runs one service command per call, such as aws ec2 or aws s3, with credentials from a named profile. Use aws configure sso and aws sso login for short-lived credentials instead of access keys, and always check aws sts get-caller-identity. Narrow results with --filters on the server and --query on the client, and choose --output table, text or json.',
+  version: '1.0',
+  checked: '2026-12-10',
+  pages: 2,
+  tools: ['iac-snippet-generator', 'jq-playground', 'cloud-naming-generator'],
+  walkthroughs: ['aws-iam-policy-evaluation', 'aws-cross-account-sts', 'cloud-resource-hierarchy'],
+  sheets: ['azure-cli', 'terraform', 'cloud-service-equivalents'],
+  articles: ['jq-and-jsonpath-for-cloud-cli', 'choosing-cloud-compute-aws-azure-gcp'],
+  sources: [
+    { title: 'AWS CLI v2 command reference', url: 'https://awscli.amazonaws.com/v2/documentation/api/latest/index.html' },
+    { title: 'AWS CLI user guide: IAM Identity Center (SSO) configuration', url: 'https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html' },
+    { title: 'AWS CLI user guide: filtering output with --query', url: 'https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html' },
+    { title: 'AWS CLI user guide: configuration and credential file settings', url: 'https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html' },
+  ],
+  faqs: [
+    { question: 'How do I check which AWS account and role I am using?', answer: 'aws sts get-caller-identity shows the account ID and the ARN of the user or assumed role behind your current credentials.' },
+    { question: 'How do I use AWS SSO with the CLI?', answer: 'Run aws configure sso once to create a profile for IAM Identity Center, then aws sso login --profile name each day; credentials refresh without storing access keys.' },
+    { question: 'What is the difference between --filters and --query?', answer: '--filters is applied by AWS before results are returned, so it is faster and pages less; --query is a JMESPath expression applied by the CLI to shape what comes back.' },
+    { question: 'What is the difference between aws s3 and aws s3api?', answer: 'aws s3 gives high-level file commands like cp, sync and ls; aws s3api maps one-to-one to the S3 API for bucket policies, versioning and other settings.' },
+  ],
+  blocks: [
+    {
+      kind: 'commands',
+      title: 'Profiles and sign-in',
+      lang: 'bash',
+      items: [
+        { cmd: 'aws configure sso', desc: 'Set up an IAM Identity Center profile' },
+        { cmd: 'aws sso login --profile contoso-prod', desc: 'Sign in for the day' },
+        { cmd: 'export AWS_PROFILE=contoso-prod', desc: 'Use that profile for this shell' },
+        { cmd: 'aws sts get-caller-identity', desc: 'Which account and role am I?' },
+        { cmd: 'aws configure list', desc: 'Where the current credentials and region come from' },
+        { cmd: 'aws configure list-profiles', desc: 'Profiles you have' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'EC2',
+      lang: 'bash',
+      items: [
+        { cmd: "aws ec2 describe-instances --filters Name=tag:env,Values=prod --query 'Reservations[].Instances[].[InstanceId,State.Name,PrivateIpAddress]' --output table", desc: 'Prod instances, compact' },
+        { cmd: 'aws ec2 start-instances --instance-ids i-0abc123def4567890', desc: 'Start' },
+        { cmd: 'aws ec2 stop-instances --instance-ids i-0abc123def4567890', desc: 'Stop' },
+        { cmd: "aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0 --query 'SecurityGroups[].IpPermissions'", desc: 'Inbound rules of a group' },
+        { cmd: 'aws ssm start-session --target i-0abc123def4567890', desc: 'Shell without SSH or open ports' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'S3',
+      lang: 'bash',
+      items: [
+        { cmd: 'aws s3 ls s3://contoso-backups/2026/ --human-readable --summarize', desc: 'List with sizes' },
+        { cmd: 'aws s3 cp db.bak s3://contoso-backups/2026/', desc: 'Upload a file' },
+        { cmd: 'aws s3 sync ./site s3://contoso-site --delete --dryrun', desc: 'Preview a sync that removes extras' },
+        { cmd: 'aws s3 presign s3://contoso-backups/report.pdf --expires-in 3600', desc: 'Temporary download link' },
+        { cmd: 'aws s3api get-bucket-policy --bucket contoso-site', desc: 'Bucket policy' },
+        { cmd: 'aws s3api get-public-access-block --bucket contoso-site', desc: 'Is public access blocked?' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Logs, containers and stacks',
+      lang: 'bash',
+      items: [
+        { cmd: 'aws logs tail /aws/lambda/orders --follow --since 15m', desc: 'Follow a log group' },
+        { cmd: 'aws lambda invoke --function-name orders --payload fileb://event.json out.json', desc: 'Invoke a function' },
+        { cmd: 'aws eks update-kubeconfig --name prod --region eu-west-2', desc: 'Add an EKS cluster to kubeconfig' },
+        { cmd: 'aws ecr get-login-password | docker login --username AWS --password-stdin 123456789012.dkr.ecr.eu-west-2.amazonaws.com', desc: 'Log Docker in to ECR' },
+        { cmd: 'aws cloudformation deploy --template-file stack.yaml --stack-name app-prod --capabilities CAPABILITY_IAM', desc: 'Create or update a stack' },
+        { cmd: 'aws cloudformation describe-stack-events --stack-name app-prod --max-items 20', desc: 'Why did it fail?' },
+      ],
+    },
+    {
+      kind: 'kv',
+      title: 'Global options',
+      items: [
+        { k: '--profile name', v: 'Which credentials', mono: true },
+        { k: '--region eu-west-2', v: 'Override the region (London)', mono: true },
+        { k: '--output table | text | json | yaml', v: 'Output format; text for scripts', mono: true },
+        { k: "--query 'Reservations[].Instances[].InstanceId'", v: 'JMESPath: pick fields on the client', mono: true },
+        { k: '--no-cli-pager', v: 'Don’t open output in less', mono: true },
+        { k: '--dry-run', v: 'EC2: check permissions without doing it', mono: true },
+      ],
+    },
+    {
+      kind: 'gotchas',
+      title: 'Traps',
+      items: [
+        'Long-lived access keys in ~/.aws/credentials are the classic leak: use SSO or roles.',
+        'Region matters: a resource “missing” is often in another region.',
+        'Results page automatically; scripts may need --no-paginate or --max-items carefully.',
+        's3 sync --delete removes destination files: always run --dryrun first.',
+      ],
+    },
+  ],
+}

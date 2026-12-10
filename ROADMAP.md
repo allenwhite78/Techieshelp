@@ -541,7 +541,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 |---|---|---|---|---|
 | **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131), the Oracle Fusion walkthroughs (108–117), the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186) and the SAP walkthroughs (187–200): all 200 built. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
-| **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 28 of 36 live: networking, ArchiMate 3.2, C4, TOGAF, all of Windows and Microsoft 365 (PowerShell, Graph, Exchange Online, event IDs, Kerberos/NTLM, Robocopy, Group Policy, Conditional Access, Windows builds), and Linux and DevOps (permissions, systemd, Vim, Git, Docker, kubectl, cron, Bash, SSH). |
+| **Cheat sheets** | `/cheat-sheets` | 11 | ✅ Live | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. All 36 live: networking, Windows and Microsoft 365, Linux and DevOps, cloud (Azure CLI, AWS CLI, service equivalents, Bicep, Terraform), data (KQL, SQL joins, regular expressions) and architecture (ArchiMate 3.2, C4, TOGAF). |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | 🧪 Beta | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
@@ -755,7 +755,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Cheat sheets
 
-28 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
+36 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
 
 | # | Cheat sheet | Area | Status |
 |---|---|---|---|
@@ -784,14 +784,14 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 23 | **Cron syntax** <br>`/cheat-sheets/cron-syntax` | Linux and DevOps | ✅ Live |
 | 24 | **Bash one-liners** <br>`/cheat-sheets/bash-one-liners` | Linux and DevOps | ✅ Live |
 | 25 | **SSH and SSH config** <br>`/cheat-sheets/ssh-config` | Linux and DevOps | ✅ Live |
-| 26 | **Azure CLI** <br>`/cheat-sheets/azure-cli` | Cloud | 📋 Planned |
-| 27 | **AWS CLI** <br>`/cheat-sheets/aws-cli` | Cloud | 📋 Planned |
-| 28 | **Azure ↔ AWS ↔ Google Cloud equivalents** <br>`/cheat-sheets/cloud-service-equivalents` | Cloud | 📋 Planned |
-| 29 | **Bicep** <br>`/cheat-sheets/bicep` | Cloud | 📋 Planned |
-| 30 | **Terraform** <br>`/cheat-sheets/terraform` | Cloud | 📋 Planned |
-| 31 | **KQL (Kusto)** <br>`/cheat-sheets/kql` | Data | 📋 Planned |
-| 32 | **SQL joins** <br>`/cheat-sheets/sql-joins` | Data | 📋 Planned |
-| 33 | **Regular expressions** <br>`/cheat-sheets/regular-expressions` | Data | 📋 Planned |
+| 26 | **Azure CLI** <br>`/cheat-sheets/azure-cli` | Cloud | ✅ Live |
+| 27 | **AWS CLI** <br>`/cheat-sheets/aws-cli` | Cloud | ✅ Live |
+| 28 | **Azure ↔ AWS ↔ Google Cloud equivalents** <br>`/cheat-sheets/cloud-service-equivalents` | Cloud | ✅ Live |
+| 29 | **Bicep** <br>`/cheat-sheets/bicep` | Cloud | ✅ Live |
+| 30 | **Terraform** <br>`/cheat-sheets/terraform` | Cloud | ✅ Live |
+| 31 | **KQL (Kusto)** <br>`/cheat-sheets/kql` | Data | ✅ Live |
+| 32 | **SQL joins** <br>`/cheat-sheets/sql-joins` | Data | ✅ Live |
+| 33 | **Regular expressions** <br>`/cheat-sheets/regular-expressions` | Data | ✅ Live |
 | 34 | **ArchiMate 3.2 notation** <br>`/cheat-sheets/archimate-notation` | Architecture | ✅ Live |
 | 35 | **C4 model notation** <br>`/cheat-sheets/c4-model` | Architecture | ✅ Live |
 | 36 | **TOGAF ADM at a glance** <br>`/cheat-sheets/togaf-adm` | Architecture | ✅ Live |

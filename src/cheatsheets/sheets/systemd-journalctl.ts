@@ -73,8 +73,8 @@ export const sheet: Sheet = {
         { k: 'ProtectHome=yes', v: 'Hides /home and /root', mono: true },
         { k: 'PrivateTmp=yes', v: 'Its own /tmp', mono: true },
         { k: 'ReadWritePaths=/var/lib/app', v: 'The only places it may write', mono: true },
+        { k: 'systemd-analyze security app.service', v: 'Score a unit’s exposure', mono: true },
       ],
-      note: 'systemd-analyze security name.service scores a unit’s exposure.',
     },
     {
       kind: 'commands',
