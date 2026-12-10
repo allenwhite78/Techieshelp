@@ -18,7 +18,7 @@ export const exchangeSharedRoomScene: Scene = {
   edges: [
     { id: 'access', from: 'group', to: 'shared', kind: 'net:flow', route: 'straight', text: 'Full Access + Send As' },
     { id: 'book', from: 'calendar', to: 'room', kind: 'net:flow', route: 'straight', text: 'invite', hidden: true },
-    { id: 'approve', from: 'room', to: 'delegate', kind: 'net:link', route: 'straight', text: 'request', hidden: true },
+    { id: 'approve', from: 'room', to: 'delegate', kind: 'net:link', route: 'straight', hidden: true },
   ],
   steps: [
     { id: 'shared', title: 'A shared mailbox, no licence', caption: '{{sharedName}} is a shared mailbox: no licence up to 50 GB, and its own sign-in is blocked.', actions: [{ do: 'badge', target: 'shared', text: 'sign-in blocked', tone: 'ok', sticky: true }] },
