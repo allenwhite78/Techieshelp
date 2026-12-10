@@ -153,7 +153,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
                   <tbody>
                     {scene.steps.map((s, i) => (
                       <tr key={s.id} id={`step-${i + 1}`}>
-                        <th scope="row"><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{i + 1}. {s.title}</Link><br /><span className="muted">{s.caption}</span></th>
+                        <th scope="row"><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{i + 1}. {s.title}</Link><br /><span className="muted">{s.caption}</span><DepthNotes s={s} /></th>
                         {scene.comparison!.panes.map((p) => <td key={p.id}>{scene.comparison!.lines[s.id]?.[p.id]}</td>)}
                       </tr>
                     ))}
@@ -167,7 +167,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
                     <h3>{sc.title} <span className="muted">({sc.outcome === 'allow' ? 'allowed' : 'denied'})</span></h3>
                     <ol>
                       {scene.steps.slice(sc.first, sc.first + sc.count).map((s, i) => (
-                        <li key={s.id} id={`step-${sc.first + i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${sc.first + i + 1}`}>{s.title}</Link></strong>{s.caption}</li>
+                        <li key={s.id} id={`step-${sc.first + i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${sc.first + i + 1}`}>{s.title}</Link></strong>{s.caption}<DepthNotes s={s} /></li>
                       ))}
                     </ol>
                   </div>
@@ -177,7 +177,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
             ) : (
               <ol>
                 {scene.steps.map((s, i) => (
-                  <li key={s.id} id={`step-${i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{s.title}</Link></strong>{s.caption}</li>
+                  <li key={s.id} id={`step-${i + 1}`}><strong><Link href={`/walkthroughs/${w.slug}?step=${i + 1}`}>{s.title}</Link></strong>{s.caption}<DepthNotes s={s} /></li>
                 ))}
               </ol>
             )}
@@ -221,5 +221,17 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
         </aside>
       </div>
     </div>
+  )
+}
+
+/** Beginner and Expert captions, folded away under the default (Practitioner) one. */
+function DepthNotes({ s }: { s: { depths?: { beginner?: string; expert?: string } } }) {
+  if (!s.depths?.beginner && !s.depths?.expert) return null
+  return (
+    <details className="wt-depths">
+      <summary>Beginner and Expert versions</summary>
+      {s.depths.beginner && <p><b>Beginner:</b> {s.depths.beginner}</p>}
+      {s.depths.expert && <p><b>Expert:</b> {s.depths.expert}</p>}
+    </details>
   )
 }

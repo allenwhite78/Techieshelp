@@ -68,6 +68,10 @@ export function validateScene(s: Scene): SceneIssue[] {
     if (!st.title.trim()) err(where, 'missing title')
     if (!st.caption.trim()) err(where, 'missing caption')
     if (st.caption.length > CAPTION_MAX) err(where, `caption is ${st.caption.length} characters; keep it under ${CAPTION_MAX}`)
+    for (const [k, v] of Object.entries(st.depths ?? {})) {
+      if (v !== undefined && !v.trim()) err(where, `${k} caption is empty`)
+      if (v && v.length > CAPTION_MAX) err(where, `${k} caption is ${v.length} characters; keep it under ${CAPTION_MAX}`)
+    }
     for (const a of st.actions) checkAction(a, where)
   })
   function checkAction(a: Action, where: string) {

@@ -971,7 +971,7 @@ _The C4 & ArchiMate generator grows into a free, in-browser modelling app at /st
 | **D9 · Exports 2** | 📋 Planned | PowerPoint slides per view or story step, Visio from Chalkimate, and a Word architecture report. |
 | **D10 · Imports** | 📋 Planned | Open Group Exchange, Archi, draw.io, Mermaid, PlantUML and Structurizr, each with a conversion report. |
 | **D11 · Story builder** | 📋 Planned | Turn a diagram into an animated walkthrough and export it as MP4, WebM or GIF. |
-| **D12 · Drilldown and caption depth** | 📋 Planned | Open a detail view from any element, and Beginner, Practitioner and Expert captions. |
+| **D12 · Drilldown and caption depth** | 🛠 In development | Beginner, Practitioner and Expert captions with a switch in the player (C key) and in transcripts: live for the TLS 1.3, DNS, Kerberos and TCP walkthroughs, more in batches. Drilldown to a detail view comes with Studio. |
 | **D13–D14 · New diagram types** | 📋 Planned | ERD with SQL DDL, sequence, flowchart, state, timeline, request waterfall from HAR files, trees and data-flow with a STRIDE overlay. |
 | **D15 · Explainer articles** | 📋 Planned | A new article layout with live mini diagrams, and three launch explainers. |
 

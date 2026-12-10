@@ -85,6 +85,8 @@ export type Step = {
   title: string
   /** Plain English, about 240 characters at most. Says what happens and why. */
   caption: string
+  /** Optional captions at other depths (Diagram Studio handoff §7). `caption` is the Practitioner (default) depth. */
+  depths?: { beginner?: string; expert?: string }
   actions: Action[]
   /** Total step length in ms at 1×. Defaults to the animation plus reading time. */
   duration?: number
@@ -148,3 +150,7 @@ export const CATEGORY_LABELS: Record<WalkthroughCategory, string> = {
   developer: 'Developer',
   'enterprise-apps': 'Enterprise applications (Oracle, SAP)',
 }
+
+/** Caption depths (Diagram Studio handoff §7). Practitioner is the default and is always the step's `caption`. */
+export type CaptionDepth = 'beginner' | 'practitioner' | 'expert'
+export const DEPTH_LABELS: Record<CaptionDepth, string> = { beginner: 'Beginner', practitioner: 'Practitioner', expert: 'Expert' }
