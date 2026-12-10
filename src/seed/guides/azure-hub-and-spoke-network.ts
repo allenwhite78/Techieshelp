@@ -86,7 +86,7 @@ export const azureHubAndSpokeNetwork: GuideSeed = {
           { setting: 'Spoke 2', value: '{{spoke2Prefix}}', note: 'Workload subnet {{spoke2Subnet}}' },
         ],
       },
-      watchOut: 'Check the ranges against your on-premises and other cloud networks too, even if you’re not connecting them yet. Use the Subnet Calculator if you’re splitting a larger block.',
+      watchOut: 'Check the ranges against your on-premises and other cloud networks too, even if you’re not connecting them yet. Use the CIDR & Subnet Planner if you’re splitting a larger block.',
       verify: { expected: 'No two ranges overlap, and both firewall subnets are /26 inside the hub range.' },
       rollback: 'Nothing to undo: this step is planning only.',
       local: true,
@@ -247,10 +247,11 @@ export const azureHubAndSpokeNetwork: GuideSeed = {
   ],
   finalChecks: 'Every peering shows Connected; both workload subnets use rt-spokes; the route points at the firewall’s private IP; the firewall policy has only the rules you meant to add.',
   teardown: 'Delete the whole lab, firewall included, so the hourly charge stops:\n\naz group delete --name {{rg}} --yes\n\nIn the portal: Resource groups → {{rg}} → Delete resource group, and type the name to confirm. It can take ten minutes or more.',
+  related: { tools: ['cidr-subnet-planner', 'address-overlap-checker', 'firewall-rule-translator', 'cloud-naming-generator', 'iac-snippet-generator'], walkthroughs: ['azure-hub-spoke-packet-path', 'azure-landing-zone', 'private-endpoint-dns', 'cloud-private-connectivity'], articles: ['subnet-planning-azure-aws-guide', 'overlapping-ip-ranges-vnet-vpc-peering', 'firewall-rule-syntax-iptables-asa-nsg-aws'], cheatSheets: ['azure-cli', 'subnetting-cidr'], guides: ['fortigate-azure-site-to-site-vpn'] },
   nextSteps: [
     { label: 'Azure hub-and-spoke packet path (walkthrough)', href: '/walkthroughs/azure-hub-spoke-packet-path' },
     { label: 'Azure landing zone (walkthrough)', href: '/walkthroughs/azure-landing-zone' },
-    { label: 'Subnet Calculator', href: '/apps/subnet-calculator' },
+    { label: 'CIDR & Subnet Planner', href: '/apps/cidr-subnet-planner' },
     { label: 'FortiGate to Azure site-to-site VPN', href: '/guides/fortigate-azure-site-to-site-vpn' },
   ],
   faqs: [
