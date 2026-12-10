@@ -70,7 +70,7 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'azure-private-endpoint-dns', title: 'Azure private endpoint and private DNS', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-bastion', title: 'Azure Bastion', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-key-vault-managed-identity', title: 'Azure Key Vault with managed identity', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
-  { slug: 'azure-app-service-vnet-integration', title: 'App Service with virtual network integration', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
+  { slug: 'azure-app-service-vnet-integration', title: 'App Service with virtual network integration', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'aks-baseline-cluster', title: 'AKS baseline cluster', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-backup-vms', title: 'Azure Backup for virtual machines', wave: 'G2', category: 'backup', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-site-recovery', title: 'Azure Site Recovery', wave: 'G2', category: 'backup', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
