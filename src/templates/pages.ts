@@ -126,6 +126,204 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     cheatsheets: ['archimate-notation', 'c4-model', 'togaf-adm'],
     related: ['solution-architecture-document', 'architecture-decision-record', 'architecture-principles'],
   },
+  {
+    slug: 'high-level-design',
+    inShort:
+      'A high-level design (HLD) shows the main parts of a solution and how they connect: components, integrations, data and the key decisions, before anyone writes build detail. It is what reviewers use to check the approach is sound. This free Word template gives you every section with prompts and guidance.',
+    about: [
+      'Write an HLD once you understand the requirements and before detailed build work starts. It answers "what are we building and how does it fit together?" for architects, security, the delivery team and the people who will run the service.',
+      'The template covers scope and assumptions, a requirements summary that shows how the design responds, a solution overview diagram, components, integrations, data ownership and flows, key decisions linked to ADRs, non-functional design, security, environments and deployment, risks and open questions, and approvals.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between a high-level and a low-level design?',
+        answer: 'A high-level design describes components, connections and decisions. A low-level design adds what is needed to build it: names, addresses, configuration, identities and test steps.',
+      },
+      {
+        question: 'How long should a high-level design be?',
+        answer: 'Usually ten to twenty pages. If it grows much longer, detail is creeping in that belongs in the low-level design or in separate documents such as interface specifications.',
+      },
+      {
+        question: 'Which diagram should go in an HLD?',
+        answer: 'One overview most readers can follow, such as a C4 container diagram or an ArchiMate application view, plus a data flow diagram where personal or sensitive data moves.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['hld-generator', 'architecture-diagram-generator', 'nfr-builder', 'adr-generator'],
+    articles: ['high-level-design-document-template', 'writing-non-functional-requirements', 'c4-vs-archimate-architecture-diagrams', 'architecture-decision-records-guide'],
+    walkthroughs: ['c4-zoom', 'request-through-all-layers', 'well-architected-tradeoffs'],
+    cheatsheets: ['c4-model', 'archimate-notation'],
+    related: ['low-level-design', 'solution-architecture-document', 'architecture-decision-record'],
+  },
+  {
+    slug: 'low-level-design',
+    inShort:
+      'A low-level design (LLD) turns an approved high-level design into build-ready detail: every resource and its name, network ranges and rules, identities and permissions, configuration, monitoring, backup and test. Someone should be able to build or rebuild the service from it. This free Word template lays it out as tables you can fill in.',
+    about: [
+      'Write the LLD after the high-level design is agreed and before build starts, and keep it current as the service changes. Engineers build from it, security reviews it, and operations use it to support and recover the service.',
+      'The template covers scope and references, a resource inventory, naming and tagging, the network address plan, connectivity, DNS and firewall rules, identity and access, configuration, monitoring and alerting, backup and recovery, deployment, the test approach, and open items with approvals.',
+    ],
+    faqs: [
+      {
+        question: 'Should secrets go in a low-level design?',
+        answer: 'No. Record where each secret is kept, such as a Key Vault and secret name, and who can read it, but never the value.',
+      },
+      {
+        question: 'Do I need an LLD if everything is infrastructure as code?',
+        answer: 'Often a shorter one. Link to the code for configuration detail, and keep the LLD for the things code does not explain well: the address plan, access model, monitoring, recovery and tests.',
+      },
+      {
+        question: 'Who approves a low-level design?',
+        answer: 'Usually the technical lead, a security reviewer and the team that will operate the service, after the high-level design has been approved.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['cidr-subnet-planner', 'firewall-rule-translator', 'iac-snippet-generator', 'cloud-naming-generator'],
+    articles: ['subnet-planning-azure-aws-guide', 'cloud-naming-convention-azure-aws-gcp', 'cloud-tagging-strategy', 'terraform-vs-bicep-secure-defaults'],
+    walkthroughs: ['azure-hub-spoke-packet-path', 'private-endpoint-dns', 'azure-managed-identity-key-vault'],
+    cheatsheets: ['subnetting-cidr', 'common-ports'],
+    related: ['high-level-design', 'solution-architecture-document', 'runbook'],
+  },
+  {
+    slug: 'architecture-decision-record',
+    inShort:
+      'An architecture decision record (ADR) captures one significant decision: the context, the options considered, what was decided and the consequences. A set of ADRs becomes the memory of why a system is the way it is. This free Word template gives you a one-decision record and a decision log.',
+    about: [
+      'Write an ADR when a decision is hard to reverse, affects several teams, or will puzzle someone later: choosing a database, an integration pattern, a hosting model. Write it when the decision is made, keep it short, and never rewrite an accepted one; supersede it instead.',
+      'The template has sections for context, decision drivers, options with pros and cons, the decision stated in one sentence, positive and negative consequences, compliance and review, related decisions, and a decision log table to index the set.',
+    ],
+    faqs: [
+      {
+        question: 'What is an architecture decision record?',
+        answer: 'A short document that records one architectural decision, why it was made, the alternatives and its consequences, so future teams understand the reasoning.',
+      },
+      {
+        question: 'What happens when a decision changes?',
+        answer: 'Write a new ADR with the new decision and set the old one to Superseded, linking the two. Keeping the old record shows how thinking evolved.',
+      },
+      {
+        question: 'Where should ADRs be kept?',
+        answer: 'Somewhere close to the work and easy to search: a shared folder or wiki for documents, or a docs/adr folder in the code repository for Markdown versions.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['adr-generator', 'decision-matrix', 'architecture-principles'],
+    articles: ['architecture-decision-records-guide', 'weighted-decision-matrix-guide', 'writing-architecture-principles'],
+    walkthroughs: ['arb-decision-flow', 'motivation-chain'],
+    cheatsheets: ['togaf-adm'],
+    related: ['solution-architecture-document', 'high-level-design', 'architecture-review-board-pack'],
+  },
+  {
+    slug: 'change-request',
+    inShort:
+      'A change request asks the change advisory board (CAB) to approve a change to a live service. It explains what is changing and why, the risk and impact, how it was tested, the implementation steps and how to back out. This free Word template gives you every section the board expects.',
+    about: [
+      'Use it for normal changes that need approval, and keep a lighter version for pre-approved standard changes. Submit it before your board’s cut-off with the test evidence attached; incomplete back-out plans are the most common reason changes are sent back.',
+      'The template opens with a summary table of reference, window, impact and risk, then covers the reason for the change, scope and impact, a risk assessment with mitigations, testing with evidence, a numbered implementation plan with checks, a back-out plan with a decision point, verification, communication and approvals.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between standard, normal and emergency changes?',
+        answer: 'Standard changes are low-risk, repeatable and pre-approved. Normal changes go to the change board for assessment. Emergency changes fix urgent problems and are approved quickly by a smaller group, then reviewed afterwards.',
+      },
+      {
+        question: 'What makes a good back-out plan?',
+        answer: 'Clear steps that have been tested, the time they take, and a decision point that says when you will back out, so nobody debates it in the middle of the night.',
+      },
+      {
+        question: 'How do I rate the risk of a change?',
+        answer: 'Combine how likely it is to go wrong with how bad the impact would be, and lower it with mitigations such as testing, a maintenance window and a rehearsed back-out.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['change-risk-assessment', 'raci-matrix-builder', 'incident-comms-builder'],
+    articles: ['change-risk-assessment-cab', 'major-incident-communication-templates'],
+    walkthroughs: ['change-advisory-board', 'blue-green-vs-canary'],
+    cheatsheets: ['http-status-codes'],
+    related: ['runbook', 'post-incident-review', 'disaster-recovery-plan'],
+  },
+  {
+    slug: 'disaster-recovery-plan',
+    inShort:
+      'A disaster recovery (DR) plan says how you bring technology services back after a major failure: recovery objectives for each service, who does what, how a disaster is declared and the step-by-step recovery. It has to work when your usual systems do not. This free Word template gives you the structure with prompts and guidance.',
+    about: [
+      'Write a DR plan for every service the business cannot do without, agree its recovery time and recovery point objectives with the business, and test it. Keep a copy outside your main systems, because a plan stored only on the failed platform is no help.',
+      'The template covers purpose and scope, recovery objectives by service, scenarios such as region loss and ransomware, roles, contacts and suppliers, invocation, recovery procedures with failover, restore and failback, communication, and a testing and maintenance record.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between RTO and RPO?',
+        answer: 'The recovery time objective (RTO) is how long a service can be down. The recovery point objective (RPO) is how much data, measured in time, you can afford to lose.',
+      },
+      {
+        question: 'How is a disaster recovery plan different from a business continuity plan?',
+        answer: 'A DR plan recovers technology. A business continuity plan keeps the business running while it is unavailable, covering people, places, suppliers and manual workarounds.',
+      },
+      {
+        question: 'How often should a DR plan be tested?',
+        answer: 'At least once a year, with smaller tests such as restores and tabletop walkthroughs more often, and after any major change to the service.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['ha-dr-planner', 'backup-retention-calculator', 'sla-downtime-calculator'],
+    articles: ['rpo-rto-disaster-recovery-strategy', 'backup-storage-retention-gfs-3-2-1', 'sla-uptime-downtime-composite-sla'],
+    walkthroughs: ['dr-failover-failback', 'backup-3-2-1-restore', 'database-replication-failover'],
+    cheatsheets: ['dns-record-types'],
+    related: ['business-continuity-plan', 'runbook', 'post-incident-review'],
+  },
+  {
+    slug: 'runbook',
+    inShort:
+      'A runbook, or standard operating procedure, gives step-by-step instructions for one operational task, such as rotating a certificate or failing over a database. A good one can be followed by an on-call engineer who has never done the task before. This free Word template has numbered steps with commands and checks, plus rollback and escalation.',
+    about: [
+      'Write a runbook for every task that is done under pressure, rarely, or by more than one person, and link it from the alert or ticket that triggers it. Test it by having someone else follow it, and update it whenever it slows them down.',
+      'The template covers purpose and trigger, prerequisites and access, a numbered procedure table with the exact command and expected result for each step, verification, rollback, troubleshooting, escalation and change history.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between a runbook and a playbook?',
+        answer: 'A runbook gives exact steps for one task. A playbook describes how to handle a type of situation, such as a security incident, and may point to several runbooks.',
+      },
+      {
+        question: 'Should runbooks include commands?',
+        answer: 'Yes, the exact commands or console paths, with the expected result after each, so the reader can tell whether a step worked.',
+      },
+      {
+        question: 'How do I keep runbooks up to date?',
+        answer: 'Give each one an owner, review it after every use and every change to the service, and test it on a schedule.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['powershell-admin-builder', 'incident-response-playbooks', 'kb-article-builder'],
+    articles: ['writing-knowledge-base-articles', 'toil-automation-roi', 'fair-oncall-rota'],
+    walkthroughs: ['alert-on-call-postmortem', 'incident-lifecycle'],
+    cheatsheets: ['common-ports', 'tls-versions-cipher-suites'],
+    related: ['change-request', 'disaster-recovery-plan', 'service-handover'],
+  },
 ]
 
 export const getTemplatePage = (slug: string) => TEMPLATE_PAGES.find((p) => p.slug === slug) ?? null

@@ -1,0 +1,127 @@
+# Low-Level Design (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: low-level-design
+name: Low-Level Design
+format: word
+category: architecture
+version: '1.0'
+summary: A build-ready low-level design with resource inventory, naming, networking, identity and access, configuration, monitoring, backup, deployment and test.
+cover:
+  label: Low-level design
+  title: '[Solution name]'
+  subtitle: Low-Level Design
+  fields:
+    - [High-level design, '[Link to the approved HLD]']
+    - [Owner, '[Technical lead]']
+    - [Status, '[Draft / For review / Approved]']
+howToUse:
+  - Start from the approved high-level design; this document adds the detail needed to build it.
+  - Replace each grey prompt by clicking it and typing. Use tables rather than prose wherever you can.
+  - Keep secrets out. Reference where a secret lives (for example a Key Vault name), never its value.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Scope and references
+    blocks:
+      - prompt: '[State which parts of the HLD this document details and anything deliberately left out.]'
+      - table:
+          columns: [Document, Version, Link]
+          rows:
+            - ['[High-level design]', '[1.0]', '[Link]']
+            - ['[Architecture decision records]', '[—]', '[Link]']
+            - ['[Naming and tagging standard]', '[2.1]', '[Link]']
+  - title: Resource inventory
+    blocks:
+      - guidance: Every resource that will be built, in each environment. This table becomes the checklist for build and for infrastructure as code.
+      - table:
+          columns: [Resource, Name, Type and SKU, Region, Environment]
+          rows:
+            - ['[Resource group]', '[rg-orders-prod-uks]', '[—]', '[UK South]', '[Production]']
+            - ['[App]', '[ca-orders-api-prod-uks]', '[Container Apps, consumption]', '[UK South]', '[Production]']
+            - ['[Database]', '[sqldb-orders-prod-uks]', '[Azure SQL, General Purpose 4 vCore, zone-redundant]', '[UK South]', '[Production]']
+            - ['[Key vault]', '[kv-orders-prod-uks]', '[Standard, RBAC]', '[UK South]', '[Production]']
+  - title: Naming and tagging
+    blocks:
+      - prompt: '[Name the convention used, e.g. <type>-<workload>-<env>-<region>, and any exceptions.]'
+      - table:
+          columns: [Tag, Value, Required]
+          rows:
+            - ['[cost-centre]', '[CC4102]', '[Yes]']
+            - ['[owner]', '[orders-team@contoso.com]', '[Yes]']
+            - ['[env]', '[prod]', '[Yes]']
+  - title: Network design
+    subsections:
+      - title: Address plan
+        blocks:
+          - table:
+              columns: [Network or subnet, Address range, Purpose, Security group]
+              rows:
+                - ['[vnet-orders-prod-uks]', '[10.20.0.0/22]', '[Workload network]', '[—]']
+                - ['[snet-apps]', '[10.20.0.0/24]', '[Container Apps environment]', '[nsg-apps]']
+                - ['[snet-private-endpoints]', '[10.20.1.0/26]', '[Private endpoints]', '[nsg-pe]']
+      - title: Connectivity and DNS
+        blocks:
+          - prompt: '[Describe peering to the hub, routes to on-premises, private DNS zones and outbound internet access.]'
+      - title: Firewall and security rules
+        blocks:
+          - table:
+              columns: [Name, Source, Destination, Port and protocol, Action, Reason]
+              rows:
+                - ['[allow-apps-to-sql]', '[snet-apps]', '[snet-private-endpoints]', '[1433/TCP]', '[Allow]', '[API to database]']
+                - ['[deny-all-inbound]', '[Any]', '[Any]', '[Any]', '[Deny]', '[Default deny]']
+  - title: Identity and access
+    blocks:
+      - table:
+          columns: [Identity, Type, Role or permission, Scope]
+          rows:
+            - ['[ca-orders-api]', '[Managed identity]', '[Key Vault Secrets User]', '[kv-orders-prod-uks]']
+            - ['[ca-orders-api]', '[Managed identity]', '[db_datareader, db_datawriter]', '[sqldb-orders-prod-uks]']
+            - ['[Orders support team]', '[Entra group]', '[Reader]', '[rg-orders-prod-uks]']
+      - guidance: Prefer managed identities and groups to individual accounts. Note any privileged access and how it is granted (for example PIM).
+  - title: Configuration
+    blocks:
+      - guidance: Settings someone would need to rebuild the service. Where configuration lives in code, link to it instead of repeating it.
+      - table:
+          columns: [Component, Setting, Value, Source]
+          rows:
+            - ['[Order API]', '[Minimum replicas]', '[2]', '[IaC: main.bicep]']
+            - ['[Order API]', '[Database connection]', '[From Key Vault secret OrdersDb]', '[App setting]']
+            - ['[Database]', '[TLS minimum version]', '[1.2]', '[IaC]']
+  - title: Monitoring and alerting
+    blocks:
+      - table:
+          columns: [Signal, Threshold, Alert to, Runbook]
+          rows:
+            - ['[API 5xx rate]', '[> 2% for 5 min]', '[Orders on-call]', '[Link]']
+            - ['[Database CPU]', '[> 80% for 15 min]', '[Platform team]', '[Link]']
+            - ['[Queue length]', '[> 1,000 messages]', '[Orders on-call]', '[Link]']
+  - title: Backup and recovery
+    blocks:
+      - table:
+          columns: [Component, Backup method, Frequency and retention, Restore tested]
+          rows:
+            - ['[Database]', '[Automated point-in-time restore]', '[Continuous, 35 days; weekly LTR 1 year]', '[Date]']
+            - ['[Configuration]', '[Infrastructure as code in Git]', '[Every change]', '[Date]']
+      - prompt: '[Describe the recovery steps or link to the DR plan.]'
+  - title: Deployment
+    blocks:
+      - prompt: '[Describe the pipeline: build, test, approval gates and how each environment is deployed.]'
+      - bullets: ['[Pipeline name and link]', '[Infrastructure as code repository]', '[Release approval process]']
+  - title: Test approach
+    blocks:
+      - table:
+          columns: [Test, What it proves, Owner]
+          rows:
+            - ['[Connectivity tests]', '[Every flow in the firewall table works]', '[Name]']
+            - ['[Failover test]', '[Zone loss does not stop the service]', '[Name]']
+            - ['[Restore test]', '[Database restores within RTO]', '[Name]']
+  - title: Open items and approvals
+    blocks:
+      - table:
+          columns: [Item, Owner, Due]
+          rows:
+            - ['[Open item]', '[Name]', '[Date]']
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Technical lead]', '[Name]', '[Approved / Changes needed]', '[Date]']
+            - ['[Security]', '[Name]', '[Decision]', '[Date]']
+            - ['[Operations]', '[Name]', '[Decision]', '[Date]']

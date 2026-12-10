@@ -1,0 +1,100 @@
+# Change Request / CAB submission (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: change-request
+name: Change Request
+format: word
+category: projects
+version: '1.0'
+summary: A change request for the change advisory board, covering what changes and why, risk and impact, testing, the implementation and back-out plans, and approvals.
+cover:
+  label: Change request
+  title: '[Change title]'
+  subtitle: Change Request (CAB submission)
+  fields:
+    - [Change reference, '[CHG-0000]']
+    - [Change type, '[Standard / Normal / Emergency]']
+    - [Requested by, '[Name, team]']
+howToUse:
+  - Submit it in time for the change board's cut-off, usually two working days before the meeting.
+  - Replace each grey prompt by clicking it and typing. Write for someone who does not know the system.
+  - The back-out plan and the test evidence are what the board looks at most; don't leave them thin.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Summary
+    blocks:
+      - table:
+          columns: [Field, Detail]
+          rows:
+            - [Change reference, '[CHG-0000]']
+            - [Services affected, '[Service names]']
+            - [Proposed window, '[Date, start and end time, time zone]']
+            - [Expected service impact, '[None / degraded / outage of n minutes]']
+            - [Risk rating, '[Low / Medium / High]']
+            - [Implementer, '[Name]']
+            - [Linked records, '[Incident, problem or project references]']
+      - prompt: '[In two or three sentences: what is changing and what users will notice.]'
+  - title: Reason for the change
+    blocks:
+      - guidance: Why now? Link to the incident, problem, vulnerability, request or project that drives it. Say what happens if the change is not made.
+      - prompt: '[Describe the reason and the benefit.]'
+      - prompt: '[Describe the consequence of not making the change.]'
+  - title: Scope and impact
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - ['[Systems and components]', '[Servers, services, configuration items]']
+            - ['[Users and sites affected]', '[Who notices and how]']
+            - ['[Dependencies]', '[Upstream and downstream services]']
+            - ['[Conflicts]', '[Other changes or events in the same window]']
+  - title: Risk assessment
+    blocks:
+      - guidance: Rate likelihood and impact honestly. A risky change with a solid back-out plan is easier to approve than a "low risk" change with none.
+      - table:
+          columns: [Risk, Likelihood, Impact, Mitigation]
+          rows:
+            - ['[The upgrade fails part way]', '[Low]', '[High]', '[Snapshot first; back-out plan below]']
+            - ['[Users see errors during cut-over]', '[Medium]', '[Low]', '[Out of hours; status page updated]']
+  - title: Testing
+    blocks:
+      - table:
+          columns: [Test, Environment, Result, Evidence]
+          rows:
+            - ['[Change applied and service checked]', '[Test]', '[Pass]', '[Link]']
+            - ['[Back-out rehearsed]', '[Test]', '[Pass]', '[Link]']
+  - title: Implementation plan
+    blocks:
+      - guidance: Numbered steps with who does each and how long it takes. Include checks between steps so you know when to stop.
+      - table:
+          columns: ['#', Step, Owner, Duration, Check]
+          rows:
+            - ['1', '[Notify service desk; change starts]', '[Name]', '[5 min]', '[Ticket updated]']
+            - ['2', '[Take snapshot / backup]', '[Name]', '[15 min]', '[Backup completed]']
+            - ['3', '[Apply the change]', '[Name]', '[30 min]', '[No errors in logs]']
+            - ['4', '[Post-change checks]', '[Name]', '[15 min]', '[Checks below pass]']
+  - title: Back-out plan
+    blocks:
+      - note: 'Decision point: if [condition], we will back out by [time]. Back-out takes about [n] minutes.'
+      - table:
+          columns: ['#', Step, Owner, Duration]
+          rows:
+            - ['1', '[Stop the change]', '[Name]', '[5 min]']
+            - ['2', '[Restore snapshot / previous version]', '[Name]', '[20 min]']
+            - ['3', '[Confirm service restored]', '[Name]', '[10 min]']
+  - title: Verification
+    blocks:
+      - bullets: ['[Service health check passes]', '[Key user journey tested by a business user]', '[Monitoring shows no new errors for 30 minutes]']
+  - title: Communication
+    blocks:
+      - table:
+          columns: [Audience, Message, When, Channel]
+          rows:
+            - ['[Users]', '[Planned maintenance notice]', '[2 days before]', '[Email / status page]']
+            - ['[Service desk]', '[What to expect and who to call]', '[Day before]', '[Teams channel]']
+  - title: Approvals
+    blocks:
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Change manager]', '[Name]', '[Approved / Rejected / Deferred]', '[Date]']
+            - ['[Service owner]', '[Name]', '[Decision]', '[Date]']
+            - ['[Technical approver]', '[Name]', '[Decision]', '[Date]']

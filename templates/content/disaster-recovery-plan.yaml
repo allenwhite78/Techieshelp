@@ -1,0 +1,103 @@
+# Disaster Recovery Plan (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: disaster-recovery-plan
+name: Disaster Recovery Plan
+format: word
+category: operations
+version: '1.0'
+summary: A disaster recovery plan with scope, recovery objectives by service, scenarios, roles and contacts, invocation, recovery steps, testing and maintenance.
+cover:
+  label: Disaster recovery
+  title: '[Service or system name]'
+  subtitle: Disaster Recovery Plan
+  fields:
+    - [Plan owner, '[Name, role]']
+    - [Last tested, '[Date]']
+    - [Next review, '[Date]']
+howToUse:
+  - Write it so someone who did not build the system can follow it at 3 a.m.
+  - Keep a copy somewhere that still works when your main systems don't, such as printed or offline.
+  - Test it at least once a year and update it after every test and every real invocation.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Purpose and scope
+    blocks:
+      - prompt: '[Describe which services and systems this plan recovers, and which it does not.]'
+      - note: 'This plan covers technology recovery. Keeping the business running while systems are down is covered by the Business Continuity Plan: [link].'
+  - title: Recovery objectives
+    blocks:
+      - guidance: The RTO is how long the service can be down; the RPO is how much data you can afford to lose. Agree them with the business, then design to meet them.
+      - table:
+          columns: [Service, Tier, RTO, RPO, Recovery approach]
+          rows:
+            - ['[Order processing]', '[1]', '[4 hours]', '[15 minutes]', '[Fail over to the secondary region]']
+            - ['[Reporting]', '[3]', '[3 days]', '[24 hours]', '[Restore from backup]']
+  - title: Scenarios
+    blocks:
+      - table:
+          columns: [Scenario, Example, Response]
+          rows:
+            - ['[Site or region loss]', '[Datacentre outage, cloud region down]', '[Section: Recovery procedures, fail over]']
+            - ['[Data corruption or ransomware]', '[Encrypted or deleted data]', '[Restore from immutable backup]']
+            - ['[Key supplier failure]', '[SaaS or network provider outage]', '[Supplier contacts; workarounds]']
+            - ['[Loss of a critical component]', '[Database server, firewall]', '[Rebuild from code or restore]']
+  - title: Roles and contacts
+    blocks:
+      - table:
+          columns: [Role, Name, Deputy, Phone]
+          rows:
+            - ['[DR lead]', '[Name]', '[Name]', '[Number]']
+            - ['[Technical recovery lead]', '[Name]', '[Name]', '[Number]']
+            - ['[Communications]', '[Name]', '[Name]', '[Number]']
+            - ['[Business owner]', '[Name]', '[Name]', '[Number]']
+      - table:
+          columns: [Supplier, Service, Support contact, Contract reference]
+          rows:
+            - ['[Cloud provider]', '[Hosting]', '[Number / portal]', '[Reference]']
+            - ['[Backup provider]', '[Backups]', '[Number / portal]', '[Reference]']
+  - title: Invocation
+    blocks:
+      - guidance: Who can declare a disaster, on what evidence, and how quickly. Decide in advance so nobody waits for permission.
+      - table:
+          columns: [Step, Detail]
+          rows:
+            - ['[Trigger]', '[e.g. service down for more than 1 hour with no fix in sight]']
+            - ['[Who decides]', '[DR lead, or deputy]']
+            - ['[How people are called]', '[Call tree, paging tool, out-of-band chat]']
+            - ['[Where the team meets]', '[Bridge link or room]']
+  - title: Recovery procedures
+    subsections:
+      - title: Before you start
+        blocks:
+          - bullets: ['[Confirm the scope of the outage]', '[Check backups and replicas are healthy and not affected]', '[Start the incident log]']
+      - title: Recovery steps
+        blocks:
+          - table:
+              columns: ['#', Step, Owner, Check]
+              rows:
+                - ['1', '[Stop writes to the primary, if still running]', '[Name]', '[No new transactions]']
+                - ['2', '[Promote the secondary database]', '[Name]', '[Database writable]']
+                - ['3', '[Redirect traffic (DNS or load balancer)]', '[Name]', '[Health checks green]']
+                - ['4', '[Run smoke tests]', '[Name]', '[Key journeys pass]']
+      - title: Restore from backup
+        blocks:
+          - prompt: '[Step-by-step restore, including where backups are, who has access and how to verify integrity.]'
+      - title: Failback
+        blocks:
+          - prompt: '[How and when to return to the primary site, and how data written during the outage is kept.]'
+  - title: Communication
+    blocks:
+      - table:
+          columns: [Audience, Message, Who sends, When]
+          rows:
+            - ['[Staff]', '[What is affected, workarounds]', '[Communications]', '[Within 30 minutes]']
+            - ['[Customers]', '[Status page update]', '[Communications]', '[Within 1 hour]']
+            - ['[Regulator, if required]', '[Notification]', '[Business owner]', '[As required]']
+  - title: Testing and maintenance
+    blocks:
+      - table:
+          columns: [Test type, Frequency, Last done, Result]
+          rows:
+            - ['[Tabletop walkthrough]', '[Twice a year]', '[Date]', '[Result]']
+            - ['[Restore test]', '[Quarterly]', '[Date]', '[Result]']
+            - ['[Full failover]', '[Yearly]', '[Date]', '[Result]']
+      - prompt: '[List the changes made after the last test.]'

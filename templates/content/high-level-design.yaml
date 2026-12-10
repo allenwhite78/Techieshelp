@@ -1,0 +1,128 @@
+# High-Level Design (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: high-level-design
+name: High-Level Design
+format: word
+category: architecture
+version: '1.0'
+summary: A high-level design for one solution, covering scope, the component view, integrations, data, key decisions, non-functional design, risks and open questions.
+cover:
+  label: High-level design
+  title: '[Solution name]'
+  subtitle: High-Level Design
+  fields:
+    - [Project, '[Project or change name]']
+    - [Owner, '[Solution architect]']
+    - [Status, '[Draft / For review / Approved]']
+howToUse:
+  - Write the HLD once the requirements are understood and before detailed build work starts.
+  - Replace each grey prompt by clicking it and typing.
+  - Keep it at the level of components and connections. Configuration, addresses and settings belong in the low-level design.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Purpose and scope
+    blocks:
+      - guidance: Say what this design covers and what it does not, so reviewers know where the edges are.
+      - prompt: '[Describe the solution, the problem it solves and the outcome it supports.]'
+    subsections:
+      - title: In scope
+        blocks:
+          - bullets: ['[Capability or system in scope]', '[Integration in scope]', '[Environment in scope]']
+      - title: Out of scope
+        blocks:
+          - bullets: ['[Item and where it is covered instead]', '[Item]']
+      - title: Assumptions and constraints
+        blocks:
+          - table:
+              columns: [Type, Description, Impact if wrong]
+              rows:
+                - ['[Assumption]', '[The identity platform is Microsoft Entra ID]', '[Rework of sign-in design]']
+                - ['[Constraint]', '[Must run in the UK region]', '[Limits service choice]']
+  - title: Requirements summary
+    blocks:
+      - guidance: Summarise only what shapes the design. Link to the full requirements rather than copying them.
+      - table:
+          columns: [Ref, Requirement, Design response]
+          rows:
+            - ['[FR-01]', '[Users can submit an order online]', '[Web front end and order API]']
+            - ['[NFR-01]', '[99.9% availability]', '[Zone-redundant deployment]']
+            - ['[NFR-02]', '[RPO 15 minutes, RTO 4 hours]', '[Geo-replicated database backups]']
+  - title: Solution overview
+    blocks:
+      - guidance: One diagram and a paragraph a non-specialist can follow. A C4 container diagram or an ArchiMate application view works well.
+      - figure: '[Insert the solution overview diagram]'
+      - prompt: '[Explain the diagram: the main parts, who uses them and how they connect.]'
+  - title: Components
+    blocks:
+      - guidance: One row per component. Say what it does and what it is built on, not how it is configured.
+      - table:
+          columns: [Component, Responsibility, Technology, Hosting]
+          rows:
+            - ['[Web front end]', '[Customer ordering pages]', '[React]', '[Azure App Service]']
+            - ['[Order API]', '[Validates and stores orders]', '[.NET]', '[Azure Container Apps]']
+            - ['[Order database]', '[System of record for orders]', '[Azure SQL Database]', '[PaaS, zone-redundant]']
+  - title: Integrations
+    blocks:
+      - table:
+          columns: [From, To, Purpose, Pattern, Data]
+          rows:
+            - ['[Order API]', '[ERP]', '[Create sales orders]', '[Event via message queue]', '[Order header and lines]']
+            - ['[ERP]', '[Order API]', '[Stock levels]', '[REST API, every 5 minutes]', '[Stock by SKU]']
+      - guidance: For each integration, name the pattern (API, event, file, batch) and who owns the interface. Detail such as field mappings belongs in the LLD or an interface specification.
+  - title: Data
+    subsections:
+      - title: Main data and its owner
+        blocks:
+          - table:
+              columns: [Data, System of record, Classification, Retention]
+              rows:
+                - ['[Orders]', '[Order database]', '[Confidential]', '[7 years]']
+                - ['[Customer contact details]', '[CRM]', '[Personal data]', '[2 years after last order]']
+      - title: Data flows
+        blocks:
+          - figure: '[Insert a data flow diagram if personal or sensitive data moves between systems]'
+  - title: Key decisions
+    blocks:
+      - guidance: List the decisions that shaped the design. Record each significant one as an Architecture Decision Record and link it here.
+      - table:
+          columns: [ID, Decision, Rationale, ADR]
+          rows:
+            - ['[D-01]', '[Use PaaS rather than VMs]', '[Less operational effort, built-in HA]', '[ADR-0007]']
+            - ['[D-02]', '[Events for ERP integration]', '[Decouples order intake from ERP availability]', '[ADR-0008]']
+  - title: Non-functional design
+    blocks:
+      - table:
+          columns: [Quality, Target, How the design meets it]
+          rows:
+            - ['[Availability]', '[99.9%]', '[Zone-redundant services, health probes]']
+            - ['[Performance]', '[p95 < 500 ms]', '[Caching, autoscale on CPU and queue length]']
+            - ['[Security]', '[Least privilege, encryption]', '[Managed identities, private endpoints, TLS 1.2+]']
+            - ['[Recoverability]', '[RPO 15 min, RTO 4 h]', '[Point-in-time restore, paired-region backups]']
+            - ['[Operability]', '[Alert within 5 minutes]', '[Central logging and alerts on golden signals]']
+  - title: Security overview
+    blocks:
+      - guidance: Cover identity, network boundaries, data protection and secrets at a high level. Note anything that needs a security review or a DPIA.
+      - prompt: '[Describe how users and services authenticate, where the trust boundaries are and how data is protected.]'
+  - title: Environments and deployment
+    blocks:
+      - table:
+          columns: [Environment, Purpose, Notes]
+          rows:
+            - ['[Development]', '[Build and unit test]', '[Shared, non-production data]']
+            - ['[Test]', '[Integration and user testing]', '[Masked copy of production data]']
+            - ['[Production]', '[Live service]', '[Change-controlled]']
+      - prompt: '[Describe how changes are built and released, for example a CI/CD pipeline with approvals.]'
+  - title: Risks, issues and open questions
+    blocks:
+      - table:
+          columns: [Type, Description, Owner, Action]
+          rows:
+            - ['[Risk]', '[ERP API rate limits may slow stock updates]', '[Name]', '[Agree limits with ERP team]']
+            - ['[Question]', '[Is a second region needed for DR?]', '[Name]', '[Decide at design review]']
+  - title: Approvals
+    blocks:
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Solution architect]', '[Name]', '[Approved / Changes needed]', '[Date]']
+            - ['[Security architect]', '[Name]', '[Decision]', '[Date]']
+            - ['[Service owner]', '[Name]', '[Decision]', '[Date]']

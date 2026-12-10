@@ -1,0 +1,69 @@
+# Architecture Decision Record (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: architecture-decision-record
+name: Architecture Decision Record
+format: word
+category: architecture
+version: '1.0'
+summary: One architecture decision recorded properly, with context, drivers, options, the decision, consequences and review, plus a decision log for the set.
+cover:
+  label: Architecture decision record
+  title: 'ADR-[0000]: [Short decision title]'
+  subtitle: Architecture Decision Record
+  fields:
+    - [Status, '[Proposed / Accepted / Superseded by ADR-0000]']
+    - [Date, '[Date]']
+    - [Decision owner, '[Name, role]']
+howToUse:
+  - Write one ADR per significant decision, when the decision is made, not months later.
+  - Keep it short. One or two pages is normal; link to supporting analysis rather than pasting it in.
+  - Never rewrite an accepted ADR. If the decision changes, write a new one and mark this one Superseded.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Context
+    blocks:
+      - guidance: What is the situation that forces a decision? Write it so someone joining in two years understands why this mattered. State facts and constraints, not the answer.
+      - prompt: '[Describe the problem, the current situation and why a decision is needed now.]'
+  - title: Decision drivers
+    blocks:
+      - bullets: ['[Driver, e.g. must meet 99.9% availability]', '[Driver, e.g. team skills in .NET]', '[Driver, e.g. budget under £50,000 a year]']
+  - title: Options considered
+    blocks:
+      - guidance: Include doing nothing if it is realistic. Two to four options is typical. Score them against the drivers so the reasoning is visible.
+      - table:
+          columns: [Option, Summary, Pros, Cons]
+          rows:
+            - ['[Option 1]', '[Short description]', '[Pros]', '[Cons]']
+            - ['[Option 2]', '[Short description]', '[Pros]', '[Cons]']
+            - ['[Option 3: do nothing]', '[Keep the current approach]', '[No cost or change]', '[Problem remains]']
+  - title: Decision
+    blocks:
+      - note: 'We will [state the decision in one sentence, in the active voice].'
+      - prompt: '[Explain why this option was chosen over the others, referring to the drivers.]'
+  - title: Consequences
+    blocks:
+      - guidance: Every decision has costs. Record the good and the bad honestly; this is the section people read later when something hurts.
+      - table:
+          columns: [Type, Consequence]
+          rows:
+            - ['[Positive]', '[What becomes easier or better]']
+            - ['[Negative]', '[What becomes harder, more expensive or riskier]']
+            - ['[Follow-up]', '[Work this creates, e.g. update the runbook]']
+  - title: Compliance and review
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - ['[Principles affected]', '[e.g. P3 Cloud first, P7 Secure by design]']
+            - ['[How we will know it is followed]', '[e.g. architecture review, policy check in the pipeline]']
+            - ['[Review date]', '[Date or trigger for revisiting this decision]']
+  - title: Related decisions and links
+    blocks:
+      - bullets: ['[ADR-0000: related decision]', '[Link to analysis or proof of concept]', '[Link to the design document]']
+  - title: Decision log
+    blocks:
+      - guidance: Keep this table in the first ADR of a project, or in a separate register, as the index of all decisions.
+      - table:
+          columns: [ADR, Title, Status, Date, Owner]
+          rows:
+            - ['[ADR-0001]', '[Record architecture decisions]', '[Accepted]', '[Date]', '[Name]']
+            - ['[ADR-0002]', '[Decision title]', '[Proposed]', '[Date]', '[Name]']
