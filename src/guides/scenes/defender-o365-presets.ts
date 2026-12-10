@@ -9,12 +9,12 @@ export const defenderO365PresetsScene: Scene = {
   notation: 'azure',
   canvas: { w: 1150, h: 560 },
   nodes: [
-    { id: 'internet', kind: 'azure:public-ip', label: 'Inbound email', sublabel: 'from the internet', x: 40, y: 220, w: 200, h: 104 },
-    { id: 'eop', kind: 'azure:defender', label: 'Exchange Online Protection', sublabel: 'spam, malware, spoofing', x: 330, y: 110, w: 230, h: 104 },
-    { id: 'impersonation', kind: 'azure:defender', label: 'Defender for Office 365', sublabel: 'impersonation, Safe Links, Safe Attachments', x: 330, y: 330, w: 230, h: 104, hidden: true },
+    { id: 'internet', kind: 'net:cloud', label: 'Internet', sublabel: 'inbound email', x: 40, y: 220, w: 200, h: 104 },
+    { id: 'eop', kind: 'net:firewall', label: 'Exchange Online Protection', sublabel: 'spam, malware, spoofing', x: 330, y: 110, w: 230, h: 104 },
+    { id: 'impersonation', kind: 'net:firewall', label: 'Defender for Office 365', sublabel: 'impersonation, Safe Links, Safe Attachments', x: 330, y: 330, w: 230, h: 104, hidden: true },
     { id: 'strict', kind: 'azure:users', label: '{{strictGroup}}', sublabel: 'Strict: quarantine', x: 680, y: 40, w: 210, h: 104, hidden: true },
     { id: 'standard', kind: 'azure:users', label: 'Everyone else', sublabel: 'Standard: Junk Email', x: 680, y: 220, w: 210, h: 104 },
-    { id: 'custom', kind: 'azure:policy', label: 'Custom policies', sublabel: 'only if no preset applies', x: 930, y: 220, w: 190, h: 104, hidden: true },
+    { id: 'custom', kind: 'net:firewall', label: 'Custom policies', sublabel: 'only if no preset applies', x: 930, y: 220, w: 190, h: 104, hidden: true },
     { id: 'builtin', kind: 'azure:users', label: 'Anyone left over', sublabel: 'Built-in protection', x: 680, y: 400, w: 210, h: 104, hidden: true },
   ],
   edges: [

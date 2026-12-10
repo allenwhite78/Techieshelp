@@ -10,9 +10,9 @@ export const azureBudgetsScene: Scene = {
   canvas: { w: 1150, h: 540 },
   nodes: [
     { id: 'subscription', kind: 'azure:subscription', label: 'Subscription', sublabel: '{{subscriptionId}}', x: 40, y: 200, w: 220, h: 104 },
-    { id: 'budget', kind: 'azure:monitor', label: '{{budgetName}}', sublabel: '{{amount}} a month', x: 440, y: 200, w: 230, h: 104 },
+    { id: 'budget', kind: 'net:server', label: '{{budgetName}}', sublabel: 'Cost Management · {{amount}} a month', x: 440, y: 200, w: 230, h: 104 },
     { id: 'mailbox', kind: 'azure:users', label: '{{alertEmail}}', sublabel: '50 / 80 / 100% + forecast', x: 860, y: 90, w: 240, h: 104, hidden: true },
-    { id: 'actionGroup', kind: 'azure:logic-apps', label: 'Action group', sublabel: 'webhook, Logic App, runbook', x: 860, y: 320, w: 240, h: 104, hidden: true },
+    { id: 'actionGroup', kind: 'azure:monitor', label: 'Action group', sublabel: 'webhook, Logic App, runbook', x: 860, y: 320, w: 240, h: 104, hidden: true },
     { id: 'rgBudget', kind: 'azure:resource-group', label: 'Team resource group', sublabel: 'its own budget', x: 40, y: 400, w: 220, h: 104, hidden: true },
   ],
   edges: [
