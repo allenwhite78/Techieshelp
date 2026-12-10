@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-11 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+16 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -899,7 +899,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 15 | **SAML single sign-on for an enterprise app** <br>`/guides/entra-saml-sso-enterprise-app` | G2 | integrate | 📋 Planned |
 | 16 | **Microsoft Entra B2B guest access settings** <br>`/guides/entra-b2b-guest-settings` | G2 | baseline | 📋 Planned |
 | 17 | **Access reviews for groups, apps and roles** <br>`/guides/entra-access-reviews` | G2 | operate | 📋 Planned |
-| 18 | **App registration secret and certificate rotation** <br>`/guides/entra-app-secret-certificate-rotation` | G2 | operate | 📋 Planned |
+| 18 | **App registration secret and certificate rotation** <br>`/guides/entra-app-secret-certificate-rotation` | G2 | operate | ✅ Live |
 | 19 | **Global Secure Access: Private Access basics** <br>`/guides/entra-global-secure-access-private-access` | G2 | deploy | 📋 Planned |
 | 20 | **Defender for Office 365 preset security policies** <br>`/guides/defender-office-365-preset-policies` | G2 | baseline | ✅ Live |
 | 21 | **SharePoint and OneDrive external sharing lockdown** <br>`/guides/sharepoint-onedrive-external-sharing` | G2 | baseline | ✅ Live |
@@ -907,10 +907,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 23 | **Microsoft Purview data loss prevention (DLP)** <br>`/guides/purview-data-loss-prevention` | G2 | deploy | 📋 Planned |
 | 24 | **Microsoft Purview retention policies** <br>`/guides/purview-retention-policies` | G2 | deploy | 📋 Planned |
 | 25 | **Teams external access and guest settings** <br>`/guides/teams-external-access-guest-settings` | G2 | baseline | 📋 Planned |
-| 26 | **Shared mailboxes and room and resource mailboxes** <br>`/guides/exchange-shared-room-mailboxes` | G2 | deploy | 📋 Planned |
+| 26 | **Shared mailboxes and room and resource mailboxes** <br>`/guides/exchange-shared-room-mailboxes` | G2 | deploy | ✅ Live |
 | 27 | **Windows Autopilot with Intune** <br>`/guides/intune-windows-autopilot` | G2 | deploy | 📋 Planned |
 | 28 | **Intune device compliance with Conditional Access** 🔒 <br>`/guides/intune-compliance-conditional-access` | G2 | integrate | 📋 Planned |
-| 29 | **BitLocker with Intune** <br>`/guides/intune-bitlocker` | G2 | baseline | 📋 Planned |
+| 29 | **BitLocker with Intune** <br>`/guides/intune-bitlocker` | G2 | baseline | ✅ Live |
 | 30 | **Windows LAPS with Intune** <br>`/guides/intune-windows-laps` | G2 | baseline | ✅ Live |
 | 31 | **Windows update rings and Autopatch** <br>`/guides/intune-windows-update-rings-autopatch` | G2 | operate | 📋 Planned |
 | 32 | **iOS and Android app protection (MAM) policies** <br>`/guides/intune-app-protection-policies` | G2 | baseline | 📋 Planned |
@@ -929,8 +929,8 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 45 | **Azure landing zone starter** <br>`/guides/azure-landing-zone-starter` | G2 | deploy | 📋 Planned |
 | 46 | **Azure site-to-site VPN gateway** <br>`/guides/azure-site-to-site-vpn-gateway` | G2 | integrate | 📋 Planned |
 | 47 | **Azure private endpoint and private DNS** <br>`/guides/azure-private-endpoint-dns` | G2 | deploy | 📋 Planned |
-| 48 | **Azure Bastion** <br>`/guides/azure-bastion` | G2 | deploy | 📋 Planned |
-| 49 | **Azure Key Vault with managed identity** <br>`/guides/azure-key-vault-managed-identity` | G2 | deploy | 📋 Planned |
+| 48 | **Azure Bastion** <br>`/guides/azure-bastion` | G2 | deploy | ✅ Live |
+| 49 | **Azure Key Vault with managed identity** <br>`/guides/azure-key-vault-managed-identity` | G2 | deploy | ✅ Live |
 | 50 | **App Service with virtual network integration** <br>`/guides/azure-app-service-vnet-integration` | G2 | deploy | 📋 Planned |
 | 51 | **AKS baseline cluster** <br>`/guides/aks-baseline-cluster` | G2 | deploy | 📋 Planned |
 | 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | 📋 Planned |

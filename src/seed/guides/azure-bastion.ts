@@ -1,0 +1,203 @@
+/**
+ * G2: Azure Bastion (deploy). Sources checked 10 Dec 2026 against Microsoft Learn: Bastion configuration settings
+ * (AzureBastionSubnet exact name, /26 or larger, same VNet and resource group, nothing else in it; Standard static
+ * public IP; Basic = 2 instances), Bastion SKU comparison (feature matrix, upgrades ~10 min, downgrade needs delete
+ * and recreate, Developer free, hourly charge for the rest), Working with NSGs (optional NSG; full rule list if used;
+ * target VMs allow 22/3389 from the Bastion subnet; VMs need no public IP), and the az network bastion (bastion
+ * extension, auto-installs), az network vnet subnet, az network public-ip and az network nsg rule references.
+ */
+import type { GuideSeed } from '.'
+
+const LEARN = 'https://learn.microsoft.com/en-us'
+const S = {
+  config: { title: 'About Bastion configuration settings', url: `${LEARN}/azure/bastion/configuration-settings` },
+  skus: { title: 'Azure Bastion SKU comparison', url: `${LEARN}/azure/bastion/bastion-sku-comparison` },
+  nsg: { title: 'Working with NSG access and Azure Bastion', url: `${LEARN}/azure/bastion/bastion-nsg` },
+  bastionCli: { title: 'az network bastion', url: `${LEARN}/cli/azure/network/bastion` },
+  subnetCli: { title: 'az network vnet subnet', url: `${LEARN}/cli/azure/network/vnet/subnet` },
+  pipCli: { title: 'az network public-ip', url: `${LEARN}/cli/azure/network/public-ip` },
+  nsgRuleCli: { title: 'az network nsg rule', url: `${LEARN}/cli/azure/network/nsg/rule` },
+}
+
+export const azureBastion: GuideSeed = {
+  slug: 'azure-bastion',
+  title: 'Azure Bastion',
+  summary: 'Stop exposing RDP and SSH to the internet: deploy Azure Bastion into your virtual network, connect to VMs from the portal or your own SSH and RDP client over their private IPs, then remove the VMs’ public IPs and lock their NSGs to the Bastion subnet.',
+  outcome: 'By the end you reach your VMs through Azure Bastion only: no public IPs on the VMs, RDP and SSH allowed only from the Bastion subnet, and native-client access from your own terminal.',
+  inShort: 'To set up Azure Bastion, add a subnet named exactly AzureBastionSubnet (/26 or larger) to the VNet, create a Standard static public IP, then run az network bastion create with --sku Standard --enable-tunneling. Connect from the VM’s Connect → Bastion blade or with az network bastion ssh / rdp. Once that works, allow 22 and 3389 on the VMs only from the AzureBastionSubnet range and remove their public IPs. Bastion is charged per hour (Developer is free but same-VNet only).',
+  keyPoints: [
+    { point: 'The subnet must be called exactly AzureBastionSubnet, be /26 or larger, and contain nothing else.' },
+    { point: 'Standard SKU adds your own SSH/RDP client, IP-based connection and scaling; Premium adds session recording and private-only.' },
+    { point: 'You can upgrade a SKU later but never downgrade: that means deleting and recreating Bastion.' },
+    { point: 'Prove Bastion works before you remove VM public IPs or close internet RDP and SSH.' },
+    { point: 'If you put an NSG on AzureBastionSubnet, it must contain every required rule, or Bastion breaks.' },
+  ],
+  guideType: 'deploy',
+  category: 'azure',
+  vendors: ['azure'],
+  product: 'Azure Bastion',
+  difficulty: 'beginner',
+  timeMinutes: 40,
+  costNote: 'Basic, Standard and Premium are charged per hour plus outbound data beyond 5 GB a month; the Developer offering is free. Check the Azure pricing calculator for your Region',
+  costGbp: null,
+  freeToTry: false,
+  worksWith: 'Azure CLI 2.62+ with the bastion extension (installs on first use), Azure portal (December 2026)',
+  licences: 'None beyond your Azure subscription.',
+  roles: [{ role: 'Network Contributor on the virtual network and resource group' }, { role: 'Reader on the VM and its NIC, plus Virtual Machine Administrator/User Login if you sign in with Microsoft Entra ID' }],
+  prerequisites: [
+    { item: 'A virtual network {{vnetName}} in {{rg}} with free space for a /26.' },
+    { item: 'A test VM in that VNet (or a peered one) to connect to.' },
+    { item: 'Azure CLI 2.62 or later, signed in with az login.' },
+  ],
+  blastRadius: 'Adds a subnet, a public IP and the Bastion host. Later steps change VM NSG rules and remove VM public IPs, which changes how everyone reaches those VMs.',
+  productionWarning: 'Don’t remove public IPs or internet RDP/SSH rules until you’ve connected through Bastion successfully. Tell anyone who connects directly before you switch them off.',
+  sceneSlug: 'guide-azure-bastion',
+  variables: [
+    { key: 'rg', label: 'Resource group (same as the VNet)', default: 'rg-hub-uks-001', pattern: '^[A-Za-z0-9._()-]{1,89}[A-Za-z0-9_()-]$' },
+    { key: 'location', label: 'Azure Region', default: 'uksouth', pattern: '^[a-z0-9]{3,30}$' },
+    { key: 'vnetName', label: 'Virtual network', default: 'vnet-hub-uks-001', pattern: '^[A-Za-z0-9._-]{2,64}$' },
+    { key: 'bastionPrefix', label: 'AzureBastionSubnet range (/26 or larger)', default: '10.0.1.64/26', pattern: '^\\d{1,3}(\\.\\d{1,3}){3}/(2[0-6]|1\\d)$' },
+    { key: 'bastionName', label: 'Bastion name', default: 'bas-hub-uks-001', pattern: '^[A-Za-z0-9._-]{1,80}$' },
+    { key: 'vmName', label: 'Test VM name', default: 'vm-app-uks-001', pattern: '^[A-Za-z0-9-]{1,64}$' },
+    { key: 'vmRg', label: 'Test VM resource group', default: 'rg-app-uks-001', pattern: '^[A-Za-z0-9._()-]{1,89}[A-Za-z0-9_()-]$' },
+    { key: 'vmNsg', label: 'Test VM’s NSG', default: 'nsg-app-uks-001', pattern: '^[A-Za-z0-9._-]{1,80}$' },
+    { key: 'adminUser', label: 'VM admin user name', default: 'azureadmin', pattern: '^[a-z_][a-z0-9_-]{0,31}$' },
+  ],
+  steps: [
+    {
+      key: 'sku',
+      title: 'Choose the SKU',
+      diagramFocus: ['bastion'],
+      why: 'SKUs can be upgraded but not downgraded, so pick the lowest one that has what you need.',
+      portal: {
+        settings: [
+          { setting: 'Developer', value: 'Free; same VNet only; portal connections only', note: 'Fine for a lab' },
+          { setting: 'Basic', value: 'Peered VNets; two fixed instances' },
+          { setting: 'Standard', value: 'Adds your own SSH/RDP client, IP-based connection, shareable links, 2–50 instances', note: 'This guide uses Standard' },
+          { setting: 'Premium', value: 'Adds session recording and private-only (no public IP)' },
+        ],
+      },
+      verify: { expected: 'You’ve chosen a SKU and know its hourly cost from the Azure pricing page.' },
+      rollback: 'Nothing to undo: this step is planning only.',
+      local: true,
+      sources: [S.skus],
+    },
+    {
+      key: 'subnet',
+      title: 'Add the AzureBastionSubnet',
+      diagramFocus: ['subnet'],
+      why: 'Bastion only deploys into a subnet with this exact name. /26 or larger leaves room for scaling.',
+      cli: { tool: 'az', code: 'az network vnet subnet create --resource-group {{rg}} --vnet-name {{vnetName}} \\\n  --name AzureBastionSubnet --address-prefixes {{bastionPrefix}}' },
+      watchOut: 'The subnet must be in the same VNet and resource group as the Bastion host, and nothing else can go in it.',
+      verify: { shell: 'bash', code: 'az network vnet subnet show --resource-group {{rg}} --vnet-name {{vnetName}} --name AzureBastionSubnet --query addressPrefix --output tsv', expected: '{{bastionPrefix}}' },
+      rollback: 'az network vnet subnet delete --resource-group {{rg}} --vnet-name {{vnetName}} --name AzureBastionSubnet',
+      sources: [S.config, S.subnetCli],
+    },
+    {
+      key: 'pip',
+      title: 'Create a Standard static public IP',
+      diagramFocus: ['pip'],
+      why: 'Every SKU except Developer and private-only Premium needs a Standard SKU, static public IP for the Bastion host itself. Your VMs won’t need one.',
+      cli: { tool: 'az', code: 'az network public-ip create --resource-group {{rg}} --name pip-{{bastionName}} --location {{location}} \\\n  --sku Standard --allocation-method Static' },
+      verify: { shell: 'bash', code: 'az network public-ip show --resource-group {{rg}} --name pip-{{bastionName}} --query "{sku:sku.name, method:publicIPAllocationMethod}" --output tsv', expected: 'Standard  Static' },
+      rollback: 'az network public-ip delete --resource-group {{rg}} --name pip-{{bastionName}}',
+      sources: [S.config, S.pipCli],
+    },
+    {
+      key: 'create',
+      title: 'Create the Bastion host',
+      diagramFocus: ['bastion', 'subnet', 'pip'],
+      why: 'Tunnelling is what lets you use your own SSH and RDP client later; it’s off by default.',
+      cli: { tool: 'az', code: 'az network bastion create --resource-group {{rg}} --name {{bastionName}} --location {{location}} \\\n  --vnet-name {{vnetName}} --public-ip-address pip-{{bastionName}} --sku Standard --enable-tunneling' },
+      watchOut: 'Creation takes several minutes. The first az network bastion command installs the bastion extension.',
+      verify: { shell: 'bash', code: 'az network bastion show --resource-group {{rg}} --name {{bastionName}} --query "{state:provisioningState, sku:sku.name, tunnelling:enableTunneling}" --output tsv', expected: 'Succeeded  Standard  True' },
+      rollback: 'az network bastion delete --resource-group {{rg}} --name {{bastionName}} --yes',
+      sources: [S.bastionCli, S.config],
+    },
+    {
+      key: 'vm-nsg',
+      title: 'Allow RDP and SSH to VMs from Bastion only',
+      diagramFocus: ['vm', 'subnet'],
+      why: 'Bastion reaches VMs over their private IPs. Allowing 22 and 3389 from the Bastion subnet alone means nothing else can try.',
+      cli: { tool: 'az', code: 'az network nsg rule create --resource-group {{vmRg}} --nsg-name {{vmNsg}} --name Allow-Bastion-SSH-RDP \\\n  --priority 200 --direction Inbound --access Allow --protocol Tcp \\\n  --source-address-prefixes {{bastionPrefix}} --destination-port-ranges 22 3389' },
+      verify: { shell: 'bash', code: 'az network nsg rule show --resource-group {{vmRg}} --nsg-name {{vmNsg}} --name Allow-Bastion-SSH-RDP --query "{src:sourceAddressPrefixes, ports:destinationPortRanges}"', expected: 'Source {{bastionPrefix}}, ports 22 and 3389.' },
+      rollback: 'az network nsg rule delete --resource-group {{vmRg}} --nsg-name {{vmNsg}} --name Allow-Bastion-SSH-RDP',
+      sources: [S.nsg, S.nsgRuleCli],
+    },
+    {
+      key: 'connect',
+      title: 'Connect through Bastion',
+      diagramFocus: ['admin', 'bastion', 'vm'],
+      why: 'Prove it works before you take anything else away.',
+      portal: {
+        breadcrumb: [{ item: 'Virtual machines' }, { item: '{{vmName}}' }, { item: 'Connect' }, { item: 'Bastion' }],
+        settings: [{ setting: 'Authentication', value: 'SSH key or Microsoft Entra ID where set up; otherwise the VM’s own sign-in', note: 'Enter it at the prompt' }],
+      },
+      cli: { tool: 'az', code: 'vmId=$(az vm show --resource-group {{vmRg}} --name {{vmName}} --query id --output tsv)\n# Linux VM, with your SSH key\naz network bastion ssh --resource-group {{rg}} --name {{bastionName}} --target-resource-id "$vmId" \\\n  --auth-type ssh-key --username {{adminUser}} --ssh-key ~/.ssh/id_ed25519\n# Windows VM\n# az network bastion rdp --resource-group {{rg}} --name {{bastionName}} --target-resource-id "$vmId"' },
+      verify: { expected: 'A shell or desktop session on {{vmName}}, opened through Bastion.' },
+      rollback: 'Nothing to undo: this step only connects.',
+      sources: [S.bastionCli],
+    },
+    {
+      key: 'close',
+      title: 'Remove public IPs and internet RDP/SSH from VMs',
+      diagramFocus: ['vm'],
+      why: 'With Bastion working, a VM no longer needs a public IP or an internet-facing RDP or SSH rule. Removing them takes the VM off the internet’s scanning lists.',
+      portal: {
+        breadcrumb: [{ item: 'Virtual machines' }, { item: '{{vmName}}' }, { item: 'Networking' }],
+        settings: [
+          { setting: 'Inbound rules allowing 22 or 3389 from Internet or Any', value: 'Delete' },
+          { setting: 'NIC → IP configurations → Public IP address', value: 'Disassociate, then delete the public IP if nothing else uses it' },
+        ],
+      },
+      watchOut: 'Check nothing else relies on the VM’s public IP (a DNS record, a partner allow-list or inbound web traffic) before you remove it.',
+      verify: { shell: 'bash', code: 'az vm list-ip-addresses --resource-group {{vmRg}} --name {{vmName}} --query "[].virtualMachine.network.publicIpAddresses" --output tsv', expected: 'Nothing: the VM has no public IP.' },
+      rollback: 'Re-associate a public IP and re-add the rule, if you really must (and only from known source addresses).',
+      sources: [S.nsg],
+    },
+    {
+      key: 'bastion-nsg',
+      title: 'Optional: an NSG on the Bastion subnet',
+      diagramFocus: ['subnet'],
+      why: 'An NSG on AzureBastionSubnet is optional. If your policy requires one, it must include every rule Bastion needs, or connections and platform updates break.',
+      portal: {
+        breadcrumb: [{ item: 'Network security groups' }, { item: 'Create' }, { item: 'then associate with AzureBastionSubnet' }],
+        settings: [
+          { setting: 'Inbound', value: 'Internet 443 · GatewayManager 443 · AzureLoadBalancer 443 · VirtualNetwork 8080, 5701' },
+          { setting: 'Outbound', value: 'VirtualNetwork 22, 3389 · AzureCloud 443 · VirtualNetwork 8080, 5701 · Internet 80' },
+        ],
+      },
+      verify: { expected: 'All eight rules exist, and you can still connect through Bastion after associating the NSG.' },
+      rollback: 'Dissociate the NSG from AzureBastionSubnet.',
+      sources: [S.nsg],
+    },
+  ],
+  goodLooksLike: [
+    { item: 'No VM has a public IP or an internet-facing RDP or SSH rule.' },
+    { item: 'VM NSGs allow 22 and 3389 only from the AzureBastionSubnet range.' },
+    { item: 'Admins connect with Bastion, from the portal or their own client.' },
+    { item: 'The SKU matches what you use, and you know its hourly cost.' },
+  ],
+  teardown: 'Bastion charges by the hour, so remove it if this was a trial:\n\naz network bastion delete --resource-group {{rg}} --name {{bastionName}} --yes\naz network public-ip delete --resource-group {{rg}} --name pip-{{bastionName}}\naz network vnet subnet delete --resource-group {{rg}} --vnet-name {{vnetName}} --name AzureBastionSubnet\n\nIf you removed public IPs from your VMs, make sure you still have another way in (for example a VPN) before deleting Bastion.',
+  related: {
+    tools: ['cidr-subnet-planner', 'firewall-rule-translator', 'ssh-config-builder', 'port-lookup'],
+    walkthroughs: ['azure-landing-zone', 'private-endpoint-dns'],
+    articles: ['ssh-config-and-keys-guide'],
+    cheatSheets: ['azure-cli', 'subnetting-cidr'],
+    guides: ['azure-hub-and-spoke-network'],
+  },
+  nextSteps: [
+    { label: 'Azure hub-and-spoke network', href: '/guides/azure-hub-and-spoke-network' },
+    { label: 'SSH Config & Key Builder', href: '/apps/ssh-config-builder' },
+    { label: 'CIDR & Subnet Planner', href: '/apps/cidr-subnet-planner' },
+  ],
+  faqs: [
+    { question: 'What size does AzureBastionSubnet need to be?', answer: '/26 or larger, named exactly AzureBastionSubnet, in the same VNet and resource group as the Bastion host, with nothing else in it.' },
+    { question: 'Do my VMs need public IPs with Azure Bastion?', answer: 'No. Bastion connects over the VMs’ private IPs, so you can remove their public IPs once Bastion works.' },
+    { question: 'Can I use my own SSH or RDP client with Bastion?', answer: 'Yes, with the Standard or Premium SKU and tunnelling enabled, using az network bastion ssh or az network bastion rdp.' },
+    { question: 'Can I downgrade an Azure Bastion SKU?', answer: 'No. You can upgrade, which takes about ten minutes, but going down means deleting and recreating Bastion.' },
+    { question: 'Do I need an NSG on the Bastion subnet?', answer: 'No, it’s optional. If you add one, it must include every inbound and outbound rule Microsoft lists, or Bastion stops working.' },
+  ],
+  status: 'published',
+  reviewNotes: 'Written 10 Dec 2026 from Microsoft Learn: Bastion configuration settings (subnet name, /26+, same VNet and RG, no other resources; Standard static public IP except Developer and private-only; Basic two instances), SKU comparison (matrix; upgrades ~10 min; no downgrade; Developer free, others hourly plus data beyond 5 GB), Bastion NSG page (optional NSG and the eight rules; target VM rule from the Bastion subnet; no VM public IP needed), az network bastion reference (bastion extension, auto-installs, CLI 2.62+; create flags incl. --enable-tunneling default false; ssh --auth-type ssh-key --ssh-key; rdp --target-resource-id; delete --yes). Cost left unknown (costGbp null): it depends on SKU and Region; the costNote points to the pricing calculator.',
+}

@@ -120,3 +120,6 @@
 
 /* The sidebar stays in view; if it's taller than the window it scrolls on its own. */
 @media (min-width: 1001px) { .with-aside .gd-side { max-height: calc(100vh - 104px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; } }
+
+/* Long tokens (Key Vault references, role IDs) in prose must wrap on phones rather than widen the page. */
+.gd-page .in-short p, .gd-page .prose p, .gd-page li { overflow-wrap: anywhere; }
