@@ -3,7 +3,6 @@ import Shelf from '@/components/engage/Shelf'
 import BrowserShelves from '@/components/engage/BrowserShelves'
 import { getEditorsPicks, getRecentlyAdded } from '@/lib/shelves'
 import HeroCanvas from '@/components/HeroCanvas'
-import Terminal, { type TermLine } from '@/components/Terminal'
 import AdSlot from '@/components/AdSlot'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { TagCloud, TopicGrid } from '@/components/Taxonomy'
@@ -39,17 +38,14 @@ export default async function HomePage() {
   const patch = patchList[0] ? (await getPatchRelease(patchList[0].slug))?.data ?? null : null
   // Counts come from the whole catalogue (not the 6 featured cards), so they update with every release.
   const live = allApps.filter((a) => a.status === 'live' || a.status === 'beta')
-  const soon = allApps.filter((a) => a.status === 'coming-soon')
   const roadmapCount = allApps.length - live.length
 
-  // The hero terminal reflects the real catalogue, so it stays current as tools ship.
-  const term: TermLine[] = [
-    { k: 'p', t: '$ techieshelp tools --live' },
-    ...(live.length ? live.slice(0, 3).map((a) => ({ k: 'h' as const, t: `✓ ${a.name}` })) : [{ k: 'o' as const, t: '  first tools shipping soon' }]),
-    ...(soon.length ? [{ k: 'p' as const, t: '$ techieshelp tools --next' }, ...soon.slice(0, 3).map((a) => ({ k: 'o' as const, t: `○ ${a.name}` }))] : []),
-  ]
+  // Popular jobs under the hero search: the first Editor's picks that are tools, by their short tagline-free names.
+  const jobs = picks.filter((p) => p.type === 'app').slice(0, 5).map((p) => ({ label: p.title, href: p.href }))
+  const newestTool = [...live].sort((a, b) => (b.liveAt ?? b.createdAt).localeCompare(a.liveAt ?? a.createdAt))[0]
   // Built walkthroughs, newest first; the home page shows three.
   const builtWalks = walks.filter((w) => w.status !== 'planned' && getScene(w.slug)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const newestWalk = builtWalks[0]
   // Ready-made: published templates (with previews) and live cheat sheets, newest first, mixed.
   const tplItems = templates
     .map((d) => ({ d, t: TEMPLATES.find((t) => t.slug === d.slug), m: getManifest(d.slug) }))
@@ -83,17 +79,50 @@ export default async function HomePage() {
     <>
       <section className="hero">
         <HeroCanvas />
-        <div className="wrap">
-          <span className="eyebrow">{settings.heroEyebrow}</span>
-          <h1>
-            {words.slice(0, -2).join(' ')} <span className="grad-text">{words.slice(-2).join(' ')}</span>
-          </h1>
-          <p className="lede">{settings.heroSubtitle}</p>
-          <div className="hero-ctas">
-            <Link href="/apps" className="btn primary">Explore the tools <span className="arrow">→</span></Link>
-            <Link href="/topics" className="btn ghost">Browse topics</Link>
+        <div className="wrap hero-grid">
+          <div className="hero-main">
+            <span className="eyebrow">{settings.heroEyebrow}</span>
+            <h1>
+              {words.slice(0, -2).join(' ')} <span className="grad-text">{words.slice(-2).join(' ')}</span>
+            </h1>
+            <p className="lede">{settings.heroSubtitle}</p>
+            <form action="/search" method="get" role="search" className="hero-search">
+              <label htmlFor="hero-q" className="sr-only">Search Techies Help</label>
+              <span className="hero-search-icon" aria-hidden="true">⌕</span>
+              <input id="hero-q" name="q" type="search" autoComplete="off" placeholder="Search tools and walkthroughs" />
+              <button type="submit" className="btn primary sm">Search</button>
+            </form>
+            {jobs.length > 0 && (
+              <nav className="hero-jobs" aria-label="Popular jobs">
+                <span className="muted">Popular:</span>
+                {jobs.map((j) => <Link key={j.href} prefetch={false} href={j.href}>{j.label}</Link>)}
+                <Link prefetch={false} href="/apps" className="hero-all">All tools →</Link>
+              </nav>
+            )}
           </div>
-          <Terminal lines={term} />
+          <aside className="hero-side" aria-label="This month on Techies Help">
+            {patchList[0] && (
+              <Link prefetch={false} href={`/patch-tuesday/${patchList[0].slug}`} className="hero-card hero-pt">
+                <span className="eyebrow">Patch Tuesday · {monthLabel(patchList[0].slug)}</span>
+                <b>{patchList[0].stats.exploited > 0 ? `${patchList[0].stats.exploited} exploited zero-day${patchList[0].stats.exploited === 1 ? '' : 's'}` : `${patchList[0].stats.critical} critical fixes`}</b>
+                <span className="hero-card-sub">{patchList[0].stats.total} fixes in total. See what to patch first →</span>
+              </Link>
+            )}
+            {newestTool && (
+              <Link prefetch={false} href={`/apps/${newestTool.slug}`} className="hero-card">
+                <span className="eyebrow">New tool</span>
+                <b>{newestTool.name}</b>
+                <span className="hero-card-sub">{newestTool.tagline}</span>
+              </Link>
+            )}
+            {newestWalk && (
+              <Link prefetch={false} href={`/walkthroughs/${newestWalk.slug}`} className="hero-card">
+                <span className="eyebrow">New walkthrough</span>
+                <b>{newestWalk.title}</b>
+                <span className="hero-card-sub">Step through it, then export it as a GIF or MP4.</span>
+              </Link>
+            )}
+          </aside>
         </div>
       </section>
 
