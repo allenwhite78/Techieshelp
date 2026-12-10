@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-17 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+18 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -933,7 +933,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 49 | **Azure Key Vault with managed identity** <br>`/guides/azure-key-vault-managed-identity` | G2 | deploy | ✅ Live |
 | 50 | **App Service with virtual network integration** <br>`/guides/azure-app-service-vnet-integration` | G2 | deploy | 📋 Planned |
 | 51 | **AKS baseline cluster** <br>`/guides/aks-baseline-cluster` | G2 | deploy | 📋 Planned |
-| 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | 📋 Planned |
+| 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | ✅ Live |
 | 53 | **Azure Site Recovery** <br>`/guides/azure-site-recovery` | G2 | deploy | 📋 Planned |
 | 54 | **Azure budgets and cost alerts** <br>`/guides/azure-budgets-cost-alerts` | G2 | operate | ✅ Live |
 | 55 | **Microsoft Defender for Cloud baseline** <br>`/guides/defender-for-cloud-baseline` | G2 | baseline | 📋 Planned |

@@ -1,0 +1,176 @@
+/**
+ * G2: Azure Backup for virtual machines (deploy). Sources checked 10 Dec 2026 against Microsoft Learn: Back up a VM
+ * with the Azure CLI (vault in the same location as the VM, GRS by default and backup-properties set, DefaultPolicy
+ * daily with 30-day retention, VM ID when in another resource group, ≤100 VMs per policy, backup-now --retain-until
+ * dd-mm-yyyy, job list, disable --delete-backup-data, vault delete), Soft delete for Azure Backup (on by default in
+ * public regions and can't be disabled; 14 days at no cost, 14–180 configurable), and Restore Azure VMs in the portal
+ * (Resiliency → Recover path, Create new VM / Restore disks / Replace disk(s), staging storage in the vault's Region,
+ * delete VHDs afterwards, file recovery).
+ */
+import type { GuideSeed } from '.'
+
+const LEARN = 'https://learn.microsoft.com/en-us'
+const S = {
+  cli: { title: 'Back up a virtual machine in Azure with the Azure CLI', url: `${LEARN}/azure/backup/quick-backup-vm-cli` },
+  softDelete: { title: 'Soft delete for Azure Backup', url: `${LEARN}/azure/backup/backup-azure-security-feature-cloud` },
+  restore: { title: 'Restore Azure VMs in the Azure portal', url: `${LEARN}/azure/backup/backup-azure-arm-restore-vms` },
+  backupCli: { title: 'az backup', url: `${LEARN}/cli/azure/backup` },
+  files: { title: 'Recover files from Azure virtual machine backup', url: `${LEARN}/azure/backup/backup-azure-restore-files-from-vm` },
+}
+
+export const azureBackupVms: GuideSeed = {
+  slug: 'azure-backup-vms',
+  title: 'Azure Backup for virtual machines',
+  summary: 'Protect Azure VMs with a Recovery Services vault: choose the storage redundancy before the first backup, enable daily backups, take and check a first recovery point, prove you can restore it, and understand the 14-day soft delete safety net.',
+  outcome: 'By the end your VM is backed up every day to a Recovery Services vault with the redundancy you chose, you have a checked recovery point, and you’ve done a test restore.',
+  inShort: 'To back up an Azure VM, create a Recovery Services vault in the same Region as the VM (az backup vault create), set its storage redundancy before protecting anything (az backup vault backup-properties set), enable protection with az backup protection enable-for-vm (DefaultPolicy backs up daily and keeps 30 days), run backup-now, check az backup job list shows Completed, then do a test restore from Resiliency → Recover. Soft delete keeps deleted backup data for 14 days.',
+  keyPoints: [
+    { point: 'Create the vault in the same Region as the VMs.' },
+    { point: 'Vaults default to geo-redundant storage: decide redundancy before the first backup.' },
+    { point: 'The default policy backs up daily and keeps recovery points for 30 days; keep under 100 VMs per policy.' },
+    { point: 'A backup isn’t proven until you’ve restored from it.' },
+    { point: 'Soft delete keeps deleted backup data for 14 days (up to 180) and can’t be turned off in public Regions.' },
+  ],
+  guideType: 'deploy',
+  category: 'backup',
+  vendors: ['azure'],
+  product: 'Azure Backup',
+  difficulty: 'beginner',
+  timeMinutes: 45,
+  costNote: 'Charged per protected VM by size, plus backup storage (more for geo-redundant). Soft delete is free for the first 14 days. Check the Azure pricing calculator for your Region',
+  costGbp: null,
+  freeToTry: false,
+  worksWith: 'Azure CLI, Azure portal, Azure VMs (Windows and Linux) (December 2026)',
+  licences: 'None beyond your Azure subscription.',
+  roles: [{ role: 'Backup Contributor on the vault’s resource group' }, { role: 'Virtual Machine Contributor on the VMs to protect' }],
+  prerequisites: [
+    { item: 'A VM to protect, {{vmName}} in {{vmRg}}.' },
+    { item: 'Azure CLI, signed in with az login.' },
+    { item: 'A decision on how long you need to keep backups (the default policy keeps 30 days).' },
+  ],
+  blastRadius: 'Adds a vault and a daily backup job. The first backup briefly uses VM resources; nothing is changed on the VM itself.',
+  sceneSlug: 'guide-azure-backup-vms',
+  variables: [
+    { key: 'rg', label: 'Vault resource group', default: 'rg-backup-uks-001', pattern: '^[A-Za-z0-9._()-]{1,89}[A-Za-z0-9_()-]$' },
+    { key: 'location', label: 'Azure Region (same as the VMs)', default: 'uksouth', pattern: '^[a-z0-9]{3,30}$' },
+    { key: 'vaultName', label: 'Recovery Services vault name', default: 'rsv-backup-uks-001', pattern: '^[A-Za-z][A-Za-z0-9-]{1,49}$' },
+    { key: 'redundancy', label: 'Storage redundancy', default: 'GeoRedundant', pattern: '^(LocallyRedundant|GeoRedundant)$', help: 'LocallyRedundant or GeoRedundant.' },
+    { key: 'vmName', label: 'VM name', default: 'vm-app-uks-001', pattern: '^[A-Za-z0-9-]{1,64}$' },
+    { key: 'vmRg', label: 'VM resource group', default: 'rg-app-uks-001', pattern: '^[A-Za-z0-9._()-]{1,89}[A-Za-z0-9_()-]$' },
+    { key: 'retainUntil', label: 'Keep the first backup until (dd-mm-yyyy)', default: '31-01-2027', pattern: '^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-20[2-9][0-9]$' },
+  ],
+  steps: [
+    {
+      key: 'vault',
+      title: 'Create a Recovery Services vault',
+      diagramFocus: ['vault'],
+      why: 'The vault stores recovery points and holds the backup policies. It must be in the same Region as the VMs it protects.',
+      cli: { tool: 'az', code: 'az group create --name {{rg}} --location {{location}}\naz backup vault create --resource-group {{rg}} --name {{vaultName}} --location {{location}}' },
+      verify: { shell: 'bash', code: 'az backup vault show --resource-group {{rg}} --name {{vaultName}} --query "{name:name, location:location}" --output tsv', expected: '{{vaultName}}  {{location}}' },
+      rollback: 'az backup vault delete --resource-group {{rg}} --name {{vaultName}} (only while nothing is protected)',
+      sources: [S.cli, S.backupCli],
+    },
+    {
+      key: 'redundancy',
+      title: 'Choose storage redundancy before the first backup',
+      diagramFocus: ['vault'],
+      why: 'Vaults start as geo-redundant, which keeps a copy in the paired Region and costs more. Locally redundant is cheaper but has no copy elsewhere. Set it before you protect anything.',
+      cli: { tool: 'az', code: 'az backup vault backup-properties set --resource-group {{rg}} --name {{vaultName}} --backup-storage-redundancy {{redundancy}}' },
+      verify: { shell: 'bash', code: 'az backup vault backup-properties show --resource-group {{rg}} --name {{vaultName}} --query "[0].properties.storageModelType" --output tsv', expected: '{{redundancy}}' },
+      rollback: 'Run the same command with the other value, before any items are protected.',
+      sources: [S.cli, S.backupCli],
+    },
+    {
+      key: 'protect',
+      title: 'Turn on daily backups for the VM',
+      diagramFocus: ['vm', 'vault', 'policy'],
+      why: 'DefaultPolicy backs up once a day and keeps each recovery point for 30 days. Create your own policy if you need longer retention.',
+      cli: { tool: 'az', code: 'vmId=$(az vm show --resource-group {{vmRg}} --name {{vmName}} --query id --output tsv)\naz backup protection enable-for-vm --resource-group {{rg}} --vault-name {{vaultName}} \\\n  --vm "$vmId" --policy-name DefaultPolicy' },
+      watchOut: 'Keep any one policy to 100 VMs or fewer. Encrypted VMs (BEK/KEK) need the backup service to have Key Vault access first.',
+      verify: { shell: 'bash', code: 'az backup item list --resource-group {{rg}} --vault-name {{vaultName}} --query "[].{vm:properties.friendlyName, state:properties.protectionState}" --output table', expected: '{{vmName}} listed (IRPending until the first backup runs).' },
+      rollback: 'az backup protection disable --resource-group {{rg}} --vault-name {{vaultName}} --container-name {{vmName}} --item-name {{vmName}} --backup-management-type AzureIaaSVM --delete-backup-data false --yes',
+      sources: [S.cli, S.backupCli],
+    },
+    {
+      key: 'first',
+      title: 'Take the first backup now',
+      diagramFocus: ['vm', 'vault'],
+      why: 'The first backup is a full copy and later ones are incremental. Running it now, rather than waiting for the schedule, means you can test a restore today.',
+      cli: { tool: 'az', code: 'az backup protection backup-now --resource-group {{rg}} --vault-name {{vaultName}} \\\n  --container-name {{vmName}} --item-name {{vmName}} --backup-management-type AzureIaaSVM --retain-until {{retainUntil}}' },
+      verify: { shell: 'bash', code: 'az backup job list --resource-group {{rg}} --vault-name {{vaultName}} --output table', expected: 'The Backup job for {{vmName}} with Status Completed (it can take a while).' },
+      rollback: 'Nothing to undo: the recovery point expires on {{retainUntil}}.',
+      sources: [S.cli],
+    },
+    {
+      key: 'restore',
+      title: 'Do a test restore',
+      diagramFocus: ['vault', 'restored'],
+      why: 'Restoring into a new VM proves the backup works without touching the original.',
+      portal: {
+        breadcrumb: [{ item: 'Azure portal' }, { item: 'Resiliency' }, { item: 'Recover' }],
+        settings: [
+          { setting: 'Datasource type', value: 'Azure Virtual machines' },
+          { setting: 'Protected item', value: '{{vmName}}' },
+          { setting: 'Restore point', value: 'The one from the previous step' },
+          { setting: 'Restore Configuration', value: 'Create new → Create new virtual machine', note: 'In an isolated test VNet' },
+          { setting: 'Staging Location', value: 'A storage account in the same Region as the vault' },
+        ],
+      },
+      watchOut: 'Restore into an isolated network so the copy doesn’t clash with the original (same computer name and identity). Delete the VHDs left in the staging account afterwards to avoid charges.',
+      verify: { expected: 'The restored VM starts, and your test data is there.' },
+      rollback: 'Delete the restored VM, its disks and NIC, and the staging VHDs.',
+      sources: [S.restore],
+    },
+    {
+      key: 'files',
+      title: 'Know how to get back a single file',
+      diagramFocus: ['vault', 'vm'],
+      why: 'Most restores are one file someone deleted, not a whole VM. File recovery mounts a recovery point on a machine so you can copy just what you need.',
+      portal: {
+        breadcrumb: [{ item: 'Virtual machines' }, { item: '{{vmName}}' }, { item: 'Backup' }, { item: 'File Recovery' }],
+        settings: [{ setting: 'Restore point', value: 'Choose one, download the script, run it on a machine to mount the volumes' }],
+      },
+      verify: { expected: 'You can browse the mounted recovery point and copy a test file out, then unmount it.' },
+      rollback: 'Unmount the disks from the portal when finished.',
+      sources: [S.files, S.restore],
+    },
+    {
+      key: 'soft-delete',
+      title: 'Check soft delete and its retention',
+      diagramFocus: ['vault'],
+      why: 'If someone (or an attacker) deletes your backup data, soft delete keeps it for 14 days at no cost, so you can undo it. In public Regions it’s always on.',
+      cli: { tool: 'az', code: 'az backup vault backup-properties show --resource-group {{rg}} --name {{vaultName}} \\\n  --query "[0].properties.{softDelete:softDeleteFeatureState, days:softDeleteRetentionPeriodInDays}" --output tsv' },
+      verify: { expected: 'Soft delete Enabled, with 14 days (or the retention you set, up to 180).' },
+      rollback: 'Change the retention back to 14 days.',
+      sources: [S.softDelete],
+    },
+  ],
+  goodLooksLike: [
+    { item: 'Every production VM is protected, by a policy that matches how long you must keep data.' },
+    { item: 'Redundancy was chosen deliberately before the first backup.' },
+    { item: 'Backup jobs complete daily, and someone checks failures.' },
+    { item: 'A test restore has been done, and is repeated regularly.' },
+  ],
+  teardown: 'For a trial, stop protection and delete the data, then the vault:\n\naz backup protection disable --resource-group {{rg}} --vault-name {{vaultName}} --container-name {{vmName}} --item-name {{vmName}} --backup-management-type AzureIaaSVM --delete-backup-data true --yes\naz backup vault delete --resource-group {{rg}} --name {{vaultName}}\n\nSoft delete keeps the deleted backup data for its retention period, and the vault can’t be removed until that ends (or you undelete and permanently delete the items).',
+  related: {
+    tools: ['backup-retention-calculator', 'ha-dr-planner', 'cloud-naming-generator'],
+    walkthroughs: ['azure-landing-zone'],
+    articles: ['find-idle-cloud-resources-waste'],
+    cheatSheets: ['azure-cli'],
+    guides: ['azure-budgets-cost-alerts', 'azure-hub-and-spoke-network'],
+  },
+  nextSteps: [
+    { label: 'Backup Retention & Bandwidth Calculator', href: '/apps/backup-retention-calculator' },
+    { label: 'HA & DR Planner', href: '/apps/ha-dr-planner' },
+    { label: 'Azure budgets and cost alerts', href: '/guides/azure-budgets-cost-alerts' },
+  ],
+  faqs: [
+    { question: 'Does the Recovery Services vault have to be in the same Region as the VM?', answer: 'Yes. Create the vault in the same location as the VMs you back up.' },
+    { question: 'How long does Azure Backup keep VM backups by default?', answer: 'The DefaultPolicy backs up daily and keeps each recovery point for 30 days. Create a custom policy for longer retention.' },
+    { question: 'Should I use locally or geo-redundant storage?', answer: 'Geo-redundant (the default) keeps a copy in the paired Region and costs more; locally redundant is cheaper but has no off-Region copy. Decide before the first backup.' },
+    { question: 'What happens if backup data is deleted?', answer: 'Soft delete keeps it for 14 days by default (configurable to 180), so it can be recovered. It’s on by default and can’t be disabled in public Regions.' },
+    { question: 'Can I restore just one file?', answer: 'Yes, with File Recovery: it mounts a recovery point so you can copy individual files and folders.' },
+  ],
+  status: 'published',
+  reviewNotes: 'Written 10 Dec 2026 from Microsoft Learn: Azure Backup CLI quickstart (vault in the VM’s location, GRS default and backup-properties set --backup-storage-redundancy, DefaultPolicy daily/30 days, VM ID for another RG, ≤100 VMs per policy, encrypted VM note, backup-now --retain-until dd-mm-yyyy, job list Completed, disable --delete-backup-data, vault delete), soft delete page (default on, can’t disable in public Regions, 14 days free, 14–180), restore page (Resiliency → Recover; Create new VM / Restore disks / Replace disk(s); staging location same Region; delete VHDs; file-level restore link). The quickstart’s command line breaks were fixed. File Recovery per the file-restore article. The backup-properties show / item list queries use properties from the az backup reference; the freshness CI checks the CLI flags.',
+}
