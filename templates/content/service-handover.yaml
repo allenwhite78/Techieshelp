@@ -1,0 +1,101 @@
+# Service Handover Document (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: service-handover
+name: Service Handover Document
+format: word
+category: operations
+version: '1.0'
+summary: Everything the run team needs to take over a service from a project, from service description and support model to documentation, monitoring, access, known issues and acceptance criteria.
+cover:
+  label: Service handover
+  title: '[Service name]'
+  subtitle: Service Handover Document
+  fields:
+    - [From, '[Project or team handing over]']
+    - [To, '[Team taking over]']
+    - [Target handover date, '[Date]']
+howToUse:
+  - Agree the acceptance criteria with the receiving team early, so handover isn't a surprise.
+  - Replace each grey prompt by clicking it and typing, and link to documents rather than copying them.
+  - Handover happens when the criteria are met and both sides sign, not on a date alone.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Service summary
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - [Service name, '[Name as it will appear in the service catalogue]']
+            - [What it does, '[One sentence]']
+            - [Users, '[Who uses it and how many]']
+            - [Business owner, '[Name]']
+            - [Service owner after handover, '[Name]']
+            - [Hours of service, '[e.g. 24×7, or 07:00–19:00 weekdays]']
+            - [Criticality, '[Tier 1 / 2 / 3]']
+  - title: Support model
+    blocks:
+      - table:
+          columns: [Line, Team, Handles, Hours]
+          rows:
+            - ['[1st line]', '[Service desk]', '[Logging, known fixes, password resets]', '[Business hours]']
+            - ['[2nd line]', '[Application support]', '[Diagnosis, configuration, runbooks]', '[Business hours + on call]']
+            - ['[3rd line]', '[Supplier / development team]', '[Code fixes, complex faults]', '[Per contract]']
+      - prompt: '[Service levels agreed with the business, or link to the SLA.]'
+  - title: Documentation
+    blocks:
+      - table:
+          columns: [Document, Location, Reviewed by run team]
+          rows:
+            - ['[Low-level design]', '[Link]', '[Yes / No]']
+            - ['[Runbooks]', '[Link]', '[Yes / No]']
+            - ['[Disaster recovery plan]', '[Link]', '[Yes / No]']
+            - ['[Knowledge base articles]', '[Link]', '[Yes / No]']
+  - title: Monitoring and alerting
+    blocks:
+      - table:
+          columns: [Alert, Goes to, Runbook]
+          rows:
+            - ['[Service unavailable]', '[On-call]', '[Link]']
+            - ['[Error rate high]', '[Application support]', '[Link]']
+            - ['[Certificate expiring]', '[Platform team]', '[Link]']
+  - title: Access and accounts
+    blocks:
+      - table:
+          columns: [Access, Group or role, Granted to run team]
+          rows:
+            - ['[Admin console]', '[Entra group: app-orders-admins]', '[Yes / No]']
+            - ['[Servers or cloud resources]', '[PIM-eligible role]', '[Yes / No]']
+            - ['[Supplier support portal]', '[Named accounts]', '[Yes / No]']
+      - note: 'Project accounts and temporary access must be removed at handover.'
+  - title: Backup, recovery and maintenance
+    blocks:
+      - bullets: ['[Backup schedule and last successful restore test]', '[Patching schedule and who does it]', '[Certificate and licence renewal dates]']
+  - title: Suppliers and contracts
+    blocks:
+      - table:
+          columns: [Supplier, Service, Contract end, Contact]
+          rows:
+            - ['[Supplier]', '[Support and maintenance]', '[Date]', '[Contact]']
+  - title: Known issues and open items
+    blocks:
+      - table:
+          columns: [Issue, Workaround, Owner, Target fix]
+          rows:
+            - ['[Issue]', '[Workaround]', '[Name]', '[Date]']
+  - title: Acceptance criteria
+    blocks:
+      - guidance: The receiving team agrees these up front. Handover is complete when each one is met.
+      - table:
+          columns: [Criterion, Status]
+          rows:
+            - ['[No open Sev 1 or 2 defects]', '[Met / Not met]']
+            - ['[Runbooks tested by the run team]', '[Met / Not met]']
+            - ['[Monitoring and alerts routed to the run team]', '[Met / Not met]']
+            - ['[Run team trained]', '[Met / Not met]']
+            - ['[Service in the catalogue and CMDB]', '[Met / Not met]']
+  - title: Sign-off
+    blocks:
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Project manager]', '[Name]', '[Handed over]', '[Date]']
+            - ['[Receiving service owner]', '[Name]', '[Accepted / Accepted with conditions]', '[Date]']
