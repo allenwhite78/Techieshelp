@@ -103,14 +103,14 @@ export default async function GuidePage({ params }: P) {
 
       <section className="gd-before" aria-labelledby="before-you-start">
         <h2 className="sub" id="before-you-start">Before you start</h2>
-        {!!g.prerequisites?.length && <ul>{g.prerequisites.map((p, i) => <li key={i}>{fill(p.item, vars)}</li>)}</ul>}
+        {!!g.prerequisites?.length && <ul>{g.prerequisites.map((p, i) => <li key={i}><Inline text={fill(p.item, vars)} /></li>)}</ul>}
         <dl className="gd-facts">
-          {g.licences && <><dt>Licences</dt><dd>{g.licences}</dd></>}
+          {g.licences && <><dt>Licences</dt><dd>{fill(g.licences, vars)}</dd></>}
           {!!g.roles?.length && <><dt>Roles (least privilege)</dt><dd>{g.roles.map((r) => r.role).join(', ')}</dd></>}
           {g.blastRadius && <><dt>What it changes</dt><dd>{fill(g.blastRadius, vars)}</dd></>}
         </dl>
-        {g.productionWarning && <p className="callout warning"><strong>If this is production</strong>{g.productionWarning}</p>}
-        {g.lockout?.beforeYouStart && <p className="callout warning"><strong>Before you start: don’t lock yourself out</strong>{g.lockout.beforeYouStart} <a href="#undo-lockout">How to undo a lock-out ↓</a></p>}
+        {g.productionWarning && <p className="callout warning"><strong>If this is production</strong><Inline text={fill(g.productionWarning, vars)} /></p>}
+        {g.lockout?.beforeYouStart && <p className="callout warning"><strong>Before you start: don’t lock yourself out</strong><Inline text={fill(g.lockout.beforeYouStart, vars)} /> <a href="#undo-lockout">How to undo a lock-out ↓</a></p>}
       </section>
 
       <GuideClient guide={g} scene={scene} url={url} />
@@ -120,7 +120,7 @@ export default async function GuidePage({ params }: P) {
           <section aria-labelledby="final-checks"><h2 className="sub" id="final-checks">Final checks</h2><p><Inline text={fill(g.finalChecks, vars)} /></p></section>
         )}
         {!!g.goodLooksLike?.length && (
-          <section aria-labelledby="what-good-looks-like"><h2 className="sub" id="what-good-looks-like">What good looks like</h2><ul className="gd-good">{g.goodLooksLike.map((x, i) => <li key={i}>{fill(x.item, vars)}</li>)}</ul></section>
+          <section aria-labelledby="what-good-looks-like"><h2 className="sub" id="what-good-looks-like">What good looks like</h2><ul className="gd-good">{g.goodLooksLike.map((x, i) => <li key={i}><Inline text={fill(x.item, vars)} /></li>)}</ul></section>
         )}
         {g.lockout?.undo && (
           <section aria-labelledby="undo-lockout"><h2 className="sub" id="undo-lockout">How to undo if you lock yourself out</h2><p className="callout warning"><Inline text={fill(g.lockout.undo, vars)} /></p></section>

@@ -9,7 +9,12 @@
 import type { Scene } from '../../walkthroughs/types'
 import { withIcons } from '../../walkthroughs/icons'
 import { engineFixtureScene } from './engine-fixture'
+import { entraTenantBaselineScene } from './entra-tenant-baseline'
+import { entraBreakGlassScene } from './entra-break-glass'
+import { conditionalAccessBaselineScene } from './conditional-access-baseline'
+import { exchangeEmailAuthScene } from './exchange-email-auth'
+import { awsAccountLockdownScene } from './aws-account-lockdown'
 
-export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene].map((s) => [s.slug, withIcons(s)]))
+export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene].map((s) => [s.slug, withIcons(s)]))
 
 export const getGuideScene = (slug?: string | null): Scene | undefined => (slug ? GUIDE_SCENES[slug] : undefined)

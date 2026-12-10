@@ -115,3 +115,4 @@
 :is(.gd-values, .gd-report, .gd-filter) :is(input[type='checkbox'], input[type='radio']), .gd-done input { accent-color: var(--cyan); }
 @media (prefers-reduced-motion: reduce) { :is(.gd-values, .gd-report, .gd-filter) :is(input, textarea, select) { transition: none; } }
 .gd-page :not(pre) > code.mono { font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: color-mix(in oklab, var(--cyan) 10%, transparent); overflow-wrap: anywhere; }
+.gd-page :is(.gd-sources, .gd-source-list, .gd-step-body p, .gd-after li) { overflow-wrap: anywhere; }
