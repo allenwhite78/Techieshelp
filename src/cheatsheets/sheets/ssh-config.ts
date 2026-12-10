@@ -88,9 +88,8 @@ export const sheet: Sheet = {
         { k: 'PasswordAuthentication no', v: 'Keys only', mono: true },
         { k: 'PermitRootLogin no', v: 'Log in as a user, then sudo', mono: true },
         { k: 'AllowGroups ssh-users', v: 'Only these groups may log in', mono: true },
-        { k: 'sshd -t', v: 'Test the config before reloading', mono: true },
+        { k: 'sshd -t', v: 'Test the config before reloading, and keep a second session open', mono: true },
       ],
-      note: 'Keep a second session open when changing sshd_config so a mistake doesn’t lock you out.',
     },
     {
       kind: 'table',

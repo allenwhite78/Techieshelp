@@ -16,12 +16,12 @@
 .cs-example code { display: block; padding: 6px 8px; border-radius: 6px; background: rgb(var(--tint) / 0.05); }
 .cs-cmds { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .cs-cmd { display: flex; gap: 8px; align-items: flex-start; justify-content: space-between; }
-.cs-cmd code { flex: 1; padding: 5px 8px; border-radius: 6px; background: rgb(var(--tint) / 0.05); font-size: 12.5px; }
+.cs-cmd code { flex: 1; padding: 5px 8px; border-radius: 6px; background: rgb(var(--tint) / 0.05); font-size: 12.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cs-cmd .copy-btn { flex: none; font-size: 11.5px; padding: 3px 8px; }
 .cs-cmds li > span { display: block; font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
 .cs-kv { margin: 0; display: grid; gap: 6px; font-size: 13px; }
 .cs-kv > div { display: grid; grid-template-columns: minmax(84px, 34%) 1fr; gap: 10px; }
-.cs-kv dt { font-weight: 600; }
+.cs-kv dt { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
 .cs-kv dd { margin: 0; color: var(--text-2); }
 .cs-symbols { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; }
 .cs-symbols li { display: grid; grid-template-columns: 48px 1fr; gap: 8px; align-items: start; font-size: 12.5px; }

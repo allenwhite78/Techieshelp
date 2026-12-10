@@ -1,0 +1,108 @@
+import type { Sheet } from '../types'
+
+export const sheet: Sheet = {
+  slug: 'bicep',
+  title: 'Bicep cheat sheet',
+  area: 'cloud',
+  summary: 'Azure Bicep syntax and commands: parameters with decorators, variables, resources and existing resources, outputs, modules, loops and conditions, parameter files, and deploying with what-if.',
+  description: 'Bicep on one page: params and decorators, resources, existing, outputs, modules, loops, conditions, functions, .bicepparam files and deploying with what-if.',
+  inShort:
+    'Bicep is Azure’s own language for infrastructure as code; it compiles to ARM JSON and deploys through Azure Resource Manager. A file declares params, vars, resources and outputs, and modules reuse other files. There is no state file: Azure itself is the state, and az deployment group what-if previews changes. Mark secrets with @secure() and keep values in a .bicepparam file per environment.',
+  version: '1.0',
+  checked: '2026-12-10',
+  pages: 2,
+  tools: ['iac-snippet-generator', 'cloud-naming-generator', 'tag-strategy-builder'],
+  walkthroughs: ['azure-landing-zone', 'azure-policy-effects', 'azure-management-hierarchy'],
+  sheets: ['azure-cli', 'terraform', 'cloud-service-equivalents'],
+  articles: ['terraform-vs-bicep-secure-defaults', 'cloud-naming-convention-azure-aws-gcp', 'cloud-tagging-strategy'],
+  sources: [
+    { title: 'Microsoft Learn: Bicep documentation', url: 'https://learn.microsoft.com/azure/azure-resource-manager/bicep/overview' },
+    { title: 'Microsoft Learn: Bicep file structure and syntax', url: 'https://learn.microsoft.com/azure/azure-resource-manager/bicep/file' },
+    { title: 'Microsoft Learn: Bicep parameters files (.bicepparam)', url: 'https://learn.microsoft.com/azure/azure-resource-manager/bicep/parameter-files' },
+    { title: 'Microsoft Learn: Bicep deployment what-if', url: 'https://learn.microsoft.com/azure/azure-resource-manager/bicep/deploy-what-if' },
+  ],
+  faqs: [
+    { question: 'Does Bicep have a state file like Terraform?', answer: 'No. Bicep deploys through Azure Resource Manager, which already knows what exists. what-if compares your file with Azure to preview changes.' },
+    { question: 'What is the difference between Bicep and ARM templates?', answer: 'Bicep is a simpler language that compiles to ARM JSON. Anything an ARM template can do, Bicep can, and az bicep decompile converts existing JSON.' },
+    { question: 'How do I reference a resource that already exists in Bicep?', answer: 'Declare it with the existing keyword, for example resource kv \'Microsoft.KeyVault/vaults@2023-07-01\' existing = { name: kvName }, then use its properties.' },
+    { question: 'Does a Bicep deployment delete resources not in the file?', answer: 'Not in the default incremental mode. Deployment stacks can manage deletion of resources you remove from the file.' },
+  ],
+  blocks: [
+    {
+      kind: 'commands',
+      title: 'A small file',
+      lang: 'bicep',
+      items: [
+        { cmd: "targetScope = 'resourceGroup'", desc: 'Default scope; also subscription, managementGroup, tenant' },
+        { cmd: "@allowed(['dev', 'prod'])\nparam env string", desc: 'Parameter with a decorator' },
+        { cmd: 'param location string = resourceGroup().location', desc: 'Default from a function' },
+        { cmd: "@secure()\nparam sqlAdminPassword string", desc: 'Secret: not logged or shown' },
+        { cmd: "var name = 'st${uniqueString(resourceGroup().id)}'", desc: 'Variable with interpolation' },
+        { cmd: "resource st 'Microsoft.Storage/storageAccounts@2023-05-01' = {\n  name: name\n  location: location\n  sku: { name: 'Standard_ZRS' }\n  kind: 'StorageV2'\n  properties: { minimumTlsVersion: 'TLS1_2', allowBlobPublicAccess: false }\n}", desc: 'A resource: symbolic name, type@apiVersion' },
+        { cmd: 'output storageId string = st.id', desc: 'Return a value' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Building blocks',
+      columns: ['Syntax', 'Does'],
+      mono: [0],
+      wide: true,
+      rows: [
+        ["module net 'modules/network.bicep' = { name: 'net', params: { env: env } }", 'Reuse another file'],
+        ["resource kv '…/vaults@2023-07-01' existing = { name: kvName }", 'Reference something already deployed'],
+        ["resource diag '…' = if (env == 'prod') { … }", 'Deploy only when true'],
+        ["resource subnets '…' = [for s in subnetList: { name: s.name … }]", 'Loop over an array'],
+        ['st.properties.primaryEndpoints.blob', 'Read another resource’s property (adds a dependency)'],
+        ["scope: resourceGroup('rg-shared')", 'Deploy a module somewhere else'],
+        ["@description('Short region code')", 'Document a parameter'],
+        ['@minLength(3)  @maxLength(24)', 'Validate a string'],
+      ],
+    },
+    {
+      kind: 'kv',
+      title: 'Handy functions',
+      items: [
+        { k: 'uniqueString(resourceGroup().id)', v: 'Stable 13-character hash for unique names', mono: true },
+        { k: 'resourceGroup().location', v: 'Where the group is', mono: true },
+        { k: 'subscription().subscriptionId', v: 'Current subscription', mono: true },
+        { k: 'toLower() · concat() · format()', v: 'String helpers', mono: true },
+        { k: "contains(tags, 'owner')", v: 'Check an object or array', mono: true },
+        { k: "getSecret('DbPassword')", v: 'Pass a Key Vault secret to a module parameter', mono: true },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Parameters file (main.prod.bicepparam)',
+      lang: 'bicep',
+      items: [
+        { cmd: "using './main.bicep'", desc: 'Which file it is for' },
+        { cmd: "param env = 'prod'", desc: 'A value' },
+        { cmd: "param sqlAdminPassword = az.getSecret('<sub-id>', 'rg-sec', 'kv-prod', 'SqlAdmin')", desc: 'Pull a secret from Key Vault at deploy time' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Commands',
+      lang: 'bash',
+      items: [
+        { cmd: 'az bicep build -f main.bicep', desc: 'Compile and lint' },
+        { cmd: 'az deployment group what-if -g rg-app-prod -f main.bicep -p main.prod.bicepparam', desc: 'Preview' },
+        { cmd: 'az deployment group create -g rg-app-prod -f main.bicep -p main.prod.bicepparam', desc: 'Deploy' },
+        { cmd: 'az deployment sub create -l uksouth -f sub.bicep', desc: 'Subscription scope' },
+        { cmd: 'az bicep decompile -f template.json', desc: 'ARM JSON to Bicep' },
+        { cmd: 'az stack group create -n app-stack -g rg-app-prod -f main.bicep --action-on-unmanage deleteResources --deny-settings-mode none', desc: 'Deployment stack: removes what you take out' },
+      ],
+    },
+    {
+      kind: 'gotchas',
+      title: 'Traps',
+      items: [
+        'Incremental mode leaves resources you delete from the file running: use deployment stacks or clean up.',
+        'Pin API versions and update them deliberately; the linter flags old ones.',
+        'Outputs are stored in deployment history: never output secrets.',
+        'what-if can show noise for properties Azure sets itself; read it, don’t just count it.',
+      ],
+    },
+  ],
+}

@@ -7,7 +7,8 @@ function blockMd(b: Block): string[] {
   if (b.kind === 'table') {
     L.push(`| ${b.columns.map(cell).join(' | ')} |`, `|${b.columns.map(() => '---').join('|')}|`, ...b.rows.map((r) => `| ${r.map(cell).join(' | ')} |`))
     if (b.note) L.push('', b.note)
-  } else if (b.kind === 'commands') for (const i of b.items) L.push(`- \`${i.cmd}\`: ${i.desc}`)
+  } else if (b.kind === 'commands')
+    for (const i of b.items) L.push(i.cmd.includes('\n') ? `- ${i.desc}:\n\n  \`\`\`${b.lang ?? ''}\n${i.cmd.replace(/^/gm, '  ')}\n  \`\`\`` : `- \`${i.cmd}\`: ${i.desc}`)
   else if (b.kind === 'kv') {
     if (b.note) L.push(`\`${b.note}\``, '')
     for (const i of b.items) L.push(`- **${i.k}**: ${i.v}`)

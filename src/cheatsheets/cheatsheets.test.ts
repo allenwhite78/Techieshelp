@@ -19,7 +19,7 @@ describe('cheat sheet catalogue', () => {
   it('every live entry has a built sheet, and every built sheet is live', () => {
     const live = CHEATSHEETS.filter((c) => c.status === 'live').map((c) => c.slug).sort()
     expect(Object.keys(SHEETS).sort()).toEqual(live)
-    expect(live).toHaveLength(28)
+    expect(live).toHaveLength(36)
   })
 })
 
