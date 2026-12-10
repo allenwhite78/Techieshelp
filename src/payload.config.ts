@@ -26,6 +26,7 @@ import { Tags } from './collections/Tags'
 import { Users } from './collections/Users'
 import { Integrations } from './globals/Integrations'
 import { SiteSettings } from './globals/SiteSettings'
+import { Navigation } from './globals/Navigation'
 import { richEditor } from './lib/editor'
 import { siteUrl } from './lib/site'
 import { migrations } from './migrations'
@@ -44,7 +45,7 @@ export default buildConfig({
     components: { afterDashboard: ['/components/admin/ReaderFeedback'] },
   },
   collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, ImprovementTasks, ItemStats, Users],
-  globals: [SiteSettings, Integrations],
+  globals: [SiteSettings, Navigation, Integrations],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

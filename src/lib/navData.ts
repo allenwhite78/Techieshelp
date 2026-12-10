@@ -1,0 +1,69 @@
+import 'server-only'
+import { cachedQuery } from './contentCache'
+import { getClient } from './data'
+import { getTopicsWithCounts } from './taxonomy'
+import { mergeNav, type NavConfig, type NavData, type NavSource } from './nav'
+import { FRAMEWORKS } from '../reference/pages'
+import { CATEGORY_LABELS, type WalkthroughCategory } from '../walkthroughs/types'
+import { monthLabel } from '../patch-tuesday/types'
+
+type Count = (args: Record<string, unknown>) => Promise<{ totalDocs: number }>
+
+/** Published-item counts for every menu source, cached with the rest of the content and refreshed on publish. */
+export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => {
+  const p = await getClient()
+  const count = (collection: string, where: Record<string, unknown>) =>
+    (p.count as unknown as Count)({ collection, where }).then((r) => r.totalDocs).catch(() => 0)
+
+  const [apps, walks, sheets, articles, tplAll, tplWord, tplPpt, patches, topics, latest, guides] = await Promise.all([
+    p.find({ collection: 'apps', where: { and: [{ _status: { equals: 'published' } }, { status: { in: ['live', 'beta'] } }] }, limit: 1000, depth: 0, select: { slug: true } as never, draft: false } as never),
+    p.find({ collection: 'walkthroughs', where: { status: { in: ['live', 'beta'] } }, limit: 1000, depth: 0, select: { category: true } as never } as never),
+    count('cheat-sheets', { status: { equals: 'live' } }),
+    count('articles', { _status: { equals: 'published' } }),
+    count('templates', { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }] }),
+    count('templates', { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }, { format: { equals: 'word' } }] }),
+    count('templates', { and: [{ status: { equals: 'live' } }, { qaChecked: { equals: true } }, { format: { equals: 'powerpoint' } }] }),
+    count('patch-releases', { status: { equals: 'published' } }),
+    getTopicsWithCounts(),
+    p.find({ collection: 'patch-releases', where: { status: { equals: 'published' } }, sort: '-releaseDate', limit: 1, depth: 0, select: { slug: true } as never } as never).catch(() => ({ docs: [] })),
+    // Setup guides ship in their own build chat: count them once the collection exists, and treat a missing one as none.
+    count('guides', { _status: { equals: 'published' } }),
+  ])
+
+  const liveTools = (apps.docs as unknown as { slug: string }[]).map((d) => d.slug)
+  const perCat = new Map<string, number>()
+  for (const w of walks.docs as unknown as { category: string }[]) perCat.set(w.category, (perCat.get(w.category) ?? 0) + 1)
+  const latestSlug = (latest.docs as unknown as { slug: string }[])[0]?.slug
+
+  const counts: Record<NavSource, number> = {
+    apps: liveTools.length,
+    walkthroughs: walks.docs.length,
+    reference: FRAMEWORKS.length,
+    cheatSheets: sheets,
+    articles,
+    topics: topics.length,
+    guides,
+    templates: tplAll,
+    templatesWord: tplWord,
+    templatesPowerpoint: tplPpt,
+    patchTuesday: patches,
+    toolkit: 0,
+  }
+  return {
+    counts,
+    liveTools,
+    categories: topics.filter((t) => t.apps > 0).map((t) => ({ slug: t.slug ?? '', name: t.name, icon: t.icon, count: t.apps })),
+    walkthroughCategories: [...perCat.entries()]
+      .map(([key, n]) => ({ key, label: CATEGORY_LABELS[key as WalkthroughCategory] ?? key, count: n }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 6),
+    latestPatch: latestSlug ? { slug: latestSlug, label: monthLabel(latestSlug) } : null,
+  }
+})
+
+/** The navigation global merged over the code defaults. */
+export const getNavConfig = cachedQuery('nav-config', async (): Promise<NavConfig> => {
+  const p = await getClient()
+  const g = await p.findGlobal({ slug: 'navigation' as never, depth: 0 }).catch(() => null)
+  return mergeNav(g as Parameters<typeof mergeNav>[0])
+})

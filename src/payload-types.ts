@@ -119,10 +119,12 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'site-settings': SiteSetting;
+    navigation: Navigation;
     integrations: Integration;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
     integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
   };
   locale: null;
@@ -2214,6 +2216,18 @@ export interface SiteSetting {
   announcementEnabled?: boolean | null;
   announcementText?: string | null;
   announcementLink?: string | null;
+  /**
+   * The Patch Tuesday bot sets the bar for 7 days on release day, unless a manual announcement with a higher priority is showing.
+   */
+  announcementSource?: ('manual' | 'patchTuesday') | null;
+  /**
+   * Patch Tuesday uses 5. Higher wins.
+   */
+  announcementPriority?: number | null;
+  /**
+   * Leave empty to show until you switch it off.
+   */
+  announcementExpiresAt?: string | null;
   socials?:
     | {
         platform?: ('LinkedIn' | 'GitHub' | 'X' | 'Bluesky' | 'Mastodon' | 'YouTube') | null;
@@ -2224,6 +2238,253 @@ export interface SiteSetting {
   heroEyebrow?: string | null;
   heroTitle?: string | null;
   heroSubtitle?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Header menus and footer links. Counts and category lists come from the content automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  labels?: {
+    tools?: string | null;
+    studio?: string | null;
+    learn?: string | null;
+    guides?: string | null;
+  };
+  /**
+   * Change to /studio when the app ships.
+   */
+  studioHref?: string | null;
+  /**
+   * Highlighted items in the Tools menu.
+   */
+  featured?:
+    | {
+        label: string;
+        /**
+         * A path such as /apps or a full URL.
+         */
+        href: string;
+        /**
+         * Optional one line under the link (featured items).
+         */
+        description?: string | null;
+        /**
+         * Hidden until this section has at least one published item.
+         */
+        source?:
+          | (
+              | 'apps'
+              | 'walkthroughs'
+              | 'reference'
+              | 'cheatSheets'
+              | 'articles'
+              | 'topics'
+              | 'guides'
+              | 'templates'
+              | 'templatesWord'
+              | 'templatesPowerpoint'
+              | 'patchTuesday'
+              | 'toolkit'
+            )
+          | null;
+        /**
+         * Hidden until this tool is live.
+         */
+        requiresTool?: string | null;
+        /**
+         * Show even when the section is still empty.
+         */
+        alwaysShow?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Editor’s picks, New and All tools.
+   */
+  quickLinks?:
+    | {
+        label: string;
+        /**
+         * A path such as /apps or a full URL.
+         */
+        href: string;
+        /**
+         * Optional one line under the link (featured items).
+         */
+        description?: string | null;
+        /**
+         * Hidden until this section has at least one published item.
+         */
+        source?:
+          | (
+              | 'apps'
+              | 'walkthroughs'
+              | 'reference'
+              | 'cheatSheets'
+              | 'articles'
+              | 'topics'
+              | 'guides'
+              | 'templates'
+              | 'templatesWord'
+              | 'templatesPowerpoint'
+              | 'patchTuesday'
+              | 'toolkit'
+            )
+          | null;
+        /**
+         * Hidden until this tool is live.
+         */
+        requiresTool?: string | null;
+        /**
+         * Show even when the section is still empty.
+         */
+        alwaysShow?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown under the walkthrough categories, which are automatic.
+   */
+  learn?:
+    | {
+        label: string;
+        /**
+         * A path such as /apps or a full URL.
+         */
+        href: string;
+        /**
+         * Optional one line under the link (featured items).
+         */
+        description?: string | null;
+        /**
+         * Hidden until this section has at least one published item.
+         */
+        source?:
+          | (
+              | 'apps'
+              | 'walkthroughs'
+              | 'reference'
+              | 'cheatSheets'
+              | 'articles'
+              | 'topics'
+              | 'guides'
+              | 'templates'
+              | 'templatesWord'
+              | 'templatesPowerpoint'
+              | 'patchTuesday'
+              | 'toolkit'
+            )
+          | null;
+        /**
+         * Hidden until this tool is live.
+         */
+        requiresTool?: string | null;
+        /**
+         * Show even when the section is still empty.
+         */
+        alwaysShow?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Vendors listed under Setup guides.
+   */
+  guideVendors?:
+    | {
+        label: string;
+        /**
+         * A path such as /apps or a full URL.
+         */
+        href: string;
+        /**
+         * Optional one line under the link (featured items).
+         */
+        description?: string | null;
+        /**
+         * Hidden until this section has at least one published item.
+         */
+        source?:
+          | (
+              | 'apps'
+              | 'walkthroughs'
+              | 'reference'
+              | 'cheatSheets'
+              | 'articles'
+              | 'topics'
+              | 'guides'
+              | 'templates'
+              | 'templatesWord'
+              | 'templatesPowerpoint'
+              | 'patchTuesday'
+              | 'toolkit'
+            )
+          | null;
+        /**
+         * Hidden until this tool is live.
+         */
+        requiresTool?: string | null;
+        /**
+         * Show even when the section is still empty.
+         */
+        alwaysShow?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Columns, in order. A column with nothing visible is hidden.
+   */
+  footer?:
+    | {
+        heading: string;
+        links?:
+          | {
+              label: string;
+              /**
+               * A path such as /apps or a full URL.
+               */
+              href: string;
+              /**
+               * Optional one line under the link (featured items).
+               */
+              description?: string | null;
+              /**
+               * Hidden until this section has at least one published item.
+               */
+              source?:
+                | (
+                    | 'apps'
+                    | 'walkthroughs'
+                    | 'reference'
+                    | 'cheatSheets'
+                    | 'articles'
+                    | 'topics'
+                    | 'guides'
+                    | 'templates'
+                    | 'templatesWord'
+                    | 'templatesPowerpoint'
+                    | 'patchTuesday'
+                    | 'toolkit'
+                  )
+                | null;
+              /**
+               * Hidden until this tool is live.
+               */
+              requiresTool?: string | null;
+              /**
+               * Show even when the section is still empty.
+               */
+              alwaysShow?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2303,6 +2564,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   announcementEnabled?: T;
   announcementText?: T;
   announcementLink?: T;
+  announcementSource?: T;
+  announcementPriority?: T;
+  announcementExpiresAt?: T;
   socials?:
     | T
     | {
@@ -2313,6 +2577,85 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   heroEyebrow?: T;
   heroTitle?: T;
   heroSubtitle?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  labels?:
+    | T
+    | {
+        tools?: T;
+        studio?: T;
+        learn?: T;
+        guides?: T;
+      };
+  studioHref?: T;
+  featured?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        description?: T;
+        source?: T;
+        requiresTool?: T;
+        alwaysShow?: T;
+        id?: T;
+      };
+  quickLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        description?: T;
+        source?: T;
+        requiresTool?: T;
+        alwaysShow?: T;
+        id?: T;
+      };
+  learn?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        description?: T;
+        source?: T;
+        requiresTool?: T;
+        alwaysShow?: T;
+        id?: T;
+      };
+  guideVendors?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        description?: T;
+        source?: T;
+        requiresTool?: T;
+        alwaysShow?: T;
+        id?: T;
+      };
+  footer?:
+    | T
+    | {
+        heading?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              description?: T;
+              source?: T;
+              requiresTool?: T;
+              alwaysShow?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
