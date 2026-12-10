@@ -204,6 +204,20 @@ export interface Article {
     [k: string]: unknown;
   };
   /**
+   * Numbered sources for an explainer. Write [^1], [^2]… in the text to cite them; they appear as linked numbers and a Sources list at the end.
+   */
+  citations?:
+    | {
+        title: string;
+        url: string;
+        /**
+         * e.g. IETF, Microsoft, The Open Group
+         */
+        publisher?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Shown on the page and output as FAQ structured data. Write answers that stand on their own — AI search engines quote them.
    */
   faqs?:
@@ -234,6 +248,10 @@ export interface Article {
    */
   relatedApps?: (number | App)[] | null;
   featured?: boolean | null;
+  /**
+   * Explainer: each H2 becomes a panel, and [^1]-style markers link to the Sources list.
+   */
+  layout?: ('standard' | 'explainer') | null;
   sponsorship?: {
     isSponsored?: boolean | null;
     sponsor?: (number | null) | Sponsor;
@@ -2226,6 +2244,14 @@ export interface ArticlesSelect<T extends boolean = true> {
         id?: T;
       };
   content?: T;
+  citations?:
+    | T
+    | {
+        title?: T;
+        url?: T;
+        publisher?: T;
+        id?: T;
+      };
   faqs?:
     | T
     | {
@@ -2247,6 +2273,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   tags?: T;
   relatedApps?: T;
   featured?: T;
+  layout?: T;
   sponsorship?:
     | T
     | {

@@ -56,4 +56,14 @@ export const AdBreakBlock: Block = {
   ],
 }
 
-export const contentBlocks = [CodeBlock, CalloutBlock, AdBreakBlock]
+export const WalkthroughStepBlock: Block = {
+  slug: 'walkthroughStep',
+  labels: { singular: 'Walkthrough step', plural: 'Walkthrough steps' },
+  fields: [
+    { name: 'walkthrough', type: 'text', required: true, admin: { description: 'The walkthrough slug, e.g. "tls-13-handshake".' } },
+    { name: 'step', type: 'number', required: true, min: 1, defaultValue: 1, admin: { description: 'Which step to show (1 is the first).' } },
+    { name: 'note', type: 'text', admin: { description: 'Optional caption. Leave empty to use the step’s own caption.' } },
+  ],
+}
+
+export const contentBlocks = [CodeBlock, CalloutBlock, AdBreakBlock, WalkthroughStepBlock]

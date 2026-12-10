@@ -177,6 +177,9 @@ export function articleLd(a: Article) {
     isAccessibleForFree: true,
     inLanguage: 'en-GB',
     isPartOf: { '@id': siteId },
+    ...(a.layout === 'explainer' && a.citations?.length
+      ? { citation: a.citations.map((c) => ({ '@type': 'CreativeWork', name: c.title, url: c.url, ...(c.publisher ? { publisher: { '@type': 'Organization', name: c.publisher } } : {}) })) }
+      : {}),
     ...(a.sponsorship?.isSponsored ? { sponsor: { '@type': 'Organization', name: typeof a.sponsorship.sponsor === 'object' ? a.sponsorship.sponsor?.name : undefined } } : {}),
   }
 }

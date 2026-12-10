@@ -32,6 +32,7 @@ function inline(nodes: N[] = []): string {
         const f = typeof n.format === 'number' ? n.format : 0
         if (f & FMT.code) return `\`${t}\``
         let out = t.replace(/([*`[\]])/g, '\\$1')
+          .replace(/\\\[\^(\d+)\\\]/g, '[^$1]') // explainer citation markers stay Markdown footnotes
         if (f & FMT.italic) out = `*${out}*`
         if (f & FMT.bold) out = `**${out}**`
         if (f & FMT.strike) out = `~~${out}~~`
@@ -79,6 +80,11 @@ function block(n: N, depth = 0): string {
       const f = n.fields ?? {}
       if (f.blockType === 'code') return `\`\`\`${(f.language as string) || ''}\n${String(f.code ?? '')}\n\`\`\``
       if (f.blockType === 'callout') return `> **${String(f.title || { info: 'Note', tip: 'Tip', warning: 'Warning', field: 'From the field' }[String(f.tone ?? 'info')] || 'Note')}:** ${String(f.body ?? '')}`
+      if (f.blockType === 'walkthroughStep') {
+        const slug = String(f.walkthrough ?? '')
+        const step = Math.max(1, Number(f.step) || 1)
+        return `> **Walkthrough step:** [${slug.replace(/-/g, ' ')}, step ${step}](${absoluteUrl(`/walkthroughs/${slug}?step=${step}`)})${f.note ? `. ${String(f.note)}` : ''}`
+      }
       return '' // ad breaks and other layout blocks have no text
     }
     default: return inline(n.children)

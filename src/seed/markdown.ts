@@ -1,7 +1,7 @@
 /**
  * Converts the Markdown used in src/seed/articles into Lexical JSON for the article editor.
  *
- * Handles what the articles use: ## and ### headings (the # title line is skipped, because the
+ * Handles what the articles use: ::walkthrough <slug> <step> lines (a walkthrough step figure), ## and ### headings (the # title line is skipped, because the
  * title is its own field), paragraphs, > quotes, - and 1. lists, | tables |, ``` code fences (as
  * Code blocks), **bold**, *italic*, `code` and [links](url). Links to techieshelp.com/apps/<slug>
  * become internal links to the tool, so they keep working if a URL changes.
@@ -121,6 +121,9 @@ function codeBlock(lang: string, code: string): Node {
   return { type: 'block', format: '', version: 2, fields: { id: blockId(), blockName: '', blockType: 'code', language, filename, code } }
 }
 
+/** `::walkthrough <slug> <step>` on its own line: a Walkthrough step block (explainer articles). */
+const walkthroughStep = (slug: string, step: number): Node => ({ type: 'block', format: '', version: 2, fields: { id: blockId(), blockName: '', blockType: 'walkthroughStep', walkthrough: slug, step, note: '' } })
+
 const adBreak = (): Node => ({ type: 'block', format: '', version: 2, fields: { id: blockId(), blockName: '', blockType: 'adBreak', note: '' } })
 
 /**
@@ -135,6 +138,12 @@ export function markdownToLexical(md: string, resolveApp: ResolveApp, opts: { ad
   while (i < lines.length) {
     const line = lines[i]
     if (!line.trim()) {
+      i++
+      continue
+    }
+    const wt = /^::walkthrough\s+([a-z0-9-]+)\s+(\d+)\s*$/.exec(line.trim())
+    if (wt) {
+      children.push(walkthroughStep(wt[1]!, Number(wt[2])))
       i++
       continue
     }

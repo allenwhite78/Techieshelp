@@ -401,7 +401,7 @@ export const DIAGRAM_STUDIO: { name: string; status: ContentStatus; summary: str
   { name: 'D11 · Story builder', status: 'planned', summary: 'Turn a diagram into an animated walkthrough and export it as MP4, WebM or GIF.' },
   { name: 'D12 · Drilldown and caption depth', status: 'in-development', summary: 'Beginner, Practitioner and Expert captions with a switch in the player (C key) and in transcripts: live for the TLS 1.3, DNS, Kerberos and TCP walkthroughs, more in batches. Drilldown to a detail view comes with Studio.' },
   { name: 'D13–D14 · New diagram types', status: 'planned', summary: 'ERD with SQL DDL, sequence, flowchart, state, timeline, request waterfall from HAR files, trees and data-flow with a STRIDE overlay.' },
-  { name: 'D15 · Explainer articles', status: 'planned', summary: 'A new article layout with live mini diagrams, and three launch explainers.' },
+  { name: 'D15 · Explainer articles', status: 'live', summary: 'An “Explainer” article layout: answer first, one panel per question, walkthrough steps drawn inline, and numbered sources. Three launch explainers: the first HTTPS visit, Kerberos without passwords, and DNS changes and TTLs.' },
 ]
 
 /** Ideas parked for later. Listed so they aren't lost; nothing here is being built. */

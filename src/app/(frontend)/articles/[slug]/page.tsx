@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import Badges, { isNew } from '@/components/engage/Badges'
 import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
@@ -15,7 +16,7 @@ import { TagChips, TopicChips } from '@/components/Taxonomy'
 import ShareBar from '@/components/ShareBar'
 import { absoluteUrl } from '@/lib/site'
 import { getArticle } from '@/lib/data'
-import { extractToc } from '@/lib/lexical'
+import { extractToc, headingIds, splitByH2 } from '@/lib/lexical'
 import { adjacentArticles, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
 import { articleLd, faqLd, pageMeta } from '@/lib/seo'
 import { formatDate } from '@/lib/site'
@@ -54,6 +55,17 @@ export default async function ArticlePage({ params }: P) {
   const primary = cats[0]
   const hero = typeof a.heroImage === 'object' ? (a.heroImage as Media | null) : null
   const toc = extractToc(a.content)
+  const explainer = a.layout === 'explainer'
+  const cites = explainer ? (a.citations ?? []) : []
+  // An ad break that ends a panel is shown between panels, never inside one.
+  const parts = explainer ? splitByH2(a.content) : { intro: null, panels: [] }
+  const panelsOut = parts.panels.map((d) => {
+    const kids = (d as { root: { children: { type?: string; fields?: { blockType?: string } }[] } }).root.children
+    const last = kids[kids.length - 1]
+    const adAfter = last?.type === 'block' && last.fields?.blockType === 'adBreak'
+    return { body: adAfter ? { root: { ...(d as { root: object }).root, children: kids.slice(0, -1) } } : d, adAfter }
+  })
+  const headingMap = explainer ? (headingIds(a.content) as Map<unknown, string>) : undefined
 
   const [tools, more, adj] = await Promise.all([
     relatedApps({ tagIds, catIds, pinned: objs<App>(a.relatedApps), limit: 2 }),
@@ -119,9 +131,36 @@ export default async function ArticlePage({ params }: P) {
               <ul>{a.keyTakeaways.map((k) => <li key={k.id}>{k.point}</li>)}</ul>
             </section>
           )}
-          <div className="prose">
-            <RichText data={a.content} ctx={{ categoryIds: catIds }} />
-          </div>
+          {explainer ? (
+            <div className="prose explainer">
+              {parts.intro ? <RichText data={parts.intro} ctx={{ categoryIds: catIds, citations: cites.length }} ids={headingMap} /> : null}
+              {panelsOut.map((p, i) => (
+                <Fragment key={i}>
+                  <section className="xp-panel">
+                    <RichText data={p.body} ctx={{ categoryIds: catIds, citations: cites.length }} ids={headingMap} />
+                  </section>
+                  {p.adAfter && <AdSlot slot="article-inline" categoryIds={catIds} className="slot-pad" />}
+                </Fragment>
+              ))}
+            </div>
+          ) : (
+            <div className="prose">
+              <RichText data={a.content} ctx={{ categoryIds: catIds }} />
+            </div>
+          )}
+          {explainer && cites.length > 0 && (
+            <section className="xp-sources" aria-labelledby="sources">
+              <h2 className="sub" id="sources">Sources</h2>
+              <ol>
+                {cites.map((c, i) => (
+                  <li key={i} id={`cite-${i + 1}`}>
+                    <a href={c.url} rel="noopener" target="_blank">{c.title}</a>
+                    {c.publisher && <span className="muted"> · {c.publisher}</span>}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
           {!!a.faqs?.length && (
             <>
               <h2 className="sub" id="faqs">FAQs</h2>

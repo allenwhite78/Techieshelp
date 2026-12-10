@@ -54,6 +54,20 @@ export const Articles: CollectionConfig = {
               fields: [{ name: 'point', type: 'text', required: true }],
             },
             { name: 'content', type: 'richText', editor: richEditor, required: true },
+            {
+              name: 'citations',
+              type: 'array',
+              labels: { singular: 'Source', plural: 'Sources' },
+              admin: {
+                condition: (data) => data?.layout === 'explainer',
+                description: 'Numbered sources for an explainer. Write [^1], [^2]… in the text to cite them; they appear as linked numbers and a Sources list at the end.',
+              },
+              fields: [
+                { name: 'title', type: 'text', required: true },
+                { name: 'url', type: 'text', required: true, validate: (v: unknown) => !v || /^https:\/\//.test(String(v)) || 'Use a full https:// address' },
+                { name: 'publisher', type: 'text', admin: { description: 'e.g. IETF, Microsoft, The Open Group' } },
+              ],
+            },
             faqField,
           ],
         },
@@ -85,6 +99,16 @@ export const Articles: CollectionConfig = {
       admin: { position: 'sidebar', description: 'Tools to promote alongside this article. Tool names in the text are also linked automatically.' },
     },
     { name: 'featured', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar' } },
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'standard',
+      options: [
+        { label: 'Standard article', value: 'standard' },
+        { label: 'Explainer (answer first, one panel per question, numbered sources)', value: 'explainer' },
+      ],
+      admin: { position: 'sidebar', description: 'Explainer: each H2 becomes a panel, and [^1]-style markers link to the Sources list.' },
+    },
     sponsorshipField,
     {
       name: 'readingTime',
