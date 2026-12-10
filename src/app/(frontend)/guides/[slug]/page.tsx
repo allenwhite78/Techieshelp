@@ -1,0 +1,157 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import JsonLd from '@/components/JsonLd'
+import { AppCard } from '@/components/Cards'
+import { Faq, InShort, KeyPoints } from '@/components/Blocks'
+import { objs } from '@/lib/taxonomy'
+import { pageMeta } from '@/lib/seo'
+import { absoluteUrl, formatDate } from '@/lib/site'
+import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
+import type { App, Guide, Walkthrough } from '@/payload-types'
+import { asGuideData, getGuide, vendorsOf } from '@/guides/data'
+import { guideSeoTitle, toPublicGuide, updatedDate } from '@/guides/public'
+import { guideLd } from '@/guides/ld'
+import { fill } from '@/guides/template'
+import { getGuideScene } from '@/guides/scenes'
+import { trademarkLine } from '@/guides/vendors'
+import { DIFFICULTY_LABELS, GUIDE_CATEGORIES, GUIDE_TYPE_LABELS, type GuideCategory } from '@/guides/types'
+import GuideClient from '@/guides/components/GuideClient'
+import GuideCard from '@/guides/components/GuideCard'
+import UsefulVote from '@/components/engage/UsefulVote'
+import ItemEngage from '@/components/engage/ItemEngage'
+import Badges, { isNew } from '@/components/engage/Badges'
+import Inline from '@/guides/components/Inline'
+import '@/guides/guides.css'
+
+type P = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  const g = await getGuide((await params).slug)
+  if (!g) return {}
+  const planned = g.status !== 'published'
+  return pageMeta({
+    title: guideSeoTitle(g.title),
+    fullTitle: g.meta?.title,
+    description: g.meta?.description || (planned ? `A step-by-step setup guide for ${g.title} is on the way.` : `Set up ${g.title} with portal, CLI and IaC steps, checks and rollback, with your own values filled in. Takes about ${g.timeMinutes} minutes.`.slice(0, 160)),
+    path: `/guides/${g.slug}`,
+    image: g.meta?.image,
+    kicker: 'Setup guide',
+    type: 'article',
+    publishedTime: g.publishedAt ?? g.createdAt,
+    modifiedTime: updatedDate(asGuideData(g)),
+    noindex: planned,
+    markdown: !planned,
+  })
+}
+
+export default async function GuidePage({ params }: P) {
+  const doc = await getGuide((await params).slug)
+  if (!doc) notFound()
+  const vendors = vendorsOf(doc)
+  const primary = vendors[0]
+  const crumbs = [{ name: 'Guides', href: '/guides' }, ...(primary ? [{ name: primary.name, href: `/guides/vendor/${primary.slug}` }] : []), { name: doc.title, href: `/guides/${doc.slug}` }]
+  const cat = GUIDE_CATEGORIES[doc.category as GuideCategory]
+
+  if (doc.status !== 'published') {
+    return (
+      <div className="wrap">
+        <header className="page-head">
+          <Breadcrumbs items={crumbs} />
+          <span className="eyebrow">{cat} · Coming soon</span>
+          <h1>{doc.title}</h1>
+          <p className="lede">This setup guide is on the way. In the meantime, see the guides that are ready.</p>
+          <p><Link href="/guides" className="btn ghost sm">All setup guides →</Link></p>
+        </header>
+      </div>
+    )
+  }
+
+  const g = toPublicGuide(asGuideData(doc))
+  const scene = getGuideScene(doc.sceneSlug)
+  const url = absoluteUrl(`/guides/${g.slug}`)
+  const vars = g.variables ?? []
+  const modified = updatedDate(g)
+  const vendorNames = vendors.map((v) => v.name)
+  const tools = objs<App>(doc.relatedApps).filter((a) => a.status === 'live' || a.status === 'beta')
+  const walks = objs<Walkthrough>(doc.relatedWalkthroughs).filter((w) => w.status !== 'planned')
+  const more = objs<Guide>(doc.relatedGuides).filter((x) => x.status === 'published' || x.status === 'planned')
+  const sources = [...new Map(g.steps.flatMap((s) => s.sources ?? []).map((s) => [s.url, s])).values()]
+
+  return (
+    <div className="wrap gd-page">
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': guideLd(g, { vendorNames }) }} />
+      <header className="page-head">
+        <Breadcrumbs items={crumbs} />
+        <span className="eyebrow">{cat} · Setup guide</span>
+        <h1>{g.title}</h1>
+        <p className="lede">{g.outcome}</p>
+        <ul className="gd-meta" aria-label="About this guide">
+          <li><b>{DIFFICULTY_LABELS[g.difficulty]}</b></li>
+          <li>About {g.timeMinutes} minutes</li>
+          <li>{g.costNote}</li>
+          {g.worksWith && <li>Works with {g.worksWith}</li>}
+          <li className="muted">{GUIDE_TYPE_LABELS[g.guideType]}</li>
+        </ul>
+        <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
+        <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.publishedAt ?? doc.createdAt)} /><ItemEngage itemType="guide" slug={doc.slug} title={doc.title} /></div>
+      </header>
+
+      <InShort text={g.inShort} />
+      <KeyPoints items={g.keyPoints} />
+
+      <section className="gd-before" aria-labelledby="before-you-start">
+        <h2 className="sub" id="before-you-start">Before you start</h2>
+        {!!g.prerequisites?.length && <ul>{g.prerequisites.map((p, i) => <li key={i}>{fill(p.item, vars)}</li>)}</ul>}
+        <dl className="gd-facts">
+          {g.licences && <><dt>Licences</dt><dd>{g.licences}</dd></>}
+          {!!g.roles?.length && <><dt>Roles (least privilege)</dt><dd>{g.roles.map((r) => r.role).join(', ')}</dd></>}
+          {g.blastRadius && <><dt>What it changes</dt><dd>{fill(g.blastRadius, vars)}</dd></>}
+        </dl>
+        {g.productionWarning && <p className="callout warning"><strong>If this is production</strong>{g.productionWarning}</p>}
+        {g.lockout?.beforeYouStart && <p className="callout warning"><strong>Before you start: don’t lock yourself out</strong>{g.lockout.beforeYouStart} <a href="#undo-lockout">How to undo a lock-out ↓</a></p>}
+      </section>
+
+      <GuideClient guide={g} scene={scene} url={url} />
+
+      <div className="gd-after">
+        {g.finalChecks && (
+          <section aria-labelledby="final-checks"><h2 className="sub" id="final-checks">Final checks</h2><p><Inline text={fill(g.finalChecks, vars)} /></p></section>
+        )}
+        {!!g.goodLooksLike?.length && (
+          <section aria-labelledby="what-good-looks-like"><h2 className="sub" id="what-good-looks-like">What good looks like</h2><ul className="gd-good">{g.goodLooksLike.map((x, i) => <li key={i}>{fill(x.item, vars)}</li>)}</ul></section>
+        )}
+        {g.lockout?.undo && (
+          <section aria-labelledby="undo-lockout"><h2 className="sub" id="undo-lockout">How to undo if you lock yourself out</h2><p className="callout warning"><Inline text={fill(g.lockout.undo, vars)} /></p></section>
+        )}
+        {g.teardown && (
+          <section aria-labelledby="tidy-up"><h2 className="sub" id="tidy-up">Tidy up and costs</h2><p><Inline text={fill(g.teardown, vars)} /></p></section>
+        )}
+        {!!g.nextSteps?.length && (
+          <section aria-labelledby="next-steps"><h2 className="sub" id="next-steps">Next steps</h2><ul>{g.nextSteps.map((n, i) => <li key={i}><Link href={n.href}>{n.label}</Link></li>)}</ul></section>
+        )}
+        {!!g.faqs?.length && (
+          <section aria-labelledby="faqs"><h2 className="sub" id="faqs">Questions people ask</h2><Faq items={g.faqs} /></section>
+        )}
+        {sources.length > 0 && (
+          <section aria-labelledby="sources"><h2 className="sub" id="sources">Sources</h2><ul className="gd-source-list">{sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul></section>
+        )}
+        <UsefulVote itemType="guide" itemId={doc.slug} />
+        {tools.length > 0 && (
+          <section aria-labelledby="tools"><h2 className="sub" id="tools">Tools for this</h2><div className="grid">{tools.map((a) => <AppCard key={a.id} app={a} />)}</div></section>
+        )}
+        {walks.length > 0 && (
+          <section aria-labelledby="walkthroughs"><h2 className="sub" id="walkthroughs">See how it works</h2><div className="wt-grid">{walks.map((w) => <WalkthroughCard key={w.id} w={w} />)}</div></section>
+        )}
+        {!!doc.relatedCheatSheets?.length && (
+          <section aria-labelledby="cheat-sheets"><h2 className="sub" id="cheat-sheets">Cheat sheets</h2><ul>{doc.relatedCheatSheets.map((s) => <li key={s}><Link href={`/cheat-sheets/${s}`}>{s.replace(/-/g, ' ')}</Link></li>)}</ul></section>
+        )}
+        {more.length > 0 && (
+          <section aria-labelledby="more-guides"><h2 className="sub" id="more-guides">Related guides</h2><div className="grid">{more.map((m) => <GuideCard key={m.id} g={m} />)}</div></section>
+        )}
+        {vendors.length > 0 && <p className="muted gd-trademark">{vendors.map((v) => v.trademarkNote || trademarkLine(v.name, doc.product && (v.products ?? []).some((p) => p.name === doc.product) ? [doc.product] : [])).join(' ')}</p>}
+      </div>
+    </div>
+  )
+}

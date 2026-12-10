@@ -1,0 +1,91 @@
+# Setup guides freshness check (setup guides handoff §3). Detects drift and raises tasks in the Payload admin
+# panel; it never rewrites instructions. Everything heavy runs here, never on the droplet.
+#
+# Weekly (Mondays 05:30 UTC) and on demand it checks every published guide through the Payload API as the
+# least-privilege "freshness-bot" user (repository secret PAYLOAD_FRESHNESS_BOT_KEY), and keeps one pinned issue
+# "Guides freshness: week of <date>" up to date so GitHub emails the repo owner.
+#
+# On pull requests that touch guides it runs the same checks against the seed files (no API, no writes), so CLI
+# and IaC snippets must pass before merge (part 2 §2.2.6).
+name: Guides freshness
+
+on:
+  schedule:
+    - cron: '30 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      guide:
+        description: 'One guide slug to check. Leave empty for all published guides.'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Check and print only: write nothing, open no issue.'
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - 'src/seed/guides/**'
+      - 'src/guides/**'
+      - 'scripts/guides-freshness/**'
+      - '.github/workflows/guides-freshness.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: guides-freshness-${{ github.event_name == 'pull_request' && github.ref || 'site' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
+
+      # CLIs, no credentials: only `--help` is ever run. az, aws, gcloud and pwsh come with the runner image.
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - name: Bicep, OCI CLI and versions
+        run: |
+          az bicep install
+          pipx install oci-cli
+          az version --output table; aws --version; gcloud --version | head -1; oci --version; terraform version; pwsh --version
+      - name: Cache PowerShell modules
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/powershell/Modules
+          key: pwsh-modules-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: pwsh-modules-${{ runner.os }}-
+      - name: PowerShell modules (Microsoft Graph, Az, Exchange Online)
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          foreach ($m in 'Microsoft.Graph', 'Az', 'ExchangeOnlineManagement') { Install-Module $m -Scope CurrentUser -Force -AllowClobber -ErrorAction Continue }
+
+      - name: Check seed guides (pull request)
+        if: github.event_name == 'pull_request'
+        run: npx tsx scripts/guides-freshness/run.ts --seeds
+
+      - name: Check published guides
+        if: github.event_name != 'pull_request'
+        env:
+          PAYLOAD_URL: https://techieshelp.com
+          PAYLOAD_FRESHNESS_BOT_KEY: ${{ secrets.PAYLOAD_FRESHNESS_BOT_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          IN_GUIDE: ${{ inputs.guide }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$IN_GUIDE" ]; then args+=(--guide "$IN_GUIDE"); fi
+          if [ "$IN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          npx tsx scripts/guides-freshness/run.ts "${args[@]}"

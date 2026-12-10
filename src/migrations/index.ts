@@ -38,6 +38,7 @@ import * as migration_20261208_135110_reference_pages from './20261208_135110_re
 import * as migration_20261208_165058_compare_decide from './20261208_165058_compare_decide';
 import * as migration_20261210_120343_e1_engagement from './20261210_120343_e1_engagement';
 import * as migration_20261210_132647_navigation_n1 from './20261210_132647_navigation_n1';
+import * as migration_20261210_134600_guides_engine from './20261210_134600_guides_engine';
 
 export const migrations = [
   {
@@ -238,6 +239,11 @@ export const migrations = [
   {
     up: migration_20261210_132647_navigation_n1.up,
     down: migration_20261210_132647_navigation_n1.down,
-    name: '20261210_132647_navigation_n1'
+    name: '20261210_132647_navigation_n1',
+  },
+  {
+    up: migration_20261210_134600_guides_engine.up,
+    down: migration_20261210_134600_guides_engine.down,
+    name: '20261210_134600_guides_engine'
   },
 ];

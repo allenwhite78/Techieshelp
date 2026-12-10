@@ -1,0 +1,72 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import Breadcrumbs from '@/components/Breadcrumbs'
+import JsonLd from '@/components/JsonLd'
+import { collectionLd, pageMeta } from '@/lib/seo'
+import { HUB_MIN_GUIDES, getGuides, getVendors, vendorCounts } from '@/guides/data'
+import { GUIDE_CATEGORIES, type GuideCategory } from '@/guides/types'
+import GuideCard from '@/guides/components/GuideCard'
+import GuideFilter from '@/guides/components/GuideFilter'
+import '@/guides/guides.css'
+
+export const dynamic = 'force-dynamic'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const live = (await getGuides()).length
+  return pageMeta({
+    title: 'Step-by-step IT setup guides',
+    description: 'Free setup guides for Microsoft Entra ID, Azure, AWS, firewalls and more: portal, CLI and IaC steps, checks, rollback and an animated diagram.',
+    path: '/guides',
+    kicker: 'Setup guides',
+    noindex: live === 0,
+  })
+}
+
+export default async function GuidesIndex() {
+  const [all, vendors] = await Promise.all([getGuides({ includePlanned: true }), getVendors()])
+  const live = all.filter((g) => g.status === 'published')
+  const counts = vendorCounts(all)
+  const start = live.filter((g) => g.startHere).slice(0, 3)
+  const cats = (Object.keys(GUIDE_CATEGORIES) as GuideCategory[]).filter((c) => all.some((g) => g.category === c))
+  const byCat = (c: GuideCategory) => all.filter((g) => g.category === c).sort((a, b) => Number(b.status === 'published') - Number(a.status === 'published') || a.title.localeCompare(b.title))
+  const topVendors = vendors.filter((v) => (counts.get(v.slug) ?? 0) >= HUB_MIN_GUIDES).sort((a, b) => (counts.get(b.slug) ?? 0) - (counts.get(a.slug) ?? 0))
+
+  return (
+    <div className="wrap">
+      <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/guides', name: 'Techies Help setup guides', items: live.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })) }) }} />
+      <header className="page-head">
+        <Breadcrumbs items={[{ name: 'Guides', href: '/guides' }]} />
+        <span className="eyebrow">Setup guides</span>
+        <h1>Set it up once, set it up right.</h1>
+        <p className="lede">
+          Step-by-step guides that take you from nothing to a working, secure setup, and explain why at every step. Portal, CLI, PowerShell and infrastructure-as-code tabs, your own values filled in, a check and a way back for every step, and a runbook to download.
+        </p>
+        {topVendors.length > 0 && (
+          <p className="gd-vendor-links">
+            {topVendors.slice(0, 8).map((v) => <Link key={v.slug} className="chip" href={`/guides/vendor/${v.slug}`}>{v.name} · {counts.get(v.slug)}</Link>)}
+            <Link href="/guides/vendors">All vendors →</Link>
+          </p>
+        )}
+      </header>
+
+      {live.length === 0 && (
+        <p className="callout info"><strong>Coming soon</strong>The first guides are being written and checked against the vendors’ own documentation. Here’s what’s on the way.</p>
+      )}
+
+      {start.length > 0 && (
+        <section aria-labelledby="start-here" className="gd-start">
+          <h2 className="sub" id="start-here">Start here</h2>
+          <div className="grid">{start.map((g) => <GuideCard key={g.id} g={g} />)}</div>
+        </section>
+      )}
+
+      <GuideFilter vendors={vendors.filter((v) => counts.get(v.slug)).map((v) => [v.slug, v.name])} categories={cats.map((c) => [c, GUIDE_CATEGORIES[c]])} />
+      {cats.map((c) => (
+        <section key={c} id={c} className="gd-group" data-guide-group aria-labelledby={`h-${c}`}>
+          <h2 className="sub" id={`h-${c}`}>{GUIDE_CATEGORIES[c]}</h2>
+          <div className="grid">{byCat(c).map((g) => <GuideCard key={g.id} g={g} />)}</div>
+        </section>
+      ))}
+    </div>
+  )
+}

@@ -12,6 +12,8 @@ const WRITERS = [
   'src/app/dl/[type]/[slug]/[file]/route.ts',
   'src/collections/ItemStats.ts',
   'src/collections/ImprovementTasks.ts',
+  'src/app/api/guide-report/route.ts',
+  'src/guides/report.ts',
 ]
 
 describe('engagement privacy', () => {

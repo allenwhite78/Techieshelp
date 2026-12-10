@@ -35,9 +35,9 @@ async function main() {
   const listed = new Set([...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace(/\/$/, '') || '/'))
   const indexes = ['/', '/apps', '/articles', '/walkthroughs', '/topics', '/tags', '/roadmap', '/vision', '/about', '/advertise']
   const discovered = new Set<string>()
-  for (const p of ['/apps', '/tags', '/walkthroughs', '/roadmap', '/templates']) {
+  for (const p of ['/apps', '/tags', '/walkthroughs', '/roadmap', '/templates', '/guides']) {
     const r = await get(p)
-    for (const m of r.text.matchAll(/href="(\/(?:apps|tags|walkthroughs|topics|articles|cheat-sheets|templates)\/[a-z0-9-]+)"/g)) discovered.add(m[1])
+    for (const m of r.text.matchAll(/href="(\/(?:apps|tags|walkthroughs|topics|articles|cheat-sheets|templates|guides)\/[a-z0-9-]+)"/g)) discovered.add(m[1])
   }
   const paths = [...new Set([...listed, ...indexes, ...discovered, '/search', '/embed/walkthroughs/kerberos-authentication'])].sort()
 

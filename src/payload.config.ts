@@ -15,11 +15,13 @@ import { Walkthroughs } from './collections/Walkthroughs'
 import { PatchReleases } from './collections/PatchReleases'
 import { CheatSheets } from './collections/CheatSheets'
 import { Templates } from './collections/Templates'
+import { Guides } from './collections/Guides'
+import { Vendors } from './collections/Vendors'
+import { ImprovementTasks } from './collections/ImprovementTasks'
 import { Authors } from './collections/Authors'
 import { Categories } from './collections/Categories'
 import { LegacyHits } from './collections/LegacyHits'
 import { ItemStats } from './collections/ItemStats'
-import { ImprovementTasks } from './collections/ImprovementTasks'
 import { Media } from './collections/Media'
 import { Sponsors } from './collections/Sponsors'
 import { Tags } from './collections/Tags'
@@ -42,9 +44,10 @@ export default buildConfig({
     meta: { titleSuffix: ' · Techies Help admin', icons: [{ rel: 'icon', type: 'image/x-icon', url: '/favicon.ico' }, { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' }] },
     theme: 'dark',
     avatar: 'default',
-    components: { afterDashboard: ['/components/admin/ReaderFeedback'] },
+    // Setup guides (build chat 2): freshness widget at the top of the dashboard and an open-task count in the sidebar.
+    components: { beforeDashboard: ['/guides/admin/NeedsAttention#NeedsAttention'], afterDashboard: ['/components/admin/ReaderFeedback'], beforeNavLinks: ['/guides/admin/NeedsAttention#TasksNavBadge'] },
   },
-  collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, ImprovementTasks, ItemStats, Users],
+  collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, Guides, Vendors, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, ImprovementTasks, ItemStats, Users],
   globals: [SiteSettings, Navigation, Integrations],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',
@@ -62,7 +65,7 @@ export default buildConfig({
       generateTitle: ({ doc }) => (doc?.slug && TOOL_SEO[doc.slug] ? TOOL_SEO[doc.slug].title : `${doc?.title ?? doc?.name ?? ''}`) + BRAND,
       generateDescription: ({ doc }) => (doc?.slug && TOOL_SEO[doc.slug]?.description) || String(doc?.summary ?? doc?.excerpt ?? '').slice(0, 155),
       generateURL: ({ doc, collectionConfig }) =>
-        `${siteUrl}/${{ apps: 'apps', walkthroughs: 'walkthroughs', 'patch-releases': 'patch-tuesday', 'cheat-sheets': 'cheat-sheets' }[collectionConfig?.slug ?? ''] ?? 'articles'}/${doc?.slug ?? ''}`,
+        `${siteUrl}/${{ apps: 'apps', walkthroughs: 'walkthroughs', 'patch-releases': 'patch-tuesday', 'cheat-sheets': 'cheat-sheets', guides: 'guides', vendors: 'guides/vendor' }[collectionConfig?.slug ?? ''] ?? 'articles'}/${doc?.slug ?? ''}`,
     }),
     redirectsPlugin({
       collections: ['articles', 'apps'],

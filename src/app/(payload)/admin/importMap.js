@@ -29,7 +29,10 @@ import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c08
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
+import { FreshnessPanel as FreshnessPanel_8f9b64d52127ea01f47da5eae2ae2e36 } from '../../../guides/admin/FreshnessPanel'
 import { default as default_fee271f036789e6b986070cbeaa8e235 } from '../../../components/admin/ReaderFeedback'
+import { NeedsAttention as NeedsAttention_5596161f5d10b88d55735b733b4efd6b } from '../../../guides/admin/NeedsAttention'
+import { TasksNavBadge as TasksNavBadge_5596161f5d10b88d55735b733b4efd6b } from '../../../guides/admin/NeedsAttention'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -65,6 +68,9 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
+  "/guides/admin/FreshnessPanel#FreshnessPanel": FreshnessPanel_8f9b64d52127ea01f47da5eae2ae2e36,
   "/components/admin/ReaderFeedback#default": default_fee271f036789e6b986070cbeaa8e235,
+  "/guides/admin/NeedsAttention#NeedsAttention": NeedsAttention_5596161f5d10b88d55735b733b4efd6b,
+  "/guides/admin/NeedsAttention#TasksNavBadge": TasksNavBadge_5596161f5d10b88d55735b733b4efd6b,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

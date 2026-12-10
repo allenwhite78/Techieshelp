@@ -54,6 +54,8 @@ jobs:
           npm run sync:cheatsheets
           CI_MARK_TEMPLATES_QA=1 npm run sync:templates
           npm run seed:patch-fixture
+          npm run sync:guides
+          npm run seed:guide-fixture
       - name: Render cheat sheet PDFs (same step as the image build)
         run: |
           npx playwright install --with-deps chromium
