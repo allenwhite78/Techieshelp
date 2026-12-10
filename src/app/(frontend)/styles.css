@@ -1849,3 +1849,8 @@ button.uv-chip { font-family: var(--mono); }
 .embed-tool-panel textarea { font: 12.5px/1.45 var(--mono); width: 100%; resize: vertical; }
 .embed-tool-panel select:focus, .embed-tool-panel textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent); }
 .embed-tool-panel .btn { justify-self: start; }
+
+/* ---------- Header Analyzer: email authentication animation (competitive §7) ---------- */
+.ha-anim { display: grid; gap: 10px; }
+.ha-anim .btn { justify-self: start; }
+.ha-mask { display: flex; gap: 8px; align-items: center; font-size: 15px; }

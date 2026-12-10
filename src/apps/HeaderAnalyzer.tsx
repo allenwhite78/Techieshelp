@@ -1,7 +1,13 @@
 'use client'
 import { useMemo, useState } from 'react'
 import { Field, OutputBox, ToolBar, useDebounced, type ToolProps } from './kit'
+import dynamic from 'next/dynamic'
 import { MAX_INPUT, SAMPLE_HEADERS, analyze } from './HeaderAnalyzer.logic'
+import { emailAuthScene } from './HeaderAnalyzer.scene'
+import { track } from '@/lib/track'
+
+// The player is large; load it only when someone asks for the animation.
+const WalkthroughPlayer = dynamic(() => import('@/walkthroughs/Player'), { ssr: false, loading: () => <p className="muted">Loading the player…</p> })
 
 const TOOL = 'header-analyzer'
 const ICON = { ok: '✓', info: 'i', warn: '!', bad: '✕' } as const
@@ -12,6 +18,10 @@ export default function HeaderAnalyzer(_: ToolProps) {
   const [raw, setRaw] = useState(SAMPLE_HEADERS)
   const text = useDebounced(raw, 150)
   const a = useMemo(() => analyze(text), [text])
+  const [showAnim, setShowAnim] = useState(false)
+  const [mask, setMask] = useState(true)
+  const scene = useMemo(() => (showAnim ? emailAuthScene(a, { mask }) : null), [a, mask, showAnim])
+  const canAnimate = a.auth.some((x) => ['spf', 'dkim', 'dmarc'].includes(x.method))
   const verdict = a.findings.some((f) => f.level === 'bad') ? 'bad' : a.findings.some((f) => f.level === 'warn') ? 'warn' : 'good'
   const report = [
     ...a.summary.map((s) => `${s.label}: ${s.value}`),
@@ -67,6 +77,26 @@ export default function HeaderAnalyzer(_: ToolProps) {
                 ))}
               </ol>
             </div>
+          )}
+          {canAnimate && (
+            <section className="ha-anim" aria-labelledby="ha-anim-title">
+              <div className="field-label" id="ha-anim-title">Animation</div>
+              {!showAnim ? (
+                <button type="button" className="btn sm" onClick={() => { setShowAnim(true); track('app_use', { app: TOOL, action: 'animate' }) }}>
+                  ▶ Show me how this email was checked
+                </button>
+              ) : (
+                <>
+                  <label className="ha-mask">
+                    <input type="checkbox" checked={mask} onChange={(e) => setMask(e.target.checked)} /> Mask domains, server names and IP addresses
+                  </label>
+                  <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                    {mask ? 'Real values are replaced with placeholders such as sender.example and 192.0.2.10, so you can export the video or GIF and share it safely.' : 'Showing the real values from these headers. Exports will include them too: check before you share.'} Built in your browser from what the receiving server recorded; nothing is uploaded.
+                  </p>
+                  {scene && <WalkthroughPlayer key={`${mask}:${scene.steps.map((s) => s.caption).join("|")}`} scene={scene} />}
+                </>
+              )}
+            </section>
           )}
           <OutputBox tool={TOOL} label="Report" value={report} filename="header-report.txt" minRows={6} wrap />
         </>
