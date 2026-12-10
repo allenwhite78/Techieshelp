@@ -704,19 +704,58 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('diffusion-image-generation', 'How diffusion image generation works', 'ai', 'archimate', 'live'),
     intro: 'Text-to-image models create pictures by removing noise. This walkthrough shows how a diffusion model is trained, then generates an image from a prompt: random noise, a text encoder, step-by-step denoising with guidance, and a decoder.',
   },
-  W('shared-responsibility-model', 'The shared responsibility model', 'cloud-infrastructure', 'archimate'),
-  W('active-active-vs-passive', 'Active-active vs active-passive multi-region', 'cloud-infrastructure', 'archimate'),
-  W('iac-plan-apply-drift', 'Infrastructure as code: plan, apply, drift', 'cloud-infrastructure', 'archimate'),
-  W('gitops-reconcile-loop', 'GitOps reconcile loop', 'cloud-infrastructure', 'archimate'),
-  W('vms-containers-serverless', 'VMs vs containers vs serverless', 'cloud-infrastructure', 'archimate'),
-  W('finops-cost-allocation', 'FinOps: cost allocation and showback', 'cloud-infrastructure', 'archimate'),
-  W('opentelemetry-trace', 'A trace with OpenTelemetry', 'cloud-infrastructure', 'archimate'),
-  W('mqtt-publish-subscribe', 'MQTT publish and subscribe', 'cloud-infrastructure', 'archimate'),
-  W('iot-device-provisioning', 'IoT device provisioning at scale', 'cloud-infrastructure', 'archimate'),
-  W('edge-vs-cloud-processing', 'Edge processing vs cloud', 'cloud-infrastructure', 'archimate'),
-  W('digital-twin-telemetry', 'A digital twin updating from telemetry', 'cloud-infrastructure', 'archimate'),
-  W('problem-management', 'Problem management: from incidents to known error', 'itsm-sre', 'archimate'),
-  W('chaos-engineering-experiment', 'A chaos engineering experiment', 'itsm-sre', 'archimate'),
+  {
+    ...W('shared-responsibility-model', 'The shared responsibility model', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'Moving to the cloud does not hand over all of security. This walkthrough lines up on-premises, IaaS, PaaS and SaaS layer by layer, showing what the provider takes over at each step and what always stays with you.',
+  },
+  {
+    ...W('active-active-vs-passive', 'Active-active vs active-passive multi-region', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'Running in two regions can mean very different things. This walkthrough takes one app through a regional outage twice, first as active-passive with a warm standby and then as active-active, showing failover, data loss, conflicts and cost.',
+  },
+  {
+    ...W('iac-plan-apply-drift', 'Infrastructure as code: plan, apply, drift', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'Infrastructure as code only works if the code stays the truth. This walkthrough follows one change from a pull request through plan, review and apply with a state lock, then shows a manual portal change being caught as drift.',
+  },
+  {
+    ...W('gitops-reconcile-loop', 'GitOps reconcile loop', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'GitOps turns deployment into a commit. This walkthrough follows a new version from CI to the config repo, then watches a controller like Argo CD or Flux sync it, undo a manual kubectl change and roll back with a revert.',
+  },
+  {
+    ...W('vms-containers-serverless', 'VMs vs containers vs serverless', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'There are three common ways to run the same code in the cloud. This walkthrough deploys one order API on VMs, containers and serverless functions side by side, then puts each through a traffic spike and a quiet night.',
+  },
+  {
+    ...W('finops-cost-allocation', 'FinOps: cost allocation and showback', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'A cloud bill only changes behaviour when teams can see their share. This walkthrough takes one month of spend from a tagging policy and the billing export to per-team showback, dealing with untagged and shared costs on the way.',
+  },
+  {
+    ...W('opentelemetry-trace', 'A trace with OpenTelemetry', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'When a request crosses four services, logs alone rarely show where it slowed down. This walkthrough traces one slow checkout with OpenTelemetry, from the first span through context propagation and the Collector to the waterfall view.',
+  },
+  {
+    ...W('mqtt-publish-subscribe', 'MQTT publish and subscribe', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'MQTT is how many IoT devices talk to the cloud. This walkthrough connects sensors and apps to a broker, then follows subscriptions with wildcards, a publish with QoS, a retained value and a Last Will when a sensor loses power.',
+  },
+  {
+    ...W('iot-device-provisioning', 'IoT device provisioning at scale', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'Typing keys into 20,000 devices does not scale. This walkthrough follows one gateway from the factory, where it gets a unique certificate, through first-boot attestation and hub allocation, to being revoked after it is stolen.',
+  },
+  {
+    ...W('edge-vs-cloud-processing', 'Edge processing vs cloud', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'Not every sensor reading needs to reach the cloud. This walkthrough monitors a factory motor two ways, streaming everything versus processing on an edge gateway, and shows where each kind of work belongs.',
+  },
+  {
+    ...W('digital-twin-telemetry', 'A digital twin updating from telemetry', 'cloud-infrastructure', 'archimate', 'live'),
+    intro: 'A digital twin is more than a 3D model. This walkthrough builds a twin graph of an office, then follows sensor telemetry into it, watches changes roll up to the floor, and tests a fix on the twin before sending it to the real equipment.',
+  },
+  {
+    ...W('problem-management', 'Problem management: from incidents to known error', 'itsm-sre', 'archimate', 'live'),
+    intro: 'Fixing the same incident every week is a sign of an unmanaged problem. This walkthrough follows a run of VPN drops from incident records to a problem, root cause, a known error the service desk can use, and the change that ends them.',
+  },
+  {
+    ...W('chaos-engineering-experiment', 'A chaos engineering experiment', 'itsm-sre', 'archimate', 'live'),
+    intro: 'Chaos engineering is careful science, not breaking things for fun. This walkthrough runs one experiment end to end: a steady state, a hypothesis, injected latency for 5% of shoppers, an abort, a retry storm found and fixed, and a passing re-run.',
+  },
   W('sap-clean-core', 'S/4HANA clean core and SAP BTP extensions', 'enterprise-apps', 'archimate'),
   W('sap-procure-to-pay', 'Procure-to-Pay in S/4HANA', 'enterprise-apps', 'archimate'),
   W('sap-order-to-cash', 'Order-to-Cash in S/4HANA', 'enterprise-apps', 'archimate'),

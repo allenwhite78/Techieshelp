@@ -199,4 +199,42 @@ export const AI_OPS_DEV: Record<string, WalkthroughContent> = {
     teaches: ['DNS, TCP, TLS and HTTP together', 'CDNs and origin servers', 'Browser rendering'],
     level: 'Beginner',
   },
+  'problem-management': {
+    topic: 'Problem management: incidents to known error',
+    description: 'Follow ITIL problem management from a cluster of repeat incidents to a problem record, root cause, known error with workaround and the change that fixes it.',
+    inShort: 'Incident management restores service; problem management finds and removes the cause. When the same incidents recur, a problem record is raised and linked to them. Root cause analysis finds why, and the cause and a workaround are recorded as a known error so the service desk can resolve new incidents faster. The permanent fix goes through change management, then the problem is closed.',
+    keyPoints: [
+      'Incidents restore service; problems remove causes.',
+      'Trends in incident data reveal problems.',
+      'A problem record links the related incidents.',
+      'A known error records the cause and workaround.',
+      'The permanent fix goes through change.',
+    ],
+    faqs: [
+      { question: 'What is the difference between an incident and a problem?', answer: 'An incident is an unplanned interruption to service; a problem is the underlying cause of one or more incidents.' },
+      { question: 'What is a known error?', answer: 'A problem that has been analysed, with its cause documented, usually with a workaround, kept in a known error database.' },
+      { question: 'When is a problem record closed?', answer: 'After the permanent fix is implemented through change management and incidents with that cause have stopped recurring.' },
+    ],
+    teaches: ['Problem management', 'Root cause analysis', 'Known errors'],
+    level: 'Beginner',
+  },
+  'chaos-engineering-experiment': {
+    topic: 'A chaos engineering experiment',
+    description: 'Run a chaos engineering experiment safely: steady state, a hypothesis, a small blast radius, injected latency, abort rules, a finding, the fix and a re-run.',
+    inShort: 'Chaos engineering tests resilience on purpose: you define steady state as a customer-facing measure such as checkout success, state a hypothesis that it will hold under a specific fault, and inject that fault for a small slice of traffic with automatic abort conditions. If steady state breaks, you have found a weakness, such as a retry storm, to fix before a real outage finds it.',
+    keyPoints: [
+      'Steady state is a measure customers notice.',
+      'Each experiment tests a stated hypothesis.',
+      'Keep the blast radius small, with abort rules.',
+      'A failed hypothesis is a useful finding.',
+      'Re-run after fixing, then automate it.',
+    ],
+    faqs: [
+      { question: 'What is chaos engineering?', answer: 'Experimenting on a system by injecting realistic faults to find weaknesses before they cause outages.' },
+      { question: 'Is chaos engineering done in production?', answer: 'Often, because only production has real traffic and dependencies, but with a small blast radius, monitoring and automatic abort conditions.' },
+      { question: 'What is a blast radius in chaos engineering?', answer: 'The share of users, traffic or systems an experiment can affect, kept as small as possible and widened only as confidence grows.' },
+    ],
+    teaches: ['Chaos engineering', 'Resilience testing', 'Retry storms'],
+    level: 'Intermediate',
+  },
 }
