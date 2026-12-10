@@ -12,11 +12,12 @@ const themeNow = (): Theme => (typeof document !== 'undefined' && document.docum
 const withFocus = (f: Frame, focus: string[]): Frame => ({ ...f, highlights: [...f.highlights.filter((h) => !focus.includes(h.id)), ...focus.map((id) => ({ id, colour: 'cyan' as const, strength: 1 }))] })
 
 /**
- * "What you'll build": the walkthrough engine drawing the guide's scene. The diagram follows the open step
- * (`sceneStep` + `focus`); "Play overview" runs the whole build in about 25 seconds. Reuses the walkthrough
+ * "What you'll build": the walkthrough engine drawing the guide's scene, full width above the steps. It starts on
+ * the finished build; once the reader opens a step it follows that step (`sceneStep` + `focus`). "Play overview"
+ * runs the whole build in about 25 seconds. Reuses the walkthrough
  * renderer as-is: the SVG is built once per theme and frames only set attributes.
  */
-export default function GuidePlayer({ scene, sceneStep, focus, title }: { scene: Scene; sceneStep: number; focus: string[]; title: string }) {
+export default function GuidePlayer({ scene, sceneStep, focus, title, status, onReset }: { scene: Scene; sceneStep: number; focus: string[]; title: string; status?: string; onReset?: () => void }) {
   const uid = `gp${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
   const host = useRef<HTMLDivElement>(null)
   const theme = useRef<Theme>(THEMES.dark)
@@ -93,9 +94,11 @@ export default function GuidePlayer({ scene, sceneStep, focus, title }: { scene:
     return { dark: frameSvg(scene, f, THEMES.dark, `${uid}sd-`), light: frameSvg(scene, f, THEMES.light, `${uid}sl-`) }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps -- first paint only
 
+  const fig = useRef<HTMLElement>(null)
+  const fullScreen = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void fig.current?.requestFullscreen?.() }
   const caption = overviewStep !== null ? scene.steps[overviewStep] : null
   return (
-    <figure className="gd-player">
+    <figure className="gd-player" ref={fig}>
       <div className="wt-stage gd-stage" style={{ aspectRatio: `${scene.canvas.w} / ${scene.canvas.h}` }}>
         <div ref={host} className="wt-svg" />
         {!live && (
@@ -107,7 +110,9 @@ export default function GuidePlayer({ scene, sceneStep, focus, title }: { scene:
       </div>
       <figcaption className="gd-player-bar">
         <button type="button" className="btn ghost sm" onClick={play} aria-pressed={playing}>{playing ? '■ Stop overview' : '▶ Play overview'}</button>
-        <span className="muted" aria-live="polite">{caption ? `${(overviewStep ?? 0) + 1}/${scene.steps.length} · ${caption.title}` : 'Follows the step you have open.'}</span>
+        <span className="muted" aria-live="polite">{caption ? `${(overviewStep ?? 0) + 1}/${scene.steps.length} · ${caption.title}` : status ?? 'Follows the step you have open.'}</span>
+        {onReset && !caption && <button type="button" className="chip-btn" onClick={onReset}>Show finished build</button>}
+        {live && <button type="button" className="chip-btn gd-full" onClick={fullScreen} aria-label="Show the diagram full screen">⤢ Full screen</button>}
       </figcaption>
     </figure>
   )

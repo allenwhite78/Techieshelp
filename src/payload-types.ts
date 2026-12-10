@@ -1519,6 +1519,7 @@ export interface Guide {
   difficulty: 'beginner' | 'intermediate' | 'advanced';
   relatedApps?: (number | App)[] | null;
   relatedWalkthroughs?: (number | Walkthrough)[] | null;
+  relatedArticles?: (number | Article)[] | null;
   relatedGuides?: (number | Guide)[] | null;
   /**
    * Cheat sheet slugs.
@@ -2503,6 +2504,7 @@ export interface GuidesSelect<T extends boolean = true> {
   difficulty?: T;
   relatedApps?: T;
   relatedWalkthroughs?: T;
+  relatedArticles?: T;
   relatedGuides?: T;
   relatedCheatSheets?: T;
   audiences?: T;

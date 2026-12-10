@@ -7,7 +7,12 @@
  */
 import type { GuideData } from '../../guides/types'
 
-export type GuideSeed = Omit<GuideData, 'vendors'> & { vendors: string[] }
+/**
+ * Related content, by slug. Required on every guide (enforced by guides.test.ts): it fills the page's sidebar
+ * and "See how it works" / "Related reading" sections. Sync fills these only where the admin copy is empty.
+ */
+export type GuideRelated = { tools: string[]; walkthroughs: string[]; articles: string[]; cheatSheets?: string[]; guides?: string[] }
+export type GuideSeed = Omit<GuideData, 'vendors'> & { vendors: string[]; related: GuideRelated }
 
 import { entraIdTenantSecurityBaseline } from './entra-id-tenant-security-baseline'
 import { entraBreakGlassAccounts } from './entra-break-glass-accounts'

@@ -238,6 +238,7 @@ export const awsNewAccountLockdown: GuideSeed = {
     { item: 'GuardDuty enabled in every Region' },
     { item: 'Account-level S3 Block Public Access: all four on' },
   ],
+  related: { tools: ['iam-blueprint-generator', 'budget-alert-generator', 'cloud-naming-generator', 'tag-strategy-builder'], walkthroughs: ['aws-iam-policy-evaluation', 'aws-organizations-scp-inheritance', 'aws-control-tower-landing-zone', 'aws-cross-account-sts'], articles: ['cloud-budgets-and-alerts', 'cloud-tagging-strategy', 'cloud-naming-convention-azure-aws-gcp'], cheatSheets: ['aws-cli'] },
   nextSteps: [
     { label: 'AWS IAM policy evaluation (walkthrough)', href: '/walkthroughs/aws-iam-policy-evaluation' },
     { label: 'AWS Control Tower landing zone (walkthrough)', href: '/walkthroughs/aws-control-tower-landing-zone' },

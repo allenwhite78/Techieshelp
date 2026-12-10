@@ -8,25 +8,26 @@
 .gd-facts dd { margin: 0; }
 .gd-before .callout, .gd-after .callout { margin: 12px 0; }
 
-/* Two columns on desktop: steps, then a sticky diagram. One column on phones, diagram first and collapsible. */
-.gd-body { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
-.gd-body.gd-has-diagram { grid-template-columns: minmax(0, 1fr) minmax(320px, 42%); align-items: start; }
+/* Page: content plus the shared .with-aside sidebar; the diagram sits full width at the top of the content. */
+.gd-body { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
 .gd-main { min-width: 0; }
-.gd-aside { position: sticky; top: 84px; min-width: 0; }
-.gd-diagram > summary { list-style: none; cursor: default; }
-.gd-diagram > summary::-webkit-details-marker { display: none; }
-.gd-diagram > summary .sub { margin-top: 0; }
-@media (max-width: 960px) {
-  .gd-body.gd-has-diagram { grid-template-columns: minmax(0, 1fr); }
-  .gd-aside { order: -1; position: sticky; top: 56px; z-index: 5; background: var(--bg); padding: 6px 0; border-bottom: 1px solid var(--line); }
-  .gd-diagram > summary { cursor: pointer; list-style: revert; }
-  .gd-diagram > summary .sub { display: inline; font-size: 15px; margin: 0; }
-  .gd-diagram:not([open]) .gd-player { display: none; }
-  .gd-diagram .gd-stage { max-height: 34vh; }
-}
+.gd-diagram { margin: 0 0 28px; }
+.gd-diagram .sub { margin-top: 0; }
+.gd-side-tools a { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; }
+.gd-side-tools b { display: block; color: var(--text); font-weight: 600; font-size: 14.5px; }
+.gd-side-tools small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.gd-side-tools a:hover b { color: var(--cyan); }
+.gd-glyph { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-2); font-size: 15px; }
+.gd-side .toc h2 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0; font-weight: 500; }
+.gd-side .toc ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.gd-side .toc ul a { color: var(--text-2); }
+.gd-side .toc ul a:hover { color: var(--cyan); }
 
 .gd-player { margin: 0; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
 .gd-stage { width: 100%; }
+.gd-full { margin-left: auto; }
+.gd-player:fullscreen { display: flex; flex-direction: column; justify-content: center; background: var(--bg); border: 0; border-radius: 0; }
+.gd-player:fullscreen .gd-stage { max-height: calc(100vh - 60px); margin: 0 auto; width: auto; height: calc(100vh - 60px); }
 .gd-player-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 13.5px; }
 
 .gd-values { margin: 0 0 24px; }
@@ -116,3 +117,6 @@
 @media (prefers-reduced-motion: reduce) { :is(.gd-values, .gd-report, .gd-filter) :is(input, textarea, select) { transition: none; } }
 .gd-page :not(pre) > code.mono { font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: color-mix(in oklab, var(--cyan) 10%, transparent); overflow-wrap: anywhere; }
 .gd-page :is(.gd-sources, .gd-source-list, .gd-step-body p, .gd-after li) { overflow-wrap: anywhere; }
+
+/* The sidebar stays in view; if it's taller than the window it scrolls on its own. */
+@media (min-width: 1001px) { .with-aside .gd-side { max-height: calc(100vh - 104px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding-right: 4px; } }

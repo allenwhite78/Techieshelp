@@ -42,6 +42,8 @@ export default function GuideClient({ guide, scene, url }: { guide: PublicGuide;
   const [js, setJs] = useState(false)
   const [open, setOpen] = useState<string>(guide.steps[0]?.key ?? '')
   const [busy, setBusy] = useState('')
+  /** The diagram shows the finished build until the reader picks a step to follow. */
+  const [follow, setFollow] = useState(false)
   useEffect(() => setJs(true), [])
 
   const eff = useMemo(() => effectiveValues(vars, values), [vars, values])
@@ -54,13 +56,20 @@ export default function GuideClient({ guide, scene, url }: { guide: PublicGuide;
   const filledScene = useMemo(() => (scene ? sceneWithValues(scene, vars, debounced) : undefined), [scene, vars, debounced])
   const map = useMemo(() => (scene ? sceneSteps(scene, guide.steps) : []), [scene, guide.steps])
   const openIndex = Math.max(0, guide.steps.findIndex((s) => s.key === open))
-  const focus = guide.steps[openIndex]?.diagramFocus ?? []
+  const lastScene = scene ? scene.steps.length - 1 : 0
+  const focus = follow ? guide.steps[openIndex]?.diagramFocus ?? [] : []
+  const sceneStep = follow ? map[openIndex] ?? 0 : lastScene
+  const showOnDiagram = (key: string) => {
+    setOpen(key)
+    setFollow(true)
+    document.getElementById('what-youll-build')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })
+  }
 
   // Open the step in the URL hash (#step-4) on arrival.
   useEffect(() => {
     const m = /^#step-(\d+)$/.exec(window.location.hash)
     const s = m ? guide.steps[Number(m[1]) - 1] : undefined
-    if (s) setOpen(s.key)
+    if (s) { setOpen(s.key); setFollow(true) }
   }, [guide.steps])
 
   const toggleDone = (key: string, on: boolean) => {
@@ -97,8 +106,17 @@ export default function GuideClient({ guide, scene, url }: { guide: PublicGuide;
   const hasScripts = guide.steps.some((s) => s.cli?.code || s.powershell || s.bicep || s.terraform)
 
   return (
-    <div className={`gd-body${js ? ' gd-js' : ''}${scene ? ' gd-has-diagram' : ''}`}>
+    <div className={`gd-body${js ? ' gd-js' : ''}`}>
       <div className="gd-main">
+        {filledScene && scene && (
+          <section className="gd-diagram" aria-labelledby="what-youll-build">
+            <h2 className="sub" id="what-youll-build">What you’ll build</h2>
+            <GuidePlayer scene={filledScene} sceneStep={sceneStep} focus={focus} title={guide.title}
+              status={follow ? `Showing step ${openIndex + 1}: ${f(guide.steps[openIndex]?.title)}` : 'Showing the finished build. Open a step to see where it fits.'}
+              onReset={follow ? () => setFollow(false) : undefined} />
+          </section>
+        )}
+
         {vars.length > 0 && (
           <section className="gd-values card" aria-labelledby="your-values">
             <h2 id="your-values" className="sub">Your values</h2>
@@ -134,7 +152,8 @@ export default function GuideClient({ guide, scene, url }: { guide: PublicGuide;
             const isDone = done.has(s.key)
             return (
               <li key={s.key} id={stepAnchor(i)} className={`gd-step${isDone ? ' done' : ''}`} data-key={s.key}>
-                <details open={!js || open === s.key} onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) setOpen(s.key) }}>
+                <details open={!js || open === s.key} onToggle={(e) => { if ((e.target as HTMLDetailsElement).open) setOpen(s.key) }}
+                  onClick={(e) => { if ((e.target as HTMLElement).closest('summary')?.parentElement === e.currentTarget) setFollow(true) }}>
                   <summary>
                     <span className="gd-step-n mono" aria-hidden="true">{isDone ? '✓' : i + 1}</span>
                     <h3>{f(s.title)}{isDone && <span className="sr-only"> (done)</span>}</h3>
@@ -198,6 +217,7 @@ export default function GuideClient({ guide, scene, url }: { guide: PublicGuide;
                       <label className="gd-done">
                         <input type="checkbox" checked={isDone} onChange={(e) => toggleDone(s.key, e.target.checked)} /> Done
                       </label>
+                      {scene && js && <button type="button" className="chip-btn" onClick={() => showOnDiagram(s.key)}>Show on diagram ↑</button>}
                       <ReportStep guide={guide.slug} step={s.key} stepTitle={f(s.title)} />
                     </div>
                   </div>
@@ -214,15 +234,6 @@ export default function GuideClient({ guide, scene, url }: { guide: PublicGuide;
           <span className="muted gd-exports-note">Made in your browser with your values filled in.</span>
         </div>
       </div>
-
-      {filledScene && (
-        <aside className="gd-aside" aria-labelledby="what-youll-build">
-          <details className="gd-diagram" open>
-            <summary><h2 className="sub" id="what-youll-build">What you’ll build</h2></summary>
-            <GuidePlayer scene={filledScene} sceneStep={map[openIndex] ?? 0} focus={focus} title={guide.title} />
-          </details>
-        </aside>
-      )}
     </div>
   )
 }

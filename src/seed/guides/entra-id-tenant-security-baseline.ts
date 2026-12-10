@@ -250,6 +250,7 @@ export const entraIdTenantSecurityBaseline: GuideSeed = {
     { item: 'Audit and sign-in logs in your own workspace with retention you chose' },
     { item: 'Nobody left on legacy authentication' },
   ],
+  related: { tools: ['entra-role-finder', 'conditional-access-planner', 'graph-permission-finder', 'password-policy-checker'], walkthroughs: ['entra-pim-activation', 'conditional-access-evaluation', 'mfa-number-matching', 'tiered-admin-paws'], articles: ['least-privilege-entra-admin-roles', 'identity-architecture-oidc-saml-zero-trust', 'microsoft-graph-permissions-least-privilege'], cheatSheets: ['graph-powershell-m365', 'conditional-access-building-blocks'], guides: ['entra-break-glass-accounts', 'conditional-access-baseline'] },
   nextSteps: [
     { label: 'Conditional Access baseline policy set', href: '/guides/conditional-access-baseline' },
     { label: 'Break-glass (emergency access) accounts', href: '/guides/entra-break-glass-accounts' },

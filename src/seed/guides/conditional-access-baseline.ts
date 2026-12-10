@@ -285,6 +285,7 @@ export const conditionalAccessBaseline: GuideSeed = {
     { item: 'Security defaults off only because these policies are on' },
     { item: 'Every exclusion documented with a reason and a review date' },
   ],
+  related: { tools: ['conditional-access-planner', 'entra-role-finder', 'intune-compliance-baseline'], walkthroughs: ['conditional-access-evaluation', 'mfa-number-matching', 'intune-compliance-conditional-access', 'aitm-phishing-token-theft', 'passkeys-webauthn'], articles: ['conditional-access-planning-automation', 'intune-compliance-policies-guide', 'least-privilege-entra-admin-roles'], cheatSheets: ['conditional-access-building-blocks', 'graph-powershell-m365'], guides: ['entra-break-glass-accounts', 'entra-id-tenant-security-baseline'] },
   nextSteps: [
     { label: 'Conditional Access Policy Planner (build and export policies as code)', href: '/apps/conditional-access-planner' },
     { label: 'Break-glass (emergency access) accounts', href: '/guides/entra-break-glass-accounts' },
