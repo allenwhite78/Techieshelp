@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-20 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+21 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -916,7 +916,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 32 | **iOS and Android app protection (MAM) policies** <br>`/guides/intune-app-protection-policies` | G2 | baseline | 📋 Planned |
 | 33 | **macOS enrolment basics with Intune** <br>`/guides/intune-macos-enrolment` | G2 | deploy | 📋 Planned |
 | 34 | **Defender for Endpoint onboarding with Intune** <br>`/guides/defender-endpoint-onboarding-intune` | G2 | deploy | 📋 Planned |
-| 35 | **Microsoft Defender Antivirus and ASR rules baseline** <br>`/guides/defender-antivirus-asr-baseline` | G2 | baseline | 📋 Planned |
+| 35 | **Microsoft Defender Antivirus and ASR rules baseline** <br>`/guides/defender-antivirus-asr-baseline` | G2 | baseline | ✅ Live |
 | 36 | **A new Active Directory forest** <br>`/guides/active-directory-new-forest` | G2 | deploy | 📋 Planned |
 | 37 | **DNS and DHCP on Windows Server** <br>`/guides/windows-server-dns-dhcp` | G2 | deploy | 📋 Planned |
 | 38 | **Group Policy security baseline** 🔒 <br>`/guides/group-policy-security-baseline` | G2 | baseline | 📋 Planned |
