@@ -88,3 +88,27 @@ describe('buildMenus', () => {
     expect(f[0].links.map((l) => l.label)).toEqual(['Diagram Studio', 'Walkthroughs'])
   })
 })
+
+describe('Read menu', () => {
+  const base = (over: Partial<NavData['counts']> = {}): NavData => ({
+    counts: { ...empty(), walkthroughs: 3, ...over },
+    liveTools: [],
+    categories: [],
+    walkthroughCategories: [],
+    latestPatch: { slug: '2026-dec', label: 'December 2026' },
+    articleTopics: [{ slug: 'networking', name: 'Networking & DNS', count: 12 }],
+    latestArticles: [{ slug: 'subnets', title: 'Subnet planning' }],
+  })
+  it('holds articles and Patch Tuesday, between Learn and Guides', () => {
+    const m = buildMenus(DEFAULT_NAV, base({ articles: 40, templates: 1 }))
+    expect(m.map((x) => x.key)).toEqual(['learn', 'read', 'guides'])
+    const read = m.find((x) => x.key === 'read')!
+    expect(read.columns.map((c) => c.heading)).toEqual(['Articles by topic', 'Latest', 'Patch Tuesday'])
+    expect(read.columns[0].more?.label).toBe('All 40 articles')
+    expect(m.find((x) => x.key === 'guides')!.columns.map((c) => c.heading)).not.toContain('Patch Tuesday')
+  })
+  it('drops Articles from a saved Learn list', () => {
+    expect(mergeNav({ learn: [{ label: 'Articles', href: '/articles' }, { label: 'Topics', href: '/topics' }] }).learn.map((l) => l.href)).toEqual(['/topics'])
+  })
+})
+

@@ -99,18 +99,20 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
   return (
     <div className="wrap pt">
       <JsonLd data={ld} />
-      <header className="page-head">
-        <Breadcrumbs items={[{ name: 'Patch Tuesday', href: '/patch-tuesday' }, { name: label, href: `/patch-tuesday/${r.slug}` }]} />
-        <span className="eyebrow">Patch Tuesday · Microsoft · Released {formatDate(r.releaseDate)}</span>
-        <h1>{doc.title}</h1>
-        <p className="lede">What Microsoft fixed in {label}, what to patch first, and how to install and check each update. Built from Microsoft&rsquo;s own data and refreshed every day.</p>
-        <p className="muted updated-line">
-          Updated <time dateTime={modified}>{formatDate(modified)}</time> · Last checked <time dateTime={r.lastSyncedAt}>{r.lastSyncedAt.slice(0, 16).replace('T', ' ')} UTC</time>
-        </p>
-        <div className="item-actions"><ItemEngage itemType="patch-release" slug={r.slug} title={doc.title} /></div>
-      </header>
+      <div className="head-split">
+        <header className="page-head">
+          <Breadcrumbs items={[{ name: 'Patch Tuesday', href: '/patch-tuesday' }, { name: label, href: `/patch-tuesday/${r.slug}` }]} />
+          <span className="eyebrow">Patch Tuesday · Microsoft · Released {formatDate(r.releaseDate)}</span>
+          <h1>{doc.title}</h1>
+          <p className="lede">What Microsoft fixed in {label}, what to patch first, and how to install and check each update. Built from Microsoft&rsquo;s own data and refreshed every day.</p>
+          <p className="muted updated-line">
+            Updated <time dateTime={modified}>{formatDate(modified)}</time> · Last checked <time dateTime={r.lastSyncedAt}>{r.lastSyncedAt.slice(0, 16).replace('T', ' ')} UTC</time>
+          </p>
+          <div className="item-actions"><ItemEngage itemType="patch-release" slug={r.slug} title={doc.title} /></div>
+        </header>
 
-      <InShort text={r.inShort} />
+        <InShort text={r.inShort} />
+      </div>
       <div className="pt-cab">
         <CopyButton text={cabSummary(r, url)} label="Copy CAB / Teams summary" className="btn primary sm" />
         <span className="muted">Plain text with the numbers, Patch now and Patch this week lists, KBs, known issues and rollout rings, ready for a change ticket.</span>

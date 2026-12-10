@@ -2934,6 +2934,7 @@ export interface Navigation {
     tools?: string | null;
     studio?: string | null;
     learn?: string | null;
+    read?: string | null;
     guides?: string | null;
   };
   /**
@@ -3273,6 +3274,7 @@ export interface NavigationSelect<T extends boolean = true> {
         tools?: T;
         studio?: T;
         learn?: T;
+        read?: T;
         guides?: T;
       };
   studioHref?: T;

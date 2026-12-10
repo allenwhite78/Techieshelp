@@ -45,16 +45,18 @@ export default function TogafReference() {
     <div className="wrap">
       <JsonLd data={ld} />
       <HashOpen />
-      <header className="page-head">
-        <Breadcrumbs items={[{ name: 'Reference', href: '/reference' }, { name: 'TOGAF', href: PATH }]} />
-        <span className="eyebrow">Reference · {TOGAF_EDITION}</span>
-        <h1>{f.title}</h1>
-        <p className="lede">{f.tagline}</p>
-        <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time></p>
-        <RefEngage f={f} />
-      </header>
+      <div className="head-split">
+        <header className="page-head">
+          <Breadcrumbs items={[{ name: 'Reference', href: '/reference' }, { name: 'TOGAF', href: PATH }]} />
+          <span className="eyebrow">Reference · {TOGAF_EDITION}</span>
+          <h1>{f.title}</h1>
+          <p className="lede">{f.tagline}</p>
+          <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time></p>
+          <RefEngage f={f} />
+        </header>
 
-      <InShort text={f.inShort} />
+        <InShort text={f.inShort} />
+      </div>
 
       <section aria-labelledby="wheel" className="ref-layer">
         <h2 className="sub" id="wheel">The ADM cycle</h2>

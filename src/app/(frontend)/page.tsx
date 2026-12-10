@@ -22,7 +22,7 @@ import type { Media } from '@/payload-types'
 export default async function HomePage() {
   const [settings, apps, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList, picks, recent] = await Promise.all([
     getSettings(),
-    getApps({ featured: true, limit: 6 }),
+    getApps({ featured: true, limit: 5 }), // 5: the first card spans two columns, so rows stay full at 3 and 2 columns
     getApps({ includePlanned: true, limit: 500 }),
     getArticles({ limit: 3 }),
     getSupporters(),
@@ -168,7 +168,7 @@ export default async function HomePage() {
               </div>
               <Link href="/walkthroughs" className="link-arrow">All {builtWalks.length} walkthroughs →</Link>
             </div>
-            <div className="wt-grid">{builtWalks.slice(0, 3).map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
+            <div className="wt-grid home-wt">{builtWalks.slice(0, 4).map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
           </div>
         </section>
       )}

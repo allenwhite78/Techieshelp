@@ -93,18 +93,20 @@ export default async function CheatSheetPage({ params }: P) {
   return (
     <div className="wrap">
       <JsonLd data={ld} />
-      <header className="page-head">
-        <Breadcrumbs items={crumbs} />
-        <span className="eyebrow">Cheat sheet · {area} · v{sheet.version}</span>
-        <h1>{sheet.title}</h1>
-        <p className="lede">{doc.summary || sheet.summary}</p>
-        <p className="muted updated-line">
-          Updated <time dateTime={modified}>{formatDate(modified)}</time> · Checked against the sources <time dateTime={sheet.checked}>{formatDate(sheet.checked)}</time>
-        </p>
-        <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.createdAt)} /><ItemEngage itemType="cheat-sheet" slug={slug} title={`${sheet.title} cheat sheet`} /></div>
-      </header>
+      <div className="head-split">
+        <header className="page-head">
+          <Breadcrumbs items={crumbs} />
+          <span className="eyebrow">Cheat sheet · {area} · v{sheet.version}</span>
+          <h1>{sheet.title}</h1>
+          <p className="lede">{doc.summary || sheet.summary}</p>
+          <p className="muted updated-line">
+            Updated <time dateTime={modified}>{formatDate(modified)}</time> · Checked against the sources <time dateTime={sheet.checked}>{formatDate(sheet.checked)}</time>
+          </p>
+          <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.createdAt)} /><ItemEngage itemType="cheat-sheet" slug={slug} title={`${sheet.title} cheat sheet`} /></div>
+        </header>
 
-      <InShort text={sheet.inShort} />
+        <InShort text={sheet.inShort} />
+      </div>
 
       {lead && (
         <aside className="cs-related" aria-label="Related tool">

@@ -1368,6 +1368,10 @@ table.result.le-codes td:first-child { white-space: nowrap; }
 .wt-transcript ol { padding-left: 1.4em; display: grid; gap: 12px; }
 .wt-transcript li strong { display: block; color: var(--text); }
 .wt-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+/* Home page: four walkthroughs in one full row (2 × 2 on tablets) */
+.wt-grid.home-wt { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .wt-grid.home-wt { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .wt-grid.home-wt { grid-template-columns: minmax(0, 1fr); } }
 .wt-card { display: flex; flex-direction: column; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); overflow: hidden; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
 a.wt-card:hover, a.wt-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
 .wt-card .wt-thumb { aspect-ratio: 5 / 3; background: #0e121a; position: relative; overflow: hidden; }
@@ -1770,4 +1774,13 @@ button.uv-chip { font-family: var(--mono); }
   table.result.lk-table td:first-child, table.result.lk-table th:first-child { font-weight: 600; }
   .lk-mlabel { display: inline; }
   .lk .table-wrap { overflow-x: visible; }
+}
+
+/* Header beside "In short" on wide screens, so the top-right isn't empty above full-width content */
+.head-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; margin-bottom: 28px; }
+.head-split > .page-head { padding-bottom: 0; }
+.head-split > .in-short { margin: 0; max-width: none; }
+@media (max-width: 1000px) {
+  .head-split { grid-template-columns: minmax(0, 1fr); }
+  .head-split > .page-head { padding-bottom: 8px; }
 }

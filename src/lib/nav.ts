@@ -39,7 +39,7 @@ export type NavLink = {
 export type FooterColumn = { heading: string; links: NavLink[] }
 
 export type NavConfig = {
-  labels: { tools: string; studio: string; learn: string; guides: string }
+  labels: { tools: string; studio: string; learn: string; read: string; guides: string }
   studioHref: string
   featured: NavLink[]
   quickLinks: NavLink[]
@@ -57,6 +57,10 @@ export type NavData = {
   latestPatch: { slug: string; label: string } | null
   /** Template categories with live templates, in catalogue order. */
   templateCategories?: { key: string; label: string; count: number }[]
+  /** Topics with published articles, most articles first. */
+  articleTopics?: { slug: string; name: string; count: number }[]
+  /** The newest published articles. */
+  latestArticles?: { slug: string; title: string }[]
 }
 
 export const ROLE_LINKS: NavLink[] = [
@@ -69,7 +73,7 @@ export const ROLE_LINKS: NavLink[] = [
 ]
 
 export const DEFAULT_NAV: NavConfig = {
-  labels: { tools: 'Tools', studio: 'Diagram Studio', learn: 'Learn', guides: 'Guides & templates' },
+  labels: { tools: 'Tools', studio: 'Diagram Studio', learn: 'Learn', read: 'Read', guides: 'Guides & templates' },
   // Opens the C4 & ArchiMate generator until the /studio app shell ships (N2).
   studioHref: '/apps/architecture-diagram-generator',
   featured: [
@@ -87,7 +91,6 @@ export const DEFAULT_NAV: NavConfig = {
     { label: 'Reference: C4', href: '/reference/c4', source: 'reference' },
     { label: 'Reference: TOGAF', href: '/reference/togaf', source: 'reference' },
     { label: 'Cheat sheets', href: '/cheat-sheets', source: 'cheatSheets' },
-    { label: 'Articles and explainers', href: '/articles', source: 'articles' },
     { label: 'Browse by topic', href: '/topics', source: 'topics' },
   ],
   guideVendors: [
@@ -167,12 +170,14 @@ export function mergeNav(g: Partial<{
       tools: l.tools?.trim() || DEFAULT_NAV.labels.tools,
       studio: l.studio?.trim() || DEFAULT_NAV.labels.studio,
       learn: l.learn?.trim() || DEFAULT_NAV.labels.learn,
+      read: l.read?.trim() || DEFAULT_NAV.labels.read,
       guides: l.guides?.trim() || DEFAULT_NAV.labels.guides,
     },
     studioHref: g?.studioHref?.trim() || DEFAULT_NAV.studioHref,
     featured: pick(g?.featured, DEFAULT_NAV.featured),
     quickLinks: pick(g?.quickLinks, DEFAULT_NAV.quickLinks),
-    learn: pick(g?.learn, DEFAULT_NAV.learn),
+    // Articles moved to the Read menu: drop them from a Learn list saved before it existed.
+    learn: pick(g?.learn, DEFAULT_NAV.learn).filter((x) => x.href !== '/articles'),
     guideVendors: pick(g?.guideVendors, DEFAULT_NAV.guideVendors),
     footer: pick(g?.footer, DEFAULT_NAV.footer).map((c) => ({ heading: c.heading, links: c.links ?? [] })),
   }
@@ -203,11 +208,11 @@ export function announcementId(text: string, link?: string | null): string {
 
 export type MenuLink = { label: string; href: string; description?: string | null; count?: number }
 export type MenuSection = { heading: string; href?: string; links: MenuLink[]; more?: MenuLink }
-export type Menu = { key: 'tools' | 'learn' | 'guides'; label: string; href: string; columns: MenuSection[] }
+export type Menu = { key: 'tools' | 'learn' | 'read' | 'guides'; label: string; href: string; columns: MenuSection[] }
 
 const asMenuLinks = (links: NavLink[]): MenuLink[] => links.map(({ label, href, description }) => ({ label, href, description: description ?? null }))
 
-/** The three drop-down menus, with anything empty already removed (navigation handoff §3). */
+/** The drop-down menus, with anything empty already removed (navigation handoff §3). */
 export function buildMenus(cfg: NavConfig, data: NavData): Menu[] {
   const show = (l: NavLink[]) => asMenuLinks(visibleLinks(l, data))
   const menus: Menu[] = []
@@ -234,6 +239,25 @@ export function buildMenus(cfg: NavConfig, data: NavData): Menu[] {
   if (learnLinks.length) learn.push({ heading: 'Reference and reading', links: learnLinks })
   if (learn.length) menus.push({ key: 'learn', label: cfg.labels.learn, href: data.counts.walkthroughs > 0 ? '/walkthroughs' : '/articles', columns: learn })
 
+  const read: MenuSection[] = []
+  if (data.counts.articles > 0) {
+    read.push({
+      heading: 'Articles by topic',
+      href: '/articles',
+      links: (data.articleTopics ?? []).slice(0, 8).map((t) => ({ label: t.name, href: `/topics/${t.slug}#articles`, count: t.count })),
+      more: { label: `All ${data.counts.articles} articles`, href: '/articles' },
+    })
+    if (data.latestArticles?.length) read.push({ heading: 'Latest', href: '/articles', links: data.latestArticles.slice(0, 5).map((a) => ({ label: a.title, href: `/articles/${a.slug}` })) })
+  }
+  if (data.latestPatch)
+    read.push({
+      heading: 'Patch Tuesday',
+      href: '/patch-tuesday',
+      links: [{ label: `Latest: ${data.latestPatch.label}`, href: `/patch-tuesday/${data.latestPatch.slug}` }],
+      more: { label: 'All months', href: '/patch-tuesday' },
+    })
+  if (read.length) menus.push({ key: 'read', label: cfg.labels.read, href: data.counts.articles > 0 ? '/articles' : '/patch-tuesday', columns: read })
+
   const guides: MenuSection[] = []
   if (data.counts.guides > 0) guides.push({ heading: 'Setup guides', href: '/guides', links: show(cfg.guideVendors), more: { label: 'All guides', href: '/guides' } })
   if (data.counts.templates > 0)
@@ -242,13 +266,6 @@ export function buildMenus(cfg: NavConfig, data: NavData): Menu[] {
       href: '/templates',
       links: (data.templateCategories ?? []).map((c) => ({ label: c.label, href: `/templates?category=${c.key}`, count: c.count })),
       more: { label: 'All templates', href: '/templates' },
-    })
-  if (data.latestPatch)
-    guides.push({
-      heading: 'Patch Tuesday',
-      href: '/patch-tuesday',
-      links: [{ label: `Latest: ${data.latestPatch.label}`, href: `/patch-tuesday/${data.latestPatch.slug}` }],
-      more: { label: 'All months', href: '/patch-tuesday' },
     })
   if (guides.length) menus.push({ key: 'guides', label: cfg.labels.guides, href: data.counts.guides > 0 ? '/guides' : guides[0].href ?? '/templates', columns: guides })
 
