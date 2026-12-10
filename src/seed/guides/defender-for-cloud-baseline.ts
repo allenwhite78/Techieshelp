@@ -64,7 +64,7 @@ export const defenderForCloudBaseline: GuideSeed = {
         breadcrumb: [{ item: 'Azure portal' }, { item: 'Microsoft Defender for Cloud' }, { item: 'Environment settings' }, { item: 'Your subscription' }],
         settings: [{ setting: 'Plans', value: 'Review which are on; leave paid ones until step 4' }],
       },
-      cli: { tool: 'az', code: 'az account set --subscription {{subscriptionId}}\naz security pricing list --query "value[].{plan:name, tier:pricingTier}" --output table' },
+      cli: { tool: 'az', code: 'az account set --subscription {{subscriptionId}}\naz security pricing list --output table' },
       verify: { expected: 'The subscription appears under Environment settings, and the plan list shows which plans are Free and which Standard.' },
       rollback: 'Nothing to undo: this step only reads.',
       sources: [S.connect, S.pricingCli],
