@@ -55,6 +55,8 @@ export type NavData = {
   categories: { slug: string; name: string; icon?: string | null; count: number }[]
   walkthroughCategories: { key: string; label: string; count: number }[]
   latestPatch: { slug: string; label: string } | null
+  /** Template categories with live templates, in catalogue order. */
+  templateCategories?: { key: string; label: string; count: number }[]
 }
 
 export const ROLE_LINKS: NavLink[] = [
@@ -238,10 +240,7 @@ export function buildMenus(cfg: NavConfig, data: NavData): Menu[] {
     guides.push({
       heading: 'Templates',
       href: '/templates',
-      links: [
-        ...(data.counts.templatesWord > 0 ? [{ label: 'Word', href: '/templates?format=word', count: data.counts.templatesWord }] : []),
-        ...(data.counts.templatesPowerpoint > 0 ? [{ label: 'PowerPoint', href: '/templates?format=powerpoint', count: data.counts.templatesPowerpoint }] : []),
-      ],
+      links: (data.templateCategories ?? []).map((c) => ({ label: c.label, href: `/templates?category=${c.key}`, count: c.count })),
       more: { label: 'All templates', href: '/templates' },
     })
   if (data.latestPatch)

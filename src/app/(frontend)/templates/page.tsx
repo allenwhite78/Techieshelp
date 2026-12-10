@@ -16,7 +16,7 @@ import { applyList, readListParams } from '@/lib/listing'
 
 export const dynamic = 'force-dynamic'
 
-type SP = Promise<{ sort?: string; for?: string; format?: string }>
+type SP = Promise<{ sort?: string; for?: string; format?: string; category?: string }>
 const SORTS = ['recommended', 'newest', 'downloads'] as const
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
@@ -26,15 +26,16 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
     description: 'Free, clean Word and PowerPoint templates for IT teams: solution architecture, review board packs, post-incident reviews and more. Re-brand in one click.',
     path: '/templates',
     kicker: 'Templates',
-    noindex: Boolean(sp.sort || sp.for || sp.format),
+    noindex: Boolean(sp.sort || sp.for || sp.format || sp.category),
   })
 }
 
 export default async function TemplatesIndex({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams
   const format = sp.format === 'word' || sp.format === 'powerpoint' ? sp.format : null
+  const category = sp.category && sp.category in CATEGORY_LABELS ? (sp.category as TemplateCategory) : null
   const lp = readListParams(sp, SORTS)
-  const flatView = !lp.isDefault || Boolean(format)
+  const flatView = !lp.isDefault || Boolean(format) || Boolean(category)
   const totals = await getDownloadTotals('template')
   const docs = await getTemplates({ includeUnpublished: true })
   const byslug = new Map(docs.map((d) => [d.slug, d]))
@@ -72,7 +73,7 @@ export default async function TemplatesIndex({ searchParams }: { searchParams: S
     )
   }
   const flat = applyList(
-    live.filter((t) => !format || t.format === format).map((t) => ({ t, ...byslug.get(t.slug)! })),
+    live.filter((t) => (!format || t.format === format) && (!category || t.category === category)).map((t) => ({ t, ...byslug.get(t.slug)! })),
     lp,
     { date: (x) => x.createdAt, downloads: (x) => totals[x.t.slug] ?? 0 },
   ).map((x) => x.t)
@@ -87,8 +88,8 @@ export default async function TemplatesIndex({ searchParams }: { searchParams: S
           Free Word and PowerPoint templates for the documents IT teams write again and again. One clean house style, built on real styles, layouts and placeholders, with guidance in every section. Use them at work under CC BY 4.0, and switch them to your company colours in one click with Design → Colors.
         </p>
       </header>
-      <ListControls base="/templates" current={{ sort: sp.sort, for: sp.for, format: format ?? undefined }} params={lp} sorts={SORTS} />
-      {format && <p className="muted">Showing {FORMAT_LABELS[format]} templates. <Link href="/templates">All templates →</Link></p>}
+      <ListControls base="/templates" current={{ sort: sp.sort, for: sp.for, format: format ?? undefined, category: category ?? undefined }} params={lp} sorts={SORTS} />
+      {(format || category) && <p className="muted">Showing {[category && CATEGORY_LABELS[category].toLowerCase(), format && FORMAT_LABELS[format]].filter(Boolean).join(' ')} templates. <Link href="/templates">All templates →</Link></p>}
       {flatView ? (
         <section className="tpl-group" aria-label="Templates">
           <div className="tpl-cards">{flat.map(card)}</div>
