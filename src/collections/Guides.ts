@@ -46,6 +46,11 @@ const beforeChange: CollectionBeforeChangeHook = async (args) => {
     try { return { ...(originalDoc ?? {}), ...scopeBotUpdate(originalDoc ?? {}, data) } } catch (e) { if (e instanceof BotScopeError) throw new APIError(e.message, 403); throw e }
   }
   if (data.status === 'published' && !(originalDoc?.publishedAt || data.publishedAt)) data.publishedAt = new Date().toISOString()
+  // Chalks approving and publishing a lock-out guide is its first review: start the review clock.
+  if (data.status === 'published' && !(data.lastReviewedAt ?? originalDoc?.lastReviewedAt) && req.user) {
+    data.lastReviewedAt = new Date().toISOString()
+    data.reviewedBy = (req.user as { email?: string }).email ?? 'admin'
+  }
   // The "Updated" date moves only for content changes, not freshness runs or review bookkeeping.
   const strip = (o?: Record<string, unknown>) => (o ? Object.fromEntries(Object.entries(o).filter(([k]) => !NOT_CONTENT.includes(k))) : o)
   const shadow = strip(data) as Record<string, unknown>

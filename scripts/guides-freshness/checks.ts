@@ -291,3 +291,30 @@ export function robotsDisallows(robots: string, path: string): boolean {
   }
   return rules.some((r) => path.startsWith(r.replace(/\*$/, '')))
 }
+
+// ---------- Setup preflight (live runs) ----------
+
+/** What the job summary says when the bot can't run, and how Chalks fixes it. */
+export type SetupProblem = { title: string; fix: string }
+
+const BOT_FIX = 'In the admin panel: Users → the freshness-bot user (role “freshness-bot”) → tick Enable API Key → copy the key. In GitHub: Settings → Secrets and variables → Actions → New repository secret PAYLOAD_FRESHNESS_BOT_KEY → paste it.'
+
+/**
+ * Decide from the site's answer to GET /api/access (Payload's "what may this caller do", sent with the bot's API key)
+ * whether the weekly check can run. The freshness-bot can update guides (only its freshness fields, enforced by the
+ * collection) and create improvement tasks, but can't open the admin panel. A key that opens the admin panel belongs
+ * to a person (editor or admin) and is refused, so an admin's key can never end up running the bot. A key the site
+ * doesn't recognise gets the public answer, which can't update guides.
+ */
+export function setupProblem(input: { url: string; key: string; status?: number; body?: unknown; error?: string }): SetupProblem | null {
+  if (!input.url) return { title: 'PAYLOAD_URL isn’t set', fix: 'Set PAYLOAD_URL in the workflow (it should be https://techieshelp.com).' }
+  if (!input.key) return { title: 'The PAYLOAD_FRESHNESS_BOT_KEY secret is missing or empty', fix: BOT_FIX }
+  if (input.error) return { title: `Couldn’t reach ${input.url}: ${input.error}`, fix: 'Check the site is up and reachable from GitHub (firewall, Cloudflare or rate limits blocking GitHub’s runners).' }
+  if (input.status === 401 || input.status === 403) return { title: `The site refused the bot’s API key (HTTP ${input.status})`, fix: `The key may be old or API keys may be turned off for the user. ${BOT_FIX}` }
+  if (!input.status || input.status >= 400) return { title: `The site answered HTTP ${input.status ?? 'nothing'} to /api/access`, fix: 'Check the site and its logs (docker compose logs techieshelp), then run the workflow again.' }
+  const a = (input.body ?? {}) as { canAccessAdmin?: boolean; collections?: Record<string, Record<string, unknown>> }
+  const can = (c: string, op: string) => { const v = a.collections?.[c]?.[op]; return v === true || (typeof v === 'object' && v !== null && (v as { permission?: boolean }).permission === true) }
+  if (a.canAccessAdmin) return { title: 'The key belongs to an admin-panel user, not the freshness-bot', fix: `Only the least-privilege freshness-bot user may run this check: replace the secret with that user’s key, and rotate the key you used. ${BOT_FIX}` }
+  if (!can('guides', 'update') || !can('improvement-tasks', 'create')) return { title: 'The site didn’t accept the key as the freshness-bot', fix: `The key doesn’t match the freshness-bot user, or that user’s role isn’t “freshness-bot”. ${BOT_FIX}` }
+  return null
+}

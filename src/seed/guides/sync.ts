@@ -74,10 +74,15 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   }
   const [dbHash, lastSrc] = String(found.seedHash ?? '').split(':')
   if (found.status !== 'planned' && dbHash && hashOf(found) !== dbHash) { skipped.push(g.slug); continue } // edited in the admin panel
-  if (lastSrc === src) continue
+  if (lastSrc === src) {
+    if (found.status === 'published' && !found.lastReviewedAt) await payload.update({ collection: 'guides', id: found.id, data: { lastReviewedAt: lastReviewedAt ?? new Date().toISOString(), reviewedBy: reviewedBy ?? 'seed' } as never })
+    continue
+  }
   // Never un-publish an approved lock-out guide by re-seeding it as a draft.
   if (lockout && found.status === 'published' && found.chalksApproved) data.status = 'published'
-  await payload.update({ collection: 'guides', id: found.id, data: { ...data, ...(reviewNotes ? { reviewNotes } : {}) } as never })
+  // A guide published from its seed was reviewed when it was written: start its review clock now, not "never".
+  const firstReview = data.status === 'published' && !found.lastReviewedAt ? { lastReviewedAt: lastReviewedAt ?? new Date().toISOString(), reviewedBy: reviewedBy ?? 'seed' } : {}
+  await payload.update({ collection: 'guides', id: found.id, data: { ...data, ...firstReview, ...(reviewNotes ? { reviewNotes } : {}) } as never })
   await stamp(found.id)
   updated++
 }
