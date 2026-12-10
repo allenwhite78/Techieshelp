@@ -7,7 +7,7 @@ import type { GuideSeed } from '.'
 
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
-  intune: { title: 'Deploy Windows LAPS policy with Microsoft Intune', url: `${LEARN}/intune/intune-service/protect/windows-laps-policy` },
+  intune: { title: 'Deploy Windows LAPS policy with Microsoft Intune', url: `${LEARN}/intune/device-security/laps/deploy-policy` },
   entra: { title: 'Use Windows Local Administrator Password Solution (LAPS) with Microsoft Entra ID', url: `${LEARN}/entra/identity/devices/howto-manage-local-admin-passwords` },
   settings: { title: 'Configure policy settings for Windows LAPS', url: `${LEARN}/windows-server/identity/laps/laps-management-policy-settings` },
   getPw: { title: 'Get-LapsAADPassword', url: `${LEARN}/powershell/module/laps/get-lapsaadpassword` },
