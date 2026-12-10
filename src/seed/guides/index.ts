@@ -30,6 +30,7 @@ import { sharepointOnedriveExternalSharing } from './sharepoint-onedrive-externa
 import { defenderOffice365PresetPolicies } from './defender-office-365-preset-policies'
 import { azureBudgetsCostAlerts } from './azure-budgets-cost-alerts'
 import { entraAppSecretCertificateRotation } from './entra-app-secret-certificate-rotation'
+import { intuneBitlocker } from './intune-bitlocker'
 
 /** Wave G1: guides 1–5 (GC2) and 6–10 (GC3). Guides 1–3 and OPNsense are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps, entraSelfServicePasswordReset, sharepointOnedriveExternalSharing, defenderOffice365PresetPolicies, azureBudgetsCostAlerts, entraAppSecretCertificateRotation]
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps, entraSelfServicePasswordReset, sharepointOnedriveExternalSharing, defenderOffice365PresetPolicies, azureBudgetsCostAlerts, entraAppSecretCertificateRotation, intuneBitlocker]
