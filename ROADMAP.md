@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-9 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+10 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -901,7 +901,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 17 | **Access reviews for groups, apps and roles** <br>`/guides/entra-access-reviews` | G2 | operate | 📋 Planned |
 | 18 | **App registration secret and certificate rotation** <br>`/guides/entra-app-secret-certificate-rotation` | G2 | operate | 📋 Planned |
 | 19 | **Global Secure Access: Private Access basics** <br>`/guides/entra-global-secure-access-private-access` | G2 | deploy | 📋 Planned |
-| 20 | **Defender for Office 365 preset security policies** <br>`/guides/defender-office-365-preset-policies` | G2 | baseline | 📋 Planned |
+| 20 | **Defender for Office 365 preset security policies** <br>`/guides/defender-office-365-preset-policies` | G2 | baseline | ✅ Live |
 | 21 | **SharePoint and OneDrive external sharing lockdown** <br>`/guides/sharepoint-onedrive-external-sharing` | G2 | baseline | ✅ Live |
 | 22 | **Microsoft Purview sensitivity labels** <br>`/guides/purview-sensitivity-labels` | G2 | deploy | 📋 Planned |
 | 23 | **Microsoft Purview data loss prevention (DLP)** <br>`/guides/purview-data-loss-prevention` | G2 | deploy | 📋 Planned |

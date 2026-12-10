@@ -27,6 +27,7 @@ import { githubActionsPullOnlyDeploy } from './github-actions-pull-only-deploy'
 import { intuneWindowsLaps } from './intune-windows-laps'
 import { entraSelfServicePasswordReset } from './entra-self-service-password-reset'
 import { sharepointOnedriveExternalSharing } from './sharepoint-onedrive-external-sharing'
+import { defenderOffice365PresetPolicies } from './defender-office-365-preset-policies'
 
 /** Wave G1: guides 1–5 (GC2) and 6–10 (GC3). Guides 1–3 and OPNsense are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps, entraSelfServicePasswordReset, sharepointOnedriveExternalSharing]
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps, entraSelfServicePasswordReset, sharepointOnedriveExternalSharing, defenderOffice365PresetPolicies]
