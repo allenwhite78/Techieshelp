@@ -74,7 +74,7 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'aks-baseline-cluster', title: 'AKS baseline cluster', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-backup-vms', title: 'Azure Backup for virtual machines', wave: 'G2', category: 'backup', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-site-recovery', title: 'Azure Site Recovery', wave: 'G2', category: 'backup', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
-  { slug: 'azure-budgets-cost-alerts', title: 'Azure budgets and cost alerts', wave: 'G2', category: 'azure', guideType: 'operate', vendors: ['azure'], status: 'planned', notation: 'azure' },
+  { slug: 'azure-budgets-cost-alerts', title: 'Azure budgets and cost alerts', wave: 'G2', category: 'azure', guideType: 'operate', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'defender-for-cloud-baseline', title: 'Microsoft Defender for Cloud baseline', wave: 'G2', category: 'azure', guideType: 'baseline', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-log-analytics-alerts', title: 'Log Analytics workspace and alerts', wave: 'G2', category: 'monitoring', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-static-web-apps-entra-sign-in', title: 'Static Web Apps with Microsoft Entra sign-in', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },

@@ -23,7 +23,8 @@ import { intuneWindowsLapsScene } from './intune-windows-laps'
 import { entraSsprScene } from './entra-sspr'
 import { sharepointExternalSharingScene } from './sharepoint-external-sharing'
 import { defenderO365PresetsScene } from './defender-o365-presets'
+import { azureBudgetsScene } from './azure-budgets'
 
-export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene].map((s) => [s.slug, withIcons(s)]))
+export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene, azureBudgetsScene].map((s) => [s.slug, withIcons(s)]))
 
 export const getGuideScene = (slug?: string | null): Scene | undefined => (slug ? GUIDE_SCENES[slug] : undefined)

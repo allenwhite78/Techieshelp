@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-10 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+11 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -935,7 +935,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 51 | **AKS baseline cluster** <br>`/guides/aks-baseline-cluster` | G2 | deploy | 📋 Planned |
 | 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | 📋 Planned |
 | 53 | **Azure Site Recovery** <br>`/guides/azure-site-recovery` | G2 | deploy | 📋 Planned |
-| 54 | **Azure budgets and cost alerts** <br>`/guides/azure-budgets-cost-alerts` | G2 | operate | 📋 Planned |
+| 54 | **Azure budgets and cost alerts** <br>`/guides/azure-budgets-cost-alerts` | G2 | operate | ✅ Live |
 | 55 | **Microsoft Defender for Cloud baseline** <br>`/guides/defender-for-cloud-baseline` | G2 | baseline | 📋 Planned |
 | 56 | **Log Analytics workspace and alerts** <br>`/guides/azure-log-analytics-alerts` | G2 | deploy | 📋 Planned |
 | 57 | **Static Web Apps with Microsoft Entra sign-in** <br>`/guides/azure-static-web-apps-entra-sign-in` | G2 | deploy | 📋 Planned |
