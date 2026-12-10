@@ -22,6 +22,7 @@ import { awsNewAccountLockdown } from './aws-new-account-lockdown'
 import { azureHubAndSpokeNetwork } from './azure-hub-and-spoke-network'
 import { opnsenseBaseline } from './opnsense-baseline'
 import { fortigateAzureSiteToSiteVpn } from './fortigate-azure-site-to-site-vpn'
+import { caddyReverseProxyAutomaticHttps } from './caddy-reverse-proxy-automatic-https'
 
 /** Wave G1, batch 1 (GC2). Guides 1–3 are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn]
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps]
