@@ -8,18 +8,22 @@ import { TagCloud } from '@/components/Taxonomy'
 import { getApps } from '@/lib/data'
 import { getTagsWithCounts, getTopicsWithCounts, ids } from '@/lib/taxonomy'
 import { collectionLd, pageMeta } from '@/lib/seo'
+import ListControls from '@/components/engage/ListControls'
+import { applyList, readListParams } from '@/lib/listing'
 
-type SP = Promise<{ status?: string; category?: string }>
+type SP = Promise<{ status?: string; category?: string; sort?: string; for?: string }>
+const SORTS = ['recommended', 'newest'] as const
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
-  const { status, category } = await searchParams
+  const sp = await searchParams
+  const { status, category } = sp
   return pageMeta({
     title: 'Free IT tools for engineers & architects',
     description: 'Browser-based tools for sysadmins, cloud engineers and solution architects: subnet planning, certificates, migration costs and more. Free to use.',
     path: '/apps',
     kicker: 'Tools',
     // filtered views are useful to people but shouldn't compete with topic pages in search
-    noindex: Boolean(status || category),
+    noindex: Boolean(status || category || sp.sort || sp.for),
   })
 }
 
@@ -31,19 +35,27 @@ const STATUSES = [
 ]
 
 export default async function AppsPage({ searchParams }: { searchParams: SP }) {
-  const { status = '', category = '' } = await searchParams
+  const sp = await searchParams
+  const { status = '', category = '' } = sp
+  const lp = readListParams(sp, SORTS)
   const [all, topics, tags] = await Promise.all([getApps(), getTopicsWithCounts(), getTagsWithCounts()])
   const toolTopics = topics.filter((t) => t.apps > 0)
   const activeCat = toolTopics.find((t) => t.slug === category)
-  const filtered = all.filter((a) => (!status || a.status === status) && (!activeCat || ids(a.categories).includes(activeCat.id)))
+  const filtered = applyList(
+    all.filter((a) => (!status || a.status === status) && (!activeCat || ids(a.categories).includes(activeCat.id))),
+    lp,
+    { date: (a) => a.liveAt ?? a.createdAt },
+  )
   const href = (s: string, c: string) => {
     const q = new URLSearchParams()
     if (s) q.set('status', s)
     if (c) q.set('category', c)
+    if (sp.sort) q.set('sort', sp.sort)
+    if (sp.for) q.set('for', sp.for)
     const qs = q.toString()
     return qs ? `/apps?${qs}` : '/apps'
   }
-  const grouped = !status && !activeCat
+  const grouped = !status && !activeCat && lp.isDefault
 
   return (
     <div className="wrap">
@@ -73,6 +85,8 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
           <Link prefetch={false} key={s.key} href={href(s.key, category)} aria-current={status === s.key ? 'true' : undefined}>{s.label}</Link>
         ))}
       </nav>
+
+      <ListControls base="/apps" current={{ status: status || undefined, category: category || undefined, sort: sp.sort, for: sp.for }} params={lp} sorts={SORTS} />
 
       {grouped ? (
         toolTopics.map((t) => {

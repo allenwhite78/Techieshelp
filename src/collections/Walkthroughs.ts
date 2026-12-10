@@ -2,7 +2,7 @@ import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '../access'
 import { seoTab } from '../lib/seoTab'
-import { faqField } from '../lib/fields'
+import { faqField, audiencesField, editorsPickFields } from '../lib/fields'
 import { contentDateFields, stampContentDate } from '../lib/contentDate'
 import { WALKTHROUGHS } from '../walkthroughs/catalogue'
 import { CATEGORY_LABELS } from '../walkthroughs/types'
@@ -91,6 +91,7 @@ export const Walkthroughs: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar' } },
+    audiencesField(), ...editorsPickFields,
     ...contentDateFields,
   ],
 }

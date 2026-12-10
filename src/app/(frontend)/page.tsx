@@ -1,4 +1,7 @@
 import Link from 'next/link'
+import Shelf from '@/components/engage/Shelf'
+import BrowserShelves from '@/components/engage/BrowserShelves'
+import { getEditorsPicks, getRecentlyAdded } from '@/lib/shelves'
 import HeroCanvas from '@/components/HeroCanvas'
 import Terminal, { type TermLine } from '@/components/Terminal'
 import AdSlot from '@/components/AdSlot'
@@ -18,7 +21,7 @@ import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
 
 export default async function HomePage() {
-  const [settings, apps, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList] = await Promise.all([
+  const [settings, apps, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList, picks, recent] = await Promise.all([
     getSettings(),
     getApps({ featured: true, limit: 6 }),
     getApps({ includePlanned: true, limit: 500 }),
@@ -30,6 +33,8 @@ export default async function HomePage() {
     getCheatSheets(),
     getTemplates(),
     getPatchReleaseList(),
+    getEditorsPicks(),
+    getRecentlyAdded(12),
   ])
   const patch = patchList[0] ? (await getPatchRelease(patchList[0].slug))?.data ?? null : null
   // Counts come from the whole catalogue (not the 6 featured cards), so they update with every release.
@@ -73,16 +78,6 @@ export default async function HomePage() {
   const cveById = new Map(patch?.cves.map((c) => [c.id, c]) ?? [])
   const words = (settings.heroTitle ?? '').split(' ')
 
-  // "New on Techies Help": the latest of each content type.
-  const latestWalk = [...walks].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
-  const latestTool = [...live].sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]
-  const newest: NewItem[] = [
-    ...(latestWalk ? [{ kind: 'Walkthrough', title: latestWalk.title, href: `/walkthroughs/${latestWalk.slug}`, more: '/walkthroughs' }] : []),
-    ...(articles.docs[0] ? [{ kind: 'Article', title: articles.docs[0].title, href: `/articles/${articles.docs[0].slug}`, more: '/articles' }] : []),
-    ...(latestTool ? [{ kind: 'Tool', title: latestTool.name, href: `/apps/${latestTool.slug}`, more: '/apps' }] : []),
-    ...[...tplItems].sort(byNew).slice(0, 1).map((t) => ({ kind: 'Template', title: t.title, href: t.href, more: '/templates' })),
-    ...[...sheetItems].sort(byNew).slice(0, 1).map((t) => ({ kind: 'Cheat sheet', title: t.title, href: t.href, more: '/cheat-sheets' })),
-  ]
 
   return (
     <>
@@ -110,7 +105,11 @@ export default async function HomePage() {
           <div><b>{tplItems.length + sheetItems.length}</b><span>templates &amp; cheat sheets</span></div>
         </div>
         <div style={{ marginTop: 32 }}><AdSlot slot="home-below-hero" /></div>
-        <NewStrip items={newest} />
+        <div className="shelves">
+          <Shelf id="shelf-picks" title="Editor’s picks" items={picks.slice(0, 12)} showPickNote />
+          <BrowserShelves />
+          <Shelf id="shelf-new" title="Recently added" items={recent} more={{ href: '/apps?sort=newest', label: 'Newest tools' }} />
+        </div>
       </div>
 
       <section className="section">
@@ -284,20 +283,5 @@ export default async function HomePage() {
         </div>
       </section>
     </>
-  )
-}
-
-type NewItem = { kind: string; title: string; href: string; more: string }
-function NewStrip({ items }: { items: NewItem[] }) {
-  if (!items.length) return null
-  return (
-    <section style={{ marginTop: 32 }} aria-labelledby="new-on">
-      <h2 className="eyebrow" id="new-on" style={{ margin: '0 0 12px' }}>New on Techies Help</h2>
-      <div className="new-strip">
-        {items.map((i) => (
-          <Link key={i.href} href={i.href}><span className="eyebrow">{i.kind}</span><b>{i.title}</b></Link>
-        ))}
-      </div>
-    </section>
   )
 }

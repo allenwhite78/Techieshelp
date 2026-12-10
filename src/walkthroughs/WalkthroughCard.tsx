@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import type { Walkthrough } from '@/payload-types'
 import { getScene } from './scenes'
+import Badges, { isNew } from '@/components/engage/Badges'
 import { CATEGORY_LABELS, type WalkthroughCategory } from './types'
 
 /** A walkthrough card. Built ones show a still that changes to the recap on hover; planned ones say "coming soon". */
-export default function WalkthroughCard({ w }: { w: Pick<Walkthrough, 'slug' | 'title' | 'summary' | 'status' | 'category'> }) {
+export default function WalkthroughCard({ w }: { w: Pick<Walkthrough, 'slug' | 'title' | 'summary' | 'status' | 'category'> & Partial<Pick<Walkthrough, 'editorsPick' | 'editorsPickNote' | 'createdAt'>> }) {
   const scene = getScene(w.slug)
   const cat = CATEGORY_LABELS[w.category as WalkthroughCategory]
   if (w.status === 'planned' || !scene) {
@@ -30,6 +31,7 @@ export default function WalkthroughCard({ w }: { w: Pick<Walkthrough, 'slug' | '
       </div>
       <div className="wt-body">
         <span className="eyebrow">{cat}</span>
+        {(w.editorsPick || isNew(w.createdAt)) && <span className="wt-badges"><Badges pick={w.editorsPick} note={w.editorsPickNote} isNew={isNew(w.createdAt)} /></span>}
         <h3>{w.title}</h3>
         {w.summary && <p className="muted">{w.summary}</p>}
         <span className="muted">{scene.steps.length} steps · {scene.notation === 'archimate' ? 'ArchiMate notation' : scene.notation === 'c4' ? 'C4 notation' : scene.notation === 'sequence' ? 'Sequence diagram' : scene.notation === 'togaf' ? 'TOGAF ADM' : scene.notation === 'decision' ? 'Decision tree' : scene.notation === 'aws' ? 'AWS architecture icons' : scene.notation === 'azure' ? 'Azure architecture icons' : scene.comparison ? `${scene.comparison.panes.length} clouds compared` : 'Network diagram'}</span>

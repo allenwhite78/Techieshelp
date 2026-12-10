@@ -73,12 +73,15 @@ export const getApp = cache(async (slug: string): Promise<App | null> => {
 /** Article lists don't need the body; only article pages and llms-full.txt load it (`full`). */
 export const ARTICLE_LIST_SELECT = { content: false, keyTakeaways: false, relatedApps: false, meta: false } as const
 
-export async function getArticles(opts: { limit?: number; page?: number; category?: string | number; exclude?: number; full?: boolean } = {}) {
+export async function getArticles(opts: { limit?: number; page?: number; category?: string | number; exclude?: number; full?: boolean; audience?: string | null; sort?: 'newest' | 'recommended' } = {}) {
   const p = await getClient()
   const and: Where[] = [published]
   if (opts.category) and.push({ categories: { in: [opts.category] } })
   if (opts.exclude) and.push({ id: { not_equals: opts.exclude } })
-  return p.find({ collection: 'articles', where: { and }, sort: '-publishedAt', limit: opts.limit ?? 12, page: opts.page ?? 1, depth: 1, populate: LIST_POPULATE as never, ...(opts.full ? {} : { select: ARTICLE_LIST_SELECT as never }) })
+  if (opts.audience) and.push({ audiences: { in: [opts.audience] } })
+  // Recommended (the /articles default): Editor's picks first, in their order, then newest.
+  const sort = opts.sort === 'recommended' ? ['-editorsPick', 'editorsPickOrder', '-publishedAt'] : '-publishedAt'
+  return p.find({ collection: 'articles', where: { and }, sort: sort as never, limit: opts.limit ?? 12, page: opts.page ?? 1, depth: 1, populate: LIST_POPULATE as never, ...(opts.full ? {} : { select: ARTICLE_LIST_SELECT as never }) })
 }
 
 export const getArticle = cache(async (slug: string): Promise<Article | null> => {
@@ -184,6 +187,7 @@ export type PatchReleaseDoc = {
   createdAt: string
   editorNote: unknown
   meta?: { title?: string | null; description?: string | null; image?: unknown } | null
+  downloadsTotal: number
   data: PatchReleaseData
 }
 
@@ -196,6 +200,7 @@ const toDoc = (d: PatchReleaseRow): PatchReleaseDoc => ({
   createdAt: d.createdAt,
   editorNote: d.editorNote ?? null,
   meta: d.meta ?? null,
+  downloadsTotal: d.downloadsTotal ?? 0,
   data: d.data as PatchReleaseData,
 })
 

@@ -11,7 +11,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const allowAi = i.allowAiCrawlers !== false
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/admin', '/api/', '/ad/', '/search'] },
+      { userAgent: '*', allow: '/', disallow: ['/admin', '/api/', '/ad/', '/dl/', '/search'] },
       ...(allowAi
         ? [{ userAgent: AI_BOTS, allow: '/', disallow: ['/admin', '/api/', '/ad/'] }]
         : [{ userAgent: AI_BOTS, disallow: '/' }]),

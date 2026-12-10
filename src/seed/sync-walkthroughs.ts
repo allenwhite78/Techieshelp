@@ -11,6 +11,7 @@ import config from '@payload-config'
 import { WALKTHROUGHS } from '../walkthroughs/catalogue'
 import { SCENES } from '../walkthroughs/scenes'
 import { CONTENT } from '../walkthroughs/content'
+import { audiencesForTools } from './audiences'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[walkthroughs] ${m}`)
@@ -42,6 +43,8 @@ for (const pass of [1, 2]) {
       if (!found || empty(found.relatedApps)) fill.relatedApps = await idsBySlug('apps', scene?.related.tools)
       if (!found || empty(found.relatedArticles)) fill.relatedArticles = await idsBySlug('articles', scene?.related.articles)
       if (!found || empty(found.relatedCheatSheets)) fill.relatedCheatSheets = scene?.related.cheatSheets ?? []
+      // Who it's for: from the tools it relates to, where empty (admin choices win)
+      if ((!found || empty(found.audiences)) && audiencesForTools(scene?.related.tools).length) fill.audiences = audiencesForTools(scene?.related.tools)
       if (!found) { await payload.create({ collection: 'walkthroughs', data: { slug: w.slug, ...managed, ...fill } as never }); created++ }
       else { await payload.update({ collection: 'walkthroughs', id: found.id, data: { ...managed, ...fill } as never }); updated++ }
     } else if (found && scene?.related.walkthroughs?.length && empty(found.relatedWalkthroughs)) {

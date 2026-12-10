@@ -18,6 +18,7 @@
     "sync:tools": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-tools.ts",
     "sync:walkthroughs": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-walkthroughs.ts",
     "import:articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-articles.ts",
+    "seed:picks": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/seed-picks.ts",
     "update:seed-articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/update-seed-articles.ts",
     "playbooks": "tsx scripts/playbooks.ts",
     "patch-tuesday": "tsx scripts/patch-tuesday/run.ts",

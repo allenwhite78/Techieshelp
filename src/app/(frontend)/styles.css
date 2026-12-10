@@ -1539,3 +1539,60 @@ pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px 
 .home-ready-card h3 { margin: 0; font-size: 16px; }
 .home-ready-card p { margin: 0; font-size: 13.5px; color: var(--text-2); }
 .output-error { font-size: 12px; color: var(--rose); align-self: center; }
+
+/* ---------------------------------------------------------------- Engagement (E1) */
+.item-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+.badge-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.chip.badge { color: var(--text); }
+.chip.badge-pick { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 45%, transparent); }
+.chip.badge-new { color: var(--cyan); border-color: color-mix(in oklab, var(--cyan) 45%, transparent); }
+.pick-note { margin: 0 0 14px; color: var(--text-2); font-size: 15px; }
+.pick-note span { color: var(--amber); }
+.save-btn[aria-pressed='true'] { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 45%, transparent); }
+.dl-count { font-size: 13px; white-space: nowrap; }
+.dl-count-line { margin: -4px 0 10px; min-height: 1em; }
+.tpl-chips, .wt-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.useful-vote { margin: 36px 0 8px; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); }
+.useful-vote .uv-q { font-size: 17px; margin: 0; }
+.uv-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.uv-btn { font: inherit; font-size: 15px; padding: 8px 16px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line-2); background: transparent; color: var(--text); cursor: pointer; }
+.uv-btn:hover, .uv-btn:focus-visible { border-color: var(--accent); }
+.uv-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; border: 0; }
+.uv-chip { cursor: pointer; font-size: 13px; min-height: 36px; }
+.uv-chip.on, .uv-chip:focus-within { color: var(--text); border-color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+button.uv-chip { font-family: var(--mono); }
+.uv-label { display: block; font-size: 14px; color: var(--text-2); margin: 8px 0 6px; padding: 0; }
+.uv-text { width: 100%; font: inherit; font-size: 15px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg); color: var(--text); resize: vertical; }
+.uv-skip { font: inherit; font-size: 14px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 6px 4px; }
+.uv-skip:disabled { opacity: 0.35; cursor: default; }
+.uv-done { margin: 0; color: var(--text-2); }
+.uv-hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+
+.shelves { display: grid; gap: 28px; margin-top: 36px; }
+.shelf-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.shelf-head h2 { font-size: 20px; margin: 0; }
+.shelf-row { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
+.shelf-card { scroll-snap-align: start; }
+.shelf-card a { display: grid; gap: 6px; align-content: start; height: 100%; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--surface); color: var(--text); text-decoration: none; }
+.shelf-card a:hover, .shelf-card a:focus-visible { border-color: var(--accent); }
+.shelf-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.shelf-badges { display: flex; gap: 6px; }
+.shelf-card b { font-size: 15px; line-height: 1.35; }
+.shelf-sum { color: var(--text-2); font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.list-controls { display: grid; gap: 4px; margin: 8px 0 20px; }
+.list-controls .filters { margin: 0; align-items: center; }
+
+.toolkit-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+.toolkit-actions label { cursor: pointer; }
+.toolkit-list { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 8px; }
+.toolkit-list li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--surface); }
+.toolkit-list li a { flex: 1; color: var(--text); }
+.tk-grip { cursor: grab; color: var(--muted); user-select: none; }
+.tk-btns { display: flex; gap: 2px; }
+@media (max-width: 520px) {
+  .shelf-row { grid-auto-columns: 78%; }
+  .toolkit-list li { flex-wrap: wrap; }
+}
+.uv-count { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }

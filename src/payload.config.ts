@@ -18,6 +18,8 @@ import { Templates } from './collections/Templates'
 import { Authors } from './collections/Authors'
 import { Categories } from './collections/Categories'
 import { LegacyHits } from './collections/LegacyHits'
+import { ItemStats } from './collections/ItemStats'
+import { ImprovementTasks } from './collections/ImprovementTasks'
 import { Media } from './collections/Media'
 import { Sponsors } from './collections/Sponsors'
 import { Tags } from './collections/Tags'
@@ -39,8 +41,9 @@ export default buildConfig({
     meta: { titleSuffix: ' · Techies Help admin', icons: [{ rel: 'icon', type: 'image/x-icon', url: '/favicon.ico' }, { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' }] },
     theme: 'dark',
     avatar: 'default',
+    components: { afterDashboard: ['/components/admin/ReaderFeedback'] },
   },
-  collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, Users],
+  collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, ImprovementTasks, ItemStats, Users],
   globals: [SiteSettings, Integrations],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',

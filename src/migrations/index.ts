@@ -36,6 +36,7 @@ import * as migration_20261208_115343_cheat_sheets from './20261208_115343_cheat
 import * as migration_20261208_132135_templates from './20261208_132135_templates';
 import * as migration_20261208_135110_reference_pages from './20261208_135110_reference_pages';
 import * as migration_20261208_165058_compare_decide from './20261208_165058_compare_decide';
+import * as migration_20261210_120343_e1_engagement from './20261210_120343_e1_engagement';
 
 export const migrations = [
   {
@@ -226,6 +227,11 @@ export const migrations = [
   {
     up: migration_20261208_165058_compare_decide.up,
     down: migration_20261208_165058_compare_decide.down,
-    name: '20261208_165058_compare_decide'
+    name: '20261208_165058_compare_decide',
+  },
+  {
+    up: migration_20261210_120343_e1_engagement.up,
+    down: migration_20261210_120343_e1_engagement.down,
+    name: '20261210_120343_e1_engagement'
   },
 ];

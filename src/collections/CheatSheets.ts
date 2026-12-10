@@ -1,3 +1,4 @@
+import { audiencesField, editorsPickFields, downloadsTotalField } from '../lib/fields'
 import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '../access'
@@ -60,6 +61,7 @@ export const CheatSheets: CollectionConfig = {
     },
     { name: 'area', type: 'select', required: true, options: Object.entries(AREA_LABELS).map(([value, label]) => ({ label, value })), admin: { position: 'sidebar' } },
     { name: 'order', type: 'number', admin: { position: 'sidebar' } },
+    audiencesField(), ...editorsPickFields, downloadsTotalField,
     ...contentDateFields,
   ],
 }
