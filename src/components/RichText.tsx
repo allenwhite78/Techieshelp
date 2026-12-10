@@ -12,7 +12,7 @@ import { docHref, getAutoLinkTargets, type AutoLinkTarget } from '@/lib/taxonomy
 import CopyButton from './CopyButton'
 import AdSlot from './AdSlot'
 
-type Ctx = { categoryIds?: number[]; appId?: number; selfHref?: string }
+type Ctx = { categoryIds?: number[]; appId?: number; selfHref?: string; /** false: no automatic links to tools (legal pages). */ autoLinks?: boolean }
 type AnyNode = { type?: string; parent?: AnyNode }
 
 const MAX_AUTOLINKS = 8
@@ -127,6 +127,6 @@ const converters =
  */
 export default async function RichText({ data, ctx = {} }: { data: unknown; ctx?: Ctx }) {
   if (!data) return null
-  const targets = await getAutoLinkTargets()
+  const targets = ctx.autoLinks === false ? [] : await getAutoLinkTargets()
   return <PayloadRichText data={data as SerializedEditorState} converters={converters(ctx, targets, headingIds(data) as Map<unknown, string>)} disableContainer />
 }

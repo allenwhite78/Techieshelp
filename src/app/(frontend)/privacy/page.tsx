@@ -1,17 +1,30 @@
 import type { Metadata } from 'next'
+import { getLegalPage } from '@/legal/data'
+import LegalPageView from '@/legal/LegalPageView'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { CookieSettingsButton } from '@/components/Analytics'
 import { getIntegrations, getSettings } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
 
-export const metadata: Metadata = pageMeta({ title: 'Privacy & cookies', description: 'How Techies Help handles analytics, cookies, advertising and your data.', path: '/privacy' })
+export async function generateMetadata(): Promise<Metadata> {
+  const r = await getLegalPage('privacy')
+  const meta = pageMeta({ title: 'Privacy & cookies', description: r?.doc.intro ?? 'How Techies Help handles analytics, cookies, advertising and your data.', path: '/privacy' })
+  return r?.preview ? { ...meta, robots: { index: false, follow: false } } : meta
+}
 
+/** The legal-pages version once it exists (published, or a draft for a signed-in editor); until then, the original notice. */
 export default async function PrivacyPage() {
+  const r = await getLegalPage('privacy')
+  if (r) return <LegalPageView doc={r.doc} preview={r.preview} />
+  return <OriginalPrivacy />
+}
+
+async function OriginalPrivacy() {
   const [s, i] = await Promise.all([getSettings(), getIntegrations()])
   return (
     <div className="wrap">
       <header className="page-head">
-        <Breadcrumbs items={[{ name: 'Privacy & cookies', href: '/privacy' }]} /><span className="eyebrow">Legal</span><h1>Privacy &amp; cookies</h1><p>Plain English, kept short. Please have this reviewed before launch.</p></header>
+        <Breadcrumbs items={[{ name: 'Privacy & cookies', href: '/privacy' }]} /><span className="eyebrow">Legal</span><h1>Privacy &amp; cookies</h1><p>Plain English, kept short.</p></header>
       <div className="prose">
         <h2>Tools</h2>
         <p>Where possible our tools run entirely in your browser — what you type isn’t sent to us. If a tool needs a server (for example an AI-powered feature), its page says so.</p>

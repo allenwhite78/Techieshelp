@@ -16,7 +16,7 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
   const count = (collection: string, where: Record<string, unknown>) =>
     (p.count as unknown as Count)({ collection, where }).then((r) => r.totalDocs).catch(() => 0)
 
-  const [apps, walks, sheets, articles, tplDocs, tplWord, tplPpt, patches, topics, latest, guides, newestArticles] = await Promise.all([
+  const [apps, walks, sheets, articles, tplDocs, tplWord, tplPpt, patches, topics, latest, guides, newestArticles, legal] = await Promise.all([
     p.find({ collection: 'apps', where: { and: [{ _status: { equals: 'published' } }, { status: { in: ['live', 'beta'] } }] }, limit: 1000, depth: 0, select: { slug: true } as never, draft: false } as never),
     p.find({ collection: 'walkthroughs', where: { status: { in: ['live', 'beta'] } }, limit: 1000, depth: 0, select: { category: true } as never } as never),
     count('cheat-sheets', { status: { equals: 'live' } }),
@@ -30,7 +30,10 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
     // Setup guides (build chat 2) use a `status` select (planned | draft | published), not Payload drafts.
     count('guides', { status: { equals: 'published' } }),
     p.find({ collection: 'articles', where: { _status: { equals: 'published' } }, sort: '-publishedAt', limit: 5, depth: 0, select: { title: true, slug: true } as never, draft: false } as never).catch(() => ({ docs: [] })),
+    // Legal and trust pages (build chat 2): their footer links appear once each page is published.
+    p.find({ collection: 'legal-pages', where: { status: { equals: 'published' } }, limit: 10, depth: 0, select: { page: true } as never } as never).catch(() => ({ docs: [] })),
   ])
+  const legalPublished = new Set((legal.docs as unknown as { page: string }[]).map((d) => d.page))
 
   const liveTools = (apps.docs as unknown as { slug: string }[]).map((d) => d.slug)
   const perCat = new Map<string, number>()
@@ -52,6 +55,10 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
     templatesPowerpoint: tplPpt,
     patchTuesday: patches,
     toolkit: 0,
+    legalTerms: legalPublished.has('terms') ? 1 : 0,
+    legalAccessibility: legalPublished.has('accessibility') ? 1 : 0,
+    legalSecurity: legalPublished.has('security') ? 1 : 0,
+    legalLicences: legalPublished.has('licences') ? 1 : 0,
   }
   return {
     counts,

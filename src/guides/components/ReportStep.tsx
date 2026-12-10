@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { useId, useState } from 'react'
 import { REPORT_REASON_LABELS } from '../reportReasons'
 
@@ -52,6 +53,7 @@ export default function ReportStep({ guide, step, stepTitle }: { guide: string; 
           <input id={`${id}-email`} type="email" value={email} maxLength={200} autoComplete="email" onChange={(e) => setEmail(e.target.value)} />
         </label>
         <label className="gd-hp" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
+        <p className="muted gd-privacy-note">We only use this to fix the guide, and your email only to reply. See our <Link href="/privacy">privacy notice</Link>.</p>
         <button type="submit" className="btn ghost sm" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send report'}</button>
         {err && <p className="st-error" role="alert">{err}</p>}
       </form>

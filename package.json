@@ -32,7 +32,9 @@
     "templates:build": "tsx scripts/templates/build.ts",
     "sync:templates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-templates.ts",
     "approve:templates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-templates.ts -- --approve",
-    "icons:import": "tsx scripts/icons/import.ts"
+    "icons:import": "tsx scripts/icons/import.ts",
+    "legal:licences": "tsx scripts/legal/licences.ts",
+    "sync:legal": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/legal/sync.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

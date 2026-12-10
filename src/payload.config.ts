@@ -16,6 +16,7 @@ import { PatchReleases } from './collections/PatchReleases'
 import { CheatSheets } from './collections/CheatSheets'
 import { Templates } from './collections/Templates'
 import { Guides } from './collections/Guides'
+import { LegalPages } from './collections/LegalPages'
 import { Vendors } from './collections/Vendors'
 import { ImprovementTasks } from './collections/ImprovementTasks'
 import { Authors } from './collections/Authors'
@@ -47,7 +48,7 @@ export default buildConfig({
     // Setup guides (build chat 2): freshness widget at the top of the dashboard and an open-task count in the sidebar.
     components: { beforeDashboard: ['/guides/admin/NeedsAttention#NeedsAttention'], afterDashboard: ['/components/admin/ReaderFeedback'], beforeNavLinks: ['/guides/admin/NeedsAttention#TasksNavBadge'] },
   },
-  collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, Guides, Vendors, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, ImprovementTasks, ItemStats, Users],
+  collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, Guides, Vendors, LegalPages, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, ImprovementTasks, ItemStats, Users],
   globals: [SiteSettings, Navigation, Integrations],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',
