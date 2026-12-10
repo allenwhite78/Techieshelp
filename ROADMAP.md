@@ -905,6 +905,27 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Document exports** | ✅ Live | Every tool with Markdown output also downloads as Word; Principles, RACI, Decision Matrix, Strategy, HLD and Business Case as PowerPoint; RACI, Decision Matrix, RAID log, Tech Debt, Migration Waves, Incident Priority, Strategy and Business Case tables as PNG or SVG. All built in the browser. |
 | **Home page for all content** | ✅ Live | Walkthroughs, Patch Tuesday (mid-page), templates and cheat sheets on the home page, with counts in the stats bar and in “New on Techies Help”. |
 
+### Diagram Studio
+
+_The C4 & ArchiMate generator grows into a free, in-browser modelling app at /studio._
+
+| Step | Status | What |
+|---|---|---|
+| **D1 · Explore mode** | ✅ Live | Focus, upstream and downstream reach, route trace, “if this fails” impact with CSV, search, mini-map, presentation mode, keyboard help and shareable explore links, in every walkthrough and the diagram generator. |
+| **D2 · /studio app and projects** | 📋 Planned | Full-screen app with one model and many views, model browser, properties, and a project library stored in your browser with autosave and version history. |
+| **D3 · Visual editor** | 📋 Planned | Draw on the canvas: palette, smart connectors that only offer valid ArchiMate relationships, nesting, two-way text sync, undo and keyboard editing. |
+| **D4 · Editor: layout and style** | 📋 Planned | Auto-layout that respects locked shapes, tidy lines, notation or presentation styling, bulk edit, templates and 1,000-element performance. |
+| **D5 · Checks** | 📋 Planned | A live Check panel for ArchiMate, C4, model hygiene, layout and accessibility, plus the same checks over every walkthrough in CI. |
+| **D6 · Viewpoints and heat maps** | 📋 Planned | ArchiMate 3.2 viewpoints, C4 views from one model, generated views and colour by property. |
+| **D7 · Sharing** | 📋 Planned | Share links, a project file, a self-contained interactive HTML file and embeds, with nothing stored on our server. |
+| **D8 · Exports 1** | 📋 Planned | SVG, PNG, JPEG, WebP, multi-page PDF, Mermaid, PlantUML, Structurizr DSL and Excel catalogues. |
+| **D9 · Exports 2** | 📋 Planned | PowerPoint slides per view or story step, Visio from Chalkimate, and a Word architecture report. |
+| **D10 · Imports** | 📋 Planned | Open Group Exchange, Archi, draw.io, Mermaid, PlantUML and Structurizr, each with a conversion report. |
+| **D11 · Story builder** | 📋 Planned | Turn a diagram into an animated walkthrough and export it as MP4, WebM or GIF. |
+| **D12 · Drilldown and caption depth** | 📋 Planned | Open a detail view from any element, and Beginner, Practitioner and Expert captions. |
+| **D13–D14 · New diagram types** | 📋 Planned | ERD with SQL DDL, sequence, flowchart, state, timeline, request waterfall from HAR files, trees and data-flow with a STRIDE overlay. |
+| **D15 · Explainer articles** | 📋 Planned | A new article layout with live mini diagrams, and three launch explainers. |
+
 ### Future ideas (backlog only)
 
 - 📋 **Daily IT puzzle**: Wordle-style subnet, port or regex of the day, with streaks and a shareable result.

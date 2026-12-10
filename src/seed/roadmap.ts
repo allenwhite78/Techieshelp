@@ -385,6 +385,24 @@ export const SITE_WORK: { name: string; status: ContentStatus; summary: string }
   { name: 'Home page for all content', status: 'live', summary: 'Walkthroughs, Patch Tuesday (mid-page), templates and cheat sheets on the home page, with counts in the stats bar and in “New on Techies Help”.' },
 ]
 
+/** Diagram Studio (claude/build-handoff-diagram-studio.md §12–13): the generator grows into a full modelling app. */
+export const DIAGRAM_STUDIO: { name: string; status: ContentStatus; summary: string }[] = [
+  { name: 'D1 · Explore mode', status: 'live', summary: 'Focus, upstream and downstream reach, route trace, “if this fails” impact with CSV, search, mini-map, presentation mode, keyboard help and shareable explore links, in every walkthrough and the diagram generator.' },
+  { name: 'D2 · /studio app and projects', status: 'planned', summary: 'Full-screen app with one model and many views, model browser, properties, and a project library stored in your browser with autosave and version history.' },
+  { name: 'D3 · Visual editor', status: 'planned', summary: 'Draw on the canvas: palette, smart connectors that only offer valid ArchiMate relationships, nesting, two-way text sync, undo and keyboard editing.' },
+  { name: 'D4 · Editor: layout and style', status: 'planned', summary: 'Auto-layout that respects locked shapes, tidy lines, notation or presentation styling, bulk edit, templates and 1,000-element performance.' },
+  { name: 'D5 · Checks', status: 'planned', summary: 'A live Check panel for ArchiMate, C4, model hygiene, layout and accessibility, plus the same checks over every walkthrough in CI.' },
+  { name: 'D6 · Viewpoints and heat maps', status: 'planned', summary: 'ArchiMate 3.2 viewpoints, C4 views from one model, generated views and colour by property.' },
+  { name: 'D7 · Sharing', status: 'planned', summary: 'Share links, a project file, a self-contained interactive HTML file and embeds, with nothing stored on our server.' },
+  { name: 'D8 · Exports 1', status: 'planned', summary: 'SVG, PNG, JPEG, WebP, multi-page PDF, Mermaid, PlantUML, Structurizr DSL and Excel catalogues.' },
+  { name: 'D9 · Exports 2', status: 'planned', summary: 'PowerPoint slides per view or story step, Visio from Chalkimate, and a Word architecture report.' },
+  { name: 'D10 · Imports', status: 'planned', summary: 'Open Group Exchange, Archi, draw.io, Mermaid, PlantUML and Structurizr, each with a conversion report.' },
+  { name: 'D11 · Story builder', status: 'planned', summary: 'Turn a diagram into an animated walkthrough and export it as MP4, WebM or GIF.' },
+  { name: 'D12 · Drilldown and caption depth', status: 'planned', summary: 'Open a detail view from any element, and Beginner, Practitioner and Expert captions.' },
+  { name: 'D13–D14 · New diagram types', status: 'planned', summary: 'ERD with SQL DDL, sequence, flowchart, state, timeline, request waterfall from HAR files, trees and data-flow with a STRIDE overlay.' },
+  { name: 'D15 · Explainer articles', status: 'planned', summary: 'A new article layout with live mini diagrams, and three launch explainers.' },
+]
+
 /** Ideas parked for later. Listed so they aren't lost; nothing here is being built. */
 export const FUTURE_FEATURES: [name: string, summary: string][] = [
   ['Daily IT puzzle', 'Wordle-style subnet, port or regex of the day, with streaks and a shareable result.'],
