@@ -2,6 +2,7 @@
 title: "Function Calling: Designing Tool Schemas LLMs Use Correctly"
 slug: function-calling-tool-schemas
 excerpt: "Tools let a language model ask your code to search, create tickets or look up users. Whether it calls them correctly depends mostly on names, descriptions and schemas. Here's how to design tools that models pick and fill in reliably, across OpenAI, Anthropic, Gemini and MCP."
+inShort: "A model chooses tools from their names and descriptions, so say what each tool does, when to use it and when not to. Use enums, ranges and formats so invalid values are impossible rather than merely unlikely, and always validate arguments in your code, even with strict mode."
 category: ai
 tags: [llm, api]
 seoTitle: "Function Calling: Designing Tool Schemas | Techies Help"

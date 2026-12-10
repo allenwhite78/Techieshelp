@@ -2,6 +2,7 @@
 title: "How to Build a RACI Matrix That People Actually Use"
 slug: raci-matrix-guide
 excerpt: "A RACI matrix says who does the work, who owns the outcome, who to ask and who to tell. Here's how to build one, the mistakes that make them useless, and templates for common IT processes."
+inShort: "A RACI matrix shows who is Responsible, Accountable, Consulted and Informed for each task. Every task needs exactly one Accountable person, Consulted should stay small because each C slows the work, and the matrix only helps if the people named agree it and can find it."
 category: architecture
 tags: [governance]
 seoTitle: "How to Build a RACI Matrix | Techies Help"

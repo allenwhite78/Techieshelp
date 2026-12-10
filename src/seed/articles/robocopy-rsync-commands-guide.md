@@ -2,6 +2,7 @@
 title: "Robocopy and rsync: The Switches That Matter, and the Ones That Delete Your Data"
 slug: robocopy-rsync-commands-guide
 excerpt: "Robocopy and rsync are the workhorses of file migrations and backups, and both have switches that will happily delete the wrong data. Here's what the important options do, how to mirror safely, and how to read the exit codes."
+inShort: "Robocopy /MIR and rsync --delete remove files from the destination, so always do a dry run first. Robocopy exit codes 0 to 7 mean success and 8 or above means something failed, and in rsync a trailing slash on the source copies the folder’s contents rather than the folder."
 category: sysadmin
 tags: [windows, linux, backup]
 seoTitle: "Robocopy and rsync: Switches That Matter | Techies Help"

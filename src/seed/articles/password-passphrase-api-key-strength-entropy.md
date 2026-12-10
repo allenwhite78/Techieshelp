@@ -2,6 +2,7 @@
 title: "How Strong Is Strong Enough? Passwords, Passphrases, API Keys and Entropy Explained"
 slug: password-passphrase-api-key-strength-entropy
 excerpt: "Complexity rules make passwords harder to remember, not harder to crack. Here's how password strength really works, why random passphrases beat P@ssw0rd!, how long service account passwords and API keys should be, and how to generate them safely."
+inShort: "Password strength comes from randomness and length, measured in bits of entropy, not from complexity rules. 14 or more random characters is plenty for online accounts with MFA, aim for 80 bits or more for anything attackable offline, and seven or more random words make a strong passphrase people can type."
 category: dev-utilities
 tags: [encoding, identity]
 seoTitle: "Password Strength, Passphrases & API Keys | Techies Help"

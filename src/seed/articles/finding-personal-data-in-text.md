@@ -2,6 +2,7 @@
 title: "Finding Personal Data in Text: Patterns vs Named-Entity Models"
 slug: finding-personal-data-in-text
 excerpt: "Regular expressions find emails, phone numbers and IP addresses reliably, but not names. Here's how named-entity recognition fills that gap, how accurate it is, and how to combine the two before you share text."
+inShort: "Patterns reliably find identifiers with a fixed shape, such as emails, phone numbers, postcodes, IPs and keys, but miss names. A named-entity recognition model finds people, organisations and places from context, so combine both, tune the confidence, keep allow and deny lists, and have a person check the result."
 category: security
 tags: [privacy, local-ai, compliance]
 seoTitle: "Finding Personal Data in Text: Regex vs NER | Techies Help"

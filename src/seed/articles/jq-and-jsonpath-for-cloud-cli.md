@@ -2,6 +2,7 @@
 title: "jq and JSONPath for Azure CLI, AWS CLI and kubectl Output"
 slug: jq-and-jsonpath-for-cloud-cli
 excerpt: "Cloud CLIs return walls of JSON. jq and JSONPath pull out exactly what you need. Here are the filters that cover most jobs, with real examples for az, aws and kubectl."
+inShort: "jq filters chain with pipes: .[] iterates, select() filters and -r prints plain text for scripts. az and aws have JMESPath built in with --query, kubectl has -o jsonpath, and jq works on all of them, so build filters a step at a time against real output."
 category: dev-utilities
 tags: [devops, cloud]
 seoTitle: "jq and JSONPath for Cloud CLI Output | Techies Help"

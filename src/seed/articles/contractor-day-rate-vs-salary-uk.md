@@ -2,6 +2,7 @@
 title: "Contractor Day Rate vs Permanent Salary in the UK (2026/27)"
 slug: contractor-day-rate-vs-salary-uk
 excerpt: "A £500 day rate sounds like £125,000 a year, but that's before unpaid holidays, gaps between contracts, IR35, company taxes and the benefits a permanent job includes. Here's how to compare them properly with 2026/27 tax rates."
+inShort: "Compare a UK day rate with a salary using 200 to 220 billed days a year, not 260, because holidays, sickness and gaps aren’t paid. Inside IR35 through an umbrella, employer NI and the apprenticeship levy come out of your rate, so compare take-home pay plus pension and benefits, not headline figures."
 category: leadership
 tags: [cost]
 seoTitle: "Contractor Day Rate vs Salary UK 2026/27 | Techies Help"

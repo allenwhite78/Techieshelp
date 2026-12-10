@@ -2,6 +2,7 @@
 title: "TLS Configuration Best Practice: Protocols, Ciphers and HSTS"
 slug: tls-configuration-best-practice
 excerpt: "Most servers need TLS 1.2 and 1.3 with forward-secret AEAD ciphers, HSTS and nothing older. Here's what Mozilla's modern, intermediate and old profiles mean, and how to test what you've deployed."
+inShort: "Use Mozilla’s intermediate profile, TLS 1.2 and 1.3, for most public services, and TLS 1.3 only where every client supports it. Disable TLS 1.0, 1.1 and all SSL versions, prefer ECDHE with AES-GCM or ChaCha20-Poly1305, and add HSTS once HTTPS works everywhere, testing after every change."
 category: security
 tags: [tls, web]
 seoTitle: "TLS Configuration Best Practice | Techies Help"

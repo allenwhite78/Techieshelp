@@ -2,6 +2,7 @@
 title: "How to Triage a Reported Phishing Email"
 slug: phishing-triage-process
 excerpt: "When a user reports a suspicious email, the service desk needs a fast, consistent answer: safe, spam or phishing, and what to do next. Here's a triage process that puts containment first when someone has clicked."
+inShort: "Start phishing triage by asking what the user did: clicked, entered a password, opened a file or replied, because that sets the urgency. If credentials were entered, reset the password, revoke sessions and check MFA methods and inbox rules at once, then purge other copies, block the sender and report it."
 category: security
 tags: [email, incident-response]
 seoTitle: "How to Triage a Reported Phishing Email | Techies Help"

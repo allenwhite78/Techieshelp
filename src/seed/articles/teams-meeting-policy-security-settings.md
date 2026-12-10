@@ -2,6 +2,7 @@
 title: "Teams Meeting Policies: The Settings That Matter for Security"
 slug: teams-meeting-policy-security-settings
 excerpt: "Teams has over 80 meeting policy settings, and a handful decide whether strangers can walk into your meetings, take control of a screen or keep recordings forever. Here's what to check and how to compare policies quickly."
+inShort: "The most important Teams meeting setting is who can bypass the lobby, because Everyone lets anyone with the link straight in. Stop external participants taking control of shared screens and anonymous users starting meetings, and set recording expiry to match your retention policy."
 category: microsoft-365
 tags: [microsoft-365, powershell]
 seoTitle: "Teams Meeting Policy Security | Techies Help"

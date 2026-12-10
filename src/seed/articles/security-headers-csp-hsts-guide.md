@@ -2,6 +2,7 @@
 title: "Security Headers Explained: CSP, HSTS and Permissions-Policy Without Breaking Your Site"
 slug: security-headers-csp-hsts-guide
 excerpt: "A handful of HTTP response headers block whole classes of attack, from clickjacking to cross-site scripting. Here's what each one does, which values to use, and how to roll out a Content-Security-Policy without breaking anything."
+inShort: "Six or seven HTTP security headers, including Content-Security-Policy, HSTS, Referrer-Policy and Permissions-Policy, give most sites a big improvement for an hour’s work. Start CSP in report-only mode because it’s the easiest to get wrong, and make sure every subdomain supports HTTPS before HSTS preload, which is hard to undo."
 category: security
 tags: [certificates]
 seoTitle: "Security Headers: CSP, HSTS & More Explained | Techies Help"

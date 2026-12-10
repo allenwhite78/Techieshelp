@@ -2,6 +2,7 @@
 title: "Using a Serial Console in the Browser with Web Serial"
 slug: web-serial-console-in-browser
 excerpt: "You no longer need PuTTY or a terminal app to talk to an ESP32, Arduino or switch console port. Chrome and Edge can open serial ports directly. Here's how it works, which settings to use and how to fix garbled output."
+inShort: "Chrome, Edge and Opera on desktop can open USB serial ports with the Web Serial API, so you can talk to an ESP32, Arduino or switch console without PuTTY; Firefox and Safari can’t. Garbled output almost always means the wrong baud rate, so try 115200 then 9600, and close other programs holding the port."
 category: iot
 tags: [troubleshooting]
 seoTitle: "Serial Console in the Browser with Web Serial | Techies Help"

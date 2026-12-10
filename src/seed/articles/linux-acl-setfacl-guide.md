@@ -2,6 +2,7 @@
 title: "Linux ACLs with setfacl and getfacl: A Practical Guide"
 slug: linux-acl-setfacl-guide
 excerpt: "When owner, group and other aren't enough, Linux ACLs let you give extra users and groups access to files and folders. Here's how setfacl, getfacl, the mask and default ACLs work."
+inShort: "Linux ACLs add named users and groups on top of the normal owner, group and other permissions, using setfacl and getfacl. The mask caps what named entries and the owning group can do, and default ACLs on a directory make new files and folders inherit the same access."
 category: sysadmin
 tags: [linux, security]
 seoTitle: "Linux ACLs: setfacl and getfacl Guide | Techies Help"

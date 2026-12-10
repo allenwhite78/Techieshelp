@@ -2,6 +2,7 @@
 title: "Microsoft Graph Permissions: Delegated vs Application, Least Privilege"
 slug: microsoft-graph-permissions-least-privilege
 excerpt: "Scripts and apps that call Microsoft Graph often ask for far more than they need: Directory.ReadWrite.All for a job that reads a calendar. Here's how delegated and application permissions work and how to scope them down."
+inShort: "Delegated Microsoft Graph permissions act as the signed-in user and can’t exceed their rights, while application permissions act across the whole tenant. Pick the narrowest permission for each call, such as User.Read.All rather than Directory.ReadWrite.All, and scope app access further with Sites.Selected and RBAC for Applications."
 category: microsoft-365
 tags: [identity, security, dev-utilities]
 seoTitle: "Microsoft Graph Permissions: Least Privilege | Techies Help"

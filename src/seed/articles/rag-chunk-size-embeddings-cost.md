@@ -2,6 +2,7 @@
 title: "Sizing a RAG System: Chunks, Embeddings, Storage and Cost"
 slug: rag-chunk-size-embeddings-cost
 excerpt: "Retrieval-augmented generation looks cheap until every question sends five pages of context to a large model. Here's how chunking, embeddings, vector storage and generation fit together, and where the cost really sits."
+inShort: "Chunks of 256 to 1,024 tokens with 10 to 20% overlap suit most RAG documents, and vector storage is dimensions times bytes per dimension per chunk: 6 KB for 1,536 float32 dimensions. Generation is usually most of the bill, so retrieve fewer, better chunks rather than buying a cheaper vector store."
 category: ai
 tags: [rag, llm]
 seoTitle: "Sizing a RAG System: Chunks, Storage & Cost | Techies Help"

@@ -2,10 +2,11 @@
 title: "How Much Backup Storage Do You Need? GFS Retention, Change Rates and the 3-2-1 Rule"
 slug: backup-storage-retention-gfs-3-2-1
 excerpt: "Backup storage estimates are usually guesses, and they're usually wrong. Here's how retention schemes, daily change rates, deduplication and off-site copies add up, and how to check your backups will finish in the window."
+inShort: "Backup storage depends on data size, daily change rate, retention scheme and data reduction such as dedupe or block cloning. GFS retention keeps daily, weekly, monthly and yearly restore points without storing every day for years, and the 3-2-1-1-0 rule adds an immutable or offline copy and tested restores."
 category: infrastructure
 tags: [backup, storage, cost]
 seoTitle: "Backup Storage: GFS Retention and 3-2-1 | Techies Help"
-metaDescription: "Estimate backup storage from data size, change rate, retention and dedupe, check backups fit the window, and apply the 3-2-1-1-0 rule."
+metaDescription: "Estimate backup storage from data size, change rate, GFS retention and dedupe, check your backups finish in the window, and apply the 3-2-1-1-0 rule."
 relatedApp: backup-retention-calculator
 keyTakeaways:
   - "Backup storage depends on four things: data size, daily change rate, retention scheme and data reduction."

@@ -2,6 +2,7 @@
 title: "What Changed? Comparing Config Files, Reading Diffs and Structural JSON/YAML Comparison"
 slug: compare-config-files-diff
 excerpt: "When something breaks after a change, the first question is \"what changed?\". Here's how to compare configs quickly, read a unified diff, filter out noise, and compare JSON and YAML by meaning rather than by line."
+inShort: "Most outages after a change come down to a small config difference, so comparing the old and new versions is the fastest diagnostic. Ignore whitespace, case and blank lines to cut noise from line diffs, and compare JSON and YAML structurally so key order and formatting changes disappear."
 category: dev-utilities
 tags: [troubleshooting, json-yaml]
 seoTitle: "Compare Config Files and Read a Diff | Techies Help"

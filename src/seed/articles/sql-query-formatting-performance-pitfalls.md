@@ -2,6 +2,7 @@
 title: "Reading SQL: Formatting Queries and Spotting Slow or Dangerous Patterns"
 slug: sql-query-formatting-performance-pitfalls
 excerpt: "Most SQL problems are visible on the page once the query is formatted: a missing WHERE, a function on an indexed column, a NOT IN that quietly returns nothing. Here's how to read a query and the patterns to look for."
+inShort: "Format SQL with one clause and one condition per line, and most mistakes become obvious. Watch for = NULL, NOT IN with subqueries, missing join conditions and UPDATE or DELETE without WHERE, and for functions on columns in WHERE, leading wildcards and large OFFSETs that stop indexes helping."
 category: dev-utilities
 tags: [databases]
 seoTitle: "SQL Formatting and Query Pitfalls | Techies Help"

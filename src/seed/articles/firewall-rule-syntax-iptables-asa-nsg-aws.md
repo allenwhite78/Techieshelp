@@ -2,6 +2,7 @@
 title: "One Firewall Rule, Eight Syntaxes: iptables, nftables, Windows, Cisco ASA, pfSense, Azure NSG and AWS"
 slug: firewall-rule-syntax-iptables-asa-nsg-aws
 excerpt: "Every firewall platform says \"allow TCP 443 from this subnet\" in a different way, with different rule-ordering logic. Here's how the main platforms compare, the quirks that cause mistakes, and how to translate a rule reliably."
+inShort: "Most firewalls use first-match-wins rule ordering, but in Windows Firewall block rules beat allow rules. AWS security groups can only allow, so denies need a network ACL or AWS Network Firewall, and on modern Linux nftables does the work even when you type iptables commands."
 category: networking
 tags: [firewall]
 seoTitle: "Firewall Rule Syntax: iptables, ASA, NSG, AWS | Techies Help"

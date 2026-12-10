@@ -2,9 +2,10 @@
 title: "Microsoft 365 Copilot Readiness: Fix Oversharing Before You Roll Out"
 slug: microsoft-365-copilot-readiness
 excerpt: "Copilot can only show people what they already have access to, which is exactly the problem: years of overshared sites and 'everyone' links become instantly searchable. Here's how to get ready."
+inShort: "Microsoft 365 Copilot only shows people what they can already access, so the risk is permissions that are too broad. Fix oversharing first, such as Everyone except external users access, organisation-wide links and public Teams with sensitive content, then pilot with a small group and expand once data governance basics are in place."
 category: microsoft-365
 tags: [copilot, ai, security]
-seoTitle: "Microsoft 365 Copilot Readiness Checklist | Techies Help"
+seoTitle: "Preparing for Microsoft 365 Copilot | Techies Help"
 metaDescription: "Get ready for Microsoft 365 Copilot: licensing prerequisites, finding and fixing oversharing, sensitivity labels and DLP, pilots, and adoption measures."
 relatedApp: copilot-readiness-checklist
 keyTakeaways:

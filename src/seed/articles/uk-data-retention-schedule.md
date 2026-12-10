@@ -2,6 +2,7 @@
 title: "UK Data Retention Schedules: Periods, Sources and Deletion"
 slug: uk-data-retention-schedule
 excerpt: "UK GDPR says keep personal data no longer than necessary, but other laws set minimums for payroll, tax, holiday and health and safety records. Here's how to build a retention schedule that satisfies both, and how to make deletion actually happen."
+inShort: "UK law sets some retention minimums, such as payroll records for 3 years after the tax year and, since 6 April 2026, holiday and holiday pay records for six years, but most periods are your own decision that you must justify. Automate deletion with scheduled jobs and storage lifecycle rules, because a schedule nobody enforces is worse than none."
 category: data
 tags: [compliance, governance]
 seoTitle: "UK Data Retention Schedule and Deletion | Techies Help"

@@ -2,6 +2,7 @@
 title: "IT Security Policies That Match Reality: Cyber Essentials and ISO 27001"
 slug: it-security-policies-cyber-essentials-iso-27001
 excerpt: "Most security policies are downloaded templates that describe an organisation that doesn't exist. Here's which policies you actually need, what Cyber Essentials and ISO 27001 expect from them, and how to keep them honest."
+inShort: "A security policy is only useful if it describes what you actually do and technical controls enforce it. Cyber Essentials most often fails on MFA for cloud services, 14-day patching, separate admin accounts and password rules, while ISO 27001 Annex A references help with the statement of applicability."
 category: security
 tags: [compliance]
 seoTitle: "IT Security Policies: Cyber Essentials & ISO | Techies Help"

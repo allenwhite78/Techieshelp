@@ -2,6 +2,7 @@
 title: "AI Supplier Due Diligence: The Questions That Matter"
 slug: ai-supplier-due-diligence
 excerpt: "Your usual supplier questionnaire doesn't ask whether your data trains someone else's model, what an AI agent can do in your systems, or how the product handles prompt injection. Here are the AI-specific questions to ask, what good answers look like, and the red flags."
+inShort: "Ask AI suppliers whether your prompts, files, outputs and logs train their models, and get “no training on our data” in the contract. For agents, find out what actions they can take, with what permissions, and whether a person approves them. Ask more when output reaches customers or affects decisions about people."
 category: ai
 tags: [ai-governance, compliance]
 seoTitle: "AI Supplier Due Diligence Questions | Techies Help"

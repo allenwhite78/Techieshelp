@@ -2,6 +2,7 @@
 title: "Writing an IT Business Case: Options, NPV and the Five-Case Model"
 slug: it-business-case-npv-payback-five-case-model
 excerpt: "A good business case compares real options, including doing nothing, and shows the numbers a finance team expects: NPV, payback and sensitivity. Here's how to structure one using the five-case model, and the mistakes that get cases sent back."
+inShort: "A good IT business case compares real options, always including do nothing, and measures each against that baseline with NPV and payback. Add optimism bias to costs and test whether the case still stands if costs rise or benefits fall by 20%, using the five-case model to structure it."
 category: leadership
 tags: [budgeting, documentation]
 seoTitle: "Writing an IT Business Case: NPV & Payback | Techies Help"

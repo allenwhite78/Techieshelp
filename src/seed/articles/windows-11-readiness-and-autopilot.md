@@ -2,6 +2,7 @@
 title: "Windows 11 Readiness and Autopilot: Checking a Fleet"
 slug: windows-11-readiness-and-autopilot
 excerpt: "Windows 10 support has ended, so every remaining PC needs a decision: upgrade, replace or pay for extended updates. Here's how to check Windows 11 requirements across a fleet and get Autopilot ready for replacements."
+inShort: "Windows 11 needs a supported 64-bit CPU, TPM 2.0, UEFI with Secure Boot capability, 4 GB RAM and 64 GB storage. TPM and Secure Boot are often just switched off in firmware while the CPU is the usual hard blocker, and since Windows 10 support ended in October 2025, unsupported PCs need replacing or Extended Security Updates."
 category: microsoft-365
 tags: [windows, intune]
 seoTitle: "Windows 11 Readiness and Autopilot Guide | Techies Help"

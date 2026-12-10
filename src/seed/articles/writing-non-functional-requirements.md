@@ -2,6 +2,7 @@
 title: "Writing Non-Functional Requirements You Can Test"
 slug: writing-non-functional-requirements
 excerpt: "\"The system must be fast and scalable\" can't be tested, so it can't be met. Here's how to write non-functional requirements with numbers, measurement methods and acceptance tests."
+inShort: "A testable non-functional requirement has a number, a condition, a measurement method and an acceptance test; words like fast, scalable and secure are wishes. Every target has a cost, because 99.99% availability or a 15-minute RPO changes the design and the bill."
 category: architecture
 tags: [documentation]
 seoTitle: "Writing Testable Non-Functional Requirements | Techies Help"

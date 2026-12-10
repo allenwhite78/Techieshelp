@@ -2,6 +2,7 @@
 title: "Microsoft 365 PowerShell in 2026: Graph, Exchange Online and the Modules That Replaced MSOnline"
 slug: microsoft-365-powershell-admin-guide
 excerpt: "MSOnline and AzureAD are retired, Graph permissions are confusing, and every admin task seems to need a different module. Here's how Microsoft 365 PowerShell works now, the modules you need, and safe habits for scripts that change things."
+inShort: "The MSOnline and AzureAD PowerShell modules are retired, so use Microsoft Graph PowerShell and ExchangeOnlineManagement instead. Connect to Graph with only the scopes a task needs rather than Directory.ReadWrite.All, use -WhatIf for a dry run, check the result and disconnect when you’re done."
 category: sysadmin
 tags: [powershell, exchange, microsoft-365, identity]
 seoTitle: "Microsoft 365 PowerShell After MSOnline | Techies Help"

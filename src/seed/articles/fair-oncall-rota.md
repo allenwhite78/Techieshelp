@@ -2,6 +2,7 @@
 title: "Building a Fair On-Call Rota"
 slug: fair-oncall-rota
 excerpt: "A rota that's unfair or too thin burns people out and drives them to leave. Here's how many people you need, how long rotations should be, how to share weekends and bank holidays, and what to pay."
+inShort: "Aim for each person to be on call no more than one week in four or five, because with fewer than five or six people burnout is likely. Share weekends and bank holidays deliberately, pay for availability, give time off after disturbed nights and hand over in writing."
 category: itsm
 tags: [incident-management]
 seoTitle: "Building a Fair On-Call Rota | Techies Help"

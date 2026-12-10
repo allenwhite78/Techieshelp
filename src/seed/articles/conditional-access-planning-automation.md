@@ -2,6 +2,7 @@
 title: "Conditional Access Without the Lockout: How to Plan, Automate and Roll Out Entra Policies Safely"
 slug: conditional-access-planning-automation
 excerpt: "Conditional Access is the heart of Microsoft Entra security, and one wrong click can lock you out. Here's what a good baseline looks like in 2026, why building it by hand doesn't scale, and how to plan, script and roll out policies safely."
+inShort: "Every Microsoft Entra ID P1 tenant needs a Conditional Access baseline: phishing-resistant MFA for admins, MFA for everyone, and legacy authentication and device code flow blocked. Define policies as Graph JSON in Git, exclude two break-glass accounts, and start each policy in report-only mode before switching it on."
 category: microsoft-365
 tags: []
 seoTitle: "Conditional Access: Plan & Automate Safely | Techies Help"

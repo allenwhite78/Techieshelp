@@ -2,6 +2,7 @@
 title: "KQL, SPL, LogQL, Logs Insights and ES|QL: One Query, Five Languages"
 slug: log-query-languages-kql-spl-logql
 excerpt: "Most teams use more than one log platform. The query languages look different, but they share the same building blocks: a source, filters, aggregation and sorting. Here's how the common operations map between them."
+inShort: "KQL, Splunk SPL, LogQL, CloudWatch Logs Insights and ES|QL share the same building blocks: a source and time range, filters, aggregation and sorting. Most use pipes like SPL, while LogQL wraps metric queries in functions like PromQL, and timestamp and field names differ, so map your schema carefully."
 category: sre
 tags: [observability, troubleshooting]
 seoTitle: "KQL vs SPL vs LogQL vs ES|QL: Log Queries | Techies Help"

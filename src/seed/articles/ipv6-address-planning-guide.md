@@ -2,6 +2,7 @@
 title: "IPv6 Address Planning for IPv4 People: /48s, /64s and Nibble Boundaries"
 slug: ipv6-address-planning-guide
 excerpt: "IPv6 planning feels strange because the habits of IPv4, saving every address, are exactly wrong. Here's how to carve up a /48 or /56 sensibly, why every LAN should be a /64, and how nibble-aligned plans make addresses readable."
+inShort: "Make every IPv6 LAN or VLAN a /64, because smaller subnets break SLAAC and other features. A /48 holds 65,536 /64 networks, so plan for structure and readability rather than saving addresses, with boundaries on 4-bit nibbles so site and VLAN numbers are whole hex digits."
 category: networking
 tags: [subnetting, networking]
 seoTitle: "IPv6 Address Planning: /48s, /64s, Nibbles | Techies Help"

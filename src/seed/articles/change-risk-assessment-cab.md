@@ -2,6 +2,7 @@
 title: "Assessing Change Risk Without Slowing Everything Down"
 slug: change-risk-assessment-cab
 excerpt: "Change management should stop the risky changes, not every change. Here's how to score risk on impact and likelihood, when a change is standard, normal or emergency, and what a CAB actually needs to see."
+inShort: "Change risk is impact, meaning what breaks if it goes wrong, times the likelihood that it will. Make low-risk, repeatable changes standard so they skip CAB, and reduce risk before asking for approval with smaller changes and a tested backout plan."
 category: itsm
 tags: [itsm]
 seoTitle: "Change Risk Assessment Without Bureaucracy | Techies Help"

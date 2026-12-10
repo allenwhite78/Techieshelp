@@ -2,6 +2,7 @@
 title: "Observability Costs: What Drives the Bill and How to Cut It"
 slug: observability-costs-compared
 excerpt: "Observability bills grow faster than the systems they watch. Here's how Datadog, New Relic, Grafana Cloud, CloudWatch and Azure Monitor charge, what really drives the cost, and the changes that save the most."
+inShort: "Logs are usually the biggest observability cost, especially what you index for search, and high-cardinality labels can turn a few metrics into hundreds of thousands of billable series. Sample traces, archive cold logs to object storage and keep hot retention short to save the most."
 category: sre
 tags: [observability, cost]
 seoTitle: "Observability Costs: Drivers and Savings | Techies Help"

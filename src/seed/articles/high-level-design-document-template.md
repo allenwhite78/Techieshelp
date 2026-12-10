@@ -2,6 +2,7 @@
 title: "What Goes in a High-Level Design (HLD) Document"
 slug: high-level-design-document-template
 excerpt: "A high-level design explains a solution well enough for a design authority to approve it and an operations team to run it. Here are the sections reviewers expect and how to keep the document short."
+inShort: "A high-level design explains what is being built and why, while the low-level design says exactly how it’s configured. Reviewers expect scope, requirements, integrations, data, security, operations, costs, decisions and risks, ideally in diagrams and tables someone can review in under an hour."
 category: architecture
 tags: [documentation]
 seoTitle: "High-Level Design (HLD) Document Template | Techies Help"

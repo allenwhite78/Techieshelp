@@ -2,6 +2,7 @@
 title: "Alerting That Doesn't Wake You for Nothing: Symptoms, Thresholds and Runbooks"
 slug: alerting-best-practices-symptoms-not-causes
 excerpt: "Most on-call pain comes from alerts that fire for blips, describe causes nobody needs to act on, or arrive with no idea what to do next. Here's how to design alerts that page only when users are affected, and help whoever is paged."
+inShort: "Page people only for symptoms users feel, such as errors, latency or unavailability, and send cause-based alerts as tickets. Require a condition to last 5 to 15 minutes before it pages, and give every alert an owner, a severity and a runbook link."
 category: sre
 tags: [observability, slo]
 seoTitle: "Alerting Best Practice: Symptoms Not Causes | Techies Help"

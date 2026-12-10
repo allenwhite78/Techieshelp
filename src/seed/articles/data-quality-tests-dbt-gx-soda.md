@@ -2,6 +2,7 @@
 title: "Data Quality Tests: What to Check and How"
 slug: data-quality-tests-dbt-gx-soda
 excerpt: "A handful of well-chosen checks catches most data problems before anyone sees a wrong number. Here's which tests matter, how dbt, Great Expectations, Soda and plain SQL express them, and how to avoid rules that cry wolf."
+inShort: "Start with four checks per table: a unique, not-null key, a minimum row count, freshness, and accepted values or ranges on important columns. Unique tests ignore nulls, so always pair them with not_null, and test new rules against real data before switching them on."
 category: data
 tags: [data-engineering, sql]
 seoTitle: "Data Quality Tests in dbt, GX, Soda and SQL | Techies Help"

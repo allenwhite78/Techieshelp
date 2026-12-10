@@ -2,6 +2,7 @@
 title: "Decoding Windows Error Codes: HRESULTs, 0x8007xxxx, NTSTATUS and Blue Screen Stop Codes"
 slug: windows-error-codes-hresult-bsod
 excerpt: "0x80070005, -2147024891 and \"Access is denied\" are the same error. Here's how Windows error codes are built, how to decode any HRESULT or NTSTATUS, and how to find the driver behind a blue screen."
+inShort: "Windows error codes starting 0x8007 are Win32 errors wrapped in an HRESULT, and the last four hex digits are the Win32 code. Negative decimals in logs are HRESULTs printed as signed integers, so -2147024891 is 0x80070005, and certutil -error prints Windows’ own message for almost any code."
 category: microsoft-365
 tags: [windows, troubleshooting]
 seoTitle: "Windows Error Codes: HRESULT, 0x8007, BSOD | Techies Help"

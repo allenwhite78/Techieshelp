@@ -2,6 +2,7 @@
 title: "LLM Tokens and Context Windows, Explained"
 slug: llm-tokens-context-window-explained
 excerpt: "Every AI model limit and price is in tokens, not words. Here's what a token is, why the same text counts differently on different models, how to tell whether your documents will fit, and why filling the whole window is rarely the best idea."
+inShort: "A token is roughly three quarters of an English word, and code, numbers and other languages use more. Your prompt, documents, chat history, tool definitions and the answer all share one context window, and long prompts cost more and make details easier to miss, so send only what matters."
 category: ai
 tags: [llm, prompts]
 seoTitle: "LLM Tokens and Context Windows Explained | Techies Help"

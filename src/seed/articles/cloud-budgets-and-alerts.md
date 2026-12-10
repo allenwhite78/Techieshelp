@@ -2,6 +2,7 @@
 title: "Cloud Budgets and Cost Alerts: Catch Overspend Before the Invoice"
 slug: cloud-budgets-and-alerts
 excerpt: "A forgotten GPU VM or a runaway log ingest can cost thousands before anyone notices. Budgets with actual and forecast alerts catch it in days, not at month end. Here's how to set them up in Azure, AWS and Google Cloud."
+inShort: "Set cloud budgets at the level someone owns, such as a subscription, account or project per team, with actual-spend alerts at 50%, 80% and 100% and a forecast alert at 100%. Budgets only alert, they don’t stop spending, so add anomaly detection and, where safe, automated actions."
 category: cloud-finops
 tags: [finops, azure, aws]
 seoTitle: "Cloud Budgets and Cost Alerts Guide | Techies Help"

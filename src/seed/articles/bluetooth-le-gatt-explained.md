@@ -2,6 +2,7 @@
 title: "Bluetooth LE GATT Explained: Services, Characteristics and Notifications"
 slug: bluetooth-le-gatt-explained
 excerpt: "Every Bluetooth LE sensor, tracker and wearable exposes its data the same way: services containing characteristics you can read, write or subscribe to. Here's how GATT works and how to explore a device from your browser."
+inShort: "A Bluetooth LE device exposes services, and each service contains characteristics with a UUID, properties and a value you can read, write or subscribe to. Standard services use 16-bit assigned numbers such as 0x180F for Battery, and notifications push new values so sensors can stream data without being polled."
 category: iot
 tags: [troubleshooting]
 seoTitle: "Bluetooth LE GATT Explained | Techies Help"

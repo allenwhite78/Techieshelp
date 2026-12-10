@@ -52,8 +52,11 @@ describe('every article', () => {
       for (const k of ['title', 'slug', 'excerpt', 'relatedApp', 'seoTitle', 'metaDescription']) expect(fm[k], k).toBeTruthy()
       expect(String(fm.seoTitle).length).toBeLessThanOrEqual(60)
       expect(String(fm.seoTitle)).toMatch(/ \| Techies Help$/)
-      expect(String(fm.metaDescription).length).toBeGreaterThanOrEqual(120)
-      expect(String(fm.metaDescription).length).toBeLessThanOrEqual(155)
+      expect(String(fm.metaDescription).length).toBeGreaterThanOrEqual(140)
+      expect(String(fm.metaDescription).length).toBeLessThanOrEqual(160)
+      // "In short": answer-first, 2–3 sentences (the SEO audit flags under 120 or over 400 characters)
+      expect(String(fm.inShort ?? '').length, 'inShort').toBeGreaterThanOrEqual(120)
+      expect(String(fm.inShort ?? '').length, 'inShort').toBeLessThanOrEqual(400)
       expect(TOOLS.some((t) => t.slug === fm.relatedApp)).toBe(true)
 
       const doc = markdownToLexical(body, apps, { adBreakBeforeH2: 3 })

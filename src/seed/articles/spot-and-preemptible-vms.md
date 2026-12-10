@@ -2,6 +2,7 @@
 title: "Spot and Preemptible VMs: Big Discounts for the Right Workloads"
 slug: spot-and-preemptible-vms
 excerpt: "Spot VMs can be dramatically cheaper than on-demand, but the cloud can take them back at short notice. Here's which workloads suit spot, how to account for interruptions, and how to set it up in Azure, AWS and Google Cloud."
+inShort: "Spot VMs are spare capacity sold at a large discount that the cloud can reclaim with little warning. They suit batch jobs, CI runners, rendering and stateless scaled-out services but not single-instance databases, and the real saving must allow for rework after interruptions, so design jobs to checkpoint and retry."
 category: cloud-finops
 tags: [finops, azure, aws, kubernetes]
 seoTitle: "Spot and Preemptible VMs: When to Use Them | Techies Help"

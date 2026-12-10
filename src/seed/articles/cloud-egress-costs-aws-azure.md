@@ -2,6 +2,7 @@
 title: "Cloud Egress Costs Explained: Why Data Transfer Charges Surprise Everyone, and How to Cut Them"
 slug: cloud-egress-costs-aws-azure
 excerpt: "Getting data into the cloud is free. Getting it out, across regions or between availability zones isn't, and those charges hide in the bill until they're large. Here's how AWS and Azure charge for data transfer, and the design changes that reduce it."
+inShort: "Data coming into the cloud is free, but you pay when it leaves, crosses regions or, on AWS, crosses availability zones. NAT gateway processing and cross-zone traffic are the most common surprises, and CDNs, private endpoints, keeping chatty services together and compression cut the bill most."
 category: cloud-finops
 tags: [cost, azure, aws, networking]
 seoTitle: "Cloud Egress Costs: AWS and Azure Explained | Techies Help"

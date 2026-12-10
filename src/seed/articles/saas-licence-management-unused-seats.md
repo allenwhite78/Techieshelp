@@ -2,6 +2,7 @@
 title: "SaaS Licence Management: Unused Seats, Overlapping Tools and Renewal Deadlines"
 slug: saas-licence-management-unused-seats
 excerpt: "SaaS spend grows one credit card at a time. Here's how to build a simple inventory, find the seats nobody uses, spot tools that do the same job, and stop contracts auto-renewing before you've decided."
+inShort: "Start SaaS licence management with an inventory of every tool, its owner, seats paid for and used, price and renewal date. Reclaiming unused seats is the quickest saving and consolidating overlapping tools the biggest, and track notice deadlines, because many contracts renew automatically 30 to 90 days early."
 category: cloud-finops
 tags: [cost, microsoft-365]
 seoTitle: "SaaS Licence Management and Unused Seats | Techies Help"

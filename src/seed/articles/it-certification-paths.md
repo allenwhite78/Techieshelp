@@ -2,10 +2,11 @@
 title: "IT Certification Paths in 2026: What to Take and in What Order"
 slug: it-certification-paths
 excerpt: "Microsoft and AWS reshaped their certifications in 2026, with new AI-focused exams and several retirements. Here's how to plan a certification path for your role, how long it takes, and how renewals work."
+inShort: "Microsoft replaced several exams in 2026, including AZ-500 with SC-500, AI-102 with AI-103 and AZ-800/801 with AZ-802, and AWS renamed SysOps to CloudOps Engineer (SOA-C03). Renewal rules differ: Microsoft role-based certifications renew yearly for free, AWS and CompTIA every three years and Kubernetes every two."
 category: leadership
 tags: [career, training]
 seoTitle: "IT Certification Paths for 2026 by Role | Techies Help"
-metaDescription: "Plan an IT certification path by role in 2026: Microsoft, AWS and CompTIA changes, study time, costs and how each certification renews."
+metaDescription: "Plan an IT certification path by role in 2026: the Microsoft, AWS and CompTIA exam changes, study time, costs and how each certification is renewed."
 relatedApp: cert-path-planner
 keyTakeaways:
   - "Microsoft replaced several exams in 2026, including AZ-500 with SC-500, AI-102 with AI-103 and AZ-800/801 with AZ-802."

@@ -2,6 +2,7 @@
 title: "VMs, Containers, Kubernetes or Serverless? Choosing the Right Compute on AWS, Azure and Google Cloud"
 slug: choosing-cloud-compute-aws-azure-gcp
 excerpt: "Every cloud offers a dozen ways to run your code, and the names don't match between providers. Here's how to pick the right compute model for a workload, and the matching service on AWS, Azure and Google Cloud."
+inShort: "Choose the compute model first (VMs, PaaS, serverless containers, functions or Kubernetes) and then the matching AWS, Azure or Google Cloud service. Serverless containers such as Cloud Run, Azure Container Apps and App Runner suit most new web workloads, while Kubernetes pays off with many services and a team to run it."
 category: architecture
 tags: [aws, azure, gcp]
 seoTitle: "VMs, Containers or Serverless? Cloud Compute | Techies Help"

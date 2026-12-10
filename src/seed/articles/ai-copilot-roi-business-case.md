@@ -2,6 +2,7 @@
 title: "Will AI Licences Pay for Themselves? Building an Honest ROI Case"
 slug: ai-copilot-roi-business-case
 excerpt: "Microsoft 365 Copilot, ChatGPT Business and GitHub Copilot are sold on hours saved. Here's how to turn that into a business case finance will accept: the inputs that matter, the ones that are usually inflated, and how a pilot settles the argument."
+inShort: "AI licences usually break even if each active user saves only a few minutes a day, so the real questions are how many people use the tool and whether saved time becomes useful work. Measure adoption, hours saved and the share turned into value in a pilot, and don’t license people who rarely use it."
 category: ai
 tags: [ai, cost, budgeting]
 seoTitle: "AI Licence ROI: An Honest Business Case | Techies Help"

@@ -2,6 +2,7 @@
 title: "SLOs, Error Budgets and Burn-Rate Alerts in Practice"
 slug: slo-error-budget-burn-rate-alerts
 excerpt: "An SLO says how reliable a service should be; the error budget says how much unreliability you can afford; burn-rate alerts tell you when you're spending it too fast. Here's how the three fit together, with the numbers."
+inShort: "A 99.9% SLO over 30 days gives an error budget of 0.1% failures, about 43 minutes of full downtime. Burn rate compares how fast you’re spending it with spending it evenly, and alerts should fire on burn rate over two windows, such as 1 hour and 5 minutes, rather than on raw error rates."
 category: sre
 tags: [slo, observability]
 seoTitle: "SLOs, Error Budgets & Burn-Rate Alerts | Techies Help"

@@ -2,6 +2,7 @@
 title: "Writing Safe sudoers Rules: Least Privilege Without Root Shells"
 slug: sudoers-least-privilege-guide
 excerpt: "A sudoers rule that lets someone run vim or less as root has given them a root shell. Here's sudoers syntax, the commands that escalate, and how to install rules safely with visudo."
+inShort: "Grant sudo for specific commands with full paths, never ALL, and never for editors, pagers, interpreters or shells, which give away a root shell. Avoid wildcards and scripts in writable locations, and put rules in /etc/sudoers.d/ with mode 0440, checked with visudo -c before you log out."
 category: sysadmin
 tags: [linux, security]
 seoTitle: "Safe sudoers Rules: Least Privilege Guide | Techies Help"

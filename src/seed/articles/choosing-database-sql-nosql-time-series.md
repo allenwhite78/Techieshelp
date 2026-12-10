@@ -2,6 +2,7 @@
 title: "SQL, NoSQL, Time-Series or Object Storage? How to Choose the Right Database"
 slug: choosing-database-sql-nosql-time-series
 excerpt: "There are more database types than ever, and most applications still only need one. Here's a practical way to choose between relational, document, key-value, time-series, search, graph, warehouse and object storage."
+inShort: "Start with a relational database such as PostgreSQL unless you have a clear reason not to. Choose NoSQL for very high scale with known access patterns, flexible documents or multi-region writes, and copy data to a warehouse or lakehouse for analytics instead of querying the application database."
 category: architecture
 tags: [databases, storage]
 seoTitle: "SQL, NoSQL or Time-Series? Pick a Database | Techies Help"

@@ -2,6 +2,7 @@
 title: "Terraform vs Bicep, and the Secure Defaults Every Template Needs"
 slug: terraform-vs-bicep-secure-defaults
 excerpt: "Terraform and Bicep both turn infrastructure into code, but they suit different teams. Here's how they compare, and the secure defaults for storage, key vaults, networks and VMs that belong in every template."
+inShort: "Bicep is Azure-only with no state file to manage, while Terraform covers many providers but needs secure remote state. Either way, every template should default to no public storage access, TLS 1.2 or above, soft delete, RBAC key vaults with purge protection and no public IPs on VMs, with consistent names and tags."
 category: infrastructure
 tags: [iac, azure, aws]
 seoTitle: "Terraform vs Bicep and Secure IaC Defaults | Techies Help"

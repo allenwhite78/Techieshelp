@@ -2,6 +2,7 @@
 title: "Cloud vs On-Premises: How to Build an Honest TCO Comparison"
 slug: cloud-vs-on-premises-tco-comparison
 excerpt: "Cloud versus on-premises comparisons are usually rigged, in one direction or the other, by what they leave out. Here's how to build an honest total cost of ownership, the costs both sides forget, and why the crossover year matters more than the total."
+inShort: "An honest cloud versus on-premises comparison covers the hardware’s full life, usually five years including a refresh, and counts staff time on both sides. Look for the crossover year when one option overtakes the other, which is often more useful than the total."
 category: cloud-finops
 tags: [cost, azure, aws]
 seoTitle: "Cloud vs On-Premises: An Honest TCO | Techies Help"

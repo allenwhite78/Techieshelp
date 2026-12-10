@@ -2,6 +2,7 @@
 title: "Before You Send That Log to Vendor Support: How to Sanitise Logs and Configs Safely"
 slug: sanitise-logs-before-sharing
 excerpt: "Logs and configs are full of internal IPs, hostnames, usernames and sometimes secrets. Here's what to remove before sharing them with vendor support, an AI assistant or a forum, and how to do it without making the log useless."
+inShort: "Before sharing logs with vendor support, an AI assistant or a forum, replace internal IPs, hostnames, usernames and secrets with consistent tokens such as [HOST-1], so the log still makes sense. Pattern matching can’t know every internal name, so add your own terms and always review the output."
 category: security
 tags: [troubleshooting, compliance]
 seoTitle: "How to Sanitise Logs Before Sharing Them | Techies Help"

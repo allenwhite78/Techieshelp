@@ -2,6 +2,7 @@
 title: "Architecture Decision Records: The Cheapest Way to Stop Re-arguing Old Decisions"
 slug: architecture-decision-records-guide
 excerpt: "\"Why did we build it like this?\" is one of the most expensive questions in IT. Architecture Decision Records answer it in a page. Here's how to write good ADRs, MADR or Nygard style, and make them stick."
+inShort: "An architecture decision record captures one significant decision in a page: the context, the options, what was chosen and why, and the consequences. Keep ADRs short and numbered, store them with the code so they’re reviewed in pull requests, and supersede an accepted ADR with a new one rather than editing it."
 category: architecture
 tags: [documentation]
 seoTitle: "Architecture Decision Records: A Guide | Techies Help"

@@ -2,6 +2,7 @@
 title: "Planning Sensitivity and Retention Labels in Microsoft Purview"
 slug: sensitivity-and-retention-labels-plan
 excerpt: "Labels only work if people understand them. Here's how to design a short sensitivity label taxonomy, decide where encryption helps, and plan retention labels for your record types."
+inShort: "Keep Microsoft Purview sensitivity labels to four or five top-level choices with clear tooltips, and encrypt only where needed, knowing who can open encrypted content. Use retention labels for record types such as contracts and HR files, and retention policies for whole locations."
 category: microsoft-365
 tags: [purview, compliance, security]
 seoTitle: "Planning Sensitivity and Retention Labels | Techies Help"

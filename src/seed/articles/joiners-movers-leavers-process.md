@@ -2,6 +2,7 @@
 title: "Joiners, Movers and Leavers: An IT Access Checklist That Works"
 slug: joiners-movers-leavers-process
 excerpt: "Most access problems come from the JML process: new starters waiting for accounts, movers keeping old permissions, leavers whose access lives on. Here's a checklist for each stage, including Microsoft 365."
+inShort: "Base access on roles and groups so joiners get the right access on day one and movers lose what they no longer need. For leavers, disable the account and revoke sessions at the agreed moment, then deal with the mailbox, OneDrive, licences and devices, and review movers so access doesn’t build up."
 category: security
 tags: [identity, microsoft-365]
 seoTitle: "Joiners, Movers and Leavers IT Checklist | Techies Help"

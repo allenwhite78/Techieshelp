@@ -2,6 +2,7 @@
 title: "UUID v4 vs v7 vs ULID: Choosing IDs for Databases, APIs and Distributed Systems"
 slug: uuid-v4-vs-v7-vs-ulid
 excerpt: "Random UUIDs make database indexes slow and bloated at scale. UUID v7 and ULIDs fix that by putting a timestamp first. Here's how the common identifier formats compare, and which one to choose."
+inShort: "UUID v4 is fully random, which makes database indexes slow and bloated at scale, while UUID v7 starts with a timestamp so new IDs sort in creation order. ULIDs are time-ordered like v7 but shorter at 26 characters and URL-safe, and a GUID is simply Microsoft’s name for a UUID."
 category: dev-utilities
 tags: [encoding]
 seoTitle: "UUID v4 vs v7 vs ULID: Choosing IDs | Techies Help"

@@ -2,6 +2,7 @@
 title: "Writing CLAUDE.md and AGENTS.md: Instructions AI Coding Agents Follow"
 slug: claude-md-agents-md-ai-coding-instructions
 excerpt: "AI coding agents read an instructions file at the start of every session. A good one turns a capable stranger into someone who knows your build, your conventions and the mistakes to avoid. Here's what to put in it, and what to leave out."
+inShort: "A good CLAUDE.md or AGENTS.md starts with the exact commands to install, build, test and lint, then adds specific rules about the mistakes agents actually make in your codebase. Keep it short and link to longer docs, because the file is loaded into every session."
 category: ai
 tags: [prompts, llm, documentation]
 seoTitle: "Writing CLAUDE.md and AGENTS.md Files | Techies Help"

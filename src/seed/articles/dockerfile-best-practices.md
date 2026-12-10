@@ -2,6 +2,7 @@
 title: "Dockerfile Best Practices: Small, Secure, Fast-Building Images"
 slug: dockerfile-best-practices
 excerpt: "Most Dockerfiles run as root, ship build tools to production and rebuild everything on every change. Here's how multi-stage builds, layer ordering, non-root users and pinned bases fix that."
+inShort: "Use multi-stage builds to keep compilers and dev dependencies out of the final image, and copy dependency manifests and install them before copying source so code changes rebuild quickly. Run as a non-root user, pin base image versions, and never put secrets in ENV or ARG."
 category: dev-utilities
 tags: [docker, devops, security]
 seoTitle: "Dockerfile Best Practices | Techies Help"

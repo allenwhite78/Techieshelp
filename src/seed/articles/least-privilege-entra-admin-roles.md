@@ -2,6 +2,7 @@
 title: "Least-Privilege Entra Admin Roles: Stop Using Global Administrator"
 slug: least-privilege-entra-admin-roles
 excerpt: "Most admin tasks in Microsoft 365 don't need Global Administrator. Here's how to match common tasks to narrower Entra roles, use workload RBAC, and make privileged roles eligible with PIM rather than permanent."
+inShort: "Keep Global Administrator to a handful of accounts, which Microsoft suggests means fewer than five, plus break-glass accounts. Most admin tasks have a narrower Entra role or workload RBAC, and Privileged Identity Management lets admins activate roles when needed instead of holding them permanently."
 category: microsoft-365
 tags: [identity, security]
 seoTitle: "Least-Privilege Entra Admin Roles | Techies Help"

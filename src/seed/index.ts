@@ -8,6 +8,7 @@ import config from '@payload-config'
 import { block, doc, h, p, ul } from './lexical'
 import { CATEGORIES, TAGS, TOOLS } from './roadmap'
 import { TOOL_CONTENT } from './tool-content'
+import { SEED_ARTICLE_COPY } from './seed-article-copy'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[seed] ${m}`)
@@ -77,6 +78,8 @@ await upsert('articles', 'slug', 'techies-help-is-back', {
   title: 'Techies Help is back — as tools, not just tutorials',
   slug: 'techies-help-is-back',
   excerpt: 'After years of silence, Techies Help is being rebuilt around free practical tools and honest insight. Here is what is changing and why.',
+  inShort: SEED_ARTICLE_COPY['techies-help-is-back'].inShort,
+  meta: SEED_ARTICLE_COPY['techies-help-is-back'].meta,
   author: author.id,
   categories: [cats.architecture.id],
   tags: [tags.documentation.id],
@@ -107,6 +110,7 @@ await upsert('articles', 'slug', 'techies-help-is-back', {
   faqs: [
     { question: 'Is Techies Help free?', answer: 'Yes. The core tools and articles are free to use. The site is funded by clearly-labelled sponsorship and advertising.' },
     { question: 'Will the old articles come back?', answer: 'Not as they were, because most were about software versions that are long out of support. Links to old pages are redirected to the most relevant new content.' },
+    ...(SEED_ARTICLE_COPY['techies-help-is-back'].extraFaqs ?? []),
   ],
   _status: 'published',
 })
@@ -115,6 +119,8 @@ await upsert('articles', 'slug', 'azure-aws-subnet-planning-reserved-ips', {
   title: 'Subnet planning in Azure and AWS: the five reserved IPs nobody budgets for',
   slug: 'azure-aws-subnet-planning-reserved-ips',
   excerpt: 'Both Azure and AWS keep five addresses in every subnet. On small subnets that is a big share of your space. Here is how to size subnets so you don’t have to rebuild them later.',
+  inShort: SEED_ARTICLE_COPY['azure-aws-subnet-planning-reserved-ips'].inShort,
+  meta: SEED_ARTICLE_COPY['azure-aws-subnet-planning-reserved-ips'].meta,
   author: author.id,
   categories: [cats.networking.id, cats['cloud-finops'].id],
   tags: [tags.azure.id, tags.aws.id, tags.subnetting.id, tags.networking.id],

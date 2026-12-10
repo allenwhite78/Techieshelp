@@ -2,6 +2,7 @@
 title: "Intune Compliance Policies: A Baseline for Windows, Mac, iOS and Android"
 slug: intune-compliance-policies-guide
 excerpt: "Compliance policies decide which devices Conditional Access trusts. Here's what to require on each platform, how strict to be for corporate and personal devices, and how to roll them out without locking people out."
+inShort: "Intune compliance policies report whether a device meets your rules, and Conditional Access uses that to allow or block access. Start with encryption, a screen lock and a minimum OS version, add Secure Boot, antivirus and Defender risk scores for corporate devices, and roll out gradually before treating devices with no policy as not compliant."
 category: microsoft-365
 tags: [intune, security]
 seoTitle: "Intune Compliance Policy Baseline Guide | Techies Help"

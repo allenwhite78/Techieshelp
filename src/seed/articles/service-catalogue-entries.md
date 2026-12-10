@@ -2,6 +2,7 @@
 title: "Writing Service Catalogue Entries and Request Forms"
 slug: service-catalogue-entries
 excerpt: "A service catalogue is only useful if people can find what they need and request it without a phone call. Here's how to name, describe and price services, and design request forms people finish."
+inShort: "Name catalogue services by what people want to do, starting with a verb, such as Request a new laptop. Say who can ask, what’s included and excluded, how long it takes and what it costs, and ask only what the fulfilling team needs, pulling name, email and department from the requester’s profile."
 category: itsm
 tags: [itsm, documentation]
 seoTitle: "Service Catalogue Entries and Request Forms | Techies Help"

@@ -2,10 +2,11 @@
 title: "Toil and Automation: Working Out What's Worth Automating"
 slug: toil-automation-roi
 excerpt: "Not every manual task is worth automating. Here's how to measure toil honestly, including mistakes and interruptions, work out payback, and pick the automation that frees the most time first."
+inShort: "Count the full cost of a manual task, including the time, the mistakes and the interruption to other work. Rank automation by time saved per hour of effort, starting with work that pays back within months, and keep toil under half the team’s time, because above that improvement stops."
 category: sre
 tags: [automation, cost]
 seoTitle: "Toil and Automation ROI: What to Automate | Techies Help"
-metaDescription: "How to measure toil and decide what to automate: time per task, errors and interruptions, build effort, payback and the 50% toil ceiling."
+metaDescription: "How to measure toil and decide what to automate: time per task, errors and interruptions, build effort, payback, and the SRE book’s 50% toil ceiling."
 relatedApp: toil-roi-calculator
 keyTakeaways:
   - "Count the full cost of a manual task: the time, the mistakes, and the interruption to other work."

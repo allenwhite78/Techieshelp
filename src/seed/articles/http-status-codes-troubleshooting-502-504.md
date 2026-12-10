@@ -2,6 +2,7 @@
 title: "HTTP Status Codes for Troubleshooters: 401 vs 403, 502 vs 504, and Where to Look"
 slug: http-status-codes-troubleshooting-502-504
 excerpt: "A status code tells you more than \"it's broken\". It tells you which side failed and which component to look at. Here's a troubleshooter's guide to the HTTP codes that matter, the headers behind them, and the proxy codes that confuse everyone."
+inShort: "A 4xx code means the request was the problem and a 5xx means the server or something in front of it failed. A 401 means not authenticated and a 403 means authenticated but not allowed, while 502 and 504 come from a proxy or load balancer: a bad response and a timeout respectively."
 category: dev-utilities
 tags: [http, troubleshooting, api]
 seoTitle: "HTTP Status Codes: 401 vs 403, 502 vs 504 | Techies Help"

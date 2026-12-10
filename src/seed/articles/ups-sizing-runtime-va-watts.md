@@ -2,10 +2,11 @@
 title: "UPS Sizing Made Simple: VA vs Watts, Real Runtime and Time to Shut Down Safely"
 slug: ups-sizing-runtime-va-watts
 excerpt: "A UPS that's the wrong size either trips on overload or gives you two minutes instead of twenty. Here's how to add up your load, choose between VA and watts, estimate realistic runtime and plan a clean shutdown."
+inShort: "Size a UPS on watts as well as VA and stay below 80% of either rating for headroom. Halving the load usually more than doubles the runtime, and runtime should be planned around a clean shutdown rather than riding out the whole outage."
 category: infrastructure
 tags: [high-availability]
 seoTitle: "UPS Sizing: VA vs Watts and Real Runtime | Techies Help"
-metaDescription: "Size a UPS properly: add up the real load, VA vs watts, headroom, realistic runtime with aged batteries, and planning for a clean shutdown."
+metaDescription: "Size a UPS properly: add up the real load, VA vs watts, headroom, realistic runtime with aged batteries, and planning for a clean, safe shutdown in time."
 relatedApp: ups-runtime-estimator
 keyTakeaways:
   - "Size on watts as well as VA, and stay below 80% of either rating for headroom."

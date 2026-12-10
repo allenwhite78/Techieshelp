@@ -2,6 +2,7 @@
 title: "TLS Certificates in the 200-Day Era: SANs, CSRs and Avoiding the Expiry Outage"
 slug: tls-certificates-200-day-validity-san-csr
 excerpt: "Public TLS certificates now last a maximum of 200 days, dropping to 100 in 2027 and 47 in 2029. Here's what that means for you, why SANs matter more than the Common Name, and how to build a CSR that's right first time."
+inShort: "Since 15 March 2026, publicly trusted TLS certificates can be valid for at most 200 days, falling to 100 days in March 2027 and 47 days in March 2029, so automate renewal now. Put every hostname in the Subject Alternative Name list, because browsers ignore the Common Name, and generate the private key on your own server."
 category: security
 tags: [certificates, exchange]
 seoTitle: "TLS Certificates: 200-Day Limit, SANs, CSRs | Techies Help"

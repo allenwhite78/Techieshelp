@@ -2,6 +2,7 @@
 title: "Provisioning IoT Devices: Certificates, Keys and Policies"
 slug: iot-device-provisioning-certificates
 excerpt: "Every connected device needs an identity the cloud can trust and permissions limited to what it does. Here's how X.509 certificates and symmetric keys work for Azure IoT Hub and AWS IoT Core, how to scale beyond a handful of devices, and the mistakes that let one compromised device affect the rest."
+inShort: "Give every IoT device its own identity and never share one key or certificate across a fleet. X.509 certificates with keys in a secure element are the strongest option for production, and each device’s permissions should be scoped to its own topics and state."
 category: iot
 tags: [certificates, azure, aws]
 seoTitle: "IoT Device Provisioning: Certificates & Keys | Techies Help"

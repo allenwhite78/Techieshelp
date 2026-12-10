@@ -2,6 +2,7 @@
 title: "Linux File Permissions: chmod 755, 644, umask and the Special Bits Explained"
 slug: linux-file-permissions-chmod-umask
 excerpt: "chmod 777 fixes everything and breaks security. Here's how Linux permissions really work, what 755 and 644 mean, how umask sets defaults, and when setuid, setgid and the sticky bit are useful or dangerous."
+inShort: "Each chmod digit covers owner, group and others and is a sum of read (4), write (2) and execute (1). Use 755 for directories and scripts, 644 for ordinary files and 600 for private keys, and fix ownership or group membership instead of reaching for 777."
 category: sysadmin
 tags: [linux]
 seoTitle: "Linux Permissions: chmod 755, 644 and umask | Techies Help"

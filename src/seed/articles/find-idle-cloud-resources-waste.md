@@ -2,6 +2,7 @@
 title: "Finding Idle Cloud Resources: Unattached Disks, Unused IPs and Forgotten Snapshots"
 slug: find-idle-cloud-resources-waste
 excerpt: "Every cloud bill carries resources nobody uses: disks left behind by deleted VMs, IP addresses holding nothing, snapshots from a change two years ago. Here's where waste hides in Azure, AWS and Google Cloud, and how to find it safely."
+inShort: "Unattached disks, unused public IPs and old snapshots are billed whether or not anything uses them, and a stopped VM still pays for its disks. In Azure, a VM that isn’t deallocated still bills for compute. Find waste with read-only scripts, then check with the owner before deleting anything."
 category: cloud-finops
 tags: [cost, azure, aws, gcp]
 seoTitle: "Find Idle Cloud Resources in Azure, AWS, GCP | Techies Help"

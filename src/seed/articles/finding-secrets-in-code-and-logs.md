@@ -2,6 +2,7 @@
 title: "Leaked Secrets: Finding Keys and Passwords in Code, Config and Logs"
 slug: finding-secrets-in-code-and-logs
 excerpt: "API keys and passwords end up in Git repos, tickets and pasted logs every day. Here's where they hide, how scanners recognise them, and what to do the moment you find one: rotate first."
+inShort: "Secrets leak through Git history, config files, CI logs, screenshots and pasted tickets. If one is exposed, rotate it first, because deleting the file doesn’t un-leak it, then prevent repeats with a secrets manager, pre-commit and push-protection scanning, and short-lived credentials."
 category: security
 tags: [devops, secrets]
 seoTitle: "Finding Leaked Secrets in Code and Logs | Techies Help"

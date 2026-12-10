@@ -2,6 +2,7 @@
 title: "The First Hour: Incident Response for Compromised M365 Accounts, Phishing and Ransomware"
 slug: incident-response-first-hour-m365-phishing-ransomware
 excerpt: "What you do in the first hour of an incident decides how bad the next month is. Here are the triage steps for the three incidents IT teams face most, a compromised Microsoft 365 account, a phishing email and ransomware, and why the timeline matters as much as the fix."
+inShort: "In the first hour, contain before investigating: for a compromised Microsoft 365 account, revoking sessions and resetting MFA matters more than the password. In a ransomware incident, isolate machines without powering them off and protect your backups first, and keep a timestamped timeline throughout."
 category: security
 tags: [incident-response, microsoft-365]
 seoTitle: "Incident Response: The First Hour Checklist | Techies Help"

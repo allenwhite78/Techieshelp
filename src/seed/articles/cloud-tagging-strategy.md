@@ -2,6 +2,7 @@
 title: "Cloud Tagging Strategy: Tags That Make Costs and Ownership Clear"
 slug: cloud-tagging-strategy
 excerpt: "Without consistent tags, nobody can say who owns a resource or which team caused the bill to jump. Here's a minimal tag set, naming rules that work across Azure, AWS and Google Cloud, and how to enforce them."
+inShort: "Start with five or six required tags: owner, cost centre, environment, application and data classification. Use one key convention that works in every cloud (Google Cloud labels must be lowercase), and enforce tags with policy that requires, inherits and restricts values, or they drift within weeks."
 category: cloud-finops
 tags: [finops, governance, azure, aws]
 seoTitle: "Cloud Tagging Strategy for Cost and Ownership | Techies Help"

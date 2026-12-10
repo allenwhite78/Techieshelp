@@ -2,6 +2,7 @@
 title: "Data Integration Patterns: Batch, CDC, Streaming or API?"
 slug: data-integration-patterns
 excerpt: "There's no single best way to move data. Batch, change data capture, streaming, APIs, files, federation and sharing each fit different sources, freshness needs and teams. Here's how to choose."
+inShort: "Choose a data integration pattern per source: change data capture for core databases, managed connectors or APIs for SaaS, files for partners and streaming for events. Freshness and whether you need deletes narrow the choice fastest, and the simplest pattern that meets the need usually wins."
 category: data
 tags: [data-engineering, api]
 seoTitle: "Data Integration Patterns: Batch to CDC | Techies Help"

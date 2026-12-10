@@ -2,6 +2,7 @@
 title: "Testing Your AI Feature for Prompt Injection"
 slug: testing-llm-apps-prompt-injection
 excerpt: "If your application lets a language model read documents, emails or web pages, or call tools, someone can try to hijack it with hidden instructions. Here's how to test your own AI feature safely, what the main attack types look like, and the design fixes that limit the damage."
+inShort: "Indirect prompt injection, hidden in documents, emails or web pages the AI reads, is more dangerous than users typing tricks. Test your own feature with a canary word and a reserved domain, so a test fails if either appears, and assume the model will sometimes be fooled, limiting what it can do when it is."
 category: ai
 tags: [llm, ai-governance]
 seoTitle: "Testing LLM Apps for Prompt Injection | Techies Help"

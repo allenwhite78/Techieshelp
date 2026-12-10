@@ -2,6 +2,7 @@
 title: "Root Cause Analysis with 5 Whys and Fishbone Diagrams"
 slug: root-cause-analysis-5-whys-fishbone
 excerpt: "Incidents get fixed; problems get solved. Here's how to run a blameless root cause analysis with 5 Whys and an IT fishbone diagram, and how to write actions that stop it happening again."
+inShort: "Start a root cause analysis with a factual problem statement, then keep asking why until you reach a cause in a system or process; human error is a starting point, not an answer. Use a fishbone diagram to cover every category, and give each problem at least one preventive and one detective action with an owner and a date."
 category: itsm
 tags: [itsm, incident-management]
 seoTitle: "Root Cause Analysis: 5 Whys and Fishbone | Techies Help"

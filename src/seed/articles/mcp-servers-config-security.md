@@ -2,6 +2,7 @@
 title: "Setting Up MCP Servers Safely in Claude, VS Code and Cursor"
 slug: mcp-servers-config-security
 excerpt: "The Model Context Protocol lets AI assistants use tools: your files, GitHub, databases, the web. That's powerful and risky in equal measure. Here's how MCP configuration works in each client, and how to limit what each server can reach."
+inShort: "MCP servers act with your permissions or credentials, so give each one the least access it needs. Keep tokens in environment variables or client inputs rather than a committed config file, and be careful combining servers that read untrusted content with servers that can change things."
 category: ai
 tags: [llm, json-yaml]
 seoTitle: "Setting Up MCP Servers Safely | Techies Help"

@@ -2,6 +2,7 @@
 title: "Reverse Proxy Configuration: The Settings People Forget"
 slug: reverse-proxy-configuration-guide
 excerpt: "Putting an app behind Nginx, Apache, Caddy or Traefik takes five lines, until uploads fail, WebSockets drop and the app logs the proxy's IP for every user. Here are the settings that fix those."
+inShort: "Behind a reverse proxy, pass X-Forwarded-For, X-Forwarded-Proto and Host so the app sees the real client and scheme. WebSockets need the Upgrade and Connection headers passed through with longer timeouts, and upload limits should match the app, because Nginx’s default body limit is just 1 MB."
 category: sysadmin
 tags: [web, security]
 seoTitle: "Reverse Proxy Configuration Guide | Techies Help"

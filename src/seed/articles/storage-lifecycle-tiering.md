@@ -2,6 +2,7 @@
 title: "Storage Lifecycle Tiering: Hot, Cool, Cold and Archive Without Surprises"
 slug: storage-lifecycle-tiering
 excerpt: "Moving old data to cheaper storage tiers can cut blob and S3 bills sharply, but retrieval fees and minimum storage periods can wipe out the saving. Here's how tiers work and how to write a lifecycle policy that pays off."
+inShort: "Colder storage tiers cost less to store but more to read, and have minimum storage durations, so tier by age and access pattern: data rarely read after 30 to 90 days is the best candidate. Archive tiers take hours to retrieve, so they suit compliance copies rather than data people might need quickly."
 category: cloud-finops
 tags: [storage, finops, azure, aws]
 seoTitle: "Storage Lifecycle Tiering in Azure and S3 | Techies Help"

@@ -2,6 +2,7 @@
 title: "OT Network Segmentation with Purdue and IEC 62443"
 slug: ot-network-segmentation-purdue-iec62443
 excerpt: "Industrial control systems were designed for isolated networks, and many of their protocols have no authentication at all. Segmentation keeps IT threats away from the controllers that run physical processes. Here's how the Purdue model and IEC 62443 zones and conduits fit together, and the rules that matter most."
+inShort: "Nothing in IT should talk directly to anything in OT: route data through an industrial DMZ using the Purdue model’s levels and IEC 62443 zones and conduits. Keep unauthenticated industrial protocols such as Modbus and S7 inside control zones, define and log every conduit, and deny everything else."
 category: iot
 tags: [ot, firewall, networking]
 seoTitle: "OT Segmentation: Purdue Model and IEC 62443 | Techies Help"

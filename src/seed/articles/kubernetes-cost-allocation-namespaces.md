@@ -2,6 +2,7 @@
 title: "Kubernetes Cost Allocation: Splitting the Cluster Bill by Namespace"
 slug: kubernetes-cost-allocation-namespaces
 excerpt: "A shared Kubernetes cluster arrives as one line on the cloud bill. Here's how to split it fairly between teams: requests versus usage, CPU versus memory, and what to do with shared services and idle capacity."
+inShort: "Split a shared Kubernetes cluster’s bill by each namespace’s resource requests, because that’s what the scheduler reserves on each node. Turn node prices into a per-core and per-GiB rate, and decide openly how to share the cost of shared services and idle capacity, which are often a third of the bill."
 category: cloud-finops
 tags: [kubernetes, cost]
 seoTitle: "Kubernetes Cost Allocation by Namespace | Techies Help"
