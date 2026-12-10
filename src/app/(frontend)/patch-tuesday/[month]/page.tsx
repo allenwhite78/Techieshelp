@@ -25,13 +25,18 @@ import { monthLabel, type Cve, type PatchRelease } from '@/patch-tuesday/types'
 import { FILTER_DEFAULTS, cveTier, filterOptions, updatesByFamily, verifySnippet } from '@/patch-tuesday/view'
 import { BarList, SevChip, StatTiles, StatusChip } from '@/patch-tuesday/parts'
 import { cabSummary } from '@/patch-tuesday/cab'
+import AnnualReview, { reviewMetadata } from '@/patch-tuesday/AnnualReview'
+import { REVIEW_RE } from '@/patch-tuesday/trends'
 
 type P = { params: Promise<{ month: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 const filtered = (q: Record<string, unknown>) => Object.keys(FILTER_DEFAULTS).some((k) => k !== 'sort' && q[k])
 
 export async function generateMetadata({ params, searchParams }: P): Promise<Metadata> {
-  const doc = await getPatchRelease((await params).month)
+  const { month } = await params
+  const review = month.match(REVIEW_RE)
+  if (review) return reviewMetadata(Number(review[1]))
+  const doc = await getPatchRelease(month)
   if (!doc) return {}
   const r = doc.data
   const modified = doc.contentUpdatedAt ?? doc.updatedAt
@@ -61,6 +66,9 @@ function CveLink({ c }: { c: Cve }) {
 
 export default async function PatchMonthPage({ params, searchParams }: P) {
   const { month } = await params
+  // /patch-tuesday/<year>-review shares this route segment with the month pages.
+  const review = month.match(REVIEW_RE)
+  if (review) return <AnnualReview year={Number(review[1])} />
   const doc = await getPatchRelease(month)
   if (!doc) notFound()
   const r: PatchRelease = doc.data

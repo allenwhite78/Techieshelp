@@ -252,6 +252,21 @@ export const getPatchRelease = unstable_cache(
   { tags: [PATCH_TAG], revalidate: 3600 },
 )
 
+/** Full data for every published release in a year, oldest first (at most 12 reads, each cached). */
+export async function getPatchReleasesForYear(year: number): Promise<PatchReleaseDoc[]> {
+  const list = (await getPatchReleaseList()).filter((x) => x.slug.startsWith(`${year}-`))
+  const docs = await Promise.all(list.map((x) => getPatchRelease(x.slug)))
+  return docs.filter((d): d is PatchReleaseDoc => Boolean(d)).sort((a, b) => a.releaseDate.localeCompare(b.releaseDate))
+}
+
+/** Hand-written "Lessons for next year" for an annual review, or null. */
+export const getPatchReviewLessons = cachedQuery('patch-review-lessons', async (year: number): Promise<string | null> => {
+  const p = await getClient()
+  const g = await p.findGlobal({ slug: 'patch-tuesday-reviews', depth: 0 })
+  const text = g.years?.find((y) => y.year === year)?.lessons?.trim()
+  return text || null
+})
+
 /* ---------------------------------------------------------------- Cheat sheets */
 
 export async function getCheatSheets(opts: { includePlanned?: boolean } = {}): Promise<CheatSheet[]> {

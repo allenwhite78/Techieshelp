@@ -30,6 +30,7 @@ import { Users } from './collections/Users'
 import { Integrations } from './globals/Integrations'
 import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
+import { PatchTuesdayReviews } from './globals/PatchTuesdayReviews'
 import { richEditor } from './lib/editor'
 import { siteUrl } from './lib/site'
 import { migrations } from './migrations'
@@ -49,7 +50,7 @@ export default buildConfig({
     components: { beforeDashboard: ['/guides/admin/NeedsAttention#NeedsAttention'], afterDashboard: ['/components/admin/ReaderFeedback'], beforeNavLinks: ['/guides/admin/NeedsAttention#TasksNavBadge'] },
   },
   collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, Guides, Vendors, LegalPages, PatchReleases, Authors, Media, Categories, Tags, Sponsors, Ads, LegacyHits, ImprovementTasks, ItemStats, Users],
-  globals: [SiteSettings, Navigation, Integrations],
+  globals: [SiteSettings, Navigation, Integrations, PatchTuesdayReviews],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

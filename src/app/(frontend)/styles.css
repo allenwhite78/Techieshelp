@@ -1895,3 +1895,30 @@ button.uv-chip { font-family: var(--mono); }
 @media print { .ad, .ad-place-end, .ad-place-side, [aria-label='Advertisement'] { display: none !important; } }
 /* No ads on the 404 page (§1.3): the banner lives in the layout, so hide it when the 404 body is present. */
 body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
+
+/* ---------- Patch Tuesday trends (competitive §8) ---------- */
+.pt-trend-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; align-items: start; }
+@media (max-width: 760px) { .pt-trend-grid { grid-template-columns: minmax(0, 1fr); } }
+.pt-trend { margin: 0; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 8px; background: rgb(var(--tint) / 0.02); }
+.pt-trend figcaption { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px; }
+.pt-trend svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pt-trend-base { stroke: var(--line-2); stroke-width: 1; }
+.pt-trend-bar { fill: var(--cyan); opacity: 0.75; }
+.pt-trend-col.last .pt-trend-bar, .pt-trend-col:hover .pt-trend-bar { opacity: 1; }
+.pt-trend-hit { fill: transparent; }
+.pt-trend-col:hover .pt-trend-hit { fill: rgb(var(--tint) / 0.04); }
+.pt-trend-val { fill: var(--text); font: 600 15px var(--mono); }
+.pt-trend-x { fill: var(--muted); font: 13px var(--mono); }
+.pt-trend-details { margin-top: 16px; }
+.pt-trend-details summary { cursor: pointer; color: var(--text-2); }
+.pt-trend-table td { font-variant-numeric: tabular-nums; }
+.pt-review-months { list-style: none; padding: 0; display: grid; gap: 14px; }
+.pt-review-months h3 { margin: 0 0 4px; font-size: 16px; }
+.pt-review-months ul { margin: 0; padding-left: 18px; }
+@media print { .pt-trend-hit { display: none; } }
+/* The chart scales down with its viewBox on phones: enlarge its text and label every other month. */
+@media (max-width: 640px) {
+  .pt-trend-x { font-size: 24px; }
+  .pt-trend-val { font-size: 26px; }
+  .pt-trend-col.alt .pt-trend-x { display: none; }
+}

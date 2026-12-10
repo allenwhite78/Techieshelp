@@ -127,11 +127,13 @@ export interface Config {
     'site-settings': SiteSetting;
     navigation: Navigation;
     integrations: Integration;
+    'patch-tuesday-reviews': PatchTuesdayReview;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
+    'patch-tuesday-reviews': PatchTuesdayReviewsSelect<false> | PatchTuesdayReviewsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -3433,6 +3435,30 @@ export interface Integration {
   createdAt?: string | null;
 }
 /**
+ * Your "Lessons for next year" for each annual review page. The numbers on those pages come from the monthly data; only this text is written by hand.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patch-tuesday-reviews".
+ */
+export interface PatchTuesdayReview {
+  id: number;
+  years?:
+    | {
+        /**
+         * e.g. 2026 for /patch-tuesday/2026-review
+         */
+        year: number;
+        /**
+         * Lessons for next year, in Markdown (paragraphs, **bold**, lists, links). Leave empty to hide the section. British English, house voice; no claims you can’t source.
+         */
+        lessons?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
@@ -3569,6 +3595,22 @@ export interface IntegrationsSelect<T extends boolean = true> {
   otherVerificationTags?: T;
   allowAiCrawlers?: T;
   llmsIntro?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "patch-tuesday-reviews_select".
+ */
+export interface PatchTuesdayReviewsSelect<T extends boolean = true> {
+  years?:
+    | T
+    | {
+        year?: T;
+        lessons?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

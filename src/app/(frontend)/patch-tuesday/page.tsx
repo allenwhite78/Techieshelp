@@ -7,7 +7,9 @@ import { getPatchRelease, getPatchReleaseList } from '@/lib/data'
 import { collectionLd, pageMeta } from '@/lib/seo'
 import { formatDate } from '@/lib/site'
 import { TIER_LABELS } from '@/patch-tuesday/guidance'
-import { SevChip, StatTiles, StatusChip } from '@/patch-tuesday/parts'
+import { BarList, SevChip, StatTiles, StatusChip } from '@/patch-tuesday/parts'
+import TrendChart, { TrendTable } from '@/patch-tuesday/TrendChart'
+import { familyTotals, monthlyTrend, monthsInYear, reviewSlug, reviewYears, totals } from '@/patch-tuesday/trends'
 import { DISCLAIMER, SOURCE_LINE } from '@/patch-tuesday/text'
 import { monthLabel } from '@/patch-tuesday/types'
 
@@ -40,6 +42,11 @@ export default async function PatchTuesdayHub() {
   const week = r?.priorities.filter((p) => p.tier === 2) ?? []
   const open = r?.knownIssues.filter((k) => !/^resolved/i.test(k.status)) ?? []
   const years = [...new Set(list.map((x) => x.slug.slice(0, 4)))]
+  const trend = monthlyTrend(list, 12)
+  const thisYear = list[0] ? Number(list[0].slug.slice(0, 4)) : now.getUTCFullYear()
+  const ytd = totals(monthsInYear(list, thisYear))
+  const families = familyTotals(list.filter((x) => trend.some((t) => t.slug === x.slug)))
+  const reviews = reviewYears(list, now)
 
   return (
     <div className="wrap pt">
@@ -103,6 +110,31 @@ export default async function PatchTuesdayHub() {
         </section>
       ) : (
         <p>The first months are being loaded. Check back shortly.</p>
+      )}
+
+      {trend.length > 1 && (
+        <section aria-labelledby="trends" className="pt-trends">
+          <h2 className="sub" id="trends">Trends</h2>
+          <p className="muted">
+            The last {trend.length} months from Microsoft&rsquo;s own data. {thisYear} so far: <b>{ytd.total.toLocaleString('en-GB')}</b> fixes, <b>{ytd.critical}</b> critical and <b>{ytd.exploited}</b> exploited in the wild, across {ytd.months} release{ytd.months === 1 ? '' : 's'}.
+            {reviews.length > 0 && (
+              <>
+                {' '}
+                <Link className="accent" href={`/patch-tuesday/${reviewSlug(reviews[0]!)}`}>{reviews[0]} in review →</Link>
+              </>
+            )}
+          </p>
+          <div className="pt-trend-grid">
+            <TrendChart rows={trend} k="total" title="Fixes per month" unit="fixes" />
+            <TrendChart rows={trend} k="exploited" title="Exploited in the wild (zero-days) per month" unit="exploited" />
+            <TrendChart rows={trend} k="critical" title="Critical per month" unit="critical" />
+            {families.length > 0 && <BarList title={`Most-fixed products, last ${trend.length} months`} items={families.map((f) => ({ label: f.label, count: f.count }))} />}
+          </div>
+          <details className="pt-trend-details">
+            <summary>Show the numbers as a table</summary>
+            <TrendTable rows={[...trend].reverse()} caption={`Patch Tuesday numbers, last ${trend.length} months`} />
+          </details>
+        </section>
       )}
 
       {list.length > 0 && (
