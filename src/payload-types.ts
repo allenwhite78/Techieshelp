@@ -74,6 +74,7 @@ export interface Config {
     templates: Template;
     guides: Guide;
     vendors: Vendor;
+    'legal-pages': LegalPage;
     'patch-releases': PatchRelease;
     authors: Author;
     media: Media;
@@ -100,6 +101,7 @@ export interface Config {
     templates: TemplatesSelect<false> | TemplatesSelect<true>;
     guides: GuidesSelect<false> | GuidesSelect<true>;
     vendors: VendorsSelect<false> | VendorsSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     'patch-releases': PatchReleasesSelect<false> | PatchReleasesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -1599,6 +1601,94 @@ export interface Vendor {
   createdAt: string;
 }
 /**
+ * Terms, privacy, accessibility, security and licences. Plain-English starting points, not legal advice: have them professionally reviewed, especially before the paid tier or personalised AdSense ads.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  title: string;
+  page: 'terms' | 'privacy' | 'accessibility' | 'security' | 'licences';
+  /**
+   * Published needs the Legal & operator details in Site settings.
+   */
+  status: 'draft' | 'published';
+  /**
+   * Shown at the top. Change it whenever the meaning changes, and add a change log line.
+   */
+  lastUpdated?: string | null;
+  /**
+   * One or two sentences under the title.
+   */
+  intro?: string | null;
+  /**
+   * Short bullets shown in a box at the top (the privacy page uses five).
+   */
+  summary?:
+    | {
+        point: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Each section gets its own anchor link, from its heading.
+   */
+  sections: {
+    heading: string;
+    body?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    /**
+     * Shown after the text. Built from the code and Site settings, so it stays accurate.
+     */
+    insert?:
+      | (
+          | 'operator'
+          | 'contact'
+          | 'serverLogs'
+          | 'analytics'
+          | 'advertising'
+          | 'storageTable'
+          | 'consentButton'
+          | 'thirdPartySoftware'
+          | 'dataSources'
+          | 'securityTxt'
+        )
+      | null;
+    id?: string | null;
+  }[];
+  /**
+   * Newest first, e.g. “10 Dec 2026: added Diagram Studio and network lookups”.
+   */
+  changeLog?:
+    | {
+        date: string;
+        note: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Never shown on the site.
+   */
+  reviewNote?: string | null;
+  seedHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Written automatically by the Patch Tuesday bot in GitHub Actions. Drafts are releases that failed validation; the bot opens a GitHub issue for each.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1998,6 +2088,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'vendors';
         value: number | Vendor;
+      } | null)
+    | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
       } | null)
     | ({
         relationTo: 'patch-releases';
@@ -2551,6 +2645,42 @@ export interface VendorsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  title?: T;
+  page?: T;
+  status?: T;
+  lastUpdated?: T;
+  intro?: T;
+  summary?:
+    | T
+    | {
+        point?: T;
+        id?: T;
+      };
+  sections?:
+    | T
+    | {
+        heading?: T;
+        body?: T;
+        insert?: T;
+        id?: T;
+      };
+  changeLog?:
+    | T
+    | {
+        date?: T;
+        note?: T;
+        id?: T;
+      };
+  reviewNote?: T;
+  seedHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "patch-releases_select".
  */
 export interface PatchReleasesSelect<T extends boolean = true> {
@@ -2916,6 +3046,30 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Your name or trading name, e.g. “Techies Help (run by …)”.
+   */
+  operatorName?: string | null;
+  /**
+   * A geographic address: a business, virtual or registered-office address, not necessarily your home.
+   */
+  operatorAddress?: string | null;
+  /**
+   * Only if there is a company.
+   */
+  companyNumber?: string | null;
+  /**
+   * Only if VAT-registered.
+   */
+  vatNumber?: string | null;
+  /**
+   * What the web server and app keep about requests, and for how long, e.g. “Access logs are kept for 14 days”. Check the live Caddy and Docker settings first.
+   */
+  serverLogRetention?: string | null;
+  /**
+   * As set in Google Analytics → Admin → Data collection and modification → Data retention.
+   */
+  analyticsRetention?: ('2 months' | '14 months') | null;
   heroEyebrow?: string | null;
   heroTitle?: string | null;
   heroSubtitle?: string | null;
@@ -2972,6 +3126,10 @@ export interface Navigation {
               | 'templatesPowerpoint'
               | 'patchTuesday'
               | 'toolkit'
+              | 'legalTerms'
+              | 'legalAccessibility'
+              | 'legalSecurity'
+              | 'legalLicences'
             )
           | null;
         /**
@@ -3016,6 +3174,10 @@ export interface Navigation {
               | 'templatesPowerpoint'
               | 'patchTuesday'
               | 'toolkit'
+              | 'legalTerms'
+              | 'legalAccessibility'
+              | 'legalSecurity'
+              | 'legalLicences'
             )
           | null;
         /**
@@ -3060,6 +3222,10 @@ export interface Navigation {
               | 'templatesPowerpoint'
               | 'patchTuesday'
               | 'toolkit'
+              | 'legalTerms'
+              | 'legalAccessibility'
+              | 'legalSecurity'
+              | 'legalLicences'
             )
           | null;
         /**
@@ -3104,6 +3270,10 @@ export interface Navigation {
               | 'templatesPowerpoint'
               | 'patchTuesday'
               | 'toolkit'
+              | 'legalTerms'
+              | 'legalAccessibility'
+              | 'legalSecurity'
+              | 'legalLicences'
             )
           | null;
         /**
@@ -3151,6 +3321,10 @@ export interface Navigation {
                     | 'templatesPowerpoint'
                     | 'patchTuesday'
                     | 'toolkit'
+                    | 'legalTerms'
+                    | 'legalAccessibility'
+                    | 'legalSecurity'
+                    | 'legalLicences'
                   )
                 | null;
               /**
@@ -3256,6 +3430,12 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  operatorName?: T;
+  operatorAddress?: T;
+  companyNumber?: T;
+  vatNumber?: T;
+  serverLogRetention?: T;
+  analyticsRetention?: T;
   heroEyebrow?: T;
   heroTitle?: T;
   heroSubtitle?: T;

@@ -71,6 +71,23 @@ export const SiteSettings: GlobalConfig = {
           ],
         },
         {
+          label: 'Legal & operator',
+          description: 'Shown on /terms, /privacy and in the footer. UK law expects a commercially run site (one with ads) to say who runs it, with a geographic address and an email. A virtual or registered-office address is fine. The legal pages can’t be published until these are filled in.',
+          fields: [
+            { name: 'operatorName', label: 'Operator name', type: 'text', admin: { description: 'Your name or trading name, e.g. “Techies Help (run by …)”.' } },
+            { name: 'operatorAddress', label: 'Operator address', type: 'textarea', admin: { description: 'A geographic address: a business, virtual or registered-office address, not necessarily your home.' } },
+            {
+              type: 'row',
+              fields: [
+                { name: 'companyNumber', label: 'Company number', type: 'text', admin: { description: 'Only if there is a company.' } },
+                { name: 'vatNumber', label: 'VAT number', type: 'text', admin: { description: 'Only if VAT-registered.' } },
+              ],
+            },
+            { name: 'serverLogRetention', label: 'Server log retention', type: 'text', admin: { description: 'What the web server and app keep about requests, and for how long, e.g. “Access logs are kept for 14 days”. Check the live Caddy and Docker settings first.' } },
+            { name: 'analyticsRetention', label: 'Analytics data retention', type: 'select', options: [{ label: '2 months', value: '2 months' }, { label: '14 months', value: '14 months' }], admin: { description: 'As set in Google Analytics → Admin → Data collection and modification → Data retention.' } },
+          ],
+        },
+        {
           label: 'Homepage',
           fields: [
             { name: 'heroEyebrow', type: 'text', defaultValue: 'Free tools · honest insight · no sign-up' },

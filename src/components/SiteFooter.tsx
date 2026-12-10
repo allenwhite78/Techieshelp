@@ -39,7 +39,7 @@ export default async function SiteFooter({ settings, showCookieButton }: Props) 
           ))}
         </div>
         <div className="small">
-          <span>© {year} {settings.siteName}. Independent and not affiliated with any vendor mentioned. Sponsored content is always labelled.</span>
+          <span>© {year} {settings.operatorName || settings.siteName}. Techies Help is independent and not affiliated with any vendor. Sponsored content is always labelled.</span>
           {showCookieButton && <CookieSettingsButton />}
         </div>
       </div>

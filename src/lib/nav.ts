@@ -8,6 +8,7 @@
 export const NAV_SOURCES = [
   'apps', 'walkthroughs', 'reference', 'cheatSheets', 'articles', 'topics', 'guides',
   'templates', 'templatesWord', 'templatesPowerpoint', 'patchTuesday', 'toolkit',
+  'legalTerms', 'legalAccessibility', 'legalSecurity', 'legalLicences',
 ] as const
 export type NavSource = (typeof NAV_SOURCES)[number]
 export const NAV_SOURCE_LABELS: Record<NavSource, string> = {
@@ -22,6 +23,10 @@ export const NAV_SOURCE_LABELS: Record<NavSource, string> = {
   templatesWord: 'Word templates',
   templatesPowerpoint: 'PowerPoint templates',
   patchTuesday: 'Patch Tuesday',
+  legalTerms: 'Terms of use (once published)',
+  legalAccessibility: 'Accessibility statement (once published)',
+  legalSecurity: 'Security page (once published)',
+  legalLicences: 'Licences page (once published)',
   toolkit: 'My toolkit',
 }
 
@@ -131,7 +136,11 @@ export const DEFAULT_NAV: NavConfig = {
         { label: 'Vision', href: '/vision' },
         { label: 'About', href: '/about' },
         { label: 'Advertise', href: '/advertise' },
+        { label: 'Terms', href: '/terms', source: 'legalTerms' },
         { label: 'Privacy & cookies', href: '/privacy' },
+        { label: 'Accessibility', href: '/accessibility', source: 'legalAccessibility' },
+        { label: 'Security', href: '/security', source: 'legalSecurity' },
+        { label: 'Licences', href: '/licences', source: 'legalLicences' },
       ],
     },
     {

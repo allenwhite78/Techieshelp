@@ -1,0 +1,18 @@
+/* Legal and trust pages (src/legal). */
+.legal-page .legal-updated { font-size: 14px; margin-top: 6px; }
+.legal-page .callout { margin: 0 0 28px; }
+.legal-body h2 { scroll-margin-top: 96px; }
+.legal-anchor { font-size: 0.6em; vertical-align: middle; color: var(--muted); text-decoration: none; opacity: 0; transition: opacity 0.15s; margin-left: 4px; }
+.legal-body h2:hover .legal-anchor, .legal-anchor:focus-visible { opacity: 1; }
+@media (hover: none) { .legal-anchor { opacity: 0.6; } }
+.legal-summary ul { margin: 6px 0 0; padding-left: 1.2em; }
+.legal-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 18px; margin: 14px 0; }
+.legal-facts dt { color: var(--muted); }
+.legal-facts dd { margin: 0; overflow-wrap: anywhere; }
+.prose.legal-body table { font-size: 14px; }
+.prose.legal-body table th, .legal-body table td { overflow-wrap: normal; word-break: normal; hyphens: manual; vertical-align: top; }
+.prose.legal-body table td:first-child code { white-space: nowrap; }
+.prose.legal-body table th:nth-child(2), .legal-body table td:nth-child(2),
+.prose.legal-body table th:nth-child(3), .legal-body table td:nth-child(3) { white-space: nowrap; }
+.prose.legal-body table td:nth-child(4) { min-width: 22ch; }
+.legal-changelog ul { padding-left: 1.2em; }

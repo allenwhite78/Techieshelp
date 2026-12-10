@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { announcementActive, announcementId, DEFAULT_NAV, isVisible, mergeNav, patchAnnouncement, visibleLinks, type NavData } from './nav'
 
-const empty = (): NavData['counts'] => ({ apps: 0, walkthroughs: 0, reference: 0, cheatSheets: 0, articles: 0, topics: 0, guides: 0, templates: 0, templatesWord: 0, templatesPowerpoint: 0, patchTuesday: 0, toolkit: 0 })
+const empty = (): NavData['counts'] => ({ apps: 0, walkthroughs: 0, reference: 0, cheatSheets: 0, articles: 0, topics: 0, guides: 0, templates: 0, templatesWord: 0, templatesPowerpoint: 0, patchTuesday: 0, toolkit: 0, legalTerms: 0, legalAccessibility: 0, legalSecurity: 0, legalLicences: 0 })
 
 describe('auto-hide', () => {
   it('hides a link until its section has a published item', () => {
@@ -112,3 +112,12 @@ describe('Read menu', () => {
   })
 })
 
+
+describe('legal page footer links', () => {
+  it('show Terms, Accessibility, Security and Licences only once each page is published; Privacy always', () => {
+    const col = DEFAULT_NAV.footer.find((c) => c.heading === 'Techies Help')!
+    const labels = (counts: Partial<NavData['counts']>) => visibleLinks(col.links, { counts: { ...empty(), ...counts }, liveTools: [] }).map((l) => l.label)
+    expect(labels({})).toEqual(['Roadmap', 'Vision', 'About', 'Advertise', 'Privacy & cookies'])
+    expect(labels({ legalTerms: 1, legalSecurity: 1 })).toEqual(['Roadmap', 'Vision', 'About', 'Advertise', 'Terms', 'Privacy & cookies', 'Security'])
+  })
+})
