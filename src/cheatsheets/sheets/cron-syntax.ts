@@ -1,0 +1,106 @@
+import type { Sheet } from '../types'
+
+export const sheet: Sheet = {
+  slug: 'cron-syntax',
+  title: 'Cron syntax cheat sheet',
+  area: 'linux-devops',
+  summary: 'The five cron fields, special characters and strings, examples for common schedules, crontab commands, and the traps that make jobs run at the wrong time or not at all.',
+  description: 'Cron on one page: the five fields and their ranges, *, commas, ranges and steps, @daily and friends, crontab commands, examples, and why cron jobs fail quietly.',
+  inShort:
+    'A cron schedule has five fields: minute, hour, day of month, month and day of week. * means every value, commas list values, a hyphen gives a range and /n steps through it, so */15 * * * * runs every 15 minutes. If both day fields are set, the job runs when either matches. Cron runs with a minimal environment, so use full paths and capture output.',
+  version: '1.0',
+  checked: '2026-12-10',
+  pages: 1,
+  tools: ['cron-task-generator', 'systemd-unit-generator', 'timestamp-converter'],
+  sheets: ['systemd-journalctl', 'bash-one-liners'],
+  articles: ['cron-expressions-explained', 'systemd-service-timer-unit-files'],
+  sources: [
+    { title: 'man7.org: crontab(5)', url: 'https://man7.org/linux/man-pages/man5/crontab.5.html' },
+    { title: 'man7.org: crontab(1)', url: 'https://man7.org/linux/man-pages/man1/crontab.1.html' },
+    { title: 'POSIX: crontab utility', url: 'https://pubs.opengroup.org/onlinepubs/9799919799/utilities/crontab.html' },
+  ],
+  faqs: [
+    { question: 'What does */5 * * * * mean in cron?', answer: 'Every five minutes: at minutes 0, 5, 10 and so on, every hour of every day.' },
+    { question: 'Why does my cron job work by hand but not from cron?', answer: 'Cron runs with a minimal PATH and environment and no terminal. Use absolute paths, set variables in the script or crontab, and redirect output to a log to see errors.' },
+    { question: 'How do I run a cron job on weekdays only?', answer: 'Put 1-5 in the day-of-week field, for example 30 7 * * 1-5 runs at 07:30 Monday to Friday.' },
+    { question: 'What time zone does cron use?', answer: 'The system’s local time zone unless the cron daemon supports CRON_TZ or the job sets one. Jobs near 01:00–03:00 can skip or repeat when clocks change.' },
+  ],
+  blocks: [
+    {
+      kind: 'table',
+      title: 'The five fields',
+      columns: ['Field', 'Range', 'Notes'],
+      mono: [1],
+      rows: [
+        ['Minute', '0–59', ''],
+        ['Hour', '0–23', '24-hour clock'],
+        ['Day of month', '1–31', ''],
+        ['Month', '1–12', 'or jan–dec'],
+        ['Day of week', '0–7', '0 and 7 are Sunday; or sun–sat'],
+      ],
+      note: 'In /etc/crontab and /etc/cron.d a sixth field, the user, comes before the command.',
+    },
+    {
+      kind: 'kv',
+      title: 'Special characters',
+      items: [
+        { k: '*', v: 'Every value', mono: true },
+        { k: '1,15', v: 'A list', mono: true },
+        { k: '9-17', v: 'A range, inclusive', mono: true },
+        { k: '*/15', v: 'Every 15th value from the start', mono: true },
+        { k: '9-17/2', v: 'Every 2nd value in the range: 9, 11, 13, 15, 17', mono: true },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Examples',
+      columns: ['Schedule', 'Runs'],
+      mono: [0],
+      rows: [
+        ['*/15 * * * *', 'Every 15 minutes'],
+        ['0 * * * *', 'On the hour, every hour'],
+        ['30 2 * * *', '02:30 every day'],
+        ['0 7 * * 1-5', '07:00 Monday to Friday'],
+        ['0 0 1 * *', 'Midnight on the 1st of each month'],
+        ['0 3 * * 0', '03:00 every Sunday'],
+        ['0 9-17 * * 1-5', 'On the hour, 09:00–17:00 on weekdays'],
+        ['0 0 1 1,4,7,10 *', 'Midnight on the first day of each quarter'],
+      ],
+    },
+    {
+      kind: 'kv',
+      title: 'Special strings',
+      items: [
+        { k: '@reboot', v: 'Once at start-up', mono: true },
+        { k: '@hourly', v: '0 * * * *', mono: true },
+        { k: '@daily', v: '0 0 * * *', mono: true },
+        { k: '@weekly', v: '0 0 * * 0', mono: true },
+        { k: '@monthly', v: '0 0 1 * *', mono: true },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'crontab',
+      lang: 'bash',
+      items: [
+        { cmd: 'crontab -e', desc: 'Edit your crontab' },
+        { cmd: 'crontab -l', desc: 'List it' },
+        { cmd: 'sudo crontab -u www-data -l', desc: 'Another user’s crontab' },
+        { cmd: '30 2 * * * /opt/backup/run.sh >> /var/log/backup.log 2>&1', desc: 'A job with its output logged' },
+        { cmd: 'journalctl -u cron --since today', desc: 'Did it run? (cron or crond; older systems: grep CRON /var/log/syslog)' },
+      ],
+    },
+    {
+      kind: 'gotchas',
+      title: 'Traps',
+      items: [
+        'Day of month and day of week are OR-ed when both are set: 0 0 13 * 5 runs on every 13th and every Friday.',
+        'Cron’s PATH is short: use /usr/bin/python3, not python3.',
+        '% is special in a crontab line (it becomes a newline); escape it as \\%.',
+        'Output with nowhere to go is mailed or lost; redirect it.',
+        'Jobs at 01:00–02:59 may skip or run twice when the clocks change.',
+        'A file in /etc/cron.d with a dot in its name is ignored on some systems.',
+      ],
+    },
+  ],
+}
