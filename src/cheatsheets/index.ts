@@ -20,11 +20,18 @@ import { sheet as kubectl } from './sheets/kubectl'
 import { sheet as cron } from './sheets/cron-syntax'
 import { sheet as bash } from './sheets/bash-one-liners'
 import { sheet as ssh } from './sheets/ssh-config'
+import { sheet as pwsh } from './sheets/powershell-essentials'
+import { sheet as graph } from './sheets/graph-powershell-m365'
+import { sheet as exo } from './sheets/exchange-online-powershell'
+import { sheet as events } from './sheets/windows-security-event-ids'
+import { sheet as robo } from './sheets/robocopy'
+import { sheet as gpo } from './sheets/group-policy-processing'
+import { sheet as ca } from './sheets/conditional-access-building-blocks'
 
 export { CHEATSHEETS } from './catalogue'
 export { AREA_LABELS, type Sheet, type SheetArea } from './types'
 
 /** Built sheets, by slug. */
-export const SHEETS: Record<string, Sheet> = Object.fromEntries([subnetting, ports, dns, osi, http, tls, email, kerberos, builds, archimate, c4, togaf, perms, systemd, vim, git, docker, kubectl, cron, bash, ssh].map((s) => [s.slug, s]))
+export const SHEETS: Record<string, Sheet> = Object.fromEntries([subnetting, ports, dns, osi, http, tls, email, kerberos, builds, archimate, c4, togaf, perms, systemd, vim, git, docker, kubectl, cron, bash, ssh, pwsh, graph, exo, events, robo, gpo, ca].map((s) => [s.slug, s]))
 
 export const getSheet = (slug: string): Sheet | null => SHEETS[slug] ?? null
