@@ -1603,7 +1603,8 @@ button.uv-chip { font-family: var(--mono); }
 .uv-done { margin: 0; color: var(--text-2); }
 .uv-hp { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
 
-.shelves { display: grid; gap: 28px; margin-top: 36px; }
+.shelves { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 36px; }
+.shelves > *, .shelf { min-width: 0; }
 .shelf-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
 .shelf-head h2 { font-size: 20px; margin: 0; }
 .shelf-row { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 280px); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; }
@@ -1698,3 +1699,11 @@ button.uv-chip { font-family: var(--mono); }
 }
 @media (prefers-reduced-motion: no-preference) { .cmdk { animation: cmdk-in 0.12s ease-out; } }
 @keyframes cmdk-in { from { opacity: 0; transform: translateY(-6px); } }
+
+/* Small phones: keep logo and four header buttons inside the viewport */
+@media (max-width: 420px) {
+  .header-utils { gap: 6px; }
+  .logo { gap: 8px; font-size: 16px; }
+  .site-header .search-btn, .toolkit-link, .site-header .theme-toggle { width: 36px; height: 36px; }
+  .menu-btn { padding: 8px; }
+}
