@@ -1,0 +1,97 @@
+# Security Incident Response Plan (Word). Content is ours; phases follow NIST SP 800-61 and NCSC guidance.
+slug: security-incident-response-plan
+name: Security Incident Response Plan
+format: word
+category: security
+version: '1.0'
+summary: A security incident response plan with scope, severity levels, the response team, phases from detection to lessons learned, evidence handling, notification duties and playbook links.
+cover:
+  label: Security incident response
+  title: '[Organisation name]'
+  subtitle: Security Incident Response Plan
+  fields:
+    - [Plan owner, '[Name, role]']
+    - [Approved by, '[Name, role]']
+    - [Next review, '[Date]']
+howToUse:
+  - Agree it before you need it, and keep a copy you can reach if email and file shares are down.
+  - Replace each grey prompt by clicking it and typing.
+  - Check the notification duties with your legal team or DPO; they depend on your sector and data.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Purpose and scope
+    blocks:
+      - prompt: '[What counts as a security incident here, and which systems, data and sites the plan covers.]'
+  - title: Severity levels
+    blocks:
+      - table:
+          columns: [Severity, Description, Example, Response]
+          rows:
+            - ['[Critical]', '[Major business impact or large data breach]', '[Ransomware on servers]', '[Immediate; exec and legal informed]']
+            - ['[High]', '[Significant impact, contained so far]', '[Compromised admin account]', '[Within 1 hour]']
+            - ['[Medium]', '[Limited impact]', '[Malware on one laptop]', '[Same working day]']
+            - ['[Low]', '[Minimal impact]', '[Phishing email reported, not clicked]', '[Next working day]']
+  - title: Response team
+    blocks:
+      - table:
+          columns: [Role, Name, Deputy, Contact]
+          rows:
+            - ['[Incident lead]', '[Name]', '[Name]', '[Number]']
+            - ['[Technical lead]', '[Name]', '[Name]', '[Number]']
+            - ['[Communications]', '[Name]', '[Name]', '[Number]']
+            - ['[Legal and data protection]', '[Name]', '[Name]', '[Number]']
+            - ['[Executive sponsor]', '[Name]', '[Name]', '[Number]']
+      - table:
+          columns: [External party, Service, Contact]
+          rows:
+            - ['[Incident response retainer]', '[Forensics and response]', '[Number]']
+            - ['[Cyber insurer]', '[Claims and approved suppliers]', '[Number]']
+      - note: 'Use an out-of-band channel (a separate chat or phone bridge) if the main systems may be compromised.'
+  - title: Response phases
+    subsections:
+      - title: Prepare
+        blocks:
+          - bullets: ['[Logging and alerting in place for key systems]', '[Offline, tested backups]', '[Playbooks for common incidents]', '[Exercises at least yearly]']
+      - title: Detect and analyse
+        blocks:
+          - prompt: '[How incidents are reported and triaged, who declares one, and how severity is set.]'
+      - title: Contain
+        blocks:
+          - prompt: '[Short-term containment (isolate hosts, disable accounts, block indicators) and how decisions are approved.]'
+      - title: Eradicate and recover
+        blocks:
+          - prompt: '[Remove the cause, rebuild or restore from known-good backups, reset credentials, and monitor closely.]'
+      - title: Lessons learned
+        blocks:
+          - prompt: '[Hold a blameless review within two weeks, record actions with owners and update this plan.]'
+  - title: Evidence and logging
+    blocks:
+      - bullets: ['[Keep a timestamped incident log from the start]', '[Preserve evidence before wiping: memory, disk images, logs]', '[Record who handled each item (chain of custody)]']
+  - title: Notification duties
+    blocks:
+      - guidance: Check these with legal advisers for your organisation. The examples are common UK duties.
+      - table:
+          columns: [Who, When, Owner]
+          rows:
+            - ['[ICO, for a reportable personal data breach]', '[Within 72 hours of becoming aware]', '[DPO]']
+            - ['[Affected individuals, if high risk to them]', '[Without undue delay]', '[DPO]']
+            - ['[Regulator under NIS or sector rules, if applicable]', '[As required]', '[Legal]']
+            - ['[Cyber insurer]', '[As the policy requires]', '[Incident lead]']
+            - ['[NCSC, Action Fraud or police, where appropriate]', '[As soon as practical]', '[Incident lead]']
+  - title: Communication
+    blocks:
+      - table:
+          columns: [Audience, Message, Owner]
+          rows:
+            - ['[Staff]', '[What to do and not do, e.g. don''t discuss externally]', '[Communications]']
+            - ['[Customers and partners]', '[Factual update, agreed with legal]', '[Communications]']
+            - ['[Media]', '[Holding statement only via the press office]', '[Communications]']
+  - title: Playbooks
+    blocks:
+      - table:
+          columns: [Scenario, Playbook]
+          rows:
+            - ['[Ransomware]', '[Link]']
+            - ['[Phishing and account compromise]', '[Link]']
+            - ['[Lost or stolen device]', '[Link]']
+            - ['[Data sent to the wrong person]', '[Link]']

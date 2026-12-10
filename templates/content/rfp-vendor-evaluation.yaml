@@ -1,0 +1,89 @@
+# RFP and Vendor Evaluation (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: rfp-vendor-evaluation
+name: RFP and Vendor Evaluation
+format: word
+category: projects
+version: '1.0'
+summary: A request for proposal with background, requirements, response format, timetable and terms, plus a weighted scoring matrix, evaluation panel guidance and the selection outcome.
+cover:
+  label: Request for proposal
+  title: '[What you are buying]'
+  subtitle: RFP and Vendor Evaluation
+  fields:
+    - [Reference, '[RFP-0000]']
+    - [Issued by, '[Organisation name]']
+    - [Responses due, '[Date and time]']
+howToUse:
+  - Part A is the RFP you send to suppliers. Part B is your internal evaluation; remove it before sending.
+  - Agree the criteria and weights before you read any responses.
+  - Check your procurement rules (and any public sector regulations) before issuing.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: 'Part A: Introduction'
+    blocks:
+      - prompt: '[Who you are, what you need and why, in a few paragraphs.]'
+  - title: 'Part A: Background and current state'
+    blocks:
+      - prompt: '[Current systems, volumes, users, locations and the problems to solve.]'
+  - title: 'Part A: Requirements'
+    blocks:
+      - guidance: Number every requirement and mark it Must, Should or Could. Ask suppliers to say how they meet each one, not just "yes".
+      - table:
+          columns: [Ref, Requirement, Priority, Supplier response]
+          rows:
+            - ['[R-01]', '[Single sign-on with Microsoft Entra ID (SAML or OIDC)]', '[Must]', '[ ]']
+            - ['[R-02]', '[Data stored in the UK or EU]', '[Must]', '[ ]']
+            - ['[R-03]', '[Open API for integration]', '[Should]', '[ ]']
+            - ['[R-04]', '[99.9% availability SLA with service credits]', '[Should]', '[ ]']
+  - title: 'Part A: Response format and timetable'
+    blocks:
+      - table:
+          columns: [Stage, Date]
+          rows:
+            - ['[RFP issued]', '[Date]']
+            - ['[Clarification questions close]', '[Date]']
+            - ['[Responses due]', '[Date]']
+            - ['[Demonstrations]', '[Dates]']
+            - ['[Decision]', '[Date]']
+      - bullets: ['[Answer every requirement in the table]', '[Include pricing for 3 years in the template provided]', '[Include a completed security questionnaire]', '[Name two customer references]']
+  - title: 'Part A: Commercial terms'
+    blocks:
+      - prompt: '[Contract term, pricing structure, payment terms, data protection terms and how questions are handled.]'
+  - title: 'Part B: Evaluation criteria'
+    blocks:
+      - guidance: Weights must add up to 100%. Must requirements are pass/fail before scoring.
+      - table:
+          columns: [Criterion, Weight, What good looks like]
+          rows:
+            - ['[Functional fit]', '[35%]', '[Meets all Musts and most Shoulds out of the box]']
+            - ['[Security and compliance]', '[20%]', '[Certified, clear data protection terms]']
+            - ['[Cost over 3 years]', '[25%]', '[Lowest total cost, transparent pricing]']
+            - ['[Supplier strength]', '[10%]', '[Financially stable, strong references]']
+            - ['[Implementation and support]', '[10%]', '[Credible plan, UK-hours support]']
+  - title: 'Part B: Scoring'
+    blocks:
+      - table:
+          columns: [Score, Meaning]
+          rows:
+            - ['[0]', '[Not met or no response]']
+            - ['[1]', '[Partly met, significant gaps]']
+            - ['[3]', '[Met]']
+            - ['[5]', '[Exceeded, with clear added value]']
+      - table:
+          columns: [Criterion, Weight, Supplier A, Supplier B, Supplier C]
+          rows:
+            - ['[Functional fit]', '[35%]', '[Score]', '[Score]', '[Score]']
+            - ['[Security and compliance]', '[20%]', '[Score]', '[Score]', '[Score]']
+            - ['[Cost over 3 years]', '[25%]', '[Score]', '[Score]', '[Score]']
+            - ['[Supplier strength]', '[10%]', '[Score]', '[Score]', '[Score]']
+            - ['[Implementation and support]', '[10%]', '[Score]', '[Score]', '[Score]']
+            - ['[Weighted total]', '[100%]', '[Total]', '[Total]', '[Total]']
+  - title: 'Part B: Panel and outcome'
+    blocks:
+      - prompt: '[Who scored, how differences were moderated and any conflicts of interest declared.]'
+      - note: 'Recommended supplier: [Name], weighted score [n], because [reason].'
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Evaluation lead]', '[Name]', '[Recommended]', '[Date]']
+            - ['[Budget holder]', '[Name]', '[Approved]', '[Date]']

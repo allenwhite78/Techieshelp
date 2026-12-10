@@ -1,0 +1,86 @@
+# Data Protection Impact Assessment (Word). Content is ours; follows the UK GDPR Article 35 structure.
+slug: dpia
+name: Data Protection Impact Assessment
+format: word
+category: security
+version: '1.0'
+summary: A UK GDPR data protection impact assessment covering the processing, consultation, necessity and proportionality, risks to individuals, measures to reduce them, and sign-off with DPO advice.
+cover:
+  label: Data protection impact assessment
+  title: '[Project or processing name]'
+  subtitle: Data Protection Impact Assessment
+  fields:
+    - [Project owner, '[Name]']
+    - [Data protection officer, '[Name]']
+    - [Status, '[Draft / With DPO / Approved]']
+howToUse:
+  - Do the DPIA before processing starts, as early as possible in the design, and keep it updated.
+  - It is required where processing is likely to result in a high risk to individuals; screen first if you're unsure.
+  - This template follows the UK GDPR and ICO guidance. It is not legal advice; involve your DPO.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Need for a DPIA
+    blocks:
+      - guidance: Explain what the project aims to achieve, the processing involved and why you decided a DPIA is needed, for example screening criteria that were met.
+      - prompt: '[Summarise the project and why a DPIA is required.]'
+  - title: Description of the processing
+    subsections:
+      - title: Nature
+        blocks:
+          - prompt: '[How you collect, use, store and delete the data; sources; who it is shared with; any new technology.]'
+      - title: Scope
+        blocks:
+          - table:
+              columns: [Item, Detail]
+              rows:
+                - [Categories of personal data, '[Names, contact details, …]']
+                - [Special category or criminal offence data, '[None / health data / …]']
+                - [Number of people affected, '[Approximate number]']
+                - [Retention, '[How long, and why]']
+                - [Geographic area, '[UK only / international transfers]']
+      - title: Context
+        blocks:
+          - prompt: '[Your relationship with the individuals, what they would expect, any children or vulnerable people, relevant public concern.]'
+      - title: Purposes
+        blocks:
+          - prompt: '[What you want to achieve, the effect on individuals and the benefits.]'
+  - title: Consultation
+    blocks:
+      - prompt: '[Who you consulted (individuals, security, processors, experts) and what they said. If you did not consult individuals, say why.]'
+  - title: Necessity and proportionality
+    blocks:
+      - table:
+          columns: [Question, Answer]
+          rows:
+            - ['[Lawful basis (and Article 9 condition if special category)]', '[Answer]']
+            - ['[Does the processing achieve the purpose? Is there a less intrusive way?]', '[Answer]']
+            - ['[How will you prevent function creep?]', '[Answer]']
+            - ['[How will you keep data accurate and minimal?]', '[Answer]']
+            - ['[What information will individuals get?]', '[Answer]']
+            - ['[How will you support individuals'' rights?]', '[Answer]']
+            - ['[How do processors comply? Any international transfers and safeguards?]', '[Answer]']
+  - title: Risks to individuals
+    blocks:
+      - guidance: Think about harm to people, not just to the organisation, such as loss of control over their data, discrimination, fraud, distress or financial loss.
+      - table:
+          columns: [Risk, Likelihood, Severity, Overall risk]
+          rows:
+            - ['[Unauthorised access to records]', '[Possible]', '[Significant]', '[Medium]']
+            - ['[Data kept longer than needed]', '[Probable]', '[Minimal]', '[Low]']
+  - title: Measures to reduce risk
+    blocks:
+      - table:
+          columns: [Risk, Measure, Effect on risk, Residual risk, Approved]
+          rows:
+            - ['[Unauthorised access]', '[MFA, role-based access, audit logging]', '[Reduced]', '[Low]', '[Yes / No]']
+            - ['[Over-retention]', '[Automatic deletion after 2 years]', '[Eliminated]', '[Low]', '[Yes / No]']
+  - title: Sign-off and outcomes
+    blocks:
+      - table:
+          columns: [Item, Name or date, Notes]
+          rows:
+            - ['[Measures approved by]', '[Name]', '[Integrate actions into the project plan]']
+            - ['[Residual risks approved by]', '[Name]', '[If high residual risk remains, consult the ICO before processing]']
+            - ['[DPO advice provided]', '[Date]', '[Summary of advice]']
+            - ['[DPO advice accepted or overruled]', '[Name]', '[If overruled, give reasons]']
+            - ['[Review date]', '[Date]', '[Owner]']

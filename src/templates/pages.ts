@@ -555,6 +555,204 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     cheatsheets: [],
     related: ['business-case', 'test-plan', 'migration-plan'],
   },
+  {
+    slug: 'business-case',
+    inShort:
+      'An IT business case sets out why an investment is worth making: the problem, the options including doing nothing, the costs and benefits over several years, the risks and a clear recommendation. It is what a budget holder or board approves. This free Word template walks through each part, with five-year cost tables and NPV and payback.',
+    about: [
+      'Write a business case for any investment that needs approval beyond a team budget: replacing a system, moving to the cloud, a new service. Keep it honest about the do-nothing option and the costs that will not go away, and have finance review the numbers before it is submitted.',
+      'The template covers the executive summary with the decision requested, strategic context and drivers, objectives with baselines and targets, options, five-year costs and benefits with NPV and payback, the recommended option, risks, the commercial approach, delivery and benefits tracking, and approval.',
+    ],
+    faqs: [
+      {
+        question: 'Why include a do-nothing option?',
+        answer: 'It shows the cost and risk of not acting, which is the baseline every other option is measured against. Doing nothing is rarely free.',
+      },
+      {
+        question: 'What is NPV in a business case?',
+        answer: 'Net present value adds up future costs and benefits after discounting them to today’s money, so options with different cash flows can be compared. A positive NPV means benefits outweigh costs.',
+      },
+      {
+        question: 'What is the five case model?',
+        answer: 'A structure used in UK public sector business cases with strategic, economic, commercial, financial and management cases. This template covers the same ground in a lighter form.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['business-case-builder', 'ai-roi-calculator', 'cloud-vs-onprem-tco'],
+    articles: ['it-business-case-npv-payback-five-case-model', 'ai-copilot-roi-business-case', 'cloud-vs-on-premises-tco-comparison'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['project-initiation-document', 'rfp-vendor-evaluation', 'architecture-review-board-pack'],
+  },
+  {
+    slug: 'rfp-vendor-evaluation',
+    inShort:
+      'A request for proposal (RFP) asks suppliers to explain how they would meet your requirements and at what cost, and a weighted evaluation compares their answers fairly. This free Word template has both: the RFP to send, with numbered requirements and a timetable, and an internal scoring matrix with weights and panel notes.',
+    about: [
+      'Use an RFP when you are choosing between several suppliers for something significant, such as a SaaS platform, a managed service or an implementation partner. Agree the criteria and weights before any responses arrive, so the scoring is fair and defensible.',
+      'Part A is the RFP: introduction, background, numbered requirements marked Must, Should or Could, response format and timetable, and commercial terms. Part B is for your panel: evaluation criteria with weights, a scoring scale, a scoring matrix per supplier, and the outcome with approvals.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between an RFI, an RFQ and an RFP?',
+        answer: 'An RFI gathers information about what the market offers. An RFQ asks for prices for something precisely specified. An RFP asks suppliers to propose how they would meet your needs, and at what cost.',
+      },
+      {
+        question: 'How should evaluation criteria be weighted?',
+        answer: 'By what matters most to the outcome. Functional fit, cost and security often carry the most weight. Agree the weights before reading responses and make sure they add up to 100%.',
+      },
+      {
+        question: 'Do I have to follow public procurement rules?',
+        answer: 'If you are a public body, yes: check the rules that apply to you before issuing. Private organisations should still follow their own procurement policy.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['decision-matrix', 'vendor-security-questionnaire', 'ai-vendor-questionnaire'],
+    articles: ['weighted-decision-matrix-guide', 'vendor-security-assessment-questionnaire', 'it-contract-renewals'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['business-case', 'vendor-selection-outcome', 'project-initiation-document'],
+  },
+  {
+    slug: 'dpia',
+    inShort:
+      'A data protection impact assessment (DPIA) identifies and reduces the risks to people from processing their personal data. Under UK GDPR it is required before processing that is likely to result in a high risk. This free Word template follows the structure the ICO describes, from the processing and its necessity to risks, measures and sign-off.',
+    about: [
+      'Start a DPIA early in the design of any project that uses personal data in a new or risky way, such as monitoring, large-scale special category data or new technology like AI. Involve your data protection officer, and finish it before processing starts.',
+      'The template covers the need for a DPIA, the nature, scope, context and purposes of the processing, consultation, necessity and proportionality, risks to individuals with likelihood and severity, measures to reduce each risk, and sign-off including DPO advice and the residual risk decision.',
+    ],
+    faqs: [
+      {
+        question: 'When is a DPIA required?',
+        answer: 'When processing is likely to result in a high risk to individuals, for example systematic monitoring, large-scale special category data, or innovative technology. The ICO publishes a list of processing that always needs one.',
+      },
+      {
+        question: 'What happens if high risk remains after the measures?',
+        answer: 'You must consult the ICO before starting the processing. In practice, most DPIAs reduce the residual risk to an acceptable level through design changes.',
+      },
+      {
+        question: 'Is this template legal advice?',
+        answer: 'No. It follows the structure in UK GDPR and ICO guidance to help you organise the assessment. Your DPO or legal adviser should review it.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['dpia-screening', 'data-retention-planner', 'local-pii-detector'],
+    articles: ['do-i-need-a-dpia', 'uk-data-retention-schedule', 'finding-personal-data-in-text'],
+    walkthroughs: ['gdpr-subject-access-request', 'sensitivity-labels-dlp'],
+    cheatsheets: [],
+    related: ['security-incident-response-plan', 'acceptable-use-policy', 'solution-architecture-document'],
+  },
+  {
+    slug: 'security-incident-response-plan',
+    inShort:
+      'A security incident response plan sets out how your organisation detects, contains and recovers from security incidents: severity levels, the response team, each phase of the response, evidence handling and who must be told, by when. This free Word template is ready to adapt before you need it.',
+    about: [
+      'Agree the plan in calm conditions and test it with a tabletop exercise at least once a year. Keep a copy that does not depend on the systems an attacker might take down, and link it to playbooks for the incidents you are most likely to face.',
+      'The template covers scope, severity levels with examples, the response team and external partners, the phases from preparation through detection, containment, eradication and recovery to lessons learned, evidence and logging, notification duties including the ICO’s 72 hours, communication, and playbook links.',
+    ],
+    faqs: [
+      {
+        question: 'How quickly must a personal data breach be reported to the ICO?',
+        answer: 'Within 72 hours of becoming aware of it, if it is likely to result in a risk to people’s rights and freedoms. If the risk to them is high, you must also tell the people affected without undue delay.',
+      },
+      {
+        question: 'What is the difference between a plan and a playbook?',
+        answer: 'The plan sets roles, severity, phases and obligations for any incident. A playbook gives the specific steps for one kind of incident, such as ransomware or a compromised account.',
+      },
+      {
+        question: 'What frameworks is the plan based on?',
+        answer: 'The phases follow NIST SP 800-61 and NCSC incident management guidance, simplified for organisations without a dedicated security team.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['incident-response-playbooks', 'phishing-triage-checklist', 'incident-comms-builder'],
+    articles: ['incident-response-first-hour-m365-phishing-ransomware', 'phishing-triage-process', 'major-incident-communication-templates'],
+    walkthroughs: ['ransomware-kill-chain', 'edr-detect-contain-remediate', 'siem-soar-pipeline'],
+    cheatsheets: ['kerberos-ntlm'],
+    related: ['post-incident-review', 'business-continuity-plan', 'disaster-recovery-plan'],
+  },
+  {
+    slug: 'acceptable-use-policy',
+    inShort:
+      'An acceptable use policy (AUP) tells people what they may and may not do with company IT: devices, accounts, email, the internet, data, AI tools and reporting problems. This free Word template is written in plain language with example rules you can adapt to your organisation.',
+    about: [
+      'Give the AUP to everyone who uses company IT, including contractors, and ask them to confirm they have read it. Keep the rules short and realistic, match them to what your systems actually enforce, and review it whenever you introduce a new kind of tool.',
+      'The template covers purpose and scope, devices, accounts and passwords, email, messaging and meetings, internet use, handling information by classification, AI tools, monitoring, reporting problems, breaches of the policy, and an acknowledgement table.',
+    ],
+    faqs: [
+      {
+        question: 'Who should an acceptable use policy apply to?',
+        answer: 'Everyone given access to company IT: employees, contractors, temporary staff and visitors, on company or personal devices used for work.',
+      },
+      {
+        question: 'Can we monitor staff use of IT?',
+        answer: 'Within limits. Monitoring must be lawful, necessary and proportionate, and people should be told what is monitored and why. Check with HR and your data protection officer.',
+      },
+      {
+        question: 'Should the AUP cover AI tools?',
+        answer: 'Yes. Say which AI tools are approved and that confidential or personal data must not go into public services. A separate AI policy can give more detail.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['security-policy-generator', 'ai-acceptable-use-policy', 'password-policy-checker'],
+    articles: ['it-security-policies-cyber-essentials-iso-27001', 'ai-acceptable-use-policy-guide', 'password-policy-nist-ncsc-2026'],
+    walkthroughs: [],
+    cheatsheets: [],
+    related: ['password-authentication-policy', 'security-incident-response-plan', 'dpia'],
+  },
+  {
+    slug: 'password-authentication-policy',
+    inShort:
+      'A password and authentication policy sets the rules for passwords, multi-factor authentication, admin and service accounts, resets and lockout. Current NCSC and NIST guidance favours long passwords, no forced expiry, banned-password checks and MFA. This free Word template puts those rules in a form you can adopt.',
+    about: [
+      'Use this to replace an older policy built on complexity rules and 90-day changes, which push people towards predictable passwords. Check each value against what your identity platform can enforce and against any contract or regulatory requirement you have.',
+      'The template covers scope, password rules (length, no composition rules, banned passwords, no routine expiry, paste allowed), MFA by user type with phishing-resistant MFA for admins, password managers, privileged and emergency accounts, service accounts, lockout and throttling, resets and recovery, and exceptions.',
+    ],
+    faqs: [
+      {
+        question: 'Should passwords expire every 90 days?',
+        answer: 'No. NCSC and NIST both advise against routine expiry, because people make small predictable changes. Change a password when there is evidence or suspicion of compromise.',
+      },
+      {
+        question: 'How long should a password be?',
+        answer: 'NIST SP 800-63B rev 4 sets at least 15 characters when a password is the only factor and at least 8 when used with MFA, and says to allow at least 64. Many organisations choose 12 or more with MFA.',
+      },
+      {
+        question: 'What is phishing-resistant MFA?',
+        answer: 'Methods that cannot be relayed by a fake sign-in page, such as passkeys, FIDO2 security keys, Windows Hello for Business and certificate-based authentication.',
+      },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['password-policy-checker', 'password-key-generator', 'conditional-access-planner'],
+    articles: ['password-policy-nist-ncsc-2026', 'password-passphrase-api-key-strength-entropy', 'least-privilege-entra-admin-roles'],
+    walkthroughs: ['passkeys-webauthn', 'mfa-number-matching', 'aitm-phishing-token-theft'],
+    cheatsheets: ['kerberos-ntlm'],
+    related: ['acceptable-use-policy', 'security-incident-response-plan', 'dpia'],
+  },
 ]
 
 export const getTemplatePage = (slug: string) => TEMPLATE_PAGES.find((p) => p.slug === slug) ?? null

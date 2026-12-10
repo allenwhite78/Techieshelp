@@ -542,7 +542,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131), the Oracle Fusion walkthroughs (108–117), the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186) and the SAP walkthroughs (187–200): all 200 built. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | ✅ Live | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. All 36 live: networking, Windows and Microsoft 365, Linux and DevOps, cloud (Azure CLI, AWS CLI, service equivalents, Bicep, Terraform), data (KQL, SQL joins, regular expressions) and architecture (ArchiMate 3.2, C4, TOGAF). |
-| **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 16 of 36 built: Solution Architecture Document, High-Level and Low-Level Design, Architecture Decision Record, Architecture Review Board Pack, Change Request, Cutover, Migration and Test Plans, Project Initiation Document, Disaster Recovery and Business Continuity Plans, Runbook, Service Handover, Service Catalogue Entry and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
+| **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 22 of 36 built: all 21 Word templates (architecture, projects and change, operations, security and risk, policies, and the business case) plus the Architecture Review Board Pack. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | 🧪 Beta | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
 
@@ -798,7 +798,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Templates
 
-16 of 36 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
+22 of 36 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
 
 | # | Template | Format | Category | Status |
 |---|---|---|---|---|
@@ -813,14 +813,14 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 9 | **Runbook / Standard Operating Procedure** <br>`/templates/runbook` | Word | Operations and incidents | ✅ Live |
 | 10 | **Cutover Plan** <br>`/templates/cutover-plan` | Word | Projects and change | ✅ Live |
 | 11 | **Migration Plan** <br>`/templates/migration-plan` | Word | Projects and change | ✅ Live |
-| 12 | **Business Case** <br>`/templates/business-case` | Word | Strategy and leadership | 📋 Planned |
-| 13 | **RFP and Vendor Evaluation** <br>`/templates/rfp-vendor-evaluation` | Word | Projects and change | 📋 Planned |
+| 12 | **Business Case** <br>`/templates/business-case` | Word | Strategy and leadership | ✅ Live |
+| 13 | **RFP and Vendor Evaluation** <br>`/templates/rfp-vendor-evaluation` | Word | Projects and change | ✅ Live |
 | 14 | **Project Initiation Document** <br>`/templates/project-initiation-document` | Word | Projects and change | ✅ Live |
 | 15 | **Service Catalogue Entry** <br>`/templates/service-catalogue-entry` | Word | Operations and incidents | ✅ Live |
-| 16 | **Data Protection Impact Assessment** <br>`/templates/dpia` | Word | Security and risk | 📋 Planned |
-| 17 | **Security Incident Response Plan** <br>`/templates/security-incident-response-plan` | Word | Security and risk | 📋 Planned |
-| 18 | **Acceptable Use Policy** <br>`/templates/acceptable-use-policy` | Word | Policies | 📋 Planned |
-| 19 | **Password and Authentication Policy** <br>`/templates/password-authentication-policy` | Word | Policies | 📋 Planned |
+| 16 | **Data Protection Impact Assessment** <br>`/templates/dpia` | Word | Security and risk | ✅ Live |
+| 17 | **Security Incident Response Plan** <br>`/templates/security-incident-response-plan` | Word | Security and risk | ✅ Live |
+| 18 | **Acceptable Use Policy** <br>`/templates/acceptable-use-policy` | Word | Policies | ✅ Live |
+| 19 | **Password and Authentication Policy** <br>`/templates/password-authentication-policy` | Word | Policies | ✅ Live |
 | 20 | **Test Plan** <br>`/templates/test-plan` | Word | Projects and change | ✅ Live |
 | 21 | **Service Handover Document** <br>`/templates/service-handover` | Word | Operations and incidents | ✅ Live |
 | 22 | **Architecture Review Board Pack** <br>`/templates/architecture-review-board-pack` | PowerPoint | Architecture | ✅ Live |
