@@ -173,7 +173,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "payload_locked_documents_rels_item_stats_id_idx" ON "payload_locked_documents_rels" USING btree ("item_stats_id");
   -- Patch Tuesday months are for administrators and security teams (engagement handoff §1): backfill existing months.
   INSERT INTO "patch_releases_audiences" ("order", "parent_id", "value")
-    SELECT 1, "id", 'administrator' FROM "patch_releases" UNION ALL SELECT 2, "id", 'security' FROM "patch_releases";`)
+    SELECT 1, "id", 'administrator'::"enum_patch_releases_audiences" FROM "patch_releases" UNION ALL SELECT 2, "id", 'security'::"enum_patch_releases_audiences" FROM "patch_releases";`)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
