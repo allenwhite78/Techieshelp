@@ -542,7 +542,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131), the Oracle Fusion walkthroughs (108–117), the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186) and the SAP walkthroughs (187–200): all 200 built. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | ✅ Live | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. All 36 live: networking, Windows and Microsoft 365, Linux and DevOps, cloud (Azure CLI, AWS CLI, service equivalents, Bicep, Terraform), data (KQL, SQL joins, regular expressions) and architecture (ArchiMate 3.2, C4, TOGAF). |
-| **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 22 of 36 built: all 21 Word templates (architecture, projects and change, operations, security and risk, policies, and the business case) plus the Architecture Review Board Pack. Each goes public after a manual QA tick in the admin. |
+| **Templates** | `/templates` | 12 | ✅ Live | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. All 36 built: 21 Word templates and 15 PowerPoint decks. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | 🧪 Beta | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
 
@@ -798,7 +798,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Templates
 
-22 of 36 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
+36 of 36 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
 
 | # | Template | Format | Category | Status |
 |---|---|---|---|---|
@@ -824,20 +824,20 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 20 | **Test Plan** <br>`/templates/test-plan` | Word | Projects and change | ✅ Live |
 | 21 | **Service Handover Document** <br>`/templates/service-handover` | Word | Operations and incidents | ✅ Live |
 | 22 | **Architecture Review Board Pack** <br>`/templates/architecture-review-board-pack` | PowerPoint | Architecture | ✅ Live |
-| 23 | **IT Strategy and Roadmap** <br>`/templates/it-strategy-roadmap` | PowerPoint | Strategy and leadership | 📋 Planned |
-| 24 | **Project Status / Steering Committee Report** <br>`/templates/project-status-report` | PowerPoint | Projects and change | 📋 Planned |
-| 25 | **Executive Incident Briefing** <br>`/templates/executive-incident-briefing` | PowerPoint | Operations and incidents | 📋 Planned |
-| 26 | **Business Case Pitch** <br>`/templates/business-case-pitch` | PowerPoint | Strategy and leadership | 📋 Planned |
-| 27 | **Project Kick-off** <br>`/templates/project-kick-off` | PowerPoint | Projects and change | 📋 Planned |
-| 28 | **Quarterly IT Update (KPIs)** <br>`/templates/quarterly-it-update` | PowerPoint | Strategy and leadership | 📋 Planned |
-| 29 | **Vendor Selection Outcome** <br>`/templates/vendor-selection-outcome` | PowerPoint | Projects and change | 📋 Planned |
-| 30 | **Cloud Migration Plan** <br>`/templates/cloud-migration-plan` | PowerPoint | Projects and change | 📋 Planned |
-| 31 | **Security Posture Board Report** <br>`/templates/security-posture-report` | PowerPoint | Security and risk | 📋 Planned |
-| 32 | **Tech Radar** <br>`/templates/tech-radar` | PowerPoint | Architecture | 📋 Planned |
-| 33 | **Post-Mortem Readout** <br>`/templates/post-mortem-readout` | PowerPoint | Operations and incidents | 📋 Planned |
-| 34 | **New Starter IT Onboarding** <br>`/templates/it-onboarding` | PowerPoint | Operations and incidents | 📋 Planned |
-| 35 | **Architecture Principles** <br>`/templates/architecture-principles` | PowerPoint | Architecture | 📋 Planned |
-| 36 | **ArchiMate and C4 Diagram Kit** <br>`/templates/archimate-c4-diagram-kit` | PowerPoint | Architecture | 📋 Planned |
+| 23 | **IT Strategy and Roadmap** <br>`/templates/it-strategy-roadmap` | PowerPoint | Strategy and leadership | ✅ Live |
+| 24 | **Project Status / Steering Committee Report** <br>`/templates/project-status-report` | PowerPoint | Projects and change | ✅ Live |
+| 25 | **Executive Incident Briefing** <br>`/templates/executive-incident-briefing` | PowerPoint | Operations and incidents | ✅ Live |
+| 26 | **Business Case Pitch** <br>`/templates/business-case-pitch` | PowerPoint | Strategy and leadership | ✅ Live |
+| 27 | **Project Kick-off** <br>`/templates/project-kick-off` | PowerPoint | Projects and change | ✅ Live |
+| 28 | **Quarterly IT Update (KPIs)** <br>`/templates/quarterly-it-update` | PowerPoint | Strategy and leadership | ✅ Live |
+| 29 | **Vendor Selection Outcome** <br>`/templates/vendor-selection-outcome` | PowerPoint | Projects and change | ✅ Live |
+| 30 | **Cloud Migration Plan** <br>`/templates/cloud-migration-plan` | PowerPoint | Projects and change | ✅ Live |
+| 31 | **Security Posture Board Report** <br>`/templates/security-posture-report` | PowerPoint | Security and risk | ✅ Live |
+| 32 | **Tech Radar** <br>`/templates/tech-radar` | PowerPoint | Architecture | ✅ Live |
+| 33 | **Post-Mortem Readout** <br>`/templates/post-mortem-readout` | PowerPoint | Operations and incidents | ✅ Live |
+| 34 | **New Starter IT Onboarding** <br>`/templates/it-onboarding` | PowerPoint | Operations and incidents | ✅ Live |
+| 35 | **Architecture Principles** <br>`/templates/architecture-principles` | PowerPoint | Architecture | ✅ Live |
+| 36 | **ArchiMate and C4 Diagram Kit** <br>`/templates/archimate-c4-diagram-kit` | PowerPoint | Architecture | ✅ Live |
 
 ### Site-wide work
 

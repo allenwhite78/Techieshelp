@@ -1,0 +1,137 @@
+# Project Status / Steering Committee Report (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: project-status-report
+name: Project Status Report
+format: powerpoint
+category: projects
+version: '1.0'
+summary: 'A 16:9 steering committee deck: overall RAG status, progress against milestones, budget, risks and issues, decisions needed and next steps, built to be updated every reporting cycle.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Charts are native. Right-click → Edit Data to change the numbers.
+  - Copy last period's deck and update it; keep the structure the same each time.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Steering committee
+  title: '[Project name]: status report'
+  subtitle: '[Reporting period]'
+  meta: '[Project manager]   ·   [Meeting date]'
+  notes: Same title every period so the committee can find the history.
+- layout: message
+  label: 'Overall status: [Green / Amber / Red]'
+  message: '[One sentence: where the project is and what the committee needs to know.]'
+  attribution: '[Trend: improving / stable / worsening]'
+  notes: Lead with the RAG and the headline. If it is amber or red, the next slides should explain why and what you need.
+- layout: table
+  title: Status by area
+  columns:
+  - Area
+  - RAG
+  - Comment
+  rows:
+  - - '[Scope]'
+    - '[Green]'
+    - '[No changes]'
+  - - '[Schedule]'
+    - '[Amber]'
+    - '[Testing 2 weeks behind]'
+  - - '[Budget]'
+    - '[Green]'
+    - '[Spend 48% vs 50% planned]'
+  - - '[Resources]'
+    - '[Amber]'
+    - '[Business testers stretched]'
+  - - '[Risks]'
+    - '[Amber]'
+    - '[1 high risk open]'
+  notes: 'Define RAG once and use it consistently: green on track, amber at risk with a plan, red off track and needs help.'
+- layout: timeline
+  title: Milestones
+  milestones:
+  - when: '[Done]'
+    what: '[Design approved]'
+  - when: '[Done]'
+    what: '[Build complete]'
+  - when: '[Date]'
+    what: '[Testing complete]'
+  - when: '[Date]'
+    what: '[Go-live]'
+  notes: Mark what is done and what moved since last time.
+- layout: two
+  title: Progress
+  left:
+    heading: Done this period
+    bullets:
+    - '[Achievement]'
+    - '[Achievement]'
+  right:
+    heading: Planned next period
+    bullets:
+    - '[Activity]'
+    - '[Activity]'
+  notes: Short and factual.
+- layout: chart
+  title: Budget
+  chart:
+    categories:
+    - Q1
+    - Q2
+    - Q3
+    - Q4
+    series:
+    - name: Actual
+      values:
+      - 90
+      - 150
+      - 0
+      - 0
+    - name: Forecast
+      values:
+      - 0
+      - 0
+      - 160
+      - 110
+    valueTitle: '[£k per quarter]'
+  commentary:
+  - '[Spend to date vs plan]'
+  - '[Forecast at completion vs budget]'
+  - '[Variance and reason]'
+  notes: Placeholder numbers. Show forecast as well as actuals.
+- layout: table
+  title: Top risks and issues
+  columns:
+  - Item
+  - Type
+  - Impact
+  - Action
+  - Owner
+  rows:
+  - - '[Testers unavailable]'
+    - '[Issue]'
+    - '[Delay]'
+    - '[Backfill agreed]'
+    - '[Name]'
+  - - '[Supplier resource change]'
+    - '[Risk]'
+    - '[Delay]'
+    - '[Named team in contract]'
+    - '[Name]'
+  notes: Only the items the committee should know about or help with.
+- layout: content
+  title: Decisions needed
+  bullets:
+  - '[Decision 1: what, options, recommendation]'
+  - '[Decision 2]'
+  notes: Be specific. If nothing is needed, say so; it shortens the meeting.
+- layout: closing
+  title: Next steps
+  bullets:
+  - '[Action, owner, date]'
+  - '[Action, owner, date]'
+  - '[Next meeting date]'
+  notes: Record decisions and actions in the minutes.

@@ -1,0 +1,106 @@
+# Architecture Principles (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: architecture-principles
+name: Architecture Principles
+format: powerpoint
+category: architecture
+version: '1.0'
+summary: 'A 16:9 deck for publishing architecture principles: what principles are for, the principles by category with statement, rationale and implications, how they are applied and how exceptions work.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Generate a first draft with the Architecture Principles tool, then paste each principle onto its own slide.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Architecture principles
+  title: '[Organisation] architecture principles'
+  subtitle: '[Version and date]'
+  meta: '[Chief architect]   ·   [Approved by, date]'
+  notes: Principles carry weight when they are formally approved.
+- layout: content
+  title: Why principles
+  bullets:
+  - They guide decisions consistently without a meeting for each one.
+  - They make trade-offs explicit and repeatable.
+  - They give review boards a shared basis for approval.
+  notes: Keep it short; most people know why.
+- layout: table
+  title: The principles at a glance
+  columns:
+  - '#'
+  - Principle
+  - Category
+  rows:
+  - - '[P1]'
+    - '[Business value first]'
+    - '[Business]'
+  - - '[P2]'
+    - '[Data is an asset]'
+    - '[Data]'
+  - - '[P3]'
+    - '[Cloud first]'
+    - '[Technology]'
+  - - '[P4]'
+    - '[Secure by design]'
+    - '[Security]'
+  - - '[P5]'
+    - '[Reuse before buy before build]'
+    - '[Application]'
+  notes: Ten to fifteen principles is plenty.
+- layout: section
+  number: '01'
+  title: Business principles
+  notes: One section per category.
+- layout: sidebar
+  title: P1. [Business value first]
+  bullets:
+  - 'Statement: [The principle in one sentence]'
+  - 'Rationale: [Why it matters here]'
+  sidebar:
+    heading: Implications
+    bullets:
+    - '[What teams must do]'
+    - '[What changes]'
+    - '[What it costs]'
+  notes: 'One slide per principle: statement, rationale, implications. Duplicate this slide for each.'
+- layout: sidebar
+  title: P2. [Data is an asset]
+  bullets:
+  - 'Statement: [The principle in one sentence]'
+  - 'Rationale: [Why it matters here]'
+  sidebar:
+    heading: Implications
+    bullets:
+    - '[What teams must do]'
+    - '[What changes]'
+  notes: Duplicate for each principle.
+- layout: content
+  title: How we apply them
+  bullets:
+  - '[Every design document shows alignment with each principle]'
+  - '[The architecture review board checks alignment]'
+  - '[Principles are reviewed every year]'
+  notes: Link to the governance process.
+- layout: two
+  title: Exceptions
+  left:
+    heading: Requesting one
+    bullets:
+    - '[State the principle and why it can''t be met]'
+    - '[Propose an expiry date and a plan]'
+  right:
+    heading: Approving one
+    bullets:
+    - '[Who approves]'
+    - '[Where exceptions are recorded]'
+  notes: Time-bound exceptions are easier to approve.
+- layout: closing
+  title: Questions and feedback
+  bullets:
+  - '[Contact]'
+  - '[Where the principles are published]'
+  notes: Invite challenge; principles improve with use.

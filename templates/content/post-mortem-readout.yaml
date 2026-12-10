@@ -1,0 +1,108 @@
+# Post-Mortem Readout (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: post-mortem-readout
+name: Post-Mortem Readout
+format: powerpoint
+category: operations
+version: '1.0'
+summary: 'A 16:9 deck for presenting a post-incident review: summary, impact, timeline, root cause and contributing factors, what went well and badly, actions with owners, and how progress will be tracked.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Pair it with the Post-Incident Review document. Keep it blameless.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Post-incident review
+  title: '[Incident title]'
+  subtitle: '[Date of incident]   ·   [Severity]'
+  meta: '[Incident lead]   ·   [Readout date]'
+  notes: Present within two weeks of the incident.
+- layout: message
+  label: Summary
+  message: '[What happened, who was affected, for how long, and the main change we are making.]'
+  attribution: '[Blameless review]'
+  notes: Reinforce that this is about systems, not blame.
+- layout: table
+  title: Impact
+  columns:
+  - Who or what
+  - Impact
+  - Measure
+  rows:
+  - - '[Customers]'
+    - '[Could not log in]'
+    - '[12,000 users for 2h 15m]'
+  - - '[SLA]'
+    - '[Breached]'
+    - '[45 min outside target]'
+  notes: Numbers matter.
+- layout: timeline
+  title: Timeline
+  milestones:
+  - when: '[09:02]'
+    what: '[Change deployed]'
+  - when: '[09:10]'
+    what: '[Errors start]'
+  - when: '[09:35]'
+    what: '[Incident declared]'
+  - when: '[11:17]'
+    what: '[Service restored]'
+  notes: Key events only, one time zone.
+- layout: sidebar
+  title: Root cause and contributing factors
+  bullets:
+  - '[Trigger: what started it]'
+  - '[Contributing factor]'
+  - '[Contributing factor]'
+  - '[Why defences did not stop it]'
+  sidebar:
+    heading: Five whys
+    bullets:
+    - '[Why 1 → because …]'
+    - '[Why 2 → because …]'
+    - '[Why 3 → because …]'
+  notes: Incidents rarely have a single cause.
+- layout: comparison
+  title: What went well, what didn't
+  left:
+    heading: Went well
+    bullets:
+    - '[Detection]'
+    - '[Teamwork]'
+  right:
+    heading: Didn't go well
+    bullets:
+    - '[Slow escalation]'
+    - '[Unclear rollback]'
+  notes: Celebrate what worked.
+- layout: table
+  title: Actions
+  columns:
+  - Action
+  - Owner
+  - Due
+  - Ticket
+  rows:
+  - - '[Add canary stage to deployments]'
+    - '[Name]'
+    - '[Date]'
+    - '[Link]'
+  - - '[Alert on login error rate]'
+    - '[Name]'
+    - '[Date]'
+    - '[Link]'
+  - - '[Rehearse rollback quarterly]'
+    - '[Name]'
+    - '[Date]'
+    - '[Link]'
+  notes: Fewer, better actions; each with an owner and date.
+- layout: closing
+  title: How we will track this
+  bullets:
+  - '[Actions reviewed weekly until closed]'
+  - '[Follow-up readout date]'
+  notes: Close the loop.

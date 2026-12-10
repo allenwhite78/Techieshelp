@@ -1,0 +1,164 @@
+# IT Strategy and Roadmap (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: it-strategy-roadmap
+name: IT Strategy and Roadmap
+format: powerpoint
+category: strategy
+version: '1.0'
+summary: 'A 16:9 deck for presenting an IT strategy: where the organisation is going, what IT must enable, the current state, priorities, the roadmap, investment, risks and how progress will be measured.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Charts are native. Right-click → Edit Data to change the numbers.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: IT strategy
+  title: '[Organisation] IT strategy [2027–2030]'
+  subtitle: '[One line on what IT will make possible]'
+  meta: '[Presenter, role]   ·   [Date]   ·   [Version 0.1]'
+  notes: Name the period and the outcome. The audience should know from the title what the strategy is for.
+- layout: agenda
+  title: Agenda
+  items:
+  - Where the business is going
+  - Where we are today
+  - Our priorities
+  - The roadmap
+  - Investment and benefits
+  - Risks and how we will measure progress
+  notes: Keep to the main sections.
+- layout: message
+  label: Our ambition
+  message: '[One sentence on what IT will enable for the organisation by the end of the period.]'
+  attribution: '[Executive sponsor]'
+  notes: A memorable statement in business language. Avoid technology terms here.
+- layout: content
+  title: What the business needs from IT
+  bullets:
+  - '[Business goal and what it needs from technology]'
+  - '[Business goal and what it needs]'
+  - '[Regulatory or market pressure]'
+  - '[Customer or staff expectation]'
+  notes: Start from the business strategy. Each point should be recognisable to a non-technical director.
+- layout: comparison
+  title: Where we are today
+  left:
+    heading: Strengths
+    bullets:
+    - '[What works well]'
+    - '[Capability to build on]'
+  right:
+    heading: Gaps and risks
+    bullets:
+    - '[Technical debt or unsupported systems]'
+    - '[Skills or capacity gap]'
+    - '[Security exposure]'
+  notes: Be honest about the gaps; credibility comes from naming them.
+- layout: table
+  title: Strategic priorities
+  columns:
+  - Priority
+  - What it means
+  - Outcome measure
+  rows:
+  - - '[1. Modern workplace]'
+    - '[Secure access from anywhere]'
+    - '[Staff satisfaction with IT]'
+  - - '[2. Data and insight]'
+    - '[Trusted data for decisions]'
+    - '[Reports from one source]'
+  - - '[3. Resilient platforms]'
+    - '[Retire unsupported systems]'
+    - '[Systems out of support: 0]'
+  - - '[4. Cyber security]'
+    - '[Reduce the likelihood and impact of attacks]'
+    - '[Cyber Essentials Plus achieved]'
+  notes: Three to five priorities. Each needs a measure the board can track.
+- layout: timeline
+  title: Roadmap
+  milestones:
+  - when: '[Year 1 H1]'
+    what: '[Foundations: identity, network]'
+  - when: '[Year 1 H2]'
+    what: '[Retire legacy ERP]'
+  - when: '[Year 2]'
+    what: '[Data platform live]'
+  - when: '[Year 3]'
+    what: '[Automation at scale]'
+  notes: A high-level view. Keep the detailed plan in an appendix or a separate roadmap tool.
+- layout: chart
+  title: Investment profile
+  chart:
+    categories:
+    - Year 1
+    - Year 2
+    - Year 3
+    series:
+    - name: Change (one-off)
+      values:
+      - 800
+      - 600
+      - 300
+    - name: Run (recurring)
+      values:
+      - 1200
+      - 1250
+      - 1300
+    valueTitle: '[£k]'
+  commentary:
+  - '[Total investment over the period]'
+  - '[How run costs change as legacy is retired]'
+  - '[Benefits expected]'
+  notes: Placeholder numbers. Split change from run so the board sees both.
+- layout: table
+  title: Risks
+  columns:
+  - Risk
+  - Impact
+  - Mitigation
+  - Owner
+  rows:
+  - - '[Skills shortage]'
+    - '[Delays]'
+    - '[Partner support; training plan]'
+    - '[Name]'
+  - - '[Competing priorities]'
+    - '[Benefits slip]'
+    - '[Quarterly portfolio review]'
+    - '[Name]'
+  notes: The top risks to delivering the strategy, not every project risk.
+- layout: table
+  title: How we will measure progress
+  columns:
+  - Measure
+  - Today
+  - Target
+  - Reported
+  rows:
+  - - '[Systems out of support]'
+    - '[7]'
+    - '[0]'
+    - '[Quarterly]'
+  - - '[Critical incidents per quarter]'
+    - '[5]'
+    - '[≤ 2]'
+    - '[Quarterly]'
+  - - '[User satisfaction]'
+    - '[62%]'
+    - '[80%]'
+    - '[Yearly]'
+  notes: Few measures, reported regularly. These become the scorecard for the quarterly IT update.
+- layout: closing
+  title: What we are asking for
+  bullets:
+  - '[Endorse the strategy and priorities]'
+  - '[Approve the year 1 investment]'
+  - '[Agree quarterly progress reporting]'
+  notes: End with the decision you need.
+- layout: toolkit
+  title: Toolkit
+  notes: Editable line icons. Copy what you need, then delete this slide.

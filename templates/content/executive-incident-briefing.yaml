@@ -1,0 +1,95 @@
+# Executive Incident Briefing (PowerPoint). Content is ours; [bracketed] prompts are placeholders to replace.
+slug: executive-incident-briefing
+name: Executive Incident Briefing
+format: powerpoint
+category: operations
+version: '1.0'
+summary: 'A short 16:9 deck for briefing executives during or after a major incident: what happened, impact, what is being done, customer and regulatory position, decisions needed and the next update.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Keep it short. Executives need impact, actions and decisions, not technical detail.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Incident briefing
+  title: '[Incident title]'
+  subtitle: '[Status: ongoing / resolved]'
+  meta: '[Incident lead]   ·   [Date and time of briefing]'
+  notes: Put the time of the briefing on the title; facts change quickly.
+- layout: message
+  label: Summary
+  message: '[In one or two sentences: what happened, what is affected now and when we expect it to be fixed.]'
+  attribution: '[Severity 1]'
+  notes: Say what you know and what you don't. Don't speculate on cause in the first briefing.
+- layout: table
+  title: Impact
+  columns:
+  - Who or what
+  - Impact
+  - Since
+  rows:
+  - - '[Customers]'
+    - '[Cannot place orders online]'
+    - '[09:02]'
+  - - '[Staff]'
+    - '[Email delayed]'
+    - '[09:15]'
+  - - '[Revenue]'
+    - '[Estimated £x per hour]'
+    - '[—]'
+  notes: Impact in business terms. Numbers help.
+- layout: timeline
+  title: Timeline so far
+  milestones:
+  - when: '[09:02]'
+    what: '[Problem detected]'
+  - when: '[09:20]'
+    what: '[Incident declared]'
+  - when: '[10:05]'
+    what: '[Workaround in place]'
+  - when: '[Next]'
+    what: '[Fix expected by 13:00]'
+  notes: Key events only.
+- layout: two
+  title: What we are doing
+  left:
+    heading: Actions under way
+    bullets:
+    - '[Action, owner]'
+    - '[Action, owner]'
+  right:
+    heading: Help we have
+    bullets:
+    - '[Supplier engaged]'
+    - '[Extra staff on the bridge]'
+  notes: Show the incident is under control.
+- layout: two
+  title: Customers, regulators and media
+  left:
+    heading: Communications
+    bullets:
+    - '[Status page updated hourly]'
+    - '[Key customers called]'
+  right:
+    heading: Obligations
+    bullets:
+    - '[Regulator notification: required? by when?]'
+    - '[Personal data involved: yes / no / unknown]'
+  notes: If personal data may be involved, the 72-hour ICO clock may already be running. Involve the DPO early.
+- layout: content
+  title: Decisions needed
+  bullets:
+  - '[Decision, options, recommendation, by when]'
+  notes: Ask clearly. Executives can help with money, people and external calls.
+- layout: closing
+  title: Next update
+  bullets:
+  - '[Time of next briefing]'
+  - '[What will have changed by then]'
+  - '[Who to contact meanwhile]'
+  notes: Commit to a time and keep it.

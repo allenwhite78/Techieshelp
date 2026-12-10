@@ -1,0 +1,68 @@
+# ArchiMate and C4 Diagram Kit (PowerPoint). Frames only; no third-party stencils. Content is ours; [bracketed] prompts are placeholders to replace.
+slug: archimate-c4-diagram-kit
+name: ArchiMate and C4 Diagram Kit
+format: powerpoint
+category: architecture
+version: '1.0'
+summary: 'A 16:9 deck of ready-made diagram frames for ArchiMate and C4: layered and application views, C4 context, container and component frames, a legend slide and editable line icons.'
+slides:
+- layout: content
+  title: How to use this deck
+  bullets:
+  - Delete this slide before you present.
+  - Replace every [bracketed prompt]. The speaker notes on each slide say what the audience will look for.
+  - Keep to one message per slide; move detail to an appendix.
+  - 'Re-brand in one click: Design → Variants → Colors (and Fonts).'
+  - Each diagram slide is a frame with guidance. Draw with PowerPoint shapes or paste from your modelling tool.
+  - For the notation itself, see the free ArchiMate and C4 cheat sheets on techieshelp.com.
+  notes: This slide is for you, not the audience. Every layout (Home → Layout) is a named TH layout with real placeholders, so new slides keep the look.
+- layout: title
+  label: Diagram kit
+  title: ArchiMate and C4 diagram kit
+  subtitle: '[Your project or organisation]'
+  meta: '[Author]   ·   [Date]'
+  notes: Delete the frames you do not need.
+- layout: section
+  number: '01'
+  title: C4 diagrams
+  notes: C4 works well for software and delivery teams.
+- layout: diagram
+  title: System context (C4 level 1)
+  caption: '[Figure: the system in the middle, the people who use it and the systems it talks to. Label every line with what flows.]'
+  notes: One box for your system. Keep it to about ten elements.
+- layout: diagram
+  title: Containers (C4 level 2)
+  caption: '[Figure: applications, APIs, databases and queues inside the system, with technology on each and protocols on the lines.]'
+  notes: Containers are things that run or store data, not Docker containers specifically.
+- layout: diagram
+  title: Components (C4 level 3)
+  caption: '[Figure: the main components inside one container and how they interact.]'
+  notes: Only draw this level where it helps.
+- layout: section
+  number: '02'
+  title: ArchiMate views
+  notes: ArchiMate suits enterprise and cross-domain views.
+- layout: diagram
+  title: Layered view
+  caption: '[Figure: business layer (actors, processes, services), application layer (components, services) and technology layer (nodes, system software), with serving and realisation lines.]'
+  notes: 'Use the ArchiMate layer colours: yellow business, blue application, green technology.'
+- layout: diagram
+  title: Application cooperation view
+  caption: '[Figure: application components and the flows between them, grouped by domain.]'
+  notes: Good for integration landscapes.
+- layout: table
+  title: Legend
+  columns:
+  - Symbol
+  - Meaning
+  rows:
+  - - '[Shape]'
+    - '[Element type]'
+  - - '[Line style]'
+    - '[Relationship type]'
+  - - '[Colour]'
+    - '[Layer or status]'
+  notes: Always include a legend when sharing outside the architecture team.
+- layout: toolkit
+  title: Toolkit
+  notes: Editable line icons for informal diagrams. Copy what you need, then delete this slide.
