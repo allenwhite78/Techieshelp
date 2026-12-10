@@ -10,7 +10,7 @@ import type { GuideSeed } from '.'
 
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
-  rings: { title: 'Configure Windows update rings in Intune', url: `${LEARN}/intune/intune-service/protect/windows-10-update-rings` },
+  rings: { title: 'Configure Windows update rings in Intune', url: `${LEARN}/intune/device-updates/windows/manage-update-rings` },
   settings: { title: 'Windows update ring settings reference', url: `${LEARN}/intune/device-updates/windows/ref-update-ring-settings` },
 }
 
