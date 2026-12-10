@@ -6,6 +6,8 @@
  *     still matches what was last seeded (`seedHash`); if someone edited it in the admin panel, it is skipped and
  *     reported, so a fix made from a refresh task is never lost.
  *   - lock-out-risk guides are seeded as drafts with "Needs Chalks' review" ticked, whatever the seed says
+ *   - related tools, walkthroughs, articles, guides and cheat sheets are filled from each seed's `related` only
+ *     where that field is empty, so picks changed in the admin panel are kept
  *
  * On the server:  docker compose --profile seed run --rm techieshelp-seed npm run sync:guides
  */
@@ -54,7 +56,7 @@ for (const p of GUIDE_PLAN) {
 for (const g of GUIDE_SEEDS as GuideSeed[]) {
   const plan = GUIDE_PLAN.find((p) => p.slug === g.slug)
   const lockout = !!(plan?.lockoutRisk || g.needsChalksReview)
-  const { vendors, lastReviewedAt, reviewedBy, reviewNotes, freshness: _f, createdAt: _c, updatedAt: _u, contentUpdatedAt: _cu, publishedAt: _p, chalksApproved: _a, ...content } = g
+  const { vendors, related: _r, lastReviewedAt, reviewedBy, reviewNotes, freshness: _f, createdAt: _c, updatedAt: _u, contentUpdatedAt: _cu, publishedAt: _p, chalksApproved: _a, ...content } = g
   const data: Record<string, unknown> = { ...content, vendors: ids(vendors), needsChalksReview: lockout, reviewIntervalDays: g.reviewIntervalDays ?? 180 }
   if (lockout) data.status = 'draft'
   const src = hashOf(data)
@@ -79,5 +81,34 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   await stamp(found.id)
   updated++
 }
+// Related content: by slug, filled only where the admin copy is empty.
+const idsBy = async (collection: 'apps' | 'walkthroughs' | 'articles' | 'guides', slugs: string[] = []) => {
+  if (!slugs.length) return { ids: [] as number[], missing: [] as string[] }
+  const r = await payload.find({ collection, where: { slug: { in: slugs } }, limit: slugs.length, depth: 0, ...(collection === 'guides' ? { draft: true } : {}) } as never)
+  const bySlug = new Map((r.docs as unknown as (Doc & { slug: string })[]).map((d) => [d.slug, d.id]))
+  return { ids: slugs.map((x) => bySlug.get(x)).filter((x): x is number => typeof x === 'number'), missing: slugs.filter((x) => !bySlug.has(x)).map((x) => `${collection}/${x}`) }
+}
+let linked = 0
+const missing = new Set<string>()
+for (const g of GUIDE_SEEDS as GuideSeed[]) {
+  const found = await findGuide(g.slug)
+  if (!found) continue
+  const want: Record<string, unknown> = {}
+  const rel: [string, 'apps' | 'walkthroughs' | 'articles' | 'guides', string[] | undefined][] = [
+    ['relatedApps', 'apps', g.related.tools], ['relatedWalkthroughs', 'walkthroughs', g.related.walkthroughs],
+    ['relatedArticles', 'articles', g.related.articles], ['relatedGuides', 'guides', g.related.guides],
+  ]
+  for (const [field, collection, slugs] of rel) {
+    if (!empty(found[field]) || !slugs?.length) continue
+    const r = await idsBy(collection, slugs)
+    r.missing.forEach((m) => missing.add(m))
+    if (r.ids.length) want[field] = r.ids
+  }
+  if (empty(found.relatedCheatSheets) && g.related.cheatSheets?.length) want.relatedCheatSheets = g.related.cheatSheets
+  if (!Object.keys(want).length) continue
+  await payload.update({ collection: 'guides', id: found.id, data: want as never })
+  linked++
+}
+log(`related ✓  ${linked} guide(s) linked${missing.size ? `; not in the database yet (run their sync first): ${[...missing].join(', ')}` : ''}`)
 log(`guides ✓  ${planned} planned, ${created} created, ${updated} updated${skipped.length ? `, ${skipped.length} skipped (edited in admin: ${skipped.join(', ')})` : ''}`)
 process.exit(0)

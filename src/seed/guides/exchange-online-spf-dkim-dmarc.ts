@@ -227,6 +227,7 @@ export const exchangeOnlineSpfDkimDmarc: GuideSeed = {
     { item: 'Third-party and bulk senders on subdomains with their own SPF, DKIM and DMARC' },
     { item: 'Parked domains and an unused onmicrosoft.com domain at v=spf1 -all and p=reject' },
   ],
+  related: { tools: ['email-auth-record-generator', 'dns-record-generator', 'email-header-analyzer', 'mail-flow-troubleshooter'], walkthroughs: ['mail-flow-spf-dkim-dmarc', 'dns-resolution', 'exchange-hybrid-mail-routing'], articles: ['spf-dkim-dmarc-setup-guide', 'email-not-delivered-ndr-spf-dmarc-troubleshooting', 'how-to-read-email-headers-phishing', 'dns-records-explained'], cheatSheets: ['spf-dkim-dmarc', 'exchange-online-powershell', 'dns-record-types'], guides: ['entra-id-tenant-security-baseline'] },
   nextSteps: [
     { label: 'Email authentication record generator', href: '/apps/email-auth-record-generator' },
     { label: 'Email header analyser', href: '/apps/email-header-analyzer' },

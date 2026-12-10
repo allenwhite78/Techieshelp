@@ -23,6 +23,8 @@ const internalRead: FieldAccess = ({ req: { user } }) => isEditor(user as U) || 
 const readGuides: Access = ({ req: { user } }) => (isEditor(user as U) || isFreshnessBot(user as U) ? true : { status: { in: ['published', 'planned'] } })
 
 const INTERNAL_KEYS = ['freshness', 'lastReviewedAt', 'reviewedBy', 'reviewNotes', 'reviewIntervalDays', 'seedHash']
+/** Links to other pages aren't guide content: changing them doesn't move the "Updated" date. */
+const NOT_CONTENT = [...INTERNAL_KEYS, 'relatedApps', 'relatedWalkthroughs', 'relatedArticles', 'relatedGuides', 'relatedCheatSheets']
 
 const validate: CollectionBeforeValidateHook = ({ data, originalDoc, req }) => {
   if (isFreshnessBot(req.user as U)) return data
@@ -45,7 +47,7 @@ const beforeChange: CollectionBeforeChangeHook = async (args) => {
   }
   if (data.status === 'published' && !(originalDoc?.publishedAt || data.publishedAt)) data.publishedAt = new Date().toISOString()
   // The "Updated" date moves only for content changes, not freshness runs or review bookkeeping.
-  const strip = (o?: Record<string, unknown>) => (o ? Object.fromEntries(Object.entries(o).filter(([k]) => !INTERNAL_KEYS.includes(k))) : o)
+  const strip = (o?: Record<string, unknown>) => (o ? Object.fromEntries(Object.entries(o).filter(([k]) => !NOT_CONTENT.includes(k))) : o)
   const shadow = strip(data) as Record<string, unknown>
   await stampContentDate({ ...args, data: shadow, originalDoc: strip(originalDoc) } as never)
   data.contentHash = shadow.contentHash
@@ -278,6 +280,7 @@ export const Guides: CollectionConfig = {
     { name: 'difficulty', type: 'select', required: true, defaultValue: 'intermediate', options: Object.entries(DIFFICULTY_LABELS).map(([value, label]) => ({ label, value })), admin: { position: 'sidebar' } },
     { name: 'relatedApps', label: 'Related tools', type: 'relationship', relationTo: 'apps', hasMany: true, admin: { position: 'sidebar' } },
     { name: 'relatedWalkthroughs', type: 'relationship', relationTo: 'walkthroughs', hasMany: true, admin: { position: 'sidebar' } },
+    { name: 'relatedArticles', type: 'relationship', relationTo: 'articles', hasMany: true, admin: { position: 'sidebar' } },
     { name: 'relatedGuides', type: 'relationship', relationTo: 'guides', hasMany: true, admin: { position: 'sidebar' } },
     { name: 'relatedCheatSheets', type: 'text', hasMany: true, admin: { position: 'sidebar', description: 'Cheat sheet slugs.' } },
     audiencesField(['administrator', 'engineer']),

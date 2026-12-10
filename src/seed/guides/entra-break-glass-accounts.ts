@@ -225,6 +225,7 @@ export const entraBreakGlassAccounts: GuideSeed = {
     { item: '{{groupName}} excluded from every enabled blocking Conditional Access policy' },
     { item: 'Critical alert on any sign-in; drill done in the last 90 days' },
   ],
+  related: { tools: ['entra-role-finder', 'password-key-generator', 'conditional-access-planner'], walkthroughs: ['passkeys-webauthn', 'entra-pim-activation', 'conditional-access-evaluation'], articles: ['least-privilege-entra-admin-roles', 'password-passphrase-api-key-strength-entropy'], cheatSheets: ['graph-powershell-m365', 'kql'], guides: ['entra-id-tenant-security-baseline', 'conditional-access-baseline'] },
   nextSteps: [
     { label: 'Conditional Access baseline policy set', href: '/guides/conditional-access-baseline' },
     { label: 'Microsoft Entra ID tenant security baseline', href: '/guides/entra-id-tenant-security-baseline' },

@@ -3,13 +3,15 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
-import { AppCard } from '@/components/Cards'
+import { AppCard, ArticleCard } from '@/components/Cards'
+import ShareBar from '@/components/ShareBar'
+import { CHEATSHEETS } from '@/cheatsheets/catalogue'
 import { Faq, InShort, KeyPoints } from '@/components/Blocks'
 import { objs } from '@/lib/taxonomy'
 import { pageMeta } from '@/lib/seo'
 import { absoluteUrl, formatDate } from '@/lib/site'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
-import type { App, Guide, Walkthrough } from '@/payload-types'
+import type { App, Article, Guide, Walkthrough } from '@/payload-types'
 import { asGuideData, getGuide, vendorsOf } from '@/guides/data'
 import { guideSeoTitle, toPublicGuide, updatedDate } from '@/guides/public'
 import { guideLd } from '@/guides/ld'
@@ -76,8 +78,23 @@ export default async function GuidePage({ params }: P) {
   const vendorNames = vendors.map((v) => v.name)
   const tools = objs<App>(doc.relatedApps).filter((a) => a.status === 'live' || a.status === 'beta')
   const walks = objs<Walkthrough>(doc.relatedWalkthroughs).filter((w) => w.status !== 'planned')
+  const articles = objs<Article>(doc.relatedArticles).filter((a) => a._status === 'published')
+  const sheets = (doc.relatedCheatSheets ?? []).map((slug) => ({ slug, title: CHEATSHEETS.find((c) => c.slug === slug)?.title ?? slug.replace(/-/g, ' ') }))
   const more = objs<Guide>(doc.relatedGuides).filter((x) => x.status === 'published' || x.status === 'planned')
   const sources = [...new Map(g.steps.flatMap((s) => s.sources ?? []).map((s) => [s.url, s])).values()]
+
+  const toc = [
+    { id: 'before-you-start', text: 'Before you start' },
+    ...(scene ? [{ id: 'what-youll-build', text: 'What you’ll build' }] : []),
+    ...(vars.length ? [{ id: 'your-values', text: 'Your values' }] : []),
+    { id: 'steps', text: `Steps (${g.steps.length})` },
+    ...(g.finalChecks ? [{ id: 'final-checks', text: 'Final checks' }] : []),
+    ...(g.goodLooksLike?.length ? [{ id: 'what-good-looks-like', text: 'What good looks like' }] : []),
+    ...(g.lockout?.undo ? [{ id: 'undo-lockout', text: 'Undo a lock-out' }] : []),
+    ...(g.teardown ? [{ id: 'tidy-up', text: 'Tidy up and costs' }] : []),
+    ...(g.faqs?.length ? [{ id: 'faqs', text: 'Questions people ask' }] : []),
+    ...(sources.length ? [{ id: 'sources', text: 'Sources' }] : []),
+  ]
 
   return (
     <div className="wrap gd-page">
@@ -98,6 +115,8 @@ export default async function GuidePage({ params }: P) {
         <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.publishedAt ?? doc.createdAt)} /><ItemEngage itemType="guide" slug={doc.slug} title={doc.title} /></div>
       </header>
 
+      <div className="with-aside gd-layout">
+      <div className="gd-content">
       <InShort text={g.inShort} />
       <KeyPoints items={g.keyPoints} />
 
@@ -144,13 +163,33 @@ export default async function GuidePage({ params }: P) {
         {walks.length > 0 && (
           <section aria-labelledby="walkthroughs"><h2 className="sub" id="walkthroughs">See how it works</h2><div className="wt-grid">{walks.map((w) => <WalkthroughCard key={w.id} w={w} />)}</div></section>
         )}
-        {!!doc.relatedCheatSheets?.length && (
-          <section aria-labelledby="cheat-sheets"><h2 className="sub" id="cheat-sheets">Cheat sheets</h2><ul>{doc.relatedCheatSheets.map((s) => <li key={s}><Link href={`/cheat-sheets/${s}`}>{s.replace(/-/g, ' ')}</Link></li>)}</ul></section>
+        {articles.length > 0 && (
+          <section aria-labelledby="reading"><h2 className="sub" id="reading">Related reading</h2><div className="grid">{articles.map((a) => <ArticleCard key={a.id} article={a} />)}</div></section>
         )}
         {more.length > 0 && (
           <section aria-labelledby="more-guides"><h2 className="sub" id="more-guides">Related guides</h2><div className="grid">{more.map((m) => <GuideCard key={m.id} g={m} />)}</div></section>
         )}
         {vendors.length > 0 && <p className="muted gd-trademark">{vendors.map((v) => v.trademarkNote || trademarkLine(v.name, doc.product && (v.products ?? []).some((p) => p.name === doc.product) ? [doc.product] : [])).join(' ')}</p>}
+      </div>
+      </div>
+      <aside className="gd-side" aria-label="About this guide">
+        <nav className="toc" aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+        </nav>
+        {tools.length > 0 && (
+          <nav className="toc gd-side-tools" aria-labelledby="side-tools"><h2 id="side-tools">Free tools for this</h2>
+            <ul>{tools.map((a) => <li key={a.id}><Link prefetch={false} href={`/apps/${a.slug}`}><span className="gd-glyph" aria-hidden="true">{a.icon || '⌘'}</span><span><b>{a.name}</b><small>{a.tagline}</small></span></Link></li>)}</ul>
+          </nav>
+        )}
+        {sheets.length > 0 && (
+          <section className="toc" aria-labelledby="cheat-sheets"><h2 id="cheat-sheets">Cheat sheets</h2><ul>{sheets.map((c) => <li key={c.slug}><Link href={`/cheat-sheets/${c.slug}`}>{c.title}</Link></li>)}</ul></section>
+        )}
+        <div className="share-block" style={{ marginTop: 0 }}>
+          <p>Share this guide</p>
+          <ShareBar title={g.title} url={url} compact />
+        </div>
+      </aside>
       </div>
     </div>
   )
