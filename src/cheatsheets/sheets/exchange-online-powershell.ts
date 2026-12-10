@@ -1,0 +1,115 @@
+import type { Sheet } from '../types'
+
+export const sheet: Sheet = {
+  slug: 'exchange-online-powershell',
+  title: 'Exchange Online PowerShell cheat sheet',
+  area: 'windows-m365',
+  summary: 'Exchange Online from the shell: connecting, mailboxes and shared mailboxes, Full Access, Send As and calendar permissions, forwarding and inbox rules, message trace and transport rules.',
+  description: 'Exchange Online PowerShell on one page: connecting, shared mailboxes, permissions, calendars, forwarding and inbox rules, message trace and mail flow rules.',
+  inShort:
+    'The ExchangeOnlineManagement module connects with Connect-ExchangeOnline. Use the faster Get-EXO cmdlets for reading mailboxes and statistics. Mailbox permissions come in three kinds: Full Access (Add-MailboxPermission), Send As (Add-RecipientPermission) and Send on Behalf (Set-Mailbox). Get-MessageTraceV2 shows where a message went; after a compromise, check inbox rules and forwarding first.',
+  version: '1.0',
+  checked: '2026-12-10',
+  pages: 2,
+  tools: ['mail-flow-troubleshooter', 'mailbox-type-chooser', 'powershell-admin-builder'],
+  walkthroughs: ['exchange-hybrid-mail-routing', 'mail-flow-spf-dkim-dmarc'],
+  sheets: ['powershell-essentials', 'graph-powershell-m365', 'spf-dkim-dmarc'],
+  articles: ['shared-mailbox-vs-group-vs-distribution-list', 'email-not-delivered-ndr-spf-dmarc-troubleshooting', 'incident-response-first-hour-m365-phishing-ransomware'],
+  sources: [
+    { title: 'Microsoft Learn: Connect to Exchange Online PowerShell', url: 'https://learn.microsoft.com/powershell/exchange/connect-to-exchange-online-powershell' },
+    { title: 'Microsoft Learn: Exchange Online PowerShell V3 module', url: 'https://learn.microsoft.com/powershell/exchange/exchange-online-powershell-v2' },
+    { title: 'Microsoft Learn: Get-MessageTraceV2', url: 'https://learn.microsoft.com/powershell/module/exchangepowershell/get-messagetracev2' },
+    { title: 'Microsoft Learn: Manage permissions for recipients in Exchange Online', url: 'https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients' },
+  ],
+  faqs: [
+    { question: 'How do I give someone access to a shared mailbox?', answer: 'Add-MailboxPermission -Identity shared@contoso.com -User priya@contoso.com -AccessRights FullAccess to open it, and Add-RecipientPermission -Trustee priya@contoso.com -AccessRights SendAs to send as it.' },
+    { question: 'How do I stop a shared mailbox auto-mapping in Outlook?', answer: 'Add the Full Access permission with -AutoMapping $false. To change an existing one, remove the permission and add it again with that switch.' },
+    { question: 'How do I trace a message in Exchange Online?', answer: 'Get-MessageTraceV2 -SenderAddress or -RecipientAddress with -StartDate and -EndDate, then Get-MessageTraceDetailV2 for the events of one message. It covers the last 90 days, up to 10 days per query.' },
+    { question: 'How do I find mailboxes that forward mail outside the company?', answer: 'Get-EXOMailbox -ResultSize Unlimited -Properties ForwardingSmtpAddress, ForwardingAddress and filter for non-empty values, then check inbox rules with Get-InboxRule as well.' },
+  ],
+  blocks: [
+    {
+      kind: 'commands',
+      title: 'Connect',
+      lang: 'powershell',
+      items: [
+        { cmd: 'Install-Module ExchangeOnlineManagement -Scope CurrentUser', desc: 'Install the module' },
+        { cmd: 'Connect-ExchangeOnline -UserPrincipalName admin@contoso.com', desc: 'Sign in with MFA' },
+        { cmd: 'Get-ConnectionInformation', desc: 'Current connections' },
+        { cmd: 'Disconnect-ExchangeOnline -Confirm:$false', desc: 'Sign out' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Mailboxes',
+      lang: 'powershell',
+      items: [
+        { cmd: 'Get-EXOMailbox -ResultSize Unlimited -RecipientTypeDetails SharedMailbox', desc: 'All shared mailboxes' },
+        { cmd: 'Get-EXOMailboxStatistics priya@contoso.com | Select-Object DisplayName, TotalItemSize, ItemCount', desc: 'Size and item count' },
+        { cmd: 'New-Mailbox -Shared -Name "Service Desk" -PrimarySmtpAddress servicedesk@contoso.com', desc: 'New shared mailbox' },
+        { cmd: 'Set-Mailbox sam@contoso.com -Type Shared', desc: 'Convert a leaver’s mailbox to shared' },
+        { cmd: 'Set-Mailbox priya@contoso.com -EmailAddresses @{add="p.shah@contoso.com"}', desc: 'Add an alias' },
+        { cmd: 'Set-Mailbox priya@contoso.com -LitigationHoldEnabled $true', desc: 'Litigation hold' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Permissions',
+      lang: 'powershell',
+      items: [
+        { cmd: 'Add-MailboxPermission servicedesk@contoso.com -User priya@contoso.com -AccessRights FullAccess -AutoMapping $false', desc: 'Full Access, without auto-mapping' },
+        { cmd: 'Add-RecipientPermission servicedesk@contoso.com -Trustee priya@contoso.com -AccessRights SendAs -Confirm:$false', desc: 'Send As' },
+        { cmd: 'Set-Mailbox servicedesk@contoso.com -GrantSendOnBehalfTo @{add="priya@contoso.com"}', desc: 'Send on Behalf' },
+        { cmd: 'Get-EXOMailboxPermission servicedesk@contoso.com', desc: 'Who has Full Access' },
+        { cmd: 'Add-MailboxFolderPermission "board@contoso.com:\\Calendar" -User sam@contoso.com -AccessRights Editor', desc: 'Calendar access' },
+        { cmd: 'Get-EXOMailboxFolderPermission "board@contoso.com:\\Calendar"', desc: 'Calendar permissions' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Forwarding, rules and out of office',
+      lang: 'powershell',
+      items: [
+        { cmd: 'Get-InboxRule -Mailbox priya@contoso.com | Select-Object Name, Enabled, ForwardTo, RedirectTo, DeleteMessage', desc: 'Inbox rules (check after a compromise)' },
+        { cmd: 'Get-EXOMailbox -ResultSize Unlimited -Properties ForwardingSmtpAddress | Where-Object ForwardingSmtpAddress', desc: 'Mailboxes forwarding externally' },
+        { cmd: 'Set-Mailbox sam@contoso.com -ForwardingSmtpAddress $null -DeliverToMailboxAndForward $false', desc: 'Remove forwarding' },
+        { cmd: 'Set-MailboxAutoReplyConfiguration sam@contoso.com -AutoReplyState Enabled -InternalMessage "Sam has left; contact servicedesk@contoso.com."', desc: 'Out of office' },
+      ],
+    },
+    {
+      kind: 'commands',
+      title: 'Message trace and mail flow',
+      lang: 'powershell',
+      items: [
+        { cmd: 'Get-MessageTraceV2 -RecipientAddress priya@contoso.com -StartDate (Get-Date).AddDays(-2) -EndDate (Get-Date)', desc: 'Messages to a user, last 2 days' },
+        { cmd: 'Get-MessageTraceV2 -SenderAddress invoices@fabrikam.com -Status Failed', desc: 'Failed messages from a sender' },
+        { cmd: 'Get-MessageTraceDetailV2 -MessageTraceId $id -RecipientAddress priya@contoso.com', desc: 'Events for one message' },
+        { cmd: 'Get-TransportRule | Select-Object Name, State, Priority', desc: 'Mail flow rules' },
+        { cmd: 'Get-QuarantineMessage -RecipientAddress priya@contoso.com', desc: 'Quarantined mail' },
+      ],
+    },
+    {
+      kind: 'table',
+      title: 'Permission types',
+      columns: ['Permission', 'Lets the user', 'Cmdlet'],
+      mono: [2],
+      rows: [
+        ['Full Access', 'Open the mailbox and read everything', 'Add-MailboxPermission'],
+        ['Send As', 'Send as if they were the mailbox', 'Add-RecipientPermission'],
+        ['Send on Behalf', 'Send “on behalf of” the mailbox', 'Set-Mailbox -GrantSendOnBehalfTo'],
+        ['Folder', 'Access one folder, e.g. a calendar', 'Add-MailboxFolderPermission'],
+      ],
+    },
+    {
+      kind: 'gotchas',
+      title: 'Traps',
+      items: [
+        'Full Access does not include Send As: grant both if needed.',
+        'Permission changes can take up to an hour to show in Outlook.',
+        'Get-MessageTrace is being replaced by Get-MessageTraceV2: update scripts.',
+        'Shared mailboxes over 50 GB, or with an archive or hold, need a licence.',
+        'Use -ResultSize Unlimited, or you only get the first 1,000 results.',
+      ],
+    },
+  ],
+}

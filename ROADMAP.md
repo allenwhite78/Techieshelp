@@ -541,7 +541,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 |---|---|---|---|---|
 | **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131), the Oracle Fusion walkthroughs (108–117), the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186) and the SAP walkthroughs (187–200): all 200 built. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
-| **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 21 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4, TOGAF, and Linux and DevOps (permissions, systemd, Vim, Git, Docker, kubectl, cron, Bash, SSH). |
+| **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 28 of 36 live: networking, ArchiMate 3.2, C4, TOGAF, all of Windows and Microsoft 365 (PowerShell, Graph, Exchange Online, event IDs, Kerberos/NTLM, Robocopy, Group Policy, Conditional Access, Windows builds), and Linux and DevOps (permissions, systemd, Vim, Git, Docker, kubectl, cron, Bash, SSH). |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | 🧪 Beta | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
@@ -755,7 +755,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Cheat sheets
 
-21 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
+28 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
 
 | # | Cheat sheet | Area | Status |
 |---|---|---|---|
@@ -766,14 +766,14 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 5 | **HTTP status codes** <br>`/cheat-sheets/http-status-codes` | Networking | ✅ Live |
 | 6 | **TLS versions and cipher suites** <br>`/cheat-sheets/tls-versions-cipher-suites` | Networking | ✅ Live |
 | 7 | **SPF, DKIM and DMARC syntax** <br>`/cheat-sheets/spf-dkim-dmarc` | Networking | ✅ Live |
-| 8 | **PowerShell essentials** <br>`/cheat-sheets/powershell-essentials` | Windows and Microsoft 365 | 📋 Planned |
-| 9 | **Microsoft Graph PowerShell for M365 admins** <br>`/cheat-sheets/graph-powershell-m365` | Windows and Microsoft 365 | 📋 Planned |
-| 10 | **Exchange Online PowerShell** <br>`/cheat-sheets/exchange-online-powershell` | Windows and Microsoft 365 | 📋 Planned |
-| 11 | **Windows security event IDs** <br>`/cheat-sheets/windows-security-event-ids` | Windows and Microsoft 365 | 📋 Planned |
+| 8 | **PowerShell essentials** <br>`/cheat-sheets/powershell-essentials` | Windows and Microsoft 365 | ✅ Live |
+| 9 | **Microsoft Graph PowerShell for M365 admins** <br>`/cheat-sheets/graph-powershell-m365` | Windows and Microsoft 365 | ✅ Live |
+| 10 | **Exchange Online PowerShell** <br>`/cheat-sheets/exchange-online-powershell` | Windows and Microsoft 365 | ✅ Live |
+| 11 | **Windows security event IDs** <br>`/cheat-sheets/windows-security-event-ids` | Windows and Microsoft 365 | ✅ Live |
 | 12 | **Kerberos and NTLM: ports and flow** <br>`/cheat-sheets/kerberos-ntlm` | Windows and Microsoft 365 | ✅ Live |
-| 13 | **Robocopy** <br>`/cheat-sheets/robocopy` | Windows and Microsoft 365 | 📋 Planned |
-| 14 | **Group Policy processing order** <br>`/cheat-sheets/group-policy-processing` | Windows and Microsoft 365 | 📋 Planned |
-| 15 | **Conditional Access building blocks** <br>`/cheat-sheets/conditional-access-building-blocks` | Windows and Microsoft 365 | 📋 Planned |
+| 13 | **Robocopy** <br>`/cheat-sheets/robocopy` | Windows and Microsoft 365 | ✅ Live |
+| 14 | **Group Policy processing order** <br>`/cheat-sheets/group-policy-processing` | Windows and Microsoft 365 | ✅ Live |
+| 15 | **Conditional Access building blocks** <br>`/cheat-sheets/conditional-access-building-blocks` | Windows and Microsoft 365 | ✅ Live |
 | 16 | **Windows build numbers and servicing** <br>`/cheat-sheets/windows-build-numbers` | Windows and Microsoft 365 | ✅ Live |
 | 17 | **Linux file permissions and chmod** <br>`/cheat-sheets/linux-permissions-chmod` | Linux and DevOps | ✅ Live |
 | 18 | **systemd and journalctl** <br>`/cheat-sheets/systemd-journalctl` | Linux and DevOps | ✅ Live |
