@@ -539,7 +539,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 | Content | Path | Wave | Status | What it is |
 |---|---|---|---|---|
-| **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131) and the Oracle Fusion walkthroughs (108–117): 173 of 200. The rest are planned. |
+| **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131) the Oracle Fusion walkthroughs (108–117), and the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186): 186 of 200. The rest are planned. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
@@ -548,7 +548,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Walkthroughs
 
-173 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
+186 of 200 built. Scenes live in `src/walkthroughs/scenes`; run `npm run sync:walkthroughs` after a release.
 
 | # | Walkthrough | Category | Notation | Status |
 |---|---|---|---|---|
@@ -725,19 +725,19 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 171 | **Quantisation and models in the browser with WebGPU** <br>`/walkthroughs/quantisation-webgpu` | AI | archimate | ✅ Live |
 | 172 | **The MLOps lifecycle** <br>`/walkthroughs/mlops-lifecycle` | AI | archimate | ✅ Live |
 | 173 | **How diffusion image generation works** <br>`/walkthroughs/diffusion-image-generation` | AI | archimate | ✅ Live |
-| 174 | **The shared responsibility model** <br>`/walkthroughs/shared-responsibility-model` | Cloud and infrastructure | archimate | 📋 Planned |
-| 175 | **Active-active vs active-passive multi-region** <br>`/walkthroughs/active-active-vs-passive` | Cloud and infrastructure | archimate | 📋 Planned |
-| 176 | **Infrastructure as code: plan, apply, drift** <br>`/walkthroughs/iac-plan-apply-drift` | Cloud and infrastructure | archimate | 📋 Planned |
-| 177 | **GitOps reconcile loop** <br>`/walkthroughs/gitops-reconcile-loop` | Cloud and infrastructure | archimate | 📋 Planned |
-| 178 | **VMs vs containers vs serverless** <br>`/walkthroughs/vms-containers-serverless` | Cloud and infrastructure | archimate | 📋 Planned |
-| 179 | **FinOps: cost allocation and showback** <br>`/walkthroughs/finops-cost-allocation` | Cloud and infrastructure | archimate | 📋 Planned |
-| 180 | **A trace with OpenTelemetry** <br>`/walkthroughs/opentelemetry-trace` | Cloud and infrastructure | archimate | 📋 Planned |
-| 181 | **MQTT publish and subscribe** <br>`/walkthroughs/mqtt-publish-subscribe` | Cloud and infrastructure | archimate | 📋 Planned |
-| 182 | **IoT device provisioning at scale** <br>`/walkthroughs/iot-device-provisioning` | Cloud and infrastructure | archimate | 📋 Planned |
-| 183 | **Edge processing vs cloud** <br>`/walkthroughs/edge-vs-cloud-processing` | Cloud and infrastructure | archimate | 📋 Planned |
-| 184 | **A digital twin updating from telemetry** <br>`/walkthroughs/digital-twin-telemetry` | Cloud and infrastructure | archimate | 📋 Planned |
-| 185 | **Problem management: from incidents to known error** <br>`/walkthroughs/problem-management` | ITSM and SRE | archimate | 📋 Planned |
-| 186 | **A chaos engineering experiment** <br>`/walkthroughs/chaos-engineering-experiment` | ITSM and SRE | archimate | 📋 Planned |
+| 174 | **The shared responsibility model** <br>`/walkthroughs/shared-responsibility-model` | Cloud and infrastructure | archimate | ✅ Live |
+| 175 | **Active-active vs active-passive multi-region** <br>`/walkthroughs/active-active-vs-passive` | Cloud and infrastructure | archimate | ✅ Live |
+| 176 | **Infrastructure as code: plan, apply, drift** <br>`/walkthroughs/iac-plan-apply-drift` | Cloud and infrastructure | archimate | ✅ Live |
+| 177 | **GitOps reconcile loop** <br>`/walkthroughs/gitops-reconcile-loop` | Cloud and infrastructure | archimate | ✅ Live |
+| 178 | **VMs vs containers vs serverless** <br>`/walkthroughs/vms-containers-serverless` | Cloud and infrastructure | archimate | ✅ Live |
+| 179 | **FinOps: cost allocation and showback** <br>`/walkthroughs/finops-cost-allocation` | Cloud and infrastructure | archimate | ✅ Live |
+| 180 | **A trace with OpenTelemetry** <br>`/walkthroughs/opentelemetry-trace` | Cloud and infrastructure | archimate | ✅ Live |
+| 181 | **MQTT publish and subscribe** <br>`/walkthroughs/mqtt-publish-subscribe` | Cloud and infrastructure | archimate | ✅ Live |
+| 182 | **IoT device provisioning at scale** <br>`/walkthroughs/iot-device-provisioning` | Cloud and infrastructure | archimate | ✅ Live |
+| 183 | **Edge processing vs cloud** <br>`/walkthroughs/edge-vs-cloud-processing` | Cloud and infrastructure | archimate | ✅ Live |
+| 184 | **A digital twin updating from telemetry** <br>`/walkthroughs/digital-twin-telemetry` | Cloud and infrastructure | archimate | ✅ Live |
+| 185 | **Problem management: from incidents to known error** <br>`/walkthroughs/problem-management` | ITSM and SRE | archimate | ✅ Live |
+| 186 | **A chaos engineering experiment** <br>`/walkthroughs/chaos-engineering-experiment` | ITSM and SRE | archimate | ✅ Live |
 | 187 | **S/4HANA clean core and SAP BTP extensions** <br>`/walkthroughs/sap-clean-core` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
 | 188 | **Procure-to-Pay in S/4HANA** <br>`/walkthroughs/sap-procure-to-pay` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
 | 189 | **Order-to-Cash in S/4HANA** <br>`/walkthroughs/sap-order-to-cash` | Enterprise applications (Oracle, SAP) | archimate | 📋 Planned |
