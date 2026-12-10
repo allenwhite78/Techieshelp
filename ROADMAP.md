@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**191 tools in 14 categories.** 191 live · 0 in development · 0 planned.
+**207 tools in 14 categories.** 196 live · 0 in development · 11 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -244,6 +244,27 @@ _AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial a
 - ✅ Live **Web Serial Terminal** (IoT & Edge)
 - ✅ Live **Web Bluetooth BLE Explorer** (IoT & Edge)
 
+### Wave 10 · Network & DNS lookups
+
+_DNS, email and network lookups that run from your browser to public services, never through our server._
+
+- 🧪 Beta **DNS Lookup** (Networking & DNS)
+- 🧪 Beta **DNS Propagation Checker** (Networking & DNS)
+- 🧪 Beta **Reverse DNS & FCrDNS Check** (Networking & DNS)
+- 🧪 Beta **RDAP Domain & IP Lookup** (Networking & DNS)
+- 🧪 Beta **What’s My IP & IPv6 Test** (Networking & DNS)
+- 📋 Planned **DNSSEC Inspector** (Networking & DNS)
+- 📋 Planned **Dangling CNAME & Subdomain Takeover Check** (Security & Compliance)
+- 📋 Planned **DKIM Selector Finder** (Networking & DNS)
+- 📋 Planned **MTA-STS, TLS-RPT & BIMI Checker** (Networking & DNS)
+- 📋 Planned **Domain Health Check** (Networking & DNS)
+- 📋 Planned **Microsoft 365 Tenant Lookup** (Microsoft 365 & Endpoint)
+- 📋 Planned **OIDC / SAML Metadata Inspector** (Security & Compliance)
+- 📋 Planned **DMARC Aggregate Report Analyser** (Security & Compliance)
+- 📋 Planned **IP, ASN, BGP & RPKI Lookup** (Networking & DNS)
+- 📋 Planned **Cloud & SaaS IP Range Finder** (Networking & DNS)
+- 📋 Planned **Certificate Transparency Search** (Security & Compliance)
+
 ## By category
 
 ### △ Architecture & Design
@@ -284,6 +305,10 @@ Client-side triage, hardening and compliance tools. Nothing sensitive leaves you
 | **Incident Response Triage Playbooks** <br>`/apps/incident-response-playbooks` | Walks you through triage and containment for a compromised Microsoft 365 account, a phishing email or ransomware: contain, investigate, recover and learn, with PowerShell where it helps. Ticking a step records the time, and the timeline stays in this browser until you export it as Markdown. | 4 | ✅ Live | Microsoft 365 & Endpoint, Service Management & Operations | incident-response, microsoft-365, incident-management |
 | **Compliance Readiness Mapper** <br>`/apps/compliance-readiness-mapper` | Maps your answers to 24 common security controls onto Cyber Essentials, ISO 27001:2022, SOC 2, NIST CSF 2.0, NIS2 and GDPR, with the clause each control helps you meet. You get a readiness score and gap count per framework and a gap report as CSV. Your answers stay in your browser. | 3 | ✅ Live |  | compliance |
 | **Log & Config Sanitizer** <br>`/apps/log-sanitizer` | Removes or consistently masks IP addresses, MAC addresses, hostnames, usernames, emails, keys and tokens in logs and configs so you can share them with vendor support. The same value always gets the same token, so the log still makes sense. Runs in your browser; nothing is uploaded. | 1 | ✅ Live | Data & Developer Utilities | troubleshooting, compliance |
+| **Dangling CNAME & Subdomain Takeover Check** <br>`/apps/dangling-cname-checker` | Follows the CNAME chains for your own host names and flags targets that no longer exist or point at services known for subdomain takeover. | 10 | 📋 Planned | Networking & DNS | dns |
+| **OIDC / SAML Metadata Inspector** <br>`/apps/oidc-saml-inspector` | Reads an OpenID Connect discovery document and its keys, or pasted SAML metadata, and shows the endpoints, signing keys and certificate expiry dates. | 10 | 📋 Planned | Data & Developer Utilities | identity, certificates |
+| **DMARC Aggregate Report Analyser** <br>`/apps/dmarc-report-analyser` | Reads DMARC aggregate reports (XML, zip or gzip) in your browser and summarises who sends email as your domain, what passes and fails, and what to fix. | 10 | 📋 Planned | Microsoft 365 & Endpoint | email-security |
+| **Certificate Transparency Search** <br>`/apps/ct-log-search` | Lists certificates issued for a domain and its subdomains from Certificate Transparency logs, with issuers, dates and certificates expiring soon. | 10 | 📋 Planned | Networking & DNS | certificates |
 | **Phishing Triage Checklist** <br>`/apps/phishing-triage-checklist` | Walks you through the sender, content, link, attachment and verification checks for a reported email and gives a verdict: likely safe, spam, suspicious, phishing or business email compromise. You get next steps that fit what the user did and a ticket note with the sender defanged. | 5 | ✅ Live | Microsoft 365 & Endpoint | email-security, incident-response |
 | **IT Security Policy Generator** <br>`/apps/security-policy-generator` | Generates 16 editable IT security policies, from acceptable use and passwords to backup, incidents and suppliers, from one set of answers. Every clause maps to ISO/IEC 27001:2022 Annex A, and settings that would fail Cyber Essentials are flagged before you export. | 5 | ✅ Live |  | compliance, governance |
 | **Password Policy Checker (NIST & NCSC)** <br>`/apps/password-policy-checker` | Checks your password rules against NIST SP 800-63B-4, NCSC and Microsoft guidance on length, complexity, expiry, blocklists and lockout, marking each one aligned or in conflict. It gives the Active Directory and Entra ID settings to fix them and plain-English policy wording. | 5 | ✅ Live |  | identity, compliance |
@@ -306,6 +331,17 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 | **Firewall Rule & NAT Translator** <br>`/apps/firewall-rule-translator` | Translates one firewall rule, and an optional port forward, into the syntax for iptables, nftables, ufw, Windows Firewall, Cisco ASA, pfSense, Azure NSGs and AWS security groups. Addresses and ports are validated first, and platform quirks such as AWS security groups being unable to deny are handled for you. | 4 | ✅ Live | Security & Compliance | firewall |
 | **Port & Protocol Lookup** <br>`/apps/port-lookup` | Looks up TCP and UDP ports by number, range or keyword, with the services that use them and whether the protocol is encrypted or cleartext. It covers enterprise ports for Active Directory, Exchange, SQL, VMware, Kubernetes and VPNs, with notes on what never to expose. | 4 | ✅ Live |  | firewall, troubleshooting |
 | **IPv6 Address Planner** <br>`/apps/ipv6-planner` | Plans IPv6 subnets by splitting a /48 or /56 into per-site prefixes and /64 networks, with nibble-aligned boundaries so the site number is readable in every address. It also compresses, expands and identifies any address, and exports the plan as CSV. | 4 | ✅ Live |  | subnetting, networking |
+| **DNS Lookup** <br>`/apps/dns-lookup` | Looks up any DNS record type, from A, MX and TXT to CAA, SRV, DS and HTTPS, through Cloudflare or Google public DNS from your browser. Each record is explained in plain English with its TTL and DNSSEC status, and you can compare the result with what your own office DNS returns. | 10 | 🧪 Beta |  | dns, troubleshooting |
+| **DNS Propagation Checker** <br>`/apps/dns-propagation-checker` | Checks whether a DNS change has spread by comparing the answer from Cloudflare and Google public DNS, plus Google simulating clients in the UK, Europe, the US, Asia and Australia. It shows which answers differ and how long cached copies have left, and can add what your own DNS returns. | 10 | 🧪 Beta |  | dns, troubleshooting |
+| **Reverse DNS & FCrDNS Check** <br>`/apps/reverse-dns-checker` | Looks up the reverse DNS (PTR) name for up to 20 IP addresses and checks that each name resolves back to the same address, known as forward-confirmed reverse DNS. It flags missing PTR records and generic ISP names, which often get mail servers rejected. | 10 | 🧪 Beta | Microsoft 365 & Endpoint | dns, email-security, troubleshooting |
+| **RDAP Domain & IP Lookup** <br>`/apps/rdap-lookup` | Looks up who a domain, IP address or AS number is registered to using RDAP, the structured replacement for WHOIS, straight from the registry. It shows the registrar, dates with an expiry countdown, status codes in plain English, nameservers and the abuse contact. | 10 | 🧪 Beta | Security & Compliance | dns, troubleshooting |
+| **What’s My IP & IPv6 Test** <br>`/apps/whats-my-ip` | Shows the public IP address your connection uses, whether IPv4 and IPv6 each work and which one your browser prefers. It also tests whether your network allows secure DNS from the browser, and gives a simple IPv6 readiness result you can copy into a ticket. | 10 | 🧪 Beta |  | networking, troubleshooting |
+| **DNSSEC Inspector** <br>`/apps/dnssec-inspector` | Follows the DNSSEC chain of trust from the parent zone down, with algorithm and key-size checks, signature expiry countdowns and common misconfigurations explained. | 10 | 📋 Planned | Security & Compliance | dns |
+| **DKIM Selector Finder** <br>`/apps/dkim-selector-finder` | Tries common DKIM selectors for Microsoft 365, Google Workspace and popular mail services, then shows each key’s type and size and flags weak keys and test mode. | 10 | 📋 Planned | Microsoft 365 & Endpoint | dns, email-security |
+| **MTA-STS, TLS-RPT & BIMI Checker** <br>`/apps/mta-sts-bimi-checker` | Validates MTA-STS, TLS-RPT and BIMI records, with a paste box to check the policy file and logo where they can’t be fetched from the browser. | 10 | 📋 Planned | Security & Compliance | dns, email-security |
+| **Domain Health Check** <br>`/apps/domain-health-check` | Grades a domain A to F across nameservers, MX, SPF, DMARC, DKIM, CAA, DNSSEC and MTA-STS, with each finding explained and a link to the tool that fixes it. | 10 | 📋 Planned | Security & Compliance | dns, email-security |
+| **IP, ASN, BGP & RPKI Lookup** <br>`/apps/ip-asn-lookup` | Shows the network that owns an IP or AS number, the prefixes it announces, the origin AS and whether the route is RPKI-valid, from RIPEstat. | 10 | 📋 Planned |  | networking |
+| **Cloud & SaaS IP Range Finder** <br>`/apps/cloud-ip-range-finder` | Finds which cloud or SaaS provider, service and region an IP belongs to, from the providers’ published range files refreshed weekly, and lists ranges by service. | 10 | 📋 Planned | Cloud & FinOps | aws, azure, gcp |
 | **Wi-Fi Channel & Capacity Planner** <br>`/apps/wifi-planner` | Works out how many access points you need for coverage, capacity and client count, and which one drives the design. It plans non-overlapping 2.4, 5 and 6 GHz channels for the UK, EU and US across floors, and exports the AP list as CSV. | 5 | ✅ Live |  | wifi, networking |
 | **MTU & MSS Calculator** <br>`/apps/mtu-mss-calculator` | Works out the effective MTU and the TCP MSS to clamp through any stack of PPPoE, MPLS, GRE, VXLAN, IPsec, WireGuard and OpenVPN, using worst-case overheads. It gives the largest ping that gets through unfragmented and clamping commands for Cisco, Linux, Juniper and Windows. | 5 | ✅ Live |  | networking, troubleshooting |
 | **Bandwidth & Transfer Time Calculator** <br>`/apps/bandwidth-calculator` | Converts between data size, link speed and transfer time, allowing for protocol overhead and utilisation. Use it to plan migrations, backups and replication windows, or to decide when shipping disks beats the network. | 5 | ✅ Live | Infrastructure & Capacity | networking, backup |
@@ -388,6 +424,7 @@ Licensing, Windows errors and endpoint tools for helpdesk and M365 admins.
 
 | Tool | What it does | Wave | Status | Also in | Tags |
 |---|---|---|---|---|---|
+| **Microsoft 365 Tenant Lookup** <br>`/apps/m365-tenant-lookup` | Reads the DNS signs that a domain uses Microsoft 365, such as MX, autodiscover and verification records, and the tenant ID where Microsoft publishes it. | 10 | 📋 Planned | Networking & DNS | microsoft-365, dns, identity |
 | **Microsoft 365 Licence Comparison** <br>`/apps/m365-license-matrix` | Finds the cheapest Microsoft 365 plan, or plan plus add-ons, that includes the features you tick, from Intune and Entra ID P1/P2 to Defender, Purview and Teams Phone. It uses Microsoft’s list prices with and without Teams in your currency, and handles the Business 300-seat cap and frontline plans. | 2 | ✅ Live | Cloud & FinOps | microsoft-365, cost, identity |
 | **Windows Error Code & BSOD Translator** <br>`/apps/windows-error-translator` | Looks up Windows error codes, Windows Update errors and blue screen stop codes in any format, with likely causes and commands to check each one. It decodes the structure of any HRESULT or NTSTATUS, so unknown codes still point somewhere useful. The database is in the page, so nothing is sent. _Includes the earlier "Error Code Explainer" idea. An opt-in, labelled AI explainer for unknown codes is a possible later addition._ | 2 | ✅ Live |  | windows, troubleshooting |
 | **SLA & Downtime Calculator** <br>`/apps/sla-downtime-calculator` | Converts an availability percentage such as 99.9% into the downtime it allows per day, week, month, quarter and year, or turns an outage back into an availability figure. It also combines the SLAs of every service a request depends on, with redundancy, to give the real end-to-end figure. | 1 | ✅ Live | Architecture & Design, SRE & Observability | high-availability, slo |

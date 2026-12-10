@@ -27,6 +27,7 @@ const WAVES = [
   { key: '7', name: 'Wave 7', label: 'New frontiers: quick wins', goal: 'Six new categories (AI, IoT, data, service management, SRE and leadership), each launched with practical calculators and builders.' },
   { key: '8', name: 'Wave 8', label: 'New frontiers: depth', goal: 'Decision tools, generators and planners for the new categories.' },
   { key: '9', name: 'Wave 9', label: 'Flagships', goal: 'AI that runs on your own GPU with WebGPU, and hardware tools using Web Serial and Web Bluetooth.' },
+  { key: '10', name: 'Wave 10', label: 'Network & DNS lookups', goal: 'DNS, email and network lookups that run from your browser to public services, never through our server.' },
 ]
 const ORDER: Record<string, number> = { live: 0, beta: 1, 'coming-soon': 2, planned: 3 }
 

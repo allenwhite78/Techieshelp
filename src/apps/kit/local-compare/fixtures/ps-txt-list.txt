@@ -1,0 +1,14 @@
+
+Name     : contoso.com
+Type     : TXT
+TTL      : 3600
+Section  : Answer
+Strings  : {v=spf1 include:spf.protection.outlook.com -all}
+
+
+Name     : contoso.com
+Type     : TXT
+TTL      : 3600
+Section  : Answer
+Strings  : {MS=ms12345678}
+

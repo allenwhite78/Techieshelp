@@ -1,0 +1,11 @@
+Server:  dc01.contoso.local
+Address:  10.0.0.5
+
+Non-authoritative answer:
+contoso.com     text =
+
+        "v=spf1 include:spf.protection.outlook.com -all"
+contoso.com     text =
+
+        "MS=ms12345678"
+

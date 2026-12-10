@@ -14,6 +14,20 @@ export default function TrustBadge({ processing }: { processing?: string | null 
       </span>
     )
   }
+  if (processing === 'lookup') {
+    return (
+      <span className="trust">
+        <span aria-hidden="true">🔎</span> Looks up public DNS and registry data from your browser. Nothing goes to our server.
+      </span>
+    )
+  }
+  if (processing === 'echo') {
+    return (
+      <span className="trust">
+        <span aria-hidden="true">🔒</span> Our server only reads your own IP address from this connection. Nothing is logged.
+      </span>
+    )
+  }
   return (
     <span className="trust">
       <span aria-hidden="true">🔒</span> Runs in your browser. Your data never leaves this device.

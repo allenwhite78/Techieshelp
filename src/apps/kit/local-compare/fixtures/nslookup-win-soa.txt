@@ -1,0 +1,11 @@
+Server:  UnKnown
+Address:  10.0.0.5
+
+contoso.com
+        primary name server = ns1.contoso.com
+        responsible mail addr = hostmaster.contoso.com
+        serial  = 2026121001
+        refresh = 3600 (1 hour)
+        retry   = 600 (10 mins)
+        expire  = 1209600 (14 days)
+        default TTL = 300 (5 mins)

@@ -123,7 +123,7 @@ export default async function AppPage({ params, searchParams }: P) {
       <section className="app-stage" aria-label={`${app.name} tool`}>
         <div className="app-stage-bar">
           <span>~/apps/{app.slug}</span>
-          <span>{app.status === 'planned' ? `on the roadmap · wave ${app.wave}` : isSoon ? 'in development' : app.processing === 'ai' ? 'uses a server-side AI service' : app.processing === 'local-ai' ? 'AI model runs on your device · nothing uploaded' : 'runs in your browser · nothing uploaded'}</span>
+          <span>{app.status === 'planned' ? `on the roadmap · wave ${app.wave}` : isSoon ? 'in development' : app.processing === 'ai' ? 'uses a server-side AI service' : app.processing === 'local-ai' ? 'AI model runs on your device · nothing uploaded' : app.processing === 'lookup' ? 'lookups go from your browser to public services' : app.processing === 'echo' ? 'reads your IP from this connection · nothing logged' : 'runs in your browser · nothing uploaded'}</span>
         </div>
         {isSoon ? (
           <div className="coming-soon">

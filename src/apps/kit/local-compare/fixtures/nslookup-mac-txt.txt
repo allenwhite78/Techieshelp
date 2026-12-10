@@ -1,0 +1,6 @@
+Server:		10.0.0.5
+Address:	10.0.0.5#53
+
+Non-authoritative answer:
+contoso.com	text = "v=spf1 include:spf.protection.outlook.com -all"
+

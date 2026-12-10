@@ -1,0 +1,8 @@
+Server:  dc01.contoso.local
+Address:  10.0.0.5
+
+Non-authoritative answer:
+Name:    contoso.com
+Addresses:  2001:db8::10
+          192.0.2.10
+

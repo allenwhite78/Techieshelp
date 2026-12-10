@@ -1,0 +1,8 @@
+Server:		10.0.0.5
+Address:	10.0.0.5#53
+
+Non-authoritative answer:
+contoso.com	mail exchanger = 10 contoso-com.mail.protection.outlook.com.
+
+Authoritative answers can be found from:
+

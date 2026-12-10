@@ -1,0 +1,7 @@
+Server:		10.0.0.5
+Address:	10.0.0.5#53
+
+Non-authoritative answer:
+Name:	contoso.com
+Address: 192.0.2.10
+

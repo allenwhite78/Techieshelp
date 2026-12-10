@@ -1,0 +1,13 @@
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 31337
+;; flags: qr aa rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 4096
+;; ANSWER SECTION:
+contoso.com.		300	IN	TXT	"v=spf1 include:spf.protection.outlook.com " "-all"
+
+;; Query time: 3 msec
+;; SERVER: 10.0.0.5#53(10.0.0.5)
+;; WHEN: Thu Dec 10 14:00:00 GMT 2026
+;; MSG SIZE  rcvd: 104

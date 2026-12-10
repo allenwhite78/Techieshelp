@@ -40,6 +40,7 @@ import * as migration_20261210_120343_e1_engagement from './20261210_120343_e1_e
 import * as migration_20261210_132647_navigation_n1 from './20261210_132647_navigation_n1';
 import * as migration_20261210_134600_guides_engine from './20261210_134600_guides_engine';
 import * as migration_20261210_145927_guides_related_articles from './20261210_145927_guides_related_articles';
+import * as migration_20261210_150921_network_tools_a1 from './20261210_150921_network_tools_a1';
 
 export const migrations = [
   {
@@ -250,6 +251,11 @@ export const migrations = [
   {
     up: migration_20261210_145927_guides_related_articles.up,
     down: migration_20261210_145927_guides_related_articles.down,
-    name: '20261210_145927_guides_related_articles'
+    name: '20261210_145927_guides_related_articles',
+  },
+  {
+    up: migration_20261210_150921_network_tools_a1.up,
+    down: migration_20261210_150921_network_tools_a1.down,
+    name: '20261210_150921_network_tools_a1'
   },
 ];
