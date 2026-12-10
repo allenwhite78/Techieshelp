@@ -25,6 +25,7 @@ import { fortigateAzureSiteToSiteVpn } from './fortigate-azure-site-to-site-vpn'
 import { caddyReverseProxyAutomaticHttps } from './caddy-reverse-proxy-automatic-https'
 import { githubActionsPullOnlyDeploy } from './github-actions-pull-only-deploy'
 import { intuneWindowsLaps } from './intune-windows-laps'
+import { entraSelfServicePasswordReset } from './entra-self-service-password-reset'
 
 /** Wave G1: guides 1–5 (GC2) and 6–10 (GC3). Guides 1–3 and OPNsense are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps]
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps, entraSelfServicePasswordReset]

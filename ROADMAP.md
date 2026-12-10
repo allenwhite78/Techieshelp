@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-7 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+8 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -895,7 +895,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 11 | **MFA and passkey rollout in Microsoft Entra ID** 🔒 <br>`/guides/entra-mfa-passkey-rollout` | G2 | deploy | 📋 Planned |
 | 12 | **Privileged Identity Management (PIM) for Entra roles** 🔒 <br>`/guides/entra-privileged-identity-management` | G2 | deploy | 📋 Planned |
 | 13 | **Microsoft Entra Connect Sync and Cloud Sync** <br>`/guides/entra-connect-cloud-sync` | G2 | deploy | 📋 Planned |
-| 14 | **Self-service password reset (SSPR)** <br>`/guides/entra-self-service-password-reset` | G2 | deploy | 📋 Planned |
+| 14 | **Self-service password reset (SSPR)** <br>`/guides/entra-self-service-password-reset` | G2 | deploy | ✅ Live |
 | 15 | **SAML single sign-on for an enterprise app** <br>`/guides/entra-saml-sso-enterprise-app` | G2 | integrate | 📋 Planned |
 | 16 | **Microsoft Entra B2B guest access settings** <br>`/guides/entra-b2b-guest-settings` | G2 | baseline | 📋 Planned |
 | 17 | **Access reviews for groups, apps and roles** <br>`/guides/entra-access-reviews` | G2 | operate | 📋 Planned |
