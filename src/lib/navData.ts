@@ -71,7 +71,7 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
 })
 
 /** The navigation global merged over the code defaults. */
-export const getNavConfig = cachedQuery('nav-config', async (): Promise<NavConfig> => {
+export const getNavConfig = cachedQuery('nav-config-v2', async (): Promise<NavConfig> => {
   const p = await getClient()
   const g = await p.findGlobal({ slug: 'navigation' as never, depth: 0 }).catch(() => null)
   return mergeNav(g as Parameters<typeof mergeNav>[0])
