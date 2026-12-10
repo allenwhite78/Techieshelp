@@ -1835,3 +1835,5 @@ button.uv-chip { font-family: var(--mono); }
 .wt-present .wt-caption p { font-size: 22px; line-height: 1.5; }
 .wt-present .wt-step-title { font-size: 26px; }
 .wt-present.vx-on .vx-bar, .wt-present .vx-bar { display: none; }
+.uv-privacy { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.uv-privacy a { color: var(--text-2); text-decoration: underline; }
