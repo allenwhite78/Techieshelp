@@ -541,7 +541,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 |---|---|---|---|---|
 | **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131), the Oracle Fusion walkthroughs (108–117), the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186) and the SAP walkthroughs (187–200): all 200 built. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
-| **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 12 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4 and TOGAF. |
+| **Cheat sheets** | `/cheat-sheets` | 11 | 🧪 Beta | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. 21 of 36 live: networking, Kerberos/NTLM, Windows builds, ArchiMate 3.2, C4, TOGAF, and Linux and DevOps (permissions, systemd, Vim, Git, Docker, kubectl, cron, Bash, SSH). |
 | **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | 🧪 Beta | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
@@ -755,7 +755,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Cheat sheets
 
-12 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
+21 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
 
 | # | Cheat sheet | Area | Status |
 |---|---|---|---|
@@ -775,15 +775,15 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 14 | **Group Policy processing order** <br>`/cheat-sheets/group-policy-processing` | Windows and Microsoft 365 | 📋 Planned |
 | 15 | **Conditional Access building blocks** <br>`/cheat-sheets/conditional-access-building-blocks` | Windows and Microsoft 365 | 📋 Planned |
 | 16 | **Windows build numbers and servicing** <br>`/cheat-sheets/windows-build-numbers` | Windows and Microsoft 365 | ✅ Live |
-| 17 | **Linux file permissions and chmod** <br>`/cheat-sheets/linux-permissions-chmod` | Linux and DevOps | 📋 Planned |
-| 18 | **systemd and journalctl** <br>`/cheat-sheets/systemd-journalctl` | Linux and DevOps | 📋 Planned |
-| 19 | **Vim** <br>`/cheat-sheets/vim` | Linux and DevOps | 📋 Planned |
-| 20 | **Git** <br>`/cheat-sheets/git` | Linux and DevOps | 📋 Planned |
-| 21 | **Docker** <br>`/cheat-sheets/docker` | Linux and DevOps | 📋 Planned |
-| 22 | **kubectl** <br>`/cheat-sheets/kubectl` | Linux and DevOps | 📋 Planned |
-| 23 | **Cron syntax** <br>`/cheat-sheets/cron-syntax` | Linux and DevOps | 📋 Planned |
-| 24 | **Bash one-liners** <br>`/cheat-sheets/bash-one-liners` | Linux and DevOps | 📋 Planned |
-| 25 | **SSH and SSH config** <br>`/cheat-sheets/ssh-config` | Linux and DevOps | 📋 Planned |
+| 17 | **Linux file permissions and chmod** <br>`/cheat-sheets/linux-permissions-chmod` | Linux and DevOps | ✅ Live |
+| 18 | **systemd and journalctl** <br>`/cheat-sheets/systemd-journalctl` | Linux and DevOps | ✅ Live |
+| 19 | **Vim** <br>`/cheat-sheets/vim` | Linux and DevOps | ✅ Live |
+| 20 | **Git** <br>`/cheat-sheets/git` | Linux and DevOps | ✅ Live |
+| 21 | **Docker** <br>`/cheat-sheets/docker` | Linux and DevOps | ✅ Live |
+| 22 | **kubectl** <br>`/cheat-sheets/kubectl` | Linux and DevOps | ✅ Live |
+| 23 | **Cron syntax** <br>`/cheat-sheets/cron-syntax` | Linux and DevOps | ✅ Live |
+| 24 | **Bash one-liners** <br>`/cheat-sheets/bash-one-liners` | Linux and DevOps | ✅ Live |
+| 25 | **SSH and SSH config** <br>`/cheat-sheets/ssh-config` | Linux and DevOps | ✅ Live |
 | 26 | **Azure CLI** <br>`/cheat-sheets/azure-cli` | Cloud | 📋 Planned |
 | 27 | **AWS CLI** <br>`/cheat-sheets/aws-cli` | Cloud | 📋 Planned |
 | 28 | **Azure ↔ AWS ↔ Google Cloud equivalents** <br>`/cheat-sheets/cloud-service-equivalents` | Cloud | 📋 Planned |
