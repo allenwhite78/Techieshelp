@@ -2,6 +2,7 @@
 title: "Application Capacity Planning: From Users to Instances"
 slug: application-capacity-planning
 excerpt: "How many servers or pods does an application need? Work it out from users, activity and peaks: requests per second, CPU time per request, Little's law for concurrency, and enough headroom to lose a zone."
+inShort: "Size an application from its peak requests per second, not its total users: instances needed equals peak RPS times CPU seconds per request, divided by usable CPU per instance. Then add headroom and enough spare to lose a zone, and use Little’s law to size connection pools and thread counts."
 category: architecture
 tags: [performance, cloud]
 seoTitle: "Application Capacity Planning Guide | Techies Help"

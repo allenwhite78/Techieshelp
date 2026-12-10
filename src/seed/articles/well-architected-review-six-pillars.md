@@ -2,6 +2,7 @@
 title: "The Well-Architected Review: A Practical Guide to the Six Pillars"
 slug: well-architected-review-six-pillars
 excerpt: "AWS and Azure both publish a Well-Architected Framework, and both are long. Here's what the six pillars mean in practice, the questions that find real risks, and how to run a quick review your team will actually finish."
+inShort: "The six Well-Architected pillars are operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability. A short, honest self-assessment run regularly beats a perfect review run once, and the output that matters is a ranked list of risks with owners, not a score."
 category: architecture
 tags: [aws, azure, high-availability, cost]
 seoTitle: "Well-Architected Review: The Six Pillars | Techies Help"

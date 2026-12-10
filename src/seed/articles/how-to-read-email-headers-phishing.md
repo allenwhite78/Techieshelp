@@ -2,6 +2,7 @@
 title: "How to Read Email Headers and Spot a Phishing Email in Two Minutes"
 slug: how-to-read-email-headers-phishing
 excerpt: "The display name says it's from your CEO. The headers tell the real story. Here's how to read SPF, DKIM and DMARC results, trace the Received hops and spot the tells of a spoofed or phishing email."
+inShort: "Read the Authentication-Results header first, because a DMARC fail is the strongest sign the From address was forged. Read Received headers from bottom to top, since the lowest is closest to the real sender, and remember headers can’t catch a compromised genuine account."
 category: security
 tags: [email-security, incident-response, exchange]
 seoTitle: "How to Read Email Headers & Spot Phishing | Techies Help"

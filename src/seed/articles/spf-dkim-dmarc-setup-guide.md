@@ -2,6 +2,7 @@
 title: "SPF, DKIM and DMARC: A Practical Setup Guide for Microsoft 365 and Google Workspace"
 slug: spf-dkim-dmarc-setup-guide
 excerpt: "Without SPF, DKIM and DMARC, anyone can send email that looks like it came from your domain, and major mailbox providers will start rejecting your legitimate mail. Here's how to set up all three correctly, and the mistakes that break them."
+inShort: "A domain needs exactly one SPF record that takes no more than 10 DNS lookups, DKIM for every sending service, and DMARC, which is what actually stops spoofing of your From address. Start DMARC at p=none, read the reports, then move to quarantine and reject."
 category: networking
 tags: [dns, email-security, microsoft-365]
 seoTitle: "SPF, DKIM and DMARC Setup Guide | Techies Help"

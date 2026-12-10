@@ -2,10 +2,11 @@
 title: "Major Incident Communication: What to Say, When, and to Whom"
 slug: major-incident-communication-templates
 excerpt: "During an outage, silence and jargon do more damage than the outage itself. Here's a simple structure for incident updates, how often to send them, and how to tailor one set of facts for customers, the service desk, staff and executives."
+inShort: "Every incident update should say what’s affected, who’s affected, what people can do and when the next update will come. Commit to update times even when nothing has changed, and share causes and fix times only once you’re confident, in plain language and without blame."
 category: itsm
 tags: [incident-management]
 seoTitle: "Major Incident Communication Templates | Techies Help"
-metaDescription: "How to write incident updates for status pages, customers, service desks and executives: structure, cadence by severity and plain language."
+metaDescription: "How to write major incident updates for status pages, customers, service desks and executives: a four-part structure, cadence by severity and plain language."
 relatedApp: incident-comms-builder
 keyTakeaways:
   - "Every update says what's affected, who's affected, what people can do, and when the next update will come."

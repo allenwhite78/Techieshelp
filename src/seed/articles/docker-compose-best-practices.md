@@ -2,6 +2,7 @@
 title: "Docker Compose Best Practices: Healthchecks, Secrets and Safe Ports"
 slug: docker-compose-best-practices
 excerpt: "A docker-compose.yml that works on your laptop can expose a database to the internet in production. Here's how to write Compose files with healthchecks, proper startup order, named volumes, .env files and pinned images."
+inShort: "A production-ready Compose file drops the version: line, uses healthchecks with depends_on condition: service_healthy so apps wait for databases, and keeps data in named volumes. Don’t publish database ports, or bind them to 127.0.0.1, because Docker’s port publishing bypasses ufw and firewalld rules."
 category: infrastructure
 tags: [docker, devops]
 seoTitle: "Docker Compose Best Practices | Techies Help"

@@ -2,6 +2,7 @@
 title: "How to Write Knowledge Base Articles People Use"
 slug: writing-knowledge-base-articles
 excerpt: "Most knowledge articles fail because people can't find them or can't follow them. Here's how to title, structure and write articles that deflect tickets, based on Knowledge-Centered Service."
+inShort: "Title knowledge articles with the symptom in the reader’s words and include the exact error message. Write one action per step, each starting with a verb, with a way to check it worked, in plain English with short sentences and no internal jargon."
 category: itsm
 tags: [itsm, documentation]
 seoTitle: "Writing Knowledge Base Articles People Use | Techies Help"

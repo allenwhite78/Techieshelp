@@ -2,10 +2,11 @@
 title: "Modbus Byte Order: Why Your Float Reads as Nonsense"
 slug: modbus-byte-order-float-registers
 excerpt: "Two Modbus registers that should read 230.5 volts come back as 1.8 × 10⁻³⁸. The data is fine; the byte order isn't. Here's how Modbus stores 32-bit values, the four common orders, and how to work out which one a device uses."
+inShort: "Modbus registers are 16 bits, so a 32-bit float spans two registers in an order the standard doesn’t fix. Try big-endian (ABCD) and word-swapped (CDAB) first, as they cover most devices, and remember that register 40001 in documentation is wire address 0 read with function code 3."
 category: iot
 tags: [ot, encoding]
 seoTitle: "Modbus Byte Order and Float Registers | Techies Help"
-metaDescription: "Why Modbus floats read wrong, the four byte orders (ABCD, CDAB, BADC, DCBA), zero- vs one-based addresses, CRC-16 and how to decode frames."
+metaDescription: "Why Modbus floats read wrong: the four byte orders (ABCD, CDAB, BADC and DCBA), zero- versus one-based addresses, CRC-16 and how to decode raw frames."
 relatedApp: modbus-decoder
 keyTakeaways:
   - "Modbus registers are 16 bits; 32- and 64-bit values span two or four registers in an order the standard doesn't fix."

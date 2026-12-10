@@ -2,6 +2,7 @@
 title: "Weighted Decision Matrix: Build vs Buy and Vendor Selection"
 slug: weighted-decision-matrix-guide
 excerpt: "A weighted decision matrix turns a messy choice into scores you can explain. Here's how to pick criteria, set weights, score honestly, and check whether the result would survive a small change of opinion."
+inShort: "Agree criteria and weights before anyone scores the options, or the weights get bent to fit a favourite, and use a short scale with written definitions so scorers mean the same thing. Then check sensitivity: if changing one weight flips the winner, the decision is closer than the numbers suggest."
 category: architecture
 tags: [governance]
 seoTitle: "Weighted Decision Matrix Guide | Techies Help"

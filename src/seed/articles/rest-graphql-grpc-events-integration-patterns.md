@@ -2,6 +2,7 @@
 title: "REST, GraphQL, gRPC, Webhooks or Events? Choosing the Right Integration Pattern"
 slug: rest-graphql-grpc-events-integration-patterns
 excerpt: "Most integration problems aren't technology problems. They come from choosing a synchronous API where an event was needed, or the other way round. Here's how to pick the right integration style, and what each one costs you."
+inShort: "Choose an integration pattern by first asking whether the caller needs to wait for an answer; if not, use asynchronous messaging. Use a queue when each message is processed once and a stream when many consumers need the same events or replay, with REST the safe default for public APIs and gRPC for high-volume internal calls."
 category: architecture
 tags: [api]
 seoTitle: "REST, GraphQL, gRPC or Events? Integration | Techies Help"

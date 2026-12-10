@@ -2,6 +2,7 @@
 title: "Windows Event IDs Every Admin Should Know"
 slug: windows-event-ids-every-admin-should-know
 excerpt: "A handful of Windows event IDs answer most troubleshooting and security questions: who logged on, why an account locked, what changed and why a server rebooted. Here they are, with logon types and failure codes decoded."
+inShort: "Events 4624 and 4625 record successful and failed logons, with the logon type and status code explaining how and why, and 4740 on a domain controller names the computer behind a lockout. Alert on 1102 (audit log cleared), 4720 (user created), group additions such as 4728 and 7045 (service installed)."
 category: sysadmin
 tags: [windows, security]
 seoTitle: "Windows Event IDs Every Admin Should Know | Techies Help"

@@ -2,6 +2,7 @@
 title: "Planning Office Wi-Fi: How Many Access Points, and Which Channels"
 slug: wifi-access-point-channel-planning
 excerpt: "Wi-Fi problems are rarely about signal strength. They come from too few access points for the number of devices, channels that are too wide, and neighbouring APs fighting over the same airtime. Here's how to size and plan a network across 2.4, 5 and 6 GHz."
+inShort: "Size office Wi-Fi for the largest of coverage, capacity and client count, and in busy offices capacity usually wins. Use 20 MHz channels 1, 6 and 11 at 2.4 GHz and 40 MHz at 5 GHz in most offices, and remember 6 GHz needs Wi-Fi 6E or 7 devices and WPA3."
 category: networking
 tags: [networking]
 seoTitle: "Wi-Fi Access Point & Channel Planning | Techies Help"

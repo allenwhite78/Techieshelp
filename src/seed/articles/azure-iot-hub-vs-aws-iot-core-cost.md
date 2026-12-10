@@ -2,6 +2,7 @@
 title: "Azure IoT Hub vs AWS IoT Core: What Will It Cost?"
 slug: azure-iot-hub-vs-aws-iot-core-cost
 excerpt: "Azure IoT Hub charges per unit with a daily message quota; AWS IoT Core charges for every minute connected and every message. Which is cheaper depends on your fleet's pattern. Here's how each bills, the details that catch people out, and how to cut both."
+inShort: "Azure IoT Hub charges per unit with a daily message quota, while AWS IoT Core charges for connection time, messages, shadow operations and rules. Both meter large messages in blocks (4 KB on IoT Hub, 5 KB on IoT Core), so batching readings into fewer messages is the biggest saving on either."
 category: iot
 tags: [azure, aws, cost]
 seoTitle: "Azure IoT Hub vs AWS IoT Core Pricing | Techies Help"

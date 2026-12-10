@@ -2,6 +2,7 @@
 title: "How Much Will Your AI Feature Cost? Estimating LLM API Spend With Tokens, Caching and Batch"
 slug: llm-api-cost-estimate-tokens-caching-batch
 excerpt: "LLM pricing looks simple, a few dollars per million tokens, until the first monthly bill. Here's how token costs really add up, why output and long context cost more, and how caching and batch processing often matter more than which model you choose."
+inShort: "LLM API cost depends on input tokens, including the system prompt, history and retrieved documents, and on output tokens, which typically cost four to eight times as much, with reasoning tokens billed as output. Prompt caching and batch processing, often 50% off, can cut costs more than switching models."
 category: cloud-finops
 tags: [ai, cost, api]
 seoTitle: "How Much Will an LLM API Feature Cost? | Techies Help"

@@ -2,6 +2,7 @@
 title: "Why Your Fast WAN Link Copies Files Slowly: Latency and TCP"
 slug: latency-and-tcp-throughput
 excerpt: "A 1 Gbps link between London and New York can still copy a file at a few megabits per second. The culprits are round-trip time, the TCP window and packet loss. Here's the maths, and what to do about it."
+inShort: "A single TCP stream can’t go faster than its window size divided by the round-trip time, so long links copy slowly even when the bandwidth is high. The bandwidth-delay product gives the window needed to fill the link, and because even small packet loss caps throughput, parallel streams are the practical workaround."
 category: networking
 tags: [performance, troubleshooting]
 seoTitle: "Latency and TCP Throughput Explained | Techies Help"

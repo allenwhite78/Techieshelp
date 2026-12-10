@@ -2,6 +2,7 @@
 title: "PowerShell vs Bash: Equivalent Commands for Everyday Tasks"
 slug: powershell-vs-bash-commands
 excerpt: "Moving between Windows and Linux? Here are the PowerShell and Bash equivalents for files, text, processes, services and networking, and the differences that trip people up: objects versus text, case sensitivity and encodings."
+inShort: "PowerShell pipes objects while Bash pipes text, which is why PowerShell filters on properties and Bash on columns. PowerShell comparisons are case-insensitive by default while most Linux tools are case-sensitive, and although PowerShell 7 runs on Linux, native tools are still the norm in Bash scripts."
 category: sysadmin
 tags: [powershell, linux]
 seoTitle: "PowerShell vs Bash: Equivalent Commands | Techies Help"

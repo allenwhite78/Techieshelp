@@ -2,6 +2,7 @@
 title: "Semver Ranges Explained: Caret, Tilde and What npm Installs"
 slug: semver-ranges-explained
 excerpt: "^1.2.3 and ~1.2.3 look almost the same but allow very different updates. Here's how semantic versioning and npm-style ranges work, including the 0.x and pre-release rules that catch people out."
+inShort: "In npm, ^1.2.3 allows any 1.x.x from 1.2.3 upwards while ~1.2.3 allows only 1.2.x, and for 0.x versions the caret is stricter: ^0.2.3 means below 0.3.0. Ranges decide what can be installed and the lock file decides what is installed, so commit it."
 category: dev-utilities
 tags: [devops]
 seoTitle: "Semver Ranges Explained: ^ vs ~ | Techies Help"

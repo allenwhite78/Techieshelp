@@ -2,6 +2,7 @@
 title: "Route Summarisation: Fewer Routes Without Attracting Extra Traffic"
 slug: route-summarisation-explained
 excerpt: "Summarising routes keeps routing tables small and VPN configs simple, but a summary that's too broad attracts traffic for networks you don't own. Here's how to summarise exactly and when a supernet is fine."
+inShort: "A summary route covers several networks with one prefix by keeping only the bits they share. An exact summary covers only your networks, while a single broad supernet may include addresses you don’t own and can black-hole or misdirect traffic, especially across VPNs and cloud peerings."
 category: networking
 tags: [routing, subnetting]
 seoTitle: "Route Summarisation Explained | Techies Help"

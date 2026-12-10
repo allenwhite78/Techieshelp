@@ -2,6 +2,7 @@
 title: "Epoch, FILETIME and ISO 8601: Converting Timestamps and Lining Up Logs Across Time Zones"
 slug: epoch-filetime-iso-8601-timestamp-conversion
 excerpt: "Incident timelines fall apart when one system logs in UTC, another in local time and AD stores dates as 18-digit numbers. Here's how to read every common timestamp format, and how to line up events across systems without being an hour out."
+inShort: "Ten-digit Unix timestamps are seconds and thirteen digits are milliseconds, while Active Directory dates such as pwdLastSet are Windows FILETIME: 100-nanosecond ticks since 1601. Convert everything to UTC before building an incident timeline."
 category: dev-utilities
 tags: [troubleshooting]
 seoTitle: "Epoch, FILETIME and ISO 8601 Conversion | Techies Help"

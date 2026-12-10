@@ -2,10 +2,11 @@
 title: "RAID 5 vs RAID 6 vs RAID 10 vs ZFS: Capacity, Fault Tolerance and Rebuild Risk With Big Drives"
 slug: raid-5-6-10-zfs-comparison
 excerpt: "With 20 TB drives, choosing a RAID level is no longer just about usable space. Rebuild times and unrecoverable read errors decide whether your array survives a failure. Here's how the common layouts compare, and why RAID 5 is now risky."
+inShort: "RAID 5 on large hard drives is risky, because one unrecoverable read error during a long rebuild can lose the array. RAID 6, RAID 10 or ZFS RAID-Z2 are safer defaults, and RAID is never a backup: deletion, corruption and ransomware affect every copy at once."
 category: infrastructure
 tags: [storage]
 seoTitle: "RAID 5 vs 6 vs 10 vs ZFS With Big Drives | Techies Help"
-metaDescription: "Compare RAID 5, 6, 10 and ZFS RAID-Z for capacity, fault tolerance and rebuild risk, and why RAID 5 on large hard drives is now a gamble."
+metaDescription: "Compare RAID 5, 6, 10 and ZFS RAID-Z for usable capacity, fault tolerance and rebuild risk, and why RAID 5 on large hard drives is now a real gamble."
 relatedApp: raid-calculator
 keyTakeaways:
   - "RAID 5 on large hard drives is risky: one unrecoverable read error during a rebuild can lose the array."

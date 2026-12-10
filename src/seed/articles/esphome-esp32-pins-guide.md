@@ -2,10 +2,11 @@
 title: "ESPHome on ESP32: Choosing Safe GPIO Pins"
 slug: esphome-esp32-pins-guide
 excerpt: "Most ESPHome devices that won't boot, crash on Wi-Fi or read zero from a sensor are wired to the wrong pin. Here's which ESP32, ESP32-C3, ESP32-S3 and ESP8266 pins to avoid, how to keep secrets out of your configs, and a sensible base config."
+inShort: "In ESPHome, never use the ESP32 pins wired to flash, and avoid strapping pins for anything with pull-ups or pull-downs. Read analogue values on ADC1 pins because ADC2 doesn’t work while Wi-Fi is on, and keep Wi-Fi passwords and keys in secrets.yaml with the API encrypted."
 category: iot
 tags: [home-assistant, json-yaml]
 seoTitle: "ESPHome on ESP32: Safe GPIO Pins | Techies Help"
-metaDescription: "Which ESP32, C3, S3 and ESP8266 pins to avoid in ESPHome (flash, strapping, input-only, ADC2), how to use secrets, and a safe base config."
+metaDescription: "Which ESP32, C3, S3 and ESP8266 pins to avoid in ESPHome (flash, strapping, input-only and ADC2), how to use secrets.yaml, and a safe base config to start."
 relatedApp: esphome-builder
 keyTakeaways:
   - "Never use the pins wired to flash; avoid strapping pins for anything with pull-ups or pull-downs."

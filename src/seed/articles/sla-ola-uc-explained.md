@@ -2,6 +2,7 @@
 title: "SLAs, OLAs and Underpinning Contracts Explained"
 slug: sla-ola-uc-explained
 excerpt: "An SLA is only as good as the agreements behind it. Here's how SLAs, OLAs and supplier contracts fit together, how to set availability and priority targets, and how to check your teams can actually meet them."
+inShort: "An SLA is the promise to the customer, and OLAs with internal teams and underpinning contracts with suppliers are the promises that make it possible. Add up every team’s response and resolution times for each priority to check they fit inside the SLA with slack, and match service hours to who is actually working."
 category: itsm
 tags: [itsm, documentation]
 seoTitle: "SLAs, OLAs and Underpinning Contracts | Techies Help"

@@ -2,6 +2,7 @@
 title: "Retries, Backoff and Jitter: Getting Them Right"
 slug: retry-backoff-jitter-guide
 excerpt: "Retries turn brief blips into non-events, but done badly they turn a small outage into a big one and charge customers twice. Here's how to choose attempts, backoff and jitter, what to retry, and where dead-letter queues fit."
+inShort: "Use exponential backoff with full jitter, a cap on each wait and a timeout on each attempt. Retry timeouts, connection errors and 408, 429, 502, 503 and 504 responses, never 400, 401, 403, 404, 409 or 422, and only retry idempotent operations, at one layer only."
 category: data
 tags: [api, automation]
 seoTitle: "Retries, Exponential Backoff and Jitter | Techies Help"

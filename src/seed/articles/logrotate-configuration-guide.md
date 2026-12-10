@@ -2,6 +2,7 @@
 title: "logrotate Explained: Stop Logs Filling Your Disk"
 slug: logrotate-configuration-guide
 excerpt: "A full /var partition is one of the most common avoidable outages on Linux. Here's how logrotate works, the directives that matter, create versus copytruncate, and how to test a config before it bites."
+inShort: "logrotate runs once a day from cron or a systemd timer, so size limits are only checked then unless you run it more often. Use create with a postrotate reload when the app can reopen its log and copytruncate only when it can’t, and dry-run every new config with logrotate --debug."
 category: sysadmin
 tags: [linux]
 seoTitle: "logrotate Configuration Guide | Techies Help"

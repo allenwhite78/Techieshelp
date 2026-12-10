@@ -2,6 +2,7 @@
 title: "Production-Ready Kubernetes YAML: Probes, Resources, Autoscaling and Security Defaults"
 slug: production-ready-kubernetes-yaml
 excerpt: "Most Kubernetes manifests are copied from a tutorial and never improved. Here's what a production Deployment needs: probes, resource requests, safe rolling updates, autoscaling, disruption budgets and hardened security settings."
+inShort: "A production Kubernetes Deployment needs readiness and liveness probes, resource requests, safe rolling updates, a disruption budget and hardened security settings. Leave out replicas when an autoscaler manages it, and plan new exposure on Gateway API or a maintained controller, because the community ingress-nginx controller was retired in March 2026."
 category: infrastructure
 tags: [kubernetes, automation]
 seoTitle: "Production-Ready Kubernetes YAML | Techies Help"

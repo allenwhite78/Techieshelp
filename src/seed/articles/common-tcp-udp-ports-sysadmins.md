@@ -2,6 +2,7 @@
 title: "The Ports Every Sysadmin Should Know: Active Directory, Exchange, SQL, VMware and More"
 slug: common-tcp-udp-ports-sysadmins
 excerpt: "\"Which ports does it need?\" is the first question in every firewall change. Here are the TCP and UDP ports behind Active Directory, email, databases, virtualisation and remote access, which ones are encrypted, and which should never face the internet."
+inShort: "Active Directory needs DNS, Kerberos, LDAP, RPC with dynamic ports, SMB and Global Catalog, not just LDAP. Know which protocols are cleartext, such as Telnet, FTP and LDAP without TLS, and never expose RDP, SMB or database ports directly to the internet."
 category: networking
 tags: [firewall, troubleshooting]
 seoTitle: "Common TCP and UDP Ports for Sysadmins | Techies Help"

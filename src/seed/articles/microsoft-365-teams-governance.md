@@ -2,6 +2,7 @@
 title: "Microsoft 365 Governance: Naming, Creation, Guests and Expiry for Teams"
 slug: microsoft-365-teams-governance
 excerpt: "Without governance, a tenant ends up with hundreds of Teams called 'Test', no owners and guests nobody remembers inviting. Here's a light-touch policy for naming, creation, guest access, expiry and sharing."
+inShort: "Keep Teams creation open where you can, but add a naming policy, at least two owners and expiry for inactive groups. Decide who can invite guests and for how long, set SharePoint’s default sharing link to specific people, and limit Anyone links if you allow them at all."
 category: microsoft-365
 tags: [teams, sharepoint, governance]
 seoTitle: "Microsoft 365 and Teams Governance Policy | Techies Help"

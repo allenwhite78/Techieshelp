@@ -2,6 +2,7 @@
 title: "Writing an IT Strategy That Fits on One Page"
 slug: it-strategy-on-a-page
 excerpt: "Long IT strategies go unread. A one-page strategy forces the choices that matter: what the business needs, a few measurable objectives, the work that delivers them, and what you'll stop doing."
+inShort: "A one-page IT strategy starts from what the organisation needs, not technology trends, and sets four or five objectives, each with a measure, a target, a date and work behind it. Saying what you’ll stop doing makes room for the new work and makes the strategy believable."
 category: leadership
 tags: [strategy, documentation]
 seoTitle: "Writing an IT Strategy on One Page | Techies Help"

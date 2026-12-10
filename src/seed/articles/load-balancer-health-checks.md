@@ -2,6 +2,7 @@
 title: "Load Balancer Health Checks: How Fast Do Failures Get Removed?"
 slug: load-balancer-health-checks
 excerpt: "A health check's interval and thresholds decide how long users keep hitting a dead server and how quickly a fixed one comes back. Here's how to calculate it and choose a probe that tells the truth."
+inShort: "A failed backend is removed after roughly the probe interval times the unhealthy threshold, and restored after the interval times the healthy threshold, which should be higher to avoid flapping. Probe a lightweight endpoint that checks the app itself, not one that fails when a shared dependency is down."
 category: infrastructure
 tags: [networking, availability]
 seoTitle: "Load Balancer Health Checks Explained | Techies Help"

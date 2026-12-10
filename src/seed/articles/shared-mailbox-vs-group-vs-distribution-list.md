@@ -2,6 +2,7 @@
 title: "Shared Mailbox vs Microsoft 365 Group vs Distribution List"
 slug: shared-mailbox-vs-group-vs-distribution-list
 excerpt: "A team needs a shared address. Should it be a shared mailbox, a Microsoft 365 group, a distribution list or a Team? Each behaves differently for replies, calendars, files and permissions. Here's how to choose."
+inShort: "Use a shared mailbox when a team works from one inbox and replies as the team address, and a distribution list when email should simply be copied to each member. A Microsoft 365 group adds a shared calendar and files, and a Team adds chat on top."
 category: microsoft-365
 tags: [exchange, teams]
 seoTitle: "Shared Mailbox vs Group vs Distribution List | Techies Help"

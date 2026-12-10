@@ -2,6 +2,7 @@
 title: "Cloud Unit Economics: Cost per Customer, Transaction and GB"
 slug: cloud-unit-economics
 excerpt: "A rising cloud bill isn't bad news if the business is growing faster. Unit economics (cost per customer, order or transaction) shows whether you're getting more efficient. Here's how to calculate and use it."
+inShort: "Unit cost is the cloud cost of a service divided by a business volume such as customers, orders or GB processed. Split fixed platform costs from variable per-unit costs, because fixed costs make unit cost fall as you grow, and track the trend against targets."
 category: cloud-finops
 tags: [finops, leadership]
 seoTitle: "Cloud Unit Economics Explained | Techies Help"

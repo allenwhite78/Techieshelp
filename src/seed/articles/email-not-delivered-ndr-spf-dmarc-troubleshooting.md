@@ -2,6 +2,7 @@
 title: "Why Isn't My Email Arriving? Bounces, SPF, DKIM and DMARC Explained"
 slug: email-not-delivered-ndr-spf-dmarc-troubleshooting
 excerpt: "Most email delivery problems come down to a handful of causes: a mistyped address, a broken SPF record, missing DKIM, or a DMARC policy doing its job. Here's how to read a bounce message and work out which one you're dealing with."
+inShort: "The status code in a bounce, such as 5.7.509, tells you what failed and who must fix it: 4 means temporary and 5 means permanent. SPF breaks silently past 10 DNS lookups or with two SPF records, and DMARC passes only when SPF or DKIM passes for the From domain, so every sending service needs DKIM with your domain."
 category: microsoft-365
 tags: [email-security, dns, exchange]
 seoTitle: "Why Isn't My Email Arriving? NDRs and DMARC | Techies Help"

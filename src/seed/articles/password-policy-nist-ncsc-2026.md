@@ -2,6 +2,7 @@
 title: "Password Policy Best Practice: What NIST and the NCSC Say Now"
 slug: password-policy-nist-ncsc-2026
 excerpt: "Forced complexity and 90-day expiry are out. NIST SP 800-63B-4 and the NCSC now agree on length, blocklists and changing passwords only when there's a reason. Here's what a modern password policy looks like."
+inShort: "NIST SP 800-63B-4 requires 15 characters when a password is the only factor and 8 when it’s part of MFA, with no composition rules and no routine expiry. Change passwords only when there’s evidence of compromise, screen new ones against a blocklist of common and breached passwords, and put MFA in front of everything you can."
 category: security
 tags: [identity, compliance]
 seoTitle: "Password Policy Best Practice: NIST and NCSC | Techies Help"

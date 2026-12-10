@@ -2,6 +2,7 @@
 title: "Server Room Power and Cooling: Watts, kVA, BTU/h and Amps"
 slug: server-room-power-and-cooling
 excerpt: "Sizing a UPS, PDUs or air conditioning starts with the same number: how much power the kit really draws. Here's how to turn equipment lists into watts, kVA, BTU/h and amps per phase."
+inShort: "Real power draw is often 30 to 60% of a PSU’s nameplate rating, so start from measured or typical load. Then kVA is kW divided by power factor, BTU/h is watts times 3.412 and one ton of cooling is about 3.5 kW, and PDUs and circuits should run at about 80% of their rating, allowing for A+B failover."
 category: infrastructure
 tags: [datacentre]
 seoTitle: "Server Room Power and Cooling Calculations | Techies Help"

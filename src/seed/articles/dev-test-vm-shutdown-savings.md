@@ -2,6 +2,7 @@
 title: "Shutting Down Dev and Test VMs Out of Hours: How Much You Save"
 slug: dev-test-vm-shutdown-savings
 excerpt: "Non-production VMs running 24/7 are paid for 168 hours a week but used for about 50. Scheduling them off out of hours is one of the quickest cloud savings. Here's the maths and how to set it up."
+inShort: "Running non-production VMs 12 hours on weekdays instead of 24/7 cuts compute hours by about 64%. Deallocated VMs stop compute charges, but disks, snapshots and some public IPs keep costing money, so use built-in schedulers or tag-based automation and make it easy for people to start a VM when they need it."
 category: cloud-finops
 tags: [finops, azure, aws]
 seoTitle: "Dev/Test VM Shutdown Savings Explained | Techies Help"

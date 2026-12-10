@@ -2,6 +2,7 @@
 title: "Incident Priority: Building an Impact × Urgency Matrix That Works"
 slug: incident-priority-matrix-impact-urgency
 excerpt: "A priority matrix turns 'it's urgent!' into a consistent decision. Here's how impact and urgency differ, how to lay out a 3 × 3 or 4 × 4 matrix, what targets to set for each priority, and the mistakes that make everything a P1."
+inShort: "Incident priority combines impact, meaning how much of the business is affected, with urgency, meaning how fast the damage grows. Keep P1 rare so real P1s get attention, run P1 and P2 targets 24×7 and lower priorities in business hours, and write down what each level means."
 category: itsm
 tags: [itsm, incident-management]
 seoTitle: "Incident Priority Matrix: Impact × Urgency | Techies Help"

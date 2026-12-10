@@ -2,6 +2,7 @@
 title: "MTU and MSS Explained: Why Your VPN Works for Ping but Not for File Copies"
 slug: mtu-mss-clamping-vpn-tunnels
 excerpt: "Ping works, small web pages load, but file copies hang and some sites never finish loading. It's almost always MTU. Here's how tunnel overhead works, why path MTU discovery fails, and how to set the right MSS clamp."
+inShort: "When ping works over a VPN but file copies hang, it’s almost always MTU: every tunnel layer adds headers, and path MTU discovery fails when firewalls block ICMP. Clamping the TCP MSS on the tunnel makes both ends send segments small enough from the start."
 category: networking
 tags: [networking, troubleshooting]
 seoTitle: "MTU and MSS Clamping for VPN Tunnels | Techies Help"

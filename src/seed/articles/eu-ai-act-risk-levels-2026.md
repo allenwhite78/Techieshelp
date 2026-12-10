@@ -2,6 +2,7 @@
 title: "EU AI Act Risk Levels After the 2026 Omnibus"
 slug: eu-ai-act-risk-levels-2026
 excerpt: "The EU AI Act sorts AI uses into prohibited, high-risk, transparency and minimal risk, and the 2026 Digital Omnibus moved the high-risk deadlines. Here's how to classify a use case, what each level means for providers and deployers, and the dates that now apply."
+inShort: "The EU AI Act classes AI by use: prohibited, high-risk, transparency or minimal risk, so the same model can sit in different levels. After the 2026 Digital Omnibus, high-risk obligations apply from 2 December 2027 for Annex III uses and 2 August 2028 for regulated products, while prohibitions, AI literacy and GPAI rules already apply."
 category: ai
 tags: [ai-governance, compliance]
 seoTitle: "EU AI Act Risk Levels and 2026 Dates | Techies Help"

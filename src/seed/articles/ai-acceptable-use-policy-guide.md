@@ -2,6 +2,7 @@
 title: "Writing an AI Acceptable Use Policy People Will Follow"
 slug: ai-acceptable-use-policy-guide
 excerpt: "Staff are already using AI tools, with or without permission. A short, practical acceptable use policy that names approved tools and says what data can go where prevents most problems. Here's what to put in it and what to leave out."
+inShort: "A good AI acceptable use policy names the approved tools and the most sensitive data each may hold, says what needs human review and disclosure, and lists what’s not allowed. Offer approved tools rather than a ban, which only pushes people to personal accounts, and back a one-page staff summary with training."
 category: ai
 tags: [ai-governance, governance, compliance]
 seoTitle: "How to Write an AI Acceptable Use Policy | Techies Help"

@@ -2,6 +2,7 @@
 title: "SharePoint Permissions Done Right: Groups, Inheritance and Oversharing"
 slug: sharepoint-permissions-best-practice
 excerpt: "SharePoint permissions start simple and end up as a maze of broken inheritance, direct user grants and 'Everyone except external users'. Here's a model that stays manageable, and what to check before Copilot finds your overshared content."
+inShort: "Give SharePoint access at site level through the Owners, Members and Visitors groups, using groups rather than individuals, and create a new site rather than breaking inheritance on folders. Everyone except external users makes content visible to the whole organisation, including through search and Copilot."
 category: microsoft-365
 tags: [microsoft-365]
 seoTitle: "SharePoint Permissions Best Practice | Techies Help"

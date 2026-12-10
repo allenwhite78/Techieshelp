@@ -2,6 +2,7 @@
 title: "C4 vs ArchiMate: Drawing Architecture Diagrams People Can Read"
 slug: c4-vs-archimate-architecture-diagrams
 excerpt: "C4 and ArchiMate both promise clearer architecture diagrams, but they suit different audiences. Here's what each one is for, how their elements map to each other, and how to draw a landscape once and get both."
+inShort: "Use C4 for software teams, with four zoom levels and a handful of box types, and ArchiMate for enterprise architecture across business, application and technology layers. The two map cleanly, so keep one model of your landscape and generate both kinds of view from it."
 category: architecture
 tags: [documentation]
 seoTitle: "C4 vs ArchiMate: Architecture Diagrams | Techies Help"

@@ -2,6 +2,7 @@
 title: "RF Link Budgets: Will the Signal Reach?"
 slug: rf-link-budget-explained
 excerpt: "Whether a LoRa sensor reaches the gateway or a Bluetooth device works across the house comes down to a simple sum in decibels. Here's how a link budget works, what fade margin to aim for, and why walls, height and frequency matter more than transmit power."
+inShort: "Link margin is transmit power plus antenna gains, minus losses, path loss and receiver sensitivity, all in decibels. Aim for at least 10 dB of margin, more in busy or changing environments, and raise or move antennas, because transmit power is capped by law and height usually gains more."
 category: iot
 tags: [lorawan, wifi]
 seoTitle: "RF Link Budgets and Wireless Range Explained | Techies Help"

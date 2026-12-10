@@ -2,10 +2,11 @@
 title: "Rack Planning: Space, Power Feeds, Weight and Heat"
 slug: rack-planning-power-weight-heat
 excerpt: "A rack that looks half empty can still be out of power, over its weight rating or one feed failure away from tripping a breaker. Here's how to plan a rack elevation properly."
+inShort: "Plan rack power for a feed failure, so each feed can carry the whole rack if the other fails. Put heavy kit at the bottom within the rack’s static and dynamic weight ratings, and allow for heat: every watt in becomes about 3.41 BTU/h out."
 category: infrastructure
 tags: [datacentre]
 seoTitle: "Rack Planning: Power, Weight and Heat | Techies Help"
-metaDescription: "How to plan a server rack: U positions, A and B power feeds and failover load, weight limits, heat in BTU/h, and documenting the layout."
+metaDescription: "How to plan a server rack: U positions, A and B power feeds and failover load, weight limits, heat output in BTU/h, and documenting the finished layout."
 relatedApp: rack-elevation-planner
 keyTakeaways:
   - "Plan power for a feed failure: each feed must carry the whole rack's load if the other fails."

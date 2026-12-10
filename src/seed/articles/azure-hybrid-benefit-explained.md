@@ -2,6 +2,7 @@
 title: "Azure Hybrid Benefit Explained: Using Your Windows and SQL Licences"
 slug: azure-hybrid-benefit-explained
 excerpt: "If you own Windows Server or SQL Server licences with Software Assurance, Azure Hybrid Benefit lets you stop paying for the licence part of Azure VMs. Here's how the core rules work and how to check you're covered."
+inShort: "Azure Hybrid Benefit removes the Windows Server or SQL Server licence charge from Azure VMs when you bring eligible licences with Software Assurance or subscriptions. Licences are counted in cores, with minimums of 8 per VM for Windows Server and 4 for SQL Server, and only Datacenter edition can run on-premises and in Azure at once."
 category: cloud-finops
 tags: [azure, licensing, finops]
 seoTitle: "Azure Hybrid Benefit Explained | Techies Help"

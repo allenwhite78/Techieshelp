@@ -2,6 +2,7 @@
 title: "The Four Golden Signals: Monitoring What Users Feel"
 slug: golden-signals-monitoring
 excerpt: "Latency, traffic, errors and saturation tell you whether a service is healthy from the user's point of view. Here's how to measure each in Prometheus, build a dashboard and alert on SLO burn rate instead of noisy thresholds."
+inShort: "The four golden signals are latency, traffic, errors and saturation, and together they show service health as users feel it. Measure latency from histograms so percentiles aggregate across instances, express errors as a share of requests, and page on error-budget burn rate over two windows rather than short spikes."
 category: sre
 tags: [observability, slo]
 seoTitle: "The Four Golden Signals in Prometheus | Techies Help"

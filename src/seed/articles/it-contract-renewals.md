@@ -2,6 +2,7 @@
 title: "Managing IT Contract Renewals and Notice Periods"
 slug: it-contract-renewals
 excerpt: "Auto-renewing contracts and missed notice deadlines quietly cost IT departments a fortune. Here's how to track terms, notice periods and price rises, and use each renewal as a chance to save money."
+inShort: "Track each IT contract’s notice deadline, not just its end date, because that’s the date that matters with auto-renewals. Start reviewing about three months before the deadline, and use every renewal to cut unused licences, challenge price rises and consolidate overlapping tools."
 category: leadership
 tags: [cost, budgeting]
 seoTitle: "Managing IT Contract Renewals and Notice | Techies Help"

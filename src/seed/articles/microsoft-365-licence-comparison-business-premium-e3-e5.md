@@ -2,6 +2,7 @@
 title: "Business Premium vs E3 vs E5: Finding the Cheapest Microsoft 365 Licence That Has What You Need"
 slug: microsoft-365-licence-comparison-business-premium-e3-e5
 excerpt: "Microsoft 365 licensing is a maze of suites, add-ons, caps and Teams/no-Teams variants. Here's how the main plans compare, the features that usually decide the choice, and how to avoid paying for E5 when Business Premium plus an add-on would do."
+inShort: "For up to 300 users, Microsoft 365 Business Premium is usually the best value, with Intune, Entra ID P1 and Defender for Business. Above 300 users E3 is the usual baseline and E5 adds Entra ID P2, Defender XDR, Purview and Teams Phone, but mixing plans with targeted add-ons is often cheaper than moving everyone up."
 category: microsoft-365
 tags: [microsoft-365, cost, identity]
 seoTitle: "Business Premium vs E3 vs E5 Compared | Techies Help"

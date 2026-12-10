@@ -2,6 +2,7 @@
 title: "Regex for Sysadmins: Practical Patterns for IPs, GUIDs, Timestamps and Log Searching"
 slug: regex-for-sysadmins-log-patterns
 excerpt: "Regular expressions are the fastest way to search, filter and extract from logs, if you can get the pattern right. Here's a practical regex guide for IT work, with tested patterns for IPs, GUIDs, emails and timestamps, and the mistakes that freeze scripts."
+inShort: "Test regular expressions against real log lines before putting them in a script, alert rule or SIEM query. JavaScript, PCRE, .NET and Python agree on the basics but not on advanced features, and nested repetition such as (a+)+ can cause catastrophic backtracking that freezes a program."
 category: dev-utilities
 tags: [troubleshooting]
 seoTitle: "Regex for Sysadmins: IPs, GUIDs and Logs | Techies Help"

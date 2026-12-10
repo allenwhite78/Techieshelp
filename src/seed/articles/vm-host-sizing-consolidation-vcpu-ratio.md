@@ -2,6 +2,7 @@
 title: "How Many Hosts Do You Need? VM Consolidation, vCPU Ratios and N+1 Explained"
 slug: vm-host-sizing-consolidation-vcpu-ratio
 excerpt: "Hardware refreshes and hypervisor migrations both start with the same question: how many hosts? Here's how to size a cluster from your VM estate, right-size before you buy, choose a vCPU ratio and leave room for failures and growth."
+inShort: "Size a virtualisation cluster on measured use rather than allocated resources, because right-sizing VMs first often saves whole hosts. Start from about 4 vCPUs per physical core, or 2:1 or less for busy or latency-sensitive VMs, avoid memory overcommit in production, and always size for N+1."
 category: infrastructure
 tags: [vmware, cost]
 seoTitle: "VM Host Sizing: vCPU Ratios and N+1 | Techies Help"

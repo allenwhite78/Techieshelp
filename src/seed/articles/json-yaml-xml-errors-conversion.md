@@ -2,10 +2,11 @@
 title: "JSON vs YAML vs XML: Common Syntax Errors, the Norway Problem and Converting Safely"
 slug: json-yaml-xml-errors-conversion
 excerpt: "A trailing comma breaks your JSON, a tab breaks your YAML, and \"NO\" turns into false. Here's a practical guide to the config formats every engineer edits daily, the errors that catch everyone, and how to convert between them without losing anything."
+inShort: "Most invalid JSON comes from trailing commas, single quotes or comments, while YAML forbids tabs for indentation and older parsers turn yes, no, on and off into booleans (the Norway problem). Converting YAML to JSON loses comments and expands anchors, because JSON has no equivalent."
 category: dev-utilities
 tags: [json-yaml]
 seoTitle: "JSON vs YAML vs XML: Errors & Conversion | Techies Help"
-metaDescription: "The syntax errors that break JSON, YAML and XML, the YAML Norway problem, and what you lose when converting between JSON and YAML."
+metaDescription: "The syntax errors that break JSON, YAML and XML, the YAML Norway problem, and what you lose when you convert between JSON and YAML, with how to avoid it."
 relatedApp: json-yaml-formatter
 keyTakeaways:
   - "Most invalid JSON comes from trailing commas, single quotes or comments."

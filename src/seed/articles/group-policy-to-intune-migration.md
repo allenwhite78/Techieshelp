@@ -2,6 +2,7 @@
 title: "From Group Policy to Intune: What to Migrate, Replace or Drop"
 slug: group-policy-to-intune-migration
 excerpt: "Moving Windows devices from Group Policy to Intune isn't a copy-and-paste job. Some settings map neatly to the Settings catalog, some become Endpoint security policies, some need scripts, and many should simply be dropped."
+inShort: "Most Group Policy Administrative Templates and security options exist in the Intune Settings catalog under the same names, while Defender, firewall, BitLocker and local admin settings belong in Endpoint security policies. Group Policy Preferences need cloud services, scripts or Remediations instead, and many old settings should simply be dropped."
 category: sysadmin
 tags: [windows, active-directory]
 seoTitle: "Group Policy to Intune Migration Guide | Techies Help"

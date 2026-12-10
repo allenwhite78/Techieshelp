@@ -2,6 +2,7 @@
 title: "Writing Architecture Principles That Guide Real Decisions"
 slug: writing-architecture-principles
 excerpt: "Architecture principles only help if they're few, specific and have consequences. Here's the TOGAF statement, rationale and implications format, good examples, and how to use principles in design reviews."
+inShort: "Keep architecture principles to ten or fifteen, written in TOGAF format with a statement, rationale and implications. Without implications saying what you’ll do differently, a principle is just a slogan, so use them in design reviews and record where you deliberately depart from one."
 category: architecture
 tags: [governance, documentation]
 seoTitle: "Writing Architecture Principles (TOGAF) | Techies Help"

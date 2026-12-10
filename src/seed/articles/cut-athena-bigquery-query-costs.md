@@ -2,10 +2,11 @@
 title: "Cutting Athena and BigQuery Query Costs"
 slug: cut-athena-bigquery-query-costs
 excerpt: "Pay-per-scan query engines are cheap until a dashboard refreshes every hour against an unpartitioned JSON table. Here's how Athena, BigQuery and Redshift Spectrum charge, and the four changes that usually cut the bill by ninety per cent or more."
+inShort: "Athena and Redshift Spectrum charge for the bytes read from S3 as stored, so compression, Parquet and partitions cut costs directly; BigQuery on-demand charges for the uncompressed columns read. The biggest savings usually come from a columnar format, date partitions, naming columns instead of SELECT *, and caching frequent queries."
 category: data
 tags: [sql, cost]
 seoTitle: "How to Cut Athena and BigQuery Query Costs | Techies Help"
-metaDescription: "How Athena, BigQuery and Redshift Spectrum charge for data scanned, and how Parquet, partitioning, fewer columns and caching cut the bill."
+metaDescription: "How Athena, BigQuery and Redshift Spectrum charge for data scanned, and how Parquet, date partitioning, fewer columns and caching cut the monthly bill."
 relatedApp: query-cost-estimator
 keyTakeaways:
   - "Athena and Spectrum charge for bytes read from S3 as stored, so compression, Parquet and partitions cut costs directly."

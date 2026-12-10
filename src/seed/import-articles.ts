@@ -5,6 +5,8 @@
  *   - takes categories and tags from the tool in roadmap.ts
  *   - skips articles that already exist, so edits made in the admin win,
  *     unless ARTICLES_UPDATE=1 (every article) or ARTICLES_UPDATE=slug-a,slug-b (just those)
+ *   - ARTICLES_FIELDS=inShort,meta limits those updates to the listed fields (any of inShort, keyTakeaways,
+ *     faqs, meta, excerpt, title, content), so a content pass can refresh them without touching the rest
  *   - ARTICLES_DRAFT=1 creates new articles as drafts instead of publishing them
  *
  * Run sync:tools first if the tools aren't in the CMS yet.
@@ -23,6 +25,7 @@ type FrontMatter = {
   title: string
   slug: string
   excerpt: string
+  inShort?: string
   relatedApp: string
   seoTitle: string
   metaDescription: string
@@ -36,6 +39,10 @@ const log = (m: string) => payload.logger.info(`[articles] ${m}`)
 const updateEnv = (process.env.ARTICLES_UPDATE ?? '').trim()
 const shouldUpdate = (slug: string) => updateEnv === '1' || updateEnv.split(',').map((x) => x.trim()).includes(slug)
 const asDraft = process.env.ARTICLES_DRAFT === '1'
+const UPDATABLE = ['inShort', 'keyTakeaways', 'faqs', 'meta', 'excerpt', 'title', 'content']
+const fieldsEnv = (process.env.ARTICLES_FIELDS ?? '').split(',').map((x) => x.trim()).filter(Boolean)
+const badField = fieldsEnv.find((f) => !UPDATABLE.includes(f))
+if (badField) throw new Error(`ARTICLES_FIELDS: "${badField}" isn't one of ${UPDATABLE.join(', ')}`)
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'articles')
 const files = readdirSync(dir).filter((f) => f.endsWith('.md')).sort()
@@ -77,6 +84,7 @@ for (const [i, file] of files.entries()) {
     title: fm.title,
     slug: fm.slug,
     excerpt: fm.excerpt,
+    inShort: fm.inShort ?? '',
     keyTakeaways: (fm.keyTakeaways ?? []).map((point) => ({ point })),
     content: markdownToLexical(m[2], (slug) => apps[slug], { adBreakBeforeH2: 3 }),
     faqs: fm.faqs ?? [],
@@ -93,9 +101,12 @@ for (const [i, file] of files.entries()) {
       skipped++
       continue
     }
-    await payload.update({ collection: 'articles', id: existing.id, data: data as never, draft: false } as never)
+    const patch: Record<string, unknown> = fieldsEnv.length ? Object.fromEntries(fieldsEnv.map((f) => [f, (data as Record<string, unknown>)[f]])) : { ...data }
+    // Keep anything else in the SEO group (such as the image) when refreshing the title and description.
+    if (patch.meta) patch.meta = { ...((existing.meta as Record<string, unknown> | undefined) ?? {}), ...(patch.meta as Record<string, unknown>) }
+    await payload.update({ collection: 'articles', id: existing.id, data: patch as never, draft: false } as never)
     updated++
-    log(`updated ${fm.slug}`)
+    log(`updated ${fm.slug}${fieldsEnv.length ? ` (${fieldsEnv.join(', ')})` : ''}`)
     continue
   }
   await payload.create({

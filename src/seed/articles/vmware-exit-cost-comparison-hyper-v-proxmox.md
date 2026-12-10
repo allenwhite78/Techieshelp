@@ -2,6 +2,7 @@
 title: "Stay on VMware or Leave? Comparing Broadcom VCF and VVF With Hyper-V, Proxmox and Cloud"
 slug: vmware-exit-cost-comparison-hyper-v-proxmox
 excerpt: "Broadcom's per-core subscriptions have made VMware renewals painful for many organisations. Here's how the licensing works now, what the realistic alternatives cost, and the migration costs people forget to include."
+inShort: "VMware is now sold as per-core subscriptions, mainly VMware Cloud Foundation and vSphere Foundation, with a 16-core-per-CPU minimum. Hyper-V usually needs no extra hypervisor licence if you already license Windows Server Datacenter, but migration, retraining, backup and monitoring changes can outweigh licence savings in the first year."
 category: cloud-finops
 tags: [vmware, cost, azure, aws]
 seoTitle: "Stay on VMware or Leave? Cost Comparison | Techies Help"

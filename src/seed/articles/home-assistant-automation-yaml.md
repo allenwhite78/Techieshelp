@@ -2,10 +2,11 @@
 title: "Home Assistant Automations in YAML: The Modern Syntax"
 slug: home-assistant-automation-yaml
 excerpt: "Home Assistant's automation YAML changed in 2024: triggers, conditions and actions are now plural keys, and services became actions. Here's how an automation is structured today, the modes that decide what happens when it fires twice, and the mistakes that cause loops and flaky lights."
+inShort: "Since 2024, Home Assistant automations use plural triggers:, conditions: and actions: keys, with trigger: and action: inside each item. Choose the mode deliberately, such as restart for motion lights and single for alerts, and quote on, off and times so YAML keeps them as strings."
 category: iot
 tags: [home-assistant, json-yaml]
 seoTitle: "Home Assistant Automation YAML Guide | Techies Help"
-metaDescription: "How Home Assistant automation YAML works in the current syntax: triggers, conditions, actions, modes, template sensors and common mistakes."
+metaDescription: "How Home Assistant automation YAML works in the current syntax: triggers, conditions, actions, modes, template sensors and the most common mistakes."
 relatedApp: home-assistant-yaml
 keyTakeaways:
   - "Use triggers:, conditions: and actions:, with trigger: and action: inside each item."

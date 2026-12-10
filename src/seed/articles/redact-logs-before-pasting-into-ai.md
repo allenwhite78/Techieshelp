@@ -2,6 +2,7 @@
 title: "Redact Before You Paste: Using AI Chatbots With Logs and Configs"
 slug: redact-logs-before-pasting-into-ai
 excerpt: "AI chatbots are good at reading error logs and configs, but those files are full of passwords, IPs, hostnames and usernames. Here's what to remove, how to keep the result useful, and why consistent placeholders matter."
+inShort: "Before pasting logs or configs into an AI chatbot, remove secrets, IPs, hostnames and usernames, and rotate any secret that slips through. Consistent placeholders keep the meaning, so the AI can still tell server 1 from server 2, but pattern matching misses names and internal terms, so read the result first."
 category: ai
 tags: [llm, ai-governance]
 seoTitle: "Redact Logs Before Pasting Into AI Chatbots | Techies Help"

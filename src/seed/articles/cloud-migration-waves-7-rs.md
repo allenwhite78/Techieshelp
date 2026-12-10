@@ -2,6 +2,7 @@
 title: "Planning Cloud Migration Waves with the 7 Rs"
 slug: cloud-migration-waves-7-rs
 excerpt: "A data centre exit is hundreds of small decisions. The 7 Rs give each application a strategy, and dependency-based move groups turn the list into waves you can actually run. Here's how to plan them."
+inShort: "Give every application one of the 7 Rs: retire, retain, rehost, relocate, replatform, refactor or repurchase. Move applications that talk to each other in the same wave so traffic doesn’t cross the WAN mid-migration, and start with a low-risk pilot wave to prove the landing zone and cut-over process."
 category: architecture
 tags: [azure, aws]
 seoTitle: "Cloud Migration Waves and the 7 Rs | Techies Help"

@@ -2,6 +2,7 @@
 title: "DNS Records Explained: A, CNAME, MX, TXT, SRV and CAA"
 slug: dns-records-explained
 excerpt: "Most DNS problems come from a handful of mistakes: a CNAME at the root, two SPF records, DMARC in the wrong place. Here's what each record type does and the rules that keep a zone healthy."
+inShort: "A CNAME can’t sit at the zone apex or alongside any other record with the same name, a domain can have only one SPF record, and DMARC lives at _dmarc.yourdomain. Lower the TTL before a planned change, then check the result with dig or Resolve-DnsName."
 category: networking
 tags: [dns, email]
 seoTitle: "DNS Records Explained: A, CNAME, MX, TXT | Techies Help"

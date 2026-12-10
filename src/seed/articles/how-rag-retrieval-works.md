@@ -2,6 +2,7 @@
 title: "How RAG Retrieval Works: Chunks, Embeddings and Similarity"
 slug: how-rag-retrieval-works
 excerpt: "Retrieval-augmented generation lives or dies on whether it finds the right text. Here's how chunking, embeddings and similarity search work, why they beat keyword search for some questions, and where they fall down."
+inShort: "RAG answers are only as good as the chunks retrieval finds, so chunking matters as much as the model. Embeddings find text with similar meaning even when it shares no words, keyword search finds exact terms, codes and names, and most production systems combine both with a reranker."
 category: ai
 tags: [rag, local-ai]
 seoTitle: "How RAG Retrieval Works | Techies Help"

@@ -2,6 +2,7 @@
 title: "Overlapping IP Ranges: Why VNet Peering and VPNs Fail, and How to Catch It Early"
 slug: overlapping-ip-ranges-vnet-vpc-peering
 excerpt: "Two networks with the same address range can't be peered, and VPNs between them need awkward NAT. Here's why overlaps happen, the hidden ranges that cause them (Docker, Kubernetes, CGNAT), and how to find a clean range before you build."
+inShort: "Azure and AWS refuse to peer networks whose address spaces overlap, and VPNs between overlapping ranges need NAT. Hidden defaults such as Docker’s 172.17.0.0/16, Kubernetes service ranges and CGNAT space cause many clashes, so check a central plan before you build."
 category: networking
 tags: [subnetting, azure, aws]
 seoTitle: "Overlapping IP Ranges: VNet & VPC Peering | Techies Help"

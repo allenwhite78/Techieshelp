@@ -2,6 +2,7 @@
 title: "Can a Small Local AI Model Explain Your Logs?"
 slug: small-local-ai-models-for-log-analysis
 excerpt: "Models small enough to run in a browser can now summarise a log and suggest next steps without sending anything to the cloud. Here's what they're good at, where they fail, and how to get useful answers from them."
+inShort: "Models of 0.5 billion parameters or less can run in a browser and summarise a log without any data leaving the device, but they’re weaker at reasoning and can be confidently wrong. Pair them with fixed lookups for known error codes, and prepare the log by keeping error lines with context, collapsing repeats and redacting values."
 category: ai
 tags: [local-ai, troubleshooting]
 seoTitle: "Can a Small Local AI Model Explain Your Logs? | Techies Help"

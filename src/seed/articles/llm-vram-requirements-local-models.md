@@ -2,10 +2,11 @@
 title: "How Much VRAM Do You Need to Run an LLM Locally?"
 slug: llm-vram-requirements-local-models
 excerpt: "Running a language model on your own GPU comes down to three numbers: the size of the weights, the KV cache for your context, and a little runtime overhead. Here's how to work each one out, and how quantisation changes the answer."
+inShort: "A local LLM needs memory for its weights (parameters times bits per weight divided by 8), its KV cache and some runtime overhead: an 8B model is about 16 GB at FP16 and about 5 GB at 4-bit. The KV cache grows with context and concurrent users, and generation speed depends on memory bandwidth more than capacity."
 category: ai
 tags: [llm, local-ai]
 seoTitle: "How Much VRAM Do You Need for a Local LLM? | Techies Help"
-metaDescription: "Work out the GPU memory a local LLM needs: weights, quantisation, KV cache and context length, with worked examples for 8B and 70B models."
+metaDescription: "Work out the GPU memory a local LLM needs from its weights, quantisation, KV cache and context length, with worked examples for 8B and 70B models."
 relatedApp: llm-vram-calculator
 keyTakeaways:
   - "Weights need parameters × bits per weight ÷ 8 bytes: an 8B model is about 16 GB at FP16 and about 5 GB at 4-bit."

@@ -2,6 +2,7 @@
 title: "Managing Technical Debt: A Register and a Simple Way to Prioritise"
 slug: managing-technical-debt
 excerpt: "Technical debt only gets paid down when it's visible and ranked. Here's how to keep a tech debt register, score items by impact, risk and effort, and pick the quick wins worth doing first."
+inShort: "Technical debt gets paid down when it’s written down where the business can see it, with its impact in plain language. Score each item on impact, risk and effort, rank by (impact + risk) ÷ effort to find quick wins, and agree a regular share of capacity for fixing it."
 category: architecture
 tags: [governance]
 seoTitle: "Managing and Prioritising Tech Debt | Techies Help"

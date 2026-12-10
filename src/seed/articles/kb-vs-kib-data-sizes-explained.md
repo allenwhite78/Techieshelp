@@ -2,6 +2,7 @@
 title: "KB vs KiB: Why Your 1 TB Drive Shows 931 GB"
 slug: kb-vs-kib-data-sizes-explained
 excerpt: "Disk makers count in powers of 1,000, Windows counts in powers of 1,024 and network speeds are in bits. Here's how decimal and binary units, bits and bytes, and number bases fit together."
+inShort: "kB, MB, GB and TB are powers of 1,000, while KiB, MiB, GiB and TiB are powers of 1,024. Windows shows binary sizes with decimal labels, which is why a 1 TB disk appears as 931 GB, and a lower-case b means bits, so 100 Mbps is 12.5 MB/s at best."
 category: dev-utilities
 tags: [storage, networking]
 seoTitle: "KB vs KiB: Data Sizes Explained | Techies Help"

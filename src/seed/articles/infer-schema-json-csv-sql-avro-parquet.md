@@ -2,6 +2,7 @@
 title: "From Sample Data to Schema: Choosing Types for SQL, Avro and Parquet"
 slug: infer-schema-json-csv-sql-avro-parquet
 excerpt: "Turning a JSON or CSV sample into a table definition is quick, but the defaults catch people out: money stored as floats, IDs that lose their leading zeros, and timestamps without time zones. Here's how to choose types that hold up."
+inShort: "When turning sample data into a schema, use DECIMAL rather than FLOAT for money, and keep codes with leading zeros such as postcodes and account numbers as text. Store timestamps with a time zone, or always in UTC."
 category: data
 tags: [data-engineering, sql]
 seoTitle: "From Sample Data to SQL, Avro & Parquet | Techies Help"

@@ -2,6 +2,7 @@
 title: "Cloud VM Size Equivalents: Matching AWS, Azure and Google Cloud Instances"
 slug: cloud-vm-size-equivalents-aws-azure-gcp
 excerpt: "An m5.xlarge, a D4s_v5 and an e2-standard-4 are roughly the same machine, but the names hide it. Here's how instance naming works in each cloud, how to find equivalents, and the traps in comparing vCPUs."
+inShort: "Compare cloud VMs by vCPU, memory, memory per vCPU and processor type rather than by name. General purpose sizes have about 4 GiB per vCPU, compute optimised about 2 and memory optimised about 8, and an Intel or AMD vCPU is usually a hyper-thread while an Arm vCPU is a full core."
 category: infrastructure
 tags: [azure, aws, gcp, cost]
 seoTitle: "VM Size Equivalents: AWS vs Azure vs GCP | Techies Help"

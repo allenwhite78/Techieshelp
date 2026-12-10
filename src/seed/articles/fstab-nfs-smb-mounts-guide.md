@@ -2,6 +2,7 @@
 title: "fstab Done Right: Disks, NFS and SMB Shares That Survive a Reboot"
 slug: fstab-nfs-smb-mounts-guide
 excerpt: "One bad line in /etc/fstab can stop a Linux server booting. Here's how fstab entries work for local disks, NFS, SMB/CIFS and Azure Files, and the options that keep a missing share from taking the server down."
+inShort: "Mount local disks in /etc/fstab by UUID, not device name, and add nofail, plus _netdev for network shares, so a missing disk or share doesn’t stop the boot. Keep SMB passwords in a root-only credentials file, never in fstab, and test with findmnt --verify before rebooting."
 category: sysadmin
 tags: [linux, storage]
 seoTitle: "fstab Guide: Disks, NFS and SMB Mounts | Techies Help"

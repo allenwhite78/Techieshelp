@@ -2,6 +2,7 @@
 title: "CSV, JSON, Avro, Parquet or ORC? Choosing a Data File Format"
 slug: csv-json-avro-parquet-orc-file-formats
 excerpt: "The file format decides how big your data is, how fast it can be queried and what each query costs. Here's how row and columnar formats differ, why Parquet usually wins for analytics, and where CSV, JSON and Avro still make sense."
+inShort: "Use Parquet or ORC for analytics, because columnar formats read only the columns a query needs and cut scan costs dramatically. Avro suits streaming and messages and CSV suits exchange with people, and whatever the format, aim for files of 128 MB to 1 GB partitioned by the column most queries filter on."
 category: data
 tags: [data-engineering, storage]
 seoTitle: "CSV vs JSON vs Avro vs Parquet vs ORC | Techies Help"

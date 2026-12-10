@@ -2,6 +2,7 @@
 title: "UK PSTI Law: What Connected Product Makers Must Do"
 slug: uk-psti-connected-product-security-law
 excerpt: "Since April 2024 it has been illegal to sell most consumer smart products in the UK with default passwords, no way to report vulnerabilities, or no stated support period. Here's what the PSTI regime requires, who it applies to, and how to prove compliance."
+inShort: "Since April 2024, UK PSTI rules have banned selling most consumer connected products with universal default passwords, without a published way to report security issues, or without a published minimum security update period. Each product needs a statement of compliance, and importers and distributors have duties too."
 category: iot
 tags: [compliance, iot]
 seoTitle: "UK PSTI Law for Connected Products Explained | Techies Help"

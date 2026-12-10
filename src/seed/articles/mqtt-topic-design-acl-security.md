@@ -2,6 +2,7 @@
 title: "MQTT Topic Design and Access Control That Scales"
 slug: mqtt-topic-design-acl-security
 excerpt: "MQTT topics cost nothing to create, which is why many IoT projects end up with a tangle nobody can secure. Here's how to design a topic tree, the naming rules that avoid subtle bugs, and how to make sure each device can only use its own topics."
+inShort: "Put the device ID in every MQTT topic a device publishes to, so the broker can enforce that it only uses its own. Use lower case with no leading slash or spaces, keep wildcards for subscriptions, use QoS 1 with idempotent handling for most messages, and retain only state such as online or offline."
 category: iot
 tags: [mqtt, iot]
 seoTitle: "MQTT Topic Design and Access Control | Techies Help"

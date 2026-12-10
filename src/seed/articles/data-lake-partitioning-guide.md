@@ -2,6 +2,7 @@
 title: "Data Lake Partitioning: Keys, Grain and File Sizes"
 slug: data-lake-partitioning-guide
 excerpt: "Partitioning decides how much data every query reads and how many files your lake has to manage. Here's how to choose the grain, when to add a second key, why small files hurt, and how Iceberg and Delta change the picture."
+inShort: "Partition data lake tables on what queries filter by, almost always a date, at a grain that gives files of 128 MB to 1 GB. Only add a second partition key with a few stable values; cluster high-cardinality columns instead, and plan compaction from day one if loads are small and frequent."
 category: data
 tags: [data-engineering, storage]
 seoTitle: "Data Lake Partitioning: Keys and File Sizes | Techies Help"

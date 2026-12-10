@@ -2,6 +2,7 @@
 title: "Cyber Essentials, ISO 27001, SOC 2, NIST CSF or NIS2? Run One Gap Analysis, Not Five"
 slug: cyber-essentials-iso-27001-soc2-gap-analysis
 excerpt: "Most security frameworks ask for the same core controls in different words. Here's how Cyber Essentials, ISO 27001, SOC 2, NIST CSF 2.0 and NIS2 overlap, what changed in Cyber Essentials in 2026, and how to find your gaps in one pass."
+inShort: "Cyber Essentials, ISO 27001, SOC 2, NIST CSF 2.0 and NIS2 mostly ask for the same core controls: MFA, patching, access control, backups, logging and incident response. Fix that overlap first in one gap analysis, but remember a readiness score isn’t compliance: you still need scoping, evidence and, for certification, an audit."
 category: security
 tags: [compliance]
 seoTitle: "Cyber Essentials, ISO 27001 & SOC 2 Gap Check | Techies Help"

@@ -2,6 +2,7 @@
 title: "What 99.9% Really Means: SLA Downtime, Composite SLAs and Designing for Availability"
 slug: sla-uptime-downtime-composite-sla
 excerpt: "Three nines sounds impressive until you realise it allows almost nine hours of downtime a year, and that chaining three services together makes it worse. Here's how SLA maths works, and why your real availability is lower than any vendor's SLA."
+inShort: "A 99.9% SLA allows about 43 minutes of downtime a month, or 8 hours 46 minutes a year. Services in series multiply, so your end-to-end availability is lower than the weakest component’s SLA, and an SLA is a promise of service credits, not a guarantee of uptime."
 category: microsoft-365
 tags: [high-availability]
 seoTitle: "What 99.9% Uptime Means: SLA Downtime | Techies Help"

@@ -2,6 +2,7 @@
 title: "Ansible Playbook Basics: Idempotent Server Baselines"
 slug: ansible-playbook-basics
 excerpt: "Ansible configures servers over SSH with no agent. The key to good playbooks is idempotence: use modules rather than shell commands so running them twice changes nothing. Here's how to build a baseline."
+inShort: "A good Ansible playbook is idempotent: it uses modules such as apt, user, service and firewalld rather than shell commands, so running it twice changes nothing. Run it with --check --diff first, and allow SSH in the firewall before enabling it so Ansible doesn’t lock itself out."
 category: infrastructure
 tags: [linux, automation]
 seoTitle: "Ansible Playbook Basics: Server Baselines | Techies Help"

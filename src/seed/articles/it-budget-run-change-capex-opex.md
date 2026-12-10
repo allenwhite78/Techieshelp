@@ -2,6 +2,7 @@
 title: "Building an IT Budget: Run vs Change, Capex vs Opex and Renewals"
 slug: it-budget-run-change-capex-opex
 excerpt: "An IT budget is easier to defend when it's organised the way finance thinks: what it costs to keep things running, what you're investing in, what's capital and what's operating spend, and when the big contracts renew."
+inShort: "Organise an IT budget the way finance thinks: split spend into run, meaning keeping things going, and change, meaning improving them, and mark which lines are capex and which are opex. Map renewals by month and review each one three months before its notice date."
 category: leadership
 tags: [budgeting, cost]
 seoTitle: "Building an IT Budget: Run, Change & Renewals | Techies Help"

@@ -2,6 +2,7 @@
 title: "Writing AI Prompts for IT Work That Actually Help"
 slug: it-prompts-that-work
 excerpt: "Most disappointing AI answers come from vague prompts. A few habits — a clear role, the exact format you want, your material in delimiters and explicit limits — make assistants genuinely useful for incident notes, change requests, KB articles and log triage."
+inShort: "Useful AI prompts for IT work say who the assistant should be, what to produce, in what format and for whom. Put your source material in delimiters, tell the model not to invent missing details, keep sensitive data out, and check every output because assistants are confident even when wrong."
 category: ai
 tags: [prompts, llm]
 seoTitle: "Writing AI Prompts for IT Work | Techies Help"

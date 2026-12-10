@@ -2,6 +2,7 @@
 title: "Synthetic Monitoring: What to Check, How Often and Where From"
 slug: synthetic-monitoring-guide
 excerpt: "Synthetic checks find outages before your users do, if you check the right things often enough from the right places. Here's how to plan HTTP, browser, certificate and DNS checks without running up a huge bill."
+inShort: "Synthetic checks should cover what users depend on: key pages, APIs, one or two critical journeys, certificates and DNS. Run critical checks every minute from two or three locations and alert when most fail, and run costly browser checks less often alongside frequent HTTP checks."
 category: sre
 tags: [observability, cost]
 seoTitle: "Synthetic Monitoring: What, How Often, Where | Techies Help"

@@ -2,6 +2,7 @@
 title: "LoRaWAN Airtime, Duty Cycle and Fair Use Explained"
 slug: lorawan-airtime-duty-cycle-fair-use
 excerpt: "How often can a LoRaWAN sensor send? It depends on the spreading factor, the payload size, the regional duty cycle and, on The Things Network, a fair-use limit. Here's how time on air is calculated and how to design within the limits."
+inShort: "How often a LoRaWAN sensor can send depends on time on air, which roughly doubles with each step up in spreading factor, and on regional rules: most European channels allow a 1% duty cycle. Design for the slowest data rate your furthest device will use, keep payloads to a few bytes, and check The Things Network’s fair-use limit."
 category: iot
 tags: [lorawan, iot]
 seoTitle: "LoRaWAN Airtime, Duty Cycle & Fair Use | Techies Help"

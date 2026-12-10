@@ -2,6 +2,7 @@
 title: "Cron Expressions Explained: Five Fields, Common Traps and the Windows Equivalent"
 slug: cron-expressions-explained
 excerpt: "Cron syntax is short, powerful and easy to get subtly wrong: jobs that run on every Friday instead of Friday the 13th, or an hour early after the clocks change. Here's how cron really works, plus systemd timers and Windows Task Scheduler."
+inShort: "A cron expression has five fields: minute, hour, day of month, month and day of week. If both day fields are set, cron runs when either matches, not both, and it uses the server’s time zone, usually UTC on cloud VMs, so check before scheduling anything time-critical."
 category: sysadmin
 tags: [linux, windows, automation, powershell]
 seoTitle: "Cron Expressions Explained, With Examples | Techies Help"

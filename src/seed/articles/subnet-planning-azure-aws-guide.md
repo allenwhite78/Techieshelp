@@ -2,6 +2,7 @@
 title: "How to Plan Subnets for Azure and AWS Without Painting Yourself Into a Corner"
 slug: subnet-planning-azure-aws-guide
 excerpt: "Subnet mistakes are cheap to make and expensive to fix, because re-addressing a subnet usually means redeploying what's in it. Here's how to size VNets and VPCs, allow for reserved addresses and service subnets, and leave room to grow."
+inShort: "Azure and AWS each reserve five addresses in every subnet, so a /28 gives 11 usable addresses, not 14, and several managed services need dedicated subnets with minimum sizes. Allocate the largest subnets first on correct boundaries and keep the free space contiguous so you can grow without re-addressing."
 category: networking
 tags: [subnetting, networking, azure, aws, terraform]
 seoTitle: "Subnet Planning for Azure and AWS | Techies Help"

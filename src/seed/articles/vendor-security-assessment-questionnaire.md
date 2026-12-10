@@ -2,6 +2,7 @@
 title: "Vendor Security Questionnaires: Ask the Right Questions for the Risk"
 slug: vendor-security-assessment-questionnaire
 excerpt: "Sending every supplier a 300-question spreadsheet wastes everyone's time and gets copy-pasted answers. Here's how to tier suppliers by risk, ask only relevant questions, and judge the replies."
+inShort: "Tier suppliers by the data they hold, the access they have and how critical they are, and size the security questionnaire to match. Ask for evidence such as certificates and reports where the risk is high, and reassess on renewal or when the scope changes, not just at onboarding."
 category: security
 tags: [compliance, governance]
 seoTitle: "Vendor Security Questionnaires by Risk Tier | Techies Help"

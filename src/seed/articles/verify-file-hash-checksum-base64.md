@@ -2,6 +2,7 @@
 title: "File Hashes, Checksums and Base64: How to Verify Downloads and Why Encoding Isn't Encryption"
 slug: verify-file-hash-checksum-base64
 excerpt: "Checking a SHA-256 checksum takes ten seconds and proves the ISO you're about to install is the one the vendor published. Here's how hashes work, how to verify them on any OS, why MD5 is broken for security, and what Base64 really is."
+inShort: "A hash is a fingerprint of a file that changes completely if even one bit changes, so comparing a download’s SHA-256 with the vendor’s published value proves it’s genuine. MD5 and SHA-1 are fine for spotting corruption but broken for security, and Base64 is an encoding anyone can decode, not encryption."
 category: dev-utilities
 tags: [encoding]
 seoTitle: "Verify File Hashes, Checksums and Base64 | Techies Help"

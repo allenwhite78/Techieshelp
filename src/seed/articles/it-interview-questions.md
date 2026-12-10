@@ -2,6 +2,7 @@
 title: "Structured Interviews for IT Roles: Better Questions, Fairer Hiring"
 slug: it-interview-questions
 excerpt: "Unstructured interviews mostly measure how much the interviewer liked the candidate. Here's how to run structured interviews for IT roles, with the right mix of questions, scoring that interviewers agree on, and questions to avoid."
+inShort: "Run structured interviews: ask every candidate the same core questions and score against points agreed in advance. Mix technical, scenario and behavioural questions, and in the UK avoid asking about age, family, religion, nationality and health before an offer."
 category: leadership
 tags: [hiring, team]
 seoTitle: "Structured Interviews for IT Roles | Techies Help"

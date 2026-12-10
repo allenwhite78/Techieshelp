@@ -2,6 +2,7 @@
 title: "Cloud Naming Conventions That Survive Contact With Production: Azure, AWS and GCP"
 slug: cloud-naming-convention-azure-aws-gcp
 excerpt: "A naming convention is the cheapest governance control you'll ever deploy, and the hardest to fix later. Here's how to design one that works across Azure, AWS and Google Cloud, and how to generate compliant names in seconds."
+inShort: "Agree a cloud naming convention before the first deployment, because names are almost impossible to change later. Keep names to type, workload, environment, region and instance, put owners and cost centres in tags, and check each resource type’s rules, such as storage accounts allowing no hyphens."
 category: architecture
 tags: [azure, aws, automation]
 seoTitle: "Cloud Naming Conventions for Azure, AWS, GCP | Techies Help"

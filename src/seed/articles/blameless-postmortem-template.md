@@ -2,6 +2,7 @@
 title: "How to Write a Blameless Postmortem (With a Template)"
 slug: blameless-postmortem-template
 excerpt: "A postmortem is how one incident makes the next one less likely. Done well, it's blameless, specific and ends with a few actions that actually get done. Here's the structure, the questions to ask, and the traps to avoid."
+inShort: "A blameless postmortem asks how the system allowed a failure, not who caused it. Record when impact started and when it was detected, mitigated and resolved, because the gaps show where to improve, and finish with a few actions that have owners and dates."
 category: itsm
 tags: [incident-management, documentation]
 seoTitle: "How to Write a Blameless Postmortem | Techies Help"

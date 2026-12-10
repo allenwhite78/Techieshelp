@@ -2,6 +2,7 @@
 title: "tcpdump and Wireshark Filters: Capture Only What You Need"
 slug: tcpdump-and-wireshark-filters
 excerpt: "Capture filters and display filters use different languages, and mixing them up is the most common packet capture mistake. Here's BPF for tcpdump, Wireshark display filters, and pktmon on Windows."
+inShort: "Capture filters, written in BPF for tcpdump, decide what’s recorded, while Wireshark display filters decide what’s shown, and the two use different syntax. Filter at capture time on busy links so the capture doesn’t fill the disk, and use SYN-only and RST-only filters to see connection attempts and refusals."
 category: networking
 tags: [troubleshooting]
 seoTitle: "tcpdump and Wireshark Filters Explained | Techies Help"

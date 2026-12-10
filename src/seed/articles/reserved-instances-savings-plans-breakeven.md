@@ -2,6 +2,7 @@
 title: "Reserved Instances and Savings Plans: When Does a Cloud Commitment Actually Pay Off?"
 slug: reserved-instances-savings-plans-breakeven
 excerpt: "Commitments can cut cloud compute bills by 30–70%, or lock you into paying for capacity you've stopped using. Here's how to work out the break-even point, choose between reservations and savings plans, and decide between one and three years."
+inShort: "A cloud commitment pays off when your utilisation is above one minus the discount, so a 40% discount needs the resource running more than 60% of the time. Savings plans trade a slightly smaller discount for flexibility, and a sensible approach is to commit to your steady baseline, typically 60 to 80% of usage, after right-sizing."
 category: cloud-finops
 tags: [cost, azure, aws]
 seoTitle: "Reserved Instances & Savings Plans Break-even | Techies Help"

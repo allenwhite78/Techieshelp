@@ -2,6 +2,7 @@
 title: "Extracting and Defanging IOCs: Turning a Phishing Email or Threat Report Into Actionable Indicators"
 slug: extracting-defanging-iocs
 excerpt: "Indicators of compromise hide in emails, alerts, logs and threat reports. Here's how to pull out the URLs, domains, IPs and hashes reliably, why you should defang them before sharing, and how to avoid blocking the wrong things."
+inShort: "Indicators of compromise are the URLs, domains, IPs, email addresses and file hashes that identify an attack. Defang them (hxxps, [.]) before pasting into tickets, chat or email so nobody clicks them, and check an indicator is really malicious before you block it."
 category: security
 tags: [incident-response, email-security]
 seoTitle: "Extracting and Defanging IOCs Safely | Techies Help"

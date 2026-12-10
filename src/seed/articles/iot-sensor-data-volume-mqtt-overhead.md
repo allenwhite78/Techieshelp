@@ -2,6 +2,7 @@
 title: "How Much Data Does an IoT Sensor Really Use?"
 slug: iot-sensor-data-volume-mqtt-overhead
 excerpt: "A temperature reading is a few bytes, but sending it securely over MQTT can take hundreds. Here's where the overhead comes from, why it matters for cellular plans and cloud bills, and how batching and compact payloads cut it."
+inShort: "For small IoT messages, headers, encryption and acknowledgements usually outweigh the sensor data, and each reconnect adds a TLS handshake of several kilobytes. Batching readings and using a compact payload format are the biggest savings."
 category: iot
 tags: [mqtt, storage]
 seoTitle: "IoT Sensor Data Usage and MQTT Overhead | Techies Help"

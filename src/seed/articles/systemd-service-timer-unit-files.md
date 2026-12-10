@@ -2,6 +2,7 @@
 title: "Writing systemd Unit Files: Services, Timers and Sandboxing Done Properly"
 slug: systemd-service-timer-unit-files
 excerpt: "Most systemd services in the wild run as root, restart badly and have no sandboxing at all. Here's how to write a unit file that waits for the network, restarts sensibly, runs as an unprivileged user and locks itself down, plus timers as a better cron."
+inShort: "A good systemd service runs as a dedicated unprivileged user, waits for the network properly and uses Restart=on-failure with RestartSec so crash loops don’t hammer the system. A few sandboxing lines such as ProtectSystem, NoNewPrivileges and PrivateTmp limit the damage if it’s compromised, and timers make a better cron."
 category: sysadmin
 tags: [linux, automation]
 seoTitle: "systemd Unit Files: Services and Timers | Techies Help"

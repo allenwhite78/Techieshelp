@@ -2,6 +2,7 @@
 title: "Fibre Link Loss Budgets: Will This Optic Reach?"
 slug: fibre-link-loss-budget
 excerpt: "A fibre link works if its total loss stays within what the optics can tolerate. Here's how to add up cable, connector and splice loss, the reach of common SR and LR optics, and copper Ethernet distance limits."
+inShort: "Fibre link loss is cable length times attenuation, plus loss for each connector pair and splice, and it must stay within what the optics tolerate with some margin. Short-reach multimode optics have budgets of only a couple of dB, and copper Ethernet is limited to 100 m per channel, with Cat6A needed for 10GBASE-T at that length."
 category: infrastructure
 tags: [networking, datacentre]
 seoTitle: "Fibre Link Loss Budgets Explained | Techies Help"

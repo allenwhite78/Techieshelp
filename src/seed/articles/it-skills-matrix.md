@@ -2,6 +2,7 @@
 title: "Building an IT Team Skills Matrix"
 slug: it-skills-matrix
 excerpt: "A skills matrix shows where your team depends on one person and where a gap could hurt. Here's how to choose skills, rate people fairly, spot single points of failure and turn the gaps into a training plan."
+inShort: "A skills matrix rates what each person can do on a simple scale from none to expert, and shows where the team depends on one person. Every critical skill needs at least two people who can work alone, and gaps should drive pairing and training rather than judging individuals."
 category: leadership
 tags: [training, team]
 seoTitle: "Building an IT Team Skills Matrix | Techies Help"

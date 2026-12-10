@@ -2,10 +2,11 @@
 title: ".gitignore and .editorconfig: Keep Repos Clean and Secrets Out"
 slug: gitignore-and-editorconfig-guide
 excerpt: "A good .gitignore keeps build output, editor clutter and secrets out of Git; a .editorconfig stops tabs-versus-spaces noise in every diff. Here's how both work and how to fix files you've already committed."
+inShort: "A .gitignore only affects untracked files, so anything already committed must be removed with git rm --cached. Ignore secrets such as .env files, keys and certificates explicitly and commit an .env.example instead, and add an .editorconfig so every editor uses the same indentation and line endings."
 category: dev-utilities
 tags: [git]
 seoTitle: ".gitignore and .editorconfig Guide | Techies Help"
-metaDescription: "How .gitignore patterns work, what to ignore, keeping .env files and keys out of Git, untracking committed files, and .editorconfig basics."
+metaDescription: "How .gitignore patterns work, what to ignore, keeping .env files and keys out of Git, untracking files already committed, and the basics of .editorconfig."
 relatedApp: gitignore-generator
 keyTakeaways:
   - ".gitignore only affects untracked files; anything already committed must be removed from the index with git rm --cached."

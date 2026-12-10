@@ -2,6 +2,7 @@
 title: "Private Transcription with Whisper: No Upload Needed"
 slug: private-transcription-with-whisper
 excerpt: "Most transcription services upload your audio to someone else's servers. Whisper, OpenAI's open speech recognition model, is small enough to run in a browser. Here's how it works, how accurate it is, and what to watch for."
+inShort: "Whisper is an open speech recognition model whose smallest versions are tens of megabytes and run in a browser, keeping recordings off third-party servers. Accuracy drops with noise, crosstalk and unusual names, so read transcripts before relying on them, and tell people before you record."
 category: ai
 tags: [local-ai, privacy]
 seoTitle: "Private Transcription with Whisper | Techies Help"

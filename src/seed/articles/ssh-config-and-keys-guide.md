@@ -2,6 +2,7 @@
 title: "SSH Config, Keys and Jump Hosts: A Practical Guide"
 slug: ssh-config-and-keys-guide
 excerpt: "Stop typing long ssh commands. Here's how ~/.ssh/config, modern Ed25519 and FIDO2 keys, ProxyJump through bastions, and restricted authorized_keys entries make SSH easier and safer."
+inShort: "Use ~/.ssh/config so a short alias replaces a long command with the user, port, key and jump host. Generate Ed25519 keys, or ed25519-sk on a FIDO2 security key, protected by a passphrase, and restrict automation keys in authorized_keys with from=, command= and no-forwarding options."
 category: sysadmin
 tags: [linux, security]
 seoTitle: "SSH Config, Keys and Jump Hosts Guide | Techies Help"

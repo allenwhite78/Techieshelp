@@ -2,6 +2,7 @@
 title: "Site-to-Site IPsec VPNs: Matching Settings Between Vendors"
 slug: site-to-site-ipsec-vpn-settings
 excerpt: "Most site-to-site VPNs that won't come up have one mismatched setting between the two ends. Here's how IKE phase 1 and phase 2 work, which settings must match, and sensible modern choices."
+inShort: "Most site-to-site VPNs that won’t come up have one setting that doesn’t match: the phase 1 (IKE) and phase 2 (IPsec) encryption, integrity, DH group, lifetimes and PFS must agree on both ends. Use IKEv2 with AES-GCM or AES-256 and SHA-256 or better, and mirror the local and remote networks exactly."
 category: networking
 tags: [vpn, security]
 seoTitle: "Site-to-Site IPsec VPN Settings Explained | Techies Help"

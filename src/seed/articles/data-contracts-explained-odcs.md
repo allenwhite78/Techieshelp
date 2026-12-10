@@ -2,6 +2,7 @@
 title: "Data Contracts: Agreeing What a Dataset Promises"
 slug: data-contracts-explained-odcs
 excerpt: "Most data incidents start with an unannounced change upstream: a renamed column, a new status value, a late load. A data contract writes down what a dataset promises so producers and consumers can check it. Here's what goes in one and how to make it stick."
+inShort: "A data contract writes down what a dataset promises: schema, meaning, quality, freshness and ownership. Every promise should have a check that runs in the pipeline before consumers see bad data, and breaking changes need a new major version and notice to consumers."
 category: data
 tags: [data-engineering, governance]
 seoTitle: "Data Contracts Explained, With ODCS Examples | Techies Help"

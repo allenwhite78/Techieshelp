@@ -2,6 +2,7 @@
 title: "Do I Need a DPIA? Screening IT Projects Under UK GDPR"
 slug: do-i-need-a-dpia
 excerpt: "A Data Protection Impact Assessment is required when processing is likely to result in a high risk to people. Here's how to screen a project using Article 35, the ICO's list and the EDPB's nine criteria, with IT examples."
+inShort: "Under UK GDPR you need a DPIA when processing is likely to result in a high risk to people, and always for the three cases in Article 35(3). The ICO lists more processing that needs one, and meeting two or more of the EDPB’s nine criteria usually means you do too. Screen early and keep a record even when the answer is no."
 category: security
 tags: [privacy, compliance]
 seoTitle: "Do I Need a DPIA? UK GDPR Screening | Techies Help"

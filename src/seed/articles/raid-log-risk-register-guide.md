@@ -2,6 +2,7 @@
 title: "RAID Logs That People Actually Use: Risks, Assumptions, Issues and Dependencies"
 slug: raid-log-risk-register-guide
 excerpt: "Most RAID logs are written once for the project initiation document and never opened again. Here's how to keep one small, scored and honest, so it earns its place at every project board."
+inShort: "A RAID log tracks risks, assumptions, issues and dependencies in one place, each with an owner, an action and a date. Score risks as likelihood times impact on a 5×5 scale, agree what each level means first, and remember that a risk with no owner is a risk nobody is managing."
 category: architecture
 tags: [documentation]
 seoTitle: "RAID Log & Risk Register: A Practical Guide | Techies Help"

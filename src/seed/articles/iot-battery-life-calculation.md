@@ -2,6 +2,7 @@
 title: "How to Calculate Battery Life for an IoT Sensor"
 slug: iot-battery-life-calculation
 excerpt: "A sensor that should last five years dies in eight months. Almost always, the maths was missing something: sleep current, receive windows, self-discharge or the cold. Here's how to work out battery life properly."
+inShort: "Average current is the charge used in each phase of a wake cycle divided by the cycle length, and sleep current often dominates: a few extra microamps can halve battery life. Allow 20% derating, include self-discharge, and plan for ten years at most whatever the maths says."
 category: iot
 tags: [iot, lorawan]
 seoTitle: "How to Calculate IoT Battery Life | Techies Help"

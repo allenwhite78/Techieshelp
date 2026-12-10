@@ -2,10 +2,11 @@
 title: "How to Read a JWT: Decoding Tokens and Understanding Entra ID Claims"
 slug: decode-jwt-entra-id-claims
 excerpt: "When an API returns 401 or 403, the answer is usually inside the access token. Here's how JWTs are structured, what the important claims mean (aud, scp, roles, tid, amr), and how to debug token problems without leaking the token."
+inShort: "A JWT is three Base64url parts: a header, a payload anyone can read and a signature that stops it being changed. Most 401 and 403 errors come from the wrong audience, missing scopes or roles, or an expired token, so check aud, scp, roles and exp, and decode live tokens locally rather than in online tools."
 category: dev-utilities
 tags: [identity, encoding]
 seoTitle: "How to Read a JWT and Entra ID Claims | Techies Help"
-metaDescription: "Decode JWTs and understand aud, scp, roles, tid and amr in Entra ID tokens, debug 401 and 403 errors, and handle tokens safely."
+metaDescription: "Decode JWTs and understand the aud, scp, roles, tid and amr claims in Entra ID tokens, debug 401 and 403 errors, and handle access tokens safely."
 relatedApp: jwt-decoder
 keyTakeaways:
   - "A JWT is three Base64url parts: header, payload and signature. Anyone can read the payload; the signature stops it being changed."

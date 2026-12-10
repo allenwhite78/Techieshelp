@@ -2,6 +2,7 @@
 title: "How Long Will It Take to Copy? Bandwidth, Bits vs Bytes and Realistic Transfer Times"
 slug: data-transfer-time-bandwidth-calculation
 excerpt: "A 10 TB migration over a 1 Gbit/s link sounds like a day's work. In practice it's nearer two. Here's how to calculate realistic transfer times, why copies run slower than the link speed, and when shipping a disk beats the network."
+inShort: "Divide a link speed in bits by 8 to get bytes, so 1 Gbit/s is at most 125 MB/s, and plan on using only 70 to 80% of it in practice. That makes 10 TB over 1 Gbit/s nearer two days than one, and a one-off migration that would take more than about a week is often faster on an offline transfer device."
 category: networking
 tags: [networking, backup]
 seoTitle: "How Long Will a Data Transfer Take? | Techies Help"

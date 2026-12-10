@@ -2,6 +2,7 @@
 title: "The Data Product Canvas: A Data Product on One Page"
 slug: data-product-canvas-guide
 excerpt: "A data product isn't a table with a nicer name. It has consumers, an owner, a stable interface and promises it keeps. A one-page canvas is the quickest way to agree what those are before anyone builds anything."
+inShort: "A data product has named consumers, an owner, a stable interface and promises it keeps; without a consumer it’s just a dataset. A one-page canvas agrees these before anything is built, with a contract for every output port and a review date and success measures so unused products can be retired."
 category: data
 tags: [data-engineering, documentation]
 seoTitle: "Data Product Canvas: Design It on One Page | Techies Help"

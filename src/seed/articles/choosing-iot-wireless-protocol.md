@@ -2,6 +2,7 @@
 title: "Wi-Fi, BLE, Zigbee, Thread, LoRaWAN or Cellular? Choosing an IoT Radio"
 slug: choosing-iot-wireless-protocol
 excerpt: "There's no best IoT wireless technology, only the best fit for range, power, data and infrastructure. Here's how the main options compare and the questions that narrow the choice quickly."
+inShort: "Range and power source rule out most IoT radios before anything else. Mesh networks such as Zigbee, Thread and Z-Wave suit buildings, LoRaWAN and cellular suit sites and wide areas, and new UK cellular products should use LTE-M, NB-IoT or Cat 1 rather than 2G or 3G."
 category: iot
 tags: [lorawan, mqtt]
 seoTitle: "How to Choose an IoT Wireless Protocol | Techies Help"

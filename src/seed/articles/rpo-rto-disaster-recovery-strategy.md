@@ -2,6 +2,7 @@
 title: "RPO and RTO in Practice: Choosing the Right Disaster Recovery Strategy Without Overspending"
 slug: rpo-rto-disaster-recovery-strategy
 excerpt: "Every workload owner says they need zero downtime and zero data loss, right up until they see the bill. Here's how to turn RPO and RTO into the cheapest DR strategy that actually meets them."
+inShort: "RTO is how long you can be down and RPO is how much data, measured in time, you can afford to lose. Choose the cheapest of the four DR strategies (backup and restore, pilot light, warm standby or active-active) that meets them, and remember that availability multiplies along a chain: three components at 99.9% give about 99.7%."
 category: architecture
 tags: [high-availability, backup, cost]
 seoTitle: "RPO and RTO: Choosing a DR Strategy | Techies Help"

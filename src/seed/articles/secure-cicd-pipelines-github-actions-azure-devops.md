@@ -2,6 +2,7 @@
 title: "Secure CI/CD Pipelines in GitHub Actions and Azure DevOps"
 slug: secure-cicd-pipelines-github-actions-azure-devops
 excerpt: "A pipeline has the keys to production, so it deserves the same care as production. Here's how to structure build, test and deploy stages, cache dependencies, and lock down tokens, actions and pull requests."
+inShort: "Give a CI/CD pipeline’s token read-only permissions by default and grant more per job only where needed. Pin third-party actions to a full commit SHA kept current with Dependabot, use OIDC federation to cloud providers instead of long-lived secrets, and require approvals for production."
 category: dev-utilities
 tags: [devops, security]
 seoTitle: "Secure CI/CD Pipelines: GitHub and Azure | Techies Help"

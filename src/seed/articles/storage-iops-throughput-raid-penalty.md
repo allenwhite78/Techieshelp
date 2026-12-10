@@ -2,6 +2,7 @@
 title: "Storage IOPS, Throughput and RAID Write Penalty Explained"
 slug: storage-iops-throughput-raid-penalty
 excerpt: "IOPS and MB/s are two sides of the same number, linked by block size. Add RAID's write penalty and VM limits and you can size storage that actually performs. Here's how."
+inShort: "Throughput in MB/s is IOPS times block size, so small random I/O needs IOPS and large sequential I/O needs throughput. RAID writes cost 2 back-end I/Os on RAID 1 and 10, 4 on RAID 5 and 6 on RAID 6, and in the cloud the VM’s own cap can be lower than the disk’s."
 category: infrastructure
 tags: [storage, performance]
 seoTitle: "Storage IOPS and RAID Write Penalty | Techies Help"

@@ -2,6 +2,7 @@
 title: "LDAP Filters for Active Directory: Find Stale, Disabled and Risky Accounts Correctly"
 slug: ldap-filters-active-directory-audit
 excerpt: "LDAP filter syntax is unforgiving: prefix notation, bitwise matching rules and 18-digit dates. Here's how to write AD queries that actually work, including nested groups, disabled accounts, stale computers and Kerberoastable users."
+inShort: "LDAP filters use prefix notation, with the operator first as in (&(a)(b)). Test userAccountControl flags with the bitwise AND matching rule rather than equality, and use the in-chain rule (1.2.840.113556.1.4.1941) to find nested group members."
 category: sysadmin
 tags: [active-directory, powershell, identity]
 seoTitle: "LDAP Filters for Active Directory Audits | Techies Help"

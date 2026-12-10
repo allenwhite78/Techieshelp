@@ -2,6 +2,7 @@
 title: "DSCP and QoS Markings Explained: EF, AF41 and Teams Traffic"
 slug: dscp-qos-markings-explained
 excerpt: "QoS only works if traffic is marked consistently and every hop honours the marking. Here's how DSCP, ToS and CoS relate, the standard classes, and Microsoft's recommended markings for Teams."
+inShort: "DSCP is the top six bits of the IP ToS byte, so multiply DSCP by 4 to get the ToS value. Voice uses EF (46), interactive video AF41 (34) and network control CS6 (48), and marking only works if every switch, router and WAN link honours or re-marks it end to end."
 category: networking
 tags: [qos, teams]
 seoTitle: "DSCP and QoS Markings Explained | Techies Help"
