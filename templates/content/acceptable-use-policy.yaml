@@ -1,0 +1,66 @@
+# Acceptable Use Policy (Word). Content is ours; plain-language policy with example rules to adapt.
+slug: acceptable-use-policy
+name: Acceptable Use Policy
+format: word
+category: policies
+version: '1.0'
+summary: A plain-language acceptable use policy for company IT covering devices, accounts and passwords, email and messaging, internet, data handling, AI tools, monitoring and reporting problems.
+cover:
+  label: Policy
+  title: Acceptable Use Policy
+  subtitle: '[Organisation name]'
+  fields:
+    - [Policy owner, '[Name, role]']
+    - [Applies to, '[All staff, contractors and visitors using company IT]']
+    - [Effective from, '[Date]']
+howToUse:
+  - The rules below are examples. Change them to match how your organisation works and what your systems enforce.
+  - Write rules people can follow. If everyone breaks a rule, fix the rule or the tooling.
+  - Have HR and legal review it, and get people to confirm they have read it.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Purpose
+    blocks:
+      - prompt: '[Why this policy exists: to protect people, customers and the organisation, while letting everyone work effectively.]'
+  - title: Who this applies to
+    blocks:
+      - prompt: '[Staff, contractors, temporary workers and anyone else given access to company IT, on any device.]'
+  - title: Devices
+    blocks:
+      - bullets: ['Keep company devices with you or locked away; lock the screen when you step away.', 'Don''t disable security software, updates or encryption.', 'Only install software from the company portal or with approval.', '[Personal devices may access email and Teams only if enrolled in device management.]']
+  - title: Accounts and passwords
+    blocks:
+      - bullets: ['Don''t share your account or let others use your session.', 'Use a long, unique passphrase and the company password manager.', 'Approve sign-in requests only when you are signing in yourself.', 'Tell the service desk straight away if you think your account is compromised.']
+  - title: Email, messaging and meetings
+    blocks:
+      - bullets: ['Use company email and chat for company business.', 'Check the recipient before sending anything sensitive.', 'Be careful with links and attachments; report suspicious messages with the report button.', 'Don''t auto-forward work email to personal accounts.']
+  - title: Internet use
+    blocks:
+      - bullets: ['Reasonable personal use is fine if it doesn''t affect your work or break the law.', 'Don''t access illegal, offensive or inappropriate material.', 'Don''t use unapproved file-sharing or storage services for company data.']
+  - title: Handling information
+    blocks:
+      - table:
+          columns: [Classification, Example, Rule]
+          rows:
+            - ['[Public]', '[Website content]', '[No restrictions]']
+            - ['[Internal]', '[Policies, org charts]', '[Share inside the company only]']
+            - ['[Confidential]', '[Customer data, contracts]', '[Share only with those who need it; label it]']
+            - ['[Restricted]', '[Payroll, health data]', '[Named people only; encrypted at rest and in transit]']
+  - title: AI tools
+    blocks:
+      - bullets: ['Use only approved AI tools for work.', 'Don''t put confidential or personal data into public AI services.', 'Check AI output before you rely on it or send it to anyone.', '[See the AI acceptable use policy for detail.]']
+  - title: Monitoring
+    blocks:
+      - prompt: '[What is monitored (for example email security, web filtering, device health), why, and how monitoring data is protected, in line with data protection law.]'
+  - title: Reporting problems
+    blocks:
+      - prompt: '[How to report a lost device, a suspected security incident or a mistake, and that reporting quickly will be supported, not punished.]'
+  - title: Breaches of this policy
+    blocks:
+      - prompt: '[How breaches are handled, with reference to the disciplinary policy.]'
+  - title: Acknowledgement
+    blocks:
+      - table:
+          columns: [Name, Signature, Date]
+          rows:
+            - ['[Name]', '[Signature]', '[Date]']

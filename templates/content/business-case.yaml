@@ -1,0 +1,97 @@
+# Business Case (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: business-case
+name: Business Case
+format: word
+category: strategy
+version: '1.0'
+summary: An IT business case covering the problem and objectives, options including doing nothing, costs and benefits over five years, NPV and payback, risks, delivery and the recommendation.
+cover:
+  label: Business case
+  title: '[Investment name]'
+  subtitle: Business Case
+  fields:
+    - [Sponsor, '[Name, role]']
+    - [Investment requested, '[£ capital, £ a year operating]']
+    - [Decision needed by, '[Date and forum]']
+howToUse:
+  - Write the recommendation and executive summary last, but put them first.
+  - Always include doing nothing (or the minimum) as an option, costed honestly.
+  - Have finance check the numbers before the business case goes anywhere.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Executive summary
+    blocks:
+      - guidance: Half a page. The problem, the recommended option, what it costs, what it returns and what you are asking for.
+      - prompt: '[Summarise the case for investment.]'
+      - note: 'Decision requested: approve [£ amount] for [option] to deliver [outcome] by [date].'
+  - title: Strategic context
+    blocks:
+      - prompt: '[Describe the problem or opportunity and how it links to organisational strategy.]'
+      - table:
+          columns: [Driver, Evidence]
+          rows:
+            - ['[End of support for the current system]', '[Vendor notice, date]']
+            - ['[Manual processing errors]', '[Error rate, cost per year]']
+  - title: Objectives
+    blocks:
+      - table:
+          columns: [Objective, Measure, Baseline, Target]
+          rows:
+            - ['[Reduce processing time]', '[Days per order]', '[5]', '[1]']
+            - ['[Remove unsupported software]', '[Systems out of support]', '[3]', '[0]']
+  - title: Options
+    blocks:
+      - guidance: Three or four options is usual. Describe each enough that the reader understands why it was or wasn't chosen.
+      - table:
+          columns: [Option, Description, Main benefit, Main drawback]
+          rows:
+            - ['[1. Do nothing]', '[Keep the current system]', '[No spend]', '[Rising risk and cost]']
+            - ['[2. Upgrade]', '[Upgrade in place]', '[Lower change]', '[Doesn''t fix the process]']
+            - ['[3. Replace with SaaS]', '[Move to a SaaS product]', '[Best fit, less to run]', '[Higher subscription]']
+  - title: Costs and benefits
+    blocks:
+      - guidance: Five years is common for IT. Show costs and benefits per year for each option, and state what is cash-releasing and what is not.
+      - table:
+          columns: ['[Option 3]', Year 0, Year 1, Year 2, Year 3, Year 4, Total]
+          rows:
+            - ['[One-off costs]', '[£]', '[£]', '[—]', '[—]', '[—]', '[£]']
+            - ['[Running costs]', '[—]', '[£]', '[£]', '[£]', '[£]', '[£]']
+            - ['[Cash-releasing benefits]', '[—]', '[£]', '[£]', '[£]', '[£]', '[£]']
+            - ['[Net cash flow]', '[£]', '[£]', '[£]', '[£]', '[£]', '[£]']
+      - table:
+          columns: [Measure, Option 1, Option 2, Option 3]
+          rows:
+            - ['[Net present value (NPV)]', '[£]', '[£]', '[£]']
+            - ['[Payback period]', '[—]', '[n years]', '[n years]']
+            - ['[Non-financial benefits]', '[—]', '[Summary]', '[Summary]']
+      - prompt: '[State the discount rate used and the main assumptions behind the numbers.]'
+  - title: Recommended option
+    blocks:
+      - prompt: '[Which option you recommend and why, referring to objectives, costs, benefits and risk.]'
+  - title: Risks
+    blocks:
+      - table:
+          columns: [Risk, Likelihood, Impact, Mitigation]
+          rows:
+            - ['[Benefits take longer to arrive]', '[Medium]', '[Medium]', '[Phase the rollout; track benefits monthly]']
+            - ['[Supplier price increases]', '[Medium]', '[Low]', '[Cap increases in the contract]']
+  - title: Commercial approach
+    blocks:
+      - prompt: '[How you will buy it: framework, tender, renewal, and the contract term.]'
+  - title: Delivery
+    blocks:
+      - table:
+          columns: [Milestone, Date]
+          rows:
+            - ['[Approval]', '[Date]']
+            - ['[Supplier selected]', '[Date]']
+            - ['[Go-live]', '[Date]']
+            - ['[Benefits review]', '[Date]']
+      - prompt: '[Who will deliver it, governance, and how benefits will be tracked after go-live.]'
+  - title: Approval
+    blocks:
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['[Sponsor]', '[Name]', '[Approved / Rejected / Deferred]', '[Date]']
+            - ['[Finance]', '[Name]', '[Decision]', '[Date]']
