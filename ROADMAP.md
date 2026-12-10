@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-16 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+21 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -906,7 +906,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 22 | **Microsoft Purview sensitivity labels** <br>`/guides/purview-sensitivity-labels` | G2 | deploy | 📋 Planned |
 | 23 | **Microsoft Purview data loss prevention (DLP)** <br>`/guides/purview-data-loss-prevention` | G2 | deploy | 📋 Planned |
 | 24 | **Microsoft Purview retention policies** <br>`/guides/purview-retention-policies` | G2 | deploy | 📋 Planned |
-| 25 | **Teams external access and guest settings** <br>`/guides/teams-external-access-guest-settings` | G2 | baseline | 📋 Planned |
+| 25 | **Teams external access and guest settings** <br>`/guides/teams-external-access-guest-settings` | G2 | baseline | ✅ Live |
 | 26 | **Shared mailboxes and room and resource mailboxes** <br>`/guides/exchange-shared-room-mailboxes` | G2 | deploy | ✅ Live |
 | 27 | **Windows Autopilot with Intune** <br>`/guides/intune-windows-autopilot` | G2 | deploy | 📋 Planned |
 | 28 | **Intune device compliance with Conditional Access** 🔒 <br>`/guides/intune-compliance-conditional-access` | G2 | integrate | 📋 Planned |
@@ -916,7 +916,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 32 | **iOS and Android app protection (MAM) policies** <br>`/guides/intune-app-protection-policies` | G2 | baseline | 📋 Planned |
 | 33 | **macOS enrolment basics with Intune** <br>`/guides/intune-macos-enrolment` | G2 | deploy | 📋 Planned |
 | 34 | **Defender for Endpoint onboarding with Intune** <br>`/guides/defender-endpoint-onboarding-intune` | G2 | deploy | 📋 Planned |
-| 35 | **Microsoft Defender Antivirus and ASR rules baseline** <br>`/guides/defender-antivirus-asr-baseline` | G2 | baseline | 📋 Planned |
+| 35 | **Microsoft Defender Antivirus and ASR rules baseline** <br>`/guides/defender-antivirus-asr-baseline` | G2 | baseline | ✅ Live |
 | 36 | **A new Active Directory forest** <br>`/guides/active-directory-new-forest` | G2 | deploy | 📋 Planned |
 | 37 | **DNS and DHCP on Windows Server** <br>`/guides/windows-server-dns-dhcp` | G2 | deploy | 📋 Planned |
 | 38 | **Group Policy security baseline** 🔒 <br>`/guides/group-policy-security-baseline` | G2 | baseline | 📋 Planned |
@@ -928,16 +928,16 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 44 | **Domain controller upgrade to a newer Windows Server** 🔒 <br>`/guides/domain-controller-upgrade` | G2 | migrate | 📋 Planned |
 | 45 | **Azure landing zone starter** <br>`/guides/azure-landing-zone-starter` | G2 | deploy | 📋 Planned |
 | 46 | **Azure site-to-site VPN gateway** <br>`/guides/azure-site-to-site-vpn-gateway` | G2 | integrate | 📋 Planned |
-| 47 | **Azure private endpoint and private DNS** <br>`/guides/azure-private-endpoint-dns` | G2 | deploy | 📋 Planned |
+| 47 | **Azure private endpoint and private DNS** <br>`/guides/azure-private-endpoint-dns` | G2 | deploy | ✅ Live |
 | 48 | **Azure Bastion** <br>`/guides/azure-bastion` | G2 | deploy | ✅ Live |
 | 49 | **Azure Key Vault with managed identity** <br>`/guides/azure-key-vault-managed-identity` | G2 | deploy | ✅ Live |
 | 50 | **App Service with virtual network integration** <br>`/guides/azure-app-service-vnet-integration` | G2 | deploy | 📋 Planned |
 | 51 | **AKS baseline cluster** <br>`/guides/aks-baseline-cluster` | G2 | deploy | 📋 Planned |
-| 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | 📋 Planned |
+| 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | ✅ Live |
 | 53 | **Azure Site Recovery** <br>`/guides/azure-site-recovery` | G2 | deploy | 📋 Planned |
 | 54 | **Azure budgets and cost alerts** <br>`/guides/azure-budgets-cost-alerts` | G2 | operate | ✅ Live |
 | 55 | **Microsoft Defender for Cloud baseline** <br>`/guides/defender-for-cloud-baseline` | G2 | baseline | 📋 Planned |
-| 56 | **Log Analytics workspace and alerts** <br>`/guides/azure-log-analytics-alerts` | G2 | deploy | 📋 Planned |
+| 56 | **Log Analytics workspace and alerts** <br>`/guides/azure-log-analytics-alerts` | G2 | deploy | ✅ Live |
 | 57 | **Static Web Apps with Microsoft Entra sign-in** <br>`/guides/azure-static-web-apps-entra-sign-in` | G2 | deploy | 📋 Planned |
 | 58 | **Azure Arc-enabled servers** <br>`/guides/azure-arc-servers` | G2 | deploy | 📋 Planned |
 

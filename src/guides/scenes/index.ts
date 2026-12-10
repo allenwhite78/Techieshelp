@@ -29,7 +29,12 @@ import { intuneBitlockerScene } from './intune-bitlocker'
 import { azureKeyVaultMiScene } from './azure-key-vault-mi'
 import { azureBastionScene } from './azure-bastion'
 import { exchangeSharedRoomScene } from './exchange-shared-room'
+import { azurePrivateEndpointScene } from './azure-private-endpoint'
+import { azureBackupVmsScene } from './azure-backup-vms'
+import { azureLogAnalyticsScene } from './azure-log-analytics'
+import { teamsExternalGuestScene } from './teams-external-guest'
+import { defenderAsrScene } from './defender-asr'
 
-export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene, azureBudgetsScene, entraAppRotationScene, intuneBitlockerScene, azureKeyVaultMiScene, azureBastionScene, exchangeSharedRoomScene].map((s) => [s.slug, withIcons(s)]))
+export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene, azureBudgetsScene, entraAppRotationScene, intuneBitlockerScene, azureKeyVaultMiScene, azureBastionScene, exchangeSharedRoomScene, azurePrivateEndpointScene, azureBackupVmsScene, azureLogAnalyticsScene, teamsExternalGuestScene, defenderAsrScene].map((s) => [s.slug, withIcons(s)]))
 
 export const getGuideScene = (slug?: string | null): Scene | undefined => (slug ? GUIDE_SCENES[slug] : undefined)
