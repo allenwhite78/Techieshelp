@@ -11,13 +11,13 @@ export const swaEntraScene: Scene = {
   nodes: [
     { id: 'users', kind: 'azure:users', label: 'Your staff', sublabel: 'work accounts', x: 40, y: 60, w: 210, h: 104 },
     { id: 'outsider', kind: 'net:user', label: 'Anyone else', sublabel: 'personal or other tenant', x: 40, y: 320, w: 210, h: 104 },
-    { id: 'swa', kind: 'azure:app-service', label: '{{swaName}}', sublabel: 'Standard · /* needs sign-in', x: 440, y: 190, w: 250, h: 104 },
+    { id: 'swa', kind: 'net:server', label: '{{swaName}}', sublabel: 'Static Web Apps Standard · /* needs sign-in', x: 440, y: 190, w: 250, h: 104 },
     { id: 'entra', kind: 'azure:app-registrations', label: 'Single-tenant registration', sublabel: '{{tenantId}}', x: 880, y: 190, w: 240, h: 104 },
   ],
   edges: [
     { id: 'visit', from: 'users', to: 'swa', kind: 'net:flow', route: 'straight', text: 'open site' },
     { id: 'signin', from: 'swa', to: 'entra', kind: 'net:flow', route: 'straight', text: '/.auth/login/aad' },
-    { id: 'try', from: 'outsider', to: 'swa', kind: 'net:flow', route: 'straight', text: 'open site' },
+    { id: 'try', from: 'outsider', to: 'swa', kind: 'net:flow', route: 'straight' },
   ],
   steps: [
     { id: 'redirect', title: 'No session? Sign in first', caption: 'Every route requires the authenticated role, so a new visitor is redirected to /.auth/login/aad.', actions: [{ do: 'packet', edge: 'visit', label: 'GET /' }, { do: 'packet', edge: 'signin', label: '302', at: 700 }] },
