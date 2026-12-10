@@ -542,7 +542,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Animated walkthroughs** | `/walkthroughs` | 10a | ✅ Live | Step-by-step animated explainers drawn in ArchiMate, C4, network, sequence or official AWS and Azure icons, with MP4, GIF and PNG export. Part 1’s 50 are built, plus the starters S1–S3, all six four-cloud comparisons (X1–X6) and the AWS, Azure and OCI policy decision trees, and all of wave 15’s TOGAF and architecture walkthroughs (51–71), all of wave 16’s data and AI walkthroughs (132–164), all of wave 17’s AWS, Azure, Google Cloud and OCI walkthroughs (72–107), the security walkthroughs (118–131), the Oracle Fusion walkthroughs (108–117), the cloud-agnostic, IoT, ITSM and SRE walkthroughs (174–186) and the SAP walkthroughs (187–200): all 200 built. |
 | **Patch Tuesday** | `/patch-tuesday` | 10b | 🧪 Beta | Fully automated monthly Microsoft release pages: what to patch first, how to install and verify, known issues, all from Microsoft’s public data. Six months backfilled; the bot runs in GitHub Actions every Tuesday evening and every morning. First live run: 12 January 2027. |
 | **Cheat sheets** | `/cheat-sheets` | 11 | ✅ Live | Dense one- or two-page references with copy buttons, search, print layouts and A4/Letter PDFs. All 36 live: networking, Windows and Microsoft 365, Linux and DevOps, cloud (Azure CLI, AWS CLI, service equivalents, Bicep, Terraform), data (KQL, SQL joins, regular expressions) and architecture (ArchiMate 3.2, C4, TOGAF). |
-| **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 3 of 36 built: Solution Architecture Document, Architecture Review Board Pack and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
+| **Templates** | `/templates` | 12 | 🧪 Beta | Word and PowerPoint templates for IT work in one clean house style, built from YAML in GitHub Actions with PDF and image previews. 9 of 36 built: Solution Architecture Document, High-Level Design, Low-Level Design, Architecture Decision Record, Architecture Review Board Pack, Change Request, Disaster Recovery Plan, Runbook and Post-Incident Review. Each goes public after a manual QA tick in the admin. |
 | **Reference pages** | `/reference` | 13 | 🧪 Beta | ArchiMate 3.2, C4 and TOGAF explained element by element from one shared data source, with hover and focus tooltips in every walkthrough and the starter walkthroughs S1–S3. |
 | **Setup guides** | `/guides` | Part 3 | 📋 Planned | Step-by-step setup instructions with portal, CLI and IaC tabs, an animated diagram, checks, rollback and automated freshness checks. |
 
@@ -798,19 +798,19 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Templates
 
-3 of 36 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
+9 of 36 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
 
 | # | Template | Format | Category | Status |
 |---|---|---|---|---|
 | 1 | **Solution Architecture Document** <br>`/templates/solution-architecture-document` | Word | Architecture | ✅ Live |
-| 2 | **High-Level Design** <br>`/templates/high-level-design` | Word | Architecture | 📋 Planned |
-| 3 | **Low-Level Design** <br>`/templates/low-level-design` | Word | Architecture | 📋 Planned |
-| 4 | **Architecture Decision Record** <br>`/templates/architecture-decision-record` | Word | Architecture | 📋 Planned |
+| 2 | **High-Level Design** <br>`/templates/high-level-design` | Word | Architecture | ✅ Live |
+| 3 | **Low-Level Design** <br>`/templates/low-level-design` | Word | Architecture | ✅ Live |
+| 4 | **Architecture Decision Record** <br>`/templates/architecture-decision-record` | Word | Architecture | ✅ Live |
 | 5 | **Post-Incident Review** <br>`/templates/post-incident-review` | Word | Operations and incidents | ✅ Live |
-| 6 | **Change Request (CAB submission)** <br>`/templates/change-request` | Word | Projects and change | 📋 Planned |
-| 7 | **Disaster Recovery Plan** <br>`/templates/disaster-recovery-plan` | Word | Operations and incidents | 📋 Planned |
+| 6 | **Change Request (CAB submission)** <br>`/templates/change-request` | Word | Projects and change | ✅ Live |
+| 7 | **Disaster Recovery Plan** <br>`/templates/disaster-recovery-plan` | Word | Operations and incidents | ✅ Live |
 | 8 | **Business Continuity Plan** <br>`/templates/business-continuity-plan` | Word | Operations and incidents | 📋 Planned |
-| 9 | **Runbook / Standard Operating Procedure** <br>`/templates/runbook` | Word | Operations and incidents | 📋 Planned |
+| 9 | **Runbook / Standard Operating Procedure** <br>`/templates/runbook` | Word | Operations and incidents | ✅ Live |
 | 10 | **Cutover Plan** <br>`/templates/cutover-plan` | Word | Projects and change | 📋 Planned |
 | 11 | **Migration Plan** <br>`/templates/migration-plan` | Word | Projects and change | 📋 Planned |
 | 12 | **Business Case** <br>`/templates/business-case` | Word | Strategy and leadership | 📋 Planned |

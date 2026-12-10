@@ -88,10 +88,21 @@ const STYLES: IParagraphStyleOptions[] = [
 function table(columns: string[], rows: string[][], contentWidth: number, opts: { header?: boolean; borders?: boolean } = {}): Table {
   // Borderless key/value tables (the cover) stay unstyled so TH Grid's header row doesn't apply.
   const header = opts.header !== false
-  // Share the width out by content: longer columns get more room.
+  // Every column gets room for its longest word (so "Likelihood" never breaks mid-word), then the rest of the
+  // width is shared by content: longer columns get more room.
+  const CHAR = 105 // one character of TableText, in twentieths of a point, with a little slack
+  const PAD = 240 // cell margins plus slack
+  const longestWord = (i: number) => Math.max(...[columns[i] ?? '', ...rows.map((r) => r[i] ?? '')].flatMap((t) => t.split(/\s+/).map((w) => w.length)))
+  const floor = columns.map((_, i) => longestWord(i) * CHAR + PAD)
   const weight = columns.map((c, i) => Math.max(c.length, ...rows.map((r) => Math.min((r[i] ?? '').length, 60)), 6))
-  const sum = weight.reduce((a, b) => a + b, 0)
-  const widths = weight.map((w) => Math.floor((w / sum) * contentWidth))
+  const floorSum = floor.reduce((a, b) => a + b, 0)
+  let widths: number[]
+  if (floorSum >= contentWidth) widths = floor.map((f) => Math.floor((f / floorSum) * contentWidth))
+  else {
+    const spare = contentWidth - floorSum
+    const wsum = weight.reduce((a, b) => a + b, 0)
+    widths = floor.map((f, i) => Math.floor(f + (weight[i]! / wsum) * spare))
+  }
   widths[widths.length - 1]! += contentWidth - widths.reduce((a, b) => a + b, 0)
   const cell = (text: string, i: number, head: boolean) =>
     new TableCell({

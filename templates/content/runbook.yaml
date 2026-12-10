@@ -1,0 +1,71 @@
+# Runbook / Standard Operating Procedure (Word). Content is ours; prompts in [brackets] become grey content controls.
+slug: runbook
+name: Runbook
+format: word
+category: operations
+version: '1.0'
+summary: A runbook or standard operating procedure for one task, with prerequisites, numbered steps with checks, verification, rollback, troubleshooting and escalation.
+cover:
+  label: Runbook
+  title: '[Task name, e.g. Rotate the API certificate]'
+  subtitle: Runbook / Standard Operating Procedure
+  fields:
+    - [Service, '[Service name]']
+    - [Owner, '[Team]']
+    - [Last tested, '[Date]']
+howToUse:
+  - One runbook per task. Name it after what the reader wants to do, not the system.
+  - Write steps an on-call engineer can follow without context, including the exact commands.
+  - Test it by having someone else follow it, and fix whatever made them hesitate.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Purpose and when to use it
+    blocks:
+      - prompt: '[What this procedure does and the situations or alerts that call for it.]'
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - [Trigger, '[e.g. Alert: certificate expires in 14 days]']
+            - [Expected duration, '[30 minutes]']
+            - [Service impact, '[None / brief interruption]']
+            - [Change needed, '[Standard change CHG-STD-012 / none]']
+  - title: Prerequisites
+    blocks:
+      - bullets: ['[Access needed, e.g. Key Vault Officer on kv-orders-prod]', '[Tools installed, e.g. Azure CLI 2.60 or later]', '[Information needed, e.g. the new certificate file]']
+      - note: 'Secrets: never paste passwords or keys into this document. Say where they are stored, for example the password manager entry name.'
+  - title: Procedure
+    blocks:
+      - guidance: Number every step. Put the exact command in a table cell, and after each step say what the reader should see. Mark steps that can't be undone.
+      - table:
+          columns: ['#', Action, Command or location, Expected result]
+          rows:
+            - ['1', '[Check current certificate expiry]', '[az keyvault certificate show --vault-name kv-orders-prod -n api-cert --query attributes.expires]', '[A date within 14 days]']
+            - ['2', '[Import the new certificate]', '[az keyvault certificate import …]', '[New version created]']
+            - ['3', '[Restart the app to load it]', '[az containerapp revision restart …]', '[Revision running]']
+            - ['4', '[Confirm the new certificate is served]', '[openssl s_client -connect api.contoso.com:443]', '[New expiry date shown]']
+  - title: Verification
+    blocks:
+      - bullets: ['[Health endpoint returns 200]', '[No errors in logs for 10 minutes]', '[Alert has cleared]']
+  - title: Rollback
+    blocks:
+      - prompt: '[How to undo the procedure if verification fails, with commands.]'
+  - title: Troubleshooting
+    blocks:
+      - table:
+          columns: [Symptom, Likely cause, Fix]
+          rows:
+            - ['[Import fails with Forbidden]', '[Missing Key Vault role]', '[Request access through PIM]']
+            - ['[Old certificate still served]', '[Restart did not pick up the new version]', '[Check the app references the latest version]']
+  - title: Escalation
+    blocks:
+      - table:
+          columns: [When, Contact, How]
+          rows:
+            - ['[Steps fail and rollback does not fix it]', '[Platform on-call]', '[Page via the on-call tool]']
+            - ['[Customer impact over 15 minutes]', '[Incident manager]', '[Declare an incident]']
+  - title: Change history
+    blocks:
+      - table:
+          columns: [Date, Change, By]
+          rows:
+            - ['[Date]', '[First version]', '[Name]']
