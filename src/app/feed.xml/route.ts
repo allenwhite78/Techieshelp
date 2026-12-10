@@ -2,6 +2,7 @@ import { getArticles, getCheatSheets, getPatchReleaseList, getSettings, getWalkt
 import { getSheet } from '@/cheatsheets'
 import { getPublicTemplates } from '@/templates/public'
 import { absoluteUrl, siteUrl } from '@/lib/site'
+import { guideFeedEntries } from '@/guides/sitemap'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,12 +11,14 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export async function GET() {
   const [s, res, walks, patches, sheetDocs] = await Promise.all([getSettings(), getArticles({ limit: 30 }), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
   const templates = await getPublicTemplates()
+  const guides = await guideFeedEntries()
   // Articles and walkthroughs together, newest first.
   const entries = [
     ...res.docs.map((a) => ({ title: a.title, url: absoluteUrl(`/articles/${a.slug}`), date: a.publishedAt ?? a.createdAt, text: a.excerpt, cat: 'Article' })),
     ...patches.slice(0, 6).map((r) => ({ title: r.title, url: absoluteUrl(`/patch-tuesday/${r.slug}`), date: `${r.releaseDate.slice(0, 10)}T18:00:00Z`, text: r.inShort, cat: 'Patch Tuesday' })),
     ...sheetDocs.filter((c) => getSheet(c.slug)).map((c) => ({ title: `Cheat sheet: ${c.title}`, url: absoluteUrl(`/cheat-sheets/${c.slug}`), date: c.createdAt, text: getSheet(c.slug)!.summary, cat: 'Cheat sheet' })),
     ...templates.map(({ doc, entry }) => ({ title: `Template: ${entry.title}`, url: absoluteUrl(`/templates/${entry.slug}`), date: doc.createdAt, text: doc.summary || entry.summary, cat: 'Template' })),
+    ...guides,
     ...walks.map((w) => ({ title: `Walkthrough: ${w.title}`, url: absoluteUrl(`/walkthroughs/${w.slug}`), date: w.createdAt, text: w.summary ?? '', cat: 'Walkthrough' })),
   ].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).slice(0, 40)
   const items = entries

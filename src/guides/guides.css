@@ -1,0 +1,117 @@
+/* Setup guides. Uses only the shared tokens from styles.css, so both themes work. */
+
+.gd-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; padding: 0; margin: 12px 0 4px; font-family: var(--mono); font-size: 13.5px; color: var(--text-2); }
+.gd-before { max-width: var(--read); margin: 8px 0 28px; }
+.gd-before ul { padding-left: 20px; }
+.gd-facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0; }
+.gd-facts dt { font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 3px; }
+.gd-facts dd { margin: 0; }
+.gd-before .callout, .gd-after .callout { margin: 12px 0; }
+
+/* Two columns on desktop: steps, then a sticky diagram. One column on phones, diagram first and collapsible. */
+.gd-body { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); }
+.gd-body.gd-has-diagram { grid-template-columns: minmax(0, 1fr) minmax(320px, 42%); align-items: start; }
+.gd-main { min-width: 0; }
+.gd-aside { position: sticky; top: 84px; min-width: 0; }
+.gd-diagram > summary { list-style: none; cursor: default; }
+.gd-diagram > summary::-webkit-details-marker { display: none; }
+.gd-diagram > summary .sub { margin-top: 0; }
+@media (max-width: 960px) {
+  .gd-body.gd-has-diagram { grid-template-columns: minmax(0, 1fr); }
+  .gd-aside { order: -1; position: sticky; top: 56px; z-index: 5; background: var(--bg); padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .gd-diagram > summary { cursor: pointer; list-style: revert; }
+  .gd-diagram > summary .sub { display: inline; font-size: 15px; margin: 0; }
+  .gd-diagram:not([open]) .gd-player { display: none; }
+  .gd-diagram .gd-stage { max-height: 34vh; }
+}
+
+.gd-player { margin: 0; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
+.gd-stage { width: 100%; }
+.gd-player-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--line); font-size: 13.5px; }
+
+.gd-values { margin: 0 0 24px; }
+.gd-values .sub { margin-top: 0; }
+.gd-values-grid { display: grid; gap: 4px 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); margin: 12px 0; }
+.gd-values input { width: 100%; }
+
+.gd-progress { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; font-size: 13.5px; }
+.gd-progress-bar { flex: 1; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.gd-progress-bar span { display: block; height: 100%; background: var(--cyan); transition: width 0.3s; }
+@media (prefers-reduced-motion: reduce) { .gd-progress-bar span { transition: none; } }
+
+.gd-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: none; }
+.gd-step { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); scroll-margin-top: 96px; }
+.gd-step > details > summary { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; list-style: none; min-height: 44px; }
+.gd-step > details > summary::-webkit-details-marker { display: none; }
+.gd-step > details > summary h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+.gd-step > details[open] > summary { border-bottom: 1px solid var(--line); }
+.gd-step-n { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line-2); font-size: 13px; color: var(--text-2); }
+.gd-step.done .gd-step-n { background: color-mix(in oklab, var(--lime) 22%, transparent); border-color: var(--lime); color: var(--text); }
+.gd-step-body { padding: 14px 16px 16px; display: grid; gap: 14px; }
+.gd-step-body > * { margin: 0; }
+.gd-step-body h4 { margin: 0 0 6px; font-family: var(--mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+.gd-why strong { color: var(--text); }
+
+.gd-methods { display: grid; gap: 10px; }
+.gd-tabs { display: none; }
+.gd-js .gd-tabs { display: flex; }
+.gd-js .gd-panel:not([data-active]) { display: none; }
+.gd-js .gd-tabs + .gd-panel .gd-panel-title, .gd-js .gd-panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gd-panel { display: grid; gap: 10px; }
+.gd-crumbs { margin: 0; line-height: 1.7; }
+.gd-code pre { max-height: 420px; }
+.gd-check p, .gd-undo p { margin: 0; }
+.gd-sources { font-size: 14px; }
+.gd-notice { font-size: 15px; }
+
+.gd-step-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.gd-done { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.gd-done input { width: 20px; height: 20px; }
+.gd-report > summary { cursor: pointer; font-size: 13.5px; color: var(--muted); min-height: 44px; display: flex; align-items: center; }
+.gd-report form { display: grid; gap: 10px; margin-top: 8px; max-width: 520px; }
+.gd-report fieldset { border: 0; padding: 0; margin: 0; }
+.gd-report-reasons { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.gd-report textarea, .gd-report input[type='email'] { width: 100%; }
+.gd-report-thanks { font-size: 14px; color: var(--lime); }
+.gd-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.gd-exports { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 24px 0 8px; }
+.gd-exports-note { font-size: 13.5px; }
+
+.gd-after { max-width: var(--read); margin-top: 32px; }
+.gd-after section { margin-bottom: 8px; }
+.gd-good { list-style: none; padding: 0; }
+.gd-good li::before { content: '☐ '; color: var(--cyan); }
+.gd-trademark { font-size: 13px; margin-top: 32px; }
+
+/* Index */
+.gd-filter { display: grid; gap: 10px 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); align-items: end; margin: 8px 0 24px; }
+.gd-filter-search { grid-column: 1 / -1; }
+.gd-filter input[type='search'], .gd-filter select { width: 100%; min-height: 44px; }
+.gd-filter-free { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
+.gd-filter-count { margin: 0; align-self: center; }
+.gd-card { display: grid; gap: 8px; align-content: start; }
+.gd-card h3 { margin: 0; }
+.gd-card p { margin: 0; }
+.gd-card.planned { opacity: 0.7; }
+.gd-card-meta { font-size: 12.5px; color: var(--text-2); }
+.gd-vendor-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gd-vendor-list { list-style: none; padding: 0; display: grid; gap: 16px; max-width: var(--read); }
+.gd-vendor-list p { margin: 4px 0 0; }
+
+/* Grid children must be allowed to shrink, or long code lines widen the page on phones. */
+.gd-steps, .gd-step-body, .gd-methods, .gd-panel { grid-template-columns: minmax(0, 1fr); }
+.gd-step, .gd-step > details, .gd-step-body > * { min-width: 0; }
+
+/* Inputs: the same look as tool inputs (APP_PRINCIPLES 2.1), with 16px text so phones don't zoom. */
+:is(.gd-values, .gd-report, .gd-filter) { --accent: var(--cyan); }
+:is(.gd-values, .gd-report, .gd-filter) :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
+  width: 100%; background: var(--bg); border: 1px solid var(--line-2); color: var(--text); border-radius: 10px;
+  padding: 11px 14px; font: inherit; font-size: 16px; transition: border-color 0.2s, box-shadow 0.2s;
+}
+:is(.gd-values, .gd-report, .gd-filter) :is(input, textarea, select):focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent); }
+.gd-values input { font-family: var(--mono); }
+.gd-values input[aria-invalid='true'] { border-color: var(--rose); }
+:is(.gd-values, .gd-report, .gd-filter) :is(input[type='checkbox'], input[type='radio']), .gd-done input { accent-color: var(--cyan); }
+@media (prefers-reduced-motion: reduce) { :is(.gd-values, .gd-report, .gd-filter) :is(input, textarea, select) { transition: none; } }
+.gd-page :not(pre) > code.mono { font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: color-mix(in oklab, var(--cyan) 10%, transparent); overflow-wrap: anywhere; }

@@ -9,7 +9,7 @@ export const ITEM_TYPES = ['app', 'article', 'walkthrough', 'template', 'cheat-s
 export type ItemType = (typeof ITEM_TYPES)[number]
 export const isItemType = (v: unknown): v is ItemType => typeof v === 'string' && (ITEM_TYPES as readonly string[]).includes(v)
 
-/** Payload collection behind each item type (reference pages have no collection; guides don't exist yet). */
+/** Payload collection behind each item type (reference pages have no collection). */
 export const COLLECTION_OF: Partial<Record<ItemType, string>> = {
   app: 'apps',
   article: 'articles',
@@ -17,6 +17,7 @@ export const COLLECTION_OF: Partial<Record<ItemType, string>> = {
   template: 'templates',
   'cheat-sheet': 'cheat-sheets',
   'patch-release': 'patch-releases',
+  guide: 'guides',
 }
 
 /** Public URL of an item, for toolkit cards and admin links. */

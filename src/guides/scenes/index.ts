@@ -1,0 +1,15 @@
+/**
+ * "What you'll build" diagrams for setup guides. Each is an ordinary walkthrough scene (src/walkthroughs/types),
+ * drawn by the walkthrough engine: its steps are the build stages that "Play overview" runs, and each guide
+ * step's `diagramFocus` picks the nodes to highlight. Add each new scene file here.
+ *
+ * Notation (part 2 §2.5): AWS guides use the official AWS icons, Azure and Microsoft cloud guides the official
+ * Azure icons, everything else ArchiMate or the network notation.
+ */
+import type { Scene } from '../../walkthroughs/types'
+import { withIcons } from '../../walkthroughs/icons'
+import { engineFixtureScene } from './engine-fixture'
+
+export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene].map((s) => [s.slug, withIcons(s)]))
+
+export const getGuideScene = (slug?: string | null): Scene | undefined => (slug ? GUIDE_SCENES[slug] : undefined)

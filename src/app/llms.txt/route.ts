@@ -4,6 +4,7 @@ import { getPublicTemplates } from '@/templates/public'
 import { FRAMEWORKS } from '@/reference/pages'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
+import { guideLlmsLines } from '@/guides/sitemap'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,6 +12,7 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   const [s, i, apps, articles, topics, walks, patches, sheetDocs] = await Promise.all([getSettings(), getIntegrations(), getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
   const templates = await getPublicTemplates()
+  const guideLines = await guideLlmsLines()
   const lines = [
     `# ${s.siteName}`,
     '',
@@ -28,6 +30,7 @@ export async function GET() {
     ...(sheetDocs.length
       ? ['## Cheat sheets', ...sheetDocs.map((c) => getSheet(c.slug)).filter((x) => x !== null).map((x) => `- [${x.title}](${absoluteUrl(`/cheat-sheets/${x.slug}.md`)}): ${x.summary}`), '']
       : []),
+    ...guideLines,
     '## Reference',
     `- [Architecture frameworks explained](${absoluteUrl('/reference')}): ArchiMate, C4 and TOGAF in plain English`,
     ...FRAMEWORKS.map((f) => `- [${f.title}](${absoluteUrl(`/reference/${f.id}.md`)}): ${f.tagline}`),

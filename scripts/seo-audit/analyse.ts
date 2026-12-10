@@ -5,7 +5,7 @@
  */
 
 export type PageType =
-  | 'home' | 'tool' | 'article' | 'walkthrough' | 'patch-month' | 'cheat-sheet' | 'template' | 'reference' | 'index' | 'topic' | 'tag' | 'static' | 'search' | 'embed'
+  | 'home' | 'tool' | 'article' | 'walkthrough' | 'patch-month' | 'cheat-sheet' | 'template' | 'reference' | 'guide' | 'index' | 'topic' | 'tag' | 'static' | 'search' | 'embed'
 
 export type Level = 'hard' | 'soft'
 export type Finding = { rule: string; level: Level; detail: string }
@@ -38,14 +38,14 @@ export type PageReport = {
 }
 
 /** Content page types that must carry an "In short" block and a Markdown twin. */
-export const CONTENT_TYPES: PageType[] = ['tool', 'article', 'walkthrough', 'patch-month', 'cheat-sheet', 'template', 'reference']
+export const CONTENT_TYPES: PageType[] = ['tool', 'article', 'walkthrough', 'patch-month', 'cheat-sheet', 'template', 'reference', 'guide']
 
 export function pageTypeOf(path: string): PageType {
   const p = path.split(/[?#]/)[0].replace(/\/$/, '') || '/'
   if (p === '/') return 'home'
   if (p.startsWith('/embed/')) return 'embed'
   if (p === '/search') return 'search'
-  if (p === '/apps' || p === '/articles' || p === '/walkthroughs' || p === '/topics' || p === '/tags' || p === '/patch-tuesday' || p === '/cheat-sheets' || p === '/templates' || p === '/reference') return 'index'
+  if (p === '/apps' || p === '/articles' || p === '/walkthroughs' || p === '/topics' || p === '/tags' || p === '/patch-tuesday' || p === '/cheat-sheets' || p === '/templates' || p === '/reference' || p === '/guides' || p === '/guides/vendors' || p.startsWith('/guides/vendor/')) return 'index'
   if (p.startsWith('/reference/')) return 'reference'
   if (p.startsWith('/cheat-sheets/')) return 'cheat-sheet'
   if (p.startsWith('/templates/')) return 'template'
@@ -53,6 +53,7 @@ export function pageTypeOf(path: string): PageType {
   if (p.startsWith('/apps/')) return 'tool'
   if (p.startsWith('/articles/')) return 'article'
   if (p.startsWith('/walkthroughs/')) return 'walkthrough'
+  if (p.startsWith('/guides/')) return 'guide'
   if (p.startsWith('/topics/')) return 'topic'
   if (p.startsWith('/tags/')) return 'tag'
   return 'static'
@@ -68,6 +69,7 @@ export const EXPECTED_LD: Partial<Record<PageType, string[]>> = {
   'cheat-sheet': ['TechArticle', 'FAQPage', 'BreadcrumbList'],
   template: ['CreativeWork', 'FAQPage', 'BreadcrumbList'],
   reference: ['TechArticle', 'DefinedTermSet', 'FAQPage', 'BreadcrumbList'],
+  guide: ['TechArticle', 'HowTo', 'FAQPage', 'BreadcrumbList'],
   index: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   topic: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
   tag: ['CollectionPage', 'ItemList', 'BreadcrumbList'],
@@ -204,13 +206,13 @@ function rules(r: PageReport, mdStatus: number | null): Finding[] {
   }
   if (!r.ldValid) hard('jsonld-valid', 'a JSON-LD block does not parse')
   if (r.indexable && r.noindex) hard('noindex', 'live page is noindex')
-  if (!r.indexable && !r.noindex && (r.type === 'tool' || r.type === 'walkthrough' || r.type === 'cheat-sheet' || r.type === 'template' || r.type === 'tag' || r.type === 'search' || r.type === 'embed')) hard('noindex', 'unlisted page should be noindex')
+  if (!r.indexable && !r.noindex && (r.type === 'tool' || r.type === 'walkthrough' || r.type === 'cheat-sheet' || r.type === 'template' || r.type === 'guide' || r.type === 'tag' || r.type === 'search' || r.type === 'embed')) hard('noindex', 'unlisted page should be noindex')
 
   if (r.indexable) {
     for (const t of EXPECTED_LD[r.type] ?? []) if (!r.ldTypes.includes(t)) hard('jsonld-type', `missing ${t}`)
     if (content && !r.dateModified) hard('date-modified', 'JSON-LD has no dateModified')
     if (content && !r.inShort) hard('in-short', 'no "In short" block')
-    if ((r.type === 'tool' || r.type === 'walkthrough' || r.type === 'patch-month' || r.type === 'cheat-sheet' || r.type === 'template' || r.type === 'reference') && r.faqCount < 3) hard('faqs', `${r.faqCount} FAQs (min 3)`)
+    if ((r.type === 'tool' || r.type === 'walkthrough' || r.type === 'patch-month' || r.type === 'cheat-sheet' || r.type === 'template' || r.type === 'reference' || r.type === 'guide') && r.faqCount < 3) hard('faqs', `${r.faqCount} FAQs (min 3)`)
     if (r.faqCount > 0 && !r.faqMarkedUp) hard('faqs', 'FAQs not marked up as FAQPage')
     if (content && mdStatus !== null && mdStatus !== 200) hard('markdown-twin', `.md returned ${mdStatus}`)
     if (content && !r.markdownAlternate) hard('markdown-twin', 'no rel=alternate text/markdown link')

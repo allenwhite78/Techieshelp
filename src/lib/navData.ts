@@ -26,8 +26,8 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
     count('patch-releases', { status: { equals: 'published' } }),
     getTopicsWithCounts(),
     p.find({ collection: 'patch-releases', where: { status: { equals: 'published' } }, sort: '-releaseDate', limit: 1, depth: 0, select: { slug: true } as never } as never).catch(() => ({ docs: [] })),
-    // Setup guides ship in their own build chat: count them once the collection exists, and treat a missing one as none.
-    count('guides', { _status: { equals: 'published' } }),
+    // Setup guides (build chat 2) use a `status` select (planned | draft | published), not Payload drafts.
+    count('guides', { status: { equals: 'published' } }),
   ])
 
   const liveTools = (apps.docs as unknown as { slug: string }[]).map((d) => d.slug)

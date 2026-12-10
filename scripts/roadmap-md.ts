@@ -1,6 +1,6 @@
 /** Regenerates ROADMAP.md from src/seed/roadmap.ts:  npm run roadmap */
 import { writeFileSync } from 'fs'
-import { CATEGORIES, CHEATSHEETS, CONTENT_TYPES, TEMPLATES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
+import { CATEGORIES, CHEATSHEETS, CONTENT_TYPES, GUIDE_PLAN, TEMPLATES, FUTURE_FEATURES, SITE_WORK, TOOLS, WALKTHROUGHS, WAVES, type Wave } from '../src/seed/roadmap'
 import { AREA_LABELS } from '../src/cheatsheets/types'
 import { CATEGORY_LABELS as TEMPLATE_CATEGORIES, FORMAT_LABELS } from '../src/templates/types'
 import { CATEGORY_LABELS } from '../src/walkthroughs/types'
@@ -46,6 +46,9 @@ CHEATSHEETS.forEach((c, i) => lines.push(`| ${i + 1} | **${c.title}** <br>\`/che
 lines.push('')
 lines.push('### Templates', '', `${TEMPLATES.filter((t) => t.status === 'live').length} of ${TEMPLATES.length} built. Content lives in \`templates/content\`; build with \`npm run templates:build\`, run \`npm run sync:templates\` after a release, then tick "QA checked" in the admin after testing in real Office.`, '', '| # | Template | Format | Category | Status |', '|---|---|---|---|---|')
 TEMPLATES.forEach((t, i) => lines.push(`| ${i + 1} | **${t.title}** <br>\`/templates/${t.slug}\` | ${FORMAT_LABELS[t.format]} | ${TEMPLATE_CATEGORIES[t.category]} | ${CSTATUS[t.status]} |`))
+lines.push('')
+lines.push('### Setup guides', '', `${GUIDE_PLAN.filter((g) => g.status === 'live').length} of ${GUIDE_PLAN.length} planned so far are live. Content lives in \`src/seed/guides\`, diagrams in \`src/guides/scenes\`; run \`npm run sync:guides\` after a release. Lock-out-risk guides stay drafts until Chalks approves them.`, '', '| # | Guide | Wave | Type | Status |', '|---|---|---|---|---|')
+GUIDE_PLAN.forEach((g, i) => lines.push(`| ${i + 1} | **${g.title}**${g.lockoutRisk ? ' 🔒' : ''} <br>\`/guides/${g.slug}\` | ${g.wave} | ${g.guideType} | ${CSTATUS[g.status]} |`))
 lines.push('')
 lines.push('### Site-wide work', '', '| Item | Status | What it is |', '|---|---|---|')
 for (const w of SITE_WORK) lines.push(`| **${w.name}** | ${CSTATUS[w.status]} | ${w.summary} |`)

@@ -27,9 +27,10 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Admin', value: 'admin' },
         { label: 'Patch Tuesday bot (API only)', value: 'patch-bot' },
+        { label: 'Guides freshness bot (API only)', value: 'freshness-bot' },
       ],
       access: { update: isAdminField, create: isAdminField },
-      admin: { position: 'sidebar', description: 'Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY.' },
+      admin: { position: 'sidebar', description: 'Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Guides freshness bot: can only write guide freshness results and freshness tasks; its key goes in PAYLOAD_FRESHNESS_BOT_KEY.' },
     },
   ],
 }

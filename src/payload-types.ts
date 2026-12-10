@@ -72,6 +72,8 @@ export interface Config {
     walkthroughs: Walkthrough;
     'cheat-sheets': CheatSheet;
     templates: Template;
+    guides: Guide;
+    vendors: Vendor;
     'patch-releases': PatchRelease;
     authors: Author;
     media: Media;
@@ -96,6 +98,8 @@ export interface Config {
     walkthroughs: WalkthroughsSelect<false> | WalkthroughsSelect<true>;
     'cheat-sheets': CheatSheetsSelect<false> | CheatSheetsSelect<true>;
     templates: TemplatesSelect<false> | TemplatesSelect<true>;
+    guides: GuidesSelect<false> | GuidesSelect<true>;
+    vendors: VendorsSelect<false> | VendorsSelect<true>;
     'patch-releases': PatchReleasesSelect<false> | PatchReleasesSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -1203,6 +1207,392 @@ export interface Template {
   createdAt: string;
 }
 /**
+ * Each guide has a page at /guides/<slug>. Lock-out-risk guides stay drafts until “Approved by Chalks” is ticked.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides".
+ */
+export interface Guide {
+  id: number;
+  /**
+   * The thing set up, plainly: “Azure hub-and-spoke network”.
+   */
+  title: string;
+  /**
+   * One or two sentences for cards, feeds and the default meta description.
+   */
+  summary?: string | null;
+  /**
+   * “By the end you’ll have …”
+   */
+  outcome?: string | null;
+  /**
+   * Two or three sentences that answer the page on their own. Quoted by AI assistants.
+   */
+  inShort?: string | null;
+  /**
+   * Three to five bullets.
+   */
+  keyPoints?:
+    | {
+        point: string;
+        id?: string | null;
+      }[]
+    | null;
+  timeMinutes?: number | null;
+  /**
+   * “Free tier” or “≈ £x/month while running”.
+   */
+  costNote?: string | null;
+  /**
+   * For structured data. 0 = free; empty = unknown.
+   */
+  costGbp?: number | null;
+  /**
+   * Optional: “PAN-OS 11.x”, “FortiOS 7.4 / 7.6”.
+   */
+  worksWith?: string | null;
+  /**
+   * Can be tried on a free tier or trial.
+   */
+  freeToTry?: boolean | null;
+  /**
+   * The coded “What you’ll build” scene in src/guides/scenes.
+   */
+  sceneSlug?: string | null;
+  prerequisites?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The licence needed, e.g. “Entra ID P1”. Never hide licence gates.
+   */
+  licences?: string | null;
+  /**
+   * Exact built-in roles (least privilege): “Conditional Access Administrator”, not “Global Administrator”.
+   */
+  roles?:
+    | {
+        role: string;
+        id?: string | null;
+      }[]
+    | null;
+  blastRadius?: string | null;
+  productionWarning?: string | null;
+  /**
+   * Required when “Needs Chalks’ review” is ticked (lock-out risk).
+   */
+  lockout?: {
+    /**
+     * Confirm break-glass accounts; keep a second admin session or console open.
+     */
+    beforeYouStart?: string | null;
+    undo?: string | null;
+  };
+  /**
+   * The reader’s form. Saved only in their browser. Never ask for secrets.
+   */
+  variables?:
+    | {
+        key: string;
+        label: string;
+        default: string;
+        /**
+         * Regular expression, no slashes.
+         */
+        pattern?: string | null;
+        help?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  steps?:
+    | {
+        /**
+         * Imperative: “Create the hub virtual network”.
+         */
+        title: string;
+        /**
+         * Stable id (lowercase, hyphens). Never change it once published.
+         */
+        key: string;
+        /**
+         * One or two sentences: why this step matters.
+         */
+        why: string;
+        /**
+         * Portal tab: a breadcrumb and a field-by-field settings table. Leave empty if the portal can’t do this step.
+         */
+        portal?: {
+          breadcrumb?:
+            | {
+                item: string;
+                id?: string | null;
+              }[]
+            | null;
+          settings?:
+            | {
+                setting: string;
+                value: string;
+                note?: string | null;
+                id?: string | null;
+              }[]
+            | null;
+        };
+        cli?: {
+          /**
+           * Which CLI, so the freshness check can test every command with --help.
+           */
+          tool?: ('az' | 'aws' | 'gcloud' | 'oci' | 'other') | null;
+          /**
+           * Use {{variable}} for the reader’s values. Never put secrets here.
+           */
+          code?: string | null;
+        };
+        /**
+         * Only if PowerShell genuinely works for this step.
+         */
+        powershell?: string | null;
+        /**
+         * All Bicep snippets in a guide must build together as one file (checked weekly).
+         */
+        bicep?: string | null;
+        /**
+         * All Terraform snippets in a guide must validate together (checked weekly).
+         */
+        terraform?: string | null;
+        /**
+         * Known gotcha (amber callout). Optional.
+         */
+        watchOut?: string | null;
+        verify: {
+          shell?: ('bash' | 'powershell' | 'text') | null;
+          /**
+           * Optional command to run.
+           */
+          code?: string | null;
+          /**
+           * What the reader should see.
+           */
+          expected: string;
+        };
+        /**
+         * How to undo this step, or “Nothing to undo”.
+         */
+        rollback: string;
+        /**
+         * Node ids in the guide’s scene to highlight while this step is open.
+         */
+        diagramFocus?: string[] | null;
+        /**
+         * Official vendor docs this step relies on (at least one, https). These drive the freshness checks.
+         */
+        sources?:
+          | {
+              title: string;
+              url: string;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * A purely local step (open a terminal, sign in) that needs no source.
+         */
+        local?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * An end-to-end test of the whole setup.
+   */
+  finalChecks?: string | null;
+  /**
+   * Baseline guides: the closing checklist.
+   */
+  goodLooksLike?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Deploy guides: how to remove everything and what keeps costing money.
+   */
+  teardown?: string | null;
+  nextSteps?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Shown on the page and output as FAQ structured data. Write answers that stand on their own — AI search engines quote them.
+   */
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  lastReviewedAt?: string | null;
+  reviewedBy?: string | null;
+  /**
+   * 90 for fast-moving consoles (Entra, Intune, Azure, AWS).
+   */
+  reviewIntervalDays?: number | null;
+  /**
+   * What it was checked against, with doc dates or versions.
+   */
+  reviewNotes?: string | null;
+  /**
+   * Written by the weekly freshness check. Don’t edit by hand.
+   */
+  freshness?: {
+    state?: ('fresh' | 'due' | 'needsReview' | 'broken') | null;
+    lastCheckedAt?: string | null;
+    signals?:
+      | {
+          stepKey?: string | null;
+          signal: string;
+          severity: 'low' | 'medium' | 'high';
+          detail?: string | null;
+          sourceUrl?: string | null;
+          changedOn?: string | null;
+          at?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    fingerprints?:
+      | {
+          url: string;
+          kind: string;
+          value: string;
+          recordedAt: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  seedHash?: string | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  slug: string;
+  status: 'planned' | 'draft' | 'published';
+  /**
+   * Lock-out risk: stays a draft until approved.
+   */
+  needsChalksReview?: boolean | null;
+  chalksApproved?: boolean | null;
+  guideType: 'baseline' | 'deploy' | 'integrate' | 'migrate' | 'operate';
+  category:
+    | 'identity'
+    | 'microsoft-365'
+    | 'endpoint'
+    | 'windows-server'
+    | 'azure'
+    | 'aws'
+    | 'google-cloud'
+    | 'oci'
+    | 'cloudflare'
+    | 'firewalls-vpn'
+    | 'sso'
+    | 'endpoint-security'
+    | 'backup'
+    | 'email'
+    | 'linux-devops'
+    | 'monitoring'
+    | 'virtualisation'
+    | 'self-hosting'
+    | 'enterprise-apps';
+  vendors?: (number | Vendor)[] | null;
+  /**
+   * Main product, exactly as on the vendor’s product list. Groups guides on the vendor hub.
+   */
+  product?: string | null;
+  difficulty: 'beginner' | 'intermediate' | 'advanced';
+  relatedApps?: (number | App)[] | null;
+  relatedWalkthroughs?: (number | Walkthrough)[] | null;
+  relatedGuides?: (number | Guide)[] | null;
+  /**
+   * Cheat sheet slugs.
+   */
+  relatedCheatSheets?: string[] | null;
+  /**
+   * Drives the “Who it’s for” chip, the audience filters and the role lists.
+   */
+  audiences?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager')[] | null;
+  editorsPick?: boolean | null;
+  /**
+   * One line, up to 120 characters.
+   */
+  editorsPickNote?: string | null;
+  /**
+   * Lower shows first.
+   */
+  editorsPickOrder?: number | null;
+  /**
+   * Show in the “Start here” row on /guides.
+   */
+  startHere?: boolean | null;
+  publishedAt?: string | null;
+  /**
+   * When the content last really changed. Shown as “Updated” and used in the sitemap.
+   */
+  contentUpdatedAt?: string | null;
+  contentHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Vendor hubs at /guides/vendor/<slug>. Names as text only: no logos (logo use needs permission).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vendors".
+ */
+export interface Vendor {
+  id: number;
+  name: string;
+  /**
+   * What Techies Help covers for this vendor, in our own words. Shown at the top of the hub.
+   */
+  summary: string;
+  /**
+   * The vendor’s own site (https).
+   */
+  website?: string | null;
+  /**
+   * Product names exactly as the vendor uses them now. Guides are grouped by these on the hub.
+   */
+  products?:
+    | {
+        name: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Leave empty for the standard line: “<Vendor> and <products> are trademarks of their respective owners…”.
+   */
+  trademarkNote?: string | null;
+  meta?: {
+    title?: string | null;
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (number | null) | Media;
+    description?: string | null;
+  };
+  slug: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Written automatically by the Patch Tuesday bot in GitHub Actions. Drafts are releases that failed validation; the bot opens a GitHub issue for each.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1398,7 +1788,57 @@ export interface ImprovementTask {
   reason?: ('outdated' | 'missing' | 'unclear' | 'broken' | 'other') | null;
   text?: string | null;
   role?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager') | null;
+  /**
+   * Opens the guide to fix it.
+   */
+  guide?: (number | null) | Guide;
+  /**
+   * The step key.
+   */
+  step?: string | null;
+  signal?:
+    | (
+        | 'reviewDue'
+        | 'sourceChanged'
+        | 'brokenLink'
+        | 'cliMissing'
+        | 'cliDeprecated'
+        | 'iacInvalid'
+        | 'newMajorVersion'
+        | 'readerReport'
+      )
+    | null;
+  severity?: ('low' | 'medium' | 'high') | null;
+  /**
+   * What changed: old and new date or fingerprint, the failing command output, links.
+   */
+  evidence?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Reader reports merged into this task.
+   */
+  reports?: number | null;
+  /**
+   * The bot updated a permanently redirected source URL itself.
+   */
+  autoFixed?: boolean | null;
+  /**
+   * Only if the reader chose to give one.
+   */
+  contactEmail?: string | null;
+  /**
+   * One open task per guide + step + signal.
+   */
+  dedupeKey?: string | null;
   status: 'open' | 'inProgress' | 'done' | 'dismissed';
+  resolvedAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1448,9 +1888,9 @@ export interface User {
   id: number;
   name?: string | null;
   /**
-   * Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY.
+   * Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Guides freshness bot: can only write guide freshness results and freshness tasks; its key goes in PAYLOAD_FRESHNESS_BOT_KEY.
    */
-  role: 'admin' | 'patch-bot';
+  role: 'admin' | 'patch-bot' | 'freshness-bot';
   updatedAt: string;
   createdAt: string;
   enableAPIKey?: boolean | null;
@@ -1544,6 +1984,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'templates';
         value: number | Template;
+      } | null)
+    | ({
+        relationTo: 'guides';
+        value: number | Guide;
+      } | null)
+    | ({
+        relationTo: 'vendors';
+        value: number | Vendor;
       } | null)
     | ({
         relationTo: 'patch-releases';
@@ -1880,6 +2328,222 @@ export interface TemplatesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guides_select".
+ */
+export interface GuidesSelect<T extends boolean = true> {
+  title?: T;
+  summary?: T;
+  outcome?: T;
+  inShort?: T;
+  keyPoints?:
+    | T
+    | {
+        point?: T;
+        id?: T;
+      };
+  timeMinutes?: T;
+  costNote?: T;
+  costGbp?: T;
+  worksWith?: T;
+  freeToTry?: T;
+  sceneSlug?: T;
+  prerequisites?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  licences?: T;
+  roles?:
+    | T
+    | {
+        role?: T;
+        id?: T;
+      };
+  blastRadius?: T;
+  productionWarning?: T;
+  lockout?:
+    | T
+    | {
+        beforeYouStart?: T;
+        undo?: T;
+      };
+  variables?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        default?: T;
+        pattern?: T;
+        help?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
+        title?: T;
+        key?: T;
+        why?: T;
+        portal?:
+          | T
+          | {
+              breadcrumb?:
+                | T
+                | {
+                    item?: T;
+                    id?: T;
+                  };
+              settings?:
+                | T
+                | {
+                    setting?: T;
+                    value?: T;
+                    note?: T;
+                    id?: T;
+                  };
+            };
+        cli?:
+          | T
+          | {
+              tool?: T;
+              code?: T;
+            };
+        powershell?: T;
+        bicep?: T;
+        terraform?: T;
+        watchOut?: T;
+        verify?:
+          | T
+          | {
+              shell?: T;
+              code?: T;
+              expected?: T;
+            };
+        rollback?: T;
+        diagramFocus?: T;
+        sources?:
+          | T
+          | {
+              title?: T;
+              url?: T;
+              id?: T;
+            };
+        local?: T;
+        id?: T;
+      };
+  finalChecks?: T;
+  goodLooksLike?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  teardown?: T;
+  nextSteps?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  lastReviewedAt?: T;
+  reviewedBy?: T;
+  reviewIntervalDays?: T;
+  reviewNotes?: T;
+  freshness?:
+    | T
+    | {
+        state?: T;
+        lastCheckedAt?: T;
+        signals?:
+          | T
+          | {
+              stepKey?: T;
+              signal?: T;
+              severity?: T;
+              detail?: T;
+              sourceUrl?: T;
+              changedOn?: T;
+              at?: T;
+              id?: T;
+            };
+        fingerprints?:
+          | T
+          | {
+              url?: T;
+              kind?: T;
+              value?: T;
+              recordedAt?: T;
+              id?: T;
+            };
+      };
+  seedHash?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  status?: T;
+  needsChalksReview?: T;
+  chalksApproved?: T;
+  guideType?: T;
+  category?: T;
+  vendors?: T;
+  product?: T;
+  difficulty?: T;
+  relatedApps?: T;
+  relatedWalkthroughs?: T;
+  relatedGuides?: T;
+  relatedCheatSheets?: T;
+  audiences?: T;
+  editorsPick?: T;
+  editorsPickNote?: T;
+  editorsPickOrder?: T;
+  startHere?: T;
+  publishedAt?: T;
+  contentUpdatedAt?: T;
+  contentHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vendors_select".
+ */
+export interface VendorsSelect<T extends boolean = true> {
+  name?: T;
+  summary?: T;
+  website?: T;
+  products?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  trademarkNote?: T;
+  meta?:
+    | T
+    | {
+        title?: T;
+        image?: T;
+        description?: T;
+      };
+  slug?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "patch-releases_select".
  */
 export interface PatchReleasesSelect<T extends boolean = true> {
@@ -2087,7 +2751,17 @@ export interface ImprovementTasksSelect<T extends boolean = true> {
   reason?: T;
   text?: T;
   role?: T;
+  guide?: T;
+  step?: T;
+  signal?: T;
+  severity?: T;
+  evidence?: T;
+  reports?: T;
+  autoFixed?: T;
+  contactEmail?: T;
+  dedupeKey?: T;
   status?: T;
+  resolvedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }
