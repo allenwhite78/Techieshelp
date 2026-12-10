@@ -36,6 +36,7 @@ import { azureBastion } from './azure-bastion'
 import { exchangeSharedRoomMailboxes } from './exchange-shared-room-mailboxes'
 import { azurePrivateEndpointDns } from './azure-private-endpoint-dns'
 import { azureBackupVms } from './azure-backup-vms'
+import { azureLogAnalyticsAlerts } from './azure-log-analytics-alerts'
 
 /** Wave G1: guides 1–5 (GC2) and 6–10 (GC3). Guides 1–3 and OPNsense are lock-out risk: seeded as drafts for Chalks' review. */
-export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps, entraSelfServicePasswordReset, sharepointOnedriveExternalSharing, defenderOffice365PresetPolicies, azureBudgetsCostAlerts, entraAppSecretCertificateRotation, intuneBitlocker, azureKeyVaultManagedIdentity, azureBastion, exchangeSharedRoomMailboxes, azurePrivateEndpointDns, azureBackupVms]
+export const GUIDE_SEEDS: GuideSeed[] = [entraIdTenantSecurityBaseline, entraBreakGlassAccounts, conditionalAccessBaseline, exchangeOnlineSpfDkimDmarc, awsNewAccountLockdown, azureHubAndSpokeNetwork, opnsenseBaseline, fortigateAzureSiteToSiteVpn, caddyReverseProxyAutomaticHttps, githubActionsPullOnlyDeploy, intuneWindowsLaps, entraSelfServicePasswordReset, sharepointOnedriveExternalSharing, defenderOffice365PresetPolicies, azureBudgetsCostAlerts, entraAppSecretCertificateRotation, intuneBitlocker, azureKeyVaultManagedIdentity, azureBastion, exchangeSharedRoomMailboxes, azurePrivateEndpointDns, azureBackupVms, azureLogAnalyticsAlerts]
