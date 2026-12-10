@@ -756,20 +756,62 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     ...W('chaos-engineering-experiment', 'A chaos engineering experiment', 'itsm-sre', 'archimate', 'live'),
     intro: 'Chaos engineering is careful science, not breaking things for fun. This walkthrough runs one experiment end to end: a steady state, a hypothesis, injected latency for 5% of shoppers, an abort, a retry storm found and fixed, and a passing re-run.',
   },
-  W('sap-clean-core', 'S/4HANA clean core and SAP BTP extensions', 'enterprise-apps', 'archimate'),
-  W('sap-procure-to-pay', 'Procure-to-Pay in S/4HANA', 'enterprise-apps', 'archimate'),
-  W('sap-order-to-cash', 'Order-to-Cash in S/4HANA', 'enterprise-apps', 'archimate'),
-  W('sap-universal-journal', 'Record-to-Report and the Universal Journal', 'enterprise-apps', 'archimate'),
-  W('sap-plan-to-produce', 'Plan-to-Produce in S/4HANA', 'enterprise-apps', 'archimate'),
-  W('sap-successfactors-hire-to-retire', 'Hire-to-Retire with SAP SuccessFactors', 'enterprise-apps', 'archimate'),
-  W('sap-authorisation-concept', 'The SAP authorisation concept', 'enterprise-apps', 'decision'),
-  W('sap-transport-management', 'SAP transport management: DEV to QAS to PRD', 'enterprise-apps', 'archimate'),
-  W('sap-integration-options', 'SAP integration options: IDoc, BAPI, OData, Integration Suite', 'enterprise-apps', 'archimate'),
-  W('sap-fiori-request-path', 'Fiori request path to S/4HANA', 'enterprise-apps', 'archimate'),
-  W('sap-business-partner', 'The SAP Business Partner model', 'enterprise-apps', 'archimate'),
-  W('sap-s4hana-migration-paths', 'Migration paths to S/4HANA', 'enterprise-apps', 'archimate'),
-  W('rise-with-sap', 'RISE with SAP: who runs what', 'enterprise-apps', 'archimate'),
-  W('sap-event-mesh', 'Events with SAP Event Mesh', 'enterprise-apps', 'archimate'),
+  {
+    ...W('sap-clean-core', 'S/4HANA clean core and SAP BTP extensions', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'Custom code that changes SAP itself is the main reason upgrades stall. This walkthrough contrasts the old modification approach with a clean core, then builds the same needs three cleaner ways: key user, ABAP Cloud and side-by-side on SAP BTP.',
+  },
+  {
+    ...W('sap-procure-to-pay', 'Procure-to-Pay in S/4HANA', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'Procure-to-Pay is where purchasing and finance meet in SAP. This walkthrough follows 20 monitors from a purchase requisition through release, purchase order, goods receipt, invoice matching and the payment run, with the accounting each step posts.',
+  },
+  {
+    ...W('sap-order-to-cash', 'Order-to-Cash in S/4HANA', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'Order-to-Cash connects a customer’s order to the money arriving. This walkthrough follows a 200-unit order through S/4HANA: pricing and credit check, delivery, goods issue, billing and payment, with the accounting each step creates.',
+  },
+  {
+    ...W('sap-universal-journal', 'Record-to-Report and the Universal Journal', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'The Universal Journal is the biggest change in SAP finance for decades. This walkthrough shows postings from purchasing, sales, assets and payroll landing as single lines in ACDOCA, then follows the period close and real-time reporting.',
+  },
+  {
+    ...W('sap-plan-to-produce', 'Plan-to-Produce in S/4HANA', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'Manufacturing in SAP runs from a demand signal to finished goods in stock. This walkthrough follows 500 e-bikes through the MRP run, planned and production orders, component issue, confirmation, goods receipt and settlement.',
+  },
+  {
+    ...W('sap-successfactors-hire-to-retire', 'Hire-to-Retire with SAP SuccessFactors', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'HR data drives payroll, access and finance. This walkthrough follows one engineer through SAP SuccessFactors from recruiting and onboarding to Employee Central, payroll, account provisioning and finance, and out again when she leaves.',
+  },
+  {
+    ...W('sap-authorisation-concept', 'The SAP authorisation concept', 'enterprise-apps', 'decision', 'live'),
+    intro: 'Every SAP action is guarded by authorisation checks. This decision walkthrough follows three attempts to post a supplier invoice, showing PFCG roles and profiles, the S_TCODE start check and the activity and company code fields of F_BKPF_BUK.',
+  },
+  {
+    ...W('sap-transport-management', 'SAP transport management: DEV to QAS to PRD', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'SAP changes travel through a landscape, not straight into production. This walkthrough records a change in development, releases it, imports and tests it in quality assurance, moves it to production in a change window, then adds Git with gCTS.',
+  },
+  {
+    ...W('sap-integration-options', 'SAP integration options: IDoc, BAPI, OData, Integration Suite', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'There is more than one way into SAP. This walkthrough meets four real needs with four integration styles, an EDI order as an IDoc, a stock lookup by BAPI, a portal on OData and a CRM through SAP Integration Suite, and says when to use each.',
+  },
+  {
+    ...W('sap-fiori-request-path', 'Fiori request path to S/4HANA', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'Opening a Fiori app sets off a chain of requests. This walkthrough follows one from the launchpad through the Web Dispatcher and SAP Gateway to CDS views on HANA, and shows the three authorisation checks behind most access tickets.',
+  },
+  {
+    ...W('sap-business-partner', 'The SAP Business Partner model', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'S/4HANA treats a company that is both your customer and your supplier as one record. This walkthrough moves Fabrikam from two old masters into one Business Partner with roles, CVI and a contact person, then shows it used in sales and purchasing.',
+  },
+  {
+    ...W('sap-s4hana-migration-paths', 'Migration paths to S/4HANA', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'Every SAP ECC customer has to choose a route to S/4HANA. This walkthrough starts from one system with 15 years of history, runs the readiness check, then follows greenfield, brownfield and selective data transition side by side.',
+  },
+  {
+    ...W('rise-with-sap', 'RISE with SAP: who runs what', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'RISE with SAP moves the running of S/4HANA to SAP, but not everything. This walkthrough lays out the customer, SAP and the hyperscaler side by side and shows which layers each one runs, and where joint work is still needed.',
+  },
+  {
+    ...W('sap-event-mesh', 'Events with SAP Event Mesh', 'enterprise-apps', 'archimate', 'live'),
+    intro: 'Events let S/4HANA tell other systems what changed without calling each one. This walkthrough follows one Business Partner change from a standard event through SAP Event Mesh to three subscriber queues, including one consumer that was down.',
+  },
 ]
 
 export const catalogueItem = (slug: string) => WALKTHROUGHS.find((w) => w.slug === slug)
