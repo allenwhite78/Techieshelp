@@ -4,7 +4,8 @@
  *   - creates any new categories, tags and tools
  *   - updates each tool's status, wave, processing, component and ordering
  *   - fills features / how-to / FAQs only where they are empty (admin edits win),
- *     unless SYNC_FORCE_CONTENT=1 (every tool) or SYNC_FORCE_CONTENT=slug-a,slug-b (just those); forcing also refreshes the SEO title and description
+ *     unless SYNC_FORCE_CONTENT=1 (every tool), SYNC_FORCE_CONTENT=slug-a,slug-b (just those) or SYNC_FORCE_CONTENT=batch:r3-1
+ *     (a named batch in content-batches.ts); forcing also refreshes the summary and the SEO title and description
  *   - fills each tool's SEO title and meta description from tool-seo.ts where they are empty
  *   - never touches names, taglines, summaries, body text, SEO or sponsorship you edited in the admin
  *
@@ -15,11 +16,12 @@ import config from '@payload-config'
 import { CATEGORIES, TAGS, TOOLS } from './roadmap'
 import { TOOL_CONTENT } from './tool-content'
 import { BRAND, TOOL_SEO } from './tool-seo'
+import { forcedFrom } from './content-batches'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[sync] ${m}`)
 const forceEnv = (process.env.SYNC_FORCE_CONTENT ?? '').trim()
-const forced = (slug: string) => forceEnv === '1' || forceEnv.split(',').map((x) => x.trim()).includes(slug)
+const forced = forcedFrom(forceEnv)
 type Doc = { id: number; [k: string]: unknown }
 
 async function findBy(collection: 'categories' | 'tags' | 'apps', field: string, value: string): Promise<Doc | undefined> {
@@ -77,6 +79,8 @@ for (const [i, t] of TOOLS.entries()) {
   const fill = content
     ? Object.fromEntries((['features', 'howTo', 'faqs'] as const).filter((k) => forced(t.slug) || empty(k)).map((k) => [k, content[k]]))
     : {}
+  // Forced content passes also refresh the summary (shown as "In short").
+  if (forced(t.slug) && existing.summary !== t.summary) (fill as Record<string, unknown>).summary = t.summary
   // SEO title and description: fill only the empty ones, so admin edits win
   const meta = (existing.meta ?? {}) as { title?: string | null; description?: string | null; image?: unknown }
   const seo = TOOL_SEO[t.slug]
