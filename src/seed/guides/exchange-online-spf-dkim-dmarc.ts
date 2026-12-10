@@ -12,10 +12,10 @@ const S = {
   dkim: { title: 'Set up DKIM to sign mail from your Microsoft 365 domain', url: `${LEARN}/defender-office-365/email-authentication-dkim-configure` },
   dmarc: { title: 'Set up DMARC to validate the From address domain', url: `${LEARN}/defender-office-365/email-authentication-dmarc-configure` },
   connect: { title: 'Connect to Exchange Online PowerShell', url: `${LEARN}/powershell/exchange/connect-to-exchange-online-powershell` },
-  getDkim: { title: 'Get-DkimSigningConfig', url: `${LEARN}/powershell/module/exchange/get-dkimsigningconfig` },
-  newDkim: { title: 'New-DkimSigningConfig', url: `${LEARN}/powershell/module/exchange/new-dkimsigningconfig` },
-  setDkim: { title: 'Set-DkimSigningConfig', url: `${LEARN}/powershell/module/exchange/set-dkimsigningconfig` },
-  rotate: { title: 'Rotate-DkimSigningConfig', url: `${LEARN}/powershell/module/exchange/rotate-dkimsigningconfig` },
+  getDkim: { title: 'Get-DkimSigningConfig', url: `${LEARN}/powershell/module/exchangepowershell/get-dkimsigningconfig?view=exchange-ps` },
+  newDkim: { title: 'New-DkimSigningConfig', url: `${LEARN}/powershell/module/exchangepowershell/new-dkimsigningconfig?view=exchange-ps` },
+  setDkim: { title: 'Set-DkimSigningConfig', url: `${LEARN}/powershell/module/exchangepowershell/set-dkimsigningconfig?view=exchange-ps` },
+  rotate: { title: 'Rotate-DkimSigningConfig', url: `${LEARN}/powershell/module/exchangepowershell/rotate-dkimsigningconfig?view=exchange-ps` },
 }
 
 export const exchangeOnlineSpfDkimDmarc: GuideSeed = {

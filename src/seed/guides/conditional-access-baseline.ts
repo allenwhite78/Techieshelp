@@ -18,7 +18,7 @@ const S = {
   legacy: { title: 'Block legacy authentication with Conditional Access', url: `${CA}/policy-block-legacy-authentication` },
   signInRisk: { title: 'Require MFA for elevated sign-in risk', url: `${CA}/policy-risk-based-sign-in` },
   userRisk: { title: 'Require risk remediation for risky users', url: `${CA}/policy-risk-based-user` },
-  device: { title: 'Require compliant or hybrid joined device for administrators', url: `${CA}/howto-conditional-access-policy-compliant-device-admin` },
+  device: { title: 'Require compliant or hybrid joined device for administrators', url: `${CA}/policy-alt-admin-device-compliand-hybrid` },
   strengths: { title: 'Conditional Access authentication strengths', url: `${LEARN}/entra/identity/authentication/concept-authentication-strengths` },
   newPolicy: { title: 'New-MgIdentityConditionalAccessPolicy (Microsoft Graph PowerShell)', url: `${LEARN}/powershell/module/microsoft.graph.identity.signins/new-mgidentityconditionalaccesspolicy` },
   updatePolicy: { title: 'Update-MgIdentityConditionalAccessPolicy (Microsoft Graph PowerShell)', url: `${LEARN}/powershell/module/microsoft.graph.identity.signins/update-mgidentityconditionalaccesspolicy` },
@@ -300,5 +300,5 @@ export const conditionalAccessBaseline: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 90,
-  reviewNotes: 'Written 10 Dec 2026 from Microsoft Learn CA pages (overview 2026-04-27; report-only 2026-06-01; policy-admin-phish-resistant-mfa, policy-all-users-mfa-strength, policy-block-legacy-authentication, policy-risk-based-sign-in all 2026-03-24; policy-risk-based-user 2026-10-06; concept-authentication-strengths 2025-03-04). Risk policies are portal-only because the Graph value for “Require risk remediation” isn’t documented on the pages checked. Authentication strength IDs and admin role template IDs are looked up by name at run time rather than hard-coded. Aligned with Project doc conditional-access-automation.md.',
+  reviewNotes: 'Written 10 Dec 2026 from Microsoft Learn CA pages (overview 2026-04-27; report-only 2026-06-01; policy-admin-phish-resistant-mfa, policy-all-users-mfa-strength, policy-block-legacy-authentication, policy-risk-based-sign-in, policy-alt-admin-device-compliand-hybrid all 2026-03-24; policy-risk-based-user 2026-10-06; concept-authentication-strengths 2025-03-04). Risk policies are portal-only because the Graph value for “Require risk remediation” isn’t documented on the pages checked. Authentication strength IDs and admin role template IDs are looked up by name at run time rather than hard-coded. Aligned with Project doc conditional-access-automation.md.',
 }
