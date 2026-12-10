@@ -1,3 +1,7 @@
+import Badges, { isNew } from '@/components/engage/Badges'
+import DownloadCount from '@/components/engage/DownloadCount'
+import ItemEngage from '@/components/engage/ItemEngage'
+import UsefulVote from '@/components/engage/UsefulVote'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -131,16 +135,18 @@ export default async function TemplatePageView({ params }: P) {
           <li>{formatBytes(primary.bytes)}</li>
           <li>Licence: <a href={LICENCE.url} rel="license noopener" target="_blank">{LICENCE.name}</a></li>
         </ul>
+        <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.createdAt)} /><ItemEngage itemType="template" slug={slug} title={`${heading}`} /></div>
       </header>
 
       <InShort text={page.inShort} />
 
       <section aria-labelledby="download">
         <h2 className="sub" id="download">Download</h2>
+        <p className="dl-count-line"><DownloadCount n={doc.downloadsTotal} /></p>
         <ul className="tpl-downloads">
           {manifest.files.map((f, i) => (
             <li key={f.file}>
-              <DownloadLink href={fileUrl(slug, f.file)} slug={slug} kind={f.kind} className={`btn sm${i === 0 ? '' : ' ghost'}`}>
+              <DownloadLink href={`/dl/template/${slug}/${f.file}`} slug={slug} kind={f.kind} className={`btn sm${i === 0 ? '' : ' ghost'}`}>
                 {f.label}
               </DownloadLink>
               <span className="meta">.{f.kind} · {formatBytes(f.bytes)}</span>
@@ -219,6 +225,7 @@ export default async function TemplatePageView({ params }: P) {
         </section>
       )}
 
+      <UsefulVote itemType="template" itemId={slug} />
       <div className="share-block">
         <p>Share this template</p>
         <ShareBar title={heading} url={url} />

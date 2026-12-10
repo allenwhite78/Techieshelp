@@ -1,3 +1,7 @@
+import Badges, { isNew } from '@/components/engage/Badges'
+import DownloadCount from '@/components/engage/DownloadCount'
+import ItemEngage from '@/components/engage/ItemEngage'
+import UsefulVote from '@/components/engage/UsefulVote'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -97,6 +101,7 @@ export default async function CheatSheetPage({ params }: P) {
         <p className="muted updated-line">
           Updated <time dateTime={modified}>{formatDate(modified)}</time> · Checked against the sources <time dateTime={sheet.checked}>{formatDate(sheet.checked)}</time>
         </p>
+        <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.createdAt)} /><ItemEngage itemType="cheat-sheet" slug={slug} title={`${sheet.title} cheat sheet`} /></div>
       </header>
 
       <InShort text={sheet.inShort} />
@@ -115,8 +120,9 @@ export default async function CheatSheetPage({ params }: P) {
       <div className="cs-actions">
         {pdf && (
           <>
-            <a className="btn sm" href={`/cheat-sheets/pdf/${slug}.pdf`} download>Download PDF (A4)</a>
-            <a className="btn ghost sm" href={`/cheat-sheets/pdf/${slug}-letter.pdf`} download>US Letter PDF</a>
+            <a className="btn sm" href={`/dl/cheat-sheet/${slug}/${slug}.pdf`} download>Download PDF (A4)</a>
+            <a className="btn ghost sm" href={`/dl/cheat-sheet/${slug}/${slug}-letter.pdf`} download>US Letter PDF</a>
+            <DownloadCount n={doc.downloadsTotal} />
           </>
         )}
         <a className="btn ghost sm" href={`/cheat-sheets/${slug}.md`}>Markdown</a>
@@ -175,6 +181,7 @@ export default async function CheatSheetPage({ params }: P) {
         </section>
       )}
 
+      <UsefulVote itemType="cheat-sheet" itemId={slug} />
       <div className="share-block">
         <p>Share this cheat sheet</p>
         <ShareBar title={sheet.title} url={url} />

@@ -1,3 +1,5 @@
+import ItemEngage from '@/components/engage/ItemEngage'
+import UsefulVote from '@/components/engage/UsefulVote'
 import Link from 'next/link'
 import { Faq } from '@/components/Blocks'
 import { formatDate } from '@/lib/site'
@@ -19,6 +21,7 @@ export function RefFooter({ f, extra }: { f: FrameworkPage; extra?: React.ReactN
         <h2 className="sub" id="faqs">Questions people ask</h2>
         <Faq items={f.faqs} />
       </section>
+      <UsefulVote itemType="reference" itemId={f.id} />
       <section aria-labelledby="sources">
         <h2 className="sub" id="sources">Sources</h2>
         <p className="muted">Checked against these on {formatDate(f.updated)}. Definitions are in our own words.</p>
@@ -29,4 +32,9 @@ export function RefFooter({ f, extra }: { f: FrameworkPage; extra?: React.ReactN
       </section>
     </>
   )
+}
+
+/** ⭐ Save and Recently used for a reference page header. */
+export function RefEngage({ f }: { f: FrameworkPage }) {
+  return <div className="item-actions"><ItemEngage itemType="reference" slug={f.id} title={f.title} /></div>
 }

@@ -9,7 +9,7 @@ import { admWheel } from '@/cheatsheets/notation'
 import { ADM_PHASES, PRINCIPLE_STRUCTURE, TOGAF_CONCEPTS, TOGAF_EDITION, TOGAF_MISTAKES } from '@/reference/togaf'
 import { getFramework } from '@/reference/pages'
 import { HashOpen } from '@/reference/RefTools'
-import { RefFooter } from '@/reference/Parts'
+import { RefFooter, RefEngage } from '@/reference/Parts'
 import { togafMarkdownBody } from '@/reference/markdown'
 import '@/reference/reference.css'
 
@@ -51,6 +51,7 @@ export default function TogafReference() {
         <h1>{f.title}</h1>
         <p className="lede">{f.tagline}</p>
         <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time></p>
+        <RefEngage f={f} />
       </header>
 
       <InShort text={f.inShort} />

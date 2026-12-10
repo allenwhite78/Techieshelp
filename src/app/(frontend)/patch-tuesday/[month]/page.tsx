@@ -1,3 +1,7 @@
+import { getDownloadTotals } from '@/lib/itemStats'
+import DownloadCount from '@/components/engage/DownloadCount'
+import ItemEngage from '@/components/engage/ItemEngage'
+import UsefulVote from '@/components/engage/UsefulVote'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -103,6 +107,7 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
         <p className="muted updated-line">
           Updated <time dateTime={modified}>{formatDate(modified)}</time> · Last checked <time dateTime={r.lastSyncedAt}>{r.lastSyncedAt.slice(0, 16).replace('T', ' ')} UTC</time>
         </p>
+        <div className="item-actions"><ItemEngage itemType="patch-release" slug={r.slug} title={doc.title} /></div>
       </header>
 
       <InShort text={r.inShort} />
@@ -363,7 +368,7 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
           <li><a href="https://learn.microsoft.com/windows/release-health/" rel="noopener" target="_blank">Windows release health</a> and each update&rsquo;s KB article</li>
         </ul>
         <p>
-          Data: <a href={`/patch-tuesday/${r.slug}.csv`}>CSV</a> · <a href={`/patch-tuesday/${r.slug}.json`}>JSON</a> · <a href={`/patch-tuesday/${r.slug}.md`}>Markdown</a> · <Link href="/patch-tuesday/about">How this page is made</Link>
+          Data: <a href={`/dl/patch-release/${r.slug}/${r.slug}.csv`}>CSV</a> · <a href={`/dl/patch-release/${r.slug}/${r.slug}.json`}>JSON</a> · <a href={`/patch-tuesday/${r.slug}.md`}>Markdown</a> · <Link href="/patch-tuesday/about">How this page is made</Link> <DownloadCount n={(await getDownloadTotals('patch-release'))[r.slug]} />
         </p>
         <nav className="pt-prevnext" aria-label="Other months">
           {older ? <Link href={`/patch-tuesday/${older.slug}`}>← {monthLabel(older.slug)}</Link> : <span />}
@@ -372,6 +377,7 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
         </nav>
       </section>
 
+      <UsefulVote itemType="patch-release" itemId={r.slug} />
       <div className="share-block">
         <p>Share this month&rsquo;s summary</p>
         <ShareBar title={doc.title} url={url} />

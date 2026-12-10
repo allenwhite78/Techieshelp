@@ -80,6 +80,8 @@ export interface Config {
     sponsors: Sponsor;
     ads: Ad;
     'legacy-hits': LegacyHit;
+    'improvement-tasks': ImprovementTask;
+    'item-stats': ItemStat;
     users: User;
     redirects: Redirect;
     'payload-kv': PayloadKv;
@@ -102,6 +104,8 @@ export interface Config {
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     ads: AdsSelect<false> | AdsSelect<true>;
     'legacy-hits': LegacyHitsSelect<false> | LegacyHitsSelect<true>;
+    'improvement-tasks': ImprovementTasksSelect<false> | ImprovementTasksSelect<true>;
+    'item-stats': ItemStatsSelect<false> | ItemStatsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -232,6 +236,19 @@ export interface Article {
    * Minutes (calculated automatically).
    */
   readingTime?: number | null;
+  /**
+   * Drives the “Who it’s for” chip, the audience filters and the role lists.
+   */
+  audiences?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager')[] | null;
+  editorsPick?: boolean | null;
+  /**
+   * One line, up to 120 characters.
+   */
+  editorsPickNote?: string | null;
+  /**
+   * Lower shows first.
+   */
+  editorsPickOrder?: number | null;
   /**
    * When the content last really changed. Shown as “Updated” and used in the sitemap.
    */
@@ -692,9 +709,6 @@ export interface App {
    * Hand-picked related tools. Empty = picked automatically from shared categories and tags.
    */
   relatedApps?: (number | App)[] | null;
-  /**
-   * e.g. "Sysadmins, cloud engineers"
-   */
   audience?: string | null;
   featured?: boolean | null;
   /**
@@ -709,6 +723,24 @@ export interface App {
      */
     label?: string | null;
   };
+  /**
+   * Drives the “Who it’s for” chip, the audience filters and the role lists.
+   */
+  audiences?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager')[] | null;
+  editorsPick?: boolean | null;
+  /**
+   * One line, up to 120 characters.
+   */
+  editorsPickNote?: string | null;
+  /**
+   * Lower shows first.
+   */
+  editorsPickOrder?: number | null;
+  /**
+   * Counted automatically. Shown publicly from the first download.
+   */
+  downloadsTotal?: number | null;
+  liveAt?: string | null;
   /**
    * When the content last really changed. Shown as “Updated” and used in the sitemap.
    */
@@ -1019,6 +1051,19 @@ export interface Walkthrough {
   notation?: ('archimate' | 'c4' | 'network' | 'sequence' | 'togaf' | 'decision' | 'aws' | 'azure') | null;
   order?: number | null;
   /**
+   * Drives the “Who it’s for” chip, the audience filters and the role lists.
+   */
+  audiences?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager')[] | null;
+  editorsPick?: boolean | null;
+  /**
+   * One line, up to 120 characters.
+   */
+  editorsPickNote?: string | null;
+  /**
+   * Lower shows first.
+   */
+  editorsPickOrder?: number | null;
+  /**
    * When the content last really changed. Shown as “Updated” and used in the sitemap.
    */
   contentUpdatedAt?: string | null;
@@ -1060,6 +1105,23 @@ export interface CheatSheet {
   status: 'planned' | 'live';
   area: 'networking' | 'windows-m365' | 'linux-devops' | 'cloud' | 'data' | 'architecture';
   order?: number | null;
+  /**
+   * Drives the “Who it’s for” chip, the audience filters and the role lists.
+   */
+  audiences?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager')[] | null;
+  editorsPick?: boolean | null;
+  /**
+   * One line, up to 120 characters.
+   */
+  editorsPickNote?: string | null;
+  /**
+   * Lower shows first.
+   */
+  editorsPickOrder?: number | null;
+  /**
+   * Counted automatically. Shown publicly from the first download.
+   */
+  downloadsTotal?: number | null;
   /**
    * When the content last really changed. Shown as “Updated” and used in the sitemap.
    */
@@ -1113,6 +1175,23 @@ export interface Template {
   category:
     'architecture' | 'projects-change' | 'operations-incidents' | 'security-risk' | 'strategy-leadership' | 'policies';
   order?: number | null;
+  /**
+   * Drives the “Who it’s for” chip, the audience filters and the role lists.
+   */
+  audiences?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager')[] | null;
+  editorsPick?: boolean | null;
+  /**
+   * One line, up to 120 characters.
+   */
+  editorsPickNote?: string | null;
+  /**
+   * Lower shows first.
+   */
+  editorsPickOrder?: number | null;
+  /**
+   * Counted automatically. Shown publicly from the first download.
+   */
+  downloadsTotal?: number | null;
   /**
    * When the content last really changed. Shown as “Updated” and used in the sitemap.
    */
@@ -1182,6 +1261,23 @@ export interface PatchRelease {
    * Set when a run failed validation and the live data was kept.
    */
   lastCheckedAt?: string | null;
+  /**
+   * Drives the “Who it’s for” chip, the audience filters and the role lists.
+   */
+  audiences?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager')[] | null;
+  editorsPick?: boolean | null;
+  /**
+   * One line, up to 120 characters.
+   */
+  editorsPickNote?: string | null;
+  /**
+   * Lower shows first.
+   */
+  editorsPickOrder?: number | null;
+  /**
+   * Counted automatically. Shown publicly from the first download.
+   */
+  downloadsTotal?: number | null;
   /**
    * When the content last really changed. Shown as “Updated” and used in the sitemap.
    */
@@ -1283,6 +1379,62 @@ export interface LegacyHit {
   lastSeen?: string | null;
   lastReferrer?: string | null;
   redirectedTo?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Reader feedback from “Was this useful? 👎”, and later the freshness bot. Work through them and set the status.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "improvement-tasks".
+ */
+export interface ImprovementTask {
+  id: number;
+  itemType: 'app' | 'article' | 'walkthrough' | 'template' | 'cheat-sheet' | 'patch-release' | 'reference' | 'guide';
+  itemId: string;
+  source: 'readerVote' | 'readerReport' | 'freshnessBot';
+  reason?: ('outdated' | 'missing' | 'unclear' | 'broken' | 'other') | null;
+  text?: string | null;
+  role?: ('architect' | 'administrator' | 'engineer' | 'security' | 'developer' | 'manager') | null;
+  status: 'open' | 'inProgress' | 'done' | 'dismissed';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Daily counts per item. Written automatically; read-only here.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "item-stats".
+ */
+export interface ItemStat {
+  id: number;
+  itemType: string;
+  itemId: string;
+  day: string;
+  views?: number | null;
+  uses?: number | null;
+  completions?: number | null;
+  downloads?: number | null;
+  downloadsByFile?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  usefulUp?: number | null;
+  usefulDown?: number | null;
+  roleUp?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1424,6 +1576,14 @@ export interface PayloadLockedDocument {
         value: number | LegacyHit;
       } | null)
     | ({
+        relationTo: 'improvement-tasks';
+        value: number | ImprovementTask;
+      } | null)
+    | ({
+        relationTo: 'item-stats';
+        value: number | ItemStat;
+      } | null)
+    | ({
         relationTo: 'users';
         value: number | User;
       } | null)
@@ -1518,6 +1678,10 @@ export interface ArticlesSelect<T extends boolean = true> {
         label?: T;
       };
   readingTime?: T;
+  audiences?: T;
+  editorsPick?: T;
+  editorsPickNote?: T;
+  editorsPickOrder?: T;
   contentUpdatedAt?: T;
   contentHash?: T;
   updatedAt?: T;
@@ -1586,6 +1750,12 @@ export interface AppsSelect<T extends boolean = true> {
         sponsor?: T;
         label?: T;
       };
+  audiences?: T;
+  editorsPick?: T;
+  editorsPickNote?: T;
+  editorsPickOrder?: T;
+  downloadsTotal?: T;
+  liveAt?: T;
   contentUpdatedAt?: T;
   contentHash?: T;
   updatedAt?: T;
@@ -1631,6 +1801,10 @@ export interface WalkthroughsSelect<T extends boolean = true> {
   category?: T;
   notation?: T;
   order?: T;
+  audiences?: T;
+  editorsPick?: T;
+  editorsPickNote?: T;
+  editorsPickOrder?: T;
   contentUpdatedAt?: T;
   contentHash?: T;
   updatedAt?: T;
@@ -1657,6 +1831,11 @@ export interface CheatSheetsSelect<T extends boolean = true> {
   status?: T;
   area?: T;
   order?: T;
+  audiences?: T;
+  editorsPick?: T;
+  editorsPickNote?: T;
+  editorsPickOrder?: T;
+  downloadsTotal?: T;
   contentUpdatedAt?: T;
   contentHash?: T;
   updatedAt?: T;
@@ -1687,6 +1866,11 @@ export interface TemplatesSelect<T extends boolean = true> {
   format?: T;
   category?: T;
   order?: T;
+  audiences?: T;
+  editorsPick?: T;
+  editorsPickNote?: T;
+  editorsPickOrder?: T;
+  downloadsTotal?: T;
   contentUpdatedAt?: T;
   contentHash?: T;
   updatedAt?: T;
@@ -1712,6 +1896,11 @@ export interface PatchReleasesSelect<T extends boolean = true> {
   releaseDate?: T;
   lastSyncedAt?: T;
   lastCheckedAt?: T;
+  audiences?: T;
+  editorsPick?: T;
+  editorsPickNote?: T;
+  editorsPickOrder?: T;
+  downloadsTotal?: T;
   contentUpdatedAt?: T;
   contentHash?: T;
   updatedAt?: T;
@@ -1882,6 +2071,40 @@ export interface LegacyHitsSelect<T extends boolean = true> {
   lastSeen?: T;
   lastReferrer?: T;
   redirectedTo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "improvement-tasks_select".
+ */
+export interface ImprovementTasksSelect<T extends boolean = true> {
+  itemType?: T;
+  itemId?: T;
+  source?: T;
+  reason?: T;
+  text?: T;
+  role?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "item-stats_select".
+ */
+export interface ItemStatsSelect<T extends boolean = true> {
+  itemType?: T;
+  itemId?: T;
+  day?: T;
+  views?: T;
+  uses?: T;
+  completions?: T;
+  downloads?: T;
+  downloadsByFile?: T;
+  usefulUp?: T;
+  usefulDown?: T;
+  roleUp?: T;
   updatedAt?: T;
   createdAt?: T;
 }

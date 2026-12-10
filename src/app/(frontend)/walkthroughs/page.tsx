@@ -5,29 +5,35 @@ import JsonLd from '@/components/JsonLd'
 import { getWalkthroughs } from '@/lib/data'
 import { collectionLd, pageMeta } from '@/lib/seo'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
+import ListControls from '@/components/engage/ListControls'
+import { applyList, listHref, readListParams } from '@/lib/listing'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '@/walkthroughs/types'
 
-type SP = Promise<{ category?: string }>
+type SP = Promise<{ category?: string; sort?: string; for?: string }>
+const SORTS = ['recommended', 'newest'] as const
 
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
-  const { category } = await searchParams
+  const sp = await searchParams
+  const { category } = sp
   return pageMeta({
     title: 'Animated walkthroughs: how IT really works',
     description: '50 step-by-step animated explainers of Kerberos, DNS, OAuth, TLS, Kubernetes, RAG and more, drawn in ArchiMate, C4, network and sequence notation. Pause, step through, export and embed.',
     path: '/walkthroughs',
     kicker: 'Walkthroughs',
-    noindex: Boolean(category),
+    noindex: Boolean(category || sp.sort || sp.for),
   })
 }
 
 export default async function WalkthroughsPage({ searchParams }: { searchParams: SP }) {
-  const { category = '' } = await searchParams
+  const sp = await searchParams
+  const { category = '' } = sp
+  const lp = readListParams(sp, SORTS)
   const all = await getWalkthroughs({ includePlanned: true })
   const cats = (Object.keys(CATEGORY_LABELS) as WalkthroughCategory[]).filter((c) => all.some((w) => w.category === c))
   const active = cats.includes(category as WalkthroughCategory) ? (category as WalkthroughCategory) : null
   const list = all.filter((w) => !active || w.category === active)
-  const ready = list.filter((w) => w.status !== 'planned')
-  const planned = list.filter((w) => w.status === 'planned')
+  const ready = applyList(list.filter((w) => w.status !== 'planned'), lp, { date: (w) => w.createdAt })
+  const planned = lp.isDefault ? list.filter((w) => w.status === 'planned') : []
   return (
     <div className="wrap">
       <JsonLd
@@ -45,13 +51,15 @@ export default async function WalkthroughsPage({ searchParams }: { searchParams:
       </header>
 
       <nav className="filters" aria-label="Filter by category">
-        <Link href="/walkthroughs" aria-current={!active ? 'true' : undefined}>All</Link>
+        <Link href={listHref('/walkthroughs', { sort: sp.sort, for: sp.for }, {})} aria-current={!active ? 'true' : undefined}>All</Link>
         {cats.map((c) => (
-          <Link key={c} href={`/walkthroughs?category=${c}`} aria-current={active === c ? 'true' : undefined}>
+          <Link key={c} href={listHref('/walkthroughs', { sort: sp.sort, for: sp.for }, { category: c })} aria-current={active === c ? 'true' : undefined}>
             {CATEGORY_LABELS[c]} <span className="muted">{all.filter((w) => w.category === c && w.status !== 'planned').length || ''}</span>
           </Link>
         ))}
       </nav>
+
+      <ListControls base="/walkthroughs" current={{ category: active ?? undefined, sort: sp.sort, for: sp.for }} params={lp} sorts={SORTS} />
 
       {ready.length > 0 && (
         <section style={{ marginTop: 24 }} aria-labelledby="ready">

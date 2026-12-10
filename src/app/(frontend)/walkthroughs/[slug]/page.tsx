@@ -1,3 +1,6 @@
+import Badges, { isNew } from '@/components/engage/Badges'
+import ItemEngage from '@/components/engage/ItemEngage'
+import UsefulVote from '@/components/engage/UsefulVote'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -112,6 +115,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
         <span className="eyebrow">{cat} · {notation} walkthrough</span>
         <h1>{w.title}</h1>
         <p className="lede">{w.summary || scene.summary}</p>
+        <div className="item-actions"><Badges pick={w.editorsPick} note={w.editorsPickNote} isNew={isNew(w.createdAt)} /><ItemEngage itemType="walkthrough" slug={w.slug} title={w.title} /></div>
         <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
       </header>
 
@@ -205,6 +209,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
           )}
         </div>
         <aside>
+          <UsefulVote itemType="walkthrough" itemId={w.slug} />
           <div className="share-block" style={{ marginTop: 0 }}>
             <p>Share or embed this walkthrough</p>
             <ShareBar title={w.title} url={url} />

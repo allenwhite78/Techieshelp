@@ -6,7 +6,8 @@
  *   - skips articles that already exist, so edits made in the admin win,
  *     unless ARTICLES_UPDATE=1 (every article) or ARTICLES_UPDATE=slug-a,slug-b (just those)
  *   - ARTICLES_FIELDS=inShort,meta limits those updates to the listed fields (any of inShort, keyTakeaways,
- *     faqs, meta, excerpt, title, content), so a content pass can refresh them without touching the rest
+ *     faqs, meta, excerpt, title, content, audiences), so a content pass can refresh them without touching the rest
+ *   - fills "Who it's for" (audiences) from the article's tool wherever it's empty
  *   - ARTICLES_DRAFT=1 creates new articles as drafts instead of publishing them
  *
  * Run sync:tools first if the tools aren't in the CMS yet.
@@ -20,6 +21,7 @@ import { parse as parseYaml } from 'yaml'
 import config from '@payload-config'
 import { TOOLS } from './roadmap'
 import { markdownToLexical } from './markdown'
+import { toolAudiences } from './audiences'
 
 type FrontMatter = {
   title: string
@@ -39,7 +41,7 @@ const log = (m: string) => payload.logger.info(`[articles] ${m}`)
 const updateEnv = (process.env.ARTICLES_UPDATE ?? '').trim()
 const shouldUpdate = (slug: string) => updateEnv === '1' || updateEnv.split(',').map((x) => x.trim()).includes(slug)
 const asDraft = process.env.ARTICLES_DRAFT === '1'
-const UPDATABLE = ['inShort', 'keyTakeaways', 'faqs', 'meta', 'excerpt', 'title', 'content']
+const UPDATABLE = ['inShort', 'keyTakeaways', 'faqs', 'meta', 'excerpt', 'title', 'content', 'audiences']
 const fieldsEnv = (process.env.ARTICLES_FIELDS ?? '').split(',').map((x) => x.trim()).filter(Boolean)
 const badField = fieldsEnv.find((f) => !UPDATABLE.includes(f))
 if (badField) throw new Error(`ARTICLES_FIELDS: "${badField}" isn't one of ${UPDATABLE.join(', ')}`)
@@ -93,12 +95,19 @@ for (const [i, file] of files.entries()) {
     categories: tool.categories.map((c) => cats[c]).filter((x) => x !== undefined),
     tags: tool.tags.map((t) => tags[t]).filter((x) => x !== undefined),
     relatedApps: [appId],
+    audiences: toolAudiences(fm.relatedApp),
   }
 
   const existing = (await payload.find({ collection: 'articles', where: { slug: { equals: fm.slug } }, limit: 1, depth: 0, draft: true } as never)).docs[0] as unknown as Doc | undefined
   if (existing) {
     if (!shouldUpdate(fm.slug)) {
-      skipped++
+      // Who it's for is new: fill it on existing articles without touching anything else.
+      const ex = existing as { audiences?: string[] | null }
+      if ((!ex.audiences || ex.audiences.length === 0) && data.audiences.length) {
+        await payload.update({ collection: 'articles', id: existing.id, data: { audiences: data.audiences } as never, draft: false } as never)
+        updated++
+        log(`updated ${fm.slug} (audiences)`)
+      } else skipped++
       continue
     }
     const patch: Record<string, unknown> = fieldsEnv.length ? Object.fromEntries(fieldsEnv.map((f) => [f, (data as Record<string, unknown>)[f]])) : { ...data }

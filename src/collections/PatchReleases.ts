@@ -1,3 +1,4 @@
+import { audiencesField, editorsPickFields, downloadsTotalField } from '../lib/fields'
 import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
 import { revalidateTag } from 'next/cache'
 import { isAdmin, isAdminField, isEditor, isPatchBot } from '../access'
@@ -82,6 +83,7 @@ export const PatchReleases: CollectionConfig = {
     { name: 'releaseDate', type: 'date', required: true, index: true, admin: { position: 'sidebar' } },
     { name: 'lastSyncedAt', type: 'date', admin: { position: 'sidebar', readOnly: true, date: { pickerAppearance: 'dayAndTime' }, description: 'When the bot last rebuilt this release.' } },
     { name: 'lastCheckedAt', type: 'date', admin: { position: 'sidebar', readOnly: true, date: { pickerAppearance: 'dayAndTime' }, description: 'Set when a run failed validation and the live data was kept.' } },
+    audiencesField(['administrator', 'security']), ...editorsPickFields, downloadsTotalField,
     ...contentDateFields,
   ],
 }

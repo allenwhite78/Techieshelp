@@ -2,7 +2,7 @@ import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import type { CollectionConfig } from 'payload'
 import { isAdmin, publishedOrAdmin } from '../access'
 import { slugField } from '../lib/slug'
-import { accentField, faqField, sponsorshipField } from '../lib/fields'
+import { accentField, faqField, sponsorshipField, audiencesField, editorsPickFields, downloadsTotalField, liveAtField } from '../lib/fields'
 import { richEditor } from '../lib/editor'
 import { seoTab } from '../lib/seoTab'
 import { appComponentOptions } from '../apps/options'
@@ -176,10 +176,12 @@ export const Apps: CollectionConfig = {
       admin: { position: 'sidebar', description: 'Hand-picked related tools. Empty = picked automatically from shared categories and tags.' },
       filterOptions: ({ id }) => ({ id: { not_equals: id } }),
     },
-    { name: 'audience', type: 'text', admin: { position: 'sidebar', description: 'e.g. "Sysadmins, cloud engineers"' } },
+    // Old free-text audience, replaced by `audiences`. Kept (hidden) so nothing is lost until every tool is tagged.
+    { name: 'audience', type: 'text', admin: { hidden: true } },
     { name: 'featured', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },
     { name: 'order', type: 'number', defaultValue: 100, admin: { position: 'sidebar', description: 'Lower shows first.' } },
     sponsorshipField,
+    audiencesField(), ...editorsPickFields, downloadsTotalField, liveAtField,
     ...contentDateFields,
   ],
 }

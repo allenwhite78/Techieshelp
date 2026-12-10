@@ -10,7 +10,7 @@ import { C4_ABSTRACTIONS, C4_ARCHIMATE_MAP, C4_DIAGRAMS, C4_MISTAKES, C4_NOTATIO
 import { getFramework } from '@/reference/pages'
 import { walkthroughsUsing } from '@/reference/links'
 import { HashOpen } from '@/reference/RefTools'
-import { RefFooter } from '@/reference/Parts'
+import { RefFooter, RefEngage } from '@/reference/Parts'
 import { c4MarkdownBody } from '@/reference/markdown'
 import '@/reference/reference.css'
 
@@ -49,6 +49,7 @@ export default function C4Reference() {
         <h1>{f.title}</h1>
         <p className="lede">{f.tagline}</p>
         <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time></p>
+        <RefEngage f={f} />
       </header>
 
       <InShort text={f.inShort} />

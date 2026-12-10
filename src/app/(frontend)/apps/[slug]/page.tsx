@@ -1,3 +1,7 @@
+import Badges, { isNew } from '@/components/engage/Badges'
+import ItemEngage from '@/components/engage/ItemEngage'
+import UsefulVote from '@/components/engage/UsefulVote'
+import { audienceChip } from '@/lib/audiences'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -88,13 +92,24 @@ export default async function AppPage({ params, searchParams }: P) {
           <div>
             <div style={{ display: 'flex', gap: 8, marginBottom: 10, flexWrap: 'wrap' }}>
               <StatusChip status={app.status} />
-              {app.audience && <span className="chip chip-wrap">For {app.audience}</span>}
+              <Badges pick={app.editorsPick} note={app.editorsPickNote} isNew={isNew(app.liveAt)} />
+              {audienceChip(app.audiences) ? (
+                <span className="chip chip-wrap">{audienceChip(app.audiences)}</span>
+              ) : app.audience ? (
+                <span className="chip chip-wrap">For {app.audience}</span>
+              ) : null}
             </div>
             <h1>{app.name}</h1>
           </div>
         </div>
         <p className="app-summary">{isSoon ? app.summary : app.tagline}</p>
-        {!isSoon && <div style={{ marginBottom: 14 }}><TrustBadge processing={app.processing} /></div>}
+        {!isSoon && (
+          <div className="item-actions" style={{ marginBottom: 14 }}>
+            <TrustBadge processing={app.processing} />
+            <ItemEngage itemType="app" slug={app.slug ?? ''} title={app.name} />
+          </div>
+        )}
+        {app.editorsPick && app.editorsPickNote && <p className="pick-note"><span aria-hidden="true">✦</span> Editor’s pick: {app.editorsPickNote}</p>}
         <div style={{ display: 'grid', gap: 8 }}>
           <TopicChips items={cats} />
           <TagChips items={tags} />
@@ -168,6 +183,7 @@ export default async function AppPage({ params, searchParams }: P) {
               <Faq items={app.faqs} />
             </>
           )}
+          {!isSoon && <UsefulVote itemType="app" itemId={app.slug ?? ''} />}
           {!isSoon && (
             <div className="share-block">
               <p>Found this useful? Share it with your team. The link includes your current result.</p>

@@ -1,3 +1,6 @@
+import Badges, { isNew } from '@/components/engage/Badges'
+import ItemEngage from '@/components/engage/ItemEngage'
+import UsefulVote from '@/components/engage/UsefulVote'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -78,6 +81,7 @@ export default async function ArticlePage({ params }: P) {
             { name: a.title, href: `/articles/${a.slug}` },
           ]}
         />
+        {(a.editorsPick || isNew(a.publishedAt)) && <div className="badge-row"><Badges pick={a.editorsPick} note={a.editorsPickNote} isNew={isNew(a.publishedAt)} /></div>}
         <h1>{a.title}</h1>
         {a.inShort && <p className="excerpt">{a.excerpt}</p>}
         <div className="byline">
@@ -91,7 +95,10 @@ export default async function ArticlePage({ params }: P) {
         </div>
         <div style={{ marginTop: 16, display: 'grid', gap: 12 }}>
           <TopicChips items={cats} />
-          <ShareBar title={a.title} url={absoluteUrl(`/articles/${a.slug}`)} compact />
+          <div className="item-actions">
+            <ShareBar title={a.title} url={absoluteUrl(`/articles/${a.slug}`)} compact />
+            <ItemEngage itemType="article" slug={a.slug ?? ''} title={a.title} />
+          </div>
         </div>
       </header>
 
@@ -121,6 +128,7 @@ export default async function ArticlePage({ params }: P) {
               <Faq items={a.faqs} />
             </>
           )}
+          <UsefulVote itemType="article" itemId={a.slug ?? ''} />
           <div style={{ marginTop: 32 }}><TagChips items={tags} label /></div>
           <div className="share-block">
             <p>Know someone who’d find this useful?</p>

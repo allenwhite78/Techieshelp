@@ -23,7 +23,7 @@ import {
 import { getFramework } from '@/reference/pages'
 import { walkthroughsUsing } from '@/reference/links'
 import { HashOpen, RefSearch } from '@/reference/RefTools'
-import { RefFooter } from '@/reference/Parts'
+import { RefFooter, RefEngage } from '@/reference/Parts'
 import { archimateMarkdownBody } from '@/reference/markdown'
 import { relScene } from '@/reference/relScenes'
 import MiniPlayer from '@/walkthroughs/MiniPlayer'
@@ -67,6 +67,7 @@ export default function ArchiMateReference() {
         <h1>{f.title}</h1>
         <p className="lede">{f.tagline} Open any card for its symbol in both forms, an example, the elements it’s confused with and walkthroughs that use it.</p>
         <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time> · {ARCHI_ELEMENTS.length} elements · {ARCHI_RELATIONSHIPS.length} relationships</p>
+        <RefEngage f={f} />
       </header>
 
       <InShort text={f.inShort} />

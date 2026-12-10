@@ -2,7 +2,7 @@ import { refreshContent, refreshContentOnDelete } from '../lib/contentCache'
 import type { CollectionConfig } from 'payload'
 import { isAdmin, publishedOrAdmin } from '../access'
 import { slugField } from '../lib/slug'
-import { faqField, sponsorshipField } from '../lib/fields'
+import { faqField, sponsorshipField, audiencesField, editorsPickFields } from '../lib/fields'
 import { richEditor } from '../lib/editor'
 import { seoTab } from '../lib/seoTab'
 import { lexicalWordCount } from '../lib/readingTime'
@@ -94,6 +94,7 @@ export const Articles: CollectionConfig = {
         beforeChange: [({ siblingData }) => Math.max(1, Math.round(lexicalWordCount(siblingData?.content) / 220))],
       },
     },
+    audiencesField(), ...editorsPickFields,
     ...contentDateFields,
   ],
 }

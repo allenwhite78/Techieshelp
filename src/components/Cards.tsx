@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { App, Article, Category, Media, Tag } from '@/payload-types'
 import { formatDate } from '@/lib/site'
+import Badges, { isNew } from '@/components/engage/Badges'
 
 const STATUS: Record<string, { cls: string; label: string }> = {
   live: { cls: 'live', label: 'Live' },
@@ -24,6 +25,7 @@ export function AppCard({ app, big }: { app: App; big?: boolean }) {
         <div className="app-glyph" aria-hidden="true">{app.icon || '⌘'}</div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'end' }}>
           {app.sponsorship?.isSponsored && <span className="chip sponsored">{app.sponsorship.label || 'Sponsored'}</span>}
+          <Badges pick={app.editorsPick} note={app.editorsPickNote} isNew={isNew(app.liveAt)} />
           <StatusChip status={app.status} />
         </div>
       </div>
@@ -54,6 +56,7 @@ export function ArticleCard({ article }: { article: Article }) {
       </div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
         {article.sponsorship?.isSponsored && <span className="chip sponsored">{article.sponsorship.label || 'Sponsored'}</span>}
+        <Badges pick={article.editorsPick} note={article.editorsPickNote} isNew={isNew(article.publishedAt)} />
         {cats.slice(0, 2).map((c) => <Link prefetch={false} className="chip topic" data-accent={c.accent ?? 'cyan'} key={c.id} href={`/topics/${c.slug}`}>{c.name}</Link>)}
       </div>
       <h3>

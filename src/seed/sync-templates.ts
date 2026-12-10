@@ -20,6 +20,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { TEMPLATES } from '../templates/catalogue'
 import { getTemplatePage } from '../templates/pages'
+import { audiencesForTools } from './audiences'
 
 const payload = await getPayload({ config })
 type Doc = { id: number; [k: string]: unknown }
@@ -51,6 +52,7 @@ for (const [i, t] of TEMPLATES.entries()) {
   if (page && (!found || empty(found.relatedArticles))) fill.relatedArticles = await idsBySlug('articles', page.articles)
   if (page && (!found || empty(found.relatedWalkthroughs))) fill.relatedWalkthroughs = await idsBySlug('walkthroughs', page.walkthroughs)
   if (page && (!found || empty(found.relatedCheatSheets))) fill.relatedCheatSheets = await idsBySlug('cheat-sheets', page.cheatsheets)
+  if (page && (!found || empty(found.audiences)) && audiencesForTools(page.tools).length) fill.audiences = audiencesForTools(page.tools)
   if (approve && page && found) {
     fill.relatedApps = union(idsOf(found.relatedApps), await idsBySlug('apps', page.tools))
     fill.relatedArticles = union(idsOf(found.relatedArticles), await idsBySlug('articles', page.articles))

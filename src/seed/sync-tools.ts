@@ -17,6 +17,7 @@ import { CATEGORIES, TAGS, TOOLS } from './roadmap'
 import { TOOL_CONTENT } from './tool-content'
 import { BRAND, TOOL_SEO } from './tool-seo'
 import { forcedFrom } from './content-batches'
+import { toolAudiences } from './audiences'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[sync] ${m}`)
@@ -65,6 +66,8 @@ for (const [i, t] of TOOLS.entries()) {
         tags: t.tags.map((g) => tags[g]).filter(Boolean),
         linkKeywords: t.linkKeywords ?? [],
         audience: t.audience,
+        audiences: toolAudiences(t.slug),
+        ...(t.status === 'live' ? { liveAt: new Date().toISOString() } : {}),
         ...managed,
         ...(content ? { features: content.features, howTo: content.howTo, faqs: content.faqs } : {}),
         ...(TOOL_SEO[t.slug] ? { meta: { title: TOOL_SEO[t.slug].title + BRAND, description: TOOL_SEO[t.slug].description } } : {}),
@@ -79,6 +82,11 @@ for (const [i, t] of TOOLS.entries()) {
   const fill = content
     ? Object.fromEntries((['features', 'howTo', 'faqs'] as const).filter((k) => forced(t.slug) || empty(k)).map((k) => [k, content[k]]))
     : {}
+  // Who it's for: fill from the old free-text audience where empty (admin choices win).
+  const aud = toolAudiences(t.slug)
+  if (aud.length && (!Array.isArray(existing.audiences) || existing.audiences.length === 0)) (fill as Record<string, unknown>).audiences = aud
+  // When it went live, for "Recently added". Tools already live keep the date they were first created.
+  if (t.status === 'live' && !existing.liveAt) (fill as Record<string, unknown>).liveAt = existing.status === 'live' ? existing.createdAt : new Date().toISOString()
   // Forced content passes also refresh the summary (shown as "In short").
   if (forced(t.slug) && existing.summary !== t.summary) (fill as Record<string, unknown>).summary = t.summary
   // SEO title and description: fill only the empty ones, so admin edits win

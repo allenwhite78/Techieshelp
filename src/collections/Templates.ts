@@ -1,3 +1,4 @@
+import { audiencesField, editorsPickFields, downloadsTotalField } from '../lib/fields'
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '../access'
 import { seoTab } from '../lib/seoTab'
@@ -76,6 +77,7 @@ export const Templates: CollectionConfig = {
     { name: 'format', type: 'select', required: true, options: Object.entries(FORMAT_LABELS).map(([value, label]) => ({ label, value })), admin: { position: 'sidebar' } },
     { name: 'category', type: 'select', required: true, options: Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ label, value })), admin: { position: 'sidebar' } },
     { name: 'order', type: 'number', admin: { position: 'sidebar' } },
+    audiencesField(), ...editorsPickFields, downloadsTotalField,
     ...contentDateFields,
   ],
 }

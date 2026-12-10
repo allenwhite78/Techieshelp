@@ -10,6 +10,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { CHEATSHEETS } from '../cheatsheets/catalogue'
 import { SHEETS } from '../cheatsheets'
+import { audiencesForTools } from './audiences'
 
 const payload = await getPayload({ config })
 type Doc = { id: number; [k: string]: unknown }
@@ -32,6 +33,7 @@ for (const [i, c] of CHEATSHEETS.entries()) {
   if (sheet && (!found || empty(found.relatedApps))) fill.relatedApps = await idsBySlug('apps', sheet.tools)
   if (sheet && (!found || empty(found.relatedArticles))) fill.relatedArticles = await idsBySlug('articles', sheet.articles)
   if (sheet && (!found || empty(found.relatedWalkthroughs))) fill.relatedWalkthroughs = await idsBySlug('walkthroughs', sheet.walkthroughs)
+  if (sheet && (!found || empty(found.audiences)) && audiencesForTools(sheet.tools).length) fill.audiences = audiencesForTools(sheet.tools)
   if (!found) {
     await payload.create({ collection: 'cheat-sheets', data: { slug: c.slug, ...managed, ...fill } as never })
     created++
