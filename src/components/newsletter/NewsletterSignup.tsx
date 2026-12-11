@@ -2,6 +2,7 @@ import Link from 'next/link'
 import './newsletter.css'
 import { getIntegrations } from '@/lib/data'
 import { KIT_EMAIL_FIELD, newsletterConfig } from '@/lib/newsletter'
+import NewsletterTrack from './NewsletterTrack'
 
 type Props = {
   /** Unique per page, for the label/input pairing. */
@@ -23,6 +24,7 @@ export default async function NewsletterSignup({ id, variant = 'line' }: Props) 
   return (
     <aside className={`nl nl-${variant}`} aria-labelledby={`${inputId}-h`} data-nosnippet="">
       <form action={cfg.action} method="post" className="nl-form">
+        <NewsletterTrack placement={id} />
         <p className="nl-lead" id={`${inputId}-h`}>
           <b>Monthly email:</b> the Patch Tuesday summary plus new guides, tools and walkthroughs.
           {!full && <> <Link href="/newsletter" prefetch={false}>What you get</Link></>}
