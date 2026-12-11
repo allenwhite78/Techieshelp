@@ -1945,3 +1945,13 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 .mcp-tools .mono { font-size: 12.5px; }
 .mcp-line { margin: 14px 0 0; font-size: 14.5px; color: var(--text-2); }
 .mcp-line a { color: var(--accent); }
+/* Topic hubs (N3 part 2) */
+.hub-more { margin-top: 16px; }
+.hub-more > summary { cursor: pointer; color: var(--accent, var(--cyan)); font-weight: 600; padding: 8px 0; width: fit-content; }
+.hub-more > .role-grid { margin-top: 12px; }
+.hub-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.hub-list a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; min-width: 0; }
+.hub-list a:hover, .hub-list a:focus-visible { border-color: var(--cyan); }
+.hub-ic { width: 1.5em; text-align: center; flex: none; }
+.hub-name { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.hub-n { flex: none; font-size: 13px; }

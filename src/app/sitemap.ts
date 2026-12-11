@@ -9,6 +9,7 @@ import { absoluteUrl } from '@/lib/site'
 import { MCP_RELEASED } from '@/mcp/meta'
 import { guideSitemap } from '@/guides/sitemap'
 import { getForAudience } from '@/lib/shelves'
+import { getTopicCounts } from '@/lib/topicHubs'
 import { MIN_INDEXABLE, ROLES } from '@/lib/roles'
 import { reviewSlug, reviewState, reviewYears } from '@/patch-tuesday/trends'
 
@@ -19,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const templates = await getPublicTemplates()
   const guides = await guideSitemap()
   // Role hubs that are indexable (enough items), as the page itself decides.
+  const topicHubs = (await getTopicCounts()).filter((h) => h.total >= MIN_INDEXABLE)
   const roleHubs = (await Promise.all(ROLES.map(async (r) => ((await getForAudience(r.audience)).sections.reduce((n, x) => n + x.total, 0) >= MIN_INDEXABLE ? r.slug : null)))).filter((x): x is string => Boolean(x))
   const now = new Date()
   return [
@@ -53,6 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...guides,
     ...articles.docs.map((a) => ({ url: absoluteUrl(`/articles/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...cats.map((c) => ({ url: absoluteUrl(`/topics/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7 })),
+    ...topicHubs.map((h) => ({ url: absoluteUrl(`/topics/${h.slug}`), changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: absoluteUrl('/for'), changeFrequency: 'monthly' as const, priority: 0.5 },
     ...roleHubs.map((r) => ({ url: absoluteUrl(`/for/${r}`), changeFrequency: 'weekly' as const, priority: 0.6 })),
     // only tag pages with 2+ items (thinner ones are noindex)

@@ -80,6 +80,7 @@ export interface Config {
     media: Media;
     categories: Category;
     tags: Tag;
+    topics: Topic;
     sponsors: Sponsor;
     ads: Ad;
     'legacy-hits': LegacyHit;
@@ -107,6 +108,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
+    topics: TopicsSelect<false> | TopicsSelect<true>;
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     ads: AdsSelect<false> | AdsSelect<true>;
     'legacy-hits': LegacyHitsSelect<false> | LegacyHitsSelect<true>;
@@ -1795,6 +1797,176 @@ export interface PatchRelease {
   createdAt: string;
 }
 /**
+ * Hub pages at /topics/<slug> that gather tools, walkthroughs, guides, templates, cheat sheets and articles about one subject. Tool categories also live under /topics/; a topic can’t use a category’s slug.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics".
+ */
+export interface Topic {
+  id: number;
+  name: string;
+  /**
+   * Used in the URL. Leave blank to generate from "name".
+   */
+  slug?: string | null;
+  /**
+   * Untick to hide the hub. It’s also noindex until it has at least 6 items.
+   */
+  published?: boolean | null;
+  /**
+   * Emoji or 1–2 characters.
+   */
+  icon?: string | null;
+  /**
+   * Lower shows first on /topics.
+   */
+  order?: number | null;
+  /**
+   * 2–3 sentences: what the topic is and what’s on this hub. House voice, no marketing.
+   */
+  inShort: string;
+  /**
+   * Meta description (up to 155 characters).
+   */
+  description?: string | null;
+  /**
+   * Tools and articles with any of these tags.
+   */
+  tags?: (number | Tag)[] | null;
+  /**
+   * Tools and articles in any of these categories.
+   */
+  categories?: (number | Category)[] | null;
+  walkthroughCategories?:
+    | (
+        | 'identity-security'
+        | 'networking'
+        | 'email'
+        | 'cloud-infrastructure'
+        | 'archimate'
+        | 'data-integration'
+        | 'ai'
+        | 'itsm-sre'
+        | 'developer'
+        | 'enterprise-apps'
+      )[]
+    | null;
+  /**
+   * Walkthroughs drawn in any of these notations.
+   */
+  walkthroughNotations?:
+    ('archimate' | 'c4' | 'togaf' | 'network' | 'sequence' | 'decision' | 'aws' | 'azure')[] | null;
+  cheatSheetAreas?: ('networking' | 'windows-m365' | 'linux-devops' | 'cloud' | 'data' | 'architecture')[] | null;
+  vendors?: (number | Vendor)[] | null;
+  /**
+   * Any item whose title contains one of these as a whole word or phrase (case doesn’t matter). “AWS” matches “AWS IAM” but not “laws”.
+   */
+  keywords?: string[] | null;
+  include?:
+    | (
+        | {
+            relationTo: 'apps';
+            value: number | App;
+          }
+        | {
+            relationTo: 'walkthroughs';
+            value: number | Walkthrough;
+          }
+        | {
+            relationTo: 'guides';
+            value: number | Guide;
+          }
+        | {
+            relationTo: 'templates';
+            value: number | Template;
+          }
+        | {
+            relationTo: 'cheat-sheets';
+            value: number | CheatSheet;
+          }
+        | {
+            relationTo: 'articles';
+            value: number | Article;
+          }
+      )[]
+    | null;
+  /**
+   * Wins over every rule.
+   */
+  exclude?:
+    | (
+        | {
+            relationTo: 'apps';
+            value: number | App;
+          }
+        | {
+            relationTo: 'walkthroughs';
+            value: number | Walkthrough;
+          }
+        | {
+            relationTo: 'guides';
+            value: number | Guide;
+          }
+        | {
+            relationTo: 'templates';
+            value: number | Template;
+          }
+        | {
+            relationTo: 'cheat-sheets';
+            value: number | CheatSheet;
+          }
+        | {
+            relationTo: 'articles';
+            value: number | Article;
+          }
+      )[]
+    | null;
+  /**
+   * Up to 3 items shown first. They don’t have to match the rules.
+   */
+  startHere?:
+    | (
+        | {
+            relationTo: 'apps';
+            value: number | App;
+          }
+        | {
+            relationTo: 'walkthroughs';
+            value: number | Walkthrough;
+          }
+        | {
+            relationTo: 'guides';
+            value: number | Guide;
+          }
+        | {
+            relationTo: 'templates';
+            value: number | Template;
+          }
+        | {
+            relationTo: 'cheat-sheets';
+            value: number | CheatSheet;
+          }
+        | {
+            relationTo: 'articles';
+            value: number | Article;
+          }
+      )[]
+    | null;
+  /**
+   * Links to pages that aren’t content items, such as a reference page or the Patch Tuesday hub. Site paths only.
+   */
+  links?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  related?: (number | Topic)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Schedule direct sponsor ads, Google AdSense units or custom ad code into any slot. Several ads in one slot rotate by weight.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2157,6 +2329,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tags';
         value: number | Tag;
+      } | null)
+    | ({
+        relationTo: 'topics';
+        value: number | Topic;
       } | null)
     | ({
         relationTo: 'sponsors';
@@ -2860,6 +3036,39 @@ export interface TagsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics_select".
+ */
+export interface TopicsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  published?: T;
+  icon?: T;
+  order?: T;
+  inShort?: T;
+  description?: T;
+  tags?: T;
+  categories?: T;
+  walkthroughCategories?: T;
+  walkthroughNotations?: T;
+  cheatSheetAreas?: T;
+  vendors?: T;
+  keywords?: T;
+  include?: T;
+  exclude?: T;
+  startHere?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  related?: T;
   updatedAt?: T;
   createdAt?: T;
 }
