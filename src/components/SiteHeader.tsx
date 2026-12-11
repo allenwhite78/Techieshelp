@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from './Link'
 import type { SiteSetting } from '@/payload-types'
 import { announcementActive, announcementId, buildFooter, buildMenus } from '@/lib/nav'
 import { getNavConfig, getNavData } from '@/lib/navData'

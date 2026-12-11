@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
 import { ADOPT_GRID, DEFAULTS, LAST_CHECKED, PRESETS, checks, csv, fmtMoney, grid, hourly, summary, tornado, type Inputs, type Month } from './AiRoi.logic'
 

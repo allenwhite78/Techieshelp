@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { CATEGORIES, CAT_HELP, EMPTY, SAMPLE, checks, csv, fishbone, markdown, type Action, type ActionType, type Cat, type Sheet } from './Rca.logic'

@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../../../components/Link'
 import { useEffect, useRef, useState } from 'react'
 import { ITEM_TYPES, ITEM_TYPE_LABELS, itemPath, isItemType } from '@/lib/engage'
 import { downloadText } from '@/apps/kit/download'

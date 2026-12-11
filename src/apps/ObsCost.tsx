@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, LAST_CHECKED, PRICES, csv, quotes, tips, usd, volumes, type Prices, type Usage } from './ObsCost.logic'
 

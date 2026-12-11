@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../Link'
 import { useEffect, useRef, useState } from 'react'
 import type { Menu, MenuLink } from '@/lib/nav'
 import { itemPath } from '@/lib/engage'

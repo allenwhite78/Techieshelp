@@ -1,6 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, Segmented, ToolBar, type ToolProps } from './kit'
 import { ModelPanel } from './ai/ModelPanel'
 import { useLocalModel } from './ai/useLocalModel'

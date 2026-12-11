@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { EMPTY, LEVELS, LEVEL_HELP, SAMPLE, cell, checks, csv, importMatrix, markdown, personRows, skillRows, training, type Matrix } from './Skills.logic'

@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../Link'
 import { useEffect, useState } from 'react'
 
 /** The announcement bar, dismissible per visitor (localStorage, keyed by the announcement's id). */

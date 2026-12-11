@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { EMPTY, SAMPLE, checks, gbp, load, markdown, onePage, qIndex, qLabel, quarters, type Initiative, type Objective, type Risk, type Strategy as S } from './Strategy.logic'

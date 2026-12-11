@@ -1,6 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { CATS, DEFAULT_OPTS, SAMPLE, possibleNames, redact, restore, type Cat, type Options } from './Redactor.logic'

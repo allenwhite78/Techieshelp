@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { CLASSES, EMPTY, LAST_CHECKED, SAMPLE, TYPES, checks, dbt, guessPii, importColumns, markdown, sqlChecks, yaml, type Column, type Rule, type Spec } from './DataContract.logic'

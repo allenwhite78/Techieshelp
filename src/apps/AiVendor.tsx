@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { DEFAULTS, KINDS, SAMPLE, TIER_TEXT, assess, report, tier, toCsv, toMarkdown, type Profile, type Score } from './AiVendor.logic'

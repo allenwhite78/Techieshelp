@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import type { ToolProps } from './kit'
 import { AdvisorTool } from './kit/AdvisorTool'
 import { CANDIDATES, LAST_CHECKED, QUESTIONS } from './AiModel.data'

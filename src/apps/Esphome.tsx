@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { BOARDS, COMPONENTS, EMPTY, LAST_CHECKED, SAMPLE, checks, chipOf, comp, randomKey, secrets, yaml, type Comp, type CompKind, type Spec } from './Esphome.logic'

@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, ToolBar, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, LAST_CHECKED, advice, byFleet, compare, usd, type Inputs } from './IotCost.logic'
 

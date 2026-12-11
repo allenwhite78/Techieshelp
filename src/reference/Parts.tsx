@@ -1,6 +1,6 @@
 import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Faq } from '@/components/Blocks'
 import { formatDate } from '@/lib/site'
 import type { FrameworkPage } from './pages'

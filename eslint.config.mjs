@@ -29,6 +29,15 @@ const eslintConfig = [
     },
   },
   {
+    // Link prefetching rendered whole pages on the server for every link in view and ran the site out of
+    // memory (11 Dec 2026). Use src/components/Link.tsx, which turns prefetching off unless asked.
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/components/Link.tsx'],
+    rules: {
+      'no-restricted-imports': ['error', { paths: [{ name: 'next/link', message: 'Import Link from src/components/Link instead: it turns prefetching off (see the note in that file).' }] }],
+    },
+  },
+  {
     ignores: ['.next/', 'next-env.d.ts', 'src/migrations/', 'src/payload-types.ts', 'src/payload-generated-schema.ts'],
   },
 ]

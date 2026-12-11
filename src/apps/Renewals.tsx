@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { EMPTY, SAMPLE, checks, csv, gbp, ics, importRows, iso, summary, type Book, type Contract, type Row, type Status } from './Renewals.logic'

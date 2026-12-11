@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { useMemo, useRef, useState } from 'react'
 import { track } from '@/lib/track'
 import { Check, Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'

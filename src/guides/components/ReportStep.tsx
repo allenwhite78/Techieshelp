@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../../components/Link'
 import { useId, useState } from 'react'
 import { REPORT_REASON_LABELS } from '../reportReasons'
 

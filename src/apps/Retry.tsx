@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, JITTERS, LAST_CHECKED, SAMPLE, advice, azureFunctions, fmtS, logicApps, polly, python, queues, stepFunctions, summary, timeline, typescript, type Jitter, type Policy } from './Retry.logic'
 

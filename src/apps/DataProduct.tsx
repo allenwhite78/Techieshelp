@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { CLASSES, EMPTY, KINDS, LAST_CHECKED, ODPS_VERSION, SAMPLE, STATUSES, blocks, canvasHtml, checks, completeness, markdown, odps, type Cls, type Kind, type Spec, type Status } from './DataProduct.logic'

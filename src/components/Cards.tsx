@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from './Link'
 import Image from 'next/image'
 import type { App, Article, Category, Media, Tag } from '@/payload-types'
 import { formatDate } from '@/lib/site'

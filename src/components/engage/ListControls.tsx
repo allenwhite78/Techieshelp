@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '../Link'
 import { AUDIENCES } from '@/lib/audiences'
 import { listHref, SORT_LABELS, type ListParams, type SortKey } from '@/lib/listing'
 

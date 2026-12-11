@@ -1,6 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
 import { CATS, TEMPLATES, fill, missing, search } from './PromptLib.data'
 import { DEFAULT_OPTS, find } from './Redactor.logic'

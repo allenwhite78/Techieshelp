@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from './Link'
 import type { Ad, Media, Sponsor } from '@/payload-types'
 import { getAdsForSlot, getIntegrations } from '@/lib/data'
 import { isAllowed, slotId, type PageType, type Position } from '@/lib/adSlots'

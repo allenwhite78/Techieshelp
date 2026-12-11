@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '../Link'
 import { ITEM_TYPE_LABELS, type ItemType } from '@/lib/engage'
 import Badges from './Badges'
 

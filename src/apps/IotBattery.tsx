@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, ToolBar, useUrlState, type ToolProps } from './kit'
 import { CELLS, DEFAULTS, LAST_CHECKED, PROFILES, advice, byCell, byInterval, calculate, fmtCurrent, fmtInterval, fmtLife, intervalFor, type Inputs } from './IotBattery.logic'
 

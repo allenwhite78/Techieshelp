@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../Link'
 import { useEffect, useState } from 'react'
 import { openPalette } from './CommandPalette'
 

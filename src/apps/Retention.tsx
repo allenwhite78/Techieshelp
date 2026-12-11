@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { CAT, CATEGORIES, DIALECTS, EMPTY, LAST_CHECKED, SAMPLE, azureLifecycle, blankDataset, checks, csv, human, markdown, s3Lifecycle, schedule, sql, type Action, type Dataset, type Dialect, type Plan } from './Retention.logic'
