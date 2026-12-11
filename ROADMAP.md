@@ -965,8 +965,9 @@ _The C4 & ArchiMate generator grows into a free, in-browser modelling app at /st
 | Step | Status | What |
 |---|---|---|
 | **D1 · Explore mode** | ✅ Live | Focus, upstream and downstream reach, route trace, “if this fails” impact with CSV, search, mini-map, presentation mode, keyboard help and shareable explore links, in every walkthrough and the diagram generator. |
-| **D2 · /studio app and projects** | 📋 Planned | Full-screen app with one model and many views, model browser, properties, and a project library stored in your browser with autosave and version history. |
-| **D3 · Visual editor** | 📋 Planned | Draw on the canvas: palette, smart connectors that only offer valid ArchiMate relationships, nesting, two-way text sync, undo and keyboard editing. |
+| **AM · ArchiMate 3.2 and 4** | 🛠 In development | Both versions in one notation module: 60 elements in 3.2, 42 in 4 (with the new generic Process, Function, Event, Service, Role and Collaboration), relationship checks per version, and later a 3.2 → 4 converter with a report and a “View in ArchiMate 4” switch in walkthroughs. ArchiMate 4 checks are labelled as guidance. |
+| **D2 · /studio app and projects** | 📋 Planned | Full-screen app with one model and many views, model browser, properties, and a project library stored in your browser with autosave and version history. New projects start from a notation picker (AWS, Azure, C4 or ArchiMate) with 20 starter templates for each. |
+| **D3 · Visual editor** | 📋 Planned | Draw on the canvas with AWS and Azure architecture icons, C4 shapes or ArchiMate, mixed freely: smart connectors (valid ArchiMate relationships only for ArchiMate shapes), nesting, two-way text sync, undo and keyboard editing. |
 | **D4 · Editor: layout and style** | 📋 Planned | Auto-layout that respects locked shapes, tidy lines, notation or presentation styling, bulk edit, templates and 1,000-element performance. |
 | **D5 · Checks** | 📋 Planned | A live Check panel for ArchiMate, C4, model hygiene, layout and accessibility, plus the same checks over every walkthrough in CI. |
 | **D6 · Viewpoints and heat maps** | 📋 Planned | ArchiMate 3.2 viewpoints, C4 views from one model, generated views and colour by property. |
@@ -975,7 +976,7 @@ _The C4 & ArchiMate generator grows into a free, in-browser modelling app at /st
 | **D9 · Exports 2** | 📋 Planned | PowerPoint slides per view or story step, Visio from Chalkimate, and a Word architecture report. |
 | **D10 · Imports** | 📋 Planned | Open Group Exchange, Archi, draw.io, Mermaid, PlantUML and Structurizr, each with a conversion report. |
 | **D11 · Story builder** | 📋 Planned | Turn a diagram into an animated walkthrough and export it as MP4, WebM or GIF. |
-| **D12 · Drilldown and caption depth** | 🛠 In development | Beginner, Practitioner and Expert captions with a switch in the player (C key) and in transcripts: live for the TLS 1.3, DNS, Kerberos and TCP walkthroughs, more in batches. Drilldown to a detail view comes with Studio. |
+| **D12 · Drilldown and caption depth** | 🛠 In development | Beginner, Practitioner and Expert captions with a switch in the player (C key) and in transcripts: live for the TLS 1.3, DNS, Kerberos, TCP, OAuth with PKCE, SAML and OpenID Connect walkthroughs, more in batches. Drilldown to a detail view comes with Studio. |
 | **D13–D14 · New diagram types** | 📋 Planned | ERD with SQL DDL, sequence, flowchart, state, timeline, request waterfall from HAR files, trees and data-flow with a STRIDE overlay. |
 | **D15 · Explainer articles** | ✅ Live | An “Explainer” article layout: answer first, one panel per question, walkthrough steps drawn inline, and numbered sources. Three launch explainers: the first HTTPS visit, Kerberos without passwords, and DNS changes and TTLs. |
 
