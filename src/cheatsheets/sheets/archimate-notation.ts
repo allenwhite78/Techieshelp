@@ -16,6 +16,7 @@ export const sheet: Sheet = {
   walkthroughs: ['kerberos-authentication', 'request-through-all-layers', 'capability-to-application-map', 'motivation-chain', 'baseline-to-target-architecture'],
   sheets: ['archimate-4-notation', 'archimate-3-2-to-4-changes', 'c4-model', 'togaf-adm'],
   articles: ['c4-vs-archimate-architecture-diagrams', 'writing-architecture-principles'],
+  otherVersion: { slug: 'archimate-4-notation', label: 'ArchiMate 4 notation cheat sheet' },
   attribution: 'ArchiMate® is a registered trademark of The Open Group. This sheet is an independent summary in our own words; it is not endorsed by The Open Group.',
   sources: [
     { title: 'The Open Group: ArchiMate 3.2 Specification', url: 'https://pubs.opengroup.org/architecture/archimate32-doc/' },

@@ -47,12 +47,20 @@ function tryIt(a: Article): string | null {
   return tools.length ? `**Try it:** ${tools.map((t) => `[${t.name}](${absoluteUrl(`/apps/${t.slug}`)}): ${t.tagline}`).join(' · ')}` : null
 }
 
-export function articleMarkdown(a: Article): string {
+export type ArticlePinsMd = { guides: { href: string; title: string }[]; sheets: { href: string; title: string }[] }
+/** The guides and cheat sheets that pin this article, as on the page under "In short". */
+function pinLines(p?: ArticlePinsMd): (string | null)[] {
+  const line = (label: string, items: { href: string; title: string }[]) => (items.length ? `**${label}:** ${items.slice(0, 2).map((i) => `[${i.title}](${absoluteUrl(i.href)})`).join(' · ')}` : null)
+  return p ? [line('Step-by-step guide', p.guides), line('Cheat sheet', p.sheets)] : []
+}
+
+export function articleMarkdown(a: Article, pins?: ArticlePinsMd): string {
   const path = `/articles/${a.slug}`
   return join([
     `# ${a.title}`,
     `**In short:** ${a.inShort || a.excerpt}`,
     tryIt(a),
+    ...pinLines(pins),
     `Published ${day(a.publishedAt)} · Updated ${day(contentDate(a))}`,
     a.keyTakeaways?.length && ['## Key takeaways', ...a.keyTakeaways.map((k) => `- ${k.point}`)].join('\n'),
     lexicalToMarkdown(a.content),

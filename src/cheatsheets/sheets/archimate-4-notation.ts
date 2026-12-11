@@ -21,6 +21,7 @@ export const sheet: Sheet = {
   walkthroughs: ['archimate-in-5-minutes', 'request-through-all-layers', 'business-process-in-archimate'],
   sheets: ['archimate-3-2-to-4-changes', 'archimate-notation', 'togaf-adm'],
   articles: ['c4-vs-archimate-architecture-diagrams'],
+  otherVersion: { slug: 'archimate-notation', label: 'ArchiMate 3.2 notation cheat sheet' },
   attribution: 'ArchiMate® is a registered trademark of The Open Group. This sheet is an independent summary in our own words, based on public sources; it is not endorsed by The Open Group.',
   sources: [
     { title: 'The Open Group: ArchiMate 4 Specification (C260)', url: 'https://publications.opengroup.org/c260' },

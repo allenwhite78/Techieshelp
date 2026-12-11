@@ -27,7 +27,7 @@ export async function GET() {
     { label: 'Patch Tuesday (latest month)', docs: latest ? [releaseMarkdown(latest.data, absoluteUrl(`/patch-tuesday/${latest.slug}`), latest.contentUpdatedAt ?? latest.updatedAt)] : [] },
     { label: 'Walkthroughs', docs: walks.filter((w) => w.status !== 'planned').map(walkthroughMarkdown).filter((m): m is string => !!m) },
     { label: 'Tools', docs: apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => toolMarkdown(a)) },
-    { label: 'Articles', docs: articles.docs.map(articleMarkdown) },
+    { label: 'Articles', docs: articles.docs.map((a) => articleMarkdown(a)) },
   ]
   const enc = new TextEncoder()
   let size = 0

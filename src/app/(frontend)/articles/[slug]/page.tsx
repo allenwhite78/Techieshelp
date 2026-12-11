@@ -19,6 +19,7 @@ import { absoluteUrl } from '@/lib/site'
 import { getArticle } from '@/lib/data'
 import { extractToc, headingIds, splitByH2 } from '@/lib/lexical'
 import { adjacentArticles, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
+import { pinsFor } from '@/lib/articlePins'
 import { articleLd, faqLd, pageMeta } from '@/lib/seo'
 import { formatDate } from '@/lib/site'
 import { contentDate } from '@/lib/contentDate'
@@ -68,10 +69,11 @@ export default async function ArticlePage({ params }: P) {
   })
   const headingMap = explainer ? (headingIds(a.content) as Map<unknown, string>) : undefined
 
-  const [tools, more, adj] = await Promise.all([
+  const [tools, more, adj, pins] = await Promise.all([
     relatedApps({ tagIds, catIds, pinned: objs<App>(a.relatedApps), limit: 2 }),
     relatedArticles({ excludeId: a.id, tagIds, catIds, limit: 3 }),
     adjacentArticles(a),
+    pinsFor(a.id, a.title),
   ])
   const modified = contentDate(a)
 
@@ -127,6 +129,8 @@ export default async function ArticlePage({ params }: P) {
           <AdSlot pageType="article" position="top" categoryIds={catIds} className="slot-pad" />
           <InShort text={a.inShort || a.excerpt} />
           <CrossLinks label="Try it" items={objs<App>(a.relatedApps).filter((t) => t.status === 'live' || t.status === 'beta').slice(0, 2).map((t) => ({ href: `/apps/${t.slug}`, title: t.name, note: t.tagline }))} />
+          <CrossLinks label="Step-by-step guide" items={pins.guides.slice(0, 2)} />
+          <CrossLinks label="Cheat sheet" items={pins.sheets.slice(0, 2)} />
           {!!a.keyTakeaways?.length && (
             <section className="tldr" aria-labelledby="tldr">
               <h2 id="tldr">Key takeaways</h2>
