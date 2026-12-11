@@ -37,13 +37,15 @@ describe('every article', () => {
   const dir = path.join(__dirname, 'articles')
   const files = readdirSync(dir).filter((f) => f.endsWith('.md'))
   it('has at most one article per tool, each for a live or beta tool', () => {
-    const tools = files.map((f) => (parseYaml(readFileSync(path.join(dir, f), 'utf8').split('\n---\n')[0].slice(4)) as { relatedApp: string }).relatedApp)
+    const fms = files.map((f) => parseYaml(readFileSync(path.join(dir, f), 'utf8').split('\n---\n')[0].slice(4)) as { relatedApp: string; layout?: string })
+    // Explainers answer one question and can sit alongside a tool's main article, so they don't count here.
+    const tools = fms.filter((fm) => fm.layout !== 'explainer').map((fm) => fm.relatedApp)
     const live = TOOLS.filter((t) => t.status === 'live' || t.status === 'beta').map((t) => t.slug)
     expect(new Set(tools).size).toBe(tools.length)
     // Tools without an article yet are listed, not failed, so new tools can ship before their article.
     const missing = live.filter((s) => !tools.includes(s))
     if (missing.length) console.warn(`${missing.length} live tools have no article yet: ${missing.join(', ')}`)
-    expect(tools.filter((t) => !live.includes(t))).toEqual([])
+    expect(fms.map((fm) => fm.relatedApp).filter((t) => !live.includes(t))).toEqual([])
   })
   for (const f of files) {
     it(`${f} converts cleanly with valid SEO`, () => {
@@ -73,4 +75,15 @@ describe('every article', () => {
       expect(doc.root.children.filter((c) => (c as N).fields?.blockType === 'adBreak')).toHaveLength(1)
     })
   }
+})
+
+describe('explainer markdown', () => {
+  it('turns ::walkthrough lines into Walkthrough step blocks and keeps [^n] markers as text', () => {
+    const doc = markdownToLexical('Intro with a source.[^2]\n\n::walkthrough tls-13-handshake 7\n\n## Next', () => undefined)
+    const kids = doc.root.children as N[]
+    expect(kids[1]?.fields).toMatchObject({ blockType: 'walkthroughStep', walkthrough: 'tls-13-handshake', step: 7 })
+    let t = ''
+    walk(kids[0] as N, (n) => { if (n.type === 'text') t += n.text })
+    expect(t).toContain('[^2]')
+  })
 })

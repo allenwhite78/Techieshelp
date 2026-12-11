@@ -1922,3 +1922,16 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
   .pt-trend-val { font-size: 26px; }
   .pt-trend-col.alt .pt-trend-x { display: none; }
 }
+
+/* ---------- Explainer articles (Diagram Studio handoff §11) ---------- */
+.explainer .xp-panel { border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px 18px; margin: 22px 0; background: rgb(var(--tint) / 0.02); }
+.explainer .xp-panel > h2:first-child { margin-top: 18px; }
+.cite-ref { font-size: 0.72em; line-height: 0; margin-left: 1px; }
+.cite-ref a { text-decoration: none; color: var(--accent); }
+.xp-sources ol { padding-left: 22px; display: grid; gap: 6px; font-size: 15px; }
+.xp-sources li:target { background: color-mix(in oklab, var(--accent) 12%, transparent); border-radius: 6px; }
+.step-figure { margin: 18px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.step-figure .wt-svg { position: static; }
+.step-figure .wt-svg svg { display: block; width: 100%; height: auto; }
+.step-figure figcaption { padding: 10px 14px 12px; font-size: 14.5px; color: var(--text-2); border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .explainer .xp-panel { padding: 2px 14px 12px; } }

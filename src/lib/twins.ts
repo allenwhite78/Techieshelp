@@ -47,6 +47,8 @@ export function articleMarkdown(a: Article): string {
     `Published ${day(a.publishedAt)} · Updated ${day(contentDate(a))}`,
     a.keyTakeaways?.length && ['## Key takeaways', ...a.keyTakeaways.map((k) => `- ${k.point}`)].join('\n'),
     lexicalToMarkdown(a.content),
+    // Explainers: [^n] markers in the text become Markdown footnotes.
+    a.layout === 'explainer' && a.citations?.length && ['## Sources', ...a.citations.map((c, i) => `[^${i + 1}]: ${c.title}${c.publisher ? `, ${c.publisher}` : ''}. ${c.url}`)].join('\n\n'),
     faqsMd(a.faqs),
     footer(path, contentDate(a)),
   ])

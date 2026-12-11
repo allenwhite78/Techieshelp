@@ -33,6 +33,9 @@ type FrontMatter = {
   metaDescription: string
   keyTakeaways?: string[]
   faqs?: { question: string; answer: string }[]
+  /** Explainer articles (Diagram Studio handoff §11): panels per H2 and numbered sources. */
+  layout?: 'standard' | 'explainer'
+  citations?: { title: string; url: string; publisher?: string }[]
 }
 type Doc = { id: number; [k: string]: unknown }
 
@@ -41,7 +44,7 @@ const log = (m: string) => payload.logger.info(`[articles] ${m}`)
 const updateEnv = (process.env.ARTICLES_UPDATE ?? '').trim()
 const shouldUpdate = (slug: string) => updateEnv === '1' || updateEnv.split(',').map((x) => x.trim()).includes(slug)
 const asDraft = process.env.ARTICLES_DRAFT === '1'
-const UPDATABLE = ['inShort', 'keyTakeaways', 'faqs', 'meta', 'excerpt', 'title', 'content', 'audiences']
+const UPDATABLE = ['inShort', 'keyTakeaways', 'faqs', 'meta', 'excerpt', 'title', 'content', 'audiences', 'layout', 'citations']
 const fieldsEnv = (process.env.ARTICLES_FIELDS ?? '').split(',').map((x) => x.trim()).filter(Boolean)
 const badField = fieldsEnv.find((f) => !UPDATABLE.includes(f))
 if (badField) throw new Error(`ARTICLES_FIELDS: "${badField}" isn't one of ${UPDATABLE.join(', ')}`)
@@ -90,6 +93,8 @@ for (const [i, file] of files.entries()) {
     keyTakeaways: (fm.keyTakeaways ?? []).map((point) => ({ point })),
     content: markdownToLexical(m[2], (slug) => apps[slug], { adBreakBeforeH2: 3 }),
     faqs: fm.faqs ?? [],
+    layout: fm.layout ?? 'standard',
+    citations: fm.citations ?? [],
     meta: { title: fm.seoTitle, description: fm.metaDescription },
     author: author.id,
     categories: tool.categories.map((c) => cats[c]).filter((x) => x !== undefined),

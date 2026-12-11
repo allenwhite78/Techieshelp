@@ -8,11 +8,12 @@ import {
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { slugify } from '@/lib/slug'
 import { headingIds, nodeText } from '@/lib/lexical'
+import StepFigure from '@/walkthroughs/StepFigure'
 import { docHref, getAutoLinkTargets, type AutoLinkTarget } from '@/lib/taxonomy'
 import CopyButton from './CopyButton'
 import AdSlot from './AdSlot'
 
-type Ctx = { categoryIds?: number[]; appId?: number; selfHref?: string; /** false: no automatic links to tools (legal pages). */ autoLinks?: boolean }
+type Ctx = { categoryIds?: number[]; appId?: number; selfHref?: string; /** false: no automatic links to tools (legal pages). */ autoLinks?: boolean; /** Explainer articles: how many numbered sources exist, so [^n] markers become links to them. */ citations?: number }
 type AnyNode = { type?: string; parent?: AnyNode }
 
 const MAX_AUTOLINKS = 8
@@ -39,6 +40,22 @@ const converters =
 
       text: (args) => {
         const { node, parent } = args as { node: { text: string }; parent?: AnyNode }
+        if (ctx.citations && /\[\^\d+\]/.test(node.text ?? '')) {
+          // Numbered citations: "[^2]" becomes a superscript link to source 2 (only numbers that exist).
+          const piece = (text: string) => defaultText({ ...(args as object), node: { ...node, text } })
+          return (
+            <Fragment>
+              {node.text.split(/(\[\^\d+\])/g).filter(Boolean).map((part, i) => {
+                const n = Number(/^\[\^(\d+)\]$/.exec(part)?.[1])
+                return n && n <= ctx.citations! ? (
+                  <sup key={i} className="cite-ref"><a href={`#cite-${n}`} aria-label={`Source ${n}`}>[{n}]</a></sup>
+                ) : (
+                  <Fragment key={i}>{piece(part)}</Fragment>
+                )
+              })}
+            </Fragment>
+          )
+        }
         if (used.size - (ctx.selfHref ? 1 : 0) >= MAX_AUTOLINKS || insideNoLinkZone(parent) || !node.text) return defaultText(args)
         for (const t of targets) {
           if (used.has(t.key)) continue
@@ -115,6 +132,10 @@ const converters =
             </aside>
           )
         },
+        walkthroughStep: ({ node }: { node: { fields: unknown } }) => {
+          const f = node.fields as { walkthrough: string; step: number; note?: string | null }
+          return <StepFigure slug={f.walkthrough} step={f.step} note={f.note} />
+        },
         adBreak: () => <AdSlot pageType="article" position="inline" categoryIds={ctx.categoryIds} appId={ctx.appId} className="slot-pad" />,
       },
     }
@@ -125,8 +146,8 @@ const converters =
  * internal links to tools/articles/topics/tags, automatic links to tools on first
  * mention, and the Code / Callout / Ad break blocks.
  */
-export default async function RichText({ data, ctx = {} }: { data: unknown; ctx?: Ctx }) {
+export default async function RichText({ data, ctx = {}, ids }: { data: unknown; ctx?: Ctx; /** Heading ids worked out over the whole document, when rendering one part of it (explainer panels). */ ids?: Map<unknown, string> }) {
   if (!data) return null
   const targets = ctx.autoLinks === false ? [] : await getAutoLinkTargets()
-  return <PayloadRichText data={data as SerializedEditorState} converters={converters(ctx, targets, headingIds(data) as Map<unknown, string>)} disableContainer />
+  return <PayloadRichText data={data as SerializedEditorState} converters={converters(ctx, targets, ids ?? (headingIds(data) as Map<unknown, string>))} disableContainer />
 }

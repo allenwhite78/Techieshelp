@@ -37,3 +37,21 @@ export function extractToc(doc: unknown): { id: string; text: string; level: num
     .filter((n) => n.type === 'heading' && (n.tag === 'h2' || n.tag === 'h3'))
     .map((n) => ({ id: ids.get(n) ?? slugify(nodeText(n)), text: nodeText(n), level: n.tag === 'h3' ? 3 : 2 }))
 }
+
+/**
+ * Explainer layout: the content before the first H2, then one part per H2 (the heading and everything up to the
+ * next H2). Each part is a document of its own that shares the original nodes, so heading ids from
+ * headingIds(whole document) still apply.
+ */
+export function splitByH2(doc: unknown): { intro: unknown | null; panels: unknown[] } {
+  const root = (doc as { root?: N } | null)?.root
+  if (!root) return { intro: null, panels: [] }
+  const wrap = (children: N[]) => ({ root: { ...root, children } })
+  const groups: N[][] = [[]]
+  for (const n of root.children ?? []) {
+    if (n.type === 'heading' && n.tag === 'h2') groups.push([n])
+    else groups[groups.length - 1]!.push(n)
+  }
+  const [intro, ...panels] = groups
+  return { intro: intro!.length ? wrap(intro!) : null, panels: panels.map(wrap) }
+}
