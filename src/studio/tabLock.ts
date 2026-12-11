@@ -16,7 +16,8 @@ export type LockMessage =
 
 export type ChannelLike = { postMessage: (m: LockMessage) => void; onmessage: ((e: { data: LockMessage }) => void) | null; close: () => void }
 
-export const CHANNEL = 'th-studio-tabs'
+// A message channel between tabs, not storage: nothing is kept.
+export const CHANNEL = 'techieshelp-studio-tabs'
 /** How long a newly opened tab waits for "I'm editing that" before it edits. */
 export const ASK_MS = 250
 
