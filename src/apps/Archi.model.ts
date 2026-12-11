@@ -26,7 +26,7 @@ export const emptyLandscape = (): Landscape => ({ diagram: {}, groups: [], compo
 
 // ---------- ArchiMate catalogue ----------
 
-export type Layer = 'business' | 'application' | 'technology' | 'physical' | 'motivation' | 'strategy' | 'implementation' | 'other'
+export type Layer = 'business' | 'application' | 'technology' | 'physical' | 'motivation' | 'strategy' | 'implementation' | 'other' | 'common'
 export type Aspect = 'active' | 'behaviour' | 'passive' | 'motivation' | 'composite'
 export type ElementDef = { key: string; label: string; layer: Layer; aspect: Aspect; xsi: string; puml: string; drawio: string }
 
@@ -83,7 +83,19 @@ export const ELEMENTS: ElementDef[] = [
   E('location', 'Location', 'other', 'composite', 'Location', 'Other_Location', app('location', 'square')),
   E('grouping', 'Grouping', 'other', 'composite', 'Grouping', 'Grouping', 'shape=mxgraph.archimate3.application;appType=grouping;'),
 ]
-export const EL = Object.fromEntries(ELEMENTS.map((e) => [e.key, e])) as Record<string, ElementDef>
+/**
+ * ArchiMate 4's generic Common-domain elements, used only when the generator shows a model “in ArchiMate 4”
+ * (Archi.v4.ts). They're not in ELEMENTS, so the text format, sheets and exports stay ArchiMate 3.2.
+ */
+export const ELEMENTS_4_ONLY: ElementDef[] = [
+  E('role', 'Role', 'common', 'active', 'Role', 'Business_Role', app('role', 'square')),
+  E('collaboration', 'Collaboration', 'common', 'active', 'Collaboration', 'Business_Collaboration', app('collab', 'square')),
+  E('process', 'Process', 'common', 'behaviour', 'Process', 'Business_Process', app('proc', 'rounded')),
+  E('function', 'Function', 'common', 'behaviour', 'Function', 'Business_Function', app('func', 'rounded')),
+  E('event', 'Event', 'common', 'behaviour', 'Event', 'Business_Event', app('event', 'rounded')),
+  E('service', 'Service', 'common', 'behaviour', 'Service', 'Business_Service', app('serv', 'rounded')),
+]
+export const EL = Object.fromEntries([...ELEMENTS, ...ELEMENTS_4_ONLY].map((e) => [e.key, e])) as Record<string, ElementDef>
 
 export type RelDef = { key: string; label: string; xsi: string; puml: string; drawio: string; directed: boolean }
 export const RELATIONS: RelDef[] = [

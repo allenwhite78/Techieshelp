@@ -9,8 +9,8 @@ import type { EdgeIn, RouteIn, RouteOut } from './Archi.route'
 export type Style = 'archimate' | 'coloured'
 export type Palette = 'standard' | 'chalkimate'
 export const PALETTES: Record<Palette, Record<Layer, string>> = {
-  standard: { business: '#FFFFB5', application: '#B5FFFF', technology: '#C9E7B7', physical: '#C9E7B7', motivation: '#CCCCFF', strategy: '#F5DEAA', implementation: '#FFE0E0', other: '#FFFFFF' },
-  chalkimate: { business: '#F6F5B1', application: '#B7E0E8', technology: '#CCFFCC', physical: '#CCFFCC', motivation: '#CCCCFF', strategy: '#F7E4B8', implementation: '#FCDFDF', other: '#FFFFFF' },
+  standard: { business: '#FFFFB5', application: '#B5FFFF', technology: '#C9E7B7', physical: '#C9E7B7', motivation: '#CCCCFF', strategy: '#F5DEAA', implementation: '#FFE0E0', other: '#FFFFFF', common: '#EDEFF2' },
+  chalkimate: { business: '#F6F5B1', application: '#B7E0E8', technology: '#CCFFCC', physical: '#CCFFCC', motivation: '#CCCCFF', strategy: '#F7E4B8', implementation: '#FCDFDF', other: '#FFFFFF', common: '#EDEFF2' },
 }
 const BAND = {
   business: { fill: '#FFFDE6', line: '#E2D98C', label: '#8A7F1E' },
@@ -199,7 +199,7 @@ function line(key: string, pts: [number, number][], colour = INK, width = 1.2): 
 
 // ---------- The page ----------
 
-export type RenderOpts = { style: Style; palette: Palette; showLabels: boolean; highlight?: string }
+export type RenderOpts = { style: Style; palette: Palette; showLabels: boolean; highlight?: string; archimate4?: boolean }
 
 export function renderSvg(m: Landscape, L: Layout, routes: RouteOut[] | null, p: Plan, o: RenderOpts): string {
   const pal = o.palette
@@ -286,7 +286,7 @@ export function renderSvg(m: Landscape, L: Layout, routes: RouteOut[] | null, p:
     const { x, y } = pos()
     parts.push(line(k, [[x, y + 16], [x + 46, y + 16]], coloured ? '#4A5560' : INK), `<text x="${f1(x + 56)}" y="${f1(y + 20)}" font-size="11.5" fill="#333">${esc(REL[k].label)}</text>`)
   }
-  parts.push(`<text x="${f1(lg.x + lg.w - 10)}" y="${f1(lg.y + lg.h - 8)}" font-size="9.5" fill="#7B8794" text-anchor="end">ArchiMate® is a registered trademark of The Open Group. Drawn with techieshelp.com</text>`)
+  parts.push(`<text x="${f1(lg.x + lg.w - 10)}" y="${f1(lg.y + lg.h - 8)}" font-size="9.5" fill="#7B8794" text-anchor="end">${o.archimate4 ? 'ArchiMate 4 view (guidance). ' : ''}ArchiMate® is a registered trademark of The Open Group. Drawn with techieshelp.com</text>`)
   parts.push('</svg>')
   return parts.join('\n')
 }
