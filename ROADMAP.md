@@ -879,7 +879,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-41 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+46 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -901,7 +901,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 16 | **Microsoft Entra B2B guest access settings** <br>`/guides/entra-b2b-guest-settings` | G2 | baseline | ✅ Live |
 | 17 | **Access reviews for groups, apps and roles** <br>`/guides/entra-access-reviews` | G2 | operate | ✅ Live |
 | 18 | **App registration secret and certificate rotation** <br>`/guides/entra-app-secret-certificate-rotation` | G2 | operate | ✅ Live |
-| 19 | **Global Secure Access: Private Access basics** <br>`/guides/entra-global-secure-access-private-access` | G2 | deploy | 📋 Planned |
+| 19 | **Global Secure Access: Private Access basics** <br>`/guides/entra-global-secure-access-private-access` | G2 | deploy | ✅ Live |
 | 20 | **Defender for Office 365 preset security policies** <br>`/guides/defender-office-365-preset-policies` | G2 | baseline | ✅ Live |
 | 21 | **SharePoint and OneDrive external sharing lockdown** <br>`/guides/sharepoint-onedrive-external-sharing` | G2 | baseline | ✅ Live |
 | 22 | **Microsoft Purview sensitivity labels** <br>`/guides/purview-sensitivity-labels` | G2 | deploy | ✅ Live |
@@ -921,13 +921,13 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 36 | **A new Active Directory forest** <br>`/guides/active-directory-new-forest` | G2 | deploy | ✅ Live |
 | 37 | **DNS and DHCP on Windows Server** <br>`/guides/windows-server-dns-dhcp` | G2 | deploy | ✅ Live |
 | 38 | **Group Policy security baseline** 🔒 <br>`/guides/group-policy-security-baseline` | G2 | baseline | 🛠 In development |
-| 39 | **Two-tier AD CS public key infrastructure** <br>`/guides/ad-cs-two-tier-pki` | G2 | deploy | 📋 Planned |
-| 40 | **WSUS for Windows updates** <br>`/guides/wsus-windows-updates` | G2 | deploy | 📋 Planned |
-| 41 | **Hyper-V failover cluster** <br>`/guides/hyper-v-failover-cluster` | G2 | deploy | 📋 Planned |
+| 39 | **Two-tier AD CS public key infrastructure** <br>`/guides/ad-cs-two-tier-pki` | G2 | deploy | ✅ Live |
+| 40 | **WSUS for Windows updates** <br>`/guides/wsus-windows-updates` | G2 | deploy | ✅ Live |
+| 41 | **Hyper-V failover cluster** <br>`/guides/hyper-v-failover-cluster` | G2 | deploy | ✅ Live |
 | 42 | **DFS namespaces** <br>`/guides/dfs-namespaces` | G2 | deploy | ✅ Live |
 | 43 | **Exchange hybrid with Exchange Online** <br>`/guides/exchange-hybrid` | G2 | integrate | 📋 Planned |
 | 44 | **Domain controller upgrade to a newer Windows Server** 🔒 <br>`/guides/domain-controller-upgrade` | G2 | migrate | 🛠 In development |
-| 45 | **Azure landing zone starter** <br>`/guides/azure-landing-zone-starter` | G2 | deploy | 📋 Planned |
+| 45 | **Azure landing zone starter** <br>`/guides/azure-landing-zone-starter` | G2 | deploy | ✅ Live |
 | 46 | **Azure site-to-site VPN gateway** <br>`/guides/azure-site-to-site-vpn-gateway` | G2 | integrate | 📋 Planned |
 | 47 | **Azure private endpoint and private DNS** <br>`/guides/azure-private-endpoint-dns` | G2 | deploy | ✅ Live |
 | 48 | **Azure Bastion** <br>`/guides/azure-bastion` | G2 | deploy | ✅ Live |

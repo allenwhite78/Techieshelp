@@ -6,7 +6,7 @@ export const dcUpgradeScene: Scene = {
   title: 'Domain controller upgrade',
   summary: 'A new domain controller on the newer Windows Server is promoted beside the old one and replicates the directory. The FSMO roles move across, clients are repointed to it for DNS, and the old domain controller is demoted cleanly.',
   category: 'identity-security',
-  notation: 'azure',
+  notation: 'network',
   canvas: { w: 1150, h: 520 },
   nodes: [
     { id: 'old', kind: 'net:server', label: '{{oldDc}}', sublabel: 'old DC', x: 40, y: 200, w: 250, h: 104 },
