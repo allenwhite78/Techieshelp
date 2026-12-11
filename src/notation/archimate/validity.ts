@@ -33,6 +33,8 @@ function check(v: ArchiVersion, rel: string, from: NotationElement, to: Notation
   const da = from.domain[v]!, db = to.domain[v]!
   if (rel === 'association') return true
   const composite = (e: NotationElement) => e.key === 'grouping' || e.key === 'location'
+  // Plateaus follow one another in a migration: triggering (and flow) between them is allowed in both versions.
+  if (from.key === 'plateau' && to.key === 'plateau' && (rel === 'triggering' || rel === 'flow')) return true
   if (composite(from) || composite(to)) return ['composition', 'aggregation', 'association', 'flow', 'serving', 'triggering', 'realization', 'influence'].includes(rel)
   switch (rel) {
     case 'specialization':

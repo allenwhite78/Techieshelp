@@ -56,6 +56,8 @@ describe('relAllowed', () => {
     expect(relAllowed('3.2', 'flow', 'application-component', 'data-object')).toBe(false)
     expect(relAllowed('3.2', 'influence', 'driver', 'goal')).toBe(true)
     expect(relAllowed('3.2', 'specialization', 'node', 'device')).toBe(false)
+    expect(relAllowed('3.2', 'triggering', 'plateau', 'plateau')).toBe(true)
+    expect(relAllowed('4', 'triggering', 'plateau', 'plateau')).toBe(true)
   })
   it('never allows an element outside its version', () => {
     expect(relAllowed('4', 'serving', 'business-service', 'business-actor')).toBe(false)
