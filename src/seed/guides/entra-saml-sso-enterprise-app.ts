@@ -184,7 +184,7 @@ export const entraSamlSsoEnterpriseApp: GuideSeed = {
   related: {
     tools: ['jwt-decoder', 'entra-role-finder', 'ssl-certificate-csr-toolkit'],
     walkthroughs: ['saml-single-sign-on', 'openid-connect-tokens'],
-    articles: ['tls-certificates-200-day-validity-san-csr'],
+    articles: ['identity-architecture-oidc-saml-zero-trust', 'tls-certificates-200-day-validity-san-csr'],
     cheatSheets: ['graph-powershell-m365'],
     guides: ['entra-app-secret-certificate-rotation', 'conditional-access-baseline'],
   },
