@@ -43,7 +43,7 @@ log(`vendors ✓  ${vCreated} created, ${vFilled} filled`)
 const ids = (slugs: string[]) => slugs.map((s) => vendorIds.get(s)).filter((x): x is number => typeof x === 'number')
 const findGuide = async (slug: string) => (await payload.find({ collection: 'guides', where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true } as never)).docs[0] as unknown as Doc | undefined
 
-let planned = 0, created = 0, updated = 0
+let planned = 0, created = 0, updated = 0, notesUpdated = 0
 const skipped: string[] = []
 const seeded = new Set(GUIDE_SEEDS.map((g) => g.slug))
 
@@ -75,6 +75,10 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   const [dbHash, lastSrc] = String(found.seedHash ?? '').split(':')
   if (found.status !== 'planned' && dbHash && hashOf(found) !== dbHash) { skipped.push(g.slug); continue } // edited in the admin panel
   if (lastSrc === src) {
+    // Review notes sit outside the content hash. Bring in seed notes only when they extend what's stored
+    // (e.g. an audit paragraph added in front), so nothing written in the admin panel is lost.
+    const stored = String((found as { reviewNotes?: string }).reviewNotes ?? '')
+    if (reviewNotes && reviewNotes !== stored && reviewNotes.endsWith(stored)) { await payload.update({ collection: 'guides', id: found.id, data: { reviewNotes } as never }); notesUpdated++ }
     if (found.status === 'published' && !found.lastReviewedAt) await payload.update({ collection: 'guides', id: found.id, data: { lastReviewedAt: lastReviewedAt ?? new Date().toISOString(), reviewedBy: reviewedBy ?? 'seed' } as never })
     continue
   }
@@ -115,5 +119,5 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   linked++
 }
 log(`related ✓  ${linked} guide(s) linked${missing.size ? `; not in the database yet (run their sync first): ${[...missing].join(', ')}` : ''}`)
-log(`guides ✓  ${planned} planned, ${created} created, ${updated} updated${skipped.length ? `, ${skipped.length} skipped (edited in admin: ${skipped.join(', ')})` : ''}`)
+log(`guides ✓  ${planned} planned, ${created} created, ${updated} updated${notesUpdated ? `, ${notesUpdated} review notes updated` : ''}${skipped.length ? `, ${skipped.length} skipped (edited in admin: ${skipped.join(', ')})` : ''}`)
 process.exit(0)

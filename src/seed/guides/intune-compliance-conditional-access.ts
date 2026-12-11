@@ -180,5 +180,5 @@ export const intuneComplianceConditionalAccess: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 90,
-  reviewNotes: 'Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: create compliance policy, Windows compliance settings, device compliance overview (tenant settings and defaults), and the Require compliant devices policy. The minimum OS version default is only an example build number; readers set their own.',
+  reviewNotes: 'Audit 11 Dec 2026 (build chat 2, focus plan C.2.4), admin only: checked all 10 steps against Learn (Intune compliance overview and create policy, Windows settings, the all-users compliant device CA template). Paths, the tenant-wide Not compliant setting (30 days default, 1–120) and the Directory Synchronization Accounts exclusion match. No changes needed. Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: create compliance policy, Windows compliance settings, device compliance overview (tenant settings and defaults), and the Require compliant devices policy. The minimum OS version default is only an example build number; readers set their own.',
 }
