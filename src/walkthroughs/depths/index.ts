@@ -5,7 +5,7 @@ import type { Scene, Step } from '../types'
  * `caption` is the Practitioner depth. Written by hand, checked against the same sources as the walkthrough;
  * each caption stays under the 260-character limit (validateScene checks).
  *
- * First batch: identity, DNS, TCP and TLS. Add more walkthroughs here, then run the walkthrough tests.
+ * First batch: identity (Kerberos), DNS, TCP and TLS. Second batch: OAuth with PKCE, SAML and OpenID Connect. Add more walkthroughs here, then run the walkthrough tests.
  */
 type Depths = NonNullable<Step['depths']>
 export const DEPTHS: Record<string, Record<string, Depths>> = {
@@ -41,6 +41,108 @@ export const DEPTHS: Record<string, Record<string, Depths>> = {
     resume: {
       beginner: 'Next time you visit, the browser can use a saved ticket to skip most of the setup, so the page starts loading sooner.',
       expert: 'NewSessionTicket is sent after the handshake. Resumption uses a PSK, ideally with (EC)DHE (psk_dhe_ke) for forward secrecy. 0-RTT early_data has no forward secrecy and can be replayed (RFC 8446 §8).',
+    },
+  },
+  'oauth2-authorisation-code-pkce': {
+    start: {
+      beginner: 'An app wants to look at some of your data in another service. Instead of asking for your password, it asks that service for a limited pass that works only for what it needs.',
+      expert: 'The authorization code grant (RFC 6749 §4.1) with PKCE (RFC 7636). RFC 9700, the OAuth security BCP, requires PKCE for public clients, recommends it for confidential ones and says not to use the implicit grant.',
+    },
+    pkce: {
+      beginner: 'The app makes up a secret and keeps it. It sends out only a scrambled fingerprint of it, so later it can prove it was the one that started the request.',
+      expert: 'code_verifier: 43–128 characters from [A-Z a-z 0-9 - . _ ~]. code_challenge = BASE64URL(SHA256(code_verifier)) with code_challenge_method=S256; “plain” is only for clients that can’t do SHA-256.',
+    },
+    authorize: {
+      beginner: 'The app sends you to the service’s own sign-in page, with a note saying which app is asking and what it wants to do.',
+      expert: 'response_type=code, client_id, redirect_uri, space-separated scope, state and code_challenge. RFC 9700 requires exact string matching of redirect_uri against registered values.',
+    },
+    consent: {
+      beginner: 'You sign in on the service’s page, not the app’s, so the app never sees your password. Then you agree to what the app asked for.',
+      expert: 'Authentication, MFA, Conditional Access and consent all happen at the authorisation server. The client receives no credentials, only the eventual tokens for the scopes granted.',
+    },
+    code: {
+      beginner: 'The service sends you back to the app with a one-time claim ticket. On its own the ticket isn’t a pass; it has to be swapped for one.',
+      expert: 'The code comes back in the redirect’s query string. RFC 6749 recommends a lifetime of at most 10 minutes; it’s single-use, and reuse must be refused, revoking tokens already issued from it where possible.',
+    },
+    redeem: {
+      beginner: 'The app swaps the claim ticket for a pass, and shows its original secret to prove the ticket is really its own.',
+      expert: 'POST /token (form-encoded): grant_type=authorization_code, code, redirect_uri, client_id, code_verifier. The server hashes the verifier and compares it with the stored challenge before issuing tokens.',
+    },
+    tokens: {
+      beginner: 'The app gets a pass that works for a short time, and often a second one it can use to get fresh passes without asking you again.',
+      expert: 'Response: access_token, token_type=Bearer, expires_in, scope and often refresh_token. RFC 9700: a public client’s refresh tokens must be sender-constrained or rotated on every use.',
+    },
+    call: {
+      beginner: 'The app shows the pass each time it asks for your data. The service checks the pass and hands over only what it allows.',
+      expert: 'Authorization: Bearer <token> (RFC 6750). A JWT access token is validated per RFC 9068: signature, iss, aud, exp and scope. Opaque tokens can be checked at an introspection endpoint (RFC 7662).',
+    },
+  },
+  'saml-single-sign-on': {
+    trust: {
+      beginner: 'Before anyone signs in, the app and your company’s sign-in service agree to trust each other, a bit like two offices swapping official stamps.',
+      expert: 'SAML 2.0 metadata exchanges entityIDs, the IdP’s SingleSignOnService endpoints and signing certificate, and the SP’s AssertionConsumerService URL. For a certificate rollover, publish the new one before switching.',
+    },
+    visit: {
+      beginner: 'You open the app, and it doesn’t know who you are yet.',
+      expert: 'With no session, the SP starts the Web Browser SSO profile. The deep link goes in RelayState, which the HTTP-Redirect binding limits to 80 bytes and the SP should protect against tampering.',
+    },
+    authnrequest: {
+      beginner: 'The app sends you over to the sign-in service with a note: “Please tell me who this is.”',
+      expert: 'HTTP-Redirect binding: the AuthnRequest is DEFLATE-compressed, base64- then URL-encoded into SAMLRequest. If signed, the signature travels in separate SigAlg and Signature query parameters.',
+    },
+    'sign-in': {
+      beginner: 'You sign in at your company’s sign-in page. If you already signed in there today for another app, you may not see anything at all.',
+      expert: 'The IdP may honour ForceAuthn or RequestedAuthnContext from the request. The method it used is reported in the assertion’s AuthnStatement as an AuthnContextClassRef.',
+    },
+    assertion: {
+      beginner: 'The sign-in service sends you back to the app carrying a signed note that says who you are. Your browser delivers it without you seeing it.',
+      expert: 'HTTP-POST binding: a base64 SAMLResponse in an auto-submitting form. Conditions (NotBefore, NotOnOrAfter, AudienceRestriction) and SubjectConfirmationData (Recipient, InResponseTo) bound it.',
+    },
+    validate: {
+      beginner: 'The app checks the stamp on the note is genuine, that the note is meant for it, and that it’s fresh. If anything is off, you don’t get in.',
+      expert: 'Check that the signature covers the element you consume (to defeat XML signature wrapping), trust only the metadata certificate, reject replayed assertion IDs and allow only a small clock skew.',
+    },
+    session: {
+      beginner: 'The app lets you in and remembers you for a while, so it doesn’t need to ask the sign-in service again on every click.',
+      expert: 'The SP session is the app’s own; SAML has no token refresh. Single Logout exists but is unreliable across many SPs, so session length and re-authentication are set in each app.',
+    },
+    'idp-initiated': {
+      beginner: 'You can also start from your company’s app portal. It works, but the app can’t tell whether it asked for you, so it’s a little easier to trick.',
+      expert: 'An unsolicited Response has no InResponseTo, so it can’t be tied to a request and is open to login CSRF and replay. SPs that accept it should demand short validity and one-time assertion IDs.',
+    },
+  },
+  'openid-connect-tokens': {
+    why: {
+      beginner: 'Plain OAuth gives an app a pass to your data but never tells it who you are. OpenID Connect adds a signed “this is who signed in” note just for the app.',
+      expert: 'OpenID Connect Core 1.0 layers on OAuth 2.0: scope openid makes the request an authentication request, and the ID token, a signed JWT, is its result. UserInfo is an OAuth-protected endpoint for claims.',
+    },
+    discovery: {
+      beginner: 'The app looks up the sign-in service’s public settings page to find where to send people and which keys to trust.',
+      expert: '/.well-known/openid-configuration (Discovery 1.0) lists issuer, authorization_endpoint, token_endpoint, jwks_uri, userinfo_endpoint and supported algorithms. Its issuer must match iss in tokens exactly.',
+    },
+    authorize: {
+      beginner: 'The app sends you to sign in, saying “please also tell me who this is,” and adds a random number it will look for later.',
+      expert: 'response_type=code with scope openid. The nonce binds the ID token to this browser session to stop replay. prompt, max_age and acr_values can ask for a fresh or stronger sign-in.',
+    },
+    code: {
+      beginner: 'After you sign in, you come back to the app with a one-time ticket, the same as in plain OAuth.',
+      expert: 'The code flow keeps tokens off the front channel. The implicit and hybrid flows return tokens in the redirect; RFC 9700 advises against returning access tokens that way.',
+    },
+    tokens: {
+      beginner: 'The app swaps the ticket and gets two different things: a note saying who you are, and a pass for the API.',
+      expert: 'The token response carries id_token, access_token, token_type, expires_in and optionally refresh_token. The ID token is always a signed JWT; the access token’s format is up to the provider.',
+    },
+    'id-token': {
+      beginner: 'The “who you are” note is addressed to the app. The app checks it’s genuine and meant for it, then signs you in.',
+      expert: 'Validate the signature with the jwks_uri key matching kid and an expected alg (never “none”), then iss, aud containing client_id, exp and nonce. sub is unique only within one issuer.',
+    },
+    'access-token': {
+      beginner: 'The pass is for the API, not the app. The app just hands it over without reading it.',
+      expert: 'Audience and scopes are the API’s business. Some providers issue access tokens a client can’t or shouldn’t validate, so read identity from the ID token or UserInfo, never the access token.',
+    },
+    mistakes: {
+      beginner: 'Two common mix-ups: showing the “who you are” note to the API, and treating the API pass as proof of who signed in. Each one is only for the party it was made for.',
+      expert: 'An API that accepts any token signed by the issuer without checking aud can be fed an ID token. Check aud and, for JWT access tokens, the typ header “at+jwt” (RFC 9068).',
     },
   },
   'dns-resolution': {
