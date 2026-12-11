@@ -20,6 +20,7 @@ import { getGuideScene } from '@/guides/scenes'
 import { trademarkLine } from '@/guides/vendors'
 import { DIFFICULTY_LABELS, GUIDE_CATEGORIES, GUIDE_TYPE_LABELS, type GuideCategory } from '@/guides/types'
 import GuideClient from '@/guides/components/GuideClient'
+import { TopAd, SidebarAd, EndAd } from '@/components/ads/PageAds'
 import GuideCard from '@/guides/components/GuideCard'
 import UsefulVote from '@/components/engage/UsefulVote'
 import ItemEngage from '@/components/engage/ItemEngage'
@@ -119,6 +120,7 @@ export default async function GuidePage({ params }: P) {
       <div className="gd-content">
       <InShort text={g.inShort} />
       <KeyPoints items={g.keyPoints} />
+      <TopAd pageType="guide" />
 
       <section className="gd-before" aria-labelledby="before-you-start">
         <h2 className="sub" id="before-you-start">Before you start</h2>
@@ -157,6 +159,7 @@ export default async function GuidePage({ params }: P) {
           <section aria-labelledby="sources"><h2 className="sub" id="sources">Sources</h2><ul className="gd-source-list">{sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul></section>
         )}
         <UsefulVote itemType="guide" itemId={doc.slug} />
+        <EndAd pageType="guide" />
         {tools.length > 0 && (
           <section aria-labelledby="tools"><h2 className="sub" id="tools">Tools for this</h2><div className="grid">{tools.map((a) => <AppCard key={a.id} app={a} />)}</div></section>
         )}
@@ -177,6 +180,7 @@ export default async function GuidePage({ params }: P) {
           <h2>On this page</h2>
           <ol>{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
         </nav>
+        <SidebarAd pageType="guide" />
         {tools.length > 0 && (
           <nav className="toc gd-side-tools" aria-labelledby="side-tools"><h2 id="side-tools">Free tools for this</h2>
             <ul>{tools.map((a) => <li key={a.id}><Link prefetch={false} href={`/apps/${a.slug}`}><span className="gd-glyph" aria-hidden="true">{a.icon || '⌘'}</span><span><b>{a.name}</b><small>{a.tagline}</small></span></Link></li>)}</ul>

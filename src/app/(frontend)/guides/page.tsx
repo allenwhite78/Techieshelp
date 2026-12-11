@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -6,6 +7,8 @@ import { collectionLd, pageMeta } from '@/lib/seo'
 import { HUB_MIN_GUIDES, getGuides, getVendors, vendorCounts } from '@/guides/data'
 import { GUIDE_CATEGORIES, type GuideCategory } from '@/guides/types'
 import GuideCard from '@/guides/components/GuideCard'
+import AdSlot from '@/components/AdSlot'
+import { LISTING_EVERY, LISTING_MAX } from '@/lib/adSlots'
 import GuideFilter from '@/guides/components/GuideFilter'
 import '@/guides/guides.css'
 
@@ -29,6 +32,21 @@ export default async function GuidesIndex() {
   const start = live.filter((g) => g.startHere).slice(0, 3)
   const cats = (Object.keys(GUIDE_CATEGORIES) as GuideCategory[]).filter((c) => all.some((g) => g.category === c))
   const byCat = (c: GuideCategory) => all.filter((g) => g.category === c).sort((a, b) => Number(b.status === 'published') - Number(a.status === 'published') || a.title.localeCompare(b.title))
+  // Listing cards between category sections (advertising v2 §2.2): one per 12 cards in total, at most 3,
+  // never after the last section. Only the first may show the house promo. Categories are short, so a
+  // per-grid card would never appear.
+  const adAfter = new Map<number, boolean>()
+  {
+    let seen = 0
+    let next = LISTING_EVERY
+    cats.forEach((c, i) => {
+      seen += byCat(c).length
+      if (seen >= next && i < cats.length - 1 && adAfter.size < LISTING_MAX) {
+        adAfter.set(i, adAfter.size === 0)
+        while (next <= seen) next += LISTING_EVERY
+      }
+    })
+  }
   const topVendors = vendors.filter((v) => (counts.get(v.slug) ?? 0) >= HUB_MIN_GUIDES).sort((a, b) => (counts.get(b.slug) ?? 0) - (counts.get(a.slug) ?? 0))
 
   return (
@@ -61,11 +79,14 @@ export default async function GuidesIndex() {
       )}
 
       <GuideFilter vendors={vendors.filter((v) => counts.get(v.slug)).map((v) => [v.slug, v.name])} categories={cats.map((c) => [c, GUIDE_CATEGORIES[c]])} />
-      {cats.map((c) => (
-        <section key={c} id={c} className="gd-group" data-guide-group aria-labelledby={`h-${c}`}>
-          <h2 className="sub" id={`h-${c}`}>{GUIDE_CATEGORIES[c]}</h2>
-          <div className="grid">{byCat(c).map((g) => <GuideCard key={g.id} g={g} />)}</div>
-        </section>
+      {cats.map((c, i) => (
+        <Fragment key={c}>
+          <section id={c} className="gd-group" data-guide-group aria-labelledby={`h-${c}`}>
+            <h2 className="sub" id={`h-${c}`}>{GUIDE_CATEGORIES[c]}</h2>
+            <div className="grid">{byCat(c).map((g) => <GuideCard key={g.id} g={g} />)}</div>
+          </section>
+          {adAfter.has(i) && <AdSlot pageType="listing" position="listingCard" className="ad-row" house={adAfter.get(i)} />}
+        </Fragment>
       ))}
     </div>
   )

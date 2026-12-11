@@ -1,5 +1,6 @@
 import Badges, { isNew } from '@/components/engage/Badges'
 import DownloadCount from '@/components/engage/DownloadCount'
+import { EndAd } from '@/components/ads/PageAds'
 import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
 import type { Metadata } from 'next'
@@ -156,6 +157,8 @@ export default async function CheatSheetPage({ params }: P) {
           ))}
         </ul>
       </section>
+
+      <EndAd pageType="cheatSheet" />
 
       {tools.length > 0 && (
         <section aria-labelledby="tools">
