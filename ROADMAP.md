@@ -879,7 +879,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-46 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+49 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -925,15 +925,15 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 40 | **WSUS for Windows updates** <br>`/guides/wsus-windows-updates` | G2 | deploy | ✅ Live |
 | 41 | **Hyper-V failover cluster** <br>`/guides/hyper-v-failover-cluster` | G2 | deploy | ✅ Live |
 | 42 | **DFS namespaces** <br>`/guides/dfs-namespaces` | G2 | deploy | ✅ Live |
-| 43 | **Exchange hybrid with Exchange Online** <br>`/guides/exchange-hybrid` | G2 | integrate | 📋 Planned |
+| 43 | **Exchange hybrid with Exchange Online** <br>`/guides/exchange-hybrid` | G2 | integrate | ✅ Live |
 | 44 | **Domain controller upgrade to a newer Windows Server** 🔒 <br>`/guides/domain-controller-upgrade` | G2 | migrate | 🛠 In development |
 | 45 | **Azure landing zone starter** <br>`/guides/azure-landing-zone-starter` | G2 | deploy | ✅ Live |
-| 46 | **Azure site-to-site VPN gateway** <br>`/guides/azure-site-to-site-vpn-gateway` | G2 | integrate | 📋 Planned |
+| 46 | **Azure site-to-site VPN gateway** <br>`/guides/azure-site-to-site-vpn-gateway` | G2 | integrate | ✅ Live |
 | 47 | **Azure private endpoint and private DNS** <br>`/guides/azure-private-endpoint-dns` | G2 | deploy | ✅ Live |
 | 48 | **Azure Bastion** <br>`/guides/azure-bastion` | G2 | deploy | ✅ Live |
 | 49 | **Azure Key Vault with managed identity** <br>`/guides/azure-key-vault-managed-identity` | G2 | deploy | ✅ Live |
 | 50 | **App Service with virtual network integration** <br>`/guides/azure-app-service-vnet-integration` | G2 | deploy | ✅ Live |
-| 51 | **AKS baseline cluster** <br>`/guides/aks-baseline-cluster` | G2 | deploy | 📋 Planned |
+| 51 | **AKS baseline cluster** <br>`/guides/aks-baseline-cluster` | G2 | deploy | ✅ Live |
 | 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | ✅ Live |
 | 53 | **Azure Site Recovery** <br>`/guides/azure-site-recovery` | G2 | deploy | ✅ Live |
 | 54 | **Azure budgets and cost alerts** <br>`/guides/azure-budgets-cost-alerts` | G2 | operate | ✅ Live |
