@@ -879,7 +879,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-31 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+36 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -905,18 +905,18 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 20 | **Defender for Office 365 preset security policies** <br>`/guides/defender-office-365-preset-policies` | G2 | baseline | ✅ Live |
 | 21 | **SharePoint and OneDrive external sharing lockdown** <br>`/guides/sharepoint-onedrive-external-sharing` | G2 | baseline | ✅ Live |
 | 22 | **Microsoft Purview sensitivity labels** <br>`/guides/purview-sensitivity-labels` | G2 | deploy | ✅ Live |
-| 23 | **Microsoft Purview data loss prevention (DLP)** <br>`/guides/purview-data-loss-prevention` | G2 | deploy | 📋 Planned |
+| 23 | **Microsoft Purview data loss prevention (DLP)** <br>`/guides/purview-data-loss-prevention` | G2 | deploy | ✅ Live |
 | 24 | **Microsoft Purview retention policies** <br>`/guides/purview-retention-policies` | G2 | deploy | ✅ Live |
 | 25 | **Teams external access and guest settings** <br>`/guides/teams-external-access-guest-settings` | G2 | baseline | ✅ Live |
 | 26 | **Shared mailboxes and room and resource mailboxes** <br>`/guides/exchange-shared-room-mailboxes` | G2 | deploy | ✅ Live |
-| 27 | **Windows Autopilot with Intune** <br>`/guides/intune-windows-autopilot` | G2 | deploy | 📋 Planned |
+| 27 | **Windows Autopilot with Intune** <br>`/guides/intune-windows-autopilot` | G2 | deploy | ✅ Live |
 | 28 | **Intune device compliance with Conditional Access** 🔒 <br>`/guides/intune-compliance-conditional-access` | G2 | integrate | 📋 Planned |
 | 29 | **BitLocker with Intune** <br>`/guides/intune-bitlocker` | G2 | baseline | ✅ Live |
 | 30 | **Windows LAPS with Intune** <br>`/guides/intune-windows-laps` | G2 | baseline | ✅ Live |
 | 31 | **Windows update rings and Autopatch** <br>`/guides/intune-windows-update-rings-autopatch` | G2 | operate | ✅ Live |
-| 32 | **iOS and Android app protection (MAM) policies** <br>`/guides/intune-app-protection-policies` | G2 | baseline | 📋 Planned |
+| 32 | **iOS and Android app protection (MAM) policies** <br>`/guides/intune-app-protection-policies` | G2 | baseline | ✅ Live |
 | 33 | **macOS enrolment basics with Intune** <br>`/guides/intune-macos-enrolment` | G2 | deploy | 📋 Planned |
-| 34 | **Defender for Endpoint onboarding with Intune** <br>`/guides/defender-endpoint-onboarding-intune` | G2 | deploy | 📋 Planned |
+| 34 | **Defender for Endpoint onboarding with Intune** <br>`/guides/defender-endpoint-onboarding-intune` | G2 | deploy | ✅ Live |
 | 35 | **Microsoft Defender Antivirus and ASR rules baseline** <br>`/guides/defender-antivirus-asr-baseline` | G2 | baseline | ✅ Live |
 | 36 | **A new Active Directory forest** <br>`/guides/active-directory-new-forest` | G2 | deploy | 📋 Planned |
 | 37 | **DNS and DHCP on Windows Server** <br>`/guides/windows-server-dns-dhcp` | G2 | deploy | 📋 Planned |
@@ -935,7 +935,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 50 | **App Service with virtual network integration** <br>`/guides/azure-app-service-vnet-integration` | G2 | deploy | ✅ Live |
 | 51 | **AKS baseline cluster** <br>`/guides/aks-baseline-cluster` | G2 | deploy | 📋 Planned |
 | 52 | **Azure Backup for virtual machines** <br>`/guides/azure-backup-vms` | G2 | deploy | ✅ Live |
-| 53 | **Azure Site Recovery** <br>`/guides/azure-site-recovery` | G2 | deploy | 📋 Planned |
+| 53 | **Azure Site Recovery** <br>`/guides/azure-site-recovery` | G2 | deploy | ✅ Live |
 | 54 | **Azure budgets and cost alerts** <br>`/guides/azure-budgets-cost-alerts` | G2 | operate | ✅ Live |
 | 55 | **Microsoft Defender for Cloud baseline** <br>`/guides/defender-for-cloud-baseline` | G2 | baseline | ✅ Live |
 | 56 | **Log Analytics workspace and alerts** <br>`/guides/azure-log-analytics-alerts` | G2 | deploy | ✅ Live |
