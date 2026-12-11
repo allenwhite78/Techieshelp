@@ -9,6 +9,7 @@ import { absoluteUrl } from '@/lib/site'
 import { guideSitemap } from '@/guides/sitemap'
 import { getForAudience } from '@/lib/shelves'
 import { MIN_INDEXABLE, ROLES } from '@/lib/roles'
+import { reviewSlug, reviewState, reviewYears } from '@/patch-tuesday/trends'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,6 +42,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sheets.filter((c) => getSheet(c.slug)).map((c) => ({ url: absoluteUrl(`/cheat-sheets/${c.slug}`), lastModified: new Date(contentDate(c)), changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...templates.map(({ doc }) => ({ url: absoluteUrl(`/templates/${doc.slug}`), lastModified: new Date(contentDate(doc)), changeFrequency: 'monthly' as const, priority: 0.8 })),
     ...patches.map((r, i) => ({ url: absoluteUrl(`/patch-tuesday/${r.slug}`), lastModified: new Date(r.contentUpdatedAt ?? r.updatedAt), changeFrequency: (i === 0 ? 'daily' : 'monthly') as 'daily' | 'monthly', priority: i === 0 ? 0.9 : 0.6 })),
+    ...reviewYears(patches)
+      .filter((y) => reviewState(patches, y).indexable)
+      .map((y) => {
+        const last = patches.find((r) => r.slug.startsWith(`${y}-`))!
+        return { url: absoluteUrl(`/patch-tuesday/${reviewSlug(y)}`), lastModified: new Date(last.contentUpdatedAt ?? last.updatedAt), changeFrequency: 'monthly' as const, priority: 0.7 }
+      }),
     ...guides,
     ...articles.docs.map((a) => ({ url: absoluteUrl(`/articles/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'monthly' as const, priority: 0.7 })),
     ...cats.map((c) => ({ url: absoluteUrl(`/topics/${c.slug}`), changeFrequency: 'weekly' as const, priority: 0.7 })),

@@ -44,6 +44,7 @@ import * as migration_20261210_150921_network_tools_a1 from './20261210_150921_n
 import * as migration_20261210_163407_nav_read_menu from './20261210_163407_nav_read_menu';
 import * as migration_20261210_211451_legal_pages from './20261210_211451_legal_pages';
 import * as migration_20261210_213206_ads_slots_v2 from './20261210_213206_ads_slots_v2';
+import * as migration_20261211_003128_patch_tuesday_reviews from './20261211_003128_patch_tuesday_reviews';
 
 export const migrations = [
   {
@@ -274,6 +275,11 @@ export const migrations = [
   {
     up: migration_20261210_213206_ads_slots_v2.up,
     down: migration_20261210_213206_ads_slots_v2.down,
-    name: '20261210_213206_ads_slots_v2'
+    name: '20261210_213206_ads_slots_v2',
+  },
+  {
+    up: migration_20261211_003128_patch_tuesday_reviews.up,
+    down: migration_20261211_003128_patch_tuesday_reviews.down,
+    name: '20261211_003128_patch_tuesday_reviews'
   },
 ];
