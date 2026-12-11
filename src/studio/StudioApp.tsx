@@ -93,7 +93,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   }, [project, filter])
   const notice: NoticeNotation[] = useMemo(() => [...new Set((project?.elements ?? []).map((e) => e.notation))] as NoticeNotation[], [project])
 
-  if (loading) return <div className="sd-loading">Opening Diagram Studio…</div>
+  if (loading) return <div className="sd-loading"><p>Opening Diagram Studio…</p><p className="muted">Draw architecture diagrams in your browser, starting from ready-made C4 and ArchiMate templates. Your projects are saved on this device, not on our servers.</p></div>
 
   return (
     <div className="sd-app">
