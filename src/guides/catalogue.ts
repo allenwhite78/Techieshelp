@@ -51,7 +51,7 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'intune-compliance-conditional-access', title: 'Intune device compliance with Conditional Access', wave: 'G2', category: 'endpoint', guideType: 'integrate', vendors: ['microsoft'], status: 'planned', lockoutRisk: true, notation: 'azure' },
   { slug: 'intune-bitlocker', title: 'BitLocker with Intune', wave: 'G2', category: 'endpoint', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'intune-windows-laps', title: 'Windows LAPS with Intune', wave: 'G2', category: 'endpoint', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
-  { slug: 'intune-windows-update-rings-autopatch', title: 'Windows update rings and Autopatch', wave: 'G2', category: 'endpoint', guideType: 'operate', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
+  { slug: 'intune-windows-update-rings-autopatch', title: 'Windows update rings and Autopatch', wave: 'G2', category: 'endpoint', guideType: 'operate', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'intune-app-protection-policies', title: 'iOS and Android app protection (MAM) policies', wave: 'G2', category: 'endpoint', guideType: 'baseline', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
   { slug: 'intune-macos-enrolment', title: 'macOS enrolment basics with Intune', wave: 'G2', category: 'endpoint', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
   { slug: 'defender-endpoint-onboarding-intune', title: 'Defender for Endpoint onboarding with Intune', wave: 'G2', category: 'endpoint-security', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
@@ -70,15 +70,15 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'azure-private-endpoint-dns', title: 'Azure private endpoint and private DNS', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-bastion', title: 'Azure Bastion', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-key-vault-managed-identity', title: 'Azure Key Vault with managed identity', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
-  { slug: 'azure-app-service-vnet-integration', title: 'App Service with virtual network integration', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
+  { slug: 'azure-app-service-vnet-integration', title: 'App Service with virtual network integration', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'aks-baseline-cluster', title: 'AKS baseline cluster', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-backup-vms', title: 'Azure Backup for virtual machines', wave: 'G2', category: 'backup', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-site-recovery', title: 'Azure Site Recovery', wave: 'G2', category: 'backup', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
   { slug: 'azure-budgets-cost-alerts', title: 'Azure budgets and cost alerts', wave: 'G2', category: 'azure', guideType: 'operate', vendors: ['azure'], status: 'live', notation: 'azure' },
-  { slug: 'defender-for-cloud-baseline', title: 'Microsoft Defender for Cloud baseline', wave: 'G2', category: 'azure', guideType: 'baseline', vendors: ['azure'], status: 'planned', notation: 'azure' },
+  { slug: 'defender-for-cloud-baseline', title: 'Microsoft Defender for Cloud baseline', wave: 'G2', category: 'azure', guideType: 'baseline', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-log-analytics-alerts', title: 'Log Analytics workspace and alerts', wave: 'G2', category: 'monitoring', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
-  { slug: 'azure-static-web-apps-entra-sign-in', title: 'Static Web Apps with Microsoft Entra sign-in', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
-  { slug: 'azure-arc-servers', title: 'Azure Arc-enabled servers', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'planned', notation: 'azure' },
+  { slug: 'azure-static-web-apps-entra-sign-in', title: 'Static Web Apps with Microsoft Entra sign-in', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
+  { slug: 'azure-arc-servers', title: 'Azure Arc-enabled servers', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
 ]
 
 export const guidePlan = (slug: string) => GUIDE_PLAN.find((g) => g.slug === slug)
