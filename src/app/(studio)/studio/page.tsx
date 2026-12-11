@@ -29,7 +29,7 @@ export default async function StudioPage() {
         }}
       />
       <h1 className="sr-only">Diagram Studio</h1>
-      <StudioApp enabled={{ c4: true, archimate: n.archimate, aws: n.aws, azure: n.azure }} />
+      <StudioApp enabled={{ c4: true, archimate: n.archimate, archimate4: n.archimate4, aws: n.aws, azure: n.azure }} />
     </>
   )
 }

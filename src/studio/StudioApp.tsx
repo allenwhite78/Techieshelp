@@ -1,15 +1,20 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ELEMENT } from '@/notation/archimate'
+import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import { ELEMENT, RELATION } from '@/notation/archimate'
 import TrademarkNotice, { type NoticeNotation } from '@/components/TrademarkNotice'
 import NewProjectPicker, { type EnabledNotations } from './NewProjectPicker'
+import EditorCanvas, { PALETTE_MIME } from './EditorCanvas'
 import { NOTATION_LABELS, orphans, projectFileName, whereUsed, type StudioElement, type StudioProject } from './model'
-import { C4_STYLE, renderView } from './render'
+import {
+  addElement, addToView, addView, archVersion, C4_NAMES, connect, deleteView, emptyHistory, GRID, moveNodes, record, redo, relationOptions,
+  removeFromModel, removeFromView, renameView, resizeNode, undo, updateElement, updateRelationship, type History, type RelationOption,
+} from './edit'
+import { paletteFor, searchPalette, type PaletteItem } from './palette'
 import { getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setLastOpened, type Snapshot } from './store'
 
-const typeLabel = (e: StudioElement) => (e.notation === 'archimate' ? ELEMENT[e.type]?.label ?? e.type : e.notation === 'c4' ? C4_STYLE[e.type]?.label ?? e.type : e.type)
+const typeLabel = (e: StudioElement) => (e.notation === 'archimate' ? ELEMENT[e.type]?.label ?? e.type : e.notation === 'c4' ? C4_NAMES[e.type] ?? e.type : e.type)
 
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
@@ -19,25 +24,68 @@ function download(name: string, text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1500)
 }
 
+type ConnectMenu = { from: string; to: string; x: number; y: number; options: RelationOption[] }
+const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
+
 /**
- * The Diagram Studio app (D2): opens a project from this browser's library, shows its views, model browser and
- * properties, autosaves, and keeps version history. Drawing on the canvas comes with the visual editor (D3).
+ * The Diagram Studio app: a project from this browser's library, with a palette, an editable canvas, a model
+ * browser and properties. Autosaves, keeps version history, and has undo and redo for every change.
  */
 export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   const [project, setProject] = useState<StudioProject | null>(null)
+  const projectRef = useRef<StudioProject | null>(null)
+  const hist = useRef<History>(emptyHistory())
+  const [histSize, setHistSize] = useState({ past: 0, future: 0 })
   const [loading, setLoading] = useState(true)
   const [picker, setPicker] = useState(false)
   const [viewId, setViewId] = useState('')
-  const [selected, setSelected] = useState<string | null>(null)
+  const [selected, setSelected] = useState<string[]>([])
+  const [selectedRel, setSelectedRel] = useState<string | null>(null)
+  const [tab, setTab] = useState<'shapes' | 'model'>('shapes')
   const [filter, setFilter] = useState('')
+  const [shapeQuery, setShapeQuery] = useState('')
+  const [armed, setArmed] = useState<PaletteItem | null>(null)
+  const [menu, setMenu] = useState<ConnectMenu | null>(null)
+  const [connectTo, setConnectTo] = useState('')
+  const [connectType, setConnectType] = useState('')
   const [zoom, setZoom] = useState<'fit' | '100'>('fit')
   const [memoryOnly, setMemoryOnly] = useState(false)
   const [snapshots, setSnapshots] = useState<Snapshot[] | null>(null)
   const [status, setStatus] = useState('')
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const nameInput = useRef<HTMLInputElement>(null)
+  const menuFirst = useRef<HTMLButtonElement>(null)
+
+  const syncHist = () => setHistSize({ past: hist.current.past.length, future: hist.current.future.length })
+
+  /** Show and autosave a new state. `before` records one undo step. */
+  const put = useCallback((next: StudioProject, before?: StudioProject) => {
+    const stamped = { ...next, updatedAt: new Date().toISOString() }
+    if (before) { hist.current = record(hist.current, before); syncHist() }
+    projectRef.current = stamped
+    setProject(stamped)
+    if (saveTimer.current) clearTimeout(saveTimer.current)
+    setStatus('Saving…')
+    saveTimer.current = setTimeout(() => { void saveProject(stamped).then(() => setStatus('Saved')) }, 600)
+  }, [])
+
+  /** Apply a change with one undo step. */
+  const change = useCallback((fn: (p: StudioProject) => StudioProject) => {
+    const cur = projectRef.current
+    if (!cur) return
+    const next = fn(cur)
+    if (next !== cur) put(next, cur)
+  }, [put])
+
+  /** Typing in a field: one undo step when the field gains focus, then live updates. */
+  const typingStart = () => { if (projectRef.current) { hist.current = record(hist.current, projectRef.current); syncHist() } }
+  const typing = (fn: (p: StudioProject) => StudioProject) => { const cur = projectRef.current; if (cur) put(fn(cur)) }
 
   const open = useCallback(async (p: StudioProject) => {
-    setProject(p); setViewId(p.views[0]?.id ?? ''); setSelected(null); setPicker(false); setSnapshots(null)
+    projectRef.current = p
+    hist.current = emptyHistory(); syncHist()
+    setProject(p); setViewId(p.views[0]?.id ?? ''); setSelected([]); setSelectedRel(null); setPicker(false); setSnapshots(null); setArmed(null)
+    setTab(p.elements.length ? 'model' : 'shapes')
     await setLastOpened(p.id)
     const url = new URL(window.location.href)
     url.searchParams.set('project', p.id); url.searchParams.delete('new')
@@ -56,17 +104,6 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
     })()
   }, [open])
 
-  const update = (change: (p: StudioProject) => StudioProject) => {
-    setProject((cur) => {
-      if (!cur) return cur
-      const next = { ...change(cur), updatedAt: new Date().toISOString() }
-      if (saveTimer.current) clearTimeout(saveTimer.current)
-      saveTimer.current = setTimeout(() => { void saveProject(next).then(() => setStatus('Saved')) }, 600)
-      setStatus('Saving…')
-      return next
-    })
-  }
-
   const create = async (p: StudioProject) => {
     await saveProject(p)
     await saveSnapshot(p, 'Created')
@@ -76,12 +113,45 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   // Automatic hourly snapshot while the project is open.
   useEffect(() => {
     if (!project) return
-    const t = setInterval(() => { void saveSnapshot(project, 'Automatic (hourly)') }, 60 * 60 * 1000)
+    const t = setInterval(() => { if (projectRef.current) void saveSnapshot(projectRef.current, 'Automatic (hourly)') }, 60 * 60 * 1000)
     return () => clearInterval(t)
-  }, [project])
+  }, [project?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const svg = useMemo(() => (project ? renderView(project, viewId) : ''), [project, viewId])
-  const el = project?.elements.find((e) => e.id === selected)
+  const doUndo = useCallback(() => {
+    const cur = projectRef.current
+    if (!cur) return
+    const r = undo(hist.current, cur)
+    hist.current = r.history; syncHist()
+    if (r.project) { put(r.project); setStatus('Undone') }
+  }, [put])
+  const doRedo = useCallback(() => {
+    const cur = projectRef.current
+    if (!cur) return
+    const r = redo(hist.current, cur)
+    hist.current = r.history; syncHist()
+    if (r.project) { put(r.project); setStatus('Redone') }
+  }, [put])
+
+  // Undo and redo work anywhere except while typing in a field (the field's own undo wins there).
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || isTyping(e.target)) return
+      const k = e.key.toLowerCase()
+      if (k === 'z' && !e.shiftKey) { e.preventDefault(); doUndo() } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); doRedo() }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [doUndo, doRedo])
+
+  useEffect(() => { if (menu) menuFirst.current?.focus() }, [menu])
+
+  const version = project ? archVersion(project) : '3.2'
+  const palette = useMemo(() => (project ? searchPalette(paletteFor(project.notation, enabled, version), shapeQuery) : []), [project, enabled, version, shapeQuery])
+  const allowedShapes = useMemo(() => new Set((project ? paletteFor(project.notation, enabled, version) : []).flatMap((g) => g.items.map((i) => `${i.notation}:${i.type}`))), [project, enabled, version])
+  const view = project?.views.find((v) => v.id === viewId) ?? project?.views[0]
+  const el = selected.length === 1 ? project?.elements.find((e) => e.id === selected[0]) : undefined
+  const rel = selectedRel ? project?.relationships.find((r) => r.id === selectedRel) : undefined
+  const nameOf = (id: string) => project?.elements.find((e) => e.id === id)?.name || '(unnamed)'
   const groups = useMemo(() => {
     const m = new Map<string, StudioElement[]>()
     for (const e of project?.elements ?? []) {
@@ -92,6 +162,70 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
     return [...m].sort((a, b) => a[0].localeCompare(b[0]))
   }, [project, filter])
   const notice: NoticeNotation[] = useMemo(() => [...new Set((project?.elements ?? []).map((e) => e.notation))] as NoticeNotation[], [project])
+  const onView = new Set(view?.nodes.map((n) => n.element) ?? [])
+  const connectOptions = el && connectTo && project ? relationOptions(project, el.id, connectTo) : []
+
+  const select = (ids: string[], r: string | null = null) => { setSelected(ids); setSelectedRel(r); setConnectTo(''); setConnectType('') }
+
+  const place = (item: PaletteItem, x: number, y: number) => {
+    const cur = projectRef.current
+    if (!cur || !view || !allowedShapes.has(`${item.notation}:${item.type}`)) return
+    const r = addElement(cur, view.id, { notation: item.notation, type: item.type }, x, y)
+    put(r.project, cur)
+    select([r.id])
+    setArmed(null)
+    setStatus(`Added ${item.label}`)
+  }
+
+  const finishConnect = (from: string, to: string, type: string) => {
+    const cur = projectRef.current
+    if (!cur || !view) return
+    const r = connect(cur, view.id, from, to, type)
+    if (r.error) { setStatus(r.error); return }
+    put(r.project, cur)
+    select([], r.id!)
+    setMenu(null)
+    setStatus(`Connected ${nameOf(from)} to ${nameOf(to)}`)
+  }
+
+  const requestConnect = (from: string, to: string, x: number, y: number) => {
+    const cur = projectRef.current
+    if (!cur) return
+    const options = relationOptions(cur, from, to)
+    if (!options.length) { setStatus('ArchiMate doesn’t allow any relationship between those two elements.'); return }
+    if (options.length === 1 && options[0]!.type === 'rel') { finishConnect(from, to, 'rel'); return }
+    setMenu({ from, to, x: Math.min(x, window.innerWidth - 300), y: Math.min(y, window.innerHeight - 380), options })
+  }
+
+  const canvasKey = (e: KeyboardEvent<HTMLDivElement>, centre: { x: number; y: number }) => {
+    if (!view) return
+    if (e.key === 'Escape') { setArmed(null); select([]); return }
+    if (e.key === 'Enter' && armed) { e.preventDefault(); place(armed, centre.x, centre.y); return }
+    if ((e.key === 'Delete' || e.key === 'Backspace') && (selected.length || selectedRel)) {
+      e.preventDefault()
+      change((p) => removeFromView(p, view.id, selectedRel ? [selectedRel] : selected))
+      select([])
+      setStatus('Removed from this view (still in the model)')
+      return
+    }
+    const d: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+    const dir = d[e.key]
+    if (!dir || !selected.length) return
+    e.preventDefault()
+    const step = e.shiftKey ? 1 : GRID
+    if (e.altKey && selected.length === 1) {
+      const n = view.nodes.find((x) => x.element === selected[0])
+      if (n) change((p) => resizeNode(p, view.id, n.element, n.w + dir[0] * step, n.h + dir[1] * step, !e.shiftKey))
+    } else {
+      change((p) => moveNodes(p, view.id, selected, dir[0] * step, dir[1] * step, !e.shiftKey))
+    }
+  }
+
+  const centreOfView = () => {
+    if (!view?.nodes.length) return { x: 400, y: 250 }
+    const xs = view.nodes.map((n) => n.x + n.w), ys = view.nodes.map((n) => n.y + n.h)
+    return { x: Math.max(...xs) + 140, y: Math.min(...view.nodes.map((n) => n.y)) + 40 + (Math.max(...ys) - Math.min(...view.nodes.map((n) => n.y))) / 2 }
+  }
 
   if (loading) return <div className="sd-loading"><p>Opening Diagram Studio…</p><p className="muted">Draw architecture diagrams in your browser, starting from ready-made C4 and ArchiMate templates. Your projects are saved on this device, not on our servers.</p></div>
 
@@ -100,16 +234,23 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
       <header className="sd-bar">
         <Link href="/" className="sd-logo" title="Back to Techies Help">th</Link>
         {project ? (
-          <input className="sd-name" aria-label="Project name" value={project.name} maxLength={200} onChange={(e) => update((p) => ({ ...p, name: e.target.value }))} />
+          <input className="sd-name" aria-label="Project name" value={project.name} maxLength={200} onFocus={typingStart} onChange={(e) => typing((p) => ({ ...p, name: e.target.value }))} />
         ) : <span className="sd-name">Diagram Studio</span>}
-        {project && <span className="chip sd-notation">{NOTATION_LABELS[project.notation]}</span>}
+        {project && <span className="chip sd-notation">{NOTATION_LABELS[project.notation]}{project.notation === 'archimate' ? ` ${version}` : ''}</span>}
         <nav className="sd-menu" aria-label="Studio">
           <button type="button" className="btn ghost sm" onClick={() => setPicker(true)}>New</button>
           <Link className="btn ghost sm" href="/studio/projects">Projects</Link>
           {project && <>
-            <button type="button" className="btn ghost sm" onClick={() => { void saveSnapshot(project, 'Saved by you').then(() => setStatus('Snapshot saved')) }}>Save snapshot</button>
-            <button type="button" className="btn ghost sm" onClick={() => { void listSnapshots(project.id).then(setSnapshots) }}>History</button>
-            <button type="button" className="btn ghost sm" onClick={() => download(projectFileName(project), JSON.stringify(project, null, 2))}>Download project</button>
+            <button type="button" className="btn ghost sm" onClick={doUndo} disabled={!histSize.past} title="Undo (Ctrl+Z)">Undo</button>
+            <button type="button" className="btn ghost sm" onClick={doRedo} disabled={!histSize.future} title="Redo (Ctrl+Y)">Redo</button>
+            <details className="sd-help">
+              <summary className="btn ghost sm">Project</summary>
+              <div className="sd-help-menu">
+                <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); void saveSnapshot(project, 'Saved by you').then(() => setStatus('Snapshot saved')) }}>Save a snapshot</button>
+                <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); void listSnapshots(project.id).then(setSnapshots) }}>Version history</button>
+                <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); download(projectFileName(project), JSON.stringify(project, null, 2)) }}>Download project file</button>
+              </div>
+            </details>
           </>}
           <details className="sd-help">
             <summary className="btn ghost sm">Help</summary>
@@ -126,40 +267,95 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
         <Link href="/" className="btn ghost sm sd-back">Back to Techies Help</Link>
       </header>
 
-      {memoryOnly && <p className="sd-banner" role="alert">This browser isn’t letting us save projects, so your work only lasts until you close this tab. Use <b>Download project</b> to keep a copy.</p>}
+      {memoryOnly && <p className="sd-banner" role="alert">This browser isn’t letting us save projects, so your work only lasts until you close this tab. Use <b>Project → Download project file</b> to keep a copy.</p>}
 
-      {project ? (
+      {project && view ? (
         <div className="sd-main">
-          <aside className="sd-side" aria-label="Model">
-            <h2 className="sd-h">Model</h2>
-            <input type="search" className="sd-search" placeholder="Find an element" aria-label="Find an element" value={filter} onChange={(e) => setFilter(e.target.value)} />
-            {groups.map(([k, list]) => (
-              <details key={k} open>
-                <summary>{k} <span className="muted">{list.length}</span></summary>
-                <ul>
-                  {list.map((e) => <li key={e.id}><button type="button" className={`sd-item${selected === e.id ? ' on' : ''}`} onClick={() => setSelected(e.id)}>{e.name || '(unnamed)'}</button></li>)}
-                </ul>
-              </details>
-            ))}
-            {!project.elements.length && <p className="muted">No elements yet. The visual editor (coming next) lets you draw them; for now, start from a template.</p>}
-            {orphans(project).length > 0 && <p className="muted">{orphans(project).length} element{orphans(project).length === 1 ? '' : 's'} not in any view.</p>}
+          <aside className="sd-side" aria-label="Shapes and model">
+            <div className="sd-tabs" role="tablist" aria-label="Side panel">
+              <button type="button" role="tab" aria-selected={tab === 'shapes'} className={`chip-btn${tab === 'shapes' ? ' on' : ''}`} onClick={() => setTab('shapes')}>Shapes</button>
+              <button type="button" role="tab" aria-selected={tab === 'model'} className={`chip-btn${tab === 'model' ? ' on' : ''}`} onClick={() => setTab('model')}>Model <span className="muted">{project.elements.length}</span></button>
+            </div>
+            {tab === 'shapes' ? (
+              <div role="tabpanel" aria-label="Shapes">
+                <input type="search" className="sd-search" placeholder="Find a shape" aria-label="Find a shape" value={shapeQuery} onChange={(e) => setShapeQuery(e.target.value)} />
+                <p className="muted sd-tip">{armed ? <>Click the canvas to place <b>{armed.label}</b>, or press Enter on the canvas. Esc cancels.</> : 'Drag a shape onto the canvas, or click it and then click where it goes.'}</p>
+                {palette.map((g) => (
+                  <details key={g.title} open={Boolean(shapeQuery) || g.notation === project.notation}>
+                    <summary>{g.title} <span className="muted">{g.items.length}</span></summary>
+                    <ul className="sd-palette">
+                      {g.items.map((i) => (
+                        <li key={i.type}>
+                          <button
+                            type="button"
+                            draggable
+                            aria-pressed={armed?.type === i.type && armed.notation === i.notation}
+                            className={`sd-shape sd-shape-${i.notation}${armed?.type === i.type && armed.notation === i.notation ? ' on' : ''}`}
+                            title={i.hint}
+                            onDragStart={(e) => { e.dataTransfer.setData(PALETTE_MIME, JSON.stringify(i)); e.dataTransfer.effectAllowed = 'copy' }}
+                            onClick={() => setArmed(armed?.type === i.type && armed.notation === i.notation ? null : i)}
+                          >{i.label}</button>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+                {!palette.length && <p className="muted">No shapes match.</p>}
+                <p className="muted sd-tip">AWS and Azure icons arrive with the next Studio release.</p>
+              </div>
+            ) : (
+              <div role="tabpanel" aria-label="Model">
+                <input type="search" className="sd-search" placeholder="Find an element" aria-label="Find an element" value={filter} onChange={(e) => setFilter(e.target.value)} />
+                {groups.map(([k, list]) => (
+                  <details key={k} open>
+                    <summary>{k} <span className="muted">{list.length}</span></summary>
+                    <ul>
+                      {list.map((e) => (
+                        <li key={e.id} className="sd-row">
+                          <button type="button" className={`sd-item${selected.includes(e.id) ? ' on' : ''}`} onClick={() => select([e.id])}>{e.name || '(unnamed)'}</button>
+                          {!onView.has(e.id) && <button type="button" className="sd-add" aria-label={`Add ${e.name} to this view`} title="Add to this view" onClick={() => { const c = centreOfView(); change((p) => addToView(p, view.id, e.id, c.x, c.y)); select([e.id]) }}>+</button>}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ))}
+                {!project.elements.length && <p className="muted">No elements yet. Add shapes from the Shapes tab.</p>}
+                {orphans(project).length > 0 && <p className="muted">{orphans(project).length} element{orphans(project).length === 1 ? '' : 's'} not in any view.</p>}
+              </div>
+            )}
           </aside>
 
           <section className="sd-canvas-wrap" aria-label="Diagram">
             <div className="sd-views" role="tablist" aria-label="Views">
-              {project.views.map((v) => <button key={v.id} type="button" role="tab" aria-selected={v.id === viewId} className={`chip-btn${v.id === viewId ? ' on' : ''}`} onClick={() => setViewId(v.id)}>{v.name}</button>)}
+              {project.views.map((v) => <button key={v.id} type="button" role="tab" aria-selected={v.id === view.id} className={`chip-btn${v.id === view.id ? ' on' : ''}`} onClick={() => { setViewId(v.id); select([]) }} onDoubleClick={() => { const n = prompt('View name', v.name); if (n?.trim()) change((p) => renameView(p, v.id, n.trim())) }}>{v.name}</button>)}
+              <button type="button" className="chip-btn" onClick={() => { const cur = projectRef.current; if (!cur) return; const r = addView(cur); put(r.project, cur); setViewId(r.id); select([]) }}>+ View</button>
+              <details className="sd-help">
+                <summary className="chip-btn" aria-label="View options">…</summary>
+                <div className="sd-help-menu">
+                  <button type="button" onClick={() => { const n = prompt('View name', view.name); if (n?.trim()) change((p) => renameView(p, view.id, n.trim())) }}>Rename this view</button>
+                  {project.views.length > 1 && <button type="button" onClick={() => { if (confirm(`Delete the view “${view.name}”? Its elements stay in the model.`)) { change((p) => deleteView(p, view.id)); setViewId(project.views.find((v) => v.id !== view.id)!.id) } }}>Delete this view</button>}
+                </div>
+              </details>
               <span className="sd-spacer" />
               <button type="button" className={`chip-btn${zoom === 'fit' ? ' on' : ''}`} onClick={() => setZoom('fit')}>Fit</button>
               <button type="button" className={`chip-btn${zoom === '100' ? ' on' : ''}`} onClick={() => setZoom('100')}>100%</button>
             </div>
-            <div
-              className={`sd-canvas${zoom === 'fit' ? ' fit' : ''}`}
-              tabIndex={0}
-              aria-label="Diagram canvas. Select an element to see its properties."
-              onClick={(e) => { const g = (e.target as Element).closest('[data-el]'); setSelected(g?.getAttribute('data-el') ?? null) }}
-              dangerouslySetInnerHTML={{ __html: svg }}
+            <EditorCanvas
+              project={project}
+              viewId={view.id}
+              zoom={zoom}
+              selected={selected}
+              selectedRel={selectedRel}
+              armed={armed}
+              onSelect={(ids, r) => select(ids, r ?? null)}
+              onChange={(next, before) => put(next, before)}
+              onPlace={place}
+              onConnect={requestConnect}
+              onRename={(id) => { select([id]); setTimeout(() => nameInput.current?.select(), 0) }}
+              onKeyDown={canvasKey}
             />
-            <p className="muted sd-note">Viewing mode: the visual editor (drag, connect, resize) is the next Studio release. Names and documentation can be edited in the Properties panel.</p>
+            <p className="muted sd-phone-note">Editing works best on a tablet or computer. On a phone you can view, select and rename.</p>
+            <p id="sd-canvas-help" className="muted sd-note">Drag to move (Alt turns off snapping) · drag the corner to resize · drag the blue dot onto another shape to connect · Shift-click to select several · Delete removes from this view · Ctrl+Z undoes.</p>
             {notice.length > 0 && <TrademarkNotice notations={notice} />}
           </section>
 
@@ -168,13 +364,55 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
             {el ? (
               <form onSubmit={(e) => e.preventDefault()}>
                 <p className="muted">{NOTATION_LABELS[el.notation]} · {typeLabel(el)}</p>
-                <label>Name<input value={el.name} maxLength={200} onChange={(e) => update((p) => ({ ...p, elements: p.elements.map((x) => (x.id === el.id ? { ...x, name: e.target.value } : x)) }))} /></label>
-                {el.notation === 'c4' && <label>Technology<input value={el.technology ?? ''} maxLength={120} onChange={(e) => update((p) => ({ ...p, elements: p.elements.map((x) => (x.id === el.id ? { ...x, technology: e.target.value } : x)) }))} /></label>}
-                <label>Description<textarea rows={3} value={el.description ?? ''} maxLength={1000} onChange={(e) => update((p) => ({ ...p, elements: p.elements.map((x) => (x.id === el.id ? { ...x, description: e.target.value } : x)) }))} /></label>
-                <label>Documentation<textarea rows={6} value={el.documentation ?? ''} maxLength={20000} onChange={(e) => update((p) => ({ ...p, elements: p.elements.map((x) => (x.id === el.id ? { ...x, documentation: e.target.value } : x)) }))} /></label>
+                <label>Name<input ref={nameInput} value={el.name} maxLength={200} onFocus={typingStart} onChange={(e) => typing((p) => updateElement(p, el.id, { name: e.target.value }))} /></label>
+                {el.notation === 'c4' && <label>Technology<input value={el.technology ?? ''} maxLength={120} onFocus={typingStart} onChange={(e) => typing((p) => updateElement(p, el.id, { technology: e.target.value }))} /></label>}
+                <label>Description<textarea rows={3} value={el.description ?? ''} maxLength={1000} onFocus={typingStart} onChange={(e) => typing((p) => updateElement(p, el.id, { description: e.target.value }))} /></label>
+                <label>Documentation<textarea rows={5} value={el.documentation ?? ''} maxLength={20000} onFocus={typingStart} onChange={(e) => typing((p) => updateElement(p, el.id, { documentation: e.target.value }))} /></label>
                 <p className="muted">Shown in {whereUsed(project, el.id).map((v) => v.name).join(', ') || 'no views'}.</p>
+
+                {onView.has(el.id) && (
+                  <fieldset className="sd-connect">
+                    <legend>Connect to</legend>
+                    <select aria-label="Element to connect to" value={connectTo} onChange={(e) => { setConnectTo(e.target.value); setConnectType('') }}>
+                      <option value="">Choose an element…</option>
+                      {view.nodes.filter((n) => n.element !== el.id).map((n) => <option key={n.element} value={n.element}>{nameOf(n.element)}</option>)}
+                    </select>
+                    {connectTo && (connectOptions.length ? (
+                      <>
+                        <select aria-label="Relationship" value={connectType || connectOptions[0]!.type} onChange={(e) => setConnectType(e.target.value)}>
+                          {connectOptions.map((o) => <option key={o.type} value={o.type}>{o.label}</option>)}
+                        </select>
+                        <button type="button" className="btn sm" onClick={() => finishConnect(el.id, connectTo, connectType || connectOptions[0]!.type)}>Connect</button>
+                      </>
+                    ) : <p className="muted">ArchiMate doesn’t allow a relationship from {typeLabel(el)} to that element.</p>)}
+                  </fieldset>
+                )}
+
+                <div className="sd-actions">
+                  {onView.has(el.id) && <button type="button" className="btn ghost sm" onClick={() => { change((p) => removeFromView(p, view.id, [el.id])); select([]) }}>Remove from view</button>}
+                  <button type="button" className="btn ghost sm sd-danger" onClick={() => { if (confirm(`Delete “${el.name}” from the whole project, with its relationships?`)) { change((p) => removeFromModel(p, [el.id])); select([]) } }}>Delete from model</button>
+                </div>
               </form>
-            ) : <p className="muted">Select an element in the model or on the canvas.</p>}
+            ) : rel ? (
+              <form onSubmit={(e) => e.preventDefault()}>
+                <p className="muted">{rel.notation === 'archimate' ? `ArchiMate · ${RELATION[rel.type]?.label ?? rel.type}` : 'Relationship'}</p>
+                <p>{nameOf(rel.source)} → {nameOf(rel.target)}</p>
+                {rel.notation === 'archimate' && RELATION[rel.type]?.note && <p className="muted">{RELATION[rel.type]!.note}</p>}
+                <label>{rel.notation === 'archimate' ? 'Name' : 'Description'}<input value={rel.name ?? ''} maxLength={200} onFocus={typingStart} onChange={(e) => typing((p) => updateRelationship(p, rel.id, { name: e.target.value }))} /></label>
+                {rel.notation !== 'archimate' && <label>Technology<input value={rel.technology ?? ''} maxLength={120} onFocus={typingStart} onChange={(e) => typing((p) => updateRelationship(p, rel.id, { technology: e.target.value }))} /></label>}
+                <div className="sd-actions">
+                  <button type="button" className="btn ghost sm" onClick={() => { change((p) => removeFromView(p, view.id, [rel.id])); select([]) }}>Remove from view</button>
+                  <button type="button" className="btn ghost sm sd-danger" onClick={() => { change((p) => removeFromModel(p, [rel.id])); select([]) }}>Delete from model</button>
+                </div>
+              </form>
+            ) : selected.length > 1 ? (
+              <div>
+                <p>{selected.length} elements selected.</p>
+                <div className="sd-actions">
+                  <button type="button" className="btn ghost sm" onClick={() => { change((p) => removeFromView(p, view.id, selected)); select([]) }}>Remove from view</button>
+                </div>
+              </div>
+            ) : <p className="muted">Select a shape or a line to see its properties.</p>}
             {snapshots && (
               <div className="sd-history">
                 <h2 className="sd-h">History</h2>
@@ -183,7 +421,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
                     {snapshots.map((s) => (
                       <li key={s.at}>
                         <span>{new Date(s.at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })} · {s.label}</span>
-                        <button type="button" className="btn ghost sm" onClick={() => { if (confirm('Restore this version? Your current version is saved to history first.')) { void saveSnapshot(project, 'Before restore').then(() => { update(() => ({ ...structuredClone(s.project), id: project.id })); setViewId(s.project.views[0]?.id ?? '') }) } }}>Restore</button>
+                        <button type="button" className="btn ghost sm" onClick={() => { if (confirm('Restore this version? Your current version is saved to history first.')) { void saveSnapshot(project, 'Before restore').then(() => { change(() => ({ ...structuredClone(s.project), id: project.id })); setViewId(s.project.views[0]?.id ?? ''); select([]) }) } }}>Restore</button>
                       </li>
                     ))}
                   </ul>
@@ -194,6 +432,15 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
         </div>
       ) : (
         <div className="sd-empty"><p>Pick a notation and a starting point to begin.</p><button type="button" className="btn primary" onClick={() => setPicker(true)}>New diagram</button></div>
+      )}
+
+      {menu && (
+        <div className="sd-relmenu" role="dialog" aria-label={`Connect ${nameOf(menu.from)} to ${nameOf(menu.to)}`} style={{ left: menu.x, top: menu.y }} onKeyDown={(e) => { if (e.key === 'Escape') setMenu(null) }}>
+          <p className="sd-relmenu-h">{nameOf(menu.from)} → {nameOf(menu.to)}</p>
+          {menu.options.map((o, i) => <button key={o.type} ref={i === 0 ? menuFirst : undefined} type="button" onClick={() => finishConnect(menu.from, menu.to, o.type)}>{o.label}</button>)}
+          {project?.notation === 'archimate' && version === '4' && <p className="muted sd-relmenu-note">ArchiMate 4 checks are guidance, not the official relationship table.</p>}
+          <button type="button" className="sd-relmenu-cancel" onClick={() => setMenu(null)}>Cancel</button>
+        </div>
       )}
 
       {picker && <NewProjectPicker enabled={enabled} onCreate={(p) => void create(p)} onClose={project ? () => setPicker(false) : undefined} />}

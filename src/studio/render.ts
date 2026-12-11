@@ -80,7 +80,15 @@ function edgePoint(a: ViewNode, b: ViewNode): [number, number] {
   return [ax + dx * s, ay + dy * s]
 }
 
-export type RenderViewOpts = { /** Small preview: no relationship labels. */ thumbnail?: boolean; pad?: number }
+export type RenderViewOpts = {
+  /** Small preview: no relationship labels. */
+  thumbnail?: boolean
+  pad?: number
+  /** Editor: a fixed viewBox (kept still while dragging). */
+  bounds?: { x: number; y: number; w: number; h: number }
+  /** Editor: selection outlines, line hit areas, and resize and connect handles. */
+  edit?: { selected: string[]; selectedRel?: string | null; preview?: { from: string; x: number; y: number } | null; target?: string | null }
+}
 
 /** The view's bounding box, for the viewBox. */
 export function viewBounds(v: StudioView, pad = 30) {
@@ -96,7 +104,7 @@ export function renderView(p: StudioProject, viewId: string, o: RenderViewOpts =
   const els = new Map(p.elements.map((e) => [e.id, e]))
   const rels = new Map(p.relationships.map((r) => [r.id, r]))
   const at = new Map(v.nodes.map((n) => [n.element, n]))
-  const b = viewBounds(v, o.pad ?? 30)
+  const b = o.bounds ?? viewBounds(v, o.pad ?? 30)
   const parts: string[] = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f1(b.x)} ${f1(b.y)} ${f1(b.w)} ${f1(b.h)}" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img" aria-label="${esc(`${p.name}: ${v.name}`)}">`,
     `<title>${esc(`${p.name}: ${v.name}`)}</title>`,
@@ -131,6 +139,7 @@ export function renderView(p: StudioProject, viewId: string, o: RenderViewOpts =
     } else {
       parts.push(`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#c4-arrow)"/>`)
     }
+    if (o.edit) parts.push(`<path data-rel="${esc(r.id)}" d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" fill="none" stroke="${o.edit.selectedRel === r.id ? '#0EA5E9' : 'transparent'}" stroke-opacity="${o.edit.selectedRel === r.id ? 0.5 : 1}" stroke-width="10" style="cursor:pointer"/>`)
     const label = [r.name ?? '', r.technology ? `[${r.technology}]` : ''].filter((l): l is string => Boolean(l))
     if (!o.thumbnail && label.length) {
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2
@@ -139,6 +148,33 @@ export function renderView(p: StudioProject, viewId: string, o: RenderViewOpts =
     }
   }
   for (const n of ordered.filter((x) => !x.container)) parts.push(drawNode(n))
+  if (o.edit) parts.push(editOverlay(v, o.edit))
   parts.push('</svg>')
   return parts.join('')
+}
+
+/** Selection outlines and handles. The handles carry data-handle so the canvas knows what was grabbed. */
+function editOverlay(v: StudioView, e: NonNullable<RenderViewOpts['edit']>): string {
+  const out: string[] = []
+  const at = new Map(v.nodes.map((n) => [n.element, n]))
+  for (const id of e.selected) {
+    const n = at.get(id)
+    if (n) out.push(`<rect x="${f1(n.x - 4)}" y="${f1(n.y - 4)}" width="${f1(n.w + 8)}" height="${f1(n.h + 8)}" rx="6" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="5 3" pointer-events="none"/>`)
+  }
+  if (e.target) {
+    const n = at.get(e.target)
+    if (n) out.push(`<rect x="${f1(n.x - 5)}" y="${f1(n.y - 5)}" width="${f1(n.w + 10)}" height="${f1(n.h + 10)}" rx="6" fill="none" stroke="#16A34A" stroke-width="3" pointer-events="none"/>`)
+  }
+  if (e.preview) {
+    const n = at.get(e.preview.from)
+    if (n) out.push(`<path d="M${f1(n.x + n.w / 2)} ${f1(n.y + n.h / 2)}L${f1(e.preview.x)} ${f1(e.preview.y)}" stroke="#0EA5E9" stroke-width="2" stroke-dasharray="6 4" fill="none" pointer-events="none"/>`)
+  }
+  if (e.selected.length === 1 && !e.preview) {
+    const n = at.get(e.selected[0]!)
+    if (n) {
+      out.push(`<rect data-handle="resize" x="${f1(n.x + n.w - 5)}" y="${f1(n.y + n.h - 5)}" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="2" style="cursor:nwse-resize"><title>Drag to resize</title></rect>`)
+      out.push(`<circle data-handle="connect" cx="${f1(n.x + n.w + 14)}" cy="${f1(n.y + n.h / 2)}" r="8" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2" style="cursor:crosshair"><title>Drag to another shape to connect</title></circle>`)
+    }
+  }
+  return `<g class="sd-overlay">${out.join('')}</g>`
 }
