@@ -1,0 +1,49 @@
+# Domain Health Hall of Fame (competitive improvements §3). Verifies opt-in claims and re-checks listed domains.
+# Everything runs here, never on the droplet: DNS lookups go to public DNS-over-HTTPS, RPKI to RIPEstat and the
+# security.txt request to each domain itself. Results are saved through the Payload API as the least-privilege
+# "domain-health-bot" user (repository secret PAYLOAD_DOMAIN_HEALTH_BOT_KEY).
+#
+# Daily at 06:40 UTC: pending claims are checked every day (expiring after 14 days); listed domains weekly.
+name: Domain Health Hall of Fame
+
+on:
+  schedule:
+    - cron: '40 6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Check and print only: save nothing.'
+        type: boolean
+        default: false
+      setup_check:
+        description: 'Only check the setup (site reachable, key set, key is the domain-health-bot).'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: domain-health-hall-of-fame
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
+      - name: Check claims and listed domains
+        run: npx tsx scripts/domain-health-hof/run.ts
+        env:
+          PAYLOAD_URL: https://techieshelp.com
+          PAYLOAD_DOMAIN_HEALTH_BOT_KEY: ${{ secrets.PAYLOAD_DOMAIN_HEALTH_BOT_KEY }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          SETUP_CHECK: ${{ inputs.setup_check && '1' || '' }}

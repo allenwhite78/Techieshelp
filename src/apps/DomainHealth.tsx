@@ -2,7 +2,7 @@
 import Link from '../components/Link'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { Check, Field, Segmented, ToolBar, downloadText, useRunShortcut, useUrlState, type ToolProps } from './kit'
-import { PROVIDERS, cleanName, fmtTtl, isInternalIp, query, type Provider } from './kit/doh'
+import { PROVIDERS, cleanName, fmtTtl, isInternalIp, query, txtValue as txtValueOf, type Provider } from './kit/doh'
 import { BlockedPanel, ResolverChoice, SwitchedNote, useNetwork } from './kit/doh-ui'
 import { MAX_PASTE, OS_LABELS, parseLocal, type Os } from './kit/local-compare/parse'
 import { compare } from './kit/local-compare/compare'
@@ -143,6 +143,7 @@ export default function DomainHealth({ query: q }: ToolProps) {
             </div>
             {view === 'report' ? <ReportView r={report} onPaste={(text) => setReport(withSecurityTxt(report, text))} /> : <NcscView r={report} />}
             {report.exists && <Badge r={report} sample={sample} />}
+            {report.exists && report.grade.letter === 'A' && !sample && via && <JoinHallOfFame domain={report.domain} provider={via} />}
             {report.exists && <WhatYouSee r={report} />}
           </>
         )}
@@ -150,7 +151,7 @@ export default function DomainHealth({ query: q }: ToolProps) {
 
       <HowGraded />
       <p className="note">
-        Related: <Link href="/apps/email-auth-record-generator">SPF, DKIM &amp; DMARC Record Generator</Link> · <Link href="/apps/mail-flow-troubleshooter">Email Delivery Troubleshooter</Link> · <Link href="/apps/dns-lookup">DNS Lookup</Link> · <Link href="/apps/dns-record-generator">DNS Record &amp; Zone File Generator</Link> · <Link href="/apps/rdap-lookup">RDAP Domain &amp; IP Lookup</Link>
+        Related: <Link href="/domain-health/hall-of-fame">Domain Health Hall of Fame</Link> · <Link href="/apps/email-auth-record-generator">SPF, DKIM &amp; DMARC Record Generator</Link> · <Link href="/apps/mail-flow-troubleshooter">Email Delivery Troubleshooter</Link> · <Link href="/apps/dns-lookup">DNS Lookup</Link> · <Link href="/apps/dns-record-generator">DNS Record &amp; Zone File Generator</Link> · <Link href="/apps/rdap-lookup">RDAP Domain &amp; IP Lookup</Link>
       </p>
     </div>
   )
@@ -412,5 +413,62 @@ function HowGraded() {
         <p className="muted lk-note">BIMI is shown but not graded. Only twelve common host names are checked for dangling aliases, because a zone’s other names can’t be listed from outside.</p>
       </div>
     </details>
+  )
+}
+
+type Claim = { status: 'pending'; domain: string; record: string } | { status: 'listed'; domain: string }
+
+/** Opt-in Hall of Fame (competitive improvements §3): get a TXT record to prove ownership. Verification runs later in GitHub Actions. */
+function JoinHallOfFame({ domain, provider }: { domain: string; provider: Provider }) {
+  const [claim, setClaim] = useState<Claim | null>(null)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState<string | null>(null)
+  const [found, setFound] = useState<boolean | null>(null)
+  const join = async () => {
+    setBusy(true)
+    setErr(null)
+    try {
+      const res = await fetch('/api/domain-health/claim', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain }) })
+      const j = (await res.json()) as Claim & { error?: string }
+      if (!res.ok || j.error) setErr(j.error ?? 'Something went wrong. Please try again.')
+      else {
+        setClaim(j)
+        track('app_use', { app: TOOL, action: 'hall_of_fame_claim' })
+      }
+    } catch {
+      setErr('Couldn’t reach Techies Help. Please try again.')
+    }
+    setBusy(false)
+  }
+  const verify = async () => {
+    if (!claim || claim.status !== 'pending') return
+    const r = await query(provider, domain, 'TXT')
+    setFound(r.ok ? r.answers.some((a) => a.type === 'TXT' && txtValueOf(a.data) === claim.record) : false)
+  }
+  return (
+    <section className="callout dh-hof" aria-labelledby="dh-hof-title">
+      <h4 id="dh-hof-title">An A: join the Hall of Fame</h4>
+      {!claim && (
+        <>
+          <p className="lk-note">List <span className="mono">{domain}</span> on the <Link href="/domain-health/hall-of-fame">Domain Health Hall of Fame</Link>. You prove you own it by adding one TXT record; a daily check confirms it and grades the domain again. We store only the domain, its grade, dates and the code.</p>
+          <button type="button" className="btn sm" onClick={() => void join()} disabled={busy}>{busy ? 'Getting your code…' : 'Join the Hall of Fame'}</button>
+          {err && <p className="err-card" role="alert">{err}</p>}
+        </>
+      )}
+      {claim?.status === 'listed' && <p className="lk-note"><span className="mono">{domain}</span> is already listed. It’s re-checked every week.</p>}
+      {claim?.status === 'pending' && (
+        <>
+          <p className="lk-note">Add this TXT record at your DNS host, on the domain itself (host <span className="mono">@</span>, not a subdomain):</p>
+          <p className="mono mf-rec">{domain} TXT {claim.record}</p>
+          <div className="dh-grade-actions">
+            <CopyButton text={claim.record} label="Copy value" />
+            <button type="button" className="btn ghost sm" onClick={() => void verify()}>Check my record</button>
+            {found === true && <span className="lk-note" style={{ color: 'var(--lime)' }} role="status">✓ Found. The next daily check will list you if the grade is still A.</span>}
+            {found === false && <span className="lk-note" style={{ color: 'var(--amber)' }} role="status">Not visible yet. DNS changes can take a while; check again later.</span>}
+          </div>
+          <p className="muted lk-note">The code expires if it isn’t found within 14 days. To leave the Hall of Fame later, delete the record.</p>
+        </>
+      )}
+    </section>
   )
 }

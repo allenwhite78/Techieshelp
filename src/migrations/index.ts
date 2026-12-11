@@ -50,6 +50,7 @@ import * as migration_20261211_081058_topic_hubs from './20261211_081058_topic_h
 import * as migration_20261211_082157_guides_newsletter from './20261211_082157_guides_newsletter';
 import * as migration_20261211_084452_diagram_notations from './20261211_084452_diagram_notations';
 import * as migration_20261211_161821_content_domain_health from './20261211_161821_content_domain_health';
+import * as migration_20261211_172355_content_domain_health_hall_of_fame from './20261211_172355_content_domain_health_hall_of_fame';
 
 export const migrations = [
   {
@@ -310,6 +311,11 @@ export const migrations = [
   {
     up: migration_20261211_161821_content_domain_health.up,
     down: migration_20261211_161821_content_domain_health.down,
-    name: '20261211_161821_content_domain_health'
+    name: '20261211_161821_content_domain_health',
+  },
+  {
+    up: migration_20261211_172355_content_domain_health_hall_of_fame.up,
+    down: migration_20261211_172355_content_domain_health_hall_of_fame.down,
+    name: '20261211_172355_content_domain_health_hall_of_fame'
   },
 ];

@@ -110,6 +110,7 @@ export const LEGAL_SEEDS: LegalSeed[] = [
           '',
           '- **DNS lookups** go to [Cloudflare](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/) or [Google Public DNS](https://developers.google.com/speed/public-dns/privacy), whichever you choose.',
           '- **Domain and IP registration lookups** go to [IANA](https://www.iana.org/help/privacy-policy) to find the right registry, then to that registry’s RDAP service.',
+          '- **The Domain Health Check** can also send the public IP addresses of a domain’s web and mail servers to [RIPEstat](https://stat.ripe.net/docs/data_api) (run by the RIPE NCC) to check route security, and ask the domain’s own website for its security.txt file. Both can be switched off before you run the check.',
         ].join('\n'),
       },
       {
@@ -126,6 +127,14 @@ export const LEGAL_SEEDS: LegalSeed[] = [
       { heading: 'Analytics', insert: 'analytics' },
       { heading: 'Advertising', insert: 'advertising' },
       { heading: 'Newsletter', insert: 'newsletter' },
+      {
+        heading: 'Domain Health Hall of Fame',
+        md: [
+          'If you choose to add a domain to the [Domain Health Hall of Fame](/domain-health/hall-of-fame), we store the domain, its grade and score, the dates it was claimed and checked, and the verification code you publish in its DNS. That’s information about a domain, not about you: we don’t store your name, email address or IP address with it, and the request is rate-limited using the same in-memory scrambled IP described above.',
+          '',
+          'A daily job on GitHub checks the domain’s public DNS and runs the Domain Health Check from there. Listed domains are public. To leave, delete the DNS record (the domain drops off within a week) or email us to have it removed straight away. Unverified claims expire after 14 days.',
+        ].join('\n'),
+      },
       { heading: 'Cookies and browser storage', md: 'Everything the site stores in your browser, and every cookie it can set. This table is generated from the site’s code, so it stays up to date.', insert: 'storageTable' },
       { heading: 'Your choices', md: 'You can change your cookie choices at any time. Clearing your browser’s data for techieshelp.com removes everything in the table above.', insert: 'consentButton' },
       {
@@ -152,6 +161,7 @@ export const LEGAL_SEEDS: LegalSeed[] = [
     changeLog: [
       { date: '2026-12-10', note: 'Rewritten to cover every tool, lookups, feedback, the cookie and storage table and your rights.' },
       { date: '2026-12-11', note: 'Added the Newsletter section: sign-ups go straight to Kit, with double opt-in.' },
+      { date: '2026-12-11', note: 'Added the Domain Health Check’s RIPEstat and security.txt lookups, and the Domain Health Hall of Fame section.' },
     ],
     reviewNote: `${REVIEW} Confirm before publishing: (1) server log retention and analytics retention in Site settings → Legal & operator; (2) that Caddy’s access log is off for /api/whoami as the deploy steps say; (3) feedback deletion within 12 months (no automatic clean-up exists yet); (4) which transfer safeguards your providers use (DigitalOcean region, Google).`,
   },
