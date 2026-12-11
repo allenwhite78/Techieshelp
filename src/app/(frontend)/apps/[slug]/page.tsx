@@ -14,7 +14,9 @@ import { Faq, InShort, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips } from '@/components/Taxonomy'
 import TrustBadge from '@/components/TrustBadge'
 import ShareBar from '@/components/ShareBar'
-import { absoluteUrl } from '@/lib/site'
+import { absoluteUrl, siteUrl } from '@/lib/site'
+import { isEmbeddable } from '@/apps/embeddable'
+import EmbedToolButton from '@/apps/EmbedToolButton'
 import { appRegistry } from '@/apps/registry'
 import { getApp, getCheatSheetsForApp, getWalkthroughsForApp } from '@/lib/data'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
@@ -187,6 +189,7 @@ export default async function AppPage({ params, searchParams }: P) {
             <div className="share-block">
               <p>Found this useful? Share it with your team. The link includes your current result.</p>
               <ShareBar title={`${app.name}: ${app.tagline}`} url={absoluteUrl(`/apps/${app.slug}`)} useCurrentUrl />
+              {isEmbeddable(app) && <EmbedToolButton slug={app.slug ?? ''} name={app.name} origin={siteUrl} />}
             </div>
           )}
           <p className="muted" style={{ marginTop: 32, fontSize: 14 }}>

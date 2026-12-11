@@ -1837,3 +1837,15 @@ button.uv-chip { font-family: var(--mono); }
 .wt-present.vx-on .vx-bar, .wt-present .vx-bar { display: none; }
 .uv-privacy { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .uv-privacy a { color: var(--text-2); text-decoration: underline; }
+
+/* ---------- Tool embed mode (competitive §6) ---------- */
+.embed-tool { padding: 12px 14px 0; }
+.embed-tool .app-stage-body { padding: 0; }
+.embed-tool-share { margin-top: 12px; }
+.embed-tool-panel { margin-top: 10px; display: grid; gap: 8px; max-width: 640px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: rgb(var(--tint) / 0.02); }
+.embed-tool-panel p { margin: 0; font-size: 14px; }
+.embed-tool-panel select, .embed-tool-panel textarea { background: var(--bg); border: 1px solid var(--line-2); color: var(--text); border-radius: 10px; padding: 8px 12px; }
+.embed-tool-panel select { justify-self: start; font: inherit; font-size: 14px; }
+.embed-tool-panel textarea { font: 12.5px/1.45 var(--mono); width: 100%; resize: vertical; }
+.embed-tool-panel select:focus, .embed-tool-panel textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent); }
+.embed-tool-panel .btn { justify-self: start; }
