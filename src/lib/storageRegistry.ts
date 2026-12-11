@@ -126,6 +126,15 @@ export const STORAGE_REGISTRY: StorageEntry[] = [
     files: [],
     when: 'AdSense is switched on',
   },
+  {
+    key: 'th-studio',
+    kind: 'indexedDB',
+    category: 'functional',
+    setBy: 'Techies Help',
+    purpose: 'Diagram Studio keeps your projects, their version history and the last project you opened in this browser, so you can come back to them. Nothing is sent to our server; clear it by deleting projects or your site data.',
+    duration: 'Until you delete the project or clear site data',
+    files: ['src/studio/store.ts'],
+  },
 ]
 
 /** Keys that look like storage keys but are only browser event names or DOM ids: never written to storage. */
