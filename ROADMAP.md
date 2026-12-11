@@ -893,8 +893,8 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 8 | **FortiGate to Azure site-to-site VPN** <br>`/guides/fortigate-azure-site-to-site-vpn` | G1 | integrate | ✅ Live |
 | 9 | **Caddy reverse proxy with automatic HTTPS** <br>`/guides/caddy-reverse-proxy-automatic-https` | G1 | deploy | ✅ Live |
 | 10 | **GitHub Actions: build a container and deploy by pull-only** <br>`/guides/github-actions-pull-only-deploy` | G1 | deploy | ✅ Live |
-| 11 | **MFA and passkey rollout in Microsoft Entra ID** 🔒 <br>`/guides/entra-mfa-passkey-rollout` | G2 | deploy | 📋 Planned |
-| 12 | **Privileged Identity Management (PIM) for Entra roles** 🔒 <br>`/guides/entra-privileged-identity-management` | G2 | deploy | 📋 Planned |
+| 11 | **MFA and passkey rollout in Microsoft Entra ID** 🔒 <br>`/guides/entra-mfa-passkey-rollout` | G2 | deploy | 🛠 In development |
+| 12 | **Privileged Identity Management (PIM) for Entra roles** 🔒 <br>`/guides/entra-privileged-identity-management` | G2 | deploy | 🛠 In development |
 | 13 | **Microsoft Entra Cloud Sync** <br>`/guides/entra-connect-cloud-sync` | G2 | deploy | ✅ Live |
 | 14 | **Self-service password reset (SSPR)** <br>`/guides/entra-self-service-password-reset` | G2 | deploy | ✅ Live |
 | 15 | **SAML single sign-on for an enterprise app** <br>`/guides/entra-saml-sso-enterprise-app` | G2 | integrate | ✅ Live |
@@ -910,7 +910,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 25 | **Teams external access and guest settings** <br>`/guides/teams-external-access-guest-settings` | G2 | baseline | ✅ Live |
 | 26 | **Shared mailboxes and room and resource mailboxes** <br>`/guides/exchange-shared-room-mailboxes` | G2 | deploy | ✅ Live |
 | 27 | **Windows Autopilot with Intune** <br>`/guides/intune-windows-autopilot` | G2 | deploy | ✅ Live |
-| 28 | **Intune device compliance with Conditional Access** 🔒 <br>`/guides/intune-compliance-conditional-access` | G2 | integrate | 📋 Planned |
+| 28 | **Intune device compliance with Conditional Access** 🔒 <br>`/guides/intune-compliance-conditional-access` | G2 | integrate | 🛠 In development |
 | 29 | **BitLocker with Intune** <br>`/guides/intune-bitlocker` | G2 | baseline | ✅ Live |
 | 30 | **Windows LAPS with Intune** <br>`/guides/intune-windows-laps` | G2 | baseline | ✅ Live |
 | 31 | **Windows update rings and Autopatch** <br>`/guides/intune-windows-update-rings-autopatch` | G2 | operate | ✅ Live |
@@ -920,13 +920,13 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 35 | **Microsoft Defender Antivirus and ASR rules baseline** <br>`/guides/defender-antivirus-asr-baseline` | G2 | baseline | ✅ Live |
 | 36 | **A new Active Directory forest** <br>`/guides/active-directory-new-forest` | G2 | deploy | ✅ Live |
 | 37 | **DNS and DHCP on Windows Server** <br>`/guides/windows-server-dns-dhcp` | G2 | deploy | ✅ Live |
-| 38 | **Group Policy security baseline** 🔒 <br>`/guides/group-policy-security-baseline` | G2 | baseline | 📋 Planned |
+| 38 | **Group Policy security baseline** 🔒 <br>`/guides/group-policy-security-baseline` | G2 | baseline | 🛠 In development |
 | 39 | **Two-tier AD CS public key infrastructure** <br>`/guides/ad-cs-two-tier-pki` | G2 | deploy | 📋 Planned |
 | 40 | **WSUS for Windows updates** <br>`/guides/wsus-windows-updates` | G2 | deploy | 📋 Planned |
 | 41 | **Hyper-V failover cluster** <br>`/guides/hyper-v-failover-cluster` | G2 | deploy | 📋 Planned |
 | 42 | **DFS namespaces** <br>`/guides/dfs-namespaces` | G2 | deploy | ✅ Live |
 | 43 | **Exchange hybrid with Exchange Online** <br>`/guides/exchange-hybrid` | G2 | integrate | 📋 Planned |
-| 44 | **Domain controller upgrade to a newer Windows Server** 🔒 <br>`/guides/domain-controller-upgrade` | G2 | migrate | 📋 Planned |
+| 44 | **Domain controller upgrade to a newer Windows Server** 🔒 <br>`/guides/domain-controller-upgrade` | G2 | migrate | 🛠 In development |
 | 45 | **Azure landing zone starter** <br>`/guides/azure-landing-zone-starter` | G2 | deploy | 📋 Planned |
 | 46 | **Azure site-to-site VPN gateway** <br>`/guides/azure-site-to-site-vpn-gateway` | G2 | integrate | 📋 Planned |
 | 47 | **Azure private endpoint and private DNS** <br>`/guides/azure-private-endpoint-dns` | G2 | deploy | ✅ Live |
