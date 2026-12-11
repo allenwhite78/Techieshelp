@@ -14,10 +14,10 @@ import type { GuideSeed } from '.'
 
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
-  overview: { title: 'macOS device enrollment guide for Microsoft Intune', url: `${LEARN}/intune/intune-service/enrollment/macos-enroll` },
-  push: { title: 'Get an Apple MDM push certificate', url: `${LEARN}/intune/intune-service/enrollment/apple-mdm-push-certificate-get` },
+  overview: { title: 'macOS device enrollment guide for Microsoft Intune', url: `${LEARN}/intune/device-enrollment/apple/methods-macos` },
+  push: { title: 'Get an Apple MDM push certificate', url: `${LEARN}/intune/device-enrollment/apple/create-mdm-push-certificate` },
   token: { title: 'Set up a macOS ADE token', url: `${LEARN}/intune/device-enrollment/apple/setup-macos-token` },
-  policy: { title: 'Set up Automated Device Enrollment for macOS', url: `${LEARN}/intune/intune-service/enrollment/device-enrollment-program-enroll-macos` },
+  policy: { title: 'Set up Automated Device Enrollment for macOS', url: `${LEARN}/intune/device-enrollment/apple/setup-automated-macos` },
 }
 
 export const intuneMacosEnrolment: GuideSeed = {
