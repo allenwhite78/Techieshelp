@@ -1960,3 +1960,6 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 .tm-notice { margin: 16px 0 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; }
 .tm-notice h2.sub { margin: 0 0 6px; font-size: 14px; }
 .tm-notice p { margin: 4px 0; font-size: 13px; }
+
+/* ArchiMate 4 view: what changed */
+.am4-changes li b { font-weight: 600; }

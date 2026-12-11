@@ -7,6 +7,7 @@ import { csvParse, fromJson, fromSheets, guessKind, parseText, toCsvFiles, toJso
 import { layout } from './Archi.layout'
 import { crossings, route, type RouteIn, type RouteOut } from './Archi.route'
 import { plan, renderSvg, type Palette, type Style } from './Archi.svg'
+import { viewIn4 } from './Archi.v4'
 import { c4PlantUml, decodeShare, drawioXml, encodeShare, exchangeXml, mermaidC4, plantumlArchimate, stats, type C4Level } from './Archi.export'
 import { readXlsx, writeXlsx, zip } from './Archi.zip'
 import { SAMPLE_TEXT } from './Archi.sample'
@@ -29,6 +30,7 @@ import { buildGraph, litFor, type ExploreState } from '@/viewer/graph'
 export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: ToolProps) {
   // ArchiMate can be switched off by the admin (Site settings → Diagram notations); the coloured map and C4 remain.
   const archimateOn = notations.archimate
+  const am4Allowed = archimateOn && notations.archimate4
   // Landscapes describe real systems: kept in this browser, shared only through the URL fragment.
   const [draft, setDraft, clearDraft] = useLocalDraft(TOOL, { text: '' })
   const text = draft.text
@@ -36,6 +38,9 @@ export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: To
   const [styleChoice, setStyle] = useState<Style>(archimateOn ? 'archimate' : 'coloured')
   const style: Style = archimateOn ? styleChoice : 'coloured'
   const [palette, setPalette] = useState<Palette>('standard')
+  const [versionChoice, setVersion] = useState<'3.2' | '4'>('3.2')
+  // Deep link ?am=4 opens the ArchiMate 4 view (read after hydration so server and client render the same first).
+  useEffect(() => { if (new URLSearchParams(window.location.search).get('am') === '4') setVersion('4') }, [])
   const [labels, setLabels] = useState(true)
   const [zoom, setZoom] = useState<'fit' | '100'>('fit')
   const [outChoice, setOut] = useState<Out>(archimateOn ? 'exchange' : 'drawio')
@@ -109,7 +114,10 @@ export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: To
   const ex = useMemo(() => (graph.nodes.size ? explore : ({ mode: 'off' } as ExploreState)), [graph, explore])
   const lit = useMemo(() => litFor(graph, ex).lit, [graph, ex])
   const highlight = ex.mode === 'off' ? undefined : ex.mode === 'route' ? ex.from : ex.id
-  const svg = useMemo(() => (L && P ? renderSvg(model, L, routes, P, { style, palette, showLabels: labels, highlight }) : ''), [model, L, P, routes, style, palette, labels, highlight])
+  // “View in ArchiMate 4” (AM3): same layout, version 4 element types, a list of what changed. Exports stay 3.2.
+  const am4 = am4Allowed && style === 'archimate' && versionChoice === '4'
+  const v4 = useMemo(() => (am4 && L ? viewIn4(model, L) : null), [am4, model, L])
+  const svg = useMemo(() => (L && P ? renderSvg(model, v4?.layout ?? L, routes, P, { style, palette, showLabels: labels, highlight, archimate4: Boolean(v4) }) : ''), [model, L, v4, P, routes, style, palette, labels, highlight])
   // Dim everything outside the explored set (the SVG is static, so plain styles are enough).
   useEffect(() => {
     const root = canvasRef.current
@@ -281,6 +289,7 @@ export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: To
         <div className="ad-controls">
           {archimateOn && <Segmented label="Style" value={style} onChange={setStyle} options={[{ value: 'archimate', label: 'ArchiMate view' }, { value: 'coloured', label: 'Coloured systems map' }]} />}
           {style === 'archimate' && <Segmented label="Colours" value={palette} onChange={setPalette} options={[{ value: 'standard', label: 'ArchiMate standard' }, { value: 'chalkimate', label: 'Soft' }]} />}
+          {am4Allowed && style === 'archimate' && <Segmented label="Version" value={versionChoice} onChange={setVersion} options={[{ value: '3.2', label: 'ArchiMate 3.2' }, { value: '4', label: 'View in ArchiMate 4' }]} />}
           <Segmented label="Zoom" value={zoom} onChange={setZoom} options={[{ value: 'fit', label: 'Fit' }, { value: '100', label: '100%' }]} />
           <Check label="Line labels" checked={labels} onChange={setLabels} />
         </div>
@@ -296,6 +305,19 @@ export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: To
             else if (x) { e.preventDefault(); setExplore(x) }
           }}
           dangerouslySetInnerHTML={{ __html: svg }} />
+        {v4 && (
+          <details className="ca-section am4-changes" open>
+            <summary><span>What changed in ArchiMate 4 ({v4.summary.reduce((n, l) => n + l.count, 0)} element{v4.summary.reduce((n, l) => n + l.count, 0) === 1 ? '' : 's'})</span></summary>
+            {v4.summary.length ? (
+              <ul className="ad-issues">
+                {v4.summary.map((l) => <li key={`${l.from}-${l.to}`}><b>{l.from} → {l.to}</b> ({l.count}): {l.note}</li>)}
+                {v4.report.dropped.filter((l) => !l.id.startsWith('r')).map((l) => <li key={l.id} className="warn"><b>{l.from}</b> “{l.name}”: {l.note}</li>)}
+                {v4.report.check.map((l) => <li key={l.id} className="warn">{l.note}</li>)}
+              </ul>
+            ) : <p className="muted">Nothing changes: every element here is the same in ArchiMate 4.</p>}
+            <p className="muted">This is a view. Your landscape and every export stay ArchiMate 3.2. ArchiMate 4 checks are guidance, built from public summaries of the specification.</p>
+          </details>
+        )}
         {graph.nodes.size > 0 && <ExploreBar g={graph} state={ex} set={setExplore} app={TOOL} searchRef={searchRef} showHelp={showHelp} setShowHelp={setShowHelp} />}
         <p className="muted ad-msg">
           {progress ? `Routing lines… ${progress[0]} of ${progress[1]}` : routes ? `${P.edges.length - failed} lines routed${failed ? `, ${failed} couldn’t be routed cleanly (shown in red)` : ''}${crossed ? `, ${crossed} cross a box` : ''}.` : ''}
