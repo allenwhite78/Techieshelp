@@ -1434,6 +1434,8 @@ a.wt-card:hover, a.wt-card:focus-visible { border-color: var(--accent); transfor
 :is(h2, h3, h4):hover > .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }
 .faq details[id], .steps li[id], .features li[id], .wt-transcript li[id] { scroll-margin-top: 90px; }
 .updated-line { font-size: 14px; margin: 8px 0 0; }
+/* Guides: freshness is the edge over older blog posts (keyword research, E.3), so the date is easy to see. */
+.updated-pill { display: inline-block; font-size: 14px; font-weight: 600; color: var(--text); padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in oklab, var(--lime) 8%, transparent); }
 @media (prefers-reduced-motion: reduce) { .heading-anchor { transition: none; } }
 
 /* Accessibility fixes from the SEO/AI retrofit audit */

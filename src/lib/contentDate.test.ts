@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { contentHashOf, stampContentDate } from './contentDate'
 
-const run = (data: Record<string, unknown>, originalDoc?: Record<string, unknown>) =>
-  stampContentDate({ data, originalDoc, operation: originalDoc ? 'update' : 'create' } as never) as Record<string, unknown>
+const run = (data: Record<string, unknown>, originalDoc?: Record<string, unknown>, context?: Record<string, unknown>) =>
+  stampContentDate({ data, originalDoc, operation: originalDoc ? 'update' : 'create', context: context ?? {} } as never) as Record<string, unknown>
 
 describe('contentUpdatedAt', () => {
   it('ignores array row ids, bookkeeping fields and key order', () => {
@@ -25,5 +25,18 @@ describe('contentUpdatedAt', () => {
   it('moves the date when content changes', () => {
     const doc = { title: 'x', contentUpdatedAt: '2026-01-01T00:00:00.000Z', contentHash: contentHashOf({ title: 'x' }) }
     expect(run({ title: 'y' }, doc).contentUpdatedAt).not.toBe('2026-01-01T00:00:00.000Z')
+  })
+  it('hashes a real document by its content, not just its id (the pre-11 Dec bug)', () => {
+    const doc = { id: 7, slug: 'g', title: 'T', createdAt: '2026-01-01', costNote: 'a', related: { id: 3, slug: 'x', title: 'X', createdAt: '2026-01-01' } }
+    expect(contentHashOf(doc)).not.toBe(contentHashOf({ ...doc, costNote: 'b' }))
+    // Populated relationships below the top level still reduce to their id.
+    expect(contentHashOf(doc)).toBe(contentHashOf({ ...doc, related: { id: 3, slug: 'x', title: 'Renamed', createdAt: '2026-01-01' } }))
+    expect(contentHashOf(doc).startsWith('v2:')).toBe(true)
+  })
+  it('keeps the date on the first save after the v2 hash, unless the caller says content changed', () => {
+    const doc = { title: 'x', contentUpdatedAt: '2026-01-01T00:00:00.000Z', contentHash: 'abc123-old-style' }
+    expect(run({ title: 'x' }, doc).contentUpdatedAt).toBe('2026-01-01T00:00:00.000Z')
+    expect(run({ title: 'y' }, doc, { contentChanged: true }).contentUpdatedAt).not.toBe('2026-01-01T00:00:00.000Z')
+    expect(String(run({ title: 'x' }, doc).contentHash).startsWith('v2:')).toBe(true)
   })
 })
