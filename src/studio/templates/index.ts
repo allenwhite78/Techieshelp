@@ -3,7 +3,7 @@
  * claude/decision-studio-multi-notation.md). Built ones carry a `build()`; the rest are listed as coming soon.
  * The first 5 per notation are built (C4 and ArchiMate in D2, AWS and Azure with the icon sets in D3); the rest come in D4.
  */
-import type { StudioNotation } from '../model'
+import { blankProject, type StudioNotation, type StudioProject } from '../model'
 import { ARCHIMATE_TEMPLATES } from './archimate'
 import { AWS_TEMPLATES } from './aws'
 import { AZURE_TEMPLATES } from './azure'
@@ -51,3 +51,9 @@ export function pickerEntries(n: StudioNotation): PickerEntry[] {
   return PLANNED[n].map((name) => ({ name, template: TEMPLATES.find((t) => t.notation === n && t.name === name) }))
 }
 export const PLANNED_COUNT = (n: StudioNotation) => PLANNED[n].length
+
+/** A new project from a template: a fresh id and dates, remembering which template it came from. */
+export function projectFromTemplate(t: StudioTemplate, now = new Date()): StudioProject {
+  const base = blankProject(t.notation, t.name, now)
+  return { ...base, ...t.build(), id: base.id, createdAt: base.createdAt, updatedAt: base.updatedAt, template: t.id }
+}

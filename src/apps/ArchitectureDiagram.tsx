@@ -11,6 +11,8 @@ import { viewIn4 } from './Archi.v4'
 import { c4PlantUml, decodeShare, drawioXml, encodeShare, exchangeXml, mermaidC4, plantumlArchimate, stats, type C4Level } from './Archi.export'
 import { readXlsx, writeXlsx, zip } from './Archi.zip'
 import { SAMPLE_TEXT } from './Archi.sample'
+import OpenInStudio from '@/studio/OpenInStudio'
+import { landscapeToStudio } from '@/studio/fromLandscape'
 
 const TOOL = 'architecture-diagram-generator'
 type Out = 'exchange' | 'drawio' | 'puml' | 'mermaid' | 'c4puml' | 'json'
@@ -116,6 +118,8 @@ export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: To
   const highlight = ex.mode === 'off' ? undefined : ex.mode === 'route' ? ex.from : ex.id
   // “View in ArchiMate 4” (AM3): same layout, version 4 element types, a list of what changed. Exports stay 3.2.
   const am4 = am4Allowed && style === 'archimate' && versionChoice === '4'
+  // The same landscape as a Diagram Studio project, for "Open in Diagram Studio".
+  const studioProject = useMemo(() => (L && P ? landscapeToStudio(model, L, P, { notation: archimateOn ? 'archimate' : 'c4' }) : null), [model, L, P, archimateOn])
   const v4 = useMemo(() => (am4 && L ? viewIn4(model, L) : null), [am4, model, L])
   const svg = useMemo(() => (L && P ? renderSvg(model, v4?.layout ?? L, routes, P, { style, palette, showLabels: labels, highlight, archimate4: Boolean(v4) }) : ''), [model, L, v4, P, routes, style, palette, labels, highlight])
   // Dim everything outside the explored set (the SVG is static, so plain styles are enough).
@@ -327,6 +331,10 @@ export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: To
         <div className="ad-downloads">
           <button type="button" className="btn sm" onClick={() => { downloadBlob(`${slugify(model.diagram.title)}.svg`, svg, 'image/svg+xml'); track('app_use', { app: TOOL, action: 'download' }) }}>Download SVG</button>
           <button type="button" className="btn sm" onClick={() => void downloadPng()}>Download PNG</button>
+        </div>
+        <div className="ad-studio">
+          <OpenInStudio source="generator" project={studioProject} />
+          <p className="muted">Generator: describe it and get a diagram. Diagram Studio: draw and refine it by hand, with AWS and Azure icons too.</p>
         </div>
 
         <h3>Export</h3>

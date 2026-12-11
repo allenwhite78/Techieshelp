@@ -9,6 +9,7 @@ import MobileSheet from './nav/MobileSheet'
 import ToolkitLink from './nav/ToolkitLink'
 import CommandPalette from './nav/CommandPalette'
 import SearchButton from './nav/SearchButton'
+import StudioLaunch from '@/studio/StudioLaunch'
 
 /**
  * Site header (navigation handoff §3): Tools ▾ · Diagram Studio · Learn ▾ · Guides & templates ▾, then Search,
@@ -32,7 +33,7 @@ export default async function SiteHeader({ settings }: { settings: SiteSetting }
             </span>
           </Link>
           <nav className="nav" aria-label="Main">
-            <MegaMenus menus={menus} afterFirst={<Link prefetch={false} href={cfg.studioHref} className="studio-btn">{cfg.labels.studio}</Link>} />
+            <MegaMenus menus={menus} afterFirst={<StudioLaunch href={cfg.studioHref} source="header" className="studio-btn">{cfg.labels.studio}</StudioLaunch>} />
           </nav>
           <div className="header-utils">
             <SearchButton />

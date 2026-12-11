@@ -131,7 +131,7 @@ export const STORAGE_REGISTRY: StorageEntry[] = [
     kind: 'indexedDB',
     category: 'functional',
     setBy: 'Techies Help',
-    purpose: 'Diagram Studio keeps your projects, their version history and the last project you opened in this browser, so you can come back to them. Nothing is sent to our server; clear it by deleting projects or your site data.',
+    purpose: 'Diagram Studio keeps your projects, their version history and the last project you opened in this browser, so you can come back to them. When you use “Open in Diagram Studio” on another page, the diagram waits here for Studio to pick it up, then is deleted (or after 24 hours). Nothing is sent to our server; clear it by deleting projects or your site data.',
     duration: 'Until you delete the project or clear site data',
     files: ['src/studio/store.ts'],
   },
