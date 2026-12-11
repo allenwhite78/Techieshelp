@@ -90,6 +90,12 @@
     "url": "https://payloadcms.com"
   },
   {
+    "name": "pdf-lib",
+    "version": "1.17.1",
+    "license": "MIT",
+    "url": "https://pdf-lib.js.org"
+  },
+  {
     "name": "react",
     "version": "19.2.9",
     "license": "MIT",

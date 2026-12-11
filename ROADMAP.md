@@ -973,7 +973,8 @@ _The C4 & ArchiMate generator grows into a free, in-browser modelling app at /st
 | **D5 · Checks** | 📋 Planned | A live Check panel for ArchiMate, C4, model hygiene, layout and accessibility, plus the same checks over every walkthrough in CI. |
 | **D6 · Viewpoints and heat maps** | 📋 Planned | ArchiMate 3.2 viewpoints, C4 views from one model, generated views and colour by property. |
 | **D7 · Sharing** | 📋 Planned | Share links, a project file, a self-contained interactive HTML file and embeds, with nothing stored on our server. |
-| **D8 · Exports 1** | 📋 Planned | SVG, PNG, JPEG, WebP, multi-page PDF, Mermaid, PlantUML, Structurizr DSL and Excel catalogues. |
+| **D3.5 · Exports core** | ✅ Live | Word architecture report, PowerPoint (one slide per view), PNG and SVG of a view or a selection, and PDF (one view per page, A4 or A3), in the same house style as the rest of the site. Built in your browser. |
+| **D8 · Exports 1** | 📋 Planned | JPEG, WebP, tiled large-format PDF, Mermaid, PlantUML, Structurizr DSL and Excel catalogues. |
 | **D9 · Exports 2** | 📋 Planned | PowerPoint slides per view or story step, Visio from Chalkimate, and a Word architecture report. |
 | **D10 · Imports** | 📋 Planned | Open Group Exchange, Archi, draw.io, Mermaid, PlantUML and Structurizr, each with a conversion report. |
 | **D11 · Story builder** | 📋 Planned | Turn a diagram into an animated walkthrough and export it as MP4, WebM or GIF. |

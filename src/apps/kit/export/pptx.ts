@@ -115,15 +115,14 @@ export function paginate(markdown: string, fallbackTitle = 'Document'): { title:
   return { title, subtitle, pages: pages.filter((p) => p.paras.length || p.table) }
 }
 
-export async function buildPptx(markdown: string, opts: PptxOptions = {}, Lib?: typeof PptxGenJS): Promise<PptxGenJS> {
-  const P = Lib ?? (await import('pptxgenjs')).default
+/** The house deck: 16:9, Calibri, the navy title master and the white content master. Shared by every deck. */
+function houseDeck(P: typeof PptxGenJS, title: string, source?: string): PptxGenJS {
   const pres = new P()
   pres.layout = 'LAYOUT_16x9'
-  const { title, subtitle, pages } = paginate(markdown, opts.title ?? 'Document')
-  pres.title = opts.title ?? title
+  pres.title = title
   pres.author = 'Techies Help'
   pres.theme = { headFontFace: 'Calibri', bodyFontFace: 'Calibri' }
-  const footer = opts.source ? `Created with ${opts.source}` : ''
+  const footer = source ? `Created with ${source}` : ''
 
   pres.defineSlideMaster({
     title: 'Title',
@@ -145,6 +144,13 @@ export async function buildPptx(markdown: string, opts: PptxOptions = {}, Lib?: 
     ],
     slideNumber: { x: 9.0, y: 5.22, w: 0.4, h: 0.25, fontSize: 8, color: '94A3B8', align: 'right' },
   })
+  return pres
+}
+
+export async function buildPptx(markdown: string, opts: PptxOptions = {}, Lib?: typeof PptxGenJS): Promise<PptxGenJS> {
+  const P = Lib ?? (await import('pptxgenjs')).default
+  const { title, subtitle, pages } = paginate(markdown, opts.title ?? 'Document')
+  const pres = houseDeck(P, opts.title ?? title, opts.source)
 
   const t = pres.addSlide({ masterName: 'Title' })
   t.addText(title, { placeholder: 'title' })
@@ -203,6 +209,31 @@ export async function buildPptx(markdown: string, opts: PptxOptions = {}, Lib?: 
   if (!pages.length) {
     const s = pres.addSlide({ masterName: 'Content' })
     s.addText(title, { placeholder: 'title' })
+  }
+  return pres
+}
+
+/** One picture slide: a title, an image (PNG data URL with its pixel size) and optional speaker notes. */
+export type ImageSlide = { title: string; image: string; width: number; height: number; notes?: string }
+
+/**
+ * A deck of pictures in the house look: a title slide, then one slide per image, fitted inside the content area
+ * without stretching. Used by Diagram Studio (one slide per view); any tool can use it for charts or diagrams.
+ */
+export async function buildImageDeck(deck: { title: string; subtitle?: string; slides: ImageSlide[] }, opts: PptxOptions = {}, Lib?: typeof PptxGenJS): Promise<PptxGenJS> {
+  const P = Lib ?? (await import('pptxgenjs')).default
+  const pres = houseDeck(P, deck.title, opts.source)
+  const t = pres.addSlide({ masterName: 'Title' })
+  t.addText(deck.title, { placeholder: 'title' })
+  if (deck.subtitle) t.addText(deck.subtitle, { placeholder: 'body' })
+  const area = { x: BODY.x, y: BODY.y - 0.05, w: BODY.w, h: BODY.h + 0.05 }
+  for (const sl of deck.slides) {
+    const s = pres.addSlide({ masterName: 'Content' })
+    s.addText(sl.title, { placeholder: 'title' })
+    const k = Math.min(area.w / sl.width, area.h / sl.height)
+    const w = sl.width * k, h = sl.height * k
+    s.addImage({ data: sl.image, x: area.x + (area.w - w) / 2, y: area.y + (area.h - h) / 2, w, h, altText: sl.title })
+    if (sl.notes) s.addNotes(sl.notes)
   }
   return pres
 }
