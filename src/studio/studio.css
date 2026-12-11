@@ -1,0 +1,78 @@
+/* Diagram Studio app (D2). Uses the site's colour tokens from styles.css. */
+.studio-body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; font-family: var(--font); }
+.studio-body::before, .studio-body::after { display: none; }
+.sd-bar .btn.sm { padding: 5px 10px; font-size: 13px; }
+.sd-loading { padding: 40px; }
+.sd-app, .sd-library { display: flex; flex-direction: column; min-height: 100vh; }
+
+.sd-bar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg-2); flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+.sd-logo { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font-weight: 800; text-decoration: none; color: #001018; background: linear-gradient(135deg, var(--cyan, #22d3ee), var(--violet, #a78bfa)); }
+.sd-name { font-weight: 600; font-size: 15px; min-width: 0; }
+input.sd-name { background: transparent; border: 1px solid transparent; color: inherit; padding: 4px 8px; border-radius: 6px; width: min(320px, 50vw); }
+input.sd-name:hover, input.sd-name:focus { border-color: var(--line); }
+.sd-menu { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.sd-status { font-size: 12px; min-width: 60px; }
+.sd-back { margin-left: auto; }
+.sd-spacer { flex: 1; }
+.sd-help { position: relative; }
+.sd-help > summary { list-style: none; }
+.sd-help-menu { position: absolute; top: 100%; left: 0; display: grid; gap: 2px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 8px; padding: 6px; min-width: 220px; z-index: 10; }
+.sd-help-menu a { padding: 6px 8px; border-radius: 6px; }
+
+.sd-banner { margin: 0; padding: 8px 14px; background: rgba(251, 191, 36, 0.12); border-bottom: 1px solid rgba(251, 191, 36, 0.4); font-size: 14px; }
+
+.sd-main { display: grid; grid-template-columns: 260px minmax(0, 1fr) 300px; flex: 1; min-height: 0; }
+.sd-side, .sd-props { padding: 12px; border-right: 1px solid var(--line); overflow: auto; max-height: calc(100vh - 52px); font-size: 14px; }
+.sd-props { border-right: 0; border-left: 1px solid var(--line); }
+.sd-h { font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; margin: 4px 0 10px; color: var(--muted); }
+.sd-search { width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: inherit; margin-bottom: 8px; }
+.sd-side details { margin: 6px 0; }
+.sd-side summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+.sd-side ul { list-style: none; margin: 4px 0 0; padding: 0 0 0 8px; }
+.sd-item { background: none; border: 0; color: inherit; text-align: left; padding: 3px 6px; border-radius: 5px; width: 100%; cursor: pointer; font: inherit; }
+.sd-item:hover, .sd-item.on { background: rgba(34, 211, 238, 0.12); }
+.sd-canvas-wrap { padding: 12px; min-width: 0; overflow: auto; }
+.sd-views { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+.sd-canvas { background: #FFFFFF; border-radius: 10px; overflow: auto; border: 1px solid var(--line); max-height: calc(100vh - 220px); }
+.sd-canvas svg { display: block; }
+.sd-canvas.fit svg { width: 100%; height: auto; }
+.sd-canvas [data-el] { cursor: pointer; }
+.sd-note { font-size: 13px; }
+.sd-props label { display: grid; gap: 4px; margin: 8px 0; font-size: 13px; }
+.sd-props input, .sd-props textarea { padding: 6px 8px; border-radius: 6px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; }
+.sd-history ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.sd-history li { display: flex; justify-content: space-between; gap: 6px; align-items: center; font-size: 13px; }
+.sd-empty { padding: 40px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+
+/* New-diagram picker */
+.sd-picker { width: min(1100px, 96vw); max-height: 90vh; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--text); padding: 0; }
+.sd-picker::backdrop { background: rgba(0, 0, 0, 0.6); }
+.sd-picker > header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.sd-picker h2 { margin: 0; font-size: 18px; }
+.sd-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 18px; align-items: center; }
+.sd-tabs .sd-search { width: auto; flex: 1; min-width: 160px; margin: 0 0 0 auto; }
+.sd-templates { list-style: none; margin: 0; padding: 0 18px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; overflow: auto; max-height: calc(90vh - 190px); }
+.sd-tpl { display: grid; gap: 4px; text-align: left; width: 100%; height: 100%; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.sd-tpl:hover, .sd-tpl:focus-visible { border-color: var(--cyan, #22d3ee); }
+.sd-tpl.soon { opacity: 0.55; cursor: default; }
+.sd-thumb { display: grid; place-items: center; height: 120px; background: #FFFFFF; border-radius: 6px; overflow: hidden; color: #888; font-size: 28px; }
+.sd-thumb svg { width: 100%; height: 100%; }
+.sd-picker-foot { padding: 0 18px 14px; font-size: 13px; margin: 0; }
+
+/* Library */
+.sd-lib-main { padding: 20px; max-width: 1100px; width: 100%; margin: 0 auto; }
+.sd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sd-table th, .sd-table td { text-align: left; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.sd-actions { display: flex; gap: 4px; flex-wrap: wrap; }
+.btn.danger { color: var(--rose, #fb7185); }
+
+@media (max-width: 900px) {
+  .sd-main { grid-template-columns: 1fr; }
+  .sd-side, .sd-props { max-height: none; border: 0; border-bottom: 1px solid var(--line); }
+  .sd-side { order: 2; }
+  .sd-props { order: 3; }
+  .sd-back { display: none; }
+  .sd-table thead { display: none; }
+  .sd-table tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .sd-table td { border: 0; padding: 2px 0; }
+}
