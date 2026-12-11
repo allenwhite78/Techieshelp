@@ -4,15 +4,43 @@ import { blankProject, copyProject, orphans, parseProjectFile, projectFileName, 
 import { renderView } from './render'
 import { PLANNED_COUNT, TEMPLATES, pickerEntries } from './templates'
 import { C4_STYLE } from './render'
+import { readFileSync, existsSync } from 'node:fs'
+import path from 'node:path'
+import { iconHref, isCloudGroup, AWS_GROUPS, AZURE_GROUPS, type StudioIcon } from './cloud'
+
+const manifest = (v: 'aws' | 'azure') => JSON.parse(readFileSync(path.join(process.cwd(), 'public/icons', v, 'studio/manifest.json'), 'utf8')) as StudioIcon[]
+
+describe('Studio icon sets', () => {
+  it.each(['aws', 'azure'] as const)('%s: every manifest entry has its file, with unique keys and names', (v) => {
+    const list = manifest(v)
+    expect(list.length).toBeGreaterThan(v === 'aws' ? 700 : 600)
+    expect(new Set(list.map((i) => i.key)).size).toBe(list.length)
+    for (const i of list) {
+      expect(iconHref(v, i.key), i.key).toBeTruthy()
+      expect(existsSync(path.join(process.cwd(), 'public', iconHref(v, i.key)!)), i.key).toBe(true)
+      expect(i.name.trim().length).toBeGreaterThan(1)
+    }
+    expect(list.some((i) => /logo/i.test(i.key))).toBe(false)
+  })
+  it('group frames point at real group icons', () => {
+    const aws = new Set(manifest('aws').map((i) => i.key)), az = new Set(manifest('azure').map((i) => i.key))
+    for (const g of Object.values(AWS_GROUPS)) if (g.icon) expect(aws.has(g.icon), g.icon).toBe(true)
+    for (const g of Object.values(AZURE_GROUPS)) if (g.icon) expect(az.has(g.icon), g.icon).toBe(true)
+  })
+  it('refuses icon keys that could escape the icon folder', () => {
+    for (const bad of ['../x', 'a/b', 'A', 'x.svg', 'javascript:alert(1)', '', 'x"y']) expect(iconHref('aws', bad)).toBeNull()
+  })
+})
 
 const build = (id: string) => { const t = TEMPLATES.find((x) => x.id === id)!; return { ...blankProject(t.notation), ...t.build() } }
 
 describe('Studio templates', () => {
-  it('plans 20 per notation and ships the first 5 for C4 and ArchiMate', () => {
-    for (const n of ['aws', 'azure', 'c4', 'archimate'] as const) expect(PLANNED_COUNT(n)).toBe(20)
-    expect(pickerEntries('c4').slice(0, 5).every((e) => e.template)).toBe(true)
-    expect(pickerEntries('archimate').slice(0, 5).every((e) => e.template)).toBe(true)
-    expect(TEMPLATES).toHaveLength(10)
+  it('plans 20 per notation and ships the first 5 of each', () => {
+    for (const n of ['aws', 'azure', 'c4', 'archimate'] as const) {
+      expect(PLANNED_COUNT(n)).toBe(20)
+      expect(pickerEntries(n).slice(0, 5).every((e) => e.template), n).toBe(true)
+    }
+    expect(TEMPLATES).toHaveLength(20)
   })
   it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s is well formed and renders', (id, t) => {
     const p = build(id)
@@ -30,6 +58,15 @@ describe('Studio templates', () => {
       expect(relAllowed('3.2', r.type, a, b), `${id}: ${r.type} ${a} → ${b}`).toBe(true)
     }
     if (t.notation === 'c4') for (const e of p.elements) expect(C4_STYLE[e.type], `${id}: ${e.type}`).toBeTruthy()
+    if (t.notation === 'aws' || t.notation === 'azure') {
+      const keys = new Set(manifest(t.notation).map((i) => i.key))
+      for (const e of p.elements) {
+        // Every icon is a real one from the official set, and every icon carries its product name (vendor terms).
+        if (isCloudGroup(t.notation, e.type)) continue
+        expect(keys.has(e.type), `${id}: ${e.type}`).toBe(true)
+        expect(e.technology, `${id}: ${e.name}`).toBeTruthy()
+      }
+    }
     const svg = renderView(p, p.views[0]!.id)
     expect(svg.startsWith('<svg')).toBe(true)
     for (const e of p.elements) expect(svg).toContain(`data-el="${e.id}"`)

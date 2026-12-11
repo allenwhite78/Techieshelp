@@ -33,6 +33,7 @@
     "sync:templates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-templates.ts",
     "approve:templates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-templates.ts -- --approve",
     "icons:import": "tsx scripts/icons/import.ts",
+    "icons:studio": "tsx scripts/icons/studio-import.ts",
     "legal:licences": "tsx scripts/legal/licences.ts",
     "sync:legal": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/legal/sync.ts",
     "mcp:build": "node packages/mcp/build.mjs",

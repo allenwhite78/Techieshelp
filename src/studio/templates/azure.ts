@@ -1,0 +1,140 @@
+/**
+ * Azure starter templates 1–5 (claude/decision-studio-multi-notation.md). Official Azure icons, each with the
+ * product's name; frames for subscription, resource group, virtual network and subnet. Fictional names
+ * (Contoso, Fabrikam) and RFC 1918 address ranges only.
+ */
+import { diagram, type StudioTemplate } from './build'
+
+const I = (type: string, technology: string, name: string, at: [number, number]) => ({ type, technology, name, at })
+const F = (type: string, name: string, at: [number, number, number, number]) => ({ type, name, at, container: true })
+
+export const AZURE_TEMPLATES: StudioTemplate[] = [
+  {
+    id: 'azure-three-tier', notation: 'azure', name: 'Three-tier web app', level: 'starter',
+    description: 'Application Gateway with a web application firewall, web servers in a scale set and an Azure SQL database.',
+    tags: ['web', 'vm', 'sql', 'vnet'],
+    build: () => diagram('azure', 'Contoso shop: three-tier web app', {
+      users: I('users', 'Users', 'Customers', [440, 0]),
+      sub: F('frame-subscriptions', 'Subscription: Contoso production', [40, 140, 920, 680]),
+      rg: F('frame-resource-groups', 'Resource group: rg-shop-prod', [60, 180, 880, 620]),
+      vnet: F('frame-virtual-networks', 'Virtual network 10.10.0.0/16', [80, 220, 640, 560]),
+      gw: F('frame-subnet', 'Subnet: gateway', [100, 260, 600, 140]),
+      appgw: I('application-gateways', 'Azure Application Gateway', 'Application Gateway with WAF', [340, 290]),
+      web: F('frame-subnet', 'Subnet: web', [100, 420, 600, 160]),
+      vmss: I('vm-scale-sets', 'Virtual Machine Scale Sets', 'Web servers', [340, 450]),
+      data: F('frame-subnet', 'Subnet: data', [100, 600, 600, 160]),
+      pe: I('private-endpoints', 'Private endpoint', 'Private endpoint', [340, 630]),
+      sql: I('sql-database', 'Azure SQL Database', 'Orders database', [780, 630]),
+      kv: I('key-vaults', 'Azure Key Vault', 'Shop secrets', [780, 260]),
+      logs: I('log-analytics-workspaces', 'Log Analytics workspace', 'Logs', [780, 450]),
+    }, [
+      ['users', 'appgw', 'rel', 'HTTPS'],
+      ['appgw', 'vmss'],
+      ['vmss', 'pe', 'rel', 'SQL over private link'],
+      ['pe', 'sql'],
+      ['vmss', 'kv', 'rel', 'Secrets'],
+      ['vmss', 'logs', 'rel', 'Logs'],
+    ]),
+  },
+  {
+    id: 'azure-app-service-sql-private', notation: 'azure', name: 'App Service and Azure SQL with private endpoints', level: 'intermediate',
+    description: 'A web app with VNet integration reaching Azure SQL and Key Vault over private endpoints, with no public database access.',
+    tags: ['web', 'app service', 'sql', 'private endpoint'],
+    build: () => diagram('azure', 'Fabrikam portal: App Service with private endpoints', {
+      users: I('users', 'Users', 'Staff and customers', [60, 260]),
+      rg: F('frame-resource-groups', 'Resource group: rg-portal-prod', [240, 40, 800, 560]),
+      app: I('app-services', 'Azure App Service', 'Fabrikam portal', [300, 260]),
+      insights: I('application-insights', 'Application Insights', 'Monitoring', [300, 80]),
+      vnet: F('frame-virtual-networks', 'Virtual network 10.40.0.0/16', [500, 120, 500, 440]),
+      integ: F('frame-subnet', 'Subnet: app integration', [520, 160, 200, 160]),
+      outbound: I('subnet', 'Virtual network integration', 'Outbound from the web app', [560, 200]),
+      pes: F('frame-subnet', 'Subnet: private endpoints', [520, 360, 460, 180]),
+      pe1: I('private-endpoints', 'Private endpoint', 'SQL private endpoint', [820, 400]),
+      pe2: I('private-endpoints', 'Private endpoint', 'Key Vault private endpoint', [560, 400]),
+      sql: I('sql-database', 'Azure SQL Database', 'Portal database', [820, 160]),
+      kv: I('key-vaults', 'Azure Key Vault', 'Portal secrets', [300, 450]),
+    }, [
+      ['users', 'app', 'rel', 'HTTPS'],
+      ['app', 'insights', 'rel', 'Telemetry'],
+      ['app', 'outbound', 'rel', 'VNet integration'],
+      ['outbound', 'pe1'], ['outbound', 'pe2'],
+      ['pe1', 'sql', 'rel', 'Private link'],
+      ['pe2', 'kv', 'rel', 'Private link'],
+    ]),
+  },
+  {
+    id: 'azure-static-web-apps', notation: 'azure', name: 'Static Web Apps with Azure Functions', level: 'starter',
+    description: 'A static front end on Azure Static Web Apps calling a Functions API that stores data in Cosmos DB.',
+    tags: ['web', 'serverless', 'functions', 'cosmos db'],
+    build: () => diagram('azure', 'Contoso events: Static Web Apps', {
+      users: I('users', 'Users', 'Visitors', [0, 200]),
+      rg: F('frame-resource-groups', 'Resource group: rg-events', [180, 60, 820, 380]),
+      swa: I('static-apps', 'Azure Static Web Apps', 'Events site', [240, 200]),
+      fn: I('function-apps', 'Azure Functions', 'Events API', [500, 200]),
+      db: I('azure-cosmos-db', 'Azure Cosmos DB', 'Events data', [760, 200]),
+      insights: I('application-insights', 'Application Insights', 'Monitoring', [500, 320]),
+      kv: I('key-vaults', 'Azure Key Vault', 'API secrets', [760, 80]),
+    }, [
+      ['users', 'swa', 'rel', 'HTTPS'],
+      ['swa', 'fn', 'rel', '/api calls'],
+      ['fn', 'db', 'rel', 'Read and write'],
+      ['fn', 'insights', 'rel', 'Telemetry'],
+      ['fn', 'kv', 'rel', 'Secrets'],
+    ]),
+  },
+  {
+    id: 'azure-aks-baseline', notation: 'azure', name: 'AKS baseline cluster', level: 'intermediate',
+    description: 'An AKS cluster behind Application Gateway, with egress through Azure Firewall and images from Container Registry.',
+    tags: ['containers', 'kubernetes', 'aks', 'firewall'],
+    build: () => diagram('azure', 'Fabrikam platform: AKS baseline', {
+      users: I('users', 'Users', 'Customers', [300, 0]),
+      sub: F('frame-subscriptions', 'Subscription: Fabrikam platform', [40, 140, 1000, 640]),
+      hub: F('frame-virtual-networks', 'Hub virtual network 10.0.0.0/22', [60, 180, 300, 360]),
+      fw: I('firewalls', 'Azure Firewall', 'Egress firewall', [150, 260]),
+      bastion: I('bastions', 'Azure Bastion', 'Admin access', [150, 400]),
+      spoke: F('frame-virtual-networks', 'Spoke virtual network 10.1.0.0/16', [380, 180, 400, 560]),
+      ing: F('frame-subnet', 'Subnet: ingress', [400, 220, 360, 140]),
+      appgw: I('application-gateways', 'Azure Application Gateway', 'Application Gateway with WAF', [520, 250]),
+      nodes: F('frame-subnet', 'Subnet: cluster nodes', [400, 380, 360, 180]),
+      aks: I('kubernetes-services', 'Azure Kubernetes Service', 'AKS cluster', [520, 420]),
+      pes: F('frame-subnet', 'Subnet: private endpoints', [400, 580, 360, 140]),
+      pe: I('private-endpoints', 'Private endpoint', 'Registry private endpoint', [520, 610]),
+      acr: I('container-registries', 'Azure Container Registry', 'Container images', [860, 600]),
+      kv: I('key-vaults', 'Azure Key Vault', 'Cluster secrets', [860, 420]),
+      logs: I('log-analytics-workspaces', 'Log Analytics workspace', 'Container insights', [860, 240]),
+    }, [
+      ['users', 'appgw', 'rel', 'HTTPS'],
+      ['appgw', 'aks'],
+      ['aks', 'fw', 'rel', 'Egress'],
+      ['aks', 'pe', 'rel', 'Pull image'],
+      ['pe', 'acr'],
+      ['aks', 'kv', 'rel', 'Secrets'],
+      ['aks', 'logs', 'rel', 'Logs and metrics'],
+    ]),
+  },
+  {
+    id: 'azure-container-apps', notation: 'azure', name: 'Microservices on Container Apps', level: 'intermediate',
+    description: 'Three container apps in one environment, behind API Management, talking through Service Bus and storing data in Cosmos DB.',
+    tags: ['containers', 'microservices', 'container apps', 'service bus'],
+    build: () => diagram('azure', 'Contoso orders: microservices on Container Apps', {
+      users: I('users', 'Users', 'Customers', [0, 280]),
+      rg: F('frame-resource-groups', 'Resource group: rg-orders', [180, 40, 900, 560]),
+      apim: I('api-management-services', 'Azure API Management', 'Orders API', [240, 280]),
+      env: F('frame-generic', 'Container Apps environment', [440, 80, 340, 480]),
+      orders: I('worker-container-app', 'Azure Container Apps', 'Orders service', [550, 120]),
+      payments: I('worker-container-app', 'Azure Container Apps', 'Payments service', [550, 280]),
+      email: I('worker-container-app', 'Azure Container Apps', 'Email service', [550, 440]),
+      bus: I('azure-service-bus', 'Azure Service Bus', 'Order events', [880, 280]),
+      db: I('azure-cosmos-db', 'Azure Cosmos DB', 'Orders data', [880, 100]),
+      logs: I('log-analytics-workspaces', 'Log Analytics workspace', 'Logs', [880, 450]),
+    }, [
+      ['users', 'apim', 'rel', 'HTTPS'],
+      ['apim', 'orders'], ['apim', 'payments'],
+      ['orders', 'db', 'rel', 'Read and write'],
+      ['orders', 'bus', 'rel', 'Publish OrderPlaced'],
+      ['bus', 'email', 'rel', 'Subscribe'],
+      ['bus', 'payments', 'rel', 'Subscribe'],
+      ['email', 'logs', 'rel', 'Logs'],
+    ]),
+  },
+]

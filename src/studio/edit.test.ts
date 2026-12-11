@@ -197,3 +197,33 @@ describe('templates stay editable', () => {
     }
   })
 })
+
+describe('AWS and Azure shapes', () => {
+  const icons = { aws: [{ key: 'amazon-ec2', name: 'Amazon EC2', category: 'Compute' }, { key: 'group-region', name: 'Region', category: 'Groups' }], azure: [{ key: 'sql-database', name: 'SQL Database', category: 'Databases' }] }
+  it('puts group frames first, skips the raw group icons, and keeps the product name', () => {
+    const g = paletteFor('aws', { aws: true, azure: true }, '3.2', icons)
+    expect(g[0]!.title).toBe('AWS · Groups')
+    expect(g.flatMap((x) => x.items).some((i) => i.type === 'group-region' && i.label === 'Region')).toBe(true)
+    expect(g.find((x) => x.title === 'AWS · Compute')!.items[0]).toMatchObject({ type: 'amazon-ec2', product: 'Amazon EC2', icon: '/icons/aws/studio/amazon-ec2.svg' })
+    expect(paletteFor('aws', { aws: false, azure: false }, '3.2', icons).some((x) => x.notation === 'aws' || x.notation === 'azure')).toBe(false)
+  })
+  it('makes frames containers and connects icons with a free connector', () => {
+    const { p, v } = start('c4')
+    let q = addElement({ ...p, notation: 'aws' }, v, { notation: 'aws', type: 'group-virtual-private-cloud-vpc', name: 'VPC' }, 300, 300)
+    expect(node(q.project, q.id).container).toBe(true)
+    q = addElement(q.project, v, { notation: 'aws', type: 'amazon-ec2', name: 'Web', technology: 'Amazon EC2' }, 300, 300)
+    const ec2 = q.id
+    q = addElement(q.project, v, { notation: 'azure', type: 'sql-database', name: 'DB', technology: 'Azure SQL Database' }, 700, 300)
+    expect(relationOptions(q.project, ec2, q.id).map((o) => o.type)).toEqual(['rel'])
+    const svg = renderView(q.project, v)
+    expect(svg).toContain('href="/icons/aws/studio/amazon-ec2.svg"')
+    expect(svg).toContain('Amazon EC2') // product name kept under a renamed icon
+  })
+  it('never puts an untrusted type into an image link', () => {
+    const { p, v } = start('c4')
+    const q = addElement({ ...p }, v, { notation: 'aws', type: '../../evil"onload="x', name: '<b>x</b>' }, 0, 0)
+    const svg = renderView(q.project, v)
+    expect(svg).not.toContain('evil')
+    expect(svg).not.toContain('<b>')
+  })
+})

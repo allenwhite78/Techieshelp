@@ -107,3 +107,7 @@ input.sd-name:hover, input.sd-name:focus { border-color: var(--line); }
 .sd-relmenu-note { font-size: 12px; margin: 4px; }
 .sd-phone-note { display: none; font-size: 13px; }
 @media (max-width: 700px) { .sd-phone-note { display: block; } }
+.sd-shape { display: flex; align-items: center; gap: 8px; }
+.sd-shape img { flex: none; }
+.sd-shape-aws { border-left: 3px solid #ED7100; }
+.sd-shape-azure { border-left: 3px solid #0078D4; }

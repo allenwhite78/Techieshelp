@@ -84,6 +84,8 @@ export default function EditorCanvas(p: Props) {
       e.preventDefault()
       return
     }
+    // A shape picked in the palette goes where you click, including inside a frame or group.
+    if (p.armed) { p.onPlace(p.armed, at.x, at.y); return }
     const rel = t.closest('[data-rel]')?.getAttribute('data-rel')
     if (rel) { p.onSelect([], rel); return }
     const id = t.closest('[data-el]')?.getAttribute('data-el')
@@ -99,7 +101,6 @@ export default function EditorCanvas(p: Props) {
       e.preventDefault()
       return
     }
-    if (p.armed) { p.onPlace(p.armed, at.x, at.y); return }
     p.onSelect([])
   }
 
