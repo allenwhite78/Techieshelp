@@ -48,6 +48,7 @@ import * as migration_20261211_003128_patch_tuesday_reviews from './20261211_003
 import * as migration_20261211_003735_explainer_layout from './20261211_003735_explainer_layout';
 import * as migration_20261211_081058_topic_hubs from './20261211_081058_topic_hubs';
 import * as migration_20261211_082157_guides_newsletter from './20261211_082157_guides_newsletter';
+import * as migration_20261211_084452_diagram_notations from './20261211_084452_diagram_notations';
 
 export const migrations = [
   {
@@ -298,6 +299,11 @@ export const migrations = [
   {
     up: migration_20261211_082157_guides_newsletter.up,
     down: migration_20261211_082157_guides_newsletter.down,
-    name: '20261211_082157_guides_newsletter'
+    name: '20261211_082157_guides_newsletter',
+  },
+  {
+    up: migration_20261211_084452_diagram_notations.up,
+    down: migration_20261211_084452_diagram_notations.down,
+    name: '20261211_084452_diagram_notations'
   },
 ];
