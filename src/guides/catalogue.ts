@@ -44,7 +44,7 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'sharepoint-onedrive-external-sharing', title: 'SharePoint and OneDrive external sharing lockdown', wave: 'G2', category: 'microsoft-365', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'purview-sensitivity-labels', title: 'Microsoft Purview sensitivity labels', wave: 'G2', category: 'microsoft-365', guideType: 'deploy', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'purview-data-loss-prevention', title: 'Microsoft Purview data loss prevention (DLP)', wave: 'G2', category: 'microsoft-365', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
-  { slug: 'purview-retention-policies', title: 'Microsoft Purview retention policies', wave: 'G2', category: 'microsoft-365', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
+  { slug: 'purview-retention-policies', title: 'Microsoft Purview retention policies', wave: 'G2', category: 'microsoft-365', guideType: 'deploy', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'teams-external-access-guest-settings', title: 'Teams external access and guest settings', wave: 'G2', category: 'microsoft-365', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'exchange-shared-room-mailboxes', title: 'Shared mailboxes and room and resource mailboxes', wave: 'G2', category: 'microsoft-365', guideType: 'deploy', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'intune-windows-autopilot', title: 'Windows Autopilot with Intune', wave: 'G2', category: 'endpoint', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
