@@ -9,6 +9,8 @@ import { sheet as email } from './sheets/spf-dkim-dmarc'
 import { sheet as kerberos } from './sheets/kerberos-ntlm'
 import { sheet as builds } from './sheets/windows-build-numbers'
 import { sheet as archimate } from './sheets/archimate-notation'
+import { sheet as archimate4 } from './sheets/archimate-4-notation'
+import { sheet as archimate32to4 } from './sheets/archimate-3-2-to-4-changes'
 import { sheet as c4 } from './sheets/c4-model'
 import { sheet as togaf } from './sheets/togaf-adm'
 import { sheet as perms } from './sheets/linux-permissions-chmod'
@@ -40,6 +42,6 @@ export { CHEATSHEETS } from './catalogue'
 export { AREA_LABELS, type Sheet, type SheetArea } from './types'
 
 /** Built sheets, by slug. */
-export const SHEETS: Record<string, Sheet> = Object.fromEntries([subnetting, ports, dns, osi, http, tls, email, kerberos, builds, archimate, c4, togaf, perms, systemd, vim, git, docker, kubectl, cron, bash, ssh, pwsh, graph, exo, events, robo, gpo, ca, azcli, awscli, equiv, bicep, tf, kql, joins, regex].map((s) => [s.slug, s]))
+export const SHEETS: Record<string, Sheet> = Object.fromEntries([subnetting, ports, dns, osi, http, tls, email, kerberos, builds, archimate, archimate4, archimate32to4, c4, togaf, perms, systemd, vim, git, docker, kubectl, cron, bash, ssh, pwsh, graph, exo, events, robo, gpo, ca, azcli, awscli, equiv, bicep, tf, kql, joins, regex].map((s) => [s.slug, s]))
 
 export const getSheet = (slug: string): Sheet | null => SHEETS[slug] ?? null

@@ -12,14 +12,14 @@ import { archiBox, archiLine } from './notation'
 const ARTICLES = join(import.meta.dirname, '../seed/articles')
 
 describe('cheat sheet catalogue', () => {
-  it('lists all 36 sheets from the handoff, with unique slugs', () => {
-    expect(CHEATSHEETS).toHaveLength(36)
-    expect(new Set(CHEATSHEETS.map((c) => c.slug)).size).toBe(36)
+  it('lists all 38 sheets (36 from the handoff plus the two ArchiMate 4 sheets), with unique slugs', () => {
+    expect(CHEATSHEETS).toHaveLength(38)
+    expect(new Set(CHEATSHEETS.map((c) => c.slug)).size).toBe(38)
   })
   it('every live entry has a built sheet, and every built sheet is live', () => {
     const live = CHEATSHEETS.filter((c) => c.status === 'live').map((c) => c.slug).sort()
     expect(Object.keys(SHEETS).sort()).toEqual(live)
-    expect(live).toHaveLength(36)
+    expect(live).toHaveLength(38)
   })
 })
 
