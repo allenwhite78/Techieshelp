@@ -59,6 +59,9 @@ export default async function GuidesIndex() {
         <p className="lede">
           Step-by-step guides that take you from nothing to a working, secure setup, and explain why at every step. Portal, CLI, PowerShell and infrastructure-as-code tabs, your own values filled in, a check and a way back for every step, and a runbook to download.
         </p>
+        <p className="muted gd-count">
+          {live.length} published guide{live.length === 1 ? '' : 's'}{all.length > live.length ? `, ${all.length - live.length} more on the way` : ''}. Vendor counts are published guides; a guide can cover more than one vendor.
+        </p>
         {topVendors.length > 0 && (
           <p className="gd-vendor-links">
             {topVendors.slice(0, 8).map((v) => <Link key={v.slug} className="chip" href={`/guides/vendor/${v.slug}`}>{v.name} · {counts.get(v.slug)}</Link>)}

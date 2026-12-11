@@ -22,7 +22,7 @@ export default async function EmbedWalkthrough({ params, searchParams }: P) {
   return (
     <main className="embed-main">
       <h1 className="sr-only">{scene.title}</h1>
-      <WalkthroughPlayer scene={scene} query={query} embed />
+      <WalkthroughPlayer scene={scene} query={query} embed autoplay={query.autoplay === '1'} />
       <p className="embed-credit">
         <a href={absoluteUrl(`/walkthroughs/${slug}`)} target="_blank" rel="noopener">{scene.title}</a> · <a href={absoluteUrl('/')} target="_blank" rel="noopener">techieshelp.com</a>
       </p>

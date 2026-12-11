@@ -3404,6 +3404,10 @@ export interface SiteSetting {
   heroEyebrow?: string | null;
   heroTitle?: string | null;
   heroSubtitle?: string | null;
+  /**
+   * The slug of a built walkthrough (the part after /walkthroughs/). Leave empty to hide the demo. It plays once scrolled into view, or shows its first step with a Play button for visitors who prefer reduced motion.
+   */
+  homeWalkthrough?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3830,6 +3834,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   heroEyebrow?: T;
   heroTitle?: T;
   heroSubtitle?: T;
+  homeWalkthrough?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
