@@ -634,6 +634,8 @@ table.result.roadmap td:nth-child(3) { width: 150px; }
 /* ---------- Trust badge ---------- */
 .trust { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--lime) 40%, transparent); background: color-mix(in oklab, var(--lime) 8%, transparent); color: var(--text-2); }
 .trust.server { border-color: color-mix(in oklab, var(--amber) 45%, transparent); background: color-mix(in oklab, var(--amber) 8%, transparent); }
+/* Lookup tools name where input goes (C.2.3): a longer note reads better as a rounded card than a pill. */
+.trust.long { border-radius: 14px; align-items: flex-start; line-height: 1.5; padding: 8px 14px; max-width: 80ch; }
 
 /* ---------- Reserved ad heights (no layout shift) ---------- */
 .ad[data-source='adsense'][data-variant='inline'] ins { min-height: 100px; }

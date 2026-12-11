@@ -118,7 +118,7 @@ export default async function AppPage({ params, searchParams }: P) {
         {app.editorsPick && app.editorsPickNote && <p className="pick-note"><span aria-hidden="true">✦</span> <b>Editor’s pick:</b> {app.editorsPickNote}</p>}
         {!isSoon && (
           <div className="item-actions" style={{ marginBottom: 4 }}>
-            <TrustBadge processing={app.processing} />
+            <TrustBadge processing={app.processing} slug={app.slug} />
             <ItemEngage itemType="app" slug={app.slug ?? ''} title={app.name} />
           </div>
         )}
