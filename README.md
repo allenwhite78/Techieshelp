@@ -69,6 +69,22 @@ Any URL that doesn't exist on the new site goes **in one hop**:
 - Local preview with fixture data: `npm run seed:patch-fixture`.
 - Each month also has `.md`, `.json` and `.csv` versions and its own feed at `/patch-tuesday/feed.xml`.
 
+## MCP package (npm and the MCP Registry)
+
+`packages/mcp` is published to npm as `@techieshelp/mcp` and listed in the official MCP Registry as **`com.techieshelp/tools`** (`server.json`, and `mcpName` in its `package.json`). Push the tag `mcp-v<version>` (e.g. `mcp-v0.1.0`) and `.github/workflows/publish-mcp.yml` tests, builds, publishes to npm, then registers the same version. A registry failure is reported as an error but never undoes the npm release; re-run the workflow from the Actions tab (it skips npm if that version is already there).
+
+One-off set-up for the registry, which proves we own techieshelp.com with a DNS record:
+
+1. On your own machine (OpenSSL 3; on macOS use Homebrew's `openssl@3`), make a key pair and print the two values:
+   ```bash
+   openssl genpkey -algorithm Ed25519 -out mcp-registry-key.pem
+   echo "TXT value: v=MCPv1; k=ed25519; p=$(openssl pkey -in mcp-registry-key.pem -pubout -outform DER | tail -c 32 | base64)"
+   echo "Secret:    $(openssl pkey -in mcp-registry-key.pem -noout -text | grep -A3 'priv:' | tail -n +2 | tr -d ' :\n')"
+   ```
+2. At your DNS provider, add a **TXT record on the apex `techieshelp.com`** (host `@`) with the TXT value above. Leave the existing SPF and verification TXT records alone; a domain can have several.
+3. In GitHub, add the repository secret **`MCP_REGISTRY_PRIVATE_KEY`** with the secret value above (64 hex characters).
+4. Keep `mcp-registry-key.pem` somewhere safe offline, or delete it: the secret is all the workflow needs. To rotate, make a new pair, replace the TXT record (remove the old one) and the secret.
+
 ## Deploy on the SAFC Stats droplet
 
 Follow **[DEPLOY.md](DEPLOY.md)**: a step-by-step guide covering the snapshot, DNS, git, `.env`, build, Caddy or Traefik, admin user, analytics and backups. Techies Help runs as its own Compose project on `127.0.0.1:3100` with its own database, so SAFC Stats isn't affected.
