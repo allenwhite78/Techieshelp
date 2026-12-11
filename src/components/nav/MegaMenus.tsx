@@ -97,7 +97,7 @@ export default function MegaMenus({ menus, afterFirst }: { menus: Menu[]; afterF
                   <h2 className="mega-h">{c.href ? <Link prefetch={false} href={c.href} onClick={() => clickItem(m.key, c.heading)}>{c.heading}</Link> : c.heading}</h2>
                   <ul>
                     {c.links.map((l) => (
-                      <li key={l.href + l.label}>
+                      <li key={`${l.label}|${l.href}`}>
                         <Link prefetch={false} href={l.href} onClick={() => clickItem(m.key, l.label)}>
                           <span className="mega-l">{l.label}</span>
                           {typeof l.count === 'number' && <span className="mega-n">{l.count}</span>}

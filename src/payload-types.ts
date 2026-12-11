@@ -2261,7 +2261,7 @@ export interface User {
   collection: 'users';
 }
 /**
- * Map old techieshelp.com URLs to new pages. Anything not listed here is sent to the homepage automatically. Check "Legacy URL hits" to see which old URLs still get traffic.
+ * Map old techieshelp.com URLs to new pages. Anything not listed here gets a 410 Gone page with search and topic links (never the homepage). The map in data/legacy/redirects-301.csv is loaded with npm run import:redirects. Check "Legacy URL hits" to see which old URLs still get traffic.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
