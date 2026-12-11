@@ -1935,3 +1935,13 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 .step-figure .wt-svg svg { display: block; width: 100%; height: auto; }
 .step-figure figcaption { padding: 10px 14px 12px; font-size: 14.5px; color: var(--text-2); border-top: 1px solid var(--line); }
 @media (max-width: 640px) { .explainer .xp-panel { padding: 2px 14px 12px; } }
+
+/* ---------- MCP page and tool-page line (competitive §5) ---------- */
+.mcp-clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.mcp-clients .codeblock { margin: 0; }
+@media (max-width: 860px) { .mcp-clients { grid-template-columns: minmax(0, 1fr); } }
+.mcp-tools { list-style: none; padding: 0; display: grid; gap: 12px; }
+.mcp-tools li { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.mcp-tools .mono { font-size: 12.5px; }
+.mcp-line { margin: 14px 0 0; font-size: 14.5px; color: var(--text-2); }
+.mcp-line a { color: var(--accent); }

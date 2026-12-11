@@ -954,6 +954,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Document exports** | ✅ Live | Every tool with Markdown output also downloads as Word; Principles, RACI, Decision Matrix, Strategy, HLD and Business Case as PowerPoint; RACI, Decision Matrix, RAID log, Tech Debt, Migration Waves, Incident Priority, Strategy and Business Case tables as PNG or SVG. All built in the browser. |
 | **Home page for all content** | ✅ Live | Walkthroughs, Patch Tuesday (mid-page), templates and cheat sheets on the home page, with counts in the stats bar and in “New on Techies Help”. |
 | **Tool embed mode** | ✅ Live | About 50 calculators and generators can be embedded in wikis, intranets and blogs with “Embed this tool” (an <iframe> snippet with a height choice). Embedded tools show no ads, link back to the full tool and aren’t indexed. Tools that take logs, tokens, passwords or personal data, or call outside services, can’t be embedded. |
+| **Techies Help MCP server (AI assistants)** | 🛠 In development | `npx @techieshelp/mcp`: 29 tools for Claude, Copilot, Cursor and other AI assistants, running locally with no network calls, from the same code and tests as the site. A /mcp page with set-up for each app, a line on every supported tool page, and a menu and footer link. Every new tool is added or listed with the reason it can’t be (CI checks). Goes live when the package is published to npm. |
 
 ### Diagram Studio
 

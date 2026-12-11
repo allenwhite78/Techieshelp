@@ -24,7 +24,7 @@ describe('auto-hide', () => {
     const explore = DEFAULT_NAV.footer[0].links
     expect(visibleLinks(explore, { counts, liveTools: [] })).toEqual([])
     counts.apps = 3
-    expect(visibleLinks(explore, { counts, liveTools: [] }).map((l) => l.label)).toEqual(['Tools'])
+    expect(visibleLinks(explore, { counts, liveTools: [] }).map((l) => l.label)).toEqual(['Tools', 'AI assistants (MCP)'])
   })
 })
 

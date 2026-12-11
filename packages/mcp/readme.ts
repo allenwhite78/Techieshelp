@@ -1,0 +1,37 @@
+/** Writes packages/mcp/README.md from the tool registry and client snippets: `npm run mcp:readme`. */
+import { writeFileSync } from 'node:fs'
+import { MCP_TOOLS, pageUrl } from '../../src/mcp/tools'
+import { MCP_CLIENTS, MCP_COMMAND, MCP_PACKAGE } from '../../src/mcp/meta'
+
+export function readme(): string {
+  return [
+    '# Techies Help MCP server',
+    '',
+    `Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/mcp). ${MCP_TOOLS.length} tools: subnets, DNS and email records, CVSS, cron, regex, JWTs, timestamps and more.`,
+    '',
+    '- **Runs locally** over stdio. **No network calls, no telemetry, nothing stored.**',
+    '- **Same answers as the website:** it uses the same code, checked by the same tests.',
+    '- Each result ends with a link to the full tool on techieshelp.com.',
+    '',
+    '## Set up',
+    '',
+    `Needs Node.js 20 or later. The server runs with \`${MCP_COMMAND}\`.`,
+    '',
+    ...MCP_CLIENTS.flatMap((c) => [`### ${c.name}`, '', `${c.where}:`, '', '```' + c.lang, c.code, '```', '']),
+    '## Tools',
+    '',
+    '| Tool | What it does |',
+    '|---|---|',
+    ...MCP_TOOLS.map((t) => `| \`${t.name}\` | ${t.description.replace(/\|/g, '\\|')} [Web version](${pageUrl(t.slug)}) |`),
+    '',
+    '## Licence',
+    '',
+    `MIT. ${MCP_PACKAGE} is maintained by Techies Help.`,
+    '',
+  ].join('\n')
+}
+
+if (process.argv[1]?.endsWith('readme.ts')) {
+  writeFileSync(new URL('./README.md', import.meta.url), readme())
+  console.log('wrote packages/mcp/README.md')
+}

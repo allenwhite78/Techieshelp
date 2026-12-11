@@ -18,6 +18,8 @@ import { absoluteUrl, siteUrl } from '@/lib/site'
 import { isEmbeddable } from '@/apps/embeddable'
 import EmbedToolButton from '@/apps/EmbedToolButton'
 import { appRegistry } from '@/apps/registry'
+import { MCP_SLUGS } from '@/mcp/tools'
+import { MCP_RELEASED } from '@/mcp/meta'
 import { getApp, getCheatSheetsForApp, getWalkthroughsForApp } from '@/lib/data'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import { getAppsWhere, getArticlesWhere, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
@@ -190,6 +192,11 @@ export default async function AppPage({ params, searchParams }: P) {
               <p>Found this useful? Share it with your team. The link includes your current result.</p>
               <ShareBar title={`${app.name}: ${app.tagline}`} url={absoluteUrl(`/apps/${app.slug}`)} useCurrentUrl />
               {isEmbeddable(app) && <EmbedToolButton slug={app.slug ?? ''} name={app.name} origin={siteUrl} />}
+              {MCP_SLUGS.has(app.slug ?? '') && (
+                <p className="mcp-line">
+                  {MCP_RELEASED ? 'Use this tool from your AI assistant' : 'Coming soon: use this tool from your AI assistant'} (Claude, Copilot, Cursor). <Link href="/mcp">Set up the Techies Help MCP server →</Link>
+                </p>
+              )}
             </div>
           )}
           <p className="muted" style={{ marginTop: 32, fontSize: 14 }}>
