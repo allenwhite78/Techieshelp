@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useUrlState } from '@/apps/kit'
 import { track } from '@/lib/track'
+import { isLightFamily } from '@/lib/theme'
 import { applyOps, baseTree, frameOps, frameSvg, ID, THEMES, toSvg, type Theme } from './render'
 import ExploreBar, { exploreKey } from '@/viewer/ExploreBar'
 import { decodeExplore, encodeExplore, litFor, type ExploreState, type Lit } from '@/viewer/graph'
@@ -16,7 +17,7 @@ type Props = { scene: Scene; query?: Record<string, string | string[] | undefine
 const SPEEDS = [0.5, 1, 1.5, 2]
 const DEPTHS: CaptionDepth[] = ['beginner', 'practitioner', 'expert']
 
-const themeNow = (): Theme => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? THEMES.light : THEMES.dark)
+const themeNow = (): Theme => (typeof document !== 'undefined' && isLightFamily(document.documentElement.dataset.theme) ? THEMES.light : THEMES.dark)
 
 /**
  * The walkthrough player. The SVG is built once per theme; each animation frame only sets attributes

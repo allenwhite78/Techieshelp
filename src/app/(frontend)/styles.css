@@ -44,7 +44,7 @@
 
 
 /* ---------- Light theme (toggle in the header; dark is the default) ---------- */
-:root[data-theme='light'] {
+:root:is([data-theme='light'], [data-theme='frost']) {
   color-scheme: light;
   --bg: #f6f8fb;
   --bg-2: #eef2f7;
@@ -66,9 +66,9 @@
   --code-bg: #0b1020;
   --code-ink: #cfe3ff;
 }
-:root[data-theme='light'] .btn.primary { color: #fff; }
-:root[data-theme='light'] .logo-mark { color: #fff; }
-:root[data-theme='light'] body::before { mask-image: linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.25) 30rem, rgb(0 0 0 / 0.08)); }
+:root:is([data-theme='light'], [data-theme='frost']) .btn.primary { color: #fff; }
+:root:is([data-theme='light'], [data-theme='frost']) .logo-mark { color: #fff; }
+:root:is([data-theme='light'], [data-theme='frost']) body::before { mask-image: linear-gradient(to bottom, #000 0, rgb(0 0 0 / 0.25) 30rem, rgb(0 0 0 / 0.08)); }
 
 [data-accent='cyan'] { --accent: var(--cyan); }
 [data-accent='violet'] { --accent: var(--violet); }
@@ -1327,12 +1327,12 @@ table.result.le-codes td:first-child { white-space: nowrap; }
 .wt-player { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); overflow: hidden; outline: none; }
 .wt-player:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
 .wt-stage { position: relative; width: 100%; background: #0e121a; }
-:root[data-theme='light'] .wt-stage { background: #fff; }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-stage { background: #fff; }
 .wt-svg { position: absolute; inset: 0; }
 .wt-svg svg { width: 100%; height: 100%; display: block; }
 .wt-ssr-light { display: none; }
-:root[data-theme='light'] .wt-ssr-light { display: block; }
-:root[data-theme='light'] .wt-ssr-dark { display: none; }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-ssr-light { display: block; }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-ssr-dark { display: none; }
 .wt-caption { padding: 16px 20px 6px; border-top: 1px solid var(--line); min-height: 128px; }
 .wt-caption-head { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
 .wt-count { color: var(--muted); font-size: 13px; }
@@ -1363,8 +1363,8 @@ table.result.le-codes td:first-child { white-space: nowrap; }
 .wt-legend li { display: inline-flex; gap: 8px; align-items: center; }
 .wt-legend .rel svg { color: var(--text); }
 .wt-legend .wt-ic-light { display: none; }
-:root[data-theme='light'] .wt-legend .wt-ic-light { display: inline; }
-:root[data-theme='light'] .wt-legend .wt-ic-dark { display: none; }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-legend .wt-ic-light { display: inline; }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-legend .wt-ic-dark { display: none; }
 .wt-transcript ol { padding-left: 1.4em; display: grid; gap: 12px; }
 .wt-transcript li strong { display: block; color: var(--text); }
 .wt-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
@@ -1375,7 +1375,7 @@ table.result.le-codes td:first-child { white-space: nowrap; }
 .wt-card { display: flex; flex-direction: column; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--surface); overflow: hidden; text-decoration: none; color: inherit; transition: border-color .15s, transform .15s; }
 a.wt-card:hover, a.wt-card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
 .wt-card .wt-thumb { aspect-ratio: 5 / 3; background: #0e121a; position: relative; overflow: hidden; }
-:root[data-theme='light'] .wt-card .wt-thumb { background: #fff; }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-card .wt-thumb { background: #fff; }
 .wt-card .wt-thumb svg { width: 100%; height: 100%; display: block; }
 .wt-card .wt-body { padding: 14px 16px 16px; display: grid; gap: 6px; }
 .wt-card h3 { margin: 0; font-size: 16px; }
@@ -1383,7 +1383,7 @@ a.wt-card:hover, a.wt-card:focus-visible { border-color: var(--accent); transfor
 .wt-card.planned { border-style: dashed; background: transparent; }
 .wt-card.planned h3 { color: var(--text-2); }
 .wt-card.planned .wt-thumb { display: grid; place-items: center; color: var(--text-2); font-size: 13px; background: rgb(var(--tint) / 0.03); }
-:root[data-theme='light'] .wt-card.planned .wt-thumb { background: rgb(var(--tint) / 0.03); }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-card.planned .wt-thumb { background: rgb(var(--tint) / 0.03); }
 .wt-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
 .wt-filters a { padding: 6px 12px; border: 1px solid var(--line-2); border-radius: 999px; font-size: 13px; text-decoration: none; color: var(--text-2); }
 .wt-filters a[aria-current='true'] { border-color: var(--accent); color: var(--text); background: rgb(var(--tint) / 0.06); }
@@ -1430,7 +1430,7 @@ a.wt-card:hover, a.wt-card:focus-visible { border-color: var(--accent); transfor
 @media (prefers-reduced-motion: reduce) { .heading-anchor { transition: none; } }
 
 /* Accessibility fixes from the SEO/AI retrofit audit */
-:root[data-theme='light'] .chip.live { color: #3f6212; }
+:root:is([data-theme='light'], [data-theme='frost']) .chip.live { color: #3f6212; }
 a.accent { text-decoration: underline; text-underline-offset: 2px; }
 pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
@@ -1457,7 +1457,7 @@ pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px 
 .chip.pt-sev-important, .chip.pt-warn { color: var(--amber); border-color: color-mix(in oklab, var(--amber) 40%, transparent); }
 .chip.pt-sev-moderate { color: var(--blue); border-color: color-mix(in oklab, var(--blue) 40%, transparent); }
 .chip.pt-ok { color: var(--lime); border-color: color-mix(in oklab, var(--lime) 40%, transparent); }
-:root[data-theme='light'] .chip.pt-ok { color: #3f6212; }
+:root:is([data-theme='light'], [data-theme='frost']) .chip.pt-ok { color: #3f6212; }
 .pt-family { border: 1px solid var(--line); border-radius: 12px; margin: 12px 0; background: rgb(var(--tint) / 0.015); }
 .pt-family > summary { display: flex; gap: 12px; align-items: baseline; padding: 14px 18px; cursor: pointer; list-style: none; }
 .pt-family > summary::-webkit-details-marker { display: none; }
@@ -1500,8 +1500,8 @@ pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px 
 .pt-archive .muted { font-size: 13px; }
 .pt-prevnext { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
 .pt-sources { font-size: 14.5px; }
-:root[data-theme='light'] .chip.pt-sev-important, :root[data-theme='light'] .chip.pt-warn { color: #92400e; }
-:root[data-theme='light'] .chip.pt-sev-critical, :root[data-theme='light'] .chip.pt-bad { color: #9f1239; }
+:root:is([data-theme='light'], [data-theme='frost']) .chip.pt-sev-important, :root:is([data-theme='light'], [data-theme='frost']) .chip.pt-warn { color: #92400e; }
+:root:is([data-theme='light'], [data-theme='frost']) .chip.pt-sev-critical, :root:is([data-theme='light'], [data-theme='frost']) .chip.pt-bad { color: #9f1239; }
 .pt .prose pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .pt-detail .codeblock, .pt-playbook .codeblock { margin: 8px 0 0; max-width: 100%; }
 .pt-detail pre { font-size: 12px; overflow-x: auto; }
@@ -1517,8 +1517,8 @@ pre[tabindex]:focus-visible, .table-wrap[tabindex]:focus-visible { outline: 2px 
 .wt-tip.below { transform: translate(-50%, 0); }
 .wt-tip-type { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.02em; }
 .wt-tip a { color: var(--cyan); font-weight: 600; }
-:root[data-theme='light'] .wt-tip { background: #FFFFFF; box-shadow: 0 8px 24px rgb(15 23 42 / 0.15); }
-:root[data-theme='light'] .chip.beta { color: #92400e; border-color: color-mix(in oklab, #92400e 40%, transparent); }
+:root:is([data-theme='light'], [data-theme='frost']) .wt-tip { background: #FFFFFF; box-shadow: 0 8px 24px rgb(15 23 42 / 0.15); }
+:root:is([data-theme='light'], [data-theme='frost']) .chip.beta { color: #92400e; border-color: color-mix(in oklab, #92400e 40%, transparent); }
 
 /* Comparison walkthroughs: per-cloud caption lines and pane switcher */
 .wt-lines { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); font-size: 14px; color: var(--text-2); }
@@ -1978,3 +1978,103 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 .ad-studio p { margin: 0; font-size: 13px; }
 .open-in-studio { display: inline-flex; align-items: center; gap: 12px; }
 .open-in-studio .muted { font-size: 13px; }
+
+/* ==========================================================================
+   Frost: an optional third theme (header button cycles Dark → Light → Frost).
+   Builds on the Light tokens above (every Light rule also matches Frost) and adds
+   frosted-glass surfaces over three soft, still colour fields. Glass is kept to the
+   header, menus, the ⌘K palette, cards and tool panels: never long lists or rows.
+   Diagram canvases and walkthrough stages stay white, code blocks stay dark, and ad
+   slots sit on a solid surface so adverts stay readable.
+   ========================================================================== */
+:root[data-theme='frost'] {
+  --bg: #eef2f8;
+  --bg-2: #e8edf5;
+  /* Darker than Light's shades so text passes AA (4.5:1) even over the brightest point of a colour field. */
+  --text-2: #334155;
+  --muted: #3f4b5e;
+  --cyan: #0e4f63;
+  --violet: #5b21b6;
+  --lime: #365314;
+  --amber: #7c3a0a;
+  --rose: #881337;
+  --blue: #1e40af;
+  --header-bg: var(--frost);
+  --radius: 24px;
+  --frost: rgb(255 255 255 / 0.55);
+  --frost-edge: rgb(255 255 255 / 0.75);
+  --frost-thick: rgb(255 255 255 / 0.82);
+  --frost-shadow: 0 12px 40px -16px rgb(15 23 42 / 0.22), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --blur: blur(24px) saturate(180%);
+  --orb-1: rgb(34 211 238 / 0.5);
+  --orb-2: rgb(167 139 250 / 0.5);
+  --orb-3: rgb(251 113 133 / 0.5);
+}
+@media (max-width: 760px) { :root[data-theme='frost'] { --blur: blur(12px) saturate(180%); } }
+/* No backdrop-filter, or the visitor asked for less transparency: solid surfaces instead of glass. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme='frost'] { --frost: rgb(255 255 255 / 0.96); --frost-thick: rgb(255 255 255 / 0.96); --blur: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme='frost'] { --frost: rgb(255 255 255 / 0.96); --frost-thick: rgb(255 255 255 / 0.96); --blur: none; }
+}
+
+/* The colour fields: drawn once on a fixed layer, never animated. Soft radial fields give the
+   heavily blurred look without a live blur filter on the whole viewport. */
+:root[data-theme='frost'] body::before {
+  background:
+    radial-gradient(42rem 34rem at 8% 6%, var(--orb-1), transparent 70%),
+    radial-gradient(40rem 36rem at 94% 18%, var(--orb-2), transparent 70%),
+    radial-gradient(46rem 34rem at 60% 104%, var(--orb-3), transparent 70%);
+  mask-image: none;
+}
+
+/* Glass surfaces */
+:root[data-theme='frost'] :is(.site-header, .mega-panel, .cmdk, .card, .app-stage, .hero-card, .hero-search, .consent, .wt-export-menu) {
+  background: var(--frost);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border-color: var(--frost-edge);
+  box-shadow: var(--frost-shadow);
+}
+/* The header's glass sits on a layer behind it, so the menus inside the header can blur the page too
+   (an element with backdrop-filter would otherwise hide the page from its children's own blur). */
+:root[data-theme='frost'] .site-header {
+  background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  border-bottom: 1px solid var(--frost-edge);
+}
+:root[data-theme='frost'] .site-header::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--frost); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: 0 1px 0 rgb(15 23 42 / 0.04);
+}
+/* Menus and the palette float over busy content, so their glass is thicker. */
+:root[data-theme='frost'] :is(.mega-panel, .cmdk, .wt-export-menu) { background: var(--frost-thick); }
+:root[data-theme='frost'] .card {
+  border-radius: var(--radius);
+  background:
+    radial-gradient(500px circle at var(--mx) var(--my), color-mix(in oklab, var(--accent) 7%, transparent), transparent 45%),
+    var(--frost);
+}
+:root[data-theme='frost'] .card::before { display: none; }
+:root[data-theme='frost'] .card:hover { border-color: #fff; box-shadow: 0 18px 48px -18px rgb(15 23 42 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.9); }
+:root[data-theme='frost'] :is(.app-stage, .mega-panel, .cmdk) { border-radius: var(--radius); }
+:root[data-theme='frost'] .app-stage-bar { border-bottom-color: var(--frost-edge); }
+:root[data-theme='frost'] .ms-open .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Buttons: pills; the primary button is solid ink with white text. No glows. */
+:root[data-theme='frost'] .btn { border-radius: 999px; }
+:root[data-theme='frost'] .btn.primary { background: #0b1220; color: #fff; }
+:root[data-theme='frost'] .btn:hover, :root[data-theme='frost'] .btn.primary:hover { box-shadow: 0 8px 24px -12px rgb(15 23 42 / 0.45); }
+:root[data-theme='frost'] .theme-toggle { border-radius: 999px; background: var(--frost); border-color: var(--frost-edge); }
+
+/* Calm: no gradient text, no glow. */
+:root[data-theme='frost'] .grad-text { background: none; color: var(--text); }
+:root[data-theme='frost'] .logo-mark { background: #0b1220; box-shadow: none; }
+:root[data-theme='frost'] .app-glyph { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9); }
+:root[data-theme='frost'] .app-stage { box-shadow: var(--frost-shadow); }
+
+/* Ads on a solid surface. */
+:root[data-theme='frost'] :is(.ad-native, .ad-house) { background: var(--surface); }
+:root[data-theme='frost'] .ad[data-source='adsense'] { background: var(--surface); border-radius: 14px; padding: 10px; }
+:root[data-theme='frost'] .cmdk-backdrop { background: rgb(15 23 42 / 0.22); }
