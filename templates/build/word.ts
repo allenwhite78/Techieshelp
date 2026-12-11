@@ -49,6 +49,10 @@ export type WordTemplate = {
   cover: { label: string; title: string; subtitle: string; fields: [string, string][] }
   howToUse: string[]
   sections: WordSection[]
+  /** Defaults to CC BY 4.0. A template that adapts share-alike work (arc42) must carry that licence and its attribution. */
+  licence?: 'cc-by-4.0' | 'cc-by-sa-4.0'
+  /** Credit and change notice that must stay with the template when it's shared. Shown on the document-control page. */
+  attribution?: string[]
 }
 
 export type PageSize = 'a4' | 'letter'
@@ -189,7 +193,7 @@ export async function buildWord(t: WordTemplate, size: PageSize, kind: 'docx' | 
     new Paragraph({ style: 'Subtitle', border: { bottom: { style: BorderStyle.SINGLE, size: 12, color: HOUSE.cyan, space: 12 } }, children: [new TextRun(t.cover.subtitle)] }),
     new Paragraph({ spacing: { after: 240 }, children: [] }),
     table(['', ''], coverFields(t.cover.fields), Math.floor(contentWidth * 0.7), { header: false, borders: false }),
-    new Paragraph({ spacing: { before: 3200 }, style: 'TemplateMark', children: [new TextRun('Template: techieshelp.com. Delete this line in your own documents.')] }),
+    new Paragraph({ spacing: { before: 3200 }, style: 'TemplateMark', children: [new TextRun(t.attribution?.length ? 'Template: techieshelp.com, adapted from arc42 (arc42.org). Licence and credit are on the next page.' : 'Template: techieshelp.com. Delete this line in your own documents.')] }),
     new Paragraph({ children: [new PageBreak()] }),
   ]
   const control: (Paragraph | Table | TableOfContents)[] = [
@@ -199,6 +203,13 @@ export async function buildWord(t: WordTemplate, size: PageSize, kind: 'docx' | 
     table(['Version', 'Date', 'Author', 'Changes'], [['[0.1]', '[Date]', '[Name]', '[First draft]']], contentWidth),
     new Paragraph({ style: 'Guidance', spacing: { before: 240 }, children: [new TextRun('About this template:')] }),
     ...t.howToUse.map((h) => new Paragraph({ style: 'Guidance', numbering: { reference: 'bullets', level: 0 }, children: [new TextRun(h)] })),
+    // Not Guidance style: "delete all guidance" (Select Text with Similar Formatting) must leave the licence notice in place.
+    ...(t.attribution?.length
+      ? [
+          new Paragraph({ style: 'SectionLabel', spacing: { before: 240 }, children: [new TextRun('Licence and credit')] }),
+          ...t.attribution.map((a) => new Paragraph({ style: 'Note', children: [new TextRun(a)] })),
+        ]
+      : []),
     new Paragraph({ children: [new PageBreak()] }),
     new Paragraph({ style: 'TOCHeading', children: [new TextRun('Contents')] }),
     new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-3' }),

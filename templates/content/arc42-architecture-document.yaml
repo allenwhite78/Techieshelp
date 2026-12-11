@@ -1,0 +1,192 @@
+# Architecture document in the arc42 structure (Word). Section structure and headings follow arc42
+# (arc42.org) by Gernot Starke and Peter Hruschka, CC BY-SA 4.0. Guidance text and prompts are ours.
+# Because it adapts arc42, this template is shared under CC BY-SA 4.0, not our usual CC BY 4.0.
+slug: arc42-architecture-document
+name: Architecture Document (arc42)
+format: word
+category: architecture
+version: '1.0'
+summary: A solution architecture document organised on arc42's 12 sections, with our own guidance in each, from goals and constraints to building blocks, runtime, deployment and risks.
+licence: cc-by-sa-4.0
+attribution:
+  - This template adapts the arc42 template by Gernot Starke and Peter Hruschka (arc42.org), which is licensed under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).
+  - 'Changes by Techies Help: new guidance text, prompts, example tables and layout; arc42''s 12-section structure and headings are kept. arc42''s authors don''t endorse this adaptation.'
+  - Share this template, or your own changes to it, under CC BY-SA 4.0 with this notice. The architecture you write in it is yours and isn't covered by the licence.
+cover:
+  label: Architecture documentation
+  title: '[System name]'
+  subtitle: Architecture Document (arc42 structure)
+  fields:
+    - [Programme or project, '[Programme or project name]']
+    - [Organisation, '[Organisation or business unit]']
+    - [Status, '[Draft / For review / Approved]']
+howToUse:
+  - Replace each grey prompt by clicking it and typing.
+  - The 12 numbered sections follow arc42. Keep the numbers, even for sections you leave short, so readers who know arc42 can find their way.
+  - Fill sections 1, 3 and 5 first. A short document that covers those well is more useful than a long one that covers everything thinly.
+  - Delete the italic guidance notes when you're done. Click one, then Home → Select → Select Text with Similar Formatting, and press Delete.
+  - Right-click the contents page and choose Update Field after adding or renaming headings.
+sections:
+  - title: Introduction and Goals
+    blocks:
+      - guidance: Say why the system exists and what matters most about it. A reader should finish this section knowing what the system is for, its top three quality goals and who cares about it.
+    subsections:
+      - title: Requirements Overview
+        blocks:
+          - guidance: Summarise what the system must do in a few lines and link to the full requirements or backlog. Don't copy them here.
+          - prompt: '[Describe the system''s purpose and its main functions in a short paragraph.]'
+          - bullets: ['[Main function 1]', '[Main function 2]', '[Main function 3]']
+      - title: Quality Goals
+        blocks:
+          - guidance: Pick the three to five quality attributes that most shape the architecture, in priority order. Section 10 makes them measurable.
+          - table:
+              columns: [Priority, Quality goal, Why it matters here]
+              rows:
+                - ['1', '[e.g. Availability]', '[Explanation]']
+                - ['2', '[e.g. Security]', '[Explanation]']
+                - ['3', '[e.g. Changeability]', '[Explanation]']
+      - title: Stakeholders
+        blocks:
+          - table:
+              columns: [Role or name, Contact, What they expect from the architecture or this document]
+              rows:
+                - ['[Product owner]', '[Contact]', '[Expectation]']
+                - ['[Delivery team]', '[Contact]', '[Expectation]']
+                - ['[Operations / service owner]', '[Contact]', '[Expectation]']
+                - ['[Security]', '[Contact]', '[Expectation]']
+  - title: Architecture Constraints
+    blocks:
+      - guidance: List the things you can't choose. They come from the organisation, regulation, budget, existing contracts or technology standards. Say where each one comes from, so someone can challenge it later if it changes.
+      - table:
+          columns: [Constraint, Type, Source, Effect on the design]
+          rows:
+            - ['[e.g. Data must stay in the UK]', '[Regulatory]', '[Policy or regulation]', '[Effect]']
+            - ['[e.g. Must use the corporate identity provider]', '[Technical]', '[Standard]', '[Effect]']
+            - ['[e.g. Live before the contract ends]', '[Organisational]', '[Contract]', '[Effect]']
+  - title: Context and Scope
+    blocks:
+      - guidance: Draw the line around the system. Show who and what it talks to, and what crosses the boundary. Everything inside the line is yours to design; everything outside is a dependency.
+    subsections:
+      - title: Business Context
+        blocks:
+          - guidance: Show users and neighbouring systems with the business information that flows each way. A C4 System Context diagram works well.
+          - figure: '[Insert the business context diagram]'
+          - table:
+              columns: [Partner, Input to the system, Output from the system]
+              rows:
+                - ['[Customer]', '[Input]', '[Output]']
+                - ['[Finance system]', '[Input]', '[Output]']
+      - title: Technical Context
+        blocks:
+          - guidance: Map the same flows to channels and protocols, such as HTTPS APIs, message queues, SFTP or events, so the network, security and integration teams can see what's needed.
+          - figure: '[Insert the technical context diagram]'
+          - table:
+              columns: [Interface, Channel or protocol, Format, Notes]
+              rows:
+                - ['[INT-01]', '[HTTPS REST]', '[JSON]', '[Notes]']
+                - ['[INT-02]', '[Event bus]', '[CloudEvents]', '[Notes]']
+  - title: Solution Strategy
+    blocks:
+      - guidance: In half a page, summarise the few big decisions that shape everything else, and link each to the quality goal or constraint it serves. Detail belongs in sections 5 to 9.
+      - table:
+          columns: [Goal or constraint, Approach, Where it's described]
+          rows:
+            - ['[Availability]', '[e.g. Active–active across two regions]', '[Section 7]']
+            - ['[Changeability]', '[e.g. Modular services with published APIs]', '[Section 5]']
+            - ['[Time to market]', '[e.g. Buy the CRM, build the integrations]', '[Section 9]']
+  - title: Building Block View
+    blocks:
+      - guidance: Break the system into its parts, level by level. Level 1 shows the main building blocks; go deeper only where it helps someone build, test or change the system.
+    subsections:
+      - title: Whitebox Overall System
+        blocks:
+          - guidance: Show the system's main building blocks and how they depend on each other. A C4 Container diagram fits here.
+          - figure: '[Insert the level 1 building block diagram]'
+          - table:
+              columns: [Building block, Responsibility, Interfaces]
+              rows:
+                - ['[Web front end]', '[Responsibility]', '[Interfaces]']
+                - ['[API]', '[Responsibility]', '[Interfaces]']
+                - ['[Database]', '[Responsibility]', '[Interfaces]']
+      - title: Level 2
+        blocks:
+          - guidance: Open up any building block that is complex, risky or new to the team. Repeat the diagram-and-table pattern for each one.
+          - prompt: '[Describe the inside of one building block, with a diagram and a table of its parts.]'
+  - title: Runtime View
+    blocks:
+      - guidance: Pick the few scenarios that matter most or are hardest to understand, such as a key user journey, start-up, a failure or a batch run, and show how the building blocks work together. Sequence diagrams work well.
+    subsections:
+      - title: '[Scenario name]'
+        blocks:
+          - figure: '[Insert the sequence or activity diagram]'
+          - prompt: '[Describe the steps, and anything notable about errors, timing or data.]'
+      - title: '[Scenario name]'
+        blocks:
+          - prompt: '[Describe a second scenario, such as an error or recovery path.]'
+  - title: Deployment View
+    blocks:
+      - guidance: Show where the building blocks run, such as environments, regions, networks and hosting services, and which building block is deployed to which node.
+    subsections:
+      - title: Infrastructure Level 1
+        blocks:
+          - figure: '[Insert the deployment diagram]'
+          - table:
+              columns: [Environment, Hosting, Building blocks deployed, Notes]
+              rows:
+                - [Development, '[Hosting]', '[Building blocks]', '[Notes]']
+                - [Test, '[Hosting]', '[Building blocks]', '[Notes]']
+                - [Production, '[Hosting]', '[Building blocks]', '[Notes]']
+      - title: Infrastructure Level 2
+        blocks:
+          - prompt: '[Describe the detail of any node that needs it, such as network segments, scaling or failover.]'
+  - title: Cross-cutting Concepts
+    blocks:
+      - guidance: Describe the rules and patterns that apply across many building blocks, so each team doesn't reinvent them. Cover only the ones that matter for this system.
+      - table:
+          columns: [Concept, Approach, Owner]
+          rows:
+            - ['[Identity and access]', '[e.g. SSO with MFA; managed identities between services]', '[Owner]']
+            - ['[Logging and monitoring]', '[Approach]', '[Owner]']
+            - ['[Error handling]', '[Approach]', '[Owner]']
+            - ['[Data protection]', '[e.g. Encryption in transit and at rest]', '[Owner]']
+            - ['[Configuration and secrets]', '[Approach]', '[Owner]']
+  - title: Architecture Decisions
+    blocks:
+      - guidance: List the significant decisions, why they were made and what else was considered. Keep each one in an architecture decision record and link to it here, rather than repeating it.
+      - table:
+          columns: [ID, Decision, Status, Date, ADR]
+          rows:
+            - ['[ADR-001]', '[Decision]', '[Accepted]', '[Date]', '[Link]']
+            - ['[ADR-002]', '[Decision]', '[Proposed]', '[Date]', '[Link]']
+  - title: Quality Requirements
+    blocks:
+      - guidance: Turn the quality goals from section 1.2 into requirements you can test.
+    subsections:
+      - title: Quality Tree
+        blocks:
+          - guidance: Group the quality requirements under each goal. A simple indented list or mind map is enough.
+          - bullets: ['[Availability: service availability, recovery time]', '[Security: authentication, data protection]', '[Changeability: deploy frequency, change lead time]']
+      - title: Quality Scenarios
+        blocks:
+          - guidance: Write each as a situation and a measurable response. "Fast" isn't testable; "95% of searches return in under 1 second at 500 users" is.
+          - table:
+              columns: [ID, Quality, Scenario, Expected response]
+              rows:
+                - ['[Q-01]', '[Performance]', '[500 users search at the same time]', '[p95 under 1 s]']
+                - ['[Q-02]', '[Availability]', '[One region fails]', '[Service restored within 15 min]']
+  - title: Risks and Technical Debts
+    blocks:
+      - guidance: List the known risks and the shortcuts you've taken, in priority order, with what you'll do about each. Be honest. This section is what reviewers read first.
+      - table:
+          columns: [ID, Risk or technical debt, Likelihood, Impact, Mitigation or plan, Owner]
+          rows:
+            - ['[R-01]', '[Description]', '[High]', '[High]', '[Mitigation]', '[Owner]']
+            - ['[TD-01]', '[Shortcut taken and why]', '[—]', '[Medium]', '[Plan to fix]', '[Owner]']
+  - title: Glossary
+    blocks:
+      - guidance: Define the business and technical terms readers might not share, especially any that mean different things to different teams.
+      - table:
+          columns: [Term, Meaning]
+          rows:
+            - ['[Term]', '[Meaning]']
+            - ['[Term]', '[Meaning]']

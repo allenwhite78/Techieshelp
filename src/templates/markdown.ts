@@ -1,4 +1,4 @@
-import { FORMAT_LABELS, LICENCE, type CatalogueEntry, type TemplateManifest, type TemplatePage } from './types'
+import { FORMAT_LABELS, licenceOf, type CatalogueEntry, type TemplateManifest, type TemplatePage } from './types'
 
 /** Markdown twin of a template page (standard §5.5): the same content as the HTML page, no scripts or navigation. */
 export function templateMarkdown(entry: CatalogueEntry, page: TemplatePage, m: TemplateManifest, url: string, updated: string, origin: string): string {
@@ -19,7 +19,7 @@ export function templateMarkdown(entry: CatalogueEntry, page: TemplatePage, m: T
     ...m.files.map((f) => `- [${f.label}](${origin}/templates/${entry.slug}/${f.file})`),
     ...(m.pdf ? [`- [PDF preview](${origin}/templates/${entry.slug}/${m.pdf})`] : []),
     '',
-    `Version ${m.version}. Licence: [${LICENCE.name}](${LICENCE.url}).`,
+    `Version ${m.version}. Licence: [${licenceOf(entry).name}](${licenceOf(entry).url}).`,
     '',
     '## Questions people ask',
     '',

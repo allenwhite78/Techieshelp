@@ -16,7 +16,7 @@ import { contentDate } from '@/lib/contentDate'
 import { objs } from '@/lib/taxonomy'
 import { faqLd, pageMeta, templateLd } from '@/lib/seo'
 import { absoluteUrl, formatDate } from '@/lib/site'
-import { CATEGORY_LABELS, FORMAT_LABELS, LICENCE, MIME, getCatalogueEntry, getTemplatePage, type TemplateFormat } from '@/templates'
+import { CATEGORY_LABELS, FORMAT_LABELS, MIME, licenceOf, getCatalogueEntry, getTemplatePage, type TemplateFormat } from '@/templates'
 import { fileUrl, formatBytes, getManifest } from '@/templates/files'
 import DownloadLink from '@/templates/DownloadLink'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
@@ -102,6 +102,7 @@ export default async function TemplatePageView({ params }: P) {
   const url = absoluteUrl(`/templates/${slug}`)
   const modified = contentDate(doc)
   const isWord = entry.format === 'word'
+  const licence = licenceOf(entry)
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -113,7 +114,7 @@ export default async function TemplatePageView({ params }: P) {
         dateModified: modified,
         category,
         version: manifest.version,
-        licenceUrl: LICENCE.url,
+        licenceUrl: licence.url,
         files: manifest.files.map((f) => ({ name: `${entry.title}: ${f.label}`, path: fileUrl(slug, f.file), mime: MIME[f.kind], bytes: f.bytes })),
         images: manifest.previews.map((p) => fileUrl(slug, p)),
       }),
@@ -135,7 +136,7 @@ export default async function TemplatePageView({ params }: P) {
             <li>Updated <time dateTime={modified}>{formatDate(modified)}</time></li>
             <li>{isWord ? 'A4 and US Letter' : '16:9'}</li>
             <li>{formatBytes(primary.bytes)}</li>
-            <li>Licence: <a href={LICENCE.url} rel="license noopener" target="_blank">{LICENCE.name}</a></li>
+            <li>Licence: <a href={licence.url} rel="license noopener" target="_blank">{licence.name}</a></li>
           </ul>
           <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.createdAt)} /><ItemEngage itemType="template" slug={slug} title={`${heading}`} /></div>
         </header>
@@ -162,7 +163,14 @@ export default async function TemplatePageView({ params }: P) {
             </li>
           )}
         </ul>
-        <p className="muted">Free to use at work, including for clients, under {LICENCE.name}. You don&apos;t need to keep our footer line in your own documents.</p>
+        {licence.id === 'cc-by-sa-4.0' ? (
+          <p className="muted">
+            Free to use at work, including for clients, under {licence.name}. It adapts{' '}
+            <a href="https://arc42.org" rel="noopener" target="_blank">arc42</a> by Gernot Starke and Peter Hruschka, so if you share the template or your changes to it, keep the licence and credit notice and share it under the same licence. The architecture you write in it is yours.
+          </p>
+        ) : (
+          <p className="muted">Free to use at work, including for clients, under {licence.name}. You don&apos;t need to keep our footer line in your own documents.</p>
+        )}
       </section>
 
       {manifest.previews.length > 0 && (

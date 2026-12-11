@@ -17,7 +17,7 @@ export const CATEGORY_LABELS: Record<TemplateCategory, string> = {
   policies: 'Policies',
 }
 
-export type CatalogueEntry = { slug: string; title: string; format: TemplateFormat; category: TemplateCategory; summary: string; status: 'live' | 'planned' }
+export type CatalogueEntry = { slug: string; title: string; format: TemplateFormat; category: TemplateCategory; summary: string; status: 'live' | 'planned'; licence?: LicenceId }
 
 /** Curated copy for a template's page. Written by hand, never generated. */
 export type TemplatePage = {
@@ -58,4 +58,12 @@ export const MIME: Record<TemplateManifest['files'][number]['kind'], string> = {
   html: 'text/html',
 }
 
-export const LICENCE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
+export type LicenceId = 'cc-by-4.0' | 'cc-by-sa-4.0'
+export type Licence = { id: LicenceId; name: string; url: string }
+export const LICENCES: Record<LicenceId, Licence> = {
+  'cc-by-4.0': { id: 'cc-by-4.0', name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' },
+  'cc-by-sa-4.0': { id: 'cc-by-sa-4.0', name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+}
+/** Our default for templates. A template that adapts someone else's share-alike work (arc42) carries their licence instead. */
+export const LICENCE = LICENCES['cc-by-4.0']
+export const licenceOf = (entry: Pick<CatalogueEntry, 'licence'>): Licence => LICENCES[entry.licence ?? 'cc-by-4.0']
