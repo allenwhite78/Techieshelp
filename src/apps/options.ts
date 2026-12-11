@@ -195,6 +195,7 @@ export const appComponentOptions = [
   { label: 'DNS Propagation Checker', value: 'dns-propagation-checker' },
   { label: 'Reverse DNS & FCrDNS Check', value: 'reverse-dns-checker' },
   { label: 'RDAP Domain & IP Lookup', value: 'rdap-lookup' },
+  { label: 'Domain Health Check', value: 'domain-health-check' },
   { label: 'What’s My IP & IPv6 Test', value: 'whats-my-ip' },
   { label: 'Placeholder (coming soon preview)', value: 'placeholder' },
 ]

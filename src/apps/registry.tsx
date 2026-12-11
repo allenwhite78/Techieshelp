@@ -204,6 +204,7 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'dns-propagation-checker': dynamic(() => import('./DnsPropagation')),
   'reverse-dns-checker': dynamic(() => import('./ReverseDns')),
   'rdap-lookup': dynamic(() => import('./Rdap')),
+  'domain-health-check': dynamic(() => import('./DomainHealth')),
   'whats-my-ip': dynamic(() => import('./WhatsMyIp')),
   placeholder: dynamic(() => import('./Placeholder')),
 }

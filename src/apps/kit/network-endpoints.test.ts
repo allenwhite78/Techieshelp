@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest'
  * the logic files' headers, and no server route fetches on their behalf.
  */
 const ROOT = join(__dirname, '..', '..')
-const TOOL_FILES = ['apps/DnsLookup', 'apps/DnsPropagation', 'apps/ReverseDns', 'apps/Rdap', 'apps/WhatsMyIp', 'apps/kit/doh', 'apps/kit/doh-ui', 'apps/kit/local-compare/LocalCompare', 'apps/kit/local-compare/parse', 'apps/kit/local-compare/compare']
-const ALLOWED = ['cloudflare-dns.com', 'dns.google', 'data.iana.org', 'client.rdap.org', 'www.iana.org', 'developers.cloudflare.com', 'developers.google.com', 'www.gstatic.com']
+const TOOL_FILES = ['apps/DnsLookup', 'apps/DnsPropagation', 'apps/ReverseDns', 'apps/Rdap', 'apps/WhatsMyIp', 'apps/DomainHealth', 'apps/kit/doh', 'apps/kit/doh-ui', 'apps/kit/local-compare/LocalCompare', 'apps/kit/local-compare/parse', 'apps/kit/local-compare/compare']
+const ALLOWED = ['cloudflare-dns.com', 'dns.google', 'data.iana.org', 'client.rdap.org', 'www.iana.org', 'developers.cloudflare.com', 'developers.google.com', 'www.gstatic.com', 'stat.ripe.net', 'www.ncsc.gov.uk', 'techieshelp.com', 'www.w3.org']
 
 const read = (base: string) => ['.ts', '.tsx', '.logic.ts'].map((ext) => join(ROOT, base + ext)).filter((f) => { try { return statSync(f).isFile() } catch { return false } }).map((f) => readFileSync(f, 'utf8')).join('\n')
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]))
@@ -16,7 +16,7 @@ const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSyn
 describe('network tools: endpoints', () => {
   it('only reference the documented public endpoints', () => {
     for (const base of TOOL_FILES) {
-      const hosts = [...read(base).matchAll(/https:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1].toLowerCase())
+      const hosts = [...read(base).matchAll(/https:\/\/([a-z0-9.-]+)/gi)].map((m) => m[1].toLowerCase()).filter((h) => !h.endsWith('.')) // a trailing dot is a template prefix (https://mta-sts.${domain}): the visitor's own domain
       for (const h of hosts) expect(ALLOWED, `${base} references ${h}`).toContain(h)
     }
   })
