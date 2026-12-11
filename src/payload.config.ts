@@ -42,6 +42,8 @@ const dirname = path.dirname(filename)
 
 export default buildConfig({
   serverURL: siteUrl,
+  // Nothing uses GraphQL (the site and scripts use the local and REST APIs), so it's off: less memory, less exposed.
+  graphQL: { disable: true },
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },

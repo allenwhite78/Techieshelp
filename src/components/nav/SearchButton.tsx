@@ -12,7 +12,6 @@ export default function SearchButton() {
       href="/search"
       prefetch={false}
       className="btn ghost sm header-cta search-btn"
-      aria-label="Search"
       aria-keyshortcuts="Control+K Meta+K /"
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
@@ -20,7 +19,7 @@ export default function SearchButton() {
         openPalette()
       }}
     >
-      ⌕ <span className="search-label">Search</span>
+      <span aria-hidden="true">⌕</span> <span className="search-label">Search</span>
       {hint && <kbd className="search-kbd" aria-hidden="true">{hint}</kbd>}
     </Link>
   )
