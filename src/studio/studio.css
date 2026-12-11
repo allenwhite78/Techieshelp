@@ -116,3 +116,4 @@ input.sd-name:hover, input.sd-name:focus { border-color: var(--line); }
 .sd-app.read-only .sd-palette, .sd-app.read-only .sd-add { opacity: 0.5; pointer-events: none; }
 .sd-app:fullscreen { background: var(--bg); overflow: auto; }
 .sd-app:fullscreen .sd-side, .sd-app:fullscreen .sd-props { max-height: calc(100vh - 52px); }
+@media (max-width: 1100px) { .sd-what { display: none; } }

@@ -346,9 +346,11 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
               </div>
             </details>
           </>}
+          <Link href="/diagram-studio" className="btn ghost sm sd-what">What is Diagram Studio?</Link>
           <details className="sd-help">
             <summary className="btn ghost sm">Help</summary>
             <div className="sd-help-menu">
+              <Link href="/diagram-studio">About Diagram Studio</Link>
               <Link href="/reference/c4">C4 model reference</Link>
               <Link href="/reference/archimate">ArchiMate reference</Link>
               <Link href="/apps/architecture-diagram-generator">Quick text-to-diagram tool</Link>
