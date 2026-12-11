@@ -23,7 +23,7 @@ function inside(nodes: ViewNode[], outer: string, inner: string): boolean {
 
 /** Build a one-view project from element specs (keyed by id) and relationships. */
 export function diagram(notation: StudioNotation, name: string, els: Record<string, ElSpec>, rels: RelSpec[], opts: { view?: string; defaultSize?: [number, number] } = {}) {
-  const [dw, dh] = opts.defaultSize ?? (notation === 'c4' ? [220, 130] : [160, 70])
+  const [dw, dh] = opts.defaultSize ?? (notation === 'c4' ? [220, 130] : notation === 'aws' || notation === 'azure' ? [120, 100] : [160, 70])
   const elements: StudioElement[] = []
   const nodes: ViewNode[] = []
   for (const [id, s] of Object.entries(els)) {

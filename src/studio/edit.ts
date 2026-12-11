@@ -5,6 +5,7 @@
  * with a label (decision-studio-multi-notation.md, "Connector validity per notation").
  */
 import { allowedRelations, ELEMENT, RELATION, type ArchiVersion } from '../notation/archimate'
+import { isCloudGroup } from './cloud'
 import { newId, type StudioElement, type StudioNotation, type StudioProject, type StudioRelationship, type StudioView, type ViewNode } from './model'
 
 export const GRID = 10
@@ -15,8 +16,11 @@ export const MIN_H = 30
 /** Shapes drawn as a frame around other shapes. */
 export const CONTAINER_TYPES = new Set(['boundary', 'deployment-node', 'grouping'])
 
+export const isContainerType = (notation: StudioNotation, type: string) => CONTAINER_TYPES.has(type) || isCloudGroup(notation, type)
+
 export function defaultSize(notation: StudioNotation, type: string): [number, number] {
-  if (CONTAINER_TYPES.has(type)) return [420, 260]
+  if (isContainerType(notation, type)) return [420, 260]
+  if (notation === 'aws' || notation === 'azure') return [120, 100]
   if (notation === 'c4') return type === 'person' ? [180, 150] : [220, 130]
   return [160, 70]
 }
@@ -27,7 +31,7 @@ const view = (p: StudioProject, viewId: string) => p.views.find((v) => v.id === 
 const withView = (p: StudioProject, viewId: string, change: (v: StudioView) => StudioView): StudioProject =>
   ({ ...p, views: p.views.map((v) => (v.id === viewId ? change(v) : v)) })
 
-export type NewElement = { notation: StudioNotation; type: string; name?: string }
+export type NewElement = { notation: StudioNotation; type: string; name?: string; technology?: string }
 
 /** Default names read like the shape, so a new box is never blank. */
 export function defaultName(notation: StudioNotation, type: string, p: StudioProject): string {
@@ -44,8 +48,8 @@ export const C4_NAMES: Record<string, string> = {
 export function addElement(p: StudioProject, viewId: string, spec: NewElement, x: number, y: number): { project: StudioProject; id: string } {
   const id = newId('e')
   const [w, h] = defaultSize(spec.notation, spec.type)
-  const el: StudioElement = { id, notation: spec.notation, type: spec.type, name: spec.name ?? defaultName(spec.notation, spec.type, p) }
-  const node: ViewNode = { element: id, x: snap(x - w / 2), y: snap(y - h / 2), w, h, ...(CONTAINER_TYPES.has(spec.type) ? { container: true } : {}) }
+  const el: StudioElement = { id, notation: spec.notation, type: spec.type, name: spec.name ?? defaultName(spec.notation, spec.type, p), ...(spec.technology ? { technology: spec.technology } : {}) }
+  const node: ViewNode = { element: id, x: snap(x - w / 2), y: snap(y - h / 2), w, h, ...(isContainerType(spec.notation, spec.type) ? { container: true } : {}) }
   const project = withView({ ...p, elements: [...p.elements, el] }, viewId, (v) => ({ ...v, nodes: [...v.nodes, node] }))
   return { project, id }
 }
@@ -59,7 +63,7 @@ export function addToView(p: StudioProject, viewId: string, elementId: string, x
   const onView = new Set([...v.nodes.map((n) => n.element), elementId])
   return withView(p, viewId, (vv) => ({
     ...vv,
-    nodes: [...vv.nodes, { element: elementId, x: snap(x - w / 2), y: snap(y - h / 2), w, h, ...(CONTAINER_TYPES.has(e.type) ? { container: true } : {}) }],
+    nodes: [...vv.nodes, { element: elementId, x: snap(x - w / 2), y: snap(y - h / 2), w, h, ...(isContainerType(e.notation, e.type) ? { container: true } : {}) }],
     // Bring along relationships to elements already shown.
     edges: [...vv.edges, ...p.relationships.filter((r) => (r.source === elementId || r.target === elementId) && onView.has(r.source) && onView.has(r.target) && !vv.edges.some((x) => x.relationship === r.id)).map((r) => ({ relationship: r.id }))],
   }))

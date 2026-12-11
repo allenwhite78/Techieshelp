@@ -61,7 +61,7 @@ export default function NewProjectPicker({ enabled, onCreate, onClose }: { enabl
               <div className="sd-tpl soon" aria-disabled="true">
                 <span className="sd-thumb" aria-hidden="true">…</span>
                 <b>{e.name}</b>
-                <span className="muted">Coming soon{tab === 'aws' || tab === 'azure' ? ', with the icon palette' : ''}.</span>
+                <span className="muted">Coming soon.</span>
               </div>
             )}
           </li>

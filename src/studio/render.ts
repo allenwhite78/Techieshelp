@@ -4,7 +4,8 @@
  * C4 model's usual conventions. Text is always escaped.
  */
 import { element as archimateElement, esc, markerDefs, REL_STYLE } from '../apps/Archi.svg'
-import type { StudioProject, StudioView, ViewNode } from './model'
+import type { StudioElement, StudioProject, StudioView, ViewNode } from './model'
+import { groupStyle, iconHref, type CloudVendor } from './cloud'
 
 const INK = '#2B2B2B'
 const f1 = (n: number) => Math.round(n * 10) / 10
@@ -69,6 +70,28 @@ function c4Shape(type: string, n: ViewNode, name: string, tech?: string, desc?: 
   return `<g>${parts.join('')}</g>`
 }
 
+/** An AWS or Azure icon with its name underneath (and the product name, if the name differs), or a group frame. */
+function cloudShape(e: StudioElement, n: ViewNode, thumbnail?: boolean): string {
+  const vendor = e.notation as CloudVendor
+  const g = groupStyle(vendor, e.type)
+  const { x, y, w, h } = n
+  if (g) {
+    const icon = g.icon ? iconHref(vendor, g.icon) : null
+    const tx = icon ? x + 34 : x + 10
+    return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${g.fill ?? '#FFFFFF'}" fill-opacity="${g.fill ? 1 : 0}" stroke="${g.stroke}" stroke-width="1.5"${g.dash ? ' stroke-dasharray="7 4"' : ''}/>`
+      + (icon ? `<image href="${icon}" x="${f1(x)}" y="${f1(y)}" width="26" height="26"/>` : '')
+      + text([e.name || g.label], tx, y + 17, 12, g.stroke, 600, 'start')
+  }
+  const href = iconHref(vendor, e.type)
+  const size = Math.max(24, Math.min(48, w - 20, h - 40))
+  const parts = [`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="#FFFFFF" fill-opacity="0"/>`]
+  parts.push(href ? `<image href="${href}" x="${f1(x + w / 2 - size / 2)}" y="${f1(y + 4)}" width="${size}" height="${size}"/>` : `<rect x="${f1(x + w / 2 - size / 2)}" y="${f1(y + 4)}" width="${size}" height="${size}" rx="6" fill="#E9EBED" stroke="#7D8998"/>`)
+  const name = wrap(e.name, w + 10, 11.5, 2)
+  parts.push(text(name, x + w / 2, y + size + 20, 11.5, '#232F3E', 600))
+  if (!thumbnail && e.technology && e.technology !== e.name) parts.push(text(wrap(e.technology, w + 10, 10, 2), x + w / 2, y + size + 20 + name.length * 14.5, 10, '#545B64'))
+  return `<g>${parts.join('')}</g>`
+}
+
 const centre = (n: ViewNode) => [n.x + n.w / 2, n.y + n.h / 2] as const
 /** Where the straight line between two boxes leaves the first box. */
 function edgePoint(a: ViewNode, b: ViewNode): [number, number] {
@@ -110,6 +133,7 @@ export function renderView(p: StudioProject, viewId: string, o: RenderViewOpts =
     `<title>${esc(`${p.name}: ${v.name}`)}</title>`,
     markerDefs(INK, 'mk'),
     `<marker id="c4-arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#707070"/></marker>`,
+    `<marker id="cloud-arrow" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0L10 5L0 10Z" fill="#545B64"/></marker>`,
     `<rect x="${f1(b.x)}" y="${f1(b.y)}" width="${f1(b.w)}" height="${f1(b.h)}" fill="#FFFFFF"/>`,
   ]
   // Containers first (behind), then edges, then boxes, so lines run under boxes but over containers.
@@ -124,6 +148,7 @@ export function renderView(p: StudioProject, viewId: string, o: RenderViewOpts =
       }
       return `<g data-el="${esc(e.id)}">${archimateElement(e.type, node, e.name, 'standard', { titleTop: n.container, size: 12 })}</g>`
     }
+    if (e.notation === 'aws' || e.notation === 'azure') return `<g data-el="${esc(e.id)}">${cloudShape(e, node, o.thumbnail)}</g>`
     return `<g data-el="${esc(e.id)}">${c4Shape(e.type, node, e.name, e.technology, o.thumbnail ? undefined : e.description)}</g>`
   }
   for (const n of ordered.filter((x) => x.container)) parts.push(drawNode(n))
@@ -136,6 +161,8 @@ export function renderView(p: StudioProject, viewId: string, o: RenderViewOpts =
     if (r.notation === 'archimate') {
       const s = REL_STYLE[r.type] ?? {}
       parts.push(`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" fill="none" stroke="${INK}" stroke-width="1.2"${s.dash ? ` stroke-dasharray="${s.dash}"` : ''}${s.start ? ` marker-start="url(#${s.start})"` : ''}${s.end ? ` marker-end="url(#${s.end})"` : ''}/>`)
+    } else if (r.notation === 'aws' || r.notation === 'azure') {
+      parts.push(`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" fill="none" stroke="#545B64" stroke-width="1.5" marker-end="url(#cloud-arrow)"/>`)
     } else {
       parts.push(`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" fill="none" stroke="#707070" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#c4-arrow)"/>`)
     }

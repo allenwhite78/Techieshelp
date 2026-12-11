@@ -1,10 +1,12 @@
 /**
  * Starter templates for the new-project picker: 20 per notation (Chalks, 11 Dec 2026;
  * claude/decision-studio-multi-notation.md). Built ones carry a `build()`; the rest are listed as coming soon.
- * D2 ships the first 5 for C4 and ArchiMate; AWS and Azure follow with the full icon sets (D3), the rest in D4.
+ * The first 5 per notation are built (C4 and ArchiMate in D2, AWS and Azure with the icon sets in D3); the rest come in D4.
  */
 import type { StudioNotation } from '../model'
 import { ARCHIMATE_TEMPLATES } from './archimate'
+import { AWS_TEMPLATES } from './aws'
+import { AZURE_TEMPLATES } from './azure'
 import { C4_TEMPLATES } from './c4'
 import type { StudioTemplate } from './build'
 
@@ -41,7 +43,7 @@ const PLANNED: Record<StudioNotation, string[]> = {
   ],
 }
 
-export const TEMPLATES: StudioTemplate[] = [...C4_TEMPLATES, ...ARCHIMATE_TEMPLATES]
+export const TEMPLATES: StudioTemplate[] = [...AWS_TEMPLATES, ...AZURE_TEMPLATES, ...C4_TEMPLATES, ...ARCHIMATE_TEMPLATES]
 
 export type PickerEntry = { name: string; template?: StudioTemplate }
 /** The picker's list for one notation: built templates by name, the rest as “coming soon”, in the planned order. */

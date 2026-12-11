@@ -12,9 +12,10 @@ import {
   removeFromModel, removeFromView, renameView, resizeNode, undo, updateElement, updateRelationship, type History, type RelationOption,
 } from './edit'
 import { paletteFor, searchPalette, type PaletteItem } from './palette'
+import { groupStyle, manifestUrl, type CloudVendor, type StudioIcon } from './cloud'
 import { getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setLastOpened, type Snapshot } from './store'
 
-const typeLabel = (e: StudioElement) => (e.notation === 'archimate' ? ELEMENT[e.type]?.label ?? e.type : e.notation === 'c4' ? C4_NAMES[e.type] ?? e.type : e.type)
+const typeLabel = (e: StudioElement) => (e.notation === 'archimate' ? ELEMENT[e.type]?.label ?? e.type : e.notation === 'c4' ? C4_NAMES[e.type] ?? e.type : groupStyle(e.notation, e.type)?.label ?? e.technology ?? e.type)
 
 function download(name: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
@@ -49,6 +50,8 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   const [connectTo, setConnectTo] = useState('')
   const [connectType, setConnectType] = useState('')
   const [zoom, setZoom] = useState<'fit' | '100'>('fit')
+  const [icons, setIcons] = useState<Partial<Record<CloudVendor, StudioIcon[]>>>({})
+  const [iconError, setIconError] = useState(false)
   const [memoryOnly, setMemoryOnly] = useState(false)
   const [snapshots, setSnapshots] = useState<Snapshot[] | null>(null)
   const [status, setStatus] = useState('')
@@ -145,9 +148,22 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
 
   useEffect(() => { if (menu) menuFirst.current?.focus() }, [menu])
 
+  // The AWS and Azure icon lists are fetched only when the Shapes panel is open (about 60 KB each).
+  useEffect(() => {
+    if (!project || tab !== 'shapes') return
+    for (const v of ['aws', 'azure'] as CloudVendor[]) {
+      if (!enabled[v] || icons[v]) continue
+      fetch(manifestUrl(v))
+        .then((r) => (r.ok ? (r.json() as Promise<StudioIcon[]>) : Promise.reject(new Error(String(r.status)))))
+        .then((list) => setIcons((cur) => ({ ...cur, [v]: Array.isArray(list) ? list : [] })))
+        .catch(() => setIconError(true))
+    }
+  }, [project, tab, enabled, icons])
+
   const version = project ? archVersion(project) : '3.2'
-  const palette = useMemo(() => (project ? searchPalette(paletteFor(project.notation, enabled, version), shapeQuery) : []), [project, enabled, version, shapeQuery])
-  const allowedShapes = useMemo(() => new Set((project ? paletteFor(project.notation, enabled, version) : []).flatMap((g) => g.items.map((i) => `${i.notation}:${i.type}`))), [project, enabled, version])
+  const fullPalette = useMemo(() => (project ? paletteFor(project.notation, enabled, version, icons) : []), [project, enabled, version, icons])
+  const palette = useMemo(() => searchPalette(fullPalette, shapeQuery), [fullPalette, shapeQuery])
+  const allowedShapes = useMemo(() => new Set(fullPalette.flatMap((g) => g.items.map((i) => `${i.notation}:${i.type}`))), [fullPalette])
   const view = project?.views.find((v) => v.id === viewId) ?? project?.views[0]
   const el = selected.length === 1 ? project?.elements.find((e) => e.id === selected[0]) : undefined
   const rel = selectedRel ? project?.relationships.find((r) => r.id === selectedRel) : undefined
@@ -170,7 +186,8 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   const place = (item: PaletteItem, x: number, y: number) => {
     const cur = projectRef.current
     if (!cur || !view || !allowedShapes.has(`${item.notation}:${item.type}`)) return
-    const r = addElement(cur, view.id, { notation: item.notation, type: item.type }, x, y)
+    // Cloud icons start with the product name, which stays with the element (vendor terms) if it's renamed.
+    const r = addElement(cur, view.id, { notation: item.notation, type: item.type, ...(item.product ? { name: item.product, technology: item.product } : groupStyle(item.notation, item.type) ? { name: item.label } : {}) }, x, y)
     put(r.project, cur)
     select([r.id])
     setArmed(null)
@@ -227,7 +244,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
     return { x: Math.max(...xs) + 140, y: Math.min(...view.nodes.map((n) => n.y)) + 40 + (Math.max(...ys) - Math.min(...view.nodes.map((n) => n.y))) / 2 }
   }
 
-  if (loading) return <div className="sd-loading"><p>Opening Diagram Studio…</p><p className="muted">Draw architecture diagrams in your browser, starting from ready-made C4 and ArchiMate templates. Your projects are saved on this device, not on our servers.</p></div>
+  if (loading) return <div className="sd-loading"><p>Opening Diagram Studio…</p><p className="muted">Draw architecture diagrams in your browser with AWS and Azure icons, C4 or ArchiMate, starting from ready-made templates. Your projects are saved on this device, not on our servers.</p></div>
 
   return (
     <div className="sd-app">
@@ -280,8 +297,8 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
               <div role="tabpanel" aria-label="Shapes">
                 <input type="search" className="sd-search" placeholder="Find a shape" aria-label="Find a shape" value={shapeQuery} onChange={(e) => setShapeQuery(e.target.value)} />
                 <p className="muted sd-tip">{armed ? <>Click the canvas to place <b>{armed.label}</b>, or press Enter on the canvas. Esc cancels.</> : 'Drag a shape onto the canvas, or click it and then click where it goes.'}</p>
-                {palette.map((g) => (
-                  <details key={g.title} open={Boolean(shapeQuery) || g.notation === project.notation}>
+                {palette.map((g, gi) => (
+                  <details key={g.title} open={(Boolean(shapeQuery) && palette.length <= 6) || (g.notation === project.notation && (g.notation === 'c4' || g.notation === 'archimate' || gi < 1))}>
                     <summary>{g.title} <span className="muted">{g.items.length}</span></summary>
                     <ul className="sd-palette">
                       {g.items.map((i) => (
@@ -294,14 +311,20 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
                             title={i.hint}
                             onDragStart={(e) => { e.dataTransfer.setData(PALETTE_MIME, JSON.stringify(i)); e.dataTransfer.effectAllowed = 'copy' }}
                             onClick={() => setArmed(armed?.type === i.type && armed.notation === i.notation ? null : i)}
-                          >{i.label}</button>
+                          >
+                            {/* Official vendor icon file, shown as-is (next/image would re-encode it). */}
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            {i.icon && <img src={i.icon} alt="" width={20} height={20} loading="lazy" />}
+                            <span>{i.label}</span>
+                          </button>
                         </li>
                       ))}
                     </ul>
                   </details>
                 ))}
                 {!palette.length && <p className="muted">No shapes match.</p>}
-                <p className="muted sd-tip">AWS and Azure icons arrive with the next Studio release.</p>
+                {iconError && <p className="muted sd-tip">The AWS and Azure icon lists didn’t load. Check your connection and reopen this panel.</p>}
+                {(enabled.aws || enabled.azure) && !iconError && (!icons.aws && enabled.aws || !icons.azure && enabled.azure) && <p className="muted sd-tip">Loading the AWS and Azure icons…</p>}
               </div>
             ) : (
               <div role="tabpanel" aria-label="Model">
