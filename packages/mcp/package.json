@@ -1,11 +1,12 @@
 {
   "name": "@techieshelp/mcp",
+  "mcpName": "com.techieshelp/tools",
   "version": "0.1.0",
   "description": "Free IT tools for AI agents: subnets, DNS and email records, CVSS, cron, regex, JWT, timestamps and more. Runs locally over stdio; sends nothing.",
   "license": "MIT",
   "type": "module",
   "bin": { "techieshelp-mcp": "dist/server.js" },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": ["dist", "README.md", "LICENSE", "server.json"],
   "engines": { "node": ">=20" },
   "homepage": "https://techieshelp.com/mcp",
   "keywords": ["mcp", "model-context-protocol", "it-tools", "subnet", "dns", "cvss", "cron", "regex", "jwt", "sysadmin"],

@@ -1,6 +1,9 @@
 # Publishes the Techies Help MCP server (packages/mcp) to npm as @techieshelp/mcp.
 # Run it by pushing a tag mcp-v<version> that matches packages/mcp/package.json, e.g. mcp-v0.1.0,
 # or from the Actions tab. Needs the NPM_TOKEN repository secret (an npm automation token for the techieshelp org).
+# After npm, it registers the server in the official MCP Registry as com.techieshelp/tools, proving the domain
+# with the TXT record on techieshelp.com and the MCP_REGISTRY_PRIVATE_KEY secret (README: "MCP Registry").
+# A registry failure is reported but never undoes or fails the npm release; re-run from the Actions tab.
 name: Publish MCP package
 on:
   push:
@@ -33,6 +36,31 @@ jobs:
         run: npm run mcp:build
       - name: Publish
         working-directory: packages/mcp
-        run: npm publish --access public --provenance
+        run: |
+          v=$(node -p "require('./package.json').version")
+          if npm view "@techieshelp/mcp@$v" version >/dev/null 2>&1; then
+            echo "@techieshelp/mcp@$v is already on npm, so only the registry step runs (a re-run)."
+          else
+            npm publish --access public --provenance
+          fi
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Register in the official MCP Registry
+        id: registry
+        continue-on-error: true
+        working-directory: packages/mcp
+        env:
+          MCP_REGISTRY_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
+        run: |
+          if [ -z "$MCP_REGISTRY_KEY" ]; then
+            echo "::warning::MCP_REGISTRY_PRIVATE_KEY isn't set, so the MCP Registry step was skipped."
+            exit 0
+          fi
+          node -e "const fs=require('fs');const v=require('./package.json').version;const s=JSON.parse(fs.readFileSync('server.json','utf8'));s.version=v;s.packages[0].version=v;fs.writeFileSync('server.json',JSON.stringify(s,null,2)+'\\n')"
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher validate
+          ./mcp-publisher login dns --domain techieshelp.com --private-key "$MCP_REGISTRY_KEY"
+          ./mcp-publisher publish
+      - name: Report a registry failure
+        if: steps.registry.outcome == 'failure'
+        run: echo "::error::npm publish succeeded, but registering in the MCP Registry failed. Check the step above, then re-run this workflow from the Actions tab."
