@@ -1863,3 +1863,13 @@ button.uv-chip { font-family: var(--mono); }
 .wt-depths p { margin: 6px 0 0; color: var(--text-2); }
 .wt-options { flex-wrap: wrap; }
 @media (max-width: 760px) { .wt-depth { order: -1; flex-basis: 100%; } }
+
+/* Role hubs (/for/<role>) */
+.role-sec { margin-top: 44px; }
+.role-sec .section-head { margin-bottom: 16px; }
+.role-sec h2 .muted { font-size: 0.7em; font-weight: 500; }
+.role-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .role-grid { grid-template-columns: minmax(0, 1fr); } }
+.role-grid .shelf-card { width: auto; min-width: 0; }
+.role-others { display: flex; gap: 8px; flex-wrap: wrap; }
