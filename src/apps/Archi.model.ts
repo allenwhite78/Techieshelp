@@ -3,6 +3,8 @@
  * element and relationship catalogues, and a friendly text format for typing a landscape in the page.
  */
 
+import { relAllowed as notationRelAllowed } from '../notation/archimate'
+
 // ---------- Model ----------
 
 export type Group = { id: string; name: string; row?: number; order?: number; componentsPerRow?: number }
@@ -163,22 +165,12 @@ export function index(m: Landscape): Map<string, Item> {
   return map
 }
 
-/** Is this relationship allowed between these element types? (A compact form of the ArchiMate 3.2 table, including derivations.) */
+/**
+ * Is this relationship allowed between these element types in ArchiMate 3.2? Delegates to the shared notation
+ * module (src/notation/archimate), which holds the rules for both 3.2 and 4.
+ */
 export function relAllowed(rel: string, from: ElementDef, to: ElementDef): boolean {
-  const a = from.aspect, b = to.aspect
-  if (rel === 'association') return true
-  if (from.key === 'grouping' || to.key === 'grouping' || from.key === 'location' || to.key === 'location') return ['composition', 'aggregation', 'association', 'flow', 'serving', 'triggering', 'realization', 'influence'].includes(rel)
-  switch (rel) {
-    case 'specialization': return from.key === to.key
-    case 'composition': case 'aggregation': return a !== 'motivation' && b !== 'motivation' ? (from.layer === to.layer || from.layer === 'physical' || to.layer === 'physical' || (a === 'active' && to.layer === 'technology')) : a === b
-    case 'flow': case 'triggering': return (a === 'active' || a === 'behaviour') && (b === 'active' || b === 'behaviour')
-    case 'serving': return (a === 'active' || a === 'behaviour') && (b === 'active' || b === 'behaviour')
-    case 'access': return (a === 'active' || a === 'behaviour') && b === 'passive'
-    case 'assignment': return a === 'active' && (b === 'behaviour' || b === 'active' || to.key === 'artifact')
-    case 'realization': return a !== 'motivation' || b === 'motivation'
-    case 'influence': return b === 'motivation' || a === 'motivation'
-  }
-  return false
+  return notationRelAllowed('3.2', rel, from.key, to.key)
 }
 
 export function validate(m: Landscape): Issue[] {
