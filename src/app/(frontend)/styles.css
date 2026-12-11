@@ -1422,6 +1422,11 @@ a.wt-card:hover, a.wt-card:focus-visible { border-color: var(--accent); transfor
 .in-short { border-left: 3px solid var(--cyan); background: color-mix(in oklab, var(--cyan) 7%, transparent); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 0 0 28px; max-width: var(--read); }
 .in-short-label { display: block; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); margin-bottom: 6px; }
 .in-short p { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text); }
+/* Article ↔ tool cross-link under "In short" (focus plan §2A.8 item 5) */
+.cross-links { margin: -14px 0 28px; max-width: var(--read); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.cross-links a { color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.cross-links a:hover { text-decoration-thickness: 2px; }
+.cross-links-label { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); margin-right: 8px; }
 .prose :is(h2, h3, h4)[id], h2.sub[id] { scroll-margin-top: 90px; }
 .heading-anchor { margin-left: 8px; color: var(--muted); text-decoration: none; opacity: 0; transition: opacity 0.15s; font-weight: 400; }
 :is(h2, h3, h4):hover > .heading-anchor, .heading-anchor:focus-visible { opacity: 1; }

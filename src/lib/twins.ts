@@ -21,13 +21,14 @@ const join = (parts: (string | number | false | null | undefined)[]) => parts.fi
 
 const catNames = (cats: App['categories']) => (cats ?? []).filter((c): c is Category => typeof c === 'object').map((c) => c.name)
 
-export function toolMarkdown(app: App): string {
+export function toolMarkdown(app: App, reading: { slug?: string | null; title: string }[] = []): string {
   const path = `/apps/${app.slug}`
   const related = (app.relatedApps ?? []).filter((r): r is App => typeof r === 'object' && (r.status === 'live' || r.status === 'beta'))
   return join([
     `# ${app.name}`,
     `> ${app.tagline}`,
     `**In short:** ${app.summary}`,
+    reading.length && `**Background reading:** ${reading.slice(0, 2).map((r) => `[${r.title}](${absoluteUrl(`/articles/${r.slug}`)})`).join(' · ')}`,
     catNames(app.categories).length && `Topics: ${catNames(app.categories).join(', ')}`,
     app.processing === 'browser' || !app.processing ? 'Runs entirely in your browser. Nothing you enter is uploaded.' : app.processing === 'local-ai' ? 'The AI model runs on your device. Nothing you enter is uploaded.' : app.processing === 'lookup' ? 'Lookups go from your browser straight to public DNS or registry services. Nothing goes to Techies Help.' : app.processing === 'echo' ? 'Our server reads only your own IP address from the connection and logs nothing.' : 'Uses a server-side service for one optional feature, which is labelled on the page.',
     app.features?.length && ['## What it does', ...app.features.map((f) => `- **${f.title}:** ${f.description ?? ''}`.trim())].join('\n'),
@@ -39,11 +40,18 @@ export function toolMarkdown(app: App): string {
   ])
 }
 
+/** The article's pinned tools (relatedApps), as on the page under "In short". */
+function tryIt(a: Article): string | null {
+  const tools = (a.relatedApps ?? []).filter((r): r is App => typeof r === 'object' && (r.status === 'live' || r.status === 'beta')).slice(0, 2)
+  return tools.length ? `**Try it:** ${tools.map((t) => `[${t.name}](${absoluteUrl(`/apps/${t.slug}`)}): ${t.tagline}`).join(' · ')}` : null
+}
+
 export function articleMarkdown(a: Article): string {
   const path = `/articles/${a.slug}`
   return join([
     `# ${a.title}`,
     `**In short:** ${a.inShort || a.excerpt}`,
+    tryIt(a),
     `Published ${day(a.publishedAt)} · Updated ${day(contentDate(a))}`,
     a.keyTakeaways?.length && ['## Key takeaways', ...a.keyTakeaways.map((k) => `- ${k.point}`)].join('\n'),
     lexicalToMarkdown(a.content),

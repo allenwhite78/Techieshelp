@@ -26,7 +26,7 @@ export async function GET() {
     { label: 'Cheat sheets', docs: sheetDocs.map((c) => [c, getSheet(c.slug)] as const).filter(([, x]) => x).map(([c, x]) => sheetMarkdown(x!, absoluteUrl(`/cheat-sheets/${c.slug}`), contentDate(c))) },
     { label: 'Patch Tuesday (latest month)', docs: latest ? [releaseMarkdown(latest.data, absoluteUrl(`/patch-tuesday/${latest.slug}`), latest.contentUpdatedAt ?? latest.updatedAt)] : [] },
     { label: 'Walkthroughs', docs: walks.filter((w) => w.status !== 'planned').map(walkthroughMarkdown).filter((m): m is string => !!m) },
-    { label: 'Tools', docs: apps.filter((a) => a.status === 'live' || a.status === 'beta').map(toolMarkdown) },
+    { label: 'Tools', docs: apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => toolMarkdown(a)) },
     { label: 'Articles', docs: articles.docs.map(articleMarkdown) },
   ]
   const enc = new TextEncoder()
