@@ -60,6 +60,7 @@ export const entraAccessReviews: GuideSeed = {
       portal: {
         breadcrumb: [{ item: 'Microsoft Entra admin center' }, { item: 'ID Governance' }, { item: 'Access Reviews' }, { item: 'New access review' }],
         settings: [
+          { setting: 'Template', value: 'Review access to a resource type' },
           { setting: 'Select what to review', value: 'Teams + Groups' },
           { setting: 'Review scope', value: 'All Microsoft 365 groups with guest users' },
           { setting: 'Scope', value: 'Guest users only' },

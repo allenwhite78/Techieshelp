@@ -94,13 +94,13 @@ export const defenderForCloudBaseline: GuideSeed = {
       diagramFocus: ['dfc', 'recommendations'],
       why: 'The score turns hundreds of findings into one number. The controls with the biggest potential increase are usually the best use of your time.',
       portal: {
-        breadcrumb: [{ item: 'Defender for Cloud' }, { item: 'Recommendations' }, { item: 'Secure score recommendations' }],
+        breadcrumb: [{ item: 'Defender for Cloud' }, { item: 'Recommendations' }, { item: 'Switch to classic view' }, { item: 'Secure score recommendations' }],
         settings: [
           { setting: 'Sort by', value: 'Potential score increase (or Max score)' },
           { setting: 'Start with', value: 'The top two or three controls' },
         ],
       },
-      watchOut: 'A control only adds points once every recommendation in it is fixed on every resource: finish one control rather than half of several.',
+      watchOut: 'A control only adds points once every recommendation in it is fixed on every resource: finish one control rather than half of several. This is the classic secure score; the risk-based Cloud Secure Score in the Microsoft Defender portal is a different model, so don’t compare the two numbers.',
       verify: { expected: 'You have a short list of controls to work on, with owners.' },
       rollback: 'Nothing to undo: this step only reads.',
       sources: [S.score],
