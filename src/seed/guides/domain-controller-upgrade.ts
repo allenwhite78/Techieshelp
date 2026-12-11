@@ -144,7 +144,7 @@ export const domainControllerUpgrade: GuideSeed = {
       powershell: 'Set-ADDomainMode -Identity {{domainName}} -DomainMode Windows2016Domain\nSet-ADForestMode -Identity {{domainName}} -ForestMode Windows2016Forest',
       watchOut: 'Choose the level your oldest remaining DC supports. Don’t raise it until every old DC is demoted.',
       verify: { shell: 'powershell', code: '(Get-ADDomain).DomainMode\n(Get-ADForest).ForestMode', expected: 'The levels you set.' },
-      rollback: 'Check Microsoft’s guidance for your version before raising: plan it as the final step, after the new DCs have run cleanly.',
+      rollback: 'Treat this as one-way. Microsoft says a forest or domain functional level can’t be lowered after it’s raised, apart from a few rollbacks to Windows Server 2012 R2 or 2008 R2 levels, so plan it as the final step, after the new DCs have run cleanly.',
       sources: [S.domainMode, S.forestMode, S.upgrade],
     },
   ],
@@ -167,5 +167,5 @@ export const domainControllerUpgrade: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 90,
-  reviewNotes: 'Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: upgrade domain controllers, Install/Uninstall-ADDSDomainController, Move-ADDirectoryServerOperationMasterRole, Set-ADForestMode/Set-ADDomainMode and dcdiag. repadmin deliberately not used (page wasn’t verified). Learn doesn’t say whether raises can be reversed, so the guide makes no claim either way.',
+  reviewNotes: 'Audit 11 Dec 2026 (build chat 2, focus plan C.2.4), admin only: checked all 20 steps against Learn (upgrade domain controllers, functional levels, dcdiag and the AD DS cmdlets). Commands, FSMO transfer without -Force, demotion and DNS steps match. Fixed: the functional-level undo now says it is one-way, per the upgrade page (this answers the open question on reversibility). Learn’s two pages disagree on whether a Windows Server 2025 level exists; the guide’s advice (choose the level your oldest DC supports) holds either way. Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: upgrade domain controllers, Install/Uninstall-ADDSDomainController, Move-ADDirectoryServerOperationMasterRole, Set-ADForestMode/Set-ADDomainMode and dcdiag. repadmin deliberately not used (page wasn’t verified). Learn doesn’t say whether raises can be reversed, so the guide makes no claim either way.',
 }

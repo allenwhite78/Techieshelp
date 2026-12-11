@@ -74,7 +74,7 @@ export const entraMfaPasskeyRollout: GuideSeed = {
         breadcrumb: [{ item: 'Microsoft Entra admin center' }, { item: 'Entra ID' }, { item: 'Authentication methods' }, { item: 'Policies' }, { item: 'Passkey (FIDO2)' }],
         settings: [
           { setting: 'Enable and Target', value: 'Enable; Add target → Select targets → {{pilotGroup}}' },
-          { setting: 'Allow self-service set up', value: 'Yes' },
+          { setting: 'Allow self-service set up', value: 'Yes', note: 'On the Configure tab; it applies to every passkey profile' },
         ],
       },
       verify: { expected: 'Passkey (FIDO2) shows as enabled for {{pilotGroup}}.' },
@@ -87,11 +87,12 @@ export const entraMfaPasskeyRollout: GuideSeed = {
       diagramFocus: ['methods', 'users'],
       why: 'Most people don’t have a security key, but they do have a phone. A profile limited to the Authenticator app’s AAGUIDs allows exactly those passkeys.',
       portal: {
-        breadcrumb: [{ item: 'Passkey (FIDO2)' }, { item: 'Configure' }, { item: '+ Add profile' }],
+        breadcrumb: [{ item: 'Passkey (FIDO2)' }, { item: 'Configure' }, { item: '+ Add passkey profile' }],
         settings: [
-          { setting: 'Name', value: 'Authenticator passkeys' },
+          { setting: 'Passkey profiles', value: 'Opt in from the banner on Passkey (FIDO2) first', note: 'You can’t opt out again afterwards' },
+          { setting: 'Profile name', value: 'Authenticator passkeys' },
           { setting: 'Passkey types', value: 'Device-bound' },
-          { setting: 'Target specific AAGUIDs', value: 'Allow: Microsoft Authenticator (Android and iOS)' },
+          { setting: 'Enforce key restrictions', value: 'Yes; allow Microsoft Authenticator for iOS and Android by AAGUID', note: 'Up to three profiles, including the default one' },
           { setting: 'Enable and target', value: 'Add this profile to {{pilotGroup}}’s target' },
         ],
       },
@@ -202,5 +203,5 @@ export const entraMfaPasskeyRollout: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 90,
-  reviewNotes: 'Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: passkeys (FIDO2) and passkey profiles, passkeys in Authenticator (AAGUIDs, OS versions), Temporary Access Pass, registration campaign, authentication strengths, and emergency access. The TAP PowerShell isn’t used because it prints the pass.',
+  reviewNotes: 'Audit 11 Dec 2026 (build chat 2, focus plan C.2.4), admin only: checked all 12 steps against Learn (passkeys FIDO2, TAP, registration campaign, authentication strengths). Fixed: passkey profiles need a one-way opt-in from the banner; the button is + Add passkey profile; AAGUID limits are set with Enforce key restrictions; Allow self-service set up is on the Configure tab and applies to all profiles. Registration campaign (Passkey, 0–14 snooze days) and the CA strength step match. Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: passkeys (FIDO2) and passkey profiles, passkeys in Authenticator (AAGUIDs, OS versions), Temporary Access Pass, registration campaign, authentication strengths, and emergency access. The TAP PowerShell isn’t used because it prints the pass.',
 }

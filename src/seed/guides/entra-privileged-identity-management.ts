@@ -174,5 +174,5 @@ export const entraPrivilegedIdentityManagement: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 90,
-  reviewNotes: 'Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: PIM role assignment (path, eligible/active, permanent/time-bound), role settings (labels; no defaults stated, so the guide gives a choice rather than a default), licensing fundamentals and emergency access guidance. The four-hour default value in “Your values” is our suggestion.',
+  reviewNotes: 'Audit 11 Dec 2026 (build chat 2, focus plan C.2.4), admin only: checked all 10 steps against Learn (PIM role settings, assign roles, emergency access, licensing). Paths and labels match (Activation maximum duration, On activation require multifactor authentication, Require justification, Require approval with two approvers recommended). No changes needed. Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: PIM role assignment (path, eligible/active, permanent/time-bound), role settings (labels; no defaults stated, so the guide gives a choice rather than a default), licensing fundamentals and emergency access guidance. The four-hour default value in “Your values” is our suggestion.',
 }

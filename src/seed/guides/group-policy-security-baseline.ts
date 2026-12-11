@@ -164,5 +164,5 @@ export const groupPolicySecurityBaseline: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 90,
-  reviewNotes: 'Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: Security Compliance Toolkit, Windows security baselines, Import-GPO, New-GPLink, Set-GPLink and gpresult. The “widen” OU is a placeholder example.',
+  reviewNotes: 'Audit 11 Dec 2026 (build chat 2, focus plan C.2.4), admin only: checked all 15 steps against Learn (Security Compliance Toolkit, Import-GPO, New-GPLink, Set-GPLink, Get-GPInheritance, Remove-GPO). Parameters and the pilot-OU, disable-link undo all match. No changes needed. Draft for Chalks’ review (lock-out risk), written 11 Dec 2026 from Microsoft Learn: Security Compliance Toolkit, Windows security baselines, Import-GPO, New-GPLink, Set-GPLink and gpresult. The “widen” OU is a placeholder example.',
 }
