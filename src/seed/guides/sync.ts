@@ -86,7 +86,8 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   if (lockout && found.status === 'published' && found.chalksApproved) data.status = 'published'
   // A guide published from its seed was reviewed when it was written: start its review clock now, not "never".
   const firstReview = data.status === 'published' && !found.lastReviewedAt ? { lastReviewedAt: lastReviewedAt ?? new Date().toISOString(), reviewedBy: reviewedBy ?? 'seed' } : {}
-  await payload.update({ collection: 'guides', id: found.id, data: { ...data, ...firstReview, ...(reviewNotes ? { reviewNotes } : {}) } as never })
+  // The seed changed, so the guide's content did: lets the "Updated" date move even on the first save after the v2 content hash.
+  await payload.update({ collection: 'guides', id: found.id, data: { ...data, ...firstReview, ...(reviewNotes ? { reviewNotes } : {}) } as never, context: { contentChanged: true } } as never)
   await stamp(found.id)
   updated++
 }

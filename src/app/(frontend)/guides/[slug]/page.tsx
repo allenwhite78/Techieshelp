@@ -113,7 +113,7 @@ export default async function GuidePage({ params }: P) {
           {g.worksWith && <li>Works with {g.worksWith}</li>}
           <li className="muted">{GUIDE_TYPE_LABELS[g.guideType]}</li>
         </ul>
-        <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
+        <p className="updated-line"><span className="updated-pill">Updated <time dateTime={modified}>{formatDate(modified)}</time></span></p>
         <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.publishedAt ?? doc.createdAt)} /><ItemEngage itemType="guide" slug={doc.slug} title={doc.title} /></div>
       </header>
 

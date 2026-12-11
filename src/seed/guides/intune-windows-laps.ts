@@ -2,6 +2,9 @@
  * G2: Windows LAPS with Intune (baseline). Sources checked 10 Dec 2026 against Microsoft Learn: Deploy Windows LAPS
  * policy with Microsoft Intune (ms.date 2026-11-11), Use Windows LAPS with Microsoft Entra ID (2024-01-16), Windows
  * LAPS policy settings (setting names, ranges and defaults), Get-LapsAADPassword (2023-04-10).
+ * Refreshed 11 Dec 2026 (focus plan E.3) against the Intune page (ms.date 2026-11-11: view the password and
+ * Rotate local admin password in Intune), the Windows LAPS overview (legacy LAPS deprecation, emulation mode,
+ * supported versions) and Microsoft's Windows LAPS troubleshooting guidance (event IDs and checks).
  */
 import type { GuideSeed } from '.'
 
@@ -11,6 +14,9 @@ const S = {
   entra: { title: 'Use Windows Local Administrator Password Solution (LAPS) with Microsoft Entra ID', url: `${LEARN}/entra/identity/devices/howto-manage-local-admin-passwords` },
   settings: { title: 'Configure policy settings for Windows LAPS', url: `${LEARN}/windows-server/identity/laps/laps-management-policy-settings` },
   getPw: { title: 'Get-LapsAADPassword', url: `${LEARN}/powershell/module/laps/get-lapsaadpassword` },
+  overview: { title: 'What is Windows LAPS?', url: `${LEARN}/windows-server/identity/laps/laps-overview` },
+  troubleshoot: { title: 'Windows LAPS troubleshooting guidance', url: `${LEARN}/troubleshoot/windows-server/windows-security/windows-laps-troubleshooting-guidance` },
+  invoke: { title: 'Invoke-LapsPolicyProcessing', url: `${LEARN}/powershell/module/laps/invoke-lapspolicyprocessing` },
 }
 
 export const intuneWindowsLaps: GuideSeed = {
@@ -181,16 +187,56 @@ export const intuneWindowsLaps: GuideSeed = {
       portal: {
         breadcrumb: [{ item: 'Local administrator password recovery' }, { item: '{{deviceName}}' }, { item: 'Show local administrator password' }],
         settings: [
+          { setting: 'Or in Intune', value: 'Devices → All devices → {{deviceName}} → Monitor → Local admin password', note: 'Only for passwords backed up to Microsoft Entra ID; viewing is audited too' },
           { setting: 'Sign in with it', value: 'On {{deviceName}} only' },
           { setting: 'After use', value: 'The password resets and the account signs out within the reset delay' },
           { setting: 'Audit', value: 'Entra ID → Devices → Audit logs, activity “Recover device local administrator password”' },
         ],
       },
       powershell: "# Returns the password as a SecureString. Avoid -AsPlainText on shared screens.\nConnect-MgGraph -Scopes 'DeviceLocalCredential.Read.All','Device.Read.All'\nGet-LapsAADPassword -DeviceIds '{{deviceName}}' -IncludePasswords",
-      watchOut: 'Never paste a recovered password into a ticket or chat. To change it straight away, use the Intune device action Rotate local admin password (needs the Remote tasks: Rotate Local Admin Password permission).',
+      watchOut: 'Never paste a recovered password into a ticket or chat. If it was seen by anyone who shouldn’t have it, rotate it straight away (next step).',
       verify: { expected: 'You can sign in with the recovered password, the audit log shows the recovery, and the password changes after the reset delay.' },
       rollback: 'Rotate the password from Intune if it was exposed.',
       sources: [S.entra, S.getPw, S.intune],
+    },
+    {
+      key: 'rotate',
+      title: 'Rotate a password on demand from Intune',
+      diagramFocus: ['intune', 'devices'],
+      why: 'After a support visit, or if a password may have been exposed, you don’t want to wait for the schedule or the post-authentication reset.',
+      portal: {
+        breadcrumb: [{ item: 'Intune admin center' }, { item: 'Devices' }, { item: 'All devices' }, { item: '{{deviceName}}' }, { item: '… (more)' }, { item: 'Rotate local admin password' }],
+        settings: [
+          { setting: 'Permissions', value: 'Managed devices: Read; Organization: Read; Remote tasks: Rotate Local Admin Password' },
+          { setting: 'Device', value: 'Must be online', note: 'Microsoft Entra joined devices rotate when they receive the action' },
+          { setting: 'Status', value: 'Device actions status shows Pending, then Complete', note: 'Usually a few minutes' },
+        ],
+      },
+      watchOut: 'A manual rotation restarts the Password Age Days clock. It’s one device at a time: Rotate local admin password isn’t available as a bulk action.',
+      verify: { expected: 'The device action shows Complete, and Local administrator password recovery shows a new expiry date for {{deviceName}}.' },
+      rollback: 'Nothing to undo: the previous password can’t be restored, and doesn’t need to be.',
+      sources: [S.intune],
+    },
+    {
+      key: 'troubleshoot',
+      title: 'If a device doesn’t back up: read its LAPS event log',
+      diagramFocus: ['devices'],
+      why: 'Intune can show the policy as applied while the device fails to write its password to Microsoft Entra ID. The device’s own LAPS log says why.',
+      powershell: "# On the device, in an elevated PowerShell prompt: run a LAPS cycle now, then read what it logged\nInvoke-LapsPolicyProcessing\nGet-WinEvent -LogName 'Microsoft-Windows-LAPS/Operational' -MaxEvents 30 | Format-Table TimeCreated, Id, Message -Wrap",
+      portal: {
+        breadcrumb: [{ item: 'Event Viewer' }, { item: 'Applications and Services Logs' }, { item: 'Microsoft' }, { item: 'Windows' }, { item: 'LAPS' }, { item: 'Operational' }],
+        settings: [
+          { setting: '10003 → 10004', value: 'A processing cycle started and finished', note: '10005 means the cycle failed: read the events just before it' },
+          { setting: '10025', value: 'Azure discovery failed', note: 'The device can’t reach enterpriseregistration.windows.net; check the proxy for the system account (netsh winhttp show proxy)' },
+          { setting: '10026 / 10032', value: 'Couldn’t authenticate to Azure with the device identity', note: 'Check LAPS is enabled in Entra, the device isn’t disabled or deleted, and dsregcmd /status' },
+          { setting: '10028 / 10059', value: 'Couldn’t write the password to Microsoft Entra ID, or Azure returned a failure code', note: 'Same checks; the event includes the HTTP or AADSTS error' },
+          { setting: '10013', value: 'The managed account wasn’t found', note: 'Check the Administrator Account Name for typos and spaces, and that the account exists (net user)' },
+          { setting: '10027', value: 'Couldn’t create a password that meets the local password policy', note: 'Check net accounts and any other policy setting a longer minimum length' },
+        ],
+      },
+      verify: { expected: 'The latest cycle ends with 10004 and no 10005, and the device appears under Local administrator password recovery.' },
+      rollback: 'Nothing to undo: this step only reads (Invoke-LapsPolicyProcessing just runs the normal cycle early).',
+      sources: [S.troubleshoot, S.invoke],
     },
     {
       key: 'widen',
@@ -226,12 +272,13 @@ export const intuneWindowsLaps: GuideSeed = {
     { label: 'Entra Role Finder', href: '/apps/entra-role-finder' },
   ],
   faqs: [
-    { question: 'Does Windows LAPS need a separate install?', answer: 'No. Windows LAPS is built into supported versions of Windows; Intune only sends the policy. It replaces the older, separately installed Microsoft LAPS.' },
-    { question: 'Why assign LAPS to device groups and not user groups?', answer: 'Microsoft recommends device groups because user-based assignment can make a device swap between LAPS configurations as different people sign in.' },
     { question: 'Who can read the passwords?', answer: 'Anyone with microsoft.directory/deviceLocalCredentials/password/read: by default Cloud Device Administrator and Intune Administrator. Helpdesk Administrator, Security Administrator and Security Reader see only metadata.' },
     { question: 'What happens after someone uses a recovered password?', answer: 'By default, 24 hours after the account is used, the password is reset and the account is signed out. You can change the delay, or the action, in the policy.' },
+    { question: 'What’s the difference between Windows LAPS and the old Microsoft LAPS?', answer: 'Windows LAPS is built into Windows (from the April 11, 2023 updates), so there’s nothing to install: Intune only sends the policy. It can back up to Microsoft Entra ID or Active Directory. The legacy Microsoft LAPS was a separate MSI that backed up to Active Directory only. It’s deprecated: Windows 11 23H2 and later block installing it, and it gets no more code changes.' },
+    { question: 'Can Windows LAPS and legacy LAPS run together?', answer: 'Only as a transition. Windows LAPS can run in legacy Microsoft LAPS emulation mode, honouring your old Group Policy settings, as long as the legacy client-side extension isn’t installed. An Intune Windows LAPS policy takes precedence over GPO and legacy LAPS settings on the device. Remove the legacy MSI once devices use the Intune policy.' },
+    { question: 'Why isn’t a device’s password showing in Microsoft Entra ID?', answer: 'Usually LAPS isn’t enabled in Entra device settings, the device can’t authenticate with its device identity, or it can’t reach the registration endpoint. Check the device’s LAPS Operational event log (events 10025, 10026, 10028, 10032 or 10059) and run dsregcmd /status. Also check the device isn’t getting two conflicting LAPS policies.' },
     { question: 'Can LAPS manage an account other than the built-in Administrator?', answer: 'Yes, by naming it in Administrator Account Name, but the account must already exist. On Windows 11 24H2 and later, automatic account management can create and manage one for you.' },
   ],
   status: 'published',
-  reviewNotes: 'Written 10 Dec 2026 from Microsoft Learn: Intune Windows LAPS policy (2026-11-11: Endpoint security → Account protection, Endpoint Security Manager, device groups not user groups, backup directory must match join type, rotation permissions), Entra LAPS (2024-01-16: enable in Device settings, Cloud Device Administrator, password/read vs standard/read roles, Local administrator password recovery, audit activity names), LAPS policy settings (ranges and defaults: age 1–365, min 7 with Entra; length 8–64 default 14; complexity default 4, 5–8 need 24H2; post-auth default 3 with 24 h delay), Get-LapsAADPassword (Graph permissions ReadBasic.All / Read.All / Device.Read.All). Connect-MgGraph scopes are the Graph permissions the Get-LapsAADPassword page names (its own examples use an app with -ClientId). The Intune UI label for the Entra backup choice (“Backup the password to Azure AD only”) is from the CSP option text, not quoted on the Intune page; Chalks may see “Microsoft Entra ID” in newer portals.',
+  reviewNotes: 'Refreshed 11 Dec 2026 (E.3): added recovery in Intune, the Rotate local admin password action, a troubleshooting step with the LAPS event IDs, and Windows LAPS vs legacy LAPS FAQs, from the Intune page (2026-11-11), the Windows LAPS overview and Microsoft’s LAPS troubleshooting guidance. Written 10 Dec 2026 from Microsoft Learn: Intune Windows LAPS policy (2026-11-11: Endpoint security → Account protection, Endpoint Security Manager, device groups not user groups, backup directory must match join type, rotation permissions), Entra LAPS (2024-01-16: enable in Device settings, Cloud Device Administrator, password/read vs standard/read roles, Local administrator password recovery, audit activity names), LAPS policy settings (ranges and defaults: age 1–365, min 7 with Entra; length 8–64 default 14; complexity default 4, 5–8 need 24H2; post-auth default 3 with 24 h delay), Get-LapsAADPassword (Graph permissions ReadBasic.All / Read.All / Device.Read.All). Connect-MgGraph scopes are the Graph permissions the Get-LapsAADPassword page names (its own examples use an app with -ClientId). The Intune UI label for the Entra backup choice (“Backup the password to Azure AD only”) is from the CSP option text, not quoted on the Intune page; Chalks may see “Microsoft Entra ID” in newer portals.',
 }

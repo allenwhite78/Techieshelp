@@ -14,12 +14,13 @@ import type { CollectionBeforeChangeHook, Field } from 'payload'
 const SKIP = new Set(['id', 'audiences', 'editorsPick', 'editorsPickNote', 'editorsPickOrder', 'downloadsTotal', 'liveAt', 'createdAt', 'updatedAt', 'contentUpdatedAt', 'contentHash', '_status', 'order', 'featured', 'readingTime', 'blockName', 'lastSyncedAt', 'lastCheckedAt'])
 
 /** Stable JSON: sorted keys, ids dropped, relationships reduced to their id. */
-export function normalise(v: unknown): unknown {
-  if (Array.isArray(v)) return v.map(normalise)
+export function normalise(v: unknown, top = false): unknown {
+  if (Array.isArray(v)) return v.map((x) => normalise(x))
   if (v && typeof v === 'object') {
     const o = v as Record<string, unknown>
-    // A populated relationship: keep only the reference.
-    if ('id' in o && ('slug' in o || 'name' in o || 'title' in o) && 'createdAt' in o) return { ref: o.id }
+    // A populated relationship: keep only the reference. Never the document itself: it has an id, slug or
+    // title and createdAt too, and was reduced to its id, so the hash (and "Updated") never moved (fixed 11 Dec 2026).
+    if (!top && 'id' in o && ('slug' in o || 'name' in o || 'title' in o) && 'createdAt' in o) return { ref: o.id }
     const out: Record<string, unknown> = {}
     for (const k of Object.keys(o).sort()) {
       if (SKIP.has(k) || o[k] === undefined || o[k] === null) continue
@@ -30,7 +31,9 @@ export function normalise(v: unknown): unknown {
   return v
 }
 
-export const contentHashOf = (doc: Record<string, unknown>) => createHash('sha256').update(JSON.stringify(normalise(doc))).digest('hex').slice(0, 32)
+/** Hashes before 11 Dec 2026 covered only the document id; `v2:` marks hashes of the real content. */
+export const HASH_VERSION = 'v2:'
+export const contentHashOf = (doc: Record<string, unknown>) => HASH_VERSION + createHash('sha256').update(JSON.stringify(normalise(doc, true))).digest('hex').slice(0, 29)
 
 export const contentDateFields: Field[] = [
   {
@@ -41,7 +44,7 @@ export const contentDateFields: Field[] = [
   { name: 'contentHash', type: 'text', admin: { hidden: true } },
 ]
 
-export const stampContentDate: CollectionBeforeChangeHook = ({ data, originalDoc, operation }) => {
+export const stampContentDate: CollectionBeforeChangeHook = ({ data, originalDoc, operation, context }) => {
   const merged = { ...(originalDoc ?? {}), ...(data ?? {}) } as Record<string, unknown>
   const hash = contentHashOf(merged)
   const prev = (originalDoc as { contentHash?: string | null } | undefined)?.contentHash
@@ -50,6 +53,9 @@ export const stampContentDate: CollectionBeforeChangeHook = ({ data, originalDoc
   if (operation === 'create') data.contentUpdatedAt = data.contentUpdatedAt ?? new Date().toISOString()
   // First save after the migration: record the hash, keep the backfilled date.
   else if (!prev) data.contentUpdatedAt = prevDate?.contentUpdatedAt ?? prevDate?.updatedAt ?? new Date().toISOString()
+  // First save since the v2 hash: the old hash can't tell us whether content changed, so keep the date, unless the
+  // caller knows it did (the guides sync passes context.contentChanged when the seed changed).
+  else if (!prev.startsWith(HASH_VERSION)) data.contentUpdatedAt = (context as { contentChanged?: boolean } | undefined)?.contentChanged ? new Date().toISOString() : (prevDate?.contentUpdatedAt ?? prevDate?.updatedAt ?? new Date().toISOString())
   else if (prev !== hash) data.contentUpdatedAt = new Date().toISOString()
   return data
 }
