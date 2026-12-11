@@ -12,6 +12,7 @@ export const MCP_EXCLUDED: Record<string, string> = {
   'dns-propagation-checker': 'Queries public DNS over the network.',
   'reverse-dns-checker': 'Queries public DNS over the network.',
   'rdap-lookup': 'Queries registries over the network.',
+  'domain-health-check': 'Queries public DNS, RIPEstat and the domain’s own website over the network; the MCP server promises no network calls.',
   'whats-my-ip': 'Needs our server to see the caller’s connection.',
   'local-log-explainer': 'Runs an AI model on the GPU in the browser (WebGPU); an agent is already an AI model.',
   'local-speech-to-text': 'Runs an AI model and the microphone in the browser.',

@@ -646,6 +646,7 @@ export interface App {
         | 'dns-propagation-checker'
         | 'reverse-dns-checker'
         | 'rdap-lookup'
+        | 'domain-health-check'
         | 'whats-my-ip'
         | 'placeholder'
       )
@@ -3285,7 +3286,7 @@ export interface SiteSetting {
    */
   defaultOgImage?: (number | null) | Media;
   /**
-   * Shown on the Advertise page.
+   * Shown on the legal pages, in security.txt, on the Advertise page and in report links. npm run sync:legal fills it with contact@techieshelp.com if it’s empty.
    */
   contactEmail?: string | null;
   announcementEnabled?: boolean | null;

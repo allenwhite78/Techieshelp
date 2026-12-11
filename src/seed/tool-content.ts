@@ -3934,4 +3934,27 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Do you log my IP address?', answer: 'No. The page asks our server to echo back the address it sees, and that request isn’t logged or stored. Behind a VPN or proxy you’ll see its address instead of yours.' },
     ],
   },
+  'domain-health-check': {
+    component: 'domain-health-check',
+    features: [
+      { title: 'One grade, A to F', description: 'Name servers, DNSSEC, MX, SPF, DMARC, DKIM, MTA-STS and TLS-RPT, CAA, IPv6, RPKI, security.txt and dangling aliases, weighted and explained. The weights are shown on the page.' },
+      { title: 'Every finding has a fix', description: 'Each problem says why it matters, what to change and, where it’s a DNS record, the record to publish, with a link to the tool or guide that helps.' },
+      { title: 'UK NCSC guidance view', description: 'See each check next to the public NCSC guidance it lines up with: email anti-spoofing, protecting mail in transit, CAA, DNSSEC and vulnerability disclosure.' },
+      { title: 'A badge for your site', description: 'Download a small SVG badge with your grade and the date you checked. Its link opens this tool so anyone can run the check again live.' },
+      { title: 'From your browser, not our server', description: 'DNS lookups go straight to Cloudflare or Google public DNS, RPKI lookups to RIPEstat, and the security.txt request to your own website. Nothing goes to Techies Help.' },
+    ],
+    howTo: [
+      { step: 'Enter your domain', detail: 'Your organisation’s main domain, or an email address.' },
+      { step: 'Choose a resolver and press Check domain', detail: 'Nothing is looked up until you do. Untick RPKI or security.txt if you’d rather not send those requests.' },
+      { step: 'Work through the problems', detail: 'Start with DMARC and SPF: they carry the most weight, and without them anyone can send mail as you.' },
+      { step: 'Re-check and share', detail: 'Press Re-check after each change. When you’re happy, download the badge or the Markdown report for your ticket.' },
+    ],
+    faqs: [
+      { question: 'How is the grade worked out?', answer: 'Each check has a weight (DMARC 20, SPF 15, and so on, listed under “How the grade works”). It scores its full weight with no problems, half with a warning and nothing with a failure. DMARC must be at quarantine or reject for an A, and a domain without SPF or DMARC can’t score better than D.' },
+      { question: 'Why does it say security.txt or RPKI couldn’t be checked?', answer: 'Both need a request from your browser to another website. Most sites don’t allow their security.txt to be read from another page, so you can paste the file in instead. If RIPEstat can’t be reached from your network, use the links to check there. Either way, those checks are left out of the grade rather than counted against you.' },
+      { question: 'Is this an NCSC check or certification?', answer: 'No. The UK NCSC guidance view maps each check to the NCSC’s public guidance so you can see where you stand against it. It’s aligned with that guidance, but it isn’t an NCSC service and a good grade isn’t a certification.' },
+      { question: 'Does it find every subdomain?', answer: 'No. It checks the domain itself and twelve common host names, such as www, mail and autodiscover, for aliases that point at something that no longer exists. Other names in your zone can’t be listed from outside.' },
+      { question: 'Is the domain I check sent to Techies Help?', answer: 'No. Your browser sends the lookups straight to the services listed on the page. The domain appears in the page’s link only so you can share or bookmark it, and anything you paste stays in the page.' },
+    ],
+  },
 }

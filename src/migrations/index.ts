@@ -49,6 +49,7 @@ import * as migration_20261211_003735_explainer_layout from './20261211_003735_e
 import * as migration_20261211_081058_topic_hubs from './20261211_081058_topic_hubs';
 import * as migration_20261211_082157_guides_newsletter from './20261211_082157_guides_newsletter';
 import * as migration_20261211_084452_diagram_notations from './20261211_084452_diagram_notations';
+import * as migration_20261211_161821_content_domain_health from './20261211_161821_content_domain_health';
 
 export const migrations = [
   {
@@ -304,6 +305,11 @@ export const migrations = [
   {
     up: migration_20261211_084452_diagram_notations.up,
     down: migration_20261211_084452_diagram_notations.down,
-    name: '20261211_084452_diagram_notations'
+    name: '20261211_084452_diagram_notations',
+  },
+  {
+    up: migration_20261211_161821_content_domain_health.up,
+    down: migration_20261211_161821_content_domain_health.down,
+    name: '20261211_161821_content_domain_health'
   },
 ];

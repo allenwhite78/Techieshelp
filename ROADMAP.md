@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**207 tools in 14 categories.** 196 live · 0 in development · 11 planned.
+**207 tools in 14 categories.** 197 live · 0 in development · 10 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -257,7 +257,7 @@ _DNS, email and network lookups that run from your browser to public services, n
 - 📋 Planned **Dangling CNAME & Subdomain Takeover Check** (Security & Compliance)
 - 📋 Planned **DKIM Selector Finder** (Networking & DNS)
 - 📋 Planned **MTA-STS, TLS-RPT & BIMI Checker** (Networking & DNS)
-- 📋 Planned **Domain Health Check** (Networking & DNS)
+- 🧪 Beta **Domain Health Check** (Networking & DNS)
 - 📋 Planned **Microsoft 365 Tenant Lookup** (Microsoft 365 & Endpoint)
 - 📋 Planned **OIDC / SAML Metadata Inspector** (Security & Compliance)
 - 📋 Planned **DMARC Aggregate Report Analyser** (Security & Compliance)
@@ -339,7 +339,7 @@ Subnet maths, DNS and email-auth records, firewall rules and port lookups withou
 | **DNSSEC Inspector** <br>`/apps/dnssec-inspector` | Follows the DNSSEC chain of trust from the parent zone down, with algorithm and key-size checks, signature expiry countdowns and common misconfigurations explained. | 10 | 📋 Planned | Security & Compliance | dns |
 | **DKIM Selector Finder** <br>`/apps/dkim-selector-finder` | Tries common DKIM selectors for Microsoft 365, Google Workspace and popular mail services, then shows each key’s type and size and flags weak keys and test mode. | 10 | 📋 Planned | Microsoft 365 & Endpoint | dns, email-security |
 | **MTA-STS, TLS-RPT & BIMI Checker** <br>`/apps/mta-sts-bimi-checker` | Validates MTA-STS, TLS-RPT and BIMI records, with a paste box to check the policy file and logo where they can’t be fetched from the browser. | 10 | 📋 Planned | Security & Compliance | dns, email-security |
-| **Domain Health Check** <br>`/apps/domain-health-check` | Grades a domain A to F across nameservers, MX, SPF, DMARC, DKIM, CAA, DNSSEC and MTA-STS, with each finding explained and a link to the tool that fixes it. | 10 | 📋 Planned | Security & Compliance | dns, email-security |
+| **Domain Health Check** <br>`/apps/domain-health-check` | Grades a domain A to F across name servers, DNSSEC, MX, SPF, DMARC, DKIM, MTA-STS, CAA, IPv6, RPKI, security.txt and dangling aliases, with each finding explained, a UK NCSC guidance view and a badge for your site. | 10 | 🧪 Beta | Security & Compliance | dns, email-security |
 | **IP, ASN, BGP & RPKI Lookup** <br>`/apps/ip-asn-lookup` | Shows the network that owns an IP or AS number, the prefixes it announces, the origin AS and whether the route is RPKI-valid, from RIPEstat. | 10 | 📋 Planned |  | networking |
 | **Cloud & SaaS IP Range Finder** <br>`/apps/cloud-ip-range-finder` | Finds which cloud or SaaS provider, service and region an IP belongs to, from the providers’ published range files refreshed weekly, and lists ranges by service. | 10 | 📋 Planned | Cloud & FinOps | aws, azure, gcp |
 | **Wi-Fi Channel & Capacity Planner** <br>`/apps/wifi-planner` | Works out how many access points you need for coverage, capacity and client count, and which one drives the design. It plans non-overlapping 2.4, 5 and 6 GHz channels for the UK, EU and US across floors, and exports the AP list as CSV. | 5 | ✅ Live |  | wifi, networking |
@@ -792,7 +792,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Cheat sheets
 
-36 of 36 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
+38 of 38 built. Content lives in `src/cheatsheets/sheets`; run `npm run sync:cheatsheets` after a release.
 
 | # | Cheat sheet | Area | Status |
 |---|---|---|---|
@@ -830,8 +830,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 32 | **SQL joins** <br>`/cheat-sheets/sql-joins` | Data | ✅ Live |
 | 33 | **Regular expressions** <br>`/cheat-sheets/regular-expressions` | Data | ✅ Live |
 | 34 | **ArchiMate 3.2 notation** <br>`/cheat-sheets/archimate-notation` | Architecture | ✅ Live |
-| 35 | **C4 model notation** <br>`/cheat-sheets/c4-model` | Architecture | ✅ Live |
-| 36 | **TOGAF ADM at a glance** <br>`/cheat-sheets/togaf-adm` | Architecture | ✅ Live |
+| 35 | **ArchiMate 4 notation** <br>`/cheat-sheets/archimate-4-notation` | Architecture | ✅ Live |
+| 36 | **ArchiMate 3.2 to 4 changes** <br>`/cheat-sheets/archimate-3-2-to-4-changes` | Architecture | ✅ Live |
+| 37 | **C4 model notation** <br>`/cheat-sheets/c4-model` | Architecture | ✅ Live |
+| 38 | **TOGAF ADM at a glance** <br>`/cheat-sheets/togaf-adm` | Architecture | ✅ Live |
 
 ### Templates
 

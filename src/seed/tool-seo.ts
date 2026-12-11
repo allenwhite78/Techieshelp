@@ -202,4 +202,5 @@ export const TOOL_SEO: Record<string, { title: string; description: string }> = 
   'reverse-dns-checker': { title: 'Reverse DNS & FCrDNS Checker', description: 'Check the reverse DNS (PTR) of up to 20 IP addresses and whether each name resolves back to the same address, as mail servers expect. From your browser.' },
   'rdap-lookup': { title: 'RDAP Lookup: Domain, IP & ASN (Modern WHOIS)', description: 'Look up a domain, IP address or AS number with RDAP, the replacement for WHOIS: registrar, expiry countdown, status codes explained and abuse contact.' },
   'whats-my-ip': { title: 'What’s My IP Address? IPv4 & IPv6 Test', description: 'See your public IP address, whether IPv4 and IPv6 each work and which your browser prefers, and whether your network allows secure DNS. Nothing logged.' },
+  'domain-health-check': { title: 'Domain Health Check: DNS, Email & Security Grade', description: 'Grade your domain A to F on SPF, DMARC, DKIM, MTA-STS, DNSSEC, CAA, IPv6, RPKI and security.txt from your browser, with fixes and a UK NCSC guidance view.' },
 }
