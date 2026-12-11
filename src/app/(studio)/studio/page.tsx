@@ -6,7 +6,7 @@ import { orgId, pageMeta } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
 
 const TITLE = 'Diagram Studio: free architecture diagrams in your browser'
-const DESCRIPTION = 'Draw architecture diagrams in your browser with official AWS and Azure icons, C4 or ArchiMate, from ready-made templates. Free, and saved on your device.'
+const DESCRIPTION = 'Diagram Studio: draw AWS, Azure, C4 and ArchiMate diagrams in your browser, free, from ready-made templates. Your projects are saved on your device.'
 
 export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: '/studio', kicker: 'Diagram Studio' })
 export const dynamic = 'force-dynamic'

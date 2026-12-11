@@ -58,6 +58,7 @@ export default function ProjectsLibrary({ enabled }: { enabled: EnabledNotations
                   <td>{p.elements} in {p.views} view{p.views === 1 ? '' : 's'}</td>
                   <td>{new Date(p.updatedAt).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}</td>
                   <td className="sd-actions">
+                    <a className="btn ghost sm" href={`/studio?project=${encodeURIComponent(p.id)}`} target="_blank" rel="noopener">Open in new tab ↗</a>
                     <button type="button" className="btn ghost sm" onClick={async () => { const full = await getProject(p.id); if (full) { const c = copyProject(full); await saveProject(c); refresh() } }}>Duplicate</button>
                     <button type="button" className="btn ghost sm" onClick={async () => { const full = await getProject(p.id); const name = full && prompt('Rename project', full.name); if (full && name) { await saveProject({ ...full, name: name.slice(0, 200), updatedAt: new Date().toISOString() }); refresh() } }}>Rename</button>
                     <button type="button" className="btn ghost sm" onClick={async () => { const full = await getProject(p.id); if (full) { const url = URL.createObjectURL(new Blob([JSON.stringify(full, null, 2)], { type: 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = projectFileName(full); a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500) } }}>Download</button>
