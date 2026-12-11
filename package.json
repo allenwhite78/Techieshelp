@@ -1,7 +1,7 @@
 {
   "name": "techieshelp",
   "version": "1.0.0",
-  "description": "Techies Help — practical tools and insight for people who run technology",
+  "description": "Techies Help \u2014 practical tools and insight for people who run technology",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -34,7 +34,9 @@
     "approve:templates": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-templates.ts -- --approve",
     "icons:import": "tsx scripts/icons/import.ts",
     "legal:licences": "tsx scripts/legal/licences.ts",
-    "sync:legal": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/legal/sync.ts"
+    "sync:legal": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/legal/sync.ts",
+    "mcp:build": "node packages/mcp/build.mjs",
+    "mcp:readme": "tsx packages/mcp/readme.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",
@@ -59,6 +61,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/node": "22.19.9",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",

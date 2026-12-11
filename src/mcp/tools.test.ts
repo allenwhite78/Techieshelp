@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest'
+import { z } from 'zod'
+import { MCP_TOOLS } from './tools'
+import * as Secrets from '../apps/SecretsScanner.logic'
+
+/** One realistic call per tool, through the same input schema the MCP server uses (so defaults apply). */
+const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
+  subnet_info: [{ cidr: '192.168.1.77/26' }, ['192.168.1.64', '192.168.1.127', 'Private']],
+  plan_subnets: [{ addressSpace: '10.20.0.0/16', platform: 'azure', subnets: [{ name: 'app', hosts: 200 }, { name: 'data', hosts: 50 }] }, ['10.20.0.0/24', 'azurerm_subnet']],
+  check_address_overlaps: [{ ranges: 'hub 10.0.0.0/16\nspoke 10.0.5.0/24\nonprem 192.168.0.0/24', suggestPrefix: 24 }, ['1 overlap', 'contains', 'Free /24']],
+  summarise_routes: [{ networks: '10.1.0.0/24, 10.1.1.0/24, 10.1.2.0/24, 10.1.3.0/24' }, ['10.1.0.0/22']],
+  ipv6_address_info: [{ address: '2001:0db8:0000:0000:0000:0000:0000:0001' }, ['2001:db8::1', 'Expanded']],
+  mtu_mss: [{ baseMtu: 1500, layers: ['pppoe'] }, ['Effective MTU: 1492', 'IPv4 1452']],
+  transfer_time: [{ solve: 'time', size: 1, sizeUnit: 'TB', speed: 1, speedUnit: 'Gbit/s', overheadPct: 0 }, ['Time:']],
+  tcp_throughput: [{ rttMs: 100, linkMbps: 1000, windowKB: 64, lossPct: 0 }, ['window', 'Bandwidth-delay product']],
+  dscp_lookup: [{ value: 'EF' }, ['DSCP 46', 'ToS byte: 184']],
+  port_lookup: [{ query: '3389' }, ['3389']],
+  build_dns_zone: [{ domain: 'contoso.com', records: [{ type: 'A', name: '@', value: '203.0.113.10' }, { type: 'CNAME', name: 'www', value: 'contoso.com.' }] }, ['203.0.113.10', 'az network dns']],
+  check_spf: [{ record: 'v=spf1 include:spf.protection.outlook.com -all' }, ['DNS lookups: 1/10']],
+  build_dmarc: [{ domain: 'contoso.com', policy: 'quarantine', rua: 'dmarc@contoso.com' }, ['_dmarc', 'p=quarantine']],
+  sla_downtime: [{ availability: '99.9' }, ['99.9', 'Per month: 43m']],
+  slo_error_budget: [{ slo: 99.9, requests: 1_000_000, badSoFar: 200, elapsedDays: 10 }, ['Budget: 1,000 failed requests', 'Verdict']],
+  raid_capacity: [{ level: 'raid6', drives: 8, driveTB: 10 }, ['Usable: 60 TB']],
+  explain_cron: [{ expression: '0 9 * * 1-5' }, ['Next runs', 'OnCalendar']],
+  chmod: [{ mode: '755' }, ['rwxr-xr-x']],
+  test_regex: [{ pattern: '(\\d+)-(\\d+)', flags: 'g', text: 'a 10-20 b 30-40' }, ['2 match', '"10-20"']],
+  decode_jwt: [{ token: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkNvbnRvc28iLCJpYXQiOjE1MTYyMzkwMjJ9.c2lnbmF0dXJl' }, ['"sub": "1234567890"', 'not been verified']],
+  hash_or_encode: [{ action: 'hash', text: 'abc' }, ['ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad']],
+  convert_timestamp: [{ value: '1700000000', timeZone: 'Europe/London' }, ['2023-11-14']],
+  uuid_ulid: [{ action: 'decode', value: '01890a5d-ac96-774b-bcce-b302099a8057' }, ['Version 7']],
+  semver_range: [{ range: '^1.2.3', versions: ['1.2.0', '1.9.9', '2.0.0'] }, ['Highest match: 1.9.9']],
+  convert_data_size: [{ number: '0xFF' }, ['Decimal: 255']],
+  http_reference: [{ query: '502' }, ['502']],
+  windows_error: [{ code: '0x80070005' }, ['0x80070005']],
+  windows_event_id: [{ query: '4625' }, ['4625', 'Get-WinEvent']],
+  cvss31_score: [{ vector: 'CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H' }, ['Base score: 9.8 (Critical)']],
+  storage_iops: [{ iops: 10000, readPct: 70, raid: 'raid5', disk: 'hdd10', capacityTb: 10, diskTb: 2 }, ['Back-end IOPS: 19,000', 'Drives: 136', 'limited by iops']],
+  rack_power_cooling: [{ items: [{ name: '2U server', qty: 10, watts: 600 }], loadPct: 50, growthPct: 0, pf: 1, supply: 'uk1', pduAmps: 32, redundant: true }, ['3,000 W', 'BTU/h', 'PDUs: 2']],
+  check_password_policy: [{ minLength: 8, mfa: 'none', complexity: true, expiryDays: 90, blocklist: false }, ['Score:', 'Against guidance']],
+  extract_iocs: [{ excludePrivate: false, text: 'Beacon to hxxps://evil-contoso[.]example/payload and 198.51.100.23, hash 44d88612fea8a8f36de82e1278abb02f, see CVE-2024-3400 and T1059.001' }, ['198[.]51[.]100[.]23', 'CVE-2024-3400', '44d88612fea8a8f36de82e1278abb02f']],
+  scan_for_secrets: [{ text: Secrets.sample() }, ['Found:', 'Line ']],
+  sanitize_log: [{ text: '2026-11-30 02:14:07 INFO Connecting to sql01.corp.contoso.com (10.20.4.15:1433) as CONTOSO\\svc-backup user jane.doe@contoso.com' }, ['Replaced:', 'Check the result']],
+  build_ldap_filter: [{ objectType: 'user', conditions: [{ key: 'enabled' }, { key: 'pwdNeverExpires' }] }, ['Filter: (&', 'Get-ADUser']],
+  format_sql: [{ sql: 'select a,b from t where a=1 and b=2', dialect: 'postgres' }, ['SELECT', 'FROM t', 'WHERE']],
+  diff_text: [{ left: '{"a":1,"b":{"c":2}}', right: 'a: 1\nb:\n  c: 3\nd: true', mode: 'structure' }, ['2 difference(s)', 'b.c: changed 2 → 3', 'd: added true']],
+  generate_gitignore: [{ templates: ['node', 'python'], extra: '*.secret' }, ['node_modules/', '__pycache__/', '# Project-specific', '*.secret']],
+}
+
+describe('MCP tools', () => {
+  it('has a test case for every tool', () => {
+    expect(MCP_TOOLS.map((t) => t.name).filter((n) => !(n in CASES))).toEqual([])
+  })
+  for (const t of MCP_TOOLS) {
+    it(`${t.name} returns the expected result`, async () => {
+      const [args, expects] = CASES[t.name]!
+      const parsed = z.object(t.input).parse(args)
+      const out = await t.run(parsed)
+      expect(out).not.toMatch(/^Error:/)
+      for (const e of expects) expect(out).toMatch(typeof e === 'string' ? new RegExp(e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) : e)
+    })
+  }
+})

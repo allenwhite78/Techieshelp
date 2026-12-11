@@ -6,6 +6,7 @@ import { getPublicTemplates } from '@/templates/public'
 import { FRAMEWORKS } from '@/reference/pages'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
+import { MCP_RELEASED } from '@/mcp/meta'
 import { guideSitemap } from '@/guides/sitemap'
 import { getForAudience } from '@/lib/shelves'
 import { MIN_INDEXABLE, ROLES } from '@/lib/roles'
@@ -34,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/topics'), lastModified: now, changeFrequency: 'weekly', priority: 0.7 },
     { url: absoluteUrl('/tags'), lastModified: now, changeFrequency: 'weekly', priority: 0.4 },
     { url: absoluteUrl('/vision'), changeFrequency: 'monthly', priority: 0.6 },
+    ...(MCP_RELEASED ? [{ url: absoluteUrl('/mcp'), changeFrequency: 'monthly' as const, priority: 0.6 }] : []),
     { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.6 },
     { url: absoluteUrl('/advertise'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/roadmap'), lastModified: now, changeFrequency: 'weekly', priority: 0.6 },

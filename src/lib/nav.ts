@@ -91,6 +91,7 @@ export const DEFAULT_NAV: NavConfig = {
     { label: 'Editor’s picks', href: '/#shelf-picks', source: 'apps' },
     { label: 'New tools', href: '/apps?sort=newest', source: 'apps' },
     { label: 'All tools', href: '/apps', source: 'apps' },
+    { label: 'Use with AI assistants (MCP)', href: '/mcp', source: 'apps' },
   ],
   learn: [
     { label: 'Reference: ArchiMate', href: '/reference/archimate', source: 'reference' },
@@ -117,6 +118,7 @@ export const DEFAULT_NAV: NavConfig = {
         { label: 'Templates', href: '/templates', source: 'templates' },
         { label: 'Cheat sheets', href: '/cheat-sheets', source: 'cheatSheets' },
         { label: 'Patch Tuesday', href: '/patch-tuesday', source: 'patchTuesday' },
+        { label: 'AI assistants (MCP)', href: '/mcp', source: 'apps' },
       ],
     },
     {

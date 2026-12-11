@@ -110,6 +110,8 @@ Never do this for sensitive inputs (1.5).
 
 **5.6 Performance budget.** A tool's own JavaScript is at most 50 KB gzipped (lazy-loaded by the registry). Interactive within 1s on a mid-range phone. Anything heavy goes in a Web Worker.
 
+**5.7 Available to AI assistants (MCP).** Every tool whose logic is pure (5.3) is also offered to AI assistants through the Techies Help MCP server (`src/mcp/tools.ts`, published as `@techieshelp/mcp`). Add an entry that calls the same `.logic.ts` functions: a snake_case name, a description written for an AI agent, a zod input schema and a plain-text result, plus a test case in `src/mcp/tools.test.ts`, then run `npm run mcp:readme`. The tool page then shows "Use this tool from your AI assistant" automatically. A tool that can't work this way (it needs a browser feature, runs an AI model in the browser, or looks things up on the internet) goes in `MCP_EXCLUDED` in `src/mcp/coverage.ts` with the reason. CI fails if a live tool is in neither list.
+
 ---
 
 ## Definition of Done (checklist for every tool)
@@ -150,6 +152,7 @@ Copy this into the pull request for each tool.
 - [ ] Share links with `useUrlState` for non-sensitive tools, `'hash'` mode if inputs describe an environment (5.4)
 - [ ] Only standard `track()` events (5.5)
 - [ ] Within the performance budget (5.6)
+- [ ] Added to the MCP server with a test case and the README regenerated, or listed in `MCP_EXCLUDED` with a reason (5.7)
 
 **Publish**
 - [ ] CMS entry complete: summary, features, how-to, guide, at least 3 FAQs, categories, tags, auto-link phrases, SEO
