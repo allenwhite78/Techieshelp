@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { DEFAULT_PRICES, EMPTY, ENGINES, FORMATS, LAST_CHECKED, SAMPLE, allApplied, bytes, cost, money, savings, type EngineKey, type FormatKey, type Query, type Table, type Workload } from './QueryCost.logic'

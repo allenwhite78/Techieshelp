@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, ToolBar, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, ENVIRONMENTS, PRESETS, WALLS, advice, budget, byDistance, byPreset, dbm, fmtDist, wallLoss, type Inputs, type PresetKey } from './RfLink.logic'
 

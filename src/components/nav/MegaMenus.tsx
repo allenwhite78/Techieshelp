@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../Link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Menu } from '@/lib/nav'
 import { track } from '@/lib/track'

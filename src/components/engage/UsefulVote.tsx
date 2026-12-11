@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../Link'
 import { useEffect, useId, useState } from 'react'
 import { AUDIENCES } from '@/lib/audiences'
 import { DOWN_REASONS, type ItemType } from '@/lib/engage'

@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, ToolBar, type ToolProps } from './kit'
 import { OPTIONAL_SERVICES, decode, display, encodeWrite, errorHelp, hex, nameOf, parseUuid, propList, supportMessage, type Props } from './BleExplorer.logic'
 

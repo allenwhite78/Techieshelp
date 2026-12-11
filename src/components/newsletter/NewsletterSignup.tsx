@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '../Link'
 import './newsletter.css'
 import { getIntegrations } from '@/lib/data'
 import { KIT_EMAIL_FIELD, newsletterConfig } from '@/lib/newsletter'

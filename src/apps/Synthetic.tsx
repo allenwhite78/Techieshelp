@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { EMPTY, KINDS, LAST_CHECKED, SAMPLE, blackbox, checks, csv, datadog, detect, k6, quotes, runs, totals, usd, type Check, type Kind, type Plan } from './Synthetic.logic'

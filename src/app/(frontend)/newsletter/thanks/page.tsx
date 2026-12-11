@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '../../../../components/Link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export const metadata: Metadata = { title: 'Check your inbox', robots: { index: false, follow: true } }

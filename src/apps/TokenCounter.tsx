@@ -1,6 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, ToolBar, useDebounced, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, FAMILIES, LAST_CHECKED, SAMPLE, WINDOWS, advice, budget, fits, fmt, money, pieces, stats, type Inputs, type Segment } from './TokenCounter.logic'
 

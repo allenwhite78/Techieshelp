@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '../components/Link'
 import type { Walkthrough } from '@/payload-types'
 import { getScene } from './scenes'
 import Badges, { isNew } from '@/components/engage/Badges'

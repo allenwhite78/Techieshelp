@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '../../components/Link'
 import Shelf from '@/components/engage/Shelf'
 import BrowserShelves from '@/components/engage/BrowserShelves'
 import { getEditorsPicks, getRecentlyAdded } from '@/lib/shelves'

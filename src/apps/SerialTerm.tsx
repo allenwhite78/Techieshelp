@@ -1,6 +1,6 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, Segmented, ToolBar, type ToolProps } from './kit'
 import { BAUDS, ENDINGS, LineAssembler, SAMPLE_LOG, encodeInput, formatLog, hexDump, hints, supportMessage, ts, type Ending, type Line } from './SerialTerm.logic'
 

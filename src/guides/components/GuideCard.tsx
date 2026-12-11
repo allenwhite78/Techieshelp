@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '../../components/Link'
 import type { Guide, Vendor } from '@/payload-types'
 import { DIFFICULTY_LABELS, GUIDE_CATEGORIES, type Difficulty, type GuideCategory } from '../types'
 

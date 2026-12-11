@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { Check, Field, OutputBox, ToolBar, useRunShortcut, useUrlState, type ToolProps } from './kit'
 import { PROVIDERS, RECORD_TYPES, cleanName, fmtTtl, parseIp, query, queryMany, reverseName, type DohOk, type DohResult, type Provider } from './kit/doh'

@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { CLASSES, DISCLOSE, EMPTY, LAST_CHECKED, PRESETS, PROHIBITED, REVIEW, SAMPLE, checks, iso, policy, register, summary, type Cls, type Spec, type Tool } from './AiPolicy.logic'

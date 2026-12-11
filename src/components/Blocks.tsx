@@ -1,6 +1,6 @@
 import { formatDate } from '@/lib/site'
 import { faqAnchor } from '@/lib/seo'
-import Link from 'next/link'
+import Link from './Link'
 import type { Author, Media, Sponsor } from '@/payload-types'
 
 export function Faq({ items }: { items?: { question: string; answer: string; id?: string | null }[] | null }) {

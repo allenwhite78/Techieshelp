@@ -4,7 +4,7 @@ import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
-import { cachedQuery } from './contentCache'
+import { cachedQuery, singleFlight } from './contentCache'
 import type { Ad, App, Article, CheatSheet, Integration, Template, PatchRelease as PatchReleaseRow, SiteSetting, Walkthrough } from '@/payload-types'
 import { PATCH_TAG } from '@/collections/PatchReleases'
 import type { PatchRelease as PatchReleaseData } from '@/patch-tuesday/types'
@@ -237,7 +237,7 @@ const toDoc = (d: PatchReleaseRow): PatchReleaseDoc => ({
 })
 
 /** Published releases, newest first, without the heavy CVE data (for the hub, archive, sitemap and feeds). */
-export const getPatchReleaseList = unstable_cache(
+export const getPatchReleaseList = singleFlight('patch-release-list', unstable_cache(
   async (): Promise<{ slug: string; title: string; releaseDate: string; contentUpdatedAt: string | null; updatedAt: string; stats: PatchReleaseData['stats']; inShort: string }[]> => {
     const p = await getPayload({ config })
     const res = await p.find({ collection: 'patch-releases', where: { status: { equals: 'published' } }, sort: '-releaseDate', limit: 240, depth: 0, overrideAccess: false })
@@ -248,9 +248,9 @@ export const getPatchReleaseList = unstable_cache(
   },
   ['patch-release-list'],
   { tags: [PATCH_TAG], revalidate: 3600 },
-)
+))
 
-export const getPatchRelease = unstable_cache(
+export const getPatchRelease = singleFlight('patch-release', unstable_cache(
   async (slug: string): Promise<PatchReleaseDoc | null> => {
     const p = await getPayload({ config })
     const res = await p.find({ collection: 'patch-releases', where: { and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }] }, limit: 1, depth: 1, overrideAccess: false })
@@ -258,7 +258,7 @@ export const getPatchRelease = unstable_cache(
   },
   ['patch-release'],
   { tags: [PATCH_TAG], revalidate: 3600 },
-)
+))
 
 /** Full data for every published release in a year, oldest first (at most 12 reads, each cached). */
 export async function getPatchReleasesForYear(year: number): Promise<PatchReleaseDoc[]> {

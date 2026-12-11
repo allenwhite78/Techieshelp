@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '../components/Link'
 import { getScene } from './scenes'
 import { THEMES, frameSvg } from './render'
 import { finalFrame } from './state'

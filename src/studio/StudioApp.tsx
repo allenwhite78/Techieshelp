@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import Link from '../components/Link'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { ELEMENT, RELATION } from '@/notation/archimate'
 import TrademarkNotice, { type NoticeNotation } from '@/components/TrademarkNotice'

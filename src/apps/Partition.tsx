@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, advice, ddl, fmtGb, layout, plan, type Format, type Inputs } from './Partition.logic'
 

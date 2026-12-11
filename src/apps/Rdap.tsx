@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { useCallback, useRef, useState } from 'react'
 import { Field, OutputBox, ToolBar, useRunShortcut, useUrlState, type ToolProps } from './kit'
 import { SAMPLE_RDAP, WEB_CLIENT, bootstrapFile, daysUntil, expiryNote, findServer, objectUrl, parseTarget, readRdap, MAX_BYTES, type Bootstrap, type Report, type Target } from './Rdap.logic'

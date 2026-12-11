@@ -1,5 +1,5 @@
 'use client'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Check, Field, ToolBar, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, ENGINES, FORMATS, PROTOS, advice, byBatch, byProtocol, calc, fmtBps, fmtBytes, payloadBytes, readingBytes, storage, type Engine, type Format, type Inputs, type Proto } from './IotData.logic'
 

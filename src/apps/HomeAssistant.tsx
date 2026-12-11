@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { EMPTY, LAST_CHECKED, PRESETS, SENSOR_SAMPLES, ac, automationYaml, checks, co, helperYaml, summary, templateYaml, tr, type Action, type Automation, type Condition, type Helper, type Sensor, type Trigger } from './HomeAssistant.logic'

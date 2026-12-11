@@ -4,15 +4,39 @@
  */
 import { cache } from 'react'
 import { getClient } from '@/lib/data'
+import { cachedQuery } from '@/lib/contentCache'
 import type { Guide, Vendor } from '@/payload-types'
 import type { GuideData } from './types'
 
-/** Published guides only (drafts never; planned ones only when asked, for "coming soon"). */
-export async function getGuides(opts: { includePlanned?: boolean } = {}): Promise<Guide[]> {
+/**
+ * The fields list pages (index, vendor hubs, sitemap, feed, llms.txt, search) use. Steps, variables, FAQs and
+ * the rest of a guide's body never load for a list: loading 58 whole guides with their related guides populated
+ * took tens of MB per request, and a few readers on /guides at once ran the server out of memory (11 Dec 2026).
+ */
+export const GUIDE_LIST_SELECT = {
+  slug: true, title: true, summary: true, status: true, category: true, difficulty: true, timeMinutes: true, costNote: true,
+  freeToTry: true, startHere: true, editorsPick: true, product: true, audiences: true, vendors: true,
+  relatedApps: true, relatedWalkthroughs: true, relatedCheatSheets: true,
+  publishedAt: true, contentUpdatedAt: true, updatedAt: true, createdAt: true,
+} as const
+const GUIDE_LIST_POPULATE = {
+  vendors: { name: true, slug: true },
+  apps: { body: false, features: false, howTo: false, faqs: false, relatedApps: false, meta: false },
+  walkthroughs: { title: true, slug: true, summary: true, status: true, category: true, notation: true, order: true, sceneSlug: true },
+} as const
+
+const listGuides = cachedQuery('guides-list', async (includePlanned: boolean): Promise<Guide[]> => {
   const p = await getClient()
-  const res = await p.find({ collection: 'guides', where: { status: { in: opts.includePlanned ? ['published', 'planned'] : ['published'] } }, sort: 'title', limit: 1000, depth: 1 })
-  return res.docs
-}
+  const res = await p.find({
+    collection: 'guides',
+    where: { status: { in: includePlanned ? ['published', 'planned'] : ['published'] } },
+    sort: 'title', limit: 1000, depth: 1, select: GUIDE_LIST_SELECT as never, populate: GUIDE_LIST_POPULATE as never,
+  })
+  return res.docs as Guide[]
+})
+
+/** Published guides only (drafts never; planned ones only when asked, for "coming soon"). List fields only. */
+export const getGuides = (opts: { includePlanned?: boolean } = {}): Promise<Guide[]> => listGuides(Boolean(opts.includePlanned))
 
 export const getGuide = cache(async (slug: string): Promise<Guide | null> => {
   const p = await getClient()

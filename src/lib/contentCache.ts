@@ -9,8 +9,29 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, GlobalAfterC
 export const CONTENT_TAG = 'content'
 export const REVALIDATE = 300
 
+/**
+ * One query at a time per key and arguments. unstable_cache doesn't share a miss between requests: when the
+ * cache is empty (after a deploy, after an admin edit clears it, or when an entry expires), every request
+ * arriving together ran the same queries. Twelve readers opening the home page at once ran 12 copies of ~13
+ * list queries and the 192 MB heap ran out (11 Dec 2026). Now the first request runs the query and the rest
+ * wait for its result.
+ */
+export function singleFlight<A extends unknown[], R>(key: string, fn: (...args: A) => Promise<R>): (...args: A) => Promise<R> {
+  const inflight = new Map<string, Promise<R>>()
+  return (...args: A) => {
+    const k = `${key}:${JSON.stringify(args)}`
+    let p = inflight.get(k)
+    if (!p) {
+      p = fn(...args).finally(() => inflight.delete(k))
+      inflight.set(k, p)
+    }
+    return p
+  }
+}
+
 export function cachedQuery<A extends unknown[], R>(key: string, fn: (...args: A) => Promise<R>): (...args: A) => Promise<R> {
-  return unstable_cache(fn, [key], { tags: [CONTENT_TAG], revalidate: REVALIDATE })
+  // Single-flight both sides: the query itself, and the cache read, so a cold cache is filled once.
+  return singleFlight(key, unstable_cache(singleFlight(key, fn), [key], { tags: [CONTENT_TAG], revalidate: REVALIDATE }))
 }
 
 const clear = () => {

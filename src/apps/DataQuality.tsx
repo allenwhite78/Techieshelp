@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { DIALECTS, HELP, LAST_CHECKED, SAMPLE_DATA, SAMPLE_RULES, advice, dbt, gx, parse, run, soda, sqlScript, suggest, type Dialect } from './DataQuality.logic'

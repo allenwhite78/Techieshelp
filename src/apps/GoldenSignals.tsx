@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
 import { DEFAULTS, SOURCES, alerts, checks, dashboard, promql, type Sat, type Source, type Spec } from './GoldenSignals.logic'
 

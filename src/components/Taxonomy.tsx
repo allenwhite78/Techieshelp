@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from './Link'
 import type { Category, Tag } from '@/payload-types'
 
 /** Category chips (link to /topics/<slug>). */

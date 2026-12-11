@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { EMPTY, SAMPLE, awsCli, awsMqtt, awsPolicy, azureCli, azureConnection, checks, derivedKey, deviceList, isBase64Key, opensslCommands, sasToken, type Spec } from './IotProvision.logic'
