@@ -4,6 +4,11 @@ Free, practical tools and practitioner-written insight for IT engineers and arch
 
 **Building a tool?** Read [APP_PRINCIPLES.md](APP_PRINCIPLES.md) first. What to build next is in [ROADMAP.md](ROADMAP.md).
 
+**Licence:** all rights reserved. The source is published for viewing only; see [LICENSE](LICENSE). The exceptions keep their own licences:
+- the MCP package in `packages/mcp/` is MIT (its own [LICENSE](packages/mcp/LICENSE));
+- the downloadable Word and PowerPoint templates carry the licence shown on each template page (CC BY 4.0; the arc42 architecture document is CC BY-SA 4.0);
+- the AWS and Azure icons in `public/icons/` stay under their vendors' terms (see the README in each folder).
+
 **Stack:** Next.js 16 (App Router) · Payload CMS 3 (admin at `/admin`) · PostgreSQL 16 · Docker. It's the same style as SAFC Stats, but in its own containers with its own database.
 
 ---
