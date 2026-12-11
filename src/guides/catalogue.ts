@@ -36,7 +36,7 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'entra-connect-cloud-sync', title: 'Microsoft Entra Connect Sync and Cloud Sync', wave: 'G2', category: 'identity', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
   { slug: 'entra-self-service-password-reset', title: 'Self-service password reset (SSPR)', wave: 'G2', category: 'identity', guideType: 'deploy', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'entra-saml-sso-enterprise-app', title: 'SAML single sign-on for an enterprise app', wave: 'G2', category: 'sso', guideType: 'integrate', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
-  { slug: 'entra-b2b-guest-settings', title: 'Microsoft Entra B2B guest access settings', wave: 'G2', category: 'identity', guideType: 'baseline', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
+  { slug: 'entra-b2b-guest-settings', title: 'Microsoft Entra B2B guest access settings', wave: 'G2', category: 'identity', guideType: 'baseline', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'entra-access-reviews', title: 'Access reviews for groups, apps and roles', wave: 'G2', category: 'identity', guideType: 'operate', vendors: ['microsoft'], status: 'planned', notation: 'azure' },
   { slug: 'entra-app-secret-certificate-rotation', title: 'App registration secret and certificate rotation', wave: 'G2', category: 'identity', guideType: 'operate', vendors: ['microsoft'], status: 'live', notation: 'azure' },
   { slug: 'entra-global-secure-access-private-access', title: 'Global Secure Access: Private Access basics', wave: 'G2', category: 'identity', guideType: 'deploy', vendors: ['microsoft'], status: 'planned', notation: 'azure' },

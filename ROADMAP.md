@@ -878,7 +878,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-26 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+27 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -897,7 +897,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 13 | **Microsoft Entra Connect Sync and Cloud Sync** <br>`/guides/entra-connect-cloud-sync` | G2 | deploy | 📋 Planned |
 | 14 | **Self-service password reset (SSPR)** <br>`/guides/entra-self-service-password-reset` | G2 | deploy | ✅ Live |
 | 15 | **SAML single sign-on for an enterprise app** <br>`/guides/entra-saml-sso-enterprise-app` | G2 | integrate | 📋 Planned |
-| 16 | **Microsoft Entra B2B guest access settings** <br>`/guides/entra-b2b-guest-settings` | G2 | baseline | 📋 Planned |
+| 16 | **Microsoft Entra B2B guest access settings** <br>`/guides/entra-b2b-guest-settings` | G2 | baseline | ✅ Live |
 | 17 | **Access reviews for groups, apps and roles** <br>`/guides/entra-access-reviews` | G2 | operate | 📋 Planned |
 | 18 | **App registration secret and certificate rotation** <br>`/guides/entra-app-secret-certificate-rotation` | G2 | operate | ✅ Live |
 | 19 | **Global Secure Access: Private Access basics** <br>`/guides/entra-global-secure-access-private-access` | G2 | deploy | 📋 Planned |
