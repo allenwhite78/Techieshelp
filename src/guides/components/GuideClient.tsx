@@ -183,10 +183,15 @@ export default function GuideClient({ guide, scene, url }: { guide: PublicGuide;
                                 {!!s.portal?.breadcrumb?.length && <p className="gd-crumbs"><span className="muted">Go to </span>{s.portal.breadcrumb.map((b, k) => <span key={k}>{k > 0 && <span aria-hidden="true"> → </span>}<b>{f(b.item)}</b></span>)}</p>}
                                 {!!s.portal?.settings?.length && (
                                   <div className="table-wrap" tabIndex={0} role="region" aria-label="Settings">
-                                    <table className="result">
-                                      <thead><tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Notes</th></tr></thead>
-                                      <tbody>{s.portal.settings.map((r, k) => <tr key={k}><th scope="row">{f(r.setting)}</th><td className="mono">{f(r.value)}</td><td>{f(r.note)}</td></tr>)}</tbody>
-                                    </table>
+                                    {(() => {
+                                      const notes = s.portal.settings.some((r) => r.note?.trim())
+                                      return (
+                                        <table className="result gd-settings">
+                                          <thead><tr><th scope="col">Setting</th><th scope="col">Value</th>{notes && <th scope="col">Notes</th>}</tr></thead>
+                                          <tbody>{s.portal.settings.map((r, k) => <tr key={k}><th scope="row">{f(r.setting)}</th><td className="mono">{f(r.value)}</td>{notes && <td>{f(r.note)}</td>}</tr>)}</tbody>
+                                        </table>
+                                      )
+                                    })()}
                                   </div>
                                 )}
                               </>

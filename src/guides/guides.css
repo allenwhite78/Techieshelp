@@ -125,3 +125,11 @@
 .gd-page .in-short p, .gd-page .prose p, .gd-page li { overflow-wrap: anywhere; }
 .gd-values-grid > .field { min-width: 0; }
 .gd-values-grid .field small { overflow-wrap: anywhere; }
+
+/* Portal settings tables: the shared table.result keeps cells on one line, which let a long value squeeze the
+   Setting column to one character. Here the value wraps, the setting keeps a readable width, and row headers read as
+   text rather than column labels. */
+table.result.gd-settings { table-layout: auto; }
+table.result.gd-settings th[scope='row'] { width: 32%; min-width: 9rem; white-space: normal; overflow-wrap: break-word; vertical-align: top; text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 14px; color: var(--text); font-weight: 600; }
+table.result.gd-settings td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+@media (max-width: 600px) { table.result.gd-settings th[scope='row'] { min-width: 7rem; } }
