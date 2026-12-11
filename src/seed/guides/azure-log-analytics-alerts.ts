@@ -135,7 +135,7 @@ export const azureLogAnalyticsAlerts: GuideSeed = {
           { setting: 'Measure / threshold', value: 'Table rows, greater than 0' },
           { setting: 'Split by dimensions', value: 'Computer' },
           { setting: 'Frequency of evaluation', value: '5 minutes' },
-          { setting: 'Override query time range', value: '1 hour', note: 'So a VM that stopped reporting is still in the results' },
+          { setting: 'Override query time range', value: '24 hours', note: 'Under Advanced options. A VM that stopped reporting stays in the results for a day; with a shorter range it drops out and the alert resolves itself' },
           { setting: 'Actions', value: 'ag-ops-email' },
           { setting: 'Identity', value: 'System-assigned, with Reader on {{workspace}}' },
         ],

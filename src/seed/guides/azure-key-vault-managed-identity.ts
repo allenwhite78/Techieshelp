@@ -175,7 +175,7 @@ export const azureKeyVaultManagedIdentity: GuideSeed = {
         ],
       },
       verify: { expected: 'The app works with the new value after a restart; the old version can then be disabled.' },
-      rollback: 'Disable the new version so the previous one is current again, then restart the app.',
+      rollback: 'Add another new version with the previous value (or pin SecretVersion in the reference to the old version), then restart the app. Don’t just disable the new version: a disabled latest version can’t be read, so the app gets the raw reference string.',
       sources: [S.refs],
     },
   ],

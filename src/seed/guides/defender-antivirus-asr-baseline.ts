@@ -159,10 +159,13 @@ export const defenderAntivirusAsrBaseline: GuideSeed = {
       diagramFocus: ['policy'],
       why: 'An exclusion lets a specific legitimate file or folder do what a rule would block. Every exclusion is a gap, so keep them as narrow as the audit data allows.',
       portal: {
-        breadcrumb: [{ item: '{{policyName}}' }, { item: 'Configuration settings' }, { item: 'Attack Surface Reduction Only Exclusions' }],
-        settings: [{ setting: 'Exclusions', value: 'Full paths of the specific files the report flagged', note: 'Not whole drives or user folders' }],
+        breadcrumb: [{ item: '{{policyName}}' }, { item: 'Configuration settings' }, { item: 'ASR only per rule exclusions' }],
+        settings: [
+          { setting: 'Exclusions', value: 'Full paths of the specific files the report flagged, on the rule that fired', note: 'Not whole drives or user folders' },
+          { setting: 'Attack surface reduction only exclusions', value: 'Only if a path must be excluded from every rule' },
+        ],
       },
-      watchOut: 'ASR-only exclusions in this section apply to all ASR rules, not just the one that fired.',
+      watchOut: 'Per-rule exclusions appear once a rule is set to Audit, Block or Warn. Paths in Attack surface reduction only exclusions apply to all ASR rules, not just the one that fired.',
       verify: { shell: 'powershell', code: '(Get-MpPreference).AttackSurfaceReductionOnlyExclusions', expected: 'Only the paths you added.' },
       rollback: 'Remove the path from the exclusion list.',
       sources: [S.enable],

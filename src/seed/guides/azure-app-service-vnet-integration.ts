@@ -4,18 +4,18 @@
  * Microsoft.Web/serverFarms; /28 minimum via API, /27 in the portal, /26 for multi-plan and recommended for a full
  * plan's scale; size can't change; up to two integrations per plan; private traffic only by default, outbound internet
  * traffic setting to route all; VNet DNS and linked private zones; NSG/UDR apply to routed traffic; dependencies such as
- * Entra ID and CRLs; same Region; disconnect before deleting the VNet), Key Vault references (vnetRouteAllEnabled via
- * az webapp config set), and az webapp vnet-integration / az network vnet subnet references.
+ * Entra ID and CRLs; same Region; disconnect before deleting the VNet), VNet integration routing (outboundVnetRouting.allTraffic
+ * via az resource update; legacy vnetRouteAllEnabled kept for compatibility; rechecked 11 Dec 2026 guide audit), and az webapp vnet-integration / az network vnet subnet references.
  */
 import type { GuideSeed } from '.'
 
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
   overview: { title: 'Integrate your app with an Azure virtual network', url: `${LEARN}/azure/app-service/overview-vnet-integration` },
-  refs: { title: 'Use Key Vault references in App Service (network-restricted vaults)', url: `${LEARN}/azure/app-service/app-service-key-vault-references` },
   integrationCli: { title: 'az webapp vnet-integration', url: `${LEARN}/cli/azure/webapp/vnet-integration` },
   subnetCli: { title: 'az network vnet subnet', url: `${LEARN}/cli/azure/network/vnet/subnet` },
   configCli: { title: 'az webapp config', url: `${LEARN}/cli/azure/webapp/config` },
+  routing: { title: 'Manage Azure App Service virtual network integration routing', url: `${LEARN}/azure/app-service/configure-vnet-integration-routing` },
 }
 
 export const azureAppServiceVnetIntegration: GuideSeed = {
@@ -23,7 +23,7 @@ export const azureAppServiceVnetIntegration: GuideSeed = {
   title: 'App Service with virtual network integration',
   summary: 'Let an App Service web app reach private resources (a database or storage behind a private endpoint, a server on-premises over VPN) through your virtual network, optionally sending all its outbound traffic through your firewall, and know what integration does not do: it’s outbound only.',
   outcome: 'By the end your web app makes outbound calls through a dedicated, delegated subnet in your VNet, resolves private endpoint names through your private DNS zones, and (if you choose) sends all outbound traffic through the VNet.',
-  inShort: 'To connect App Service to a VNet, create a dedicated subnet delegated to Microsoft.Web/serverFarms (a /26 suits a full plan’s scale), then run az webapp vnet-integration add. By default only private traffic goes through the VNet; turn on routing of all outbound traffic (vnetRouteAllEnabled) to send internet traffic through your firewall too. The app uses the VNet’s DNS and linked private zones. VNet integration is outbound only: use a private endpoint for private inbound access.',
+  inShort: 'To connect App Service to a VNet, create a dedicated subnet delegated to Microsoft.Web/serverFarms (a /26 suits a full plan’s scale), then run az webapp vnet-integration add. By default only private traffic goes through the VNet; turn on routing of all outbound traffic (outboundVnetRouting.allTraffic) to send internet traffic through your firewall too. The app uses the VNet’s DNS and linked private zones. VNet integration is outbound only: use a private endpoint for private inbound access.',
   keyPoints: [
     { point: 'VNet integration is outbound only. Private inbound access needs a private endpoint.' },
     { point: 'The subnet must be dedicated and delegated to Microsoft.Web/serverFarms, and its size can’t change later: a /26 covers a full plan’s maximum scale.' },
@@ -98,11 +98,11 @@ export const azureAppServiceVnetIntegration: GuideSeed = {
       title: 'Optional: send all outbound traffic through the VNet',
       diagramFocus: ['app', 'firewall'],
       why: 'By default only private traffic goes into the VNet and internet calls leave directly. Routing everything through the VNet lets your firewall inspect it and gives the app a fixed outbound IP (via NAT gateway or firewall).',
-      cli: { tool: 'az', code: 'az webapp config set --resource-group {{rg}} --name {{appName}} --generic-configurations \'{"vnetRouteAllEnabled": true}\'' },
-      watchOut: 'Your firewall must allow what the app needs, such as Microsoft Entra ID and certificate revocation lists, and storage accounts it uses without a private endpoint, or those calls fail.',
-      verify: { shell: 'bash', code: 'az webapp config show --resource-group {{rg}} --name {{appName}} --query vnetRouteAllEnabled --output tsv', expected: 'true' },
-      rollback: 'az webapp config set --resource-group {{rg}} --name {{appName}} --generic-configurations \'{"vnetRouteAllEnabled": false}\'',
-      sources: [S.overview, S.refs, S.configCli],
+      cli: { tool: 'az', code: 'az resource update --resource-group {{rg}} --name {{appName}} --resource-type "Microsoft.Web/sites" --set properties.outboundVnetRouting.allTraffic=true' },
+      watchOut: 'Your firewall must allow what the app needs, such as Microsoft Entra ID and certificate revocation lists, and storage accounts it uses without a private endpoint, or those calls fail. The portal’s Outbound internet traffic box routes application traffic only; Microsoft says to use the CLI to route all traffic. The older vnetRouteAllEnabled setting still works but is kept only for backwards compatibility.',
+      verify: { shell: 'bash', code: 'az resource show --resource-group {{rg}} --name {{appName}} --resource-type "Microsoft.Web/sites" --query properties.outboundVnetRouting.allTraffic --output tsv', expected: 'true' },
+      rollback: 'az resource update --resource-group {{rg}} --name {{appName}} --resource-type "Microsoft.Web/sites" --set properties.outboundVnetRouting.allTraffic=false',
+      sources: [S.routing, S.overview],
     },
     {
       key: 'nsg',
@@ -160,10 +160,10 @@ export const azureAppServiceVnetIntegration: GuideSeed = {
   faqs: [
     { question: 'Does App Service VNet integration make my app private?', answer: 'No. It’s outbound only: it lets the app reach resources in or through the VNet. For private inbound access, use a private endpoint and access restrictions.' },
     { question: 'What size subnet does App Service VNet integration need?', answer: 'At least /28 through the API (/27 in the portal). A /26 covers a single plan’s maximum scale, and the size can’t be changed once the subnet is in use.' },
-    { question: 'Why does my app’s internet traffic not go through my firewall?', answer: 'By default only private traffic uses the VNet. Turn on routing of all outbound traffic (vnetRouteAllEnabled) and add a route to the firewall.' },
+    { question: 'Why does my app’s internet traffic not go through my firewall?', answer: 'By default only private traffic uses the VNet. Turn on routing of all outbound traffic (outboundVnetRouting.allTraffic) and add a route to the firewall.' },
     { question: 'Which plans support VNet integration?', answer: 'Basic, Standard, Premium v2, Premium v3, Premium v4 and Elastic Premium.' },
     { question: 'Does the app use my VNet’s DNS?', answer: 'Yes. It uses the VNet’s DNS servers, or Azure DNS plus any private DNS zones linked to the VNet.' },
   ],
   status: 'published',
-  reviewNotes: 'Written 10 Dec 2026 from Microsoft Learn: VNet integration overview (outbound only; plans; dedicated delegated subnet; sizes incl. /28 API, /27 portal, /26 MPSJ and full scale; can’t resize; two integrations per plan; default private-only routing and the outbound internet traffic setting; DNS; NSG/UDR; ports 30,000 and 20,000–30,000; dependencies; Region; can’t delete VNet while integrated; worker range overlap), Key Vault references page (az webapp config set --generic-configurations vnetRouteAllEnabled). CLI per az webapp vnet-integration and az network vnet subnet references.',
+  reviewNotes: 'Audit 11 Dec 2026: route-all step moved from legacy vnetRouteAllEnabled to outboundVnetRouting.allTraffic per the VNet integration routing page. Written 10 Dec 2026 from Microsoft Learn: VNet integration overview (outbound only; plans; dedicated delegated subnet; sizes incl. /28 API, /27 portal, /26 MPSJ and full scale; can’t resize; two integrations per plan; default private-only routing and the outbound internet traffic setting; DNS; NSG/UDR; ports 30,000 and 20,000–30,000; dependencies; Region; can’t delete VNet while integrated; worker range overlap), Key Vault references page (az webapp config set --generic-configurations vnetRouteAllEnabled). CLI per az webapp vnet-integration and az network vnet subnet references.',
 }
