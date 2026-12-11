@@ -8,6 +8,7 @@ import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 import { MCP_RELEASED } from '@/mcp/meta'
 import { guideSitemap } from '@/guides/sitemap'
+import { getHallOfFame } from '@/lib/hallOfFameData'
 import { getForAudience } from '@/lib/shelves'
 import { getTopicCounts } from '@/lib/topicHubs'
 import { MIN_INDEXABLE, ROLES } from '@/lib/roles'
@@ -18,6 +19,7 @@ export const dynamic = 'force-dynamic'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [apps, articles, cats, tags, walkthroughs, patches, sheets] = await Promise.all([getApps(), getArticles({ limit: 5000 }), getTopicsWithCounts(), getTagsWithCounts(), getWalkthroughs(), getPatchReleaseList(), getCheatSheets()])
   const templates = await getPublicTemplates()
+  const hallOfFame = await getHallOfFame()
   const guides = await guideSitemap()
   // Role hubs that are indexable (enough items), as the page itself decides.
   const topicHubs = (await getTopicCounts()).filter((h) => h.total >= MIN_INDEXABLE)
@@ -43,6 +45,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/about'), changeFrequency: 'monthly', priority: 0.6 },
     { url: absoluteUrl('/advertise'), changeFrequency: 'monthly', priority: 0.4 },
     { url: absoluteUrl('/roadmap'), lastModified: now, changeFrequency: 'weekly', priority: 0.6 },
+    // Domain Health Hall of Fame: only once it lists a domain (empty, it's noindex).
+    ...(hallOfFame.length ? [{ url: absoluteUrl('/domain-health/hall-of-fame'), lastModified: now, changeFrequency: 'weekly' as const, priority: 0.5 }] : []),
     ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => ({ url: absoluteUrl(`/apps/${a.slug}`), lastModified: new Date(contentDate(a)), changeFrequency: 'weekly' as const, priority: a.status === 'live' ? 0.9 : 0.5 })),
     ...walkthroughs.map((w) => ({ url: absoluteUrl(`/walkthroughs/${w.slug}`), lastModified: new Date(contentDate(w)), changeFrequency: 'monthly' as const, priority: w.status === 'live' ? 0.8 : 0.5 })),
     ...sheets.filter((c) => getSheet(c.slug)).map((c) => ({ url: absoluteUrl(`/cheat-sheets/${c.slug}`), lastModified: new Date(contentDate(c)), changeFrequency: 'monthly' as const, priority: 0.8 })),

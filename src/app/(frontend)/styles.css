@@ -1754,6 +1754,9 @@ table.result.dh-table td.mono { white-space: pre-wrap; }
 .dh-script pre { margin: 0; width: 100%; max-width: 100%; overflow-x: auto; font-size: 12px; background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 10px 12px; }
 .dh-cmp h4 { margin: 8px 0 4px; font-size: 13px; overflow-wrap: anywhere; }
 .dh-cmp p { margin: 4px 0; }
+.dh-hof { display: grid; gap: 8px; }
+.dh-hof h4 { margin: 0; }
+.dh-hof p { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .dh-grade { grid-template-columns: minmax(0, 1fr); } .dh-letter { text-align: left; font-size: 44px; }
   table.result.dh-stack thead { display: none; }

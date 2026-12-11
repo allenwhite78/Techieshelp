@@ -84,6 +84,7 @@ export interface Config {
     sponsors: Sponsor;
     ads: Ad;
     'legacy-hits': LegacyHit;
+    'hall-of-fame': HallOfFame;
     'improvement-tasks': ImprovementTask;
     'item-stats': ItemStat;
     users: User;
@@ -112,6 +113,7 @@ export interface Config {
     sponsors: SponsorsSelect<false> | SponsorsSelect<true>;
     ads: AdsSelect<false> | AdsSelect<true>;
     'legacy-hits': LegacyHitsSelect<false> | LegacyHitsSelect<true>;
+    'hall-of-fame': HallOfFameSelect<false> | HallOfFameSelect<true>;
     'improvement-tasks': ImprovementTasksSelect<false> | ImprovementTasksSelect<true>;
     'item-stats': ItemStatsSelect<false> | ItemStatsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -2090,6 +2092,34 @@ export interface LegacyHit {
   createdAt: string;
 }
 /**
+ * Domains that opted in from the Domain Health Check. The daily “Domain Health Hall of Fame” GitHub Action verifies and re-checks them. To remove one on request, delete it (it can rejoin only by adding a new TXT record).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hall-of-fame".
+ */
+export interface HallOfFame {
+  id: number;
+  domain: string;
+  /**
+   * Expected TXT value: techieshelp-verify=<token>, at the domain itself.
+   */
+  token: string;
+  status: 'pending' | 'listed' | 'dropped' | 'expired';
+  grade?: ('A' | 'B' | 'C' | 'D' | 'F') | null;
+  score?: number | null;
+  /**
+   * When it was first listed.
+   */
+  verifiedAt?: string | null;
+  lastCheckedAt?: string | null;
+  /**
+   * Result of the last check, such as “TXT record not found” or “Grade B”.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Reader feedback from “Was this useful? 👎”, and later the freshness bot. Work through them and set the status.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2203,9 +2233,9 @@ export interface User {
   id: number;
   name?: string | null;
   /**
-   * Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Guides freshness bot: can only write guide freshness results and freshness tasks; its key goes in PAYLOAD_FRESHNESS_BOT_KEY.
+   * Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Guides freshness bot: can only write guide freshness results and freshness tasks; its key goes in PAYLOAD_FRESHNESS_BOT_KEY. Domain Health bot: can only read and update Hall of Fame entries; its key goes in PAYLOAD_DOMAIN_HEALTH_BOT_KEY.
    */
-  role: 'admin' | 'patch-bot' | 'freshness-bot';
+  role: 'admin' | 'patch-bot' | 'freshness-bot' | 'domain-health-bot';
   updatedAt: string;
   createdAt: string;
   enableAPIKey?: boolean | null;
@@ -2347,6 +2377,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'legacy-hits';
         value: number | LegacyHit;
+      } | null)
+    | ({
+        relationTo: 'hall-of-fame';
+        value: number | HallOfFame;
       } | null)
     | ({
         relationTo: 'improvement-tasks';
@@ -3139,6 +3173,22 @@ export interface LegacyHitsSelect<T extends boolean = true> {
   lastSeen?: T;
   lastReferrer?: T;
   redirectedTo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hall-of-fame_select".
+ */
+export interface HallOfFameSelect<T extends boolean = true> {
+  domain?: T;
+  token?: T;
+  status?: T;
+  grade?: T;
+  score?: T;
+  verifiedAt?: T;
+  lastCheckedAt?: T;
+  note?: T;
   updatedAt?: T;
   createdAt?: T;
 }
