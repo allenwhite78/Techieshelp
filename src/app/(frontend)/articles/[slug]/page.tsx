@@ -11,6 +11,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import { AppCard, ArticleCard } from '@/components/Cards'
+import CrossLinks from '@/components/CrossLinks'
 import { AuthorBox, Avatar, Faq, InShort, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips, TopicChips } from '@/components/Taxonomy'
 import ShareBar from '@/components/ShareBar'
@@ -125,6 +126,7 @@ export default async function ArticlePage({ params }: P) {
         <div>
           <AdSlot pageType="article" position="top" categoryIds={catIds} className="slot-pad" />
           <InShort text={a.inShort || a.excerpt} />
+          <CrossLinks label="Try it" items={objs<App>(a.relatedApps).filter((t) => t.status === 'live' || t.status === 'beta').slice(0, 2).map((t) => ({ href: `/apps/${t.slug}`, title: t.name, note: t.tagline }))} />
           {!!a.keyTakeaways?.length && (
             <section className="tldr" aria-labelledby="tldr">
               <h2 id="tldr">Key takeaways</h2>

@@ -12,6 +12,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
 import { AppCard, ArticleCard, StatusChip } from '@/components/Cards'
+import CrossLinks from '@/components/CrossLinks'
 import { Faq, InShort, SponsorDisclosure } from '@/components/Blocks'
 import { TagChips } from '@/components/Taxonomy'
 import TrustBadge from '@/components/TrustBadge'
@@ -163,6 +164,7 @@ export default async function AppPage({ params, searchParams }: P) {
         <div>
           {!adFree && <AdSlot pageType="app" position="end" appId={app.id} categoryIds={catIds} />}
           {!isSoon && <InShort text={app.summary} />}
+          {!isSoon && <CrossLinks label="Background reading" items={pinnedArticles.slice(0, 2).map((a) => ({ href: `/articles/${a.slug}`, title: a.title }))} />}
           {!!app.features?.length && (
             <>
               <h2 className="sub" id="what-it-does">What it does</h2>
