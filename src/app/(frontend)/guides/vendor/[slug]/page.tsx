@@ -12,6 +12,7 @@ import type { App, Guide, Walkthrough } from '@/payload-types'
 import { HUB_MIN_GUIDES, getGuides, getVendor, vendorsOf } from '@/guides/data'
 import { trademarkLine } from '@/guides/vendors'
 import GuideCard from '@/guides/components/GuideCard'
+import { TopAd, WithListingAds } from '@/components/ads/PageAds'
 import '@/guides/guides.css'
 
 export const dynamic = 'force-dynamic'
@@ -64,11 +65,12 @@ export default async function VendorHub({ params }: P) {
         <h1>{v.name} setup guides</h1>
       </header>
       <InShort text={v.summary} />
+      <TopAd pageType="vendorHub" />
       {live.length === 0 && <p className="muted">No {v.name} guides are published yet. Here’s what’s on the way.</p>}
       {sorted.map(([product, list]) => (
         <section key={product} aria-labelledby={`p-${product}`}>
           <h2 className="sub" id={`p-${product}`}>{product}</h2>
-          <div className="grid">{list.map((g) => <GuideCard key={g.id} g={g} />)}</div>
+          <div className="grid"><WithListingAds pageType="vendorHub" items={list} render={(g) => <GuideCard key={g.id} g={g} />} /></div>
         </section>
       ))}
       {tools.length > 0 && <section aria-labelledby="tools"><h2 className="sub" id="tools">Related tools</h2><div className="grid">{tools.map((a) => <AppCard key={a.id} app={a} />)}</div></section>}

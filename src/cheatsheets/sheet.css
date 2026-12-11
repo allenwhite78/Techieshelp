@@ -81,3 +81,6 @@
   .copy-btn { display: none !important; }
   .cs-diagram svg { padding: 0; }
 }
+
+/* Wide tables scroll sideways on phones instead of widening the page (screen only; print layout unchanged). */
+@media screen and (max-width: 640px) { .cs-table { display: block; overflow-x: auto; } }
