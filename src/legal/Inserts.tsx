@@ -1,6 +1,7 @@
 import { CookieSettingsButton } from '@/components/Analytics'
 import type { Integration, SiteSetting } from '@/payload-types'
 import { CATEGORY_LABELS, KIND_LABELS, storageRows } from '@/lib/storageRegistry'
+import { newsletterConfig } from '@/lib/newsletter'
 import { DATA_SOURCES } from './dataSources'
 import { TO_CONFIRM, type LegalInsert } from './pages'
 import thirdParty from './third-party.json'
@@ -49,6 +50,18 @@ export default function LegalInsertView({ insert, ctx }: { insert: LegalInsert; 
         </>
       )
     }
+    case 'newsletter':
+      return newsletterConfig(i) ? (
+        <>
+          <p>If you sign up for the monthly email, the form sends your email address, and any interests you tick, from your browser straight to <b>Kit</b> (Kit, Inc., formerly ConvertKit), which sends the newsletter for us. <b>Our server never receives or stores your address.</b></p>
+          <ul>
+            <li>Kit sends you a confirmation email first. You’re only added once you confirm (double opt-in).</li>
+            <li>We use your address only to send the newsletter, because you asked for it (your consent). Withdraw it any time with the unsubscribe link in every email, or by emailing us.</li>
+            <li>You stay on the list until you unsubscribe.</li>
+            <li>Kit is based in the United States. It says it complies with the UK Extension to the EU–US Data Privacy Framework and uses contractual safeguards for other transfers. <a href="https://kit.com/privacy" rel="noopener">Kit’s privacy policy</a> explains what Kit itself records when it sends email.</li>
+          </ul>
+        </>
+      ) : <p>We don’t send a newsletter at the moment. If we start one, it will be sign-up only, with a confirmation email first, and this section will say who sends it.</p>
     case 'storageTable': {
       const rows = storageRows({ analytics: Boolean(i.ga4MeasurementId), ads: Boolean(i.adsenseEnabled) })
       return (

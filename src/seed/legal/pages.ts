@@ -122,6 +122,7 @@ export const LEGAL_SEEDS: LegalSeed[] = [
       },
       { heading: 'Analytics', insert: 'analytics' },
       { heading: 'Advertising', insert: 'advertising' },
+      { heading: 'Newsletter', insert: 'newsletter' },
       { heading: 'Cookies and browser storage', md: 'Everything the site stores in your browser, and every cookie it can set. This table is generated from the site’s code, so it stays up to date.', insert: 'storageTable' },
       { heading: 'Your choices', md: 'You can change your cookie choices at any time. Clearing your browser’s data for techieshelp.com removes everything in the table above.', insert: 'consentButton' },
       {
@@ -145,7 +146,10 @@ export const LEGAL_SEEDS: LegalSeed[] = [
       { heading: 'Children', md: 'Techies Help is written for people who work in IT. It isn’t aimed at children.' },
       { heading: 'Changes to this notice', md: 'We update this notice when the site changes. The date at the top shows when it last changed, and the change log below says what changed.' },
     ],
-    changeLog: [{ date: '2026-12-10', note: 'Rewritten to cover every tool, lookups, feedback, the cookie and storage table and your rights.' }],
+    changeLog: [
+      { date: '2026-12-10', note: 'Rewritten to cover every tool, lookups, feedback, the cookie and storage table and your rights.' },
+      { date: '2026-12-11', note: 'Added the Newsletter section: sign-ups go straight to Kit, with double opt-in.' },
+    ],
     reviewNote: `${REVIEW} Confirm before publishing: (1) server log retention and analytics retention in Site settings → Legal & operator; (2) that Caddy’s access log is off for /api/whoami as the deploy steps say; (3) feedback deletion within 12 months (no automatic clean-up exists yet); (4) which transfer safeguards your providers use (DigitalOcean region, Google).`,
   },
   {

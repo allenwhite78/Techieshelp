@@ -2,6 +2,7 @@ import { getDownloadTotals } from '@/lib/itemStats'
 import DownloadCount from '@/components/engage/DownloadCount'
 import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
+import NewsletterSignup from '@/components/newsletter/NewsletterSignup'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -391,6 +392,7 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
       </section>
 
       <UsefulVote itemType="patch-release" itemId={r.slug} />
+      <NewsletterSignup id="patch-tuesday-end" />
       <div className="share-block">
         <p>Share this month&rsquo;s summary</p>
         <ShareBar title={doc.title} url={url} />

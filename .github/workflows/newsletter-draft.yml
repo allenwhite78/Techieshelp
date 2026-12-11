@@ -1,0 +1,56 @@
+# Monthly newsletter draft (competitive improvements §4). Builds the issue from the live site's published data
+# (latest Patch Tuesday release and /feed.xml) and saves it in Kit as a DRAFT broadcast. Chalks reviews and sends it
+# in Kit: nothing is ever sent automatically.
+#
+# Needs the repository secret KIT_API_KEY (a Kit v4 API key) and the repository variable
+# KIT_SEGMENT_ID (the Kit segment to send to). Until KIT_API_KEY is set, runs only upload the draft as an artifact.
+name: Newsletter draft
+
+on:
+  schedule:
+    # 09:17 UTC on the 16th: after Patch Tuesday (always the 8th–14th) and the bot's next-morning revision run.
+    - cron: '17 9 16 * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Build the draft and upload it as an artifact, without sending it to Kit.'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter-draft
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
+      - name: Build the draft and save it in Kit
+        env:
+          SITE_URL: https://techieshelp.com
+          KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
+          KIT_SEGMENT_ID: ${{ vars.KIT_SEGMENT_ID }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--out newsletter-out)
+          if [ "$IN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          npx tsx scripts/newsletter/draft.ts "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newsletter-draft-${{ github.run_id }}
+          path: newsletter-out
+          retention-days: 30
+          if-no-files-found: ignore

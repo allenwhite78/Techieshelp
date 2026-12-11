@@ -3,6 +3,7 @@ import type { SiteSetting } from '@/payload-types'
 import { buildFooter } from '@/lib/nav'
 import { getNavConfig, getNavData } from '@/lib/navData'
 import { CookieSettingsButton } from './Analytics'
+import NewsletterSignup from '@/components/newsletter/NewsletterSignup'
 
 type Props = { settings: SiteSetting; showCookieButton: boolean }
 
@@ -18,6 +19,7 @@ export default async function SiteFooter({ settings, showCookieButton }: Props) 
   return (
     <footer className="site-footer">
       <div className="wrap">
+        <NewsletterSignup id="footer" />
         <div className="footer-grid five">
           <div>
             <Link href="/" className="logo">

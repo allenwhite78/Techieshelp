@@ -1,0 +1,15 @@
+/* Newsletter sign-up (competitive §4). One quiet line, never a pop-up; wraps cleanly at 390px. */
+.nl { margin: 28px 0; padding: 16px 18px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--surface); }
+.nl-form { display: grid; gap: 10px; }
+.nl-lead { margin: 0; color: var(--text-2); }
+.nl-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.nl-row input[type='email'] { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--text); font: inherit; }
+.nl-row .btn { flex: 0 0 auto; }
+.nl-small { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.nl a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.nl-interests { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.nl-interests legend { padding: 0; margin-bottom: 6px; color: var(--text-2); font-size: 0.95rem; }
+.nl-interests label { display: inline-flex; gap: 6px; align-items: center; }
+.site-footer .nl { margin: 0 0 28px; }
+.nl-full { margin-top: 0; }
+@media print { .nl { display: none; } }
