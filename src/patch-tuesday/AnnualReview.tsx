@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import ShareBar from '@/components/ShareBar'
 import { InShort } from '@/components/Blocks'
+import { EndAd } from '@/components/ads/PageAds'
 import { getPatchReleaseList, getPatchReleasesForYear, getPatchReviewLessons } from '@/lib/data'
 import { ogImage, orgId, pageMeta, siteId } from '@/lib/seo'
 import { absoluteUrl, formatDate } from '@/lib/site'
@@ -221,6 +222,7 @@ export default async function AnnualReview({ year }: { year: number }) {
         <p>Share this review</p>
         <ShareBar title={title} url={url} />
       </div>
+      <EndAd pageType="patchTuesday" />
     </div>
   )
 }
