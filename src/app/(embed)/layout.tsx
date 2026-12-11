@@ -11,7 +11,7 @@ export default function EmbedLayout({ children }: { children: React.ReactNode })
   return (
     <html lang="en-GB" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=new URLSearchParams(location.search).get('theme');if(t==='frost')t='light';if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}` }} />
       </head>
       <body className="embed-body">{children}</body>
     </html>

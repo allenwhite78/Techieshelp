@@ -5,9 +5,10 @@ import { finalFrame, frameAt, stepDuration, type Frame } from '@/walkthroughs/st
 import type { Scene } from '@/walkthroughs/types'
 import { hasArchimate, sceneIn4 } from '@/walkthroughs/archimate4'
 import { track } from '@/lib/track'
+import { isLightFamily } from '@/lib/theme'
 import { overviewSpeed } from '../diagram'
 
-const themeNow = (): Theme => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? THEMES.light : THEMES.dark)
+const themeNow = (): Theme => (typeof document !== 'undefined' && isLightFamily(document.documentElement.dataset.theme) ? THEMES.light : THEMES.dark)
 
 /** Highlight the open step's nodes on top of a frame. */
 const withFocus = (f: Frame, focus: string[]): Frame => ({ ...f, highlights: [...f.highlights.filter((h) => !focus.includes(h.id)), ...focus.map((id) => ({ id, colour: 'cyan' as const, strength: 1 }))] })

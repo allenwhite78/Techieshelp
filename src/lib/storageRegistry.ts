@@ -38,9 +38,9 @@ export const STORAGE_REGISTRY: StorageEntry[] = [
     kind: 'localStorage',
     category: 'functional',
     setBy: 'Techies Help',
-    purpose: 'Remembers whether you chose the light or dark theme.',
+    purpose: 'Remembers which theme you chose (Dark, Light or Frost).',
     duration: 'Until you clear your browser data',
-    files: ['src/components/ThemeToggle.tsx'],
+    files: ['src/components/ThemeToggle.tsx', 'src/lib/theme.ts'],
   },
   {
     key: 'th:announce:*',
