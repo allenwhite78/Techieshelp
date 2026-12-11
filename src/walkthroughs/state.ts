@@ -3,7 +3,7 @@
  * 0..n in order, so it's the same however the viewer got there (play, scrub, deep link or jump back).
  */
 import { boxOf, cameraBox, type Box } from './geometry'
-import type { Accent, Action, Node, Scene, Step } from './types'
+import type { Accent, Action, CaptionDepth, Node, Scene, Step } from './types'
 
 /** Animation length of each action type at 1× speed, in ms. */
 export const LEN: Record<Action['do'], number> = { show: 450, hide: 450, draw: 900, packet: 1500, highlight: 450, dim: 450, badge: 350, label: 350, move: 900, morph: 900, camera: 1000 }
@@ -229,4 +229,14 @@ export function timeline(scene: Scene) {
   let total = 0
   for (const s of scene.steps) { starts.push(total); total += stepDuration(s) }
   return { starts, total }
+}
+
+/** The caption for a step at a depth, falling back to the Practitioner caption when that depth isn't written. */
+export const captionAt = (s: Step, depth: CaptionDepth) => (depth === 'practitioner' ? s.caption : s.depths?.[depth] || s.caption)
+/** True when any step has a Beginner or Expert caption. */
+export const hasDepths = (scene: Scene) => scene.steps.some((s) => s.depths?.beginner || s.depths?.expert)
+/** The scene with every caption swapped for the chosen depth (for the player and its exports). */
+export function atDepth(scene: Scene, depth: CaptionDepth): Scene {
+  if (depth === 'practitioner' || !hasDepths(scene)) return scene
+  return { ...scene, steps: scene.steps.map((s) => ({ ...s, caption: captionAt(s, depth) })) }
 }

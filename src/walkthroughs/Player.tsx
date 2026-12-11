@@ -6,13 +6,14 @@ import { applyOps, baseTree, frameOps, frameSvg, ID, THEMES, toSvg, type Theme }
 import ExploreBar, { exploreKey } from '@/viewer/ExploreBar'
 import { decodeExplore, encodeExplore, litFor, type ExploreState, type Lit } from '@/viewer/graph'
 import { exploreOps, sceneGraph } from '@/viewer/walkthrough'
-import { finalFrame, focusView, frameAt, stateAfter, stepDuration, type Persist } from './state'
-import type { CloudId, Scene } from './types'
+import { atDepth, finalFrame, focusView, frameAt, hasDepths, stateAfter, stepDuration, type Persist } from './state'
+import { DEPTH_LABELS, type CaptionDepth, type CloudId, type Scene } from './types'
 import { kindHelp, type KindHelp } from '../reference/kinds'
 import CodePanel from './CodePanel'
 
 type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean }
 const SPEEDS = [0.5, 1, 1.5, 2]
+const DEPTHS: CaptionDepth[] = ['beginner', 'practitioner', 'expert']
 
 const themeNow = (): Theme => (typeof document !== 'undefined' && document.documentElement.dataset.theme === 'light' ? THEMES.light : THEMES.dark)
 
@@ -20,10 +21,15 @@ const themeNow = (): Theme => (typeof document !== 'undefined' && document.docum
  * The walkthrough player. The SVG is built once per theme; each animation frame only sets attributes
  * on it (no React render per frame). Step is in the URL (?step=4), so a shared link opens paused there.
  */
-export default function WalkthroughPlayer({ scene, query, embed }: Props) {
+export default function WalkthroughPlayer({ scene: source, query, embed }: Props) {
   const uid = `wt${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
-  const total = scene.steps.length
-  const [url, setUrl] = useUrlState({ step: 1, x: '' }, query as Record<string, string>)
+  const total = source.steps.length
+  const [url, setUrl] = useUrlState({ step: 1, x: '', depth: 'practitioner' }, query as Record<string, string>)
+  // Caption depth (Diagram Studio §7): Beginner, Practitioner (default) or Expert, when the walkthrough has them.
+  const depths = hasDepths(source)
+  const depth: CaptionDepth = depths && (url.depth === 'beginner' || url.depth === 'expert') ? url.depth : 'practitioner'
+  const scene = useMemo(() => atDepth(source, depth), [source, depth])
+  const cycleDepth = () => setUrl({ depth: DEPTHS[(DEPTHS.indexOf(depth) + 1) % DEPTHS.length] })
   const step = Math.min(total, Math.max(1, Math.round(url.step) || 1)) - 1
   const [playing, setPlaying] = useState(false)
   const [speed, setSpeed] = useState(1)
@@ -240,6 +246,7 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
     if (x) { e.preventDefault(); e.stopPropagation(); setExplore(x); return }
     if (e.key === 'Escape' && showHelp) { setShowHelp(false); return }
     if (!embed && (e.key === 'p' || e.key === 'P')) { e.preventDefault(); present(); return }
+    if (depths && (e.key === 'c' || e.key === 'C')) { e.preventDefault(); cycleDepth(); return }
     if (e.key === ' ' || e.key === 'k') { e.preventDefault(); play() }
     else if (e.key === 'ArrowRight') { e.preventDefault(); go(step + 1) }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); go(step - 1) }
@@ -434,6 +441,15 @@ export default function WalkthroughPlayer({ scene, query, embed }: Props) {
               {SPEEDS.map((v) => <option key={v} value={v}>{v}×</option>)}
             </select>
           </label>
+          {depths && (
+            <div className="wt-depth" role="group" aria-label="Caption depth">
+              {DEPTHS.map((d) => (
+                <button key={d} type="button" className={`chip-btn${depth === d ? ' on' : ''}`} aria-pressed={depth === d} onClick={() => setUrl({ depth: d })} title={`${DEPTH_LABELS[d]} captions (C to switch)`}>
+                  {DEPTH_LABELS[d]}
+                </button>
+              ))}
+            </div>
+          )}
           <label className="wt-reduced" title="Show each step without movement">
             <input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} /> Reduce motion
           </label>

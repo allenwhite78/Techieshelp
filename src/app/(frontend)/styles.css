@@ -1854,3 +1854,12 @@ button.uv-chip { font-family: var(--mono); }
 .ha-anim { display: grid; gap: 10px; }
 .ha-anim .btn { justify-self: start; }
 .ha-mask { display: flex; gap: 8px; align-items: center; font-size: 15px; }
+
+/* ---------- Walkthrough caption depths (Diagram Studio §7) ---------- */
+.wt-depth { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.wt-depth .chip-btn.on { border-color: var(--cyan); color: var(--text); background: color-mix(in oklab, var(--cyan) 12%, transparent); }
+.wt-depths { margin-top: 6px; font-size: 14px; }
+.wt-depths summary { cursor: pointer; color: var(--muted); }
+.wt-depths p { margin: 6px 0 0; color: var(--text-2); }
+.wt-options { flex-wrap: wrap; }
+@media (max-width: 760px) { .wt-depth { order: -1; flex-basis: 100%; } }
