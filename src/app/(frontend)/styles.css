@@ -1972,4 +1972,9 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 .wt-am4 li.warn { color: var(--amber, #B7791F); }
 .wt-am4 p { margin: 6px 0 0; font-size: 13px; }
 /* Diagram Studio preview link on the generator page */
-.studio-callout { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 12px 0 0; font-size: 14px; }
+
+/* Diagram Generator → Studio hand-off */
+.ad-studio { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 12px 0 4px; }
+.ad-studio p { margin: 0; font-size: 13px; }
+.open-in-studio { display: inline-flex; align-items: center; gap: 12px; }
+.open-in-studio .muted { font-size: 13px; }

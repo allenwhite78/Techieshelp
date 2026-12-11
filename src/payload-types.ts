@@ -3372,7 +3372,7 @@ export interface Navigation {
     guides?: string | null;
   };
   /**
-   * Change to /studio when the app ships.
+   * Where the header’s Diagram Studio button goes: /studio (the app) or /diagram-studio (the landing page).
    */
   studioHref?: string | null;
   /**

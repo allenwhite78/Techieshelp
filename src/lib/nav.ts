@@ -78,14 +78,18 @@ export const ROLE_LINKS: NavLink[] = [
   { label: 'Managers', href: '/for/managers', source: 'apps' },
 ]
 
+/** Where the Diagram Studio button pointed before /studio and /diagram-studio existed. */
+const LEGACY_STUDIO_HREF = '/apps/architecture-diagram-generator'
+
 export const DEFAULT_NAV: NavConfig = {
   labels: { tools: 'Tools', studio: 'Diagram Studio', learn: 'Learn', read: 'Read', guides: 'Guides & templates' },
-  // Opens the C4 & ArchiMate generator until the /studio app shell ships (N2).
-  studioHref: '/apps/architecture-diagram-generator',
+  // The app itself: returning users open their last project, new ones get the template picker, which links to
+  // the landing page (decision-studio-landing.md §2). Editable in Navigation → Diagram Studio link.
+  studioHref: '/studio',
   featured: [
     { label: 'Network & DNS lookups', href: '/topics/networking', description: 'Look up DNS, mail and domain records from your browser', requiresTool: 'dns-lookup' },
     { label: 'Domain Health Check', href: '/apps/domain-health-check', description: 'DNS, mail and certificate checks for a domain in one go', requiresTool: 'domain-health-check' },
-    { label: 'Diagram Studio', href: '/apps/architecture-diagram-generator', description: 'Draw, check and export C4 and ArchiMate diagrams', requiresTool: 'architecture-diagram-generator' },
+    { label: 'Diagram Studio', href: '/diagram-studio', description: 'Draw architecture diagrams in your browser, from ready-made templates' },
   ],
   quickLinks: [
     { label: 'Editor’s picks', href: '/#shelf-picks', source: 'apps' },
@@ -112,7 +116,7 @@ export const DEFAULT_NAV: NavConfig = {
       heading: 'Explore',
       links: [
         { label: 'Tools', href: '/apps', source: 'apps' },
-        { label: 'Diagram Studio', href: '/apps/architecture-diagram-generator', requiresTool: 'architecture-diagram-generator' },
+        { label: 'Diagram Studio', href: '/diagram-studio' },
         { label: 'Walkthroughs', href: '/walkthroughs', source: 'walkthroughs' },
         { label: 'Setup guides', href: '/guides', source: 'guides' },
         { label: 'Templates', href: '/templates', source: 'templates' },
@@ -176,7 +180,9 @@ export function mergeNav(g: Partial<{
   guideVendors: NavLink[] | null
   footer: FooterColumn[] | null
 }> | null | undefined): NavConfig {
-  const pick = <T,>(v: T[] | null | undefined, d: T[]) => (Array.isArray(v) && v.length ? v : d)
+  // Lists saved before Diagram Studio had its own landing page still point "Diagram Studio" at the generator.
+  const fixStudio = <T extends { label?: string | null; href: string }>(x: T): T => (x.href === LEGACY_STUDIO_HREF && /diagram studio/i.test(x.label ?? '') ? { ...x, href: '/diagram-studio', requiresTool: undefined } : x)
+  const pick = <T extends { label?: string | null; href: string }>(v: T[] | null | undefined, d: T[]) => (Array.isArray(v) && v.length ? v : d).map(fixStudio)
   const l = g?.labels ?? {}
   return {
     labels: {
@@ -186,13 +192,14 @@ export function mergeNav(g: Partial<{
       read: l.read?.trim() || DEFAULT_NAV.labels.read,
       guides: l.guides?.trim() || DEFAULT_NAV.labels.guides,
     },
-    studioHref: g?.studioHref?.trim() || DEFAULT_NAV.studioHref,
+    // The old default (the generator) counts as unset, so the button follows the new default without an admin edit.
+    studioHref: (g?.studioHref?.trim() !== LEGACY_STUDIO_HREF && g?.studioHref?.trim()) || DEFAULT_NAV.studioHref,
     featured: pick(g?.featured, DEFAULT_NAV.featured),
     quickLinks: pick(g?.quickLinks, DEFAULT_NAV.quickLinks),
     // Articles moved to the Read menu: drop them from a Learn list saved before it existed.
     learn: pick(g?.learn, DEFAULT_NAV.learn).filter((x) => x.href !== '/articles'),
     guideVendors: pick(g?.guideVendors, DEFAULT_NAV.guideVendors),
-    footer: pick(g?.footer, DEFAULT_NAV.footer).map((c) => ({ heading: c.heading, links: c.links ?? [] })),
+    footer: (Array.isArray(g?.footer) && g.footer.length ? g.footer : DEFAULT_NAV.footer).map((c) => ({ heading: c.heading, links: (c.links ?? []).map(fixStudio) })),
   }
 }
 

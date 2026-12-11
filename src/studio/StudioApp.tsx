@@ -6,14 +6,15 @@ import { ELEMENT, RELATION } from '@/notation/archimate'
 import TrademarkNotice, { type NoticeNotation } from '@/components/TrademarkNotice'
 import NewProjectPicker, { type EnabledNotations } from './NewProjectPicker'
 import EditorCanvas, { PALETTE_MIME } from './EditorCanvas'
-import { NOTATION_LABELS, orphans, projectFileName, whereUsed, type StudioElement, type StudioProject } from './model'
+import { NOTATION_LABELS, orphans, parseProjectFile, projectFileName, whereUsed, type StudioElement, type StudioProject } from './model'
 import {
   addElement, addToView, addView, archVersion, C4_NAMES, connect, deleteView, emptyHistory, GRID, moveNodes, record, redo, relationOptions,
   removeFromModel, removeFromView, renameView, resizeNode, undo, updateElement, updateRelationship, type History, type RelationOption,
 } from './edit'
 import { paletteFor, searchPalette, type PaletteItem } from './palette'
 import { groupStyle, manifestUrl, type CloudVendor, type StudioIcon } from './cloud'
-import { getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setLastOpened, type Snapshot } from './store'
+import { getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setLastOpened, takeHandoff, type Snapshot } from './store'
+import { projectFromTemplate, TEMPLATES } from './templates'
 
 const typeLabel = (e: StudioElement) => (e.notation === 'archimate' ? ELEMENT[e.type]?.label ?? e.type : e.notation === 'c4' ? C4_NAMES[e.type] ?? e.type : groupStyle(e.notation, e.type)?.label ?? e.technology ?? e.type)
 
@@ -98,6 +99,25 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   useEffect(() => {
     void (async () => {
       setMemoryOnly(!(await isPersistent()))
+      // A hand-off from another page (Diagram Generator, landing page templates) comes in the URL fragment,
+      // which never reaches the server: #import=<one-time key> or #template=<template id>.
+      const hash = new URLSearchParams(window.location.hash.slice(1))
+      if (hash.has('import') || hash.has('template')) {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+        const t = TEMPLATES.find((x) => x.id === hash.get('template'))
+        const incoming = hash.has('import') ? await takeHandoff(hash.get('import')!) : t && enabled[t.notation] ? projectFromTemplate(t) : undefined
+        // Read back through the project-file parser, so a hand-off gets the same checks as an imported file.
+        const checked = incoming ? parseProjectFile(JSON.stringify(incoming)).project : undefined
+        if (checked) {
+          const p = { ...checked, template: incoming!.template }
+          await saveProject(p)
+          await saveSnapshot(p, 'Created')
+          await open(p)
+          setLoading(false)
+          return
+        }
+        setStatus(hash.has('import') ? 'That hand-off has expired. Open it again from the Diagram Generator.' : 'That template isn’t available.')
+      }
       const q = new URLSearchParams(window.location.search)
       const id = q.get('project') ?? (q.has('new') ? undefined : await getLastOpened())
       const p = id ? await getProject(id) : undefined
@@ -105,7 +125,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
       else setPicker(true)
       setLoading(false)
     })()
-  }, [open])
+  }, [open, enabled])
 
   const create = async (p: StudioProject) => {
     await saveProject(p)

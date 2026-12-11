@@ -70,7 +70,7 @@ export const Navigation: GlobalConfig = {
                 },
               ],
             },
-            { name: 'studioHref', label: 'Diagram Studio link', type: 'text', defaultValue: DEFAULT_NAV.studioHref, admin: { description: 'Change to /studio when the app ships.' } },
+            { name: 'studioHref', label: 'Diagram Studio link', type: 'text', defaultValue: DEFAULT_NAV.studioHref, admin: { description: 'Where the header’s Diagram Studio button goes: /studio (the app) or /diagram-studio (the landing page).' } },
             links('featured', 'Tools menu: Featured', DEFAULT_NAV.featured, 'Highlighted items in the Tools menu.'),
             links('quickLinks', 'Tools menu: Quick lists', DEFAULT_NAV.quickLinks, 'Editor’s picks, New and All tools.'),
             links('learn', 'Learn menu', DEFAULT_NAV.learn, 'Shown under the walkthrough categories, which are automatic.'),

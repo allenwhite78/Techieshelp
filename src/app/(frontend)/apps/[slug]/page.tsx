@@ -157,12 +157,6 @@ export default async function AppPage({ params, searchParams }: P) {
           <div className="coming-soon"><p>Tool not configured.</p></div>
         )}
       </section>
-      {app.slug === 'architecture-diagram-generator' && (
-        <p className="studio-callout">
-          <Link className="btn primary sm" href="/studio">Open Diagram Studio →</Link>
-          <span className="muted">Draw with official AWS and Azure icons, C4 or ArchiMate, from ready-made templates. Projects are saved in your browser.</span>
-        </p>
-      )}
       {!isSoon && TOOL_NOTICES[app.slug ?? ''] && <TrademarkNotice notations={TOOL_NOTICES[app.slug ?? '']!.filter((n) => n !== 'archimate' || notations.archimate)} />}
 
       <div className="with-aside">

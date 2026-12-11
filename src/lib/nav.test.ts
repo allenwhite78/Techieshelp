@@ -19,16 +19,29 @@ describe('auto-hide', () => {
     expect(isVisible({ label: 'Domain Health Check', href: '/apps/domain-health-check', requiresTool: 'domain-health-check', alwaysShow: true }, { counts: empty(), liveTools: [] })).toBe(false)
     expect(isVisible({ label: 'Domain Health Check', href: '/apps/domain-health-check', requiresTool: 'domain-health-check' }, { counts: empty(), liveTools: ['domain-health-check'] })).toBe(true)
   })
-  it('hides a whole empty footer section', () => {
+  it('hides footer links with nothing published (Diagram Studio always has a page)', () => {
     const counts = empty()
     const explore = DEFAULT_NAV.footer[0].links
-    expect(visibleLinks(explore, { counts, liveTools: [] })).toEqual([])
+    expect(visibleLinks(explore, { counts, liveTools: [] }).map((l) => l.label)).toEqual(['Diagram Studio'])
     counts.apps = 3
-    expect(visibleLinks(explore, { counts, liveTools: [] }).map((l) => l.label)).toEqual(['Tools', 'AI assistants (MCP)'])
+    expect(visibleLinks(explore, { counts, liveTools: [] }).map((l) => l.label)).toEqual(['Tools', 'Diagram Studio', 'AI assistants (MCP)'])
   })
 })
 
 describe('mergeNav', () => {
+  it('moves Diagram Studio off the generator in lists and button targets saved before the landing page', () => {
+    const old = '/apps/architecture-diagram-generator'
+    const m = mergeNav({
+      studioHref: old,
+      featured: [{ label: 'Diagram Studio', href: old, requiresTool: 'architecture-diagram-generator' }, { label: 'Generator', href: old }],
+      footer: [{ heading: 'Explore', links: [{ label: 'Diagram Studio', href: old }] }],
+    })
+    expect(m.studioHref).toBe('/studio')
+    expect(m.featured.map((l) => l.href)).toEqual(['/diagram-studio', old])
+    expect(m.featured[0]!.requiresTool).toBeUndefined()
+    expect(m.footer[0]!.links[0]!.href).toBe('/diagram-studio')
+    expect(mergeNav({ studioHref: '/diagram-studio' }).studioHref).toBe('/diagram-studio')
+  })
   it('falls back to the defaults for anything left empty', () => {
     const n = mergeNav({ labels: { tools: '  ' }, featured: [], footer: null })
     expect(n.labels.tools).toBe('Tools')

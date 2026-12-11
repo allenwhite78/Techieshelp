@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl('/cheat-sheets'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/templates'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
     { url: absoluteUrl('/reference'), changeFrequency: 'monthly', priority: 0.7 },
+    { url: absoluteUrl('/diagram-studio'), changeFrequency: 'weekly', priority: 0.9 },
     { url: absoluteUrl('/studio'), changeFrequency: 'weekly', priority: 0.8 },
     ...FRAMEWORKS.map((f) => ({ url: absoluteUrl(`/reference/${f.id}`), lastModified: new Date(f.updated), changeFrequency: 'monthly' as const, priority: 0.8 })),
     { url: absoluteUrl('/patch-tuesday/about'), changeFrequency: 'monthly', priority: 0.4 },

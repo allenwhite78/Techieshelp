@@ -1,17 +1,14 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import Link from '../components/Link'
 import { blankProject, NOTATION_LABELS, STUDIO_NOTATIONS, type StudioNotation, type StudioProject } from './model'
 import { renderView } from './render'
-import { pickerEntries, type StudioTemplate } from './templates'
+import { pickerEntries, projectFromTemplate, type StudioTemplate } from './templates'
 
 /** Which notations the admin has left switched on (Site settings → Diagram notations; designer only). */
 export type EnabledNotations = Record<StudioNotation, boolean> & { archimate4?: boolean }
 
-function fromTemplate(t: StudioTemplate, now = new Date()): StudioProject {
-  const base = blankProject(t.notation, t.name, now)
-  return { ...base, ...t.build(), id: base.id, createdAt: base.createdAt, updatedAt: base.updatedAt, template: t.id }
-}
 
 /**
  * “Which notation?” picker for a new project (decision-studio-multi-notation.md §6): notation tabs, search, live
@@ -52,7 +49,7 @@ export default function NewProjectPicker({ enabled, onCreate, onClose }: { enabl
         {entries.map((e) => (
           <li key={e.name}>
             {e.template ? (
-              <button type="button" className="sd-tpl" onClick={() => onCreate(fromTemplate(e.template!))}>
+              <button type="button" className="sd-tpl" onClick={() => onCreate(projectFromTemplate(e.template!))}>
                 <span className="sd-thumb" aria-hidden="true" dangerouslySetInnerHTML={{ __html: thumb(e.template) }} />
                 <b>{e.name}</b>
                 <span className="muted">{e.template.description}</span>
@@ -67,7 +64,7 @@ export default function NewProjectPicker({ enabled, onCreate, onClose }: { enabl
           </li>
         ))}
       </ul>
-      <p className="muted sd-picker-foot">{ready} of {pickerEntries(tab).length} {NOTATION_LABELS[tab]} templates ready. Every template uses made-up names (Contoso, Fabrikam), so you can rename and extend it freely.</p>
+      <p className="muted sd-picker-foot">{ready} of {pickerEntries(tab).length} {NOTATION_LABELS[tab]} templates ready. Every template uses made-up names (Contoso, Fabrikam), so you can rename and extend it freely. <Link href="/diagram-studio">What is Diagram Studio?</Link></p>
     </dialog>
   )
 }
@@ -75,7 +72,7 @@ export default function NewProjectPicker({ enabled, onCreate, onClose }: { enabl
 const cache = new Map<string, string>()
 function thumb(t: StudioTemplate): string {
   if (!cache.has(t.id)) {
-    const p = fromTemplate(t, new Date(0))
+    const p = projectFromTemplate(t, new Date(0))
     cache.set(t.id, renderView(p, p.views[0]!.id, { thumbnail: true }))
   }
   return cache.get(t.id)!

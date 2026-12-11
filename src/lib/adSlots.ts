@@ -95,7 +95,7 @@ export function slotKeys(slot: string): string[] {
 export const AD_FREE_TOOLS = ['architecture-diagram-generator']
 
 /** Routes that never show ads (§1.3). Prefix match on path segments. */
-export const AD_FREE_ROUTES = [...AD_FREE_TOOLS.map((s) => `/apps/${s}`), '/studio', '/embed', '/my-toolkit', '/search', '/privacy', '/terms', '/accessibility', '/advertise/policy', '/security', '/licences']
+export const AD_FREE_ROUTES = [...AD_FREE_TOOLS.map((s) => `/apps/${s}`), '/studio', '/diagram-studio', '/embed', '/my-toolkit', '/search', '/privacy', '/terms', '/accessibility', '/advertise/policy', '/security', '/licences']
 
 export function isAdFreeRoute(pathname: string | null | undefined): boolean {
   if (!pathname) return false

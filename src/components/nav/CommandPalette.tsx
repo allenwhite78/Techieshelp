@@ -95,7 +95,7 @@ function Palette({ studioHref, onClose }: { studioHref: string; onClose: () => v
       return groupHits(searchIndex(prepared, query)).map((g) => ({ label: GROUP_LABELS[g.type], rows: g.items.map((item) => ({ key: item.u, item })) }))
     }
     const out: Section[] = []
-    const jumps: Row[] = [{ key: 'j-studio', label: 'Open Diagram Studio', item: { t: 'tool', n: 'Open Diagram Studio', u: studioHref, s: 'Draw, check and export C4 and ArchiMate diagrams' } }]
+    const jumps: Row[] = [{ key: 'j-studio', label: 'Open Diagram Studio', item: { t: 'tool', n: 'Open Diagram Studio', u: studioHref, s: 'Draw architecture diagrams in your browser' } }]
     const latestPatch = items?.find((i) => i.t === 'patch')
     if (latestPatch) jumps.push({ key: 'j-patch', label: 'Latest Patch Tuesday', item: { ...latestPatch, n: `Latest: ${latestPatch.n}` } })
     const dhc = items?.find((i) => i.u === '/apps/domain-health-check')
@@ -123,6 +123,7 @@ function Palette({ studioHref, onClose }: { studioHref: string; onClose: () => v
   const go = useCallback(
     (row: Row, newTab: boolean) => {
       track('search_select', { action: 'search_select', type: row.item.t })
+      if (row.key === 'j-studio' && row.item.u.startsWith('/studio')) track('studio_open', { source: 'palette' })
       if (newTab) window.open(row.item.u, '_blank', 'noopener')
       else {
         onClose()

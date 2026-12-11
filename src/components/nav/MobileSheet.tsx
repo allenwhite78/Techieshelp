@@ -84,7 +84,7 @@ export default function MobileSheet({ menus, studio, footer }: { menus: Menu[]; 
             </div>
           )}
         </div>
-        <Link prefetch={false} href={studio.href} className="btn ghost sm ms-studio" onClick={() => go('mobile', studio.label)}>{studio.label}</Link>
+        <Link prefetch={false} href={studio.href} className="btn ghost sm ms-studio" onClick={() => { go('mobile', studio.label); if (studio.href.startsWith('/studio')) track('studio_open', { source: 'header' }) }}>{studio.label}</Link>
         {menus.map((m) => (
           <details key={m.key} className="ms-acc">
             <summary>{m.label}</summary>
