@@ -36,7 +36,8 @@
     "legal:licences": "tsx scripts/legal/licences.ts",
     "sync:legal": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/legal/sync.ts",
     "mcp:build": "node packages/mcp/build.mjs",
-    "mcp:readme": "tsx packages/mcp/readme.ts"
+    "mcp:readme": "tsx packages/mcp/readme.ts",
+    "sync:topics": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-topics.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

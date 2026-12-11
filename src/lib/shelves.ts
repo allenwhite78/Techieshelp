@@ -2,6 +2,7 @@ import 'server-only'
 import type { ItemType } from './engage'
 import { cachedQuery } from './contentCache'
 import { getClient } from './data'
+import { TOPIC_COLLECTIONS, type TopicCandidate } from '../topics/match'
 
 /** One card on a home shelf or the toolkit page: the same shape for every content type. */
 export type ShelfItem = { type: ItemType; slug: string; title: string; summary: string; href: string; date: string | null; pick?: boolean; pickNote?: string | null; pickOrder?: number | null }
@@ -84,3 +85,43 @@ export const getForAudience = cachedQuery('for-audience', async (audience: strin
   return { sections, picks }
 })
 
+
+/* ------------------------------------------------------------------ Topic hubs (N3 part 2) */
+
+const RULE_FIELDS: Record<string, Record<string, true>> = {
+  apps: { tags: true, categories: true },
+  articles: { tags: true, categories: true },
+  walkthroughs: { category: true, notation: true },
+  'cheat-sheets': { area: true },
+  guides: { vendors: true },
+  templates: {},
+}
+const idList = (v: unknown): (number | string)[] => (Array.isArray(v) ? v.map((x) => (x && typeof x === 'object' ? (x as { id: number | string }).id : (x as number | string))) : [])
+
+/** Every published item with what the topic rules need. One cached load serves every hub. */
+export const getTopicCandidates = cachedQuery('topic-candidates', async (): Promise<(TopicCandidate & { item: ShelfItem })[]> => {
+  const p = await getClient()
+  const lists = await Promise.all(
+    TOPIC_COLLECTIONS.map(async (collection) => {
+      const r = await p
+        .find({ collection: collection as never, where: PUBLIC_WHERE[collection] as never, limit: 2000, depth: 0, select: { ...SELECT[collection], ...RULE_FIELDS[collection] } as never, draft: false } as never)
+        .catch(() => ({ docs: [] }))
+      return (r.docs as unknown as Row[]).map((d) => {
+        const item = toItem(collection, d)
+        return {
+          collection,
+          id: d.id as number,
+          title: String(d.name ?? d.title ?? d.slug),
+          tags: idList(d.tags),
+          categories: idList(d.categories),
+          walkthroughCategory: (d.category as string | undefined) ?? null,
+          notation: (d.notation as string | undefined) ?? null,
+          area: (d.area as string | undefined) ?? null,
+          vendors: idList(d.vendors),
+          item,
+        }
+      })
+    }),
+  )
+  return lists.flat()
+})

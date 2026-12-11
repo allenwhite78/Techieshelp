@@ -10,12 +10,27 @@ import { getCategory } from '@/lib/data'
 import { getAppsWhere, getArticlesWhere, getTagsWithCounts, getTopicsWithCounts, ids } from '@/lib/taxonomy'
 import { pageMeta } from '@/lib/seo'
 import { absoluteUrl } from '@/lib/site'
+import { MIN_INDEXABLE } from '@/lib/roles'
+import { getTopicHub } from '@/lib/topicHubs'
+import TopicHubPage from '@/topics/HubPage'
 
 type P = { params: Promise<{ slug: string }> }
 
+// /topics/<slug> serves two things: the tool categories (unchanged) and, for any other slug, a topic hub.
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const c = await getCategory((await params).slug)
-  if (!c) return {}
+  const slug = (await params).slug
+  const c = await getCategory(slug)
+  if (!c) {
+    const hub = await getTopicHub(slug)
+    if (!hub) return {}
+    return pageMeta({
+      title: `${hub.topic.name}: free tools, walkthroughs & guides`,
+      description: hub.topic.description || hub.topic.inShort.slice(0, 155),
+      path: `/topics/${slug}`,
+      kicker: 'Topic',
+      noindex: hub.total < MIN_INDEXABLE,
+    })
+  }
   return pageMeta({
     title: `${c.name}: free tools & articles`,
     description: c.description || `Free tools and practitioner-written articles about ${c.name}.`,
@@ -25,8 +40,13 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 export default async function TopicPage({ params }: P) {
-  const c = await getCategory((await params).slug)
-  if (!c) notFound()
+  const slug = (await params).slug
+  const c = await getCategory(slug)
+  if (!c) {
+    const hub = await getTopicHub(slug)
+    if (!hub) notFound()
+    return <TopicHubPage hub={hub} />
+  }
   const [apps, articles, allTags, topics] = await Promise.all([
     getAppsWhere({ categories: { contains: c.id } }),
     getArticlesWhere({ categories: { contains: c.id } }, 48),
