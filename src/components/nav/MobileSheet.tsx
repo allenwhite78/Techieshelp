@@ -93,7 +93,7 @@ export default function MobileSheet({ menus, studio, footer }: { menus: Menu[]; 
               <div key={c.heading} className="ms-sec">
                 <h2 className="eyebrow">{c.heading}</h2>
                 <ul>
-                  {c.links.map((l) => <li key={l.href + l.label}><Link prefetch={false} href={l.href} onClick={() => go(m.key, l.label)}>{l.label}</Link></li>)}
+                  {c.links.map((l) => <li key={`${l.label}|${l.href}`}><Link prefetch={false} href={l.href} onClick={() => go(m.key, l.label)}>{l.label}</Link></li>)}
                   {c.more && <li><Link prefetch={false} href={c.more.href} onClick={() => go(m.key, c.more!.label)}>{c.more.label} →</Link></li>}
                 </ul>
               </div>

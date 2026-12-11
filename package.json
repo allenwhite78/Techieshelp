@@ -21,6 +21,7 @@
     "seed:guide-fixture": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/guides/fixture.ts",
     "guides:check": "tsx scripts/guides-freshness/run.ts --seeds",
     "guides:freshness": "tsx scripts/guides-freshness/run.ts",
+    "import:redirects": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-redirects.ts",
     "import:articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/import-articles.ts",
     "seed:picks": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/seed-picks.ts",
     "update:seed-articles": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/update-seed-articles.ts",

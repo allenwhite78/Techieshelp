@@ -32,7 +32,7 @@ export default async function SiteFooter({ settings, showCookieButton }: Props) 
             <nav key={c.heading} aria-label={c.heading}>
               <h2>{c.heading}</h2>
               <ul>
-                {c.links.map((l) => <li key={l.href + l.label}><Link prefetch={false} href={l.href}>{l.label}</Link></li>)}
+                {c.links.map((l) => <li key={`${l.label}|${l.href}`}><Link prefetch={false} href={l.href}>{l.label}</Link></li>)}
                 {i === columns.length - 1 && socials.map((s) => (
                   <li key={s.id ?? s.url}><a href={s.url} rel="me noopener" target="_blank">{s.platform}</a></li>
                 ))}
