@@ -1,6 +1,7 @@
 import Badges, { isNew } from '@/components/engage/Badges'
 import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
+import NewsletterSignup from '@/components/newsletter/NewsletterSignup'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -215,6 +216,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
         </div>
         <aside>
           <UsefulVote itemType="walkthrough" itemId={w.slug} />
+          <NewsletterSignup id="walkthrough-end" />
           <div className="share-block" style={{ marginTop: 0 }}>
             <p>Share or embed this walkthrough</p>
             <ShareBar title={w.title} url={url} />

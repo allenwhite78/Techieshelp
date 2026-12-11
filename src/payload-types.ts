@@ -1683,6 +1683,7 @@ export interface LegalPage {
           | 'serverLogs'
           | 'analytics'
           | 'advertising'
+          | 'newsletter'
           | 'storageTable'
           | 'consentButton'
           | 'thirdPartySoftware'
@@ -3667,6 +3668,38 @@ export interface Integration {
    * Short description of the site for AI agents, served at /llms.txt.
    */
   llmsIntro?: string | null;
+  /**
+   * Adds a one-line sign-up to the footer, guide, walkthrough and Patch Tuesday pages, and turns on /newsletter.
+   */
+  newsletterEnabled?: boolean | null;
+  /**
+   * In Kit, open the form → Publish → HTML, and copy the address in action="…". It ends in /<form ID>/subscriptions. Also set the form to redirect to https://techieshelp.com/newsletter/thanks after sign-up.
+   */
+  kitFormAction?: string | null;
+  /**
+   * Tick once the form’s confirmation email (double opt-in) is switched on in Kit. The sign-up tells people to expect it.
+   */
+  kitDoubleOptIn?: boolean | null;
+  /**
+   * Shown as checkboxes on /newsletter. In Kit, add tag checkboxes to the form, then copy each checkbox’s name and value from the form’s HTML embed.
+   */
+  newsletterInterests?:
+    | {
+        /**
+         * What visitors see, e.g. “Patch Tuesday”.
+         */
+        label: string;
+        /**
+         * The checkbox’s name="…" from Kit’s HTML.
+         */
+        fieldName: string;
+        /**
+         * The checkbox’s value="…" from Kit’s HTML.
+         */
+        fieldValue: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -3831,6 +3864,17 @@ export interface IntegrationsSelect<T extends boolean = true> {
   otherVerificationTags?: T;
   allowAiCrawlers?: T;
   llmsIntro?: T;
+  newsletterEnabled?: T;
+  kitFormAction?: T;
+  kitDoubleOptIn?: T;
+  newsletterInterests?:
+    | T
+    | {
+        label?: T;
+        fieldName?: T;
+        fieldValue?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

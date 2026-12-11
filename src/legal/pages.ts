@@ -19,6 +19,7 @@ export const LEGAL_INSERTS = [
   { value: 'serverLogs', label: 'Server log retention (from Site settings)' },
   { value: 'analytics', label: 'Analytics details and retention (from Integrations and Site settings)' },
   { value: 'advertising', label: 'Advertising, matching the consent setting (from Integrations)' },
+  { value: 'newsletter', label: 'Newsletter: who sends it and how sign-up works (from Integrations)' },
   { value: 'storageTable', label: 'Cookies and browser storage table (from the storage registry)' },
   { value: 'consentButton', label: 'Change cookie settings button' },
   { value: 'thirdPartySoftware', label: 'Third-party software and licences (generated)' },

@@ -2,6 +2,7 @@ import { refreshContentGlobal } from '../lib/contentCache'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin } from '../access'
 import { metaTagsError, verificationToken, verificationTokens } from '../lib/verification'
+import { KIT_ACTION } from '../lib/newsletter'
 
 export const Integrations: GlobalConfig = {
   slug: 'integrations',
@@ -144,6 +145,47 @@ export const Integrations: GlobalConfig = {
               label: 'llms.txt intro',
               type: 'textarea',
               admin: { description: 'Short description of the site for AI agents, served at /llms.txt.' },
+            },
+          ],
+        },
+        {
+          label: 'Newsletter (Kit)',
+          description: 'The monthly email. Sign-ups go straight from the visitor’s browser to Kit: the site never stores email addresses. Nothing shows until all three settings below are done.',
+          fields: [
+            {
+              name: 'newsletterEnabled',
+              label: 'Show the newsletter sign-up',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: { description: 'Adds a one-line sign-up to the footer, guide, walkthrough and Patch Tuesday pages, and turns on /newsletter.' },
+              validate: (v: unknown, { siblingData }: { siblingData: Record<string, unknown> }) =>
+                !v || (Boolean(siblingData?.kitFormAction) && siblingData?.kitDoubleOptIn === true) || 'Add the Kit form action and confirm double opt-in first.',
+            },
+            {
+              name: 'kitFormAction',
+              label: 'Kit form action URL',
+              type: 'text',
+              admin: { description: 'In Kit, open the form → Publish → HTML, and copy the address in action="…". It ends in /<form ID>/subscriptions. Also set the form to redirect to https://techieshelp.com/newsletter/thanks after sign-up.' },
+              validate: (v: unknown) => !v || KIT_ACTION.test(String(v)) || 'Should be an https address ending in /<form ID>/subscriptions',
+            },
+            {
+              name: 'kitDoubleOptIn',
+              label: 'Double opt-in is on for this form in Kit',
+              type: 'checkbox',
+              defaultValue: false,
+              admin: { description: 'Tick once the form’s confirmation email (double opt-in) is switched on in Kit. The sign-up tells people to expect it.' },
+            },
+            {
+              name: 'newsletterInterests',
+              label: 'Interests (optional)',
+              type: 'array',
+              maxRows: 6,
+              admin: { description: 'Shown as checkboxes on /newsletter. In Kit, add tag checkboxes to the form, then copy each checkbox’s name and value from the form’s HTML embed.' },
+              fields: [
+                { name: 'label', type: 'text', required: true, admin: { description: 'What visitors see, e.g. “Patch Tuesday”.' } },
+                { name: 'fieldName', type: 'text', required: true, admin: { description: 'The checkbox’s name="…" from Kit’s HTML.' } },
+                { name: 'fieldValue', type: 'text', required: true, admin: { description: 'The checkbox’s value="…" from Kit’s HTML.' } },
+              ],
             },
           ],
         },

@@ -23,6 +23,7 @@ import GuideClient from '@/guides/components/GuideClient'
 import { TopAd, SidebarAd, EndAd } from '@/components/ads/PageAds'
 import GuideCard from '@/guides/components/GuideCard'
 import UsefulVote from '@/components/engage/UsefulVote'
+import NewsletterSignup from '@/components/newsletter/NewsletterSignup'
 import ItemEngage from '@/components/engage/ItemEngage'
 import Badges, { isNew } from '@/components/engage/Badges'
 import Inline from '@/guides/components/Inline'
@@ -159,6 +160,7 @@ export default async function GuidePage({ params }: P) {
           <section aria-labelledby="sources"><h2 className="sub" id="sources">Sources</h2><ul className="gd-source-list">{sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener" target="_blank">{s.title}</a></li>)}</ul></section>
         )}
         <UsefulVote itemType="guide" itemId={doc.slug} />
+        <NewsletterSignup id="guide-end" />
         <EndAd pageType="guide" />
         {tools.length > 0 && (
           <section aria-labelledby="tools"><h2 className="sub" id="tools">Tools for this</h2><div className="grid">{tools.map((a) => <AppCard key={a.id} app={a} />)}</div></section>
