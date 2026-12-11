@@ -39,7 +39,12 @@ import { swaEntraScene } from './swa-entra'
 import { defenderForCloudScene } from './defender-for-cloud'
 import { azureArcScene } from './azure-arc'
 import { updateRingsScene } from './update-rings'
+import { entraB2bScene } from './entra-b2b'
+import { entraAccessReviewsScene } from './entra-access-reviews'
+import { entraSamlScene } from './entra-saml'
+import { purviewLabelsScene } from './purview-labels'
+import { purviewRetentionScene } from './purview-retention'
 
-export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene, azureBudgetsScene, entraAppRotationScene, intuneBitlockerScene, azureKeyVaultMiScene, azureBastionScene, exchangeSharedRoomScene, azurePrivateEndpointScene, azureBackupVmsScene, azureLogAnalyticsScene, teamsExternalGuestScene, defenderAsrScene, appServiceVnetScene, swaEntraScene, defenderForCloudScene, azureArcScene, updateRingsScene].map((s) => [s.slug, withIcons(s)]))
+export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene, azureBudgetsScene, entraAppRotationScene, intuneBitlockerScene, azureKeyVaultMiScene, azureBastionScene, exchangeSharedRoomScene, azurePrivateEndpointScene, azureBackupVmsScene, azureLogAnalyticsScene, teamsExternalGuestScene, defenderAsrScene, appServiceVnetScene, swaEntraScene, defenderForCloudScene, azureArcScene, updateRingsScene, entraB2bScene, entraAccessReviewsScene, entraSamlScene, purviewLabelsScene, purviewRetentionScene].map((s) => [s.slug, withIcons(s)]))
 
 export const getGuideScene = (slug?: string | null): Scene | undefined => (slug ? GUIDE_SCENES[slug] : undefined)
