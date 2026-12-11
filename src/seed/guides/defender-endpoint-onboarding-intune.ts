@@ -12,7 +12,7 @@ import type { GuideSeed } from '.'
 
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
-  connect: { title: 'Configure Microsoft Defender for Endpoint in Intune', url: `${LEARN}/intune/intune-service/protect/advanced-threat-protection-configure` },
+  connect: { title: 'Configure Microsoft Defender for Endpoint in Intune', url: `${LEARN}/intune/device-security/microsoft-defender/configure-integration` },
   mdm: { title: 'Onboard Windows devices using Mobile Device Management tools', url: `${LEARN}/defender-endpoint/configure-endpoints-mdm` },
   test: { title: 'Run a detection test on a device recently onboarded to Defender for Endpoint', url: `${LEARN}/defender-endpoint/run-detection-test` },
 }

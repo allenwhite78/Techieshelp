@@ -10,8 +10,8 @@ import type { GuideSeed } from '.'
 
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
-  create: { title: 'How to create and assign app protection policies', url: `${LEARN}/intune/intune-service/apps/app-protection-policies` },
-  framework: { title: 'Data protection framework using app protection policies', url: `${LEARN}/intune/intune-service/apps/app-protection-framework` },
+  create: { title: 'How to create and assign app protection policies', url: `${LEARN}/intune/app-management/protection/create-policy` },
+  framework: { title: 'Data protection framework using app protection policies', url: `${LEARN}/intune/app-management/protection/data-protection-framework` },
 }
 
 const level2 = [

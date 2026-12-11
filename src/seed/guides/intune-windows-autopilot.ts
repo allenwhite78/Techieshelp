@@ -18,7 +18,7 @@ const S = {
   group: { title: 'Create a device group', url: `${AP}/tutorial/user-driven/azure-ad-join-device-group` },
   esp: { title: 'Configure and assign the Windows Autopilot Enrollment Status Page', url: `${AP}/tutorial/user-driven/azure-ad-join-esp` },
   profile: { title: 'Create and assign a Windows Autopilot profile', url: `${AP}/tutorial/user-driven/azure-ad-join-autopilot-profile` },
-  licence: { title: 'Set up automatic enrollment for Windows devices', url: 'https://learn.microsoft.com/en-us/intune/intune-service/enrollment/windows-enroll' },
+  licence: { title: 'Set up automatic enrollment for Windows devices', url: 'https://learn.microsoft.com/en-us/intune/device-enrollment/windows/enable-automatic-mdm' },
 }
 
 export const intuneWindowsAutopilot: GuideSeed = {
