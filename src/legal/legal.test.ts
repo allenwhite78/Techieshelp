@@ -17,6 +17,9 @@ describe('security.txt', () => {
     for (const f of ['Expires:', 'Preferred-Languages: en', 'Canonical:', 'Policy:']) expect(t).toContain(f)
     expect(t).toMatch(/Expires: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z/)
   })
+  it('leaves out the Policy line until /security is published', () => {
+    expect(securityTxt('security@contoso.example', false)).not.toContain('Policy:')
+  })
 })
 
 describe('third-party licences', () => {

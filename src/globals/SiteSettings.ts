@@ -24,7 +24,7 @@ export const SiteSettings: GlobalConfig = {
                 'Free, practical tools and plain-English insight for IT engineers, sysadmins and architects — built and written by a working solutions architect.',
             },
             { name: 'defaultOgImage', type: 'upload', relationTo: 'media', admin: { description: 'Fallback social image. If empty, one is generated automatically.' } },
-            { name: 'contactEmail', type: 'email', admin: { description: 'Shown on the Advertise page.' } },
+            { name: 'contactEmail', type: 'email', admin: { description: 'Shown on the legal pages, in security.txt, on the Advertise page and in report links. npm run sync:legal fills it with contact@techieshelp.com if it’s empty.' } },
           ],
         },
         {

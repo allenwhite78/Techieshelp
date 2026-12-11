@@ -7,13 +7,14 @@ import { siteUrl } from '../lib/site'
 
 export const SECURITY_TXT_EXPIRES = '2027-12-01T00:00:00.000Z'
 
-export function securityTxt(contactEmail: string): string {
+/** `withPolicy` adds the Policy line; leave it off until /security is published, so it never points at a 404. */
+export function securityTxt(contactEmail: string, withPolicy = true): string {
   return [
     `Contact: mailto:${contactEmail}`,
     `Expires: ${SECURITY_TXT_EXPIRES}`,
     'Preferred-Languages: en',
     `Canonical: ${siteUrl}/.well-known/security.txt`,
-    `Policy: ${siteUrl}/security`,
+    ...(withPolicy ? [`Policy: ${siteUrl}/security`] : []),
     '',
   ].join('\n')
 }

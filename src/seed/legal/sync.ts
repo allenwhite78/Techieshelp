@@ -4,6 +4,7 @@
  *   - a missing page is created as a draft (it can only be published once Site settings → Legal & operator is filled in)
  *   - a page still matching its last seed is updated when the seed changes, keeping its status
  *   - a page edited in the admin panel is left alone (its wording is Chalks' now)
+ *   - Site settings → contact email is set to LEGAL_CONTACT_EMAIL if it's empty (never overwritten)
  *
  * Safe to run on every deploy.
  */
@@ -12,7 +13,7 @@ import config from '@payload-config'
 import { createHash } from 'crypto'
 import { normalise } from '../../lib/contentDate'
 import { markdownToLexical } from '../markdown'
-import { LEGAL_SEEDS, type LegalSeed } from './pages'
+import { LEGAL_CONTACT_EMAIL, LEGAL_SEEDS, type LegalSeed } from './pages'
 
 const payload = await getPayload({ config })
 const log = (m: string) => payload.logger.info(`[legal] ${m}`)
@@ -29,6 +30,12 @@ const toData = (s: LegalSeed) => ({
   sections: s.sections.map((x) => ({ heading: x.heading, body: x.md ? markdownToLexical(x.md, noApps) : null, insert: x.insert ?? null })),
   changeLog: s.changeLog,
 })
+
+const settings = (await payload.findGlobal({ slug: 'site-settings', depth: 0 })) as { contactEmail?: string | null }
+if (!settings.contactEmail?.trim()) {
+  await payload.updateGlobal({ slug: 'site-settings', data: { contactEmail: LEGAL_CONTACT_EMAIL } as never })
+  log(`contact email ✓  set to ${LEGAL_CONTACT_EMAIL}`)
+} else log(`contact email ✓  already set (${settings.contactEmail}), left alone`)
 
 let created = 0, updated = 0, kept = 0
 for (const seed of LEGAL_SEEDS) {
