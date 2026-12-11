@@ -128,11 +128,13 @@ A blue screen shows a **stop code**, such as `IRQL_NOT_LESS_OR_EQUAL`, `DPC_WATC
 To find the culprit:
 
 1. **Check the stop screen and the System event log** (event ID 1001, BugCheck) for a named `.sys` file.
-2. **Open the minidump** from `C:\Windows\Minidump` in **WinDbg** and run `!analyze -v`. It usually names the faulting module.
+2. **Open the minidump** from `C:\Windows\Minidump` in **WinDbg** and run `!analyze -v`. It usually names the faulting module. Kernel and complete dumps go to `C:\Windows\Memory.dmp` instead.
 3. **Look at what changed:** a new driver, firmware, Windows update or security agent.
 4. **Update or roll back** the driver, and check firmware and BIOS versions.
 
 Most blue screens on stable servers are caused by **third-party drivers**: storage, network, antivirus and EDR, backup filter drivers or virtualisation tools. Hardware faults, especially memory, are the next most common.
+
+**`UNMOUNTABLE_BOOT_VOLUME` (0xED)** is different: Windows couldn't mount its own boot volume, usually because the disk is failing. Boot into the Windows Recovery Environment and run Startup Repair, then `chkdsk /r` and `bootrec` from its command prompt. If those don't fix it, check the disk with the vendor's diagnostics ([Microsoft's bug check 0xED page](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xed--unmountable-boot-volume)).
 
 ## How the Windows Error Code & BSOD Translator helps
 
