@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import Link from './Link'
 import type { Ad, Media, Sponsor } from '@/payload-types'
 import { getAdsForSlot, getIntegrations } from '@/lib/data'
@@ -26,6 +27,12 @@ function pick(ads: Ad[]): Ad | null {
   return ads[0]
 }
 
+/**
+ * At most one "Your product here" house card per page (CIO review 1, C.4.1): with nothing sold, several read as an
+ * empty shop. React's cache() gives each request its own budget; the first unsold slot to render takes it.
+ */
+const houseBudget = cache(() => ({ used: false }))
+
 const asMedia = (m: unknown) => (m && typeof m === 'object' ? (m as Media) : null)
 const asSponsor = (s: unknown) => (s && typeof s === 'object' ? (s as Sponsor) : null)
 
@@ -52,6 +59,9 @@ export default async function AdSlot({ pageType, position, appId, categoryIds, h
 
   if (!ad) {
     if (!integ.showHouseAds || !house) return null
+    const budget = houseBudget()
+    if (budget.used) return null
+    budget.used = true
     return (
       <div className={cls} data-slot={slot} data-house="">
         <Link href="/advertise" className="ad-house">

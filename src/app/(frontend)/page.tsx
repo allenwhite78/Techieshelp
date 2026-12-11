@@ -4,25 +4,22 @@ import BrowserShelves from '@/components/engage/BrowserShelves'
 import { getEditorsPicks, getRecentlyAdded } from '@/lib/shelves'
 import HeroCanvas from '@/components/HeroCanvas'
 import AdSlot from '@/components/AdSlot'
-import { AppCard, ArticleCard } from '@/components/Cards'
+import { ArticleCard } from '@/components/Cards'
 import { TagCloud, TopicGrid } from '@/components/Taxonomy'
-import { getApps, getArticles, getCheatSheets, getPatchRelease, getPatchReleaseList, getSettings, getSupporters, getTemplates, getWalkthroughs } from '@/lib/data'
-import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
+import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getSettings, getSupporters, getTemplates, getWalkthroughs } from '@/lib/data'
+import HomeWalkthrough from '@/components/home/HomeWalkthrough'
 import { getScene } from '@/walkthroughs/scenes'
 import { FORMAT_LABELS, TEMPLATES, getTemplatePage } from '@/templates'
 import { getManifest } from '@/templates/files'
 import { getSheet } from '@/cheatsheets'
 import { hasThumb } from '@/cheatsheets/files'
-import { StatTiles } from '@/patch-tuesday/parts'
-import { TIER_LABELS } from '@/patch-tuesday/guidance'
 import { monthLabel } from '@/patch-tuesday/types'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
 
 export default async function HomePage() {
-  const [settings, apps, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList, picks, recent] = await Promise.all([
+  const [settings, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList, picks, recent] = await Promise.all([
     getSettings(),
-    getApps({ featured: true, limit: 5 }), // 5: the first card spans two columns, so rows stay full at 3 and 2 columns
     getApps({ includePlanned: true, limit: 500 }),
     getArticles({ limit: 3 }),
     getSupporters(),
@@ -35,17 +32,16 @@ export default async function HomePage() {
     getEditorsPicks(),
     getRecentlyAdded(12),
   ])
-  const patch = patchList[0] ? (await getPatchRelease(patchList[0].slug))?.data ?? null : null
   // Counts come from the whole catalogue (not the 6 featured cards), so they update with every release.
   const live = allApps.filter((a) => a.status === 'live' || a.status === 'beta')
   const roadmapCount = allApps.length - live.length
 
   // Popular jobs under the hero search: the first Editor's picks that are tools, by their short tagline-free names.
   const jobs = picks.filter((p) => p.type === 'app').slice(0, 5).map((p) => ({ label: p.title, href: p.href }))
-  const newestTool = [...live].sort((a, b) => (b.liveAt ?? b.createdAt).localeCompare(a.liveAt ?? a.createdAt))[0]
   // Built walkthroughs, newest first; the home page shows three.
   const builtWalks = walks.filter((w) => w.status !== 'planned' && getScene(w.slug)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  const newestWalk = builtWalks[0]
+  const demoSlug = (settings.homeWalkthrough ?? '').trim()
+  const demoWalk = demoSlug ? builtWalks.find((w) => w.slug === demoSlug) : undefined
   // Ready-made: published templates (with previews) and live cheat sheets, newest first, mixed.
   const tplItems = templates
     .map((d) => ({ d, t: TEMPLATES.find((t) => t.slug === d.slug), m: getManifest(d.slug) }))
@@ -70,8 +66,6 @@ export default async function HomePage() {
     }))
   const byNew = (a: { at: string }, b: { at: string }) => b.at.localeCompare(a.at)
   const readyMade = [...tplItems.sort(byNew).slice(0, 2), ...sheetItems.sort(byNew).slice(0, 2)]
-  const patchNow = patch ? patch.priorities.filter((p) => p.tier === 1) : []
-  const cveById = new Map(patch?.cves.map((c) => [c.id, c]) ?? [])
   const words = (settings.heroTitle ?? '').split(' ')
 
 
@@ -100,29 +94,25 @@ export default async function HomePage() {
               </nav>
             )}
           </div>
-          <aside className="hero-side" aria-label="This month on Techies Help">
+          <div className="hero-side home-flagships" role="list" aria-label="Start here">
+            <Link prefetch={false} href="/studio" className="hero-card flagship flagship-studio" role="listitem">
+              <span className="eyebrow">Diagram Studio</span>
+              <b>Draw AWS, Azure, C4 and ArchiMate diagrams in your browser.</b>
+              <span className="flagship-cta">Open Diagram Studio <span aria-hidden="true">→</span></span>
+            </Link>
+            <Link prefetch={false} href="/apps/domain-health-check" className="hero-card flagship" role="listitem">
+              <span className="eyebrow">Domain Health Check</span>
+              <b>Grade a domain’s DNS, email and security setup, A to F.</b>
+              <span className="flagship-cta">Check a domain <span aria-hidden="true">→</span></span>
+            </Link>
             {patchList[0] && (
-              <Link prefetch={false} href={`/patch-tuesday/${patchList[0].slug}`} className="hero-card hero-pt">
+              <Link prefetch={false} href={`/patch-tuesday/${patchList[0].slug}`} className="hero-card flagship hero-pt" role="listitem">
                 <span className="eyebrow">Patch Tuesday · {monthLabel(patchList[0].slug)}</span>
-                <b>{patchList[0].stats.exploited > 0 ? `${patchList[0].stats.exploited} exploited zero-day${patchList[0].stats.exploited === 1 ? '' : 's'}` : `${patchList[0].stats.critical} critical fixes`}</b>
-                <span className="hero-card-sub">{patchList[0].stats.total} fixes in total. See what to patch first →</span>
+                <b>{patchList[0].stats.exploited > 0 ? `${patchList[0].stats.exploited} exploited zero-day${patchList[0].stats.exploited === 1 ? '' : 's'}` : `${patchList[0].stats.critical} critical fixes`}, sorted into what to patch first.</b>
+                <span className="flagship-cta">See what to patch first <span aria-hidden="true">→</span></span>
               </Link>
             )}
-            {newestTool && (
-              <Link prefetch={false} href={`/apps/${newestTool.slug}`} className="hero-card">
-                <span className="eyebrow">New tool</span>
-                <b>{newestTool.name}</b>
-                <span className="hero-card-sub">{newestTool.tagline}</span>
-              </Link>
-            )}
-            {newestWalk && (
-              <Link prefetch={false} href={`/walkthroughs/${newestWalk.slug}`} className="hero-card">
-                <span className="eyebrow">New walkthrough</span>
-                <b>{newestWalk.title}</b>
-                <span className="hero-card-sub">Step through it, then export it as a GIF or MP4.</span>
-              </Link>
-            )}
-          </aside>
+          </div>
         </div>
       </section>
 
@@ -141,34 +131,22 @@ export default async function HomePage() {
         </div>
       </div>
 
-      <section className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Tools</span>
-              <h2>Small tools. Real problems. Zero fluff.</h2>
-              <p>Each tool does one job well, runs in your browser and comes with a guide written by someone who’s done the job.</p>
-            </div>
-            <Link href="/apps" className="link-arrow">All {live.length} tools →</Link>
-          </div>
-          <div className="grid">
-            {apps.map((a, i) => <AppCard key={a.id} app={a} big={i === 0 && apps.length > 2} />)}
-          </div>
-        </div>
-      </section>
 
-      {builtWalks.length > 0 && (
-        <section className="section" style={{ paddingTop: 0 }}>
+      {demoWalk && (
+        <section className="section home-demo" style={{ paddingTop: 0 }} aria-labelledby="home-demo-h">
           <div className="wrap">
             <div className="section-head">
               <div>
                 <span className="eyebrow">Walkthroughs</span>
-                <h2>See how it fits together.</h2>
-                <p>Step-by-step animated diagrams of real architectures and flows, from Entra sign-in to Oracle Fusion. Play, pause, export.</p>
+                <h2 id="home-demo-h">See how it fits together.</h2>
+                <p>Animated diagrams of real architectures and flows. This one follows {demoWalk.title.replace(/^One /, 'one ')}. Play, pause, step through, export.</p>
               </div>
-              <Link href="/walkthroughs" className="link-arrow">All {builtWalks.length} walkthroughs →</Link>
+              <div className="home-links">
+                <Link href={`/walkthroughs/${demoWalk.slug}`} className="link-arrow">Open this walkthrough →</Link>
+                <Link href="/walkthroughs" className="link-arrow">All {builtWalks.length} walkthroughs →</Link>
+              </div>
             </div>
-            <div className="wt-grid home-wt">{builtWalks.slice(0, 4).map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
+            <HomeWalkthrough slug={demoWalk.slug} title={demoWalk.title} />
           </div>
         </section>
       )}
@@ -187,37 +165,6 @@ export default async function HomePage() {
         </section>
       )}
 
-      {patch && (
-        <section className="section" style={{ paddingTop: 0 }} aria-labelledby="home-pt">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <span className="eyebrow">Patch Tuesday</span>
-                <h2 id="home-pt">{monthLabel(patch.slug)}: what to patch first.</h2>
-                <p>Microsoft&rsquo;s monthly security updates, sorted into what to patch now, with KBs, known issues and a summary you can paste into a change ticket.</p>
-              </div>
-              <Link href="/patch-tuesday" className="link-arrow">All months →</Link>
-            </div>
-            <div className="home-pt">
-              <StatTiles stats={patch.stats} />
-              <div className="home-pt-now">
-                <h3>{TIER_LABELS[1]} <span className="muted">({patchNow.length})</span></h3>
-                {patchNow.length ? (
-                  <ul>
-                    {patchNow.slice(0, 4).map((p) => {
-                      const c = cveById.get(p.cve)
-                      return c ? <li key={p.cve}><b>{c.id}</b> {c.title}</li> : null
-                    })}
-                  </ul>
-                ) : (
-                  <p className="muted">Nothing reported as exploited in the wild.</p>
-                )}
-                <Link href={`/patch-tuesday/${patch.slug}`} className="btn primary sm">Read {monthLabel(patch.slug)} <span className="arrow">→</span></Link>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
       {readyMade.length > 0 && (
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="wrap">
@@ -246,22 +193,6 @@ export default async function HomePage() {
           </div>
         </section>
       )}
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <span className="eyebrow">Why Techies Help</span>
-              <h2>Tools first. Insight second. Trust always.</h2>
-            </div>
-            <Link href="/vision" className="link-arrow">The vision →</Link>
-          </div>
-          <div className="pillars">
-            <div className="pillar reveal" data-accent="cyan"><span className="n">01 / tools</span><h3>Do it, don’t just read it</h3><p>Calculators, builders and checkers that finish the job in seconds, with the reasoning shown so you can trust the answer.</p></div>
-            <div className="pillar reveal" data-accent="violet"><span className="n">02 / insight</span><h3>Analysis, not noise</h3><p>What cloud, Microsoft, infrastructure and data news actually means for the people running it, from a working architect.</p></div>
-            <div className="pillar reveal" data-accent="lime"><span className="n">03 / trust</span><h3>Free, honest, labelled</h3><p>Every core tool is free. Sponsors help keep it that way, and sponsored content is always clearly marked.</p></div>
-          </div>
-        </div>
-      </section>
 
       <div className="wrap"><AdSlot pageType="home" position="inline" /></div>
 
@@ -302,15 +233,6 @@ export default async function HomePage() {
         </div>
       )}
 
-      <section className="section">
-        <div className="wrap">
-          <div className="cta-band reveal">
-            <h2>Put your product in front of people who run IT.</h2>
-            <p>Sponsor a tool, publish a clearly-labelled partner article, or book a placement. Small, relevant, respected audience.</p>
-            <Link href="/advertise" className="btn primary">Sponsorship options <span className="arrow">→</span></Link>
-          </div>
-        </div>
-      </section>
     </>
   )
 }

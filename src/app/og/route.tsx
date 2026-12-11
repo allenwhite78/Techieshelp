@@ -20,7 +20,7 @@ export async function GET(req: Request) {
           <div style={{ marginLeft: 'auto', fontSize: 24, color: '#22d3ee', textTransform: 'uppercase', letterSpacing: 2 }}>{kicker}</div>
         </div>
         <div style={{ fontSize: title.length > 60 ? 60 : 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2, maxWidth: 1000 }}>{title}</div>
-        <div style={{ display: 'flex', fontSize: 24, color: '#7d8899' }}>Practical tools for people who run technology</div>
+        <div style={{ display: 'flex', fontSize: 24, color: '#7d8899' }}>Tools that save you an afternoon</div>
       </div>
     ),
     { width: 1200, height: 630, headers: { 'Cache-Control': 'public, max-age=86400, immutable' } },

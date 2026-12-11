@@ -16,7 +16,7 @@ export const SiteSettings: GlobalConfig = {
           label: 'Brand',
           fields: [
             { name: 'siteName', type: 'text', defaultValue: 'Techies Help', required: true },
-            { name: 'tagline', type: 'text', defaultValue: 'Practical tools for people who run technology.' },
+            { name: 'tagline', type: 'text', defaultValue: 'Tools that save you an afternoon.' },
             {
               name: 'description',
               type: 'textarea',
@@ -101,12 +101,19 @@ export const SiteSettings: GlobalConfig = {
           label: 'Homepage',
           fields: [
             { name: 'heroEyebrow', type: 'text', defaultValue: 'Free tools · honest insight · no sign-up' },
-            { name: 'heroTitle', type: 'text', defaultValue: 'Tools that fix real IT problems.' },
+            { name: 'heroTitle', type: 'text', defaultValue: 'Tools that save you an afternoon.' },
             {
               name: 'heroSubtitle',
               type: 'textarea',
               defaultValue:
                 'Free, fast, browser-based tools for the jobs IT people actually do — plus plain-English analysis of what’s changing in tech, written by a working solutions architect.',
+            },
+            {
+              name: 'homeWalkthrough',
+              label: 'Walkthrough playing on the home page',
+              type: 'text',
+              defaultValue: 'request-through-all-layers',
+              admin: { description: 'The slug of a built walkthrough (the part after /walkthroughs/). Leave empty to hide the demo. It plays once scrolled into view, or shows its first step with a Play button for visitors who prefer reduced motion.' },
             },
           ],
         },

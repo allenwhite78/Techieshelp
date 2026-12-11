@@ -24,7 +24,8 @@ export default function Raid({ query }: ToolProps) {
         <table className="result">
           <thead><tr><th>Layout</th><th>Usable</th><th>Survives</th><th>Read / write speed*</th><th>Rebuild risk</th><th style={{ width: '14%' }} aria-hidden="true"></th></tr></thead>
           <tbody>{rows.map(({ l, r }) => {
-            if (r.error) return <tr key={l.key} className="dim"><td><strong>{l.name}</strong></td><td colSpan={5} className="muted">{r.error}</td></tr>
+            // A layout the drive count can't make: same row shape as the others (name, note, then the reason).
+            if (r.error) return <tr key={l.key} className="dim"><td><strong>{l.name}</strong><div className="muted" style={{ fontSize: 12.5, whiteSpace: 'normal' }}>{l.note}</div></td><td colSpan={4} className="muted" style={{ whiteSpace: 'normal' }}>{r.error}.</td><td aria-hidden="true" /></tr>
             const risk = ureRisk(rebuildReadTB(l.key as Level, s.drives, s.size, s.groups), ure)
             const left = parityLeftAfterOneFailure(l.key as Level)
             return (

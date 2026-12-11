@@ -13,7 +13,7 @@ import { hasArchimate, sceneIn4 } from './archimate4'
 import { kindHelp, type KindHelp } from '../reference/kinds'
 import CodePanel from './CodePanel'
 
-type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean }
+type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean; autoplay?: boolean }
 const SPEEDS = [0.5, 1, 1.5, 2]
 const DEPTHS: CaptionDepth[] = ['beginner', 'practitioner', 'expert']
 
@@ -23,7 +23,7 @@ const themeNow = (): Theme => (typeof document !== 'undefined' && isLightFamily(
  * The walkthrough player. The SVG is built once per theme; each animation frame only sets attributes
  * on it (no React render per frame). Step is in the URL (?step=4), so a shared link opens paused there.
  */
-export default function WalkthroughPlayer({ scene: authored, query, embed }: Props) {
+export default function WalkthroughPlayer({ scene: authored, query, embed, autoplay }: Props) {
   const uid = `wt${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
   const [url, setUrl] = useUrlState({ step: 1, x: '', depth: 'practitioner', am: '' }, query as Record<string, string>)
   // “View in ArchiMate 4” (AM4): the scene is authored in 3.2 and converted on screen; ?am=4 deep-links to it.
@@ -232,6 +232,17 @@ export default function WalkthroughPlayer({ scene: authored, query, embed }: Pro
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
   }, [playing, live, speed, scene, total, paint, setStep])
+
+  // Autoplay (the home page demo): start once the drawing is ready, unless the visitor prefers reduced motion,
+  // in which case step 1 stays on screen with the Play button.
+  const autoplayed = useRef(false)
+  useEffect(() => {
+    if (!autoplay || !live || autoplayed.current) return
+    autoplayed.current = true
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    t.current = 0
+    setPlaying(true)
+  }, [autoplay, live])
 
   const play = () => {
     if (playing) { setPlaying(false); return }

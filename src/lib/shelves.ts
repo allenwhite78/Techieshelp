@@ -3,6 +3,8 @@ import type { ItemType } from './engage'
 import { cachedQuery } from './contentCache'
 import { getClient } from './data'
 import { TOPIC_COLLECTIONS, type TopicCandidate } from '../topics/match'
+import { TEMPLATES } from '../templates'
+import { getSheet } from '../cheatsheets'
 
 /** One card on a home shelf or the toolkit page: the same shape for every content type. */
 export type ShelfItem = { type: ItemType; slug: string; title: string; summary: string; href: string; date: string | null; pick?: boolean; pickNote?: string | null; pickOrder?: number | null }
@@ -32,6 +34,13 @@ const SELECT: Record<string, Record<string, true>> = {
   guides: { title: true, slug: true, summary: true, createdAt: true, editorsPick: true, editorsPickNote: true, editorsPickOrder: true },
 }
 
+/** Templates and cheat sheets keep their descriptions in code; use them when the admin's summary is empty. */
+function fallbackSummary(collection: string, slug: string): string {
+  if (collection === 'templates') return TEMPLATES.find((t) => t.slug === slug)?.summary ?? ''
+  if (collection === 'cheat-sheets') return getSheet(slug)?.summary ?? ''
+  return ''
+}
+
 function toItem(collection: string, d: Row): ShelfItem {
   const title = String(d.name ?? d.title ?? d.slug) + (collection === 'templates' ? ' template' : collection === 'cheat-sheets' ? ' cheat sheet' : '')
   const date = (collection === 'apps' ? d.liveAt ?? d.createdAt : collection === 'articles' ? d.publishedAt ?? d.createdAt : d.createdAt) as string | null
@@ -39,7 +48,7 @@ function toItem(collection: string, d: Row): ShelfItem {
     type: KIND[collection],
     slug: d.slug,
     title,
-    summary: String(d.tagline ?? d.excerpt ?? d.summary ?? ''),
+    summary: String(d.tagline ?? d.excerpt ?? d.summary ?? '') || fallbackSummary(collection, d.slug),
     href: `${BASE[collection]}/${d.slug}`,
     date: date ?? null,
     pick: Boolean(d.editorsPick),
