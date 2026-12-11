@@ -42,6 +42,11 @@ describe('the sign-up form', () => {
     expect(src).toMatch(/method="post"/)
     expect(src).not.toMatch(/'use client'|fetch\(|localStorage|dialog/)
   })
+  it('only sends the analytics event name and placement, never the address', () => {
+    const t = readFileSync(join(__dirname, '../components/newsletter/NewsletterTrack.tsx'), 'utf8')
+    expect(t).toMatch(/track\('newsletter_signup', \{ placement \}\)/)
+    expect(t).not.toMatch(/email|value|FormData|localStorage/i)
+  })
   it('appears at the end of guides, walkthroughs, Patch Tuesday months and in the footer', () => {
     for (const f of ['app/(frontend)/guides/[slug]/page.tsx', 'app/(frontend)/walkthroughs/[slug]/page.tsx', 'app/(frontend)/patch-tuesday/[month]/page.tsx', 'components/SiteFooter.tsx'])
       expect(readFileSync(join(__dirname, '..', f), 'utf8'), f).toMatch(/<NewsletterSignup id="[a-z-]+" \/>/)
