@@ -10,6 +10,8 @@ import { collectionLd, pageMeta } from '@/lib/seo'
 import JsonLd from '@/components/JsonLd'
 import ListControls from '@/components/engage/ListControls'
 import { listHref, readListParams } from '@/lib/listing'
+import { WithListingAds } from '@/components/ads/PageAds'
+import { gridHasAds } from '@/lib/adSlots'
 
 type SP = { searchParams: Promise<{ page?: string; sort?: string; for?: string }> }
 const SORTS = ['recommended', 'newest'] as const
@@ -48,9 +50,9 @@ export default async function ArticlesPage({ searchParams }: SP) {
       </nav>
       <ListControls base="/articles" current={{ sort: sp.sort, for: sp.for }} params={lp} sorts={SORTS} />
       <h2 className="sr-only">Latest articles</h2>
-      <div className="grid">{res.docs.map((a) => <ArticleCard key={a.id} article={a} />)}</div>
+      <div className="grid"><WithListingAds items={res.docs} render={(a) => <ArticleCard key={a.id} article={a} />} /></div>
       {!res.docs.length && <p className="muted">The first articles are on their way.</p>}
-      <div style={{ marginTop: 40 }}><AdSlot slot="listing-inline" /></div>
+      {!gridHasAds(res.docs.length) && <div style={{ marginTop: 40 }}><AdSlot pageType="listing" position="listingCard" /></div>}
       {tags.some((t) => t.articles > 0) && (
         <section style={{ marginTop: 48 }}>
           <h2 className="sub" style={{ marginTop: 0 }}>Browse by tag</h2>

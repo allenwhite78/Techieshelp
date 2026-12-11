@@ -12,6 +12,7 @@ import { getWalkthrough } from '@/lib/data'
 import { objs } from '@/lib/taxonomy'
 import { faqLd, pageMeta, walkthroughLd } from '@/lib/seo'
 import { Faq, InShort, KeyPoints } from '@/components/Blocks'
+import { EndAd, SidebarAd } from '@/components/ads/PageAds'
 import { contentDate } from '@/lib/contentDate'
 import { formatDate } from '@/lib/site'
 import { defaultTitle, getContent } from '@/walkthroughs/content'
@@ -191,6 +192,8 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
             </section>
           )}
 
+          <EndAd pageType="walkthrough" />
+
           {tools.length > 0 && (
             <section aria-labelledby="try">
               <h2 className="sub" id="try">Try it yourself</h2>
@@ -218,6 +221,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
             <div style={{ marginTop: 12 }}><EmbedButton slug={w.slug} title={w.title} origin={siteUrl} /></div>
             <p className="muted" style={{ fontSize: 13, marginTop: 12 }}>Links open on the step you’re viewing. Use ← and → to step through, and Space to play or pause.</p>
           </div>
+          <SidebarAd pageType="walkthrough" />
         </aside>
       </div>
     </div>

@@ -13,6 +13,7 @@ import DownloadCount from '@/components/engage/DownloadCount'
 import ListControls from '@/components/engage/ListControls'
 import { getDownloadTotals } from '@/lib/itemStats'
 import { applyList, readListParams } from '@/lib/listing'
+import { WithListingAds } from '@/components/ads/PageAds'
 
 export const dynamic = 'force-dynamic'
 
@@ -92,7 +93,7 @@ export default async function TemplatesIndex({ searchParams }: { searchParams: S
       {(format || category) && <p className="muted">Showing {[category && CATEGORY_LABELS[category].toLowerCase(), format && FORMAT_LABELS[format]].filter(Boolean).join(' ')} templates. <Link href="/templates">All templates →</Link></p>}
       {flatView ? (
         <section className="tpl-group" aria-label="Templates">
-          <div className="tpl-cards">{flat.map(card)}</div>
+          <div className="tpl-cards"><WithListingAds items={flat} render={(t) => card(t)} /></div>
           {!flat.length && <p className="muted">No templates match that filter yet.</p>}
         </section>
       ) : (<>

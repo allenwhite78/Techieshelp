@@ -1873,3 +1873,25 @@ button.uv-chip { font-family: var(--mono); }
 @media (max-width: 600px) { .role-grid { grid-template-columns: minmax(0, 1fr); } }
 .role-grid .shelf-card { width: auto; min-width: 0; }
 .role-others { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- Ad placements v2 (advertising v2 §1–2) ---------- */
+/* Heights are reserved only when a slot is filled: an empty slot renders nothing. */
+:root { --ad-h-top: 88px; --ad-h-inline: 88px; --ad-h-end: 88px; --ad-h-listingCard: 120px; --ad-h-banner: 88px; --ad-h-sidebar: 160px; }
+.ad.ad-pos-top { min-height: var(--ad-h-top); }
+.ad.ad-pos-inline { min-height: var(--ad-h-inline); }
+.ad.ad-pos-end { min-height: var(--ad-h-end); }
+.ad.ad-pos-listingCard { min-height: var(--ad-h-listingCard); }
+.ad.ad-pos-banner { min-height: var(--ad-h-banner); }
+.ad.ad-pos-sidebar { min-height: var(--ad-h-sidebar); }
+/* At least 48px and a divider between an ad and download buttons (§1.4). */
+.ad.ad-apart { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); }
+/* A listing card spans the whole grid row so it never sits among the cards as if it were one. */
+.ad.ad-pos-listingCard.ad-row { grid-column: 1 / -1; }
+.ad-place-end { margin: 40px 0 8px; }
+.ad-place-side { margin-top: 24px; }
+@media (min-width: 1025px) { .ad-place-side .ad.ad-pos-sidebar { position: sticky; top: 96px; } }
+/* On mobile the sidebar slot would land mid-page; the end slot covers it, so only one shows (§2.3). */
+@media (max-width: 1024px) { .ad.ad-pos-sidebar, .ad-place-side:has(.ad) { display: none; } }
+@media print { .ad, .ad-place-end, .ad-place-side, [aria-label='Advertisement'] { display: none !important; } }
+/* No ads on the 404 page (§1.3): the banner lives in the layout, so hide it when the 404 body is present. */
+body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }

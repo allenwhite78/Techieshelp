@@ -119,7 +119,7 @@ export default async function AppPage({ params, searchParams }: P) {
 
       <div style={{ marginTop: 24 }}>
         <SponsorDisclosure s={app.sponsorship} />
-        <AdSlot slot="app-top" appId={app.id} categoryIds={catIds} />
+        <AdSlot pageType="app" position="top" appId={app.id} categoryIds={catIds} />
       </div>
 
       <section className="app-stage" aria-label={`${app.name} tool`}>
@@ -154,7 +154,7 @@ export default async function AppPage({ params, searchParams }: P) {
 
       <div className="with-aside">
         <div>
-          <AdSlot slot="app-below" appId={app.id} categoryIds={catIds} />
+          <AdSlot pageType="app" position="end" appId={app.id} categoryIds={catIds} />
           {!isSoon && <InShort text={app.summary} />}
           {!!app.features?.length && (
             <>
@@ -205,7 +205,7 @@ export default async function AppPage({ params, searchParams }: P) {
               <ol>{similar.map((s) => <li key={s.id}><Link href={`/apps/${s.slug}`}>{s.icon} {s.name}</Link></li>)}</ol>
             </nav>
           )}
-          <AdSlot slot="app-sidebar" appId={app.id} categoryIds={catIds} variant="sidebar" />
+          <AdSlot pageType="app" position="sidebar" appId={app.id} categoryIds={catIds} />
         </aside>
       </div>
 

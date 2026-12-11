@@ -9,6 +9,7 @@ import ListControls from '@/components/engage/ListControls'
 import { PAGE_SIZE, applyList, listHref, readListParams, readShow } from '@/lib/listing'
 import LoadMore from '@/components/LoadMore'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '@/walkthroughs/types'
+import { WithListingAds } from '@/components/ads/PageAds'
 
 type SP = Promise<{ category?: string; sort?: string; for?: string; show?: string }>
 const SORTS = ['recommended', 'newest'] as const
@@ -68,7 +69,7 @@ export default async function WalkthroughsPage({ searchParams }: { searchParams:
       {ready.length > 0 && (
         <section style={{ marginTop: 24 }} aria-labelledby="ready">
           <h2 className="sub" id="ready">Ready to watch</h2>
-          <div className="wt-grid">{shown.map((w) => <WalkthroughCard key={w.id} w={w} />)}</div>
+          <div className="wt-grid"><WithListingAds items={shown} render={(w) => <WalkthroughCard key={w.id} w={w} />} /></div>
           {ready.length > shown.length && <LoadMore href={listHref('/walkthroughs', { category: active ?? undefined, sort: sp.sort, for: sp.for }, { show: String(show + PAGE_SIZE) })} next={PAGE_SIZE} remaining={ready.length - shown.length} />}
         </section>
       )}

@@ -67,7 +67,7 @@ export default async function TopicPage({ params }: P) {
         </section>
       )}
 
-      <div style={{ marginTop: 40 }}><AdSlot slot="listing-inline" categoryIds={[c.id]} /></div>
+      <div style={{ marginTop: 40 }}><AdSlot pageType="listing" position="listingCard" categoryIds={[c.id]} /></div>
 
       <section id="articles" style={{ marginTop: 48 }}>
         <div className="section-head" style={{ marginBottom: 20 }}><h2 style={{ fontSize: 26 }}>Articles</h2></div>

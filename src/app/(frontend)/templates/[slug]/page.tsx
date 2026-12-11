@@ -10,6 +10,7 @@ import JsonLd from '@/components/JsonLd'
 import ShareBar from '@/components/ShareBar'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { Faq, InShort } from '@/components/Blocks'
+import { EndAd } from '@/components/ads/PageAds'
 import { getTemplate, getTemplates, isPublicTemplate } from '@/lib/data'
 import { contentDate } from '@/lib/contentDate'
 import { objs } from '@/lib/taxonomy'
@@ -203,6 +204,8 @@ export default async function TemplatePageView({ params }: P) {
         <h2 className="sub" id="faqs">Questions people ask</h2>
         <Faq items={page.faqs} />
       </section>
+
+      <EndAd pageType="template" nearDownloads />
 
       {tools.length > 0 && (
         <section aria-labelledby="tools">

@@ -133,7 +133,7 @@ export default async function HomePage() {
           <div><b>{builtWalks.length}</b><span>animated walkthroughs</span></div>
           <div><b>{tplItems.length + sheetItems.length}</b><span>templates &amp; cheat sheets</span></div>
         </div>
-        <div style={{ marginTop: 32 }}><AdSlot slot="home-below-hero" /></div>
+        <div style={{ marginTop: 32 }}><AdSlot pageType="home" position="top" /></div>
         <div className="shelves">
           <Shelf id="shelf-picks" title="Editor’s picks" items={picks.slice(0, 12)} showPickNote />
           <BrowserShelves />
@@ -263,7 +263,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className="wrap"><AdSlot slot="home-mid" /></div>
+      <div className="wrap"><AdSlot pageType="home" position="inline" /></div>
 
       {articles.docs.length > 0 && (
         <section className="section">

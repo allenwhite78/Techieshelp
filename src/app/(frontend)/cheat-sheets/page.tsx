@@ -12,6 +12,7 @@ import DownloadCount from '@/components/engage/DownloadCount'
 import ListControls from '@/components/engage/ListControls'
 import { getDownloadTotals } from '@/lib/itemStats'
 import { applyList, readListParams } from '@/lib/listing'
+import { WithListingAds } from '@/components/ads/PageAds'
 
 export const dynamic = 'force-dynamic'
 
@@ -71,7 +72,7 @@ export default async function CheatSheetsIndex({ searchParams }: { searchParams:
       <ListControls base="/cheat-sheets" current={{ sort: sp.sort, for: sp.for }} params={lp} sorts={SORTS} />
       {!lp.isDefault ? (
         <section className="cs-index-area" aria-label="Cheat sheets">
-          <div className="cs-cards">{flat.map(card)}</div>
+          <div className="cs-cards"><WithListingAds items={flat} render={(c) => card(c)} /></div>
           {!flat.length && <p className="muted">No cheat sheets match that filter yet.</p>}
         </section>
       ) : areas.map((a) => {
