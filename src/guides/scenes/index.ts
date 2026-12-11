@@ -49,7 +49,12 @@ import { intuneMamScene } from './intune-mam'
 import { mdeOnboardingScene } from './mde-onboarding'
 import { autopilotScene } from './autopilot'
 import { azureSiteRecoveryScene } from './azure-site-recovery'
+import { entraCloudSyncScene } from './entra-cloud-sync'
+import { intuneMacosScene } from './intune-macos'
+import { adForestScene } from './ad-forest'
+import { dnsDhcpScene } from './dns-dhcp'
+import { dfsNamespacesScene } from './dfs-namespaces'
 
-export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene, azureBudgetsScene, entraAppRotationScene, intuneBitlockerScene, azureKeyVaultMiScene, azureBastionScene, exchangeSharedRoomScene, azurePrivateEndpointScene, azureBackupVmsScene, azureLogAnalyticsScene, teamsExternalGuestScene, defenderAsrScene, appServiceVnetScene, swaEntraScene, defenderForCloudScene, azureArcScene, updateRingsScene, entraB2bScene, entraAccessReviewsScene, entraSamlScene, purviewLabelsScene, purviewRetentionScene, purviewDlpScene, intuneMamScene, mdeOnboardingScene, autopilotScene, azureSiteRecoveryScene].map((s) => [s.slug, withIcons(s)]))
+export const GUIDE_SCENES: Record<string, Scene> = Object.fromEntries([engineFixtureScene, entraTenantBaselineScene, entraBreakGlassScene, conditionalAccessBaselineScene, exchangeEmailAuthScene, awsAccountLockdownScene, azureHubAndSpokeScene, opnsenseBaselineScene, fortigateAzureVpnScene, caddyReverseProxyScene, githubPullOnlyDeployScene, intuneWindowsLapsScene, entraSsprScene, sharepointExternalSharingScene, defenderO365PresetsScene, azureBudgetsScene, entraAppRotationScene, intuneBitlockerScene, azureKeyVaultMiScene, azureBastionScene, exchangeSharedRoomScene, azurePrivateEndpointScene, azureBackupVmsScene, azureLogAnalyticsScene, teamsExternalGuestScene, defenderAsrScene, appServiceVnetScene, swaEntraScene, defenderForCloudScene, azureArcScene, updateRingsScene, entraB2bScene, entraAccessReviewsScene, entraSamlScene, purviewLabelsScene, purviewRetentionScene, purviewDlpScene, intuneMamScene, mdeOnboardingScene, autopilotScene, azureSiteRecoveryScene, entraCloudSyncScene, intuneMacosScene, adForestScene, dnsDhcpScene, dfsNamespacesScene].map((s) => [s.slug, withIcons(s)]))
 
 export const getGuideScene = (slug?: string | null): Scene | undefined => (slug ? GUIDE_SCENES[slug] : undefined)
