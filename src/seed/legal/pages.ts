@@ -13,6 +13,9 @@ export type LegalSeed = { page: LegalPageKey; title: string; intro: string; summ
 const REVIEW = 'Written as a plain-English starting point, not legal advice. Have it professionally reviewed before relying on it, especially before the paid tier or personalised AdSense ads.'
 const FIRST = { date: '2026-12-10', note: 'First version.' }
 
+/** The site's contact address (Chalks, 11 Dec 2026). sync:legal puts it in Site settings → contact email only if that's empty. */
+export const LEGAL_CONTACT_EMAIL = 'contact@techieshelp.com'
+
 export const LEGAL_SEEDS: LegalSeed[] = [
   {
     page: 'terms',
