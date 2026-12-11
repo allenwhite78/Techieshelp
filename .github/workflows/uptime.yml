@@ -1,0 +1,48 @@
+# Uptime check (CIO review 1, C.1.4). Every hour, fetch five page types from the live site and fail if any
+# doesn't return 200 within 20 seconds or is missing its marker text. A failed scheduled run makes GitHub
+# email the account that owns the schedule (Settings → Notifications → Actions: "Send notifications for
+# failed workflows only"). To send alerts somewhere else, see README → "Monitoring".
+#
+# Cost: about 1 Actions minute per run. That's free while the repo is public; if it goes private, switch the
+# schedule to every 3 hours (or rely on the free UptimeRobot monitors in the README) to stay in the free tier.
+name: Uptime
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the main page types
+        env:
+          SITE: ${{ vars.UPTIME_BASE_URL || 'https://techieshelp.com' }}
+        run: |
+          fail=0
+          check() {
+            path="$1"; marker="$2"
+            out=$(curl -sS -L -o /tmp/page -w '%{http_code} %{time_total}' --max-time 20 -A 'TechiesHelpUptime/1.0 (+github actions)' "$SITE$path" || echo "000 20")
+            code=${out%% *}; secs=${out##* }
+            if [ "$code" = "200" ] && grep -qi "$marker" /tmp/page; then
+              echo "ok    $code ${secs}s $path"
+            else
+              echo "::error title=Uptime::$path returned $code in ${secs}s (marker \"$marker\" $(grep -qi "$marker" /tmp/page && echo found || echo missing))"
+              fail=1
+            fi
+          }
+          check /                              'techies'
+          check /apps/cidr-subnet-planner      'subnet'
+          check /guides/azure-arc-servers      'arc'
+          check /studio                        'diagram studio'
+          check /diagram-studio                'diagram studio'
+          exit $fail

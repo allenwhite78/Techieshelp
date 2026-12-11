@@ -100,11 +100,12 @@ export default async function DiagramStudioLanding() {
         <ul className="ds-gallery">
           {c.templates.map((t) => (
             <li key={t.id}>
-              <StudioLaunch href={`/studio#template=${t.id}`} source="landing" className="card ds-tpl" ariaLabel={`Open the ${t.name} template (${NOTATION_LABELS[t.notation]}) in Diagram Studio`}>
+              <StudioLaunch href={`/studio#template=${t.id}`} source="landing" className="card ds-tpl">
                 <span className="ds-thumb" aria-hidden="true" dangerouslySetInnerHTML={{ __html: thumbs.get(t.id)! }} />
                 <span className="eyebrow">{NOTATION_LABELS[t.notation]}</span>
                 <strong>{t.name}</strong>
                 <span className="muted">{t.description}</span>
+                <span className="sr-only"> (opens this template in Diagram Studio)</span>
               </StudioLaunch>
             </li>
           ))}

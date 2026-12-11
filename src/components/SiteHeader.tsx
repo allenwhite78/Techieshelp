@@ -26,9 +26,10 @@ export default async function SiteHeader({ settings }: { settings: SiteSetting }
       {showAnnounce && <AnnouncementBar id={announcementId(settings.announcementText!, settings.announcementLink)} text={settings.announcementText!} link={settings.announcementLink} />}
       <header className="site-header">
         <div className="wrap">
-          <Link href="/" className="logo" aria-label={`${settings.siteName} home`}>
+          <Link href="/" className="logo">
+            <span className="sr-only">{settings.siteName} home</span>
             <span className="logo-mark" aria-hidden="true">th</span>
-            <span>
+            <span aria-hidden="true">
               techies<span className="accent">_</span>help<span className="cursor" aria-hidden="true" />
             </span>
           </Link>

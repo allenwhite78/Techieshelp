@@ -107,6 +107,27 @@ docker image prune -f
 
 If you change collections or fields, create a migration first on your dev machine: `npm run payload migrate:create <name>`.
 
+### Monitoring
+
+- **Uptime (in the repo):** `.github/workflows/uptime.yml` checks five page types every hour: home, a tool, a guide, `/studio` and `/diagram-studio`. A failed run makes GitHub email the account that owns the workflow. Check *GitHub → Settings → Notifications → Actions → "Send notifications for failed workflows only"* is ticked. To alert another address, add it as the email on that GitHub account, or use the monitors below. Point it at another host with the repository variable `UPTIME_BASE_URL`.
+- **Faster alerts (optional, free):** an [UptimeRobot](https://uptimerobot.com) account with five HTTP(S) monitors on the same URLs, at 5-minute intervals, with your email as the alert contact. To change the address later, use *My Settings → Alert contacts*.
+- **Droplet memory (DigitalOcean, free):**
+  1. Install the metrics agent once: `curl -sSL https://repos.insights.digitalocean.com/install.sh | sudo bash`.
+  2. Under *Monitoring → Create alert policy*, add **Memory utilisation above 90% for 5 minutes** and **CPU above 90% for 10 minutes**, for this droplet, alerting by email.
+  3. To change the address, edit the policy's notification recipients.
+- **Content-Security-Policy reports:** the CSP is report-only for now (`src/lib/securityHeaders.ts`). Browsers report what it would block to `/csp-report`, which logs one line per report with no IPs: `docker logs techieshelp 2>&1 | grep '\[csp\]'`. When the log stays clean for a couple of weeks, switch the header to enforcing.
+
+### Restoring the database alone
+
+`deploy/backup.sh` writes `backups/db-*.sql.gz` nightly. A bad deploy or a bad edit can be undone from one of these without a droplet snapshot restore, which would roll back SAFC Stats too.
+
+```bash
+deploy/restore-db.sh test                                  # newest dump into a throwaway container; changes nothing
+deploy/restore-db.sh live backups/db-20261211-0300.sql.gz  # replace the live Techies Help database (asks first)
+```
+
+The live restore stops the app, takes a safety dump of the current database, restores, and starts the app again; migrations newer than the dump run on start. Media files aren't touched. **Run the `test` form once** to prove the backups restore.
+
 ---
 
 ## Local development

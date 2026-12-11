@@ -44,6 +44,13 @@ jobs:
       - run: npm ci --no-audit --no-fund
         env:
           NODE_ENV: development
+      # Unit tests and lint on every pull request (before, they only ran after merge in docker-image.yml).
+      - name: Unit tests
+        run: npx vitest run
+        env:
+          NODE_ENV: test
+      - name: Lint
+        run: npm run lint
       - name: Migrate and seed
         run: |
           npx payload migrate
@@ -56,9 +63,13 @@ jobs:
           npm run seed:patch-fixture
           npm run sync:guides
           npm run seed:guide-fixture
+      - name: Use only Ubuntu's apt sources
+        # The runner image also lists packages.microsoft.com, which returned 403 on 11 Dec 2026 and failed
+        # every apt-get update (Playwright's --with-deps, LibreOffice). Nothing here needs it.
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list /etc/apt/sources.list.d/microsoft*.list
       - name: Render cheat sheet PDFs (same step as the image build)
         run: |
-          npx playwright install --with-deps chromium
+          for i in 1 2 3; do npx playwright install --with-deps chromium && break; echo "retry $i"; sleep 20; done
           npm run cheatsheets:pdf
       - name: Build templates (same step as the image build)
         run: |
@@ -73,6 +84,9 @@ jobs:
           for i in $(seq 1 60); do curl -sf http://localhost:3000/ > /dev/null && break; sleep 2; done
       - name: Audit
         run: npx tsx scripts/seo-audit/run.ts --base http://localhost:3000 --out seo-audit --ci
+      - name: Browser smoke test and accessibility check
+        if: always()
+        run: node scripts/smoke/run.mjs --base http://localhost:3000
       - if: always()
         uses: actions/upload-artifact@v4
         with:

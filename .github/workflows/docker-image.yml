@@ -40,9 +40,13 @@ jobs:
 
       # Cheat sheet PDFs (A4 + US Letter) and print-preview thumbnails, rendered here and shipped in the
       # image under public/cheat-sheets/. Nothing is rendered on the droplet.
+      - name: Use only Ubuntu's apt sources
+        # The runner image also lists packages.microsoft.com, which returned 403 on 11 Dec 2026 and failed
+        # every apt-get update (Playwright's --with-deps, LibreOffice). Nothing here needs it.
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/azure-cli.list /etc/apt/sources.list.d/microsoft*.list
       - name: Render cheat sheet PDFs
         run: |
-          npx playwright install --with-deps chromium
+          for i in 1 2 3; do npx playwright install --with-deps chromium && break; echo "retry $i"; sleep 20; done
           npm run cheatsheets:pdf
 
       # Word and PowerPoint templates, their PDF and PNG previews and manifest.json, built here and shipped in
