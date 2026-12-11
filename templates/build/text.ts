@@ -24,7 +24,10 @@ const coverFields = (fields: [string, string][]) => {
   return [...fields, ...extra.filter(([k]) => !has(k))]
 }
 
-const credit = (t: WordTemplate) => `${t.name} template v${t.version} from Techies Help (techieshelp.com/templates/${t.slug}), free to use under CC BY 4.0. You don’t need to keep this line.`
+const credit = (t: WordTemplate) =>
+  t.attribution?.length
+    ? `${t.name} template v${t.version} from Techies Help (techieshelp.com/templates/${t.slug}). ${t.attribution.join(' ')}`
+    : `${t.name} template v${t.version} from Techies Help (techieshelp.com/templates/${t.slug}), free to use under CC BY 4.0. You don’t need to keep this line.`
 
 /* ------------------------------------------------------------------ Markdown */
 

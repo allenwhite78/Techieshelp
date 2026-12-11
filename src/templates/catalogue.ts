@@ -5,6 +5,7 @@ const T = (slug: string, title: string, format: TemplateFormat, category: Templa
 /** Every template on the roadmap (content expansion handoff §C.5), in the handoff's order. */
 export const TEMPLATES: CatalogueEntry[] = [
   T('solution-architecture-document', 'Solution Architecture Document', 'word', 'architecture', 'Context, requirements, design, security, operations, risks and costs for one solution, ready for review.', 'live'),
+  { ...T('arc42-architecture-document', 'Architecture Document (arc42)', 'word', 'architecture', 'A solution architecture document on arc42’s 12 sections, with our own guidance in each. Shared under CC BY-SA 4.0.', 'live'), licence: 'cc-by-sa-4.0' },
   T('high-level-design', 'High-Level Design', 'word', 'architecture', 'The components, integrations and key decisions of a design, before the detail.', 'live'),
   T('low-level-design', 'Low-Level Design', 'word', 'architecture', 'Build-ready detail: configuration, networking, identities and environments.', 'live'),
   T('architecture-decision-record', 'Architecture Decision Record', 'word', 'architecture', 'One decision with its context, options and consequences, plus a decision log.', 'live'),

@@ -55,7 +55,7 @@ export const LEGAL_SEEDS: LegalSeed[] = [
         heading: 'Content licences',
         md: [
           '- **Site content** is © the operator named above unless stated otherwise.',
-          '- **Templates** are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You don’t need to keep our footer in documents you make from them.',
+          '- **Templates** are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You don’t need to keep our footer in documents you make from them. The exception is the [arc42 architecture document](/templates/arc42-architecture-document), which adapts arc42 by Gernot Starke and Peter Hruschka and is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): if you share the template or your changes to it, keep its credit notice and use the same licence.',
           '- **Cheat-sheet PDFs** are free to print and share unaltered, with attribution.',
           '- **Code snippets** in guides and tools are free to use, copy and adapt in your own work, without attribution, at your own risk.',
           '- Third-party trademarks belong to their owners. Techies Help is independent and isn’t endorsed by or affiliated with any vendor. More on the [licences page](/licences).',
@@ -211,7 +211,7 @@ export const LEGAL_SEEDS: LegalSeed[] = [
       {
         heading: 'Our content',
         md: [
-          '- **Templates:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use and adapt them freely with attribution; you don’t need to keep our footer in your own documents.',
+          '- **Templates:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use and adapt them freely with attribution; you don’t need to keep our footer in your own documents. The [arc42 architecture document](/templates/arc42-architecture-document) is the exception: it adapts [arc42](https://arc42.org) by Gernot Starke and Peter Hruschka (CC BY-SA 4.0), so it’s shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) too.',
           '- **Cheat-sheet PDFs:** free to print and share unaltered, with attribution.',
           '- **Code snippets** in guides and tools: free to use, copy and adapt in your own work, without attribution, at your own risk.',
           '- Everything else is © the operator, as set out in our [terms](/terms).',

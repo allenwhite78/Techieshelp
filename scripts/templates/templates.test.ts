@@ -6,6 +6,8 @@ import { parse } from 'yaml'
 import { buildPowerPoint, type DeckTemplate } from '../../templates/build/powerpoint'
 import { buildWord, type WordTemplate } from '../../templates/build/word'
 import { ICONS } from '../../templates/build/icons'
+import { toMarkdown } from '../../templates/build/text'
+import { TEMPLATES } from '../../src/templates/catalogue'
 
 const DIR = path.join(process.cwd(), 'templates/content')
 const all = readdirSync(DIR).filter((f) => f.endsWith('.yaml')).map((f) => ({ file: f, t: parse(readFileSync(path.join(DIR, f), 'utf8')) as WordTemplate | DeckTemplate }))
@@ -19,6 +21,29 @@ describe('template content', () => {
   })
   it('uses only fictional, generic placeholders (no real organisations)', () => {
     for (const { t } of all) expect(JSON.stringify(t)).not.toMatch(/arriva|orbus/i)
+  })
+})
+
+describe('template licences', () => {
+  it.each(all)('$file: the catalogue and the YAML agree on the licence', ({ t }) => {
+    const entry = TEMPLATES.find((e) => e.slug === t.slug)
+    expect((entry?.licence ?? 'cc-by-4.0')).toBe((t as WordTemplate).licence ?? 'cc-by-4.0')
+  })
+  it('share-alike templates carry their credit and change notice into every format', async () => {
+    const sa = all.map(({ t }) => t as WordTemplate).filter((t) => t.licence === 'cc-by-sa-4.0')
+    expect(sa.map((t) => t.slug)).toEqual(['arc42-architecture-document'])
+    for (const t of sa) {
+      const notice = (t.attribution ?? []).join(' ')
+      expect(notice).toMatch(/Gernot Starke and Peter Hruschka/)
+      expect(notice).toMatch(/arc42\.org/)
+      expect(notice).toMatch(/CC BY-SA 4\.0/)
+      expect(notice).toMatch(/Changes by Techies Help/)
+      const doc = await text(await buildWord(t, 'a4', 'docx'), 'word/document.xml')
+      expect(doc).toContain('Gernot Starke and Peter Hruschka')
+      expect(doc).not.toContain('Delete this line in your own documents')
+      expect(toMarkdown(t)).toContain('Gernot Starke and Peter Hruschka')
+      expect(toMarkdown(t)).not.toContain('need to keep this line')
+    }
   })
 })
 

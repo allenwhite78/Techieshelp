@@ -59,7 +59,7 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     articles: ['writing-non-functional-requirements', 'architecture-decision-records-guide', 'c4-vs-archimate-architecture-diagrams', 'high-level-design-document-template', 'rpo-rto-disaster-recovery-strategy'],
     walkthroughs: ['c4-zoom', 'request-through-all-layers', 'baseline-to-target-architecture', 'well-architected-tradeoffs', 'stakeholders-viewpoints'],
     cheatsheets: ['archimate-notation', 'c4-model', 'togaf-adm'],
-    related: ['architecture-review-board-pack', 'architecture-decision-record', 'high-level-design'],
+    related: ['architecture-review-board-pack', 'architecture-decision-record', 'high-level-design', 'arc42-architecture-document'],
   },
   {
     slug: 'post-incident-review',
@@ -125,6 +125,45 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     walkthroughs: ['arb-decision-flow', 'togaf-phase-a', 'gap-analysis', 'building-blocks-abb-sbb', 'well-architected-tradeoffs'],
     cheatsheets: ['archimate-notation', 'c4-model', 'togaf-adm'],
     related: ['solution-architecture-document', 'architecture-decision-record', 'architecture-principles'],
+  },
+  {
+    slug: 'arc42-architecture-document',
+    inShort:
+      'An architecture document organised on arc42, the widely used 12-section structure for describing software and solution architecture. It runs from goals, constraints and context through building blocks, runtime and deployment to decisions, quality requirements and risks. This free Word template keeps the arc42 sections and adds our own guidance and example tables in each.',
+    about: [
+      'Choose this version if your team or client already works with arc42, or you want a structure that many architects will recognise. Choose our Solution Architecture Document instead if you need business case, costs and approval sections built in: arc42 focuses on the architecture itself.',
+      'arc42 was created by Gernot Starke and Peter Hruschka and is shared under CC BY-SA 4.0. This template adapts it, so it is shared under the same licence: you can use it freely, including for clients, but if you pass on the template or your own version of it, keep the credit notice and the same licence. The architecture documents you write with it are yours and are not covered by the licence.',
+    ],
+    faqs: [
+      {
+        question: 'What is arc42?',
+        answer: 'arc42 is a free, open template for documenting software and solution architecture, created by Gernot Starke and Peter Hruschka. It splits a document into 12 sections, from introduction and goals to a glossary, so readers always know where to find context, structure, runtime behaviour, deployment, decisions and risks. Its official site is arc42.org.',
+      },
+      {
+        question: 'Is this the official arc42 template?',
+        answer: 'No. It keeps arc42\'s 12 sections and headings, but the guidance text, prompts, example tables and layout are written by Techies Help. The arc42 authors don\'t endorse it. The original templates, in many formats and languages, are on arc42.org.',
+      },
+      {
+        question: 'Can I use this template at work, including commercially?',
+        answer: 'Yes. It is free under the Creative Commons Attribution-ShareAlike 4.0 licence (CC BY-SA 4.0), because it adapts arc42, which uses that licence. Use it for your own organisation or for clients. If you share the template or a changed version of it outside your organisation, keep the licence and credit notice on the document control page and share it under CC BY-SA 4.0. What you write in it is yours.',
+      },
+      {
+        question: 'Which sections should I fill in first?',
+        answer: 'Introduction and goals (1), context and scope (3) and the building block view (5). With those three done well, a reader knows what the system is for, where its boundaries are and what it is made of. Add the rest as the design firms up.',
+      },
+      {
+        question: 'How do I remove all the guidance notes at once?',
+        answer: 'Click in any guidance note, then Home → Select → Select All Text With Similar Formatting, and press Delete. The notes use their own Guidance style, so the licence notice and everything else stay.',
+      },
+      COMMON.rebrand('Word'),
+      COMMON.fonts,
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['architecture-diagram-generator', 'nfr-builder', 'adr-generator', 'well-architected-checklist'],
+    articles: ['writing-non-functional-requirements', 'architecture-decision-records-guide', 'c4-vs-archimate-architecture-diagrams'],
+    walkthroughs: ['c4-zoom', 'request-through-all-layers', 'stakeholders-viewpoints'],
+    related: ['solution-architecture-document', 'architecture-decision-record', 'high-level-design', 'archimate-c4-diagram-kit'],
   },
   {
     slug: 'high-level-design',
