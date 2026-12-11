@@ -14,7 +14,7 @@ import type { GuideSeed } from '.'
 
 const AUTH = 'https://learn.microsoft.com/en-us/entra/identity/authentication'
 const S = {
-  passkey: { title: 'Enable passkeys (FIDO2) for your organisation', url: `${AUTH}/how-to-enable-passkey-fido2` },
+  passkey: { title: 'Enable passkeys (FIDO2) for your organisation', url: `${AUTH}/how-to-authentication-passkeys-fido2` },
   authenticator: { title: 'Enable passkeys in Microsoft Authenticator', url: `${AUTH}/how-to-enable-authenticator-passkey` },
   tap: { title: 'Configure a Temporary Access Pass', url: `${AUTH}/howto-authentication-temporary-access-pass` },
   campaign: { title: 'Run a registration campaign', url: `${AUTH}/how-to-mfa-registration-campaign` },
