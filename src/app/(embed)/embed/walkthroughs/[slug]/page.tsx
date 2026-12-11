@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getNotations, getWalkthrough } from '@/lib/data'
+import { getWalkthrough } from '@/lib/data'
 import { absoluteUrl } from '@/lib/site'
 import WalkthroughPlayer from '@/walkthroughs/Player'
 import { getScene } from '@/walkthroughs/scenes'
@@ -22,7 +22,7 @@ export default async function EmbedWalkthrough({ params, searchParams }: P) {
   return (
     <main className="embed-main">
       <h1 className="sr-only">{scene.title}</h1>
-      <WalkthroughPlayer scene={scene} query={query} archimate4={(await getNotations()).archimate4} embed />
+      <WalkthroughPlayer scene={scene} query={query} embed />
       <p className="embed-credit">
         <a href={absoluteUrl(`/walkthroughs/${slug}`)} target="_blank" rel="noopener">{scene.title}</a> · <a href={absoluteUrl('/')} target="_blank" rel="noopener">techieshelp.com</a>
       </p>

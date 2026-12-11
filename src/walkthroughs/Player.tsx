@@ -12,7 +12,7 @@ import { hasArchimate, sceneIn4 } from './archimate4'
 import { kindHelp, type KindHelp } from '../reference/kinds'
 import CodePanel from './CodePanel'
 
-type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean; /** Offer “View in ArchiMate 4” (Site settings → Diagram notations). */ archimate4?: boolean }
+type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean }
 const SPEEDS = [0.5, 1, 1.5, 2]
 const DEPTHS: CaptionDepth[] = ['beginner', 'practitioner', 'expert']
 
@@ -22,11 +22,12 @@ const themeNow = (): Theme => (typeof document !== 'undefined' && document.docum
  * The walkthrough player. The SVG is built once per theme; each animation frame only sets attributes
  * on it (no React render per frame). Step is in the URL (?step=4), so a shared link opens paused there.
  */
-export default function WalkthroughPlayer({ scene: authored, query, embed, archimate4 = true }: Props) {
+export default function WalkthroughPlayer({ scene: authored, query, embed }: Props) {
   const uid = `wt${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
   const [url, setUrl] = useUrlState({ step: 1, x: '', depth: 'practitioner', am: '' }, query as Record<string, string>)
   // “View in ArchiMate 4” (AM4): the scene is authored in 3.2 and converted on screen; ?am=4 deep-links to it.
-  const am4Offered = archimate4 && hasArchimate(authored)
+  // Always offered: the Site settings notation switches apply to the designer tools only (Chalks, 11 Dec 2026).
+  const am4Offered = hasArchimate(authored)
   const v4 = useMemo(() => (am4Offered && url.am === '4' ? sceneIn4(authored) : null), [am4Offered, url.am, authored])
   const source = v4?.scene ?? authored
   const total = source.steps.length

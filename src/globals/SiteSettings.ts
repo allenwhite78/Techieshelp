@@ -89,12 +89,12 @@ export const SiteSettings: GlobalConfig = {
         },
         {
           label: 'Diagram notations',
-          description: 'Switch notations off across the diagram tools (the Diagram Generator now, Diagram Studio as it lands) without a code change, for example if a trademark or licence holder asks. Saved diagrams keep their data; switched-off shapes and exports are simply not offered. Walkthroughs aren’t affected.',
+          description: 'Switch notations off in the designer only: the Diagram Generator now, and Diagram Studio as it lands. Use it if a trademark or licence holder asks. Saved diagrams keep their data; switched-off shapes and exports are simply not offered. Walkthroughs, reference pages, cheat sheets and templates are never affected.',
           fields: [
             { name: 'notationArchimate', label: 'ArchiMate 3.2', type: 'checkbox', defaultValue: true, admin: { description: 'Off: the ArchiMate view, its colours and the ArchiMate exports (Exchange XML, PlantUML ArchiMate) are hidden; the coloured systems map and C4 stay.' } },
-            { name: 'notationArchimate4', label: 'ArchiMate 4', type: 'checkbox', defaultValue: true, admin: { description: 'Off: ArchiMate 4 isn’t offered (ArchiMate 3.2 is unaffected). Also off whenever ArchiMate 3.2 is off.' } },
-            { name: 'notationAws', label: 'AWS Architecture Icons', type: 'checkbox', defaultValue: true, admin: { description: 'For Diagram Studio. Walkthroughs keep their own icons.' } },
-            { name: 'notationAzure', label: 'Azure architecture icons', type: 'checkbox', defaultValue: true, admin: { description: 'For Diagram Studio. Walkthroughs keep their own icons.' } },
+            { name: 'notationArchimate4', label: 'ArchiMate 4', type: 'checkbox', defaultValue: true, admin: { description: 'Off: the designer doesn’t offer ArchiMate 4 (ArchiMate 3.2 is unaffected). Also off whenever ArchiMate 3.2 is off. The “View in ArchiMate 4” switch in walkthroughs always stays.' } },
+            { name: 'notationAws', label: 'AWS Architecture Icons', type: 'checkbox', defaultValue: true, admin: { description: 'For Diagram Studio only. Walkthroughs keep their own icons.' } },
+            { name: 'notationAzure', label: 'Azure architecture icons', type: 'checkbox', defaultValue: true, admin: { description: 'For Diagram Studio only. Walkthroughs keep their own icons.' } },
           ],
         },
         {

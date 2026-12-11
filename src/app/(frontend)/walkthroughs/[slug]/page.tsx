@@ -9,7 +9,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import ShareBar from '@/components/ShareBar'
 import { AppCard, ArticleCard } from '@/components/Cards'
-import { getNotations, getWalkthrough } from '@/lib/data'
+import { getWalkthrough } from '@/lib/data'
 import { objs } from '@/lib/taxonomy'
 import { faqLd, pageMeta, walkthroughLd } from '@/lib/seo'
 import { Faq, InShort, KeyPoints } from '@/components/Blocks'
@@ -125,7 +125,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
         <InShort text={inShort} />
       </div>
 
-      <WalkthroughPlayer scene={scene} query={query} archimate4={(await getNotations()).archimate4} />
+      <WalkthroughPlayer scene={scene} query={query} />
 
       <ul className="wt-legend" aria-label="Notation used">
         <li><b>Key</b></li>

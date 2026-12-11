@@ -3339,15 +3339,15 @@ export interface SiteSetting {
    */
   notationArchimate?: boolean | null;
   /**
-   * Off: ArchiMate 4 isn’t offered (ArchiMate 3.2 is unaffected). Also off whenever ArchiMate 3.2 is off.
+   * Off: the designer doesn’t offer ArchiMate 4 (ArchiMate 3.2 is unaffected). Also off whenever ArchiMate 3.2 is off. The “View in ArchiMate 4” switch in walkthroughs always stays.
    */
   notationArchimate4?: boolean | null;
   /**
-   * For Diagram Studio. Walkthroughs keep their own icons.
+   * For Diagram Studio only. Walkthroughs keep their own icons.
    */
   notationAws?: boolean | null;
   /**
-   * For Diagram Studio. Walkthroughs keep their own icons.
+   * For Diagram Studio only. Walkthroughs keep their own icons.
    */
   notationAzure?: boolean | null;
   heroEyebrow?: string | null;
