@@ -1963,3 +1963,11 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 
 /* ArchiMate 4 view: what changed */
 .am4-changes li b { font-weight: 600; }
+
+/* Walkthrough player: What changed in ArchiMate 4 */
+.wt-am4 { margin: 10px 0 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
+.wt-am4 summary { cursor: pointer; font-weight: 600; }
+.wt-am4 ul { margin: 8px 0 4px; padding-left: 18px; }
+.wt-am4 li { margin: 3px 0; }
+.wt-am4 li.warn { color: var(--amber, #B7791F); }
+.wt-am4 p { margin: 6px 0 0; font-size: 13px; }

@@ -8,10 +8,11 @@ import { decodeExplore, encodeExplore, litFor, type ExploreState, type Lit } fro
 import { exploreOps, sceneGraph } from '@/viewer/walkthrough'
 import { atDepth, finalFrame, focusView, frameAt, hasDepths, stateAfter, stepDuration, type Persist } from './state'
 import { DEPTH_LABELS, type CaptionDepth, type CloudId, type Scene } from './types'
+import { hasArchimate, sceneIn4 } from './archimate4'
 import { kindHelp, type KindHelp } from '../reference/kinds'
 import CodePanel from './CodePanel'
 
-type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean }
+type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean; /** Offer “View in ArchiMate 4” (Site settings → Diagram notations). */ archimate4?: boolean }
 const SPEEDS = [0.5, 1, 1.5, 2]
 const DEPTHS: CaptionDepth[] = ['beginner', 'practitioner', 'expert']
 
@@ -21,10 +22,14 @@ const themeNow = (): Theme => (typeof document !== 'undefined' && document.docum
  * The walkthrough player. The SVG is built once per theme; each animation frame only sets attributes
  * on it (no React render per frame). Step is in the URL (?step=4), so a shared link opens paused there.
  */
-export default function WalkthroughPlayer({ scene: source, query, embed }: Props) {
+export default function WalkthroughPlayer({ scene: authored, query, embed, archimate4 = true }: Props) {
   const uid = `wt${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
+  const [url, setUrl] = useUrlState({ step: 1, x: '', depth: 'practitioner', am: '' }, query as Record<string, string>)
+  // “View in ArchiMate 4” (AM4): the scene is authored in 3.2 and converted on screen; ?am=4 deep-links to it.
+  const am4Offered = archimate4 && hasArchimate(authored)
+  const v4 = useMemo(() => (am4Offered && url.am === '4' ? sceneIn4(authored) : null), [am4Offered, url.am, authored])
+  const source = v4?.scene ?? authored
   const total = source.steps.length
-  const [url, setUrl] = useUrlState({ step: 1, x: '', depth: 'practitioner' }, query as Record<string, string>)
   // Caption depth (Diagram Studio §7): Beginner, Practitioner (default) or Expert, when the walkthrough has them.
   const depths = hasDepths(source)
   const depth: CaptionDepth = depths && (url.depth === 'beginner' || url.depth === 'expert') ? url.depth : 'practitioner'
@@ -450,6 +455,15 @@ export default function WalkthroughPlayer({ scene: source, query, embed }: Props
               ))}
             </div>
           )}
+          {am4Offered && (
+            <div className="wt-depth" role="group" aria-label="ArchiMate version">
+              {(['', '4'] as const).map((v) => (
+                <button key={v || '3.2'} type="button" className={`chip-btn${(url.am === '4') === (v === '4') ? ' on' : ''}`} aria-pressed={(url.am === '4') === (v === '4')} onClick={() => setUrl({ am: v })} title={v ? 'Show this walkthrough in ArchiMate 4 (guidance)' : 'Show it as authored, in ArchiMate 3.2'}>
+                  {v ? 'ArchiMate 4' : 'ArchiMate 3.2'}
+                </button>
+              ))}
+            </div>
+          )}
           <label className="wt-reduced" title="Show each step without movement">
             <input type="checkbox" checked={reduced} onChange={(e) => setReduced(e.target.checked)} /> Reduce motion
           </label>
@@ -479,6 +493,19 @@ export default function WalkthroughPlayer({ scene: source, query, embed }: Props
           )}
         </div>
       </div>
+      {v4 && (
+        <details className="wt-am4" open={!embed}>
+          <summary>What changed in ArchiMate 4{v4.changes.length ? ` (${v4.changes.reduce((n, c) => n + c.count, 0)})` : ''}</summary>
+          {v4.changes.length || v4.noEquivalent.length || v4.check.length ? (
+            <ul>
+              {v4.changes.map((c) => <li key={`${c.from}-${c.to}`}><b>{c.from} → {c.to}</b>{c.count > 1 ? ` (${c.count})` : ''}: {c.names.slice(0, 4).join(', ')}{c.names.length > 4 ? '…' : ''}. {c.rule}</li>)}
+              {v4.noEquivalent.map((l) => <li key={l} className="warn">{l}</li>)}
+              {v4.check.map((l) => <li key={l} className="warn">Check: {l} doesn’t fit the ArchiMate 4 guidance rules.</li>)}
+            </ul>
+          ) : <p>Nothing changes: every element in this walkthrough is the same in ArchiMate 4.</p>}
+          <p className="muted">The walkthrough is written in ArchiMate 3.2; this is an on-screen conversion. ArchiMate 4 is shown as guidance, built from public summaries of the specification. Captions still use the 3.2 names.</p>
+        </details>
+      )}
       {(job || exportErr) && (
         <div className="wt-job" role="status">
           {job && <>
