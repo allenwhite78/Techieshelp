@@ -1,6 +1,6 @@
 import type { Scene } from '../../walkthroughs/types'
 
-/** G2 Defender for Endpoint onboarding: Defender and Intune are connected; an EDR policy delivers the onboarding package to enrolled Windows devices, which then report to Defender. */
+/** G2 Defender for Endpoint onboarding: Defender and Intune are connected; an EDR policy delivers the onboarding package to enrolled Windows devices, which then report to Defender. Defender for Endpoint uses a generic node: the Azure Defender icon prints “Microsoft Defender for Cloud”. */
 export const mdeOnboardingScene: Scene = {
   slug: 'guide-mde-onboarding',
   title: 'Defender for Endpoint onboarding',
@@ -9,7 +9,7 @@ export const mdeOnboardingScene: Scene = {
   notation: 'azure',
   canvas: { w: 1150, h: 520 },
   nodes: [
-    { id: 'defender', kind: 'azure:defender', label: 'Defender for Endpoint', sublabel: 'Intune connection: On', x: 40, y: 200, w: 250, h: 104 },
+    { id: 'defender', kind: 'net:server', label: 'Defender for Endpoint', sublabel: 'Intune connection: On', x: 40, y: 200, w: 250, h: 104 },
     { id: 'intune', kind: 'azure:intune', label: 'Intune', sublabel: '{{policyName}}', x: 450, y: 200, w: 250, h: 104 },
     { id: 'devices', kind: 'azure:devices', label: 'Windows devices', sublabel: '{{pilotGroup}}', x: 860, y: 200, w: 250, h: 104 },
   ],
