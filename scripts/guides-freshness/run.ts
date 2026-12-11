@@ -23,7 +23,7 @@ import { fill } from '../../src/guides/template'
 import type { Fingerprint, FreshnessSignal, GuideData, GuideStep, Severity, Signal } from '../../src/guides/types'
 import {
   RELEASE_WATCH, checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, newMajor, parseCli, parsePowerShell,
-  planTasks, reviewDue, robotsDisallows, setupProblem, stateOf, type CliHelp, type Hop, type PsCall,
+  planTasks, recheckDue, RECHECK_DAYS, reviewDue, robotsDisallows, setupProblem, stateOf, type CliHelp, type Hop, type PsCall,
 } from './checks'
 
 const args = process.argv.slice(2)
@@ -211,6 +211,7 @@ async function checkGuide(g: Guide, tags: Record<string, string>, ps: Map<string
   const skipped: string[] = []
 
   if (!SEEDS && reviewDue(g.lastReviewedAt, g.reviewIntervalDays, NOW)) add({ signal: 'reviewDue', severity: 'low', detail: `Last reviewed ${g.lastReviewedAt?.slice(0, 10) ?? 'never'}; interval ${g.reviewIntervalDays ?? 180} days` })
+  else if (!SEEDS && recheckDue(g.lastReviewedAt, NOW)) add({ signal: 'reviewDue', severity: 'low', detail: `${RECHECK_DAYS}-day re-check: last reviewed ${g.lastReviewedAt?.slice(0, 10)}. Check portal paths, setting labels and rollbacks against the sources, then mark the guide reviewed.` })
 
   const urls = [...new Set(g.steps.flatMap((s) => (s.sources ?? []).map((x) => x.url)))]
   for (const url of urls) {

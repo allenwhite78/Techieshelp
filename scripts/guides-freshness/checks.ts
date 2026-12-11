@@ -13,6 +13,15 @@ export function reviewDue(lastReviewedAt: string | null | undefined, intervalDay
   return now.getTime() - new Date(lastReviewedAt).getTime() > (intervalDays ?? 180) * 86_400_000
 }
 
+/**
+ * Focus plan C.2.4: vendor portals move faster than the review interval, so every guide is re-checked 30 days
+ * after it was last reviewed (for a new guide, 30 days after publishing, which sets lastReviewedAt).
+ */
+export const RECHECK_DAYS = 30
+export function recheckDue(lastReviewedAt: string | null | undefined, now = new Date(), days = RECHECK_DAYS): boolean {
+  return reviewDue(lastReviewedAt, days, now)
+}
+
 // ---------- Source fingerprints ----------
 
 const meta = (html: string, name: string): string | undefined => {

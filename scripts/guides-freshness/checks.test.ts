@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, reviewDue, robotsDisallows, setupProblem, stateOf, worksWithMajor } from './checks'
+import { checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, recheckDue, reviewDue, robotsDisallows, setupProblem, stateOf, worksWithMajor } from './checks'
 import { scopeBotUpdate, BotScopeError } from '../../src/guides/botScope'
 import { FIXTURE_GUIDE } from '../../src/guides/fixtures'
 import { mergeReport, parseReport } from '../../src/guides/report'
@@ -12,6 +12,12 @@ describe('review due', () => {
     expect(reviewDue('2026-09-01T00:00:00Z', 90, now)).toBe(true)
     expect(reviewDue('2026-11-01T00:00:00Z', 90, now)).toBe(false)
     expect(reviewDue(null, 90, now)).toBe(true)
+  })
+  it('flags the 30-day re-check (C.2.4) from the last review, or from publishing for a new guide', () => {
+    const at = new Date('2026-12-11T06:00:00Z')
+    expect(recheckDue('2026-11-10T00:00:00Z', at)).toBe(true)
+    expect(recheckDue('2026-11-12T00:00:00Z', at)).toBe(false)
+    expect(recheckDue(null, at)).toBe(true)
   })
 })
 
