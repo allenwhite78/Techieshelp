@@ -15,6 +15,7 @@ import { paletteFor, searchPalette, type PaletteItem } from './palette'
 import { groupStyle, manifestUrl, type CloudVendor, type StudioIcon } from './cloud'
 import { getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setLastOpened, takeHandoff, type Snapshot } from './store'
 import { projectFromTemplate, TEMPLATES } from './templates'
+import { TabLock } from './tabLock'
 
 const typeLabel = (e: StudioElement) => (e.notation === 'archimate' ? ELEMENT[e.type]?.label ?? e.type : e.notation === 'c4' ? C4_NAMES[e.type] ?? e.type : groupStyle(e.notation, e.type)?.label ?? e.technology ?? e.type)
 
@@ -56,6 +57,13 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   const [memoryOnly, setMemoryOnly] = useState(false)
   const [snapshots, setSnapshots] = useState<Snapshot[] | null>(null)
   const [status, setStatus] = useState('')
+  // Another tab is editing this project (cross-tab lock): this tab only shows it until it takes over.
+  const [readOnly, setReadOnly] = useState(false)
+  const readOnlyRef = useRef(false)
+  const lock = useRef<TabLock | null>(null)
+  const appRef = useRef<HTMLDivElement>(null)
+  const [canFull, setCanFull] = useState(false)
+  const [isFull, setIsFull] = useState(false)
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const nameInput = useRef<HTMLInputElement>(null)
   const menuFirst = useRef<HTMLButtonElement>(null)
@@ -64,13 +72,14 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
 
   /** Show and autosave a new state. `before` records one undo step. */
   const put = useCallback((next: StudioProject, before?: StudioProject) => {
+    if (readOnlyRef.current) { setStatus('Read-only: this project is being edited in another tab'); return }
     const stamped = { ...next, updatedAt: new Date().toISOString() }
     if (before) { hist.current = record(hist.current, before); syncHist() }
     projectRef.current = stamped
     setProject(stamped)
     if (saveTimer.current) clearTimeout(saveTimer.current)
     setStatus('Saving…')
-    saveTimer.current = setTimeout(() => { void saveProject(stamped).then(() => setStatus('Saved')) }, 600)
+    saveTimer.current = setTimeout(() => { void saveProject(stamped).then(() => { setStatus('Saved'); lock.current?.saved() }) }, 600)
   }, [])
 
   /** Apply a change with one undo step. */
@@ -82,10 +91,13 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   }, [put])
 
   /** Typing in a field: one undo step when the field gains focus, then live updates. */
-  const typingStart = () => { if (projectRef.current) { hist.current = record(hist.current, projectRef.current); syncHist() } }
+  const typingStart = () => { if (projectRef.current && !readOnlyRef.current) { hist.current = record(hist.current, projectRef.current); syncHist() } }
   const typing = (fn: (p: StudioProject) => StudioProject) => { const cur = projectRef.current; if (cur) put(fn(cur)) }
 
   const open = useCallback(async (p: StudioProject) => {
+    const mine = lock.current ? await lock.current.open(p.id) : true
+    readOnlyRef.current = !mine
+    setReadOnly(!mine)
     projectRef.current = p
     hist.current = emptyHistory(); syncHist()
     setProject(p); setViewId(p.views[0]?.id ?? ''); setSelected([]); setSelectedRel(null); setPicker(false); setSnapshots(null); setArmed(null)
@@ -136,7 +148,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   // Automatic hourly snapshot while the project is open.
   useEffect(() => {
     if (!project) return
-    const t = setInterval(() => { if (projectRef.current) void saveSnapshot(projectRef.current, 'Automatic (hourly)') }, 60 * 60 * 1000)
+    const t = setInterval(() => { if (projectRef.current && !readOnlyRef.current) void saveSnapshot(projectRef.current, 'Automatic (hourly)') }, 60 * 60 * 1000)
     return () => clearInterval(t)
   }, [project?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -167,6 +179,50 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   }, [doUndo, doRedo])
 
   useEffect(() => { if (menu) menuFirst.current?.focus() }, [menu])
+
+  // Cross-tab lock: one editing tab per project.
+  useEffect(() => {
+    const l = new TabLock({
+      onReadOnly: () => { readOnlyRef.current = true; setReadOnly(true); setStatus('Read-only') },
+      onRemoteSave: (id) => {
+        void getProject(id).then((p) => { if (p && projectRef.current?.id === id) { projectRef.current = p; setProject(p) } })
+      },
+    })
+    lock.current = l
+    return () => { l.close(); lock.current = null }
+  }, [])
+  const takeOver = async () => {
+    const id = projectRef.current?.id
+    if (!id) return
+    const latest = await getProject(id)
+    lock.current?.claim()
+    readOnlyRef.current = false
+    setReadOnly(false)
+    hist.current = emptyHistory(); syncHist()
+    if (latest) { projectRef.current = latest; setProject(latest) }
+    setStatus('Editing here')
+  }
+
+  // Full screen (decision-studio-landing.md §6): the button and F; Escape is the browser's own exit.
+  useEffect(() => {
+    setCanFull(Boolean(document.fullscreenEnabled && typeof Element.prototype.requestFullscreen === 'function'))
+    const on = () => setIsFull(Boolean(document.fullscreenElement))
+    document.addEventListener('fullscreenchange', on)
+    return () => document.removeEventListener('fullscreenchange', on)
+  }, [])
+  const toggleFull = useCallback(() => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => {})
+    else appRef.current?.requestFullscreen().catch(() => setCanFull(false))
+  }, [])
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 'f' || e.ctrlKey || e.metaKey || e.altKey || isTyping(e.target) || !canFull) return
+      e.preventDefault()
+      toggleFull()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [canFull, toggleFull])
 
   // The AWS and Azure icon lists are fetched only when the Shapes panel is open (about 60 KB each).
   useEffect(() => {
@@ -235,7 +291,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   }
 
   const canvasKey = (e: KeyboardEvent<HTMLDivElement>, centre: { x: number; y: number }) => {
-    if (!view) return
+    if (!view || readOnlyRef.current) return
     if (e.key === 'Escape') { setArmed(null); select([]); return }
     if (e.key === 'Enter' && armed) { e.preventDefault(); place(armed, centre.x, centre.y); return }
     if ((e.key === 'Delete' || e.key === 'Backspace') && (selected.length || selectedRel)) {
@@ -267,7 +323,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   if (loading) return <div className="sd-loading"><p>Opening Diagram Studio…</p><p className="muted">Draw architecture diagrams in your browser with AWS and Azure icons, C4 or ArchiMate, starting from ready-made templates. Your projects are saved on this device, not on our servers.</p></div>
 
   return (
-    <div className="sd-app">
+    <div className={`sd-app${readOnly ? ' read-only' : ''}`} ref={appRef}>
       <header className="sd-bar">
         <Link href="/" className="sd-logo" title="Back to Techies Help">th</Link>
         {project ? (
@@ -278,14 +334,15 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
           <button type="button" className="btn ghost sm" onClick={() => setPicker(true)}>New</button>
           <Link className="btn ghost sm" href="/studio/projects">Projects</Link>
           {project && <>
-            <button type="button" className="btn ghost sm" onClick={doUndo} disabled={!histSize.past} title="Undo (Ctrl+Z)">Undo</button>
-            <button type="button" className="btn ghost sm" onClick={doRedo} disabled={!histSize.future} title="Redo (Ctrl+Y)">Redo</button>
+            <button type="button" className="btn ghost sm" onClick={doUndo} disabled={readOnly || !histSize.past} title="Undo (Ctrl+Z)">Undo</button>
+            <button type="button" className="btn ghost sm" onClick={doRedo} disabled={readOnly || !histSize.future} title="Redo (Ctrl+Y)">Redo</button>
             <details className="sd-help">
               <summary className="btn ghost sm">Project</summary>
               <div className="sd-help-menu">
                 <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); void saveSnapshot(project, 'Saved by you').then(() => setStatus('Snapshot saved')) }}>Save a snapshot</button>
                 <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); void listSnapshots(project.id).then(setSnapshots) }}>Version history</button>
                 <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); download(projectFileName(project), JSON.stringify(project, null, 2)) }}>Download project file</button>
+                <a href={`/studio?project=${encodeURIComponent(project.id)}`} target="_blank" rel="noopener">Open in new tab ↗</a>
               </div>
             </details>
           </>}
@@ -300,10 +357,17 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
             </div>
           </details>
         </nav>
+        {canFull && <button type="button" className="btn ghost sm" onClick={toggleFull} aria-pressed={isFull} title="Full screen (F)">{isFull ? 'Exit full screen' : 'Full screen'}</button>}
         <span className="sd-status muted" role="status">{status}</span>
         <Link href="/" className="btn ghost sm sd-back">Back to Techies Help</Link>
       </header>
 
+      {readOnly && project && (
+        <p className="sd-banner sd-locked" role="status">
+          This project is open for editing in another tab, so it’s read-only here and follows that tab’s changes. Switch to that tab, or
+          {' '}<button type="button" className="btn sm" onClick={() => void takeOver()}>Take over editing here</button>
+        </p>
+      )}
       {memoryOnly && <p className="sd-banner" role="alert">This browser isn’t letting us save projects, so your work only lasts until you close this tab. Use <b>Project → Download project file</b> to keep a copy.</p>}
 
       {project && view ? (
@@ -390,6 +454,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
               selected={selected}
               selectedRel={selectedRel}
               armed={armed}
+              readOnly={readOnly}
               onSelect={(ids, r) => select(ids, r ?? null)}
               onChange={(next, before) => put(next, before)}
               onPlace={place}
@@ -406,6 +471,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
             <h2 className="sd-h">Properties</h2>
             {el ? (
               <form onSubmit={(e) => e.preventDefault()}>
+                <fieldset className="sd-fs" disabled={readOnly}>
                 <p className="muted">{NOTATION_LABELS[el.notation]} · {typeLabel(el)}</p>
                 <label>Name<input ref={nameInput} value={el.name} maxLength={200} onFocus={typingStart} onChange={(e) => typing((p) => updateElement(p, el.id, { name: e.target.value }))} /></label>
                 {el.notation === 'c4' && <label>Technology<input value={el.technology ?? ''} maxLength={120} onFocus={typingStart} onChange={(e) => typing((p) => updateElement(p, el.id, { technology: e.target.value }))} /></label>}
@@ -435,9 +501,11 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
                   {onView.has(el.id) && <button type="button" className="btn ghost sm" onClick={() => { change((p) => removeFromView(p, view.id, [el.id])); select([]) }}>Remove from view</button>}
                   <button type="button" className="btn ghost sm sd-danger" onClick={() => { if (confirm(`Delete “${el.name}” from the whole project, with its relationships?`)) { change((p) => removeFromModel(p, [el.id])); select([]) } }}>Delete from model</button>
                 </div>
+                </fieldset>
               </form>
             ) : rel ? (
               <form onSubmit={(e) => e.preventDefault()}>
+                <fieldset className="sd-fs" disabled={readOnly}>
                 <p className="muted">{rel.notation === 'archimate' ? `ArchiMate · ${RELATION[rel.type]?.label ?? rel.type}` : 'Relationship'}</p>
                 <p>{nameOf(rel.source)} → {nameOf(rel.target)}</p>
                 {rel.notation === 'archimate' && RELATION[rel.type]?.note && <p className="muted">{RELATION[rel.type]!.note}</p>}
@@ -447,6 +515,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
                   <button type="button" className="btn ghost sm" onClick={() => { change((p) => removeFromView(p, view.id, [rel.id])); select([]) }}>Remove from view</button>
                   <button type="button" className="btn ghost sm sd-danger" onClick={() => { change((p) => removeFromModel(p, [rel.id])); select([]) }}>Delete from model</button>
                 </div>
+                </fieldset>
               </form>
             ) : selected.length > 1 ? (
               <div>

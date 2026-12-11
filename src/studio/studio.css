@@ -111,3 +111,8 @@ input.sd-name:hover, input.sd-name:focus { border-color: var(--line); }
 .sd-shape img { flex: none; }
 .sd-shape-aws { border-left: 3px solid #ED7100; }
 .sd-shape-azure { border-left: 3px solid #0078D4; }
+.sd-fs { border: 0; padding: 0; margin: 0; min-width: 0; }
+.sd-locked { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.sd-app.read-only .sd-palette, .sd-app.read-only .sd-add { opacity: 0.5; pointer-events: none; }
+.sd-app:fullscreen { background: var(--bg); overflow: auto; }
+.sd-app:fullscreen .sd-side, .sd-app:fullscreen .sd-props { max-height: calc(100vh - 52px); }

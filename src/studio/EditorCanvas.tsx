@@ -20,6 +20,8 @@ type Props = {
   selected: string[]
   selectedRel: string | null
   armed: PaletteItem | null
+  /** Another tab is editing: select and look, but no changes. */
+  readOnly?: boolean
   onSelect: (ids: string[], rel?: string | null) => void
   /** A finished drag: the project before it and after it (one undo step). */
   onChange: (next: StudioProject, before: StudioProject) => void
@@ -49,7 +51,7 @@ export default function EditorCanvas(p: Props) {
   }, [view])
 
   const svg = useMemo(
-    () => renderView(shown, p.viewId, { bounds, edit: { selected: p.selected, selectedRel: p.selectedRel, preview: drag?.kind === 'connect' ? { from: drag.from, x: drag.x, y: drag.y } : null, target: drag?.kind === 'connect' ? drag.target : null } }),
+    () => renderView(shown, p.viewId, { bounds, edit: { selected: p.readOnly ? [] : p.selected, selectedRel: p.selectedRel, preview: drag?.kind === 'connect' ? { from: drag.from, x: drag.x, y: drag.y } : null, target: drag?.kind === 'connect' ? drag.target : null } }),
     [shown, p.viewId, bounds, p.selected, p.selectedRel, drag],
   )
 
@@ -68,6 +70,12 @@ export default function EditorCanvas(p: Props) {
     ref.current?.focus({ preventScroll: true })
     const t = e.target as Element
     const at = toModel(e.clientX, e.clientY)
+    if (p.readOnly) {
+      const rel0 = t.closest('[data-rel]')?.getAttribute('data-rel')
+      const id0 = t.closest('[data-el]')?.getAttribute('data-el')
+      if (rel0) p.onSelect([], rel0); else p.onSelect(id0 ? [id0] : [])
+      return
+    }
     const handle = t.closest('[data-handle]')?.getAttribute('data-handle')
     const one = p.selected.length === 1 ? p.selected[0]! : null
     if (handle === 'resize' && one) {
@@ -147,9 +155,9 @@ export default function EditorCanvas(p: Props) {
       onPointerMove={move}
       onPointerUp={up}
       onPointerCancel={() => { setDrag(null); setDraft(null) }}
-      onDoubleClick={(e) => { const id = (e.target as Element).closest('[data-el]')?.getAttribute('data-el'); if (id) p.onRename(id) }}
+      onDoubleClick={(e) => { if (p.readOnly) return; const id = (e.target as Element).closest('[data-el]')?.getAttribute('data-el'); if (id) p.onRename(id) }}
       onKeyDown={(e) => p.onKeyDown(e, { x: bounds.x + bounds.w / 2, y: bounds.y + bounds.h / 2 })}
-      onDragOver={(e) => { if (e.dataTransfer.types.includes(PALETTE_MIME)) e.preventDefault() }}
+      onDragOver={(e) => { if (!p.readOnly && e.dataTransfer.types.includes(PALETTE_MIME)) e.preventDefault() }}
       onDrop={(e) => {
         const raw = e.dataTransfer.getData(PALETTE_MIME)
         if (!raw) return
