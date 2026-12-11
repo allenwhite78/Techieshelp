@@ -20,7 +20,7 @@ export const purviewRetentionScene: Scene = {
     { id: 'toMail', from: 'policy', to: 'exchange', kind: 'net:link', route: 'straight' },
     { id: 'toFiles', from: 'policy', to: 'spo', kind: 'net:link', route: 'straight' },
     { id: 'toTeams', from: 'teamsPolicy', to: 'teams', kind: 'net:link', route: 'straight', hidden: true },
-    { id: 'delete', from: 'users', to: 'spo', kind: 'net:flow', route: 'straight', text: 'delete' },
+    { id: 'delete', from: 'users', to: 'spo', kind: 'net:flow', route: 'straight', text: 'deletes' },
   ],
   steps: [
     { id: 'cover', title: 'One policy for mail and files', caption: '{{policyName}} covers every mailbox, site and OneDrive.', actions: [{ do: 'badge', target: 'policy', text: 'static scope', tone: 'ok' }] },

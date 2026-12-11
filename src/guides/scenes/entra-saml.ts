@@ -17,7 +17,7 @@ export const entraSamlScene: Scene = {
   edges: [
     { id: 'open', from: 'users', to: 'app', kind: 'net:flow', route: 'straight', text: 'open app' },
     { id: 'redirect', from: 'app', to: 'entra', kind: 'net:flow', route: 'straight', text: 'Login URL' },
-    { id: 'post', from: 'entra', to: 'app', kind: 'net:flow', fromSide: 'bottom', toSide: 'bottom', route: 'ortho', text: 'Reply URL', hidden: true },
+    { id: 'post', from: 'entra', to: 'app', kind: 'net:flow', fromSide: 'bottom', toSide: 'bottom', route: [[985, 380], [565, 380]], text: 'Reply URL', hidden: true },
     { id: 'signs', from: 'cert', to: 'entra', kind: 'net:link', fromSide: 'bottom', toSide: 'top', route: 'straight', hidden: true },
   ],
   steps: [
