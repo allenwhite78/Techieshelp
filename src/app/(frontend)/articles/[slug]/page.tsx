@@ -139,7 +139,7 @@ export default async function ArticlePage({ params }: P) {
                   <section className="xp-panel">
                     <RichText data={p.body} ctx={{ categoryIds: catIds, citations: cites.length }} ids={headingMap} />
                   </section>
-                  {p.adAfter && <AdSlot slot="article-inline" categoryIds={catIds} className="slot-pad" />}
+                  {p.adAfter && <AdSlot pageType="article" position="inline" categoryIds={catIds} className="slot-pad" />}
                 </Fragment>
               ))}
             </div>
