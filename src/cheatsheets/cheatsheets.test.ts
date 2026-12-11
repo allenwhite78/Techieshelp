@@ -85,3 +85,17 @@ describe('ArchiMate reference data', () => {
     for (const r of ARCHI_RELATIONSHIPS) expect(archiLine(r.id)).toContain('<path d="M6 8H54"')
   })
 })
+
+describe('other version pointers (C.3, Chalks 11 Dec 2026)', () => {
+  it('point at a real sheet that points back', () => {
+    const all = Object.values(SHEETS)
+    const withPointer = all.filter((s) => s.otherVersion)
+    expect(withPointer.map((s) => s.slug).sort()).toEqual(['archimate-4-notation', 'archimate-notation'])
+    for (const s of withPointer) {
+      const other = all.find((o) => o.slug === s.otherVersion!.slug)
+      expect(other, s.slug).toBeDefined()
+      expect(other!.otherVersion?.slug).toBe(s.slug)
+      expect(other!.title).toBe(s.otherVersion!.label)
+    }
+  })
+})

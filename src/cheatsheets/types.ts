@@ -52,6 +52,8 @@ export type Sheet = {
   sheets?: string[]
   /** Article slugs (/articles/<slug>). */
   articles?: string[]
+  /** Another version of the same notation or tool (e.g. ArchiMate 3.2 ↔ 4), shown as a pointer near the top. */
+  otherVersion?: { slug: string; label: string }
   /** Official sources every line was checked against. */
   sources: { title: string; url: string }[]
   faqs: { question: string; answer: string }[]

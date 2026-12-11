@@ -35,6 +35,7 @@ export function sheetMarkdown(s: Sheet, url: string, updated: string): string {
     '',
     s.inShort,
     '',
+    ...(s.otherVersion ? [`**Using the other version?** [${s.otherVersion.label}](${url.replace(/\/cheat-sheets\/[^/]+$/, `/cheat-sheets/${s.otherVersion.slug}`)})`, ''] : []),
     ...s.blocks.flatMap(blockMd),
     '## Questions people ask',
     '',

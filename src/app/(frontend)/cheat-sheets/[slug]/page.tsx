@@ -11,6 +11,7 @@ import JsonLd from '@/components/JsonLd'
 import ShareBar from '@/components/ShareBar'
 import { AppCard, ArticleCard } from '@/components/Cards'
 import { Faq, InShort } from '@/components/Blocks'
+import CrossLinks from '@/components/CrossLinks'
 import { getCheatSheet, getCheatSheets, getSettings } from '@/lib/data'
 import { contentDate } from '@/lib/contentDate'
 import { objs } from '@/lib/taxonomy'
@@ -107,6 +108,7 @@ export default async function CheatSheetPage({ params }: P) {
         </header>
 
         <InShort text={sheet.inShort} />
+        {sheet.otherVersion && <CrossLinks label="Using the other version?" items={[{ href: `/cheat-sheets/${sheet.otherVersion.slug}`, title: sheet.otherVersion.label }]} />}
       </div>
 
       {lead && (
