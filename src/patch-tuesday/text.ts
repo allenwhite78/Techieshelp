@@ -16,8 +16,8 @@ export function titleFor(slug: string) {
 
 export function descriptionFor(r: Pick<PatchRelease, 'slug' | 'stats'>) {
   const s = r.stats
-  const base = `${n(s.total, 'Microsoft fix', 'Microsoft fixes')}, ${s.exploited} exploited and ${s.critical} critical in ${monthLabel(r.slug)}. What to patch first, how to install it and known issues.`
-  return base.length <= 160 ? base : `${n(s.total, 'Microsoft fix', 'Microsoft fixes')}, ${s.exploited} exploited, ${s.critical} critical. What to patch first and how.`
+  const base = `${n(s.total, 'Microsoft fix', 'Microsoft fixes')}, ${s.exploited} exploited and ${s.critical} critical in ${monthLabel(r.slug)}. KB numbers, what to patch first and known issues.`
+  return base.length <= 160 ? base : `${n(s.total, 'Microsoft fix', 'Microsoft fixes')}, ${s.exploited} exploited, ${s.critical} critical. KB numbers and what to patch first.`
 }
 
 const cveName = (c: Cve) => `${c.id} (${c.title.replace(/ Vulnerability$/i, '')})`

@@ -51,7 +51,8 @@ export function ArticleCard({ article }: { article: Article }) {
         {hero?.url ? (
           <Image src={hero.sizes?.card?.url || hero.url} alt={hero.alt} width={960} height={540} />
         ) : (
-          <div className="thumb-gen" aria-hidden="true">{`</${cats[0]?.slug ?? 'insight'}>`}</div>
+          // The label is drawn by CSS from data-label, so it isn't page text that crawlers and AI tools read.
+          <div className="thumb-gen" aria-hidden="true" data-label={`</${cats[0]?.slug ?? 'insight'}>`} />
         )}
       </div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>

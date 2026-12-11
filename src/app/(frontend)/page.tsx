@@ -16,6 +16,21 @@ import { hasThumb } from '@/cheatsheets/files'
 import { monthLabel } from '@/patch-tuesday/types'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
+import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
+
+/** The home page's own title, description, canonical and Open Graph/Twitter tags (Search Console week 1, B.2). */
+export async function generateMetadata(): Promise<Metadata> {
+  const s = await getSettings()
+  const tagline = (s.tagline || s.heroTitle || '').replace(/\.$/, '')
+  return pageMeta({
+    title: s.siteName,
+    fullTitle: tagline ? `${s.siteName}: ${tagline}` : s.siteName,
+    description: s.description || s.heroSubtitle || '',
+    path: '/',
+    kicker: tagline || undefined,
+  })
+}
 
 export default async function HomePage() {
   const [settings, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList, picks, recent] = await Promise.all([

@@ -32,7 +32,18 @@ async function pool<T, R>(items: T[], n: number, fn: (t: T) => Promise<R>): Prom
 async function main() {
   const sm = await get('/sitemap.xml')
   if (sm.status !== 200) throw new Error(`sitemap.xml returned ${sm.status}`)
-  const listed = new Set([...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname.replace(/\/$/, '') || '/'))
+  // /sitemap.xml is a sitemap index (one sitemap per section); read every section it lists.
+  const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  let pageLocs = locs(sm.text)
+  if (sm.text.includes('<sitemapindex')) {
+    pageLocs = []
+    for (const child of locs(sm.text)) {
+      const c = await get(new URL(child).pathname)
+      if (c.status !== 200) throw new Error(`${child} returned ${c.status}`)
+      pageLocs.push(...locs(c.text))
+    }
+  }
+  const listed = new Set(pageLocs.map((u) => new URL(u).pathname.replace(/\/$/, '') || '/'))
   const indexes = ['/', '/apps', '/articles', '/walkthroughs', '/topics', '/tags', '/roadmap', '/vision', '/about', '/advertise']
   const discovered = new Set<string>()
   for (const p of ['/apps', '/tags', '/walkthroughs', '/roadmap', '/templates', '/guides']) {

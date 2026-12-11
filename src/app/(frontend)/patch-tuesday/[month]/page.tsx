@@ -23,7 +23,7 @@ import { MiniMarkdown } from '@/patch-tuesday/miniMarkdown'
 import { playbookFor } from '@/patch-tuesday/playbooks'
 import { DISCLAIMER, SOURCE_LINE, descriptionFor } from '@/patch-tuesday/text'
 import { monthLabel, type Cve, type PatchRelease } from '@/patch-tuesday/types'
-import { FILTER_DEFAULTS, cveTier, filterOptions, updatesByFamily, verifySnippet } from '@/patch-tuesday/view'
+import { FILTER_DEFAULTS, cveTier, filterOptions, kbIndex, productName, updatesByFamily, verifySnippet } from '@/patch-tuesday/view'
 import { BarList, SevChip, StatTiles, StatusChip } from '@/patch-tuesday/parts'
 import { cabSummary } from '@/patch-tuesday/cab'
 import AnnualReview, { reviewMetadata } from '@/patch-tuesday/AnnualReview'
@@ -42,7 +42,8 @@ export async function generateMetadata({ params, searchParams }: P): Promise<Met
   const r = doc.data
   const modified = doc.contentUpdatedAt ?? doc.updatedAt
   return pageMeta({
-    title: doc.title,
+    // Searches for this month's KB numbers land here (Search Console week 1, B.3), so the title says it has them.
+    title: doc.title.replace(/: what to patch first$/, ': KB numbers, what to patch first'),
     fullTitle: doc.meta?.title,
     description: doc.meta?.description || descriptionFor(r),
     path: `/patch-tuesday/${doc.slug}`,
@@ -98,6 +99,7 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
     c.url,
   ])
   const issuesById = new Map(r.knownIssues.map((k) => [k.id, k]))
+  const kbs = kbIndex(r)
   const list = await getPatchReleaseList()
   const i = list.findIndex((x) => x.slug === r.slug)
   const newer = i > 0 ? list[i - 1] : null
@@ -159,6 +161,19 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
         {r.stats.edgeChromium > 0 && <p className="muted">Microsoft also listed {r.stats.edgeChromium.toLocaleString('en-GB')} Chromium fixes for Edge. Edge updates on its own schedule; see <a href="#family-edge">Edge</a> below.</p>}
       </section>
 
+      {kbs.length > 0 && (
+        <nav className="pt-kb-index" aria-labelledby="kb-index">
+          <h2 className="sub" id="kb-index">KB numbers this month</h2>
+          <ul>
+            {kbs.map((k) => (
+              <li key={k.kb}>
+                <a href={`#${k.id}`}><b className="mono">{k.kb}</b> <span className="muted">{k.products.map(productName).slice(0, 2).join(', ')}{k.products.length > 2 ? ` +${k.products.length - 2}` : ''}</span></a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
       <section aria-labelledby="patch-first" className="pt-first">
         <h2 className="sub" id="patch-first">Patch first</h2>
         {([1, 2] as const).map((t) => (
@@ -201,6 +216,52 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
               </strong>
               Microsoft&rsquo;s guidance for this CVE includes steps beyond installing {c.kbs.length ? c.kbs.join(', ') : 'the update'}. <a href={c.url} rel="noopener" target="_blank">Read the steps on Microsoft&rsquo;s page</a>.
             </aside>
+          ))}
+        </section>
+      )}
+
+      {kbs.length > 0 && (
+        <section aria-labelledby="kbs" className="pt-kbs">
+          <h2 className="sub" id="kbs">Each KB: what it covers and how to install it</h2>
+          {kbs.map((k) => (
+            <article key={k.kb} className="pt-kb" aria-labelledby={k.id}>
+              <h3 id={k.id}>
+                {k.kb}: {productName(k.products[0]!)}
+                {k.products.length > 1 ? ` and ${k.products.length - 1} more` : ''} <span className="muted">({k.kind.toLowerCase()})</span>
+              </h3>
+              <ul>
+                <li>
+                  <b>Covers:</b> {k.products.map((p) => `${productName(p)}${p.build ? ` (build ${buildUbr(p.build) ?? p.build})` : ''}`).join('; ')}
+                </li>
+                <li>
+                  <b>Fixes:</b> {k.cveCount} CVE{k.cveCount === 1 ? '' : 's'}
+                  {k.exploitedCount > 0 && <span className="chip pt-bad">{k.exploitedCount} exploited</span>}
+                  {k.restart ? <> · <b>Restart:</b> {k.restart}</> : null}
+                </li>
+                <li>
+                  <b>How to install:</b>{' '}
+                  {k.channels.length ? `${k.channels.join(', ')}. ` : ''}
+                  {k.prerequisites.length > 0 && <>Before you install: {k.prerequisites.join(' ')} </>}
+                  {k.catalogUrl && <a href={k.catalogUrl} rel="noopener" target="_blank">Catalog</a>}
+                  {k.catalogUrl && k.kbUrl && ' · '}
+                  {k.kbUrl && <a href={k.kbUrl} rel="noopener" target="_blank">Microsoft&rsquo;s KB article</a>}
+                </li>
+                <li>
+                  <b>Known issues:</b>{' '}
+                  {k.knownIssueIds.length
+                    ? k.knownIssueIds.map((id, j) => {
+                        const ki = issuesById.get(id)
+                        return ki ? (
+                          <span key={id}>
+                            {j > 0 && ', '}
+                            <a href={`#issue-${id}`}>{ki.title}</a>
+                          </span>
+                        ) : null
+                      })
+                    : <span className="muted">none listed for this KB yet</span>}
+                </li>
+              </ul>
+            </article>
           ))}
         </section>
       )}

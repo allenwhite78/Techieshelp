@@ -296,6 +296,7 @@ a { color: inherit; text-decoration: none; }
 .article-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .thumb-gen { width: 100%; height: 100%; display: grid; place-items: center; font-family: var(--mono); color: var(--accent);
   background: radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--accent) 25%, transparent), transparent 60%), linear-gradient(var(--line) 1px, transparent 1px) 0 0/22px 22px, linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/22px 22px; }
+.thumb-gen::before { content: attr(data-label); }
 
 /* ---------- Pillars (vision) ---------- */
 .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -2146,3 +2147,11 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
   .header-utils { gap: 4px; }
   .logo { gap: 6px; font-size: 15px; }
 }
+
+/* Patch Tuesday: KB index and per-KB anchors (Search Console week 1, B.3). */
+.pt-kb-index ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 16px; }
+.pt-kb-index a { display: block; padding: 6px 0; }
+.pt-kb { border-top: 1px solid var(--line); padding: 14px 0 6px; scroll-margin-top: 80px; }
+.pt-kb h3 { scroll-margin-top: 80px; margin: 0 0 6px; font-size: 18px; }
+.pt-kb ul { margin: 0; padding-left: 18px; }
+.pt-kb li { margin: 4px 0; }
