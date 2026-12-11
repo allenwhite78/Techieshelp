@@ -18,6 +18,14 @@ export const getSettings = cache(
   }),
 )
 
+/** Which diagram notations the admin has left on (Site settings → Diagram notations). Missing values mean on. */
+export async function getNotations(): Promise<import('@/apps/kit').NotationSettings> {
+  const s = (await getSettings().catch(() => null)) as Record<string, unknown> | null
+  const on = (k: string) => s?.[k] !== false
+  const archimate = on('notationArchimate')
+  return { archimate, archimate4: archimate && on('notationArchimate4'), aws: on('notationAws'), azure: on('notationAzure') }
+}
+
 export const getIntegrations = cache(
   cachedQuery('integrations', async (): Promise<Integration> => {
     const p = await getClient()

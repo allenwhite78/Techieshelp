@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { track } from '@/lib/track'
-import { Check, Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'
+import { ALL_NOTATIONS_ON, Check, Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import { csvParse, fromJson, fromSheets, guessKind, parseText, toCsvFiles, toJson, toSheets, toText, validate, type Landscape } from './Archi.model'
 import { layout } from './Archi.layout'
@@ -26,16 +26,20 @@ const slugify = (s?: string) => (s || 'landscape').replace(/[^\w\- ]+/g, '').tri
 import ExploreBar, { exploreKey } from '@/viewer/ExploreBar'
 import { buildGraph, litFor, type ExploreState } from '@/viewer/graph'
 
-export default function ArchitectureDiagram(_: ToolProps) {
+export default function ArchitectureDiagram({ notations = ALL_NOTATIONS_ON }: ToolProps) {
+  // ArchiMate can be switched off by the admin (Site settings → Diagram notations); the coloured map and C4 remain.
+  const archimateOn = notations.archimate
   // Landscapes describe real systems: kept in this browser, shared only through the URL fragment.
   const [draft, setDraft, clearDraft] = useLocalDraft(TOOL, { text: '' })
   const text = draft.text
   const setText = (t: string) => setDraft({ text: t })
-  const [style, setStyle] = useState<Style>('archimate')
+  const [styleChoice, setStyle] = useState<Style>(archimateOn ? 'archimate' : 'coloured')
+  const style: Style = archimateOn ? styleChoice : 'coloured'
   const [palette, setPalette] = useState<Palette>('standard')
   const [labels, setLabels] = useState(true)
   const [zoom, setZoom] = useState<'fit' | '100'>('fit')
-  const [out, setOut] = useState<Out>('exchange')
+  const [outChoice, setOut] = useState<Out>(archimateOn ? 'exchange' : 'drawio')
+  const out: Out = !archimateOn && (outChoice === 'exchange' || outChoice === 'puml') ? 'drawio' : outChoice
   const [c4, setC4] = useState<C4Level>('container')
   const [explore, setExplore] = useState<ExploreState>({ mode: 'off' })
   const [showHelp, setShowHelp] = useState(false)
@@ -275,7 +279,7 @@ export default function ArchitectureDiagram(_: ToolProps) {
           <div className="stat"><span className="stat-label">Routing</span><span className="stat-value mono" style={{ color: failed ? 'var(--rose)' : undefined }}>{progress ? `${progress[0]}/${progress[1]}` : routes ? (failed ? `${failed} failed` : '✓ 0 failed') : '…'}</span></div>
         </div>
         <div className="ad-controls">
-          <Segmented label="Style" value={style} onChange={setStyle} options={[{ value: 'archimate', label: 'ArchiMate view' }, { value: 'coloured', label: 'Coloured systems map' }]} />
+          {archimateOn && <Segmented label="Style" value={style} onChange={setStyle} options={[{ value: 'archimate', label: 'ArchiMate view' }, { value: 'coloured', label: 'Coloured systems map' }]} />}
           {style === 'archimate' && <Segmented label="Colours" value={palette} onChange={setPalette} options={[{ value: 'standard', label: 'ArchiMate standard' }, { value: 'chalkimate', label: 'Soft' }]} />}
           <Segmented label="Zoom" value={zoom} onChange={setZoom} options={[{ value: 'fit', label: 'Fit' }, { value: '100', label: '100%' }]} />
           <Check label="Line labels" checked={labels} onChange={setLabels} />
@@ -305,7 +309,7 @@ export default function ArchitectureDiagram(_: ToolProps) {
 
         <h3>Export</h3>
         <Segmented label="Format" value={out} onChange={setOut} options={[
-          { value: 'exchange', label: 'Archi / Exchange XML' }, { value: 'drawio', label: 'draw.io' }, { value: 'puml', label: 'PlantUML ArchiMate' },
+          ...(archimateOn ? [{ value: 'exchange' as const, label: 'Archi / Exchange XML' }] : []), { value: 'drawio', label: 'draw.io' }, ...(archimateOn ? [{ value: 'puml' as const, label: 'PlantUML ArchiMate' }] : []),
           { value: 'mermaid', label: 'Mermaid C4' }, { value: 'c4puml', label: 'C4-PlantUML' }, { value: 'json', label: 'Landscape JSON' },
         ]} />
         {(out === 'mermaid' || out === 'c4puml') && <Segmented label="C4 level" value={c4} onChange={setC4} options={[{ value: 'context', label: 'System context' }, { value: 'container', label: 'Containers' }]} />}

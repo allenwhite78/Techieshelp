@@ -1955,3 +1955,8 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 .hub-ic { width: 1.5em; text-align: center; flex: none; }
 .hub-name { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .hub-n { flex: none; font-size: 13px; }
+
+/* Trademark and attribution notice under diagram tools */
+.tm-notice { margin: 16px 0 8px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; }
+.tm-notice h2.sub { margin: 0 0 6px; font-size: 14px; }
+.tm-notice p { margin: 4px 0; font-size: 13px; }
