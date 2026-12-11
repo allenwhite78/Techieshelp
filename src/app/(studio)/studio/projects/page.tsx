@@ -7,5 +7,5 @@ export const dynamic = 'force-dynamic'
 
 export default async function ProjectsPage() {
   const n = await getNotations()
-  return <ProjectsLibrary enabled={{ c4: true, archimate: n.archimate, aws: n.aws, azure: n.azure }} />
+  return <ProjectsLibrary enabled={{ c4: true, archimate: n.archimate, archimate4: n.archimate4, aws: n.aws, azure: n.azure }} />
 }

@@ -5,7 +5,8 @@ import { blankProject, NOTATION_LABELS, STUDIO_NOTATIONS, type StudioNotation, t
 import { renderView } from './render'
 import { pickerEntries, type StudioTemplate } from './templates'
 
-export type EnabledNotations = Record<StudioNotation, boolean>
+/** Which notations the admin has left switched on (Site settings → Diagram notations; designer only). */
+export type EnabledNotations = Record<StudioNotation, boolean> & { archimate4?: boolean }
 
 function fromTemplate(t: StudioTemplate, now = new Date()): StudioProject {
   const base = blankProject(t.notation, t.name, now)
