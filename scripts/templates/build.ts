@@ -2,7 +2,8 @@
  * npm run templates:build [-- slug ...] [--no-preview]
  *
  * Builds every template in templates/content/*.yaml into public/templates/<slug>/ (gitignored):
- *   Word:        <slug>-a4.docx, <slug>-a4.dotx, <slug>-letter.docx, <slug>-letter.dotx
+ *   Word:        <slug>-a4.docx, <slug>-a4.dotx, <slug>-letter.docx, <slug>-letter.dotx,
+ *                <slug>.md (Markdown) and <slug>-confluence.html (paste into Confluence)
  *   PowerPoint:  <slug>.pptx, <slug>.potx
  * plus <slug>.pdf (rendered by LibreOffice from the A4/16:9 file), preview-1..6.png and manifest.json for the site.
  * Runs in GitHub Actions; needs LibreOffice and poppler-utils for previews. SOFFICE overrides the binary.
@@ -13,6 +14,7 @@ import path from 'node:path'
 import { parse } from 'yaml'
 import { buildWord, type WordTemplate } from '../../templates/build/word'
 import { buildPowerPoint, type DeckTemplate } from '../../templates/build/powerpoint'
+import { toConfluenceHtml, toMarkdown } from '../../templates/build/text'
 import type { TemplateManifest } from '../../src/templates/types'
 
 const ROOT = process.cwd()
@@ -61,6 +63,8 @@ async function main() {
           write(`${t.slug}-${size}.${kind}`, await buildWord(t, size, kind), { kind, size, label: `${kind === 'docx' ? 'Word document' : 'Word template'} (${size === 'a4' ? 'A4' : 'US Letter'})` })
         }
       }
+      write(`${t.slug}.md`, Buffer.from(toMarkdown(t), 'utf8'), { kind: 'md', size: 'any', label: 'Markdown' })
+      write(`${t.slug}-confluence.html`, Buffer.from(toConfluenceHtml(t), 'utf8'), { kind: 'html', size: 'any', label: 'Confluence (copy and paste)' })
       source = path.join(dir, `${t.slug}-a4.docx`)
       contents = t.sections.map((s) => s.title)
     } else {

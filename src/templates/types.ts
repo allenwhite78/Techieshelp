@@ -43,7 +43,7 @@ export type TemplateManifest = {
   version: string
   /** Section titles (Word) or slide titles (PowerPoint). */
   contents: string[]
-  files: { file: string; label: string; kind: 'docx' | 'dotx' | 'pptx' | 'potx'; size: 'a4' | 'letter' | 'wide'; bytes: number }[]
+  files: { file: string; label: string; kind: 'docx' | 'dotx' | 'pptx' | 'potx' | 'md' | 'html'; size: 'a4' | 'letter' | 'wide' | 'any'; bytes: number }[]
   pdf: string | null
   previews: string[]
   builtAt: string
@@ -54,6 +54,8 @@ export const MIME: Record<TemplateManifest['files'][number]['kind'], string> = {
   dotx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.template',
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   potx: 'application/vnd.openxmlformats-officedocument.presentationml.template',
+  md: 'text/markdown',
+  html: 'text/html',
 }
 
 export const LICENCE = { name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/' }
