@@ -1,6 +1,6 @@
 # Techies Help MCP server
 
-Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/mcp). 29 tools: subnets, DNS and email records, CVSS, cron, regex, JWTs, timestamps and more.
+Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/mcp). 39 tools: subnets, DNS and email records, CVSS, cron, regex, JWTs, timestamps and more.
 
 - **Runs locally** over stdio. **No network calls, no telemetry, nothing stored.**
 - **Same answers as the website:** it uses the same code, checked by the same tests.
@@ -106,6 +106,16 @@ claude mcp add techieshelp -- npx -y @techieshelp/mcp
 | `windows_error` | Decodes a Windows, HRESULT or NTSTATUS error code (decimal, hex or negative), or searches by name, and returns the meaning, likely causes and checks. [Web version](https://techieshelp.com/apps/windows-error-translator) |
 | `windows_event_id` | Looks up Windows event IDs (Security, System and other logs) by number or keyword, with what they mean and what to watch for, and builds a PowerShell or KQL query for them. [Web version](https://techieshelp.com/apps/windows-event-id-lookup) |
 | `cvss31_score` | Scores a CVSS v3.1 vector string (base and temporal) to the FIRST specification and gives the severity. [Web version](https://techieshelp.com/apps/cvss-calculator) |
+| `storage_iops` | How many drives a workload needs for its IOPS and capacity, with the RAID write penalty applied. RAID: raid0, raid1, raid5, raid6 (raid1 covers RAID 10). Drives: hdd72 (7,200 rpm HDD), hdd10 (10,000 rpm HDD), hdd15 (15,000 rpm HDD), sata (SATA SSD), nvme (NVMe SSD (data-centre)). Per-drive IOPS are typical figures; check your drive's datasheet. [Web version](https://techieshelp.com/apps/storage-iops-calculator) |
+| `rack_power_cooling` | Power draw, current, heat (BTU/h and tons) and PDU count for a rack. Supplies: uk1 (230 V single-phase (UK / EU)), eu1 (220 V single-phase), uk3 (400 V three-phase (UK / EU)), us120 (120 V single-phase (US)), us208 (208 V single-phase (US, two legs)), us208-3 (208 V three-phase (US)). PDUs are planned at 80% of their rating. [Web version](https://techieshelp.com/apps/power-cooling-calculator) |
+| `check_password_policy` | Checks a password policy against NIST SP 800-63B and NCSC guidance, area by area, with a score and the settings to change. [Web version](https://techieshelp.com/apps/password-policy-checker) |
+| `extract_iocs` | Pulls indicators of compromise (URLs, domains, IPs, email addresses, hashes, CVE IDs, MITRE ATT&CK IDs) out of text such as a threat report, refanging hxxp and [.] first. Runs locally. [Web version](https://techieshelp.com/apps/ioc-extractor) |
+| `scan_for_secrets` | Finds passwords, API keys, tokens, private keys and connection strings in code, config or logs. Returns masked findings with line numbers and how to fix each; the secrets themselves are never repeated. [Web version](https://techieshelp.com/apps/secrets-scanner) |
+| `sanitize_log` | Replaces secrets, email addresses, IPs, MAC addresses, host names, usernames and GUIDs in a log with consistent tokens (or [REDACTED]) so it can be shared. Kinds: secret, email, ipv4, ipv6, mac, host, user, guid, term. Runs locally. [Web version](https://techieshelp.com/apps/log-sanitizer) |
+| `build_ldap_filter` | Builds an Active Directory LDAP filter and a matching PowerShell report command. Conditions: disabled, enabled, locked, pwdNeverExpires, pwdNotRequired, inactive (needs days), neverLoggedOn, pwdOld (needs days), mustChange, memberOf (needs dn), memberOfNested (needs dn), adminCount, hasSpn, noDescription, nameLike (needs text), mailLike (needs text), os (needs text), expired, emptyGroup, custom (needs text). [Web version](https://techieshelp.com/apps/ldap-filter-builder) |
+| `format_sql` | Formats or minifies SQL for SQL Server (T-SQL), PostgreSQL, MySQL / MariaDB. Comments and strings are kept exactly. [Web version](https://techieshelp.com/apps/sql-formatter) |
+| `diff_text` | Compares two texts as a unified diff, or two JSON/YAML documents key by key (structural: ignores key order and formatting). [Web version](https://techieshelp.com/apps/config-diff) |
+| `generate_gitignore` | Builds a .gitignore from templates, with duplicates removed. Templates: node (Node.js), nextjs (Next.js), vite (React / Vite / Vue), python (Python), dotnet (.NET / C#), java (Java (Maven / Gradle)), go (Go), rust (Rust), php (PHP / Laravel), ruby (Ruby / Rails), swift (Swift / Xcode), android (Android / Kotlin), unity (Unity), powershell (PowerShell), terraform (Terraform), bicep (Bicep / ARM), ansible (Ansible), docker (Docker), k8s (Kubernetes / Helm), vscode (VS Code), jetbrains (JetBrains (IntelliJ, Rider, PyCharm)), visualstudio (Visual Studio), vim (Vim / Emacs), macos (macOS), windows (Windows), linux (Linux), secrets (Secrets and local config), logs (Logs and temp files). [Web version](https://techieshelp.com/apps/gitignore-generator) |
 
 ## Licence
 

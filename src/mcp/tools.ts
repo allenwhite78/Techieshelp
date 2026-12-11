@@ -35,6 +35,17 @@ import * as Dscp from '../apps/Dscp.logic'
 import * as Raid from '../apps/Raid.logic'
 import * as Ports from '../apps/Ports.logic'
 import * as Events from '../apps/EventIds.logic'
+import * as Iops from '../apps/StorageIops.logic'
+import * as Power from '../apps/PowerCooling.logic'
+import * as PwPolicy from '../apps/PasswordPolicy.logic'
+import * as Ioc from '../apps/IocExtractor.logic'
+import * as GitIgnore from '../apps/Gitignore.logic'
+import { TEMPLATES as GITIGNORE_TEMPLATES } from '../apps/Gitignore.data'
+import * as Sanitizer from '../apps/LogSanitizer.logic'
+import * as Secrets from '../apps/SecretsScanner.logic'
+import * as Diff from '../apps/Diff.logic'
+import * as Sql from '../apps/SqlFormat.logic'
+import * as Ldap from '../apps/Ldap.logic'
 
 export const SITE = 'https://techieshelp.com'
 
@@ -556,6 +567,201 @@ export const MCP_TOOLS: McpTool[] = [
       const s = Cvss.score31(v)
       return lines(`Base score: ${s.base.toFixed(1)} (${Cvss.severity(s.base)})`, `Temporal score: ${s.temporal.toFixed(1)}`, `Impact sub-score: ${s.impact.toFixed(1)}, exploitability: ${s.exploitability.toFixed(1)}`)
     },
+  }),
+  /* ---------------------------------------------------------------- Infrastructure */
+  tool({
+    name: 'storage_iops',
+    slug: 'storage-iops-calculator',
+    title: 'Storage IOPS and RAID sizing',
+    description: `How many drives a workload needs for its IOPS and capacity, with the RAID write penalty applied. RAID: ${Object.keys(Iops.RAID).join(', ')} (raid1 covers RAID 10). Drives: ${Object.entries(Iops.DISKS).map(([k, d]) => `${k} (${d.label})`).join(', ')}. Per-drive IOPS are typical figures; check your drive's datasheet.`,
+    input: {
+      iops: z.number().positive().describe('Front-end IOPS the workload needs'),
+      readPct: z.number().min(0).max(100).default(70),
+      blockKb: z.number().positive().default(8),
+      raid: z.enum(Object.keys(Iops.RAID) as [string, ...string[]]).default('raid5'),
+      disk: z.enum(Object.keys(Iops.DISKS) as [string, ...string[]]).default('sata'),
+      capacityTb: z.number().min(0).default(0).describe('Usable capacity needed, TB'),
+      diskTb: z.number().min(0).default(0).describe('Size of one drive, TB'),
+    },
+    run: (a) => {
+      const r = Iops.calculate(a)
+      return lines(
+        `Back-end IOPS: ${n(r.backend, 0)} (${n(r.frontRead, 0)} reads + ${n(r.frontWrite, 0)} writes × ${Iops.RAID[a.raid].penalty} write penalty)`,
+        `Throughput needed: ${n(r.mbps, 1)} MB/s`,
+        `Drives: ${r.disks} (${r.disksForIops} for IOPS, ${r.disksForCapacity} for capacity; limited by ${r.bottleneck})`,
+        a.diskTb > 0 && `Usable: ${n(r.usableTb, 1)} TB`,
+        `That array delivers about ${n(r.arrayIops, 0)} IOPS and ${n(r.arrayMbps, 0)} MB/s at this mix.`,
+      )
+    },
+  }),
+  tool({
+    name: 'rack_power_cooling',
+    slug: 'power-cooling-calculator',
+    title: 'Rack power, cooling and PDU sizing',
+    description: `Power draw, current, heat (BTU/h and tons) and PDU count for a rack. Supplies: ${Object.entries(Power.SUPPLIES).map(([k, v]) => `${k} (${v.label})`).join(', ')}. PDUs are planned at 80% of their rating.`,
+    input: {
+      items: z.array(z.object({ name: z.string(), qty: z.number().int().min(0), watts: z.number().min(0).describe('Nameplate watts each') })).min(1),
+      loadPct: z.number().min(1).max(100).default(60).describe('Expected draw as % of nameplate'),
+      pf: z.number().min(0.5).max(1).default(0.95),
+      supply: z.enum(Object.keys(Power.SUPPLIES) as [Power.Supply, ...Power.Supply[]]).default('uk1'),
+      pduAmps: z.number().positive().default(32),
+      redundant: z.boolean().default(true).describe('A and B feeds'),
+      growthPct: z.number().min(0).default(20),
+    },
+    run: (a) => {
+      const r = Power.calculate(a)
+      return lines(
+        `Nameplate: ${n(r.nameplate, 0)} W; expected draw with growth: ${n(r.withGrowth, 0)} W (${n(r.va, 0)} VA)`,
+        `Current: ${n(r.amps, 1)} A${Power.SUPPLIES[a.supply].phases === 3 ? ' per phase (line current)' : ''}`,
+        `Heat: ${n(r.btu, 0)} BTU/h, ${n(r.tons, 2)} tons of cooling (${n(r.coolingKw, 2)} kW)`,
+        `PDUs: ${r.pdus} × ${a.pduAmps} A (${n(r.pduCapacityW, 0)} W usable each), about ${n(r.pduLoadPct, 0)}% loaded`,
+        ...r.warnings.map((w) => `Note: ${w}`),
+      )
+    },
+  }),
+
+  /* ---------------------------------------------------------------- Security (batch 2) */
+  tool({
+    name: 'check_password_policy',
+    slug: 'password-policy-checker',
+    title: 'Password policy checker (NIST and NCSC)',
+    description: 'Checks a password policy against NIST SP 800-63B and NCSC guidance, area by area, with a score and the settings to change.',
+    input: {
+      minLength: z.number().int().min(0), maxLength: z.number().int().min(0).default(0).describe('0 = no limit'),
+      mfa: z.enum(['all', 'some', 'none']), complexity: z.boolean().describe('Composition rules (upper, lower, digit, symbol)'),
+      expiryDays: z.number().int().min(0).describe('0 = never'), history: z.number().int().min(0).default(0),
+      blocklist: z.boolean().describe('Checks against breached or banned passwords'),
+      lockoutThreshold: z.number().int().min(0).default(0), lockoutMinutes: z.number().min(0).default(0),
+      allowPaste: z.boolean().default(true), hints: z.boolean().default(false), securityQuestions: z.boolean().default(false),
+      truncates: z.boolean().default(false), spaces: z.boolean().default(true).describe('Spaces and all printable characters allowed'),
+    },
+    run: (p) => {
+      const f = PwPolicy.assess(p)
+      const mark = { good: 'OK', improve: 'Improve', conflict: 'Against guidance' }
+      return lines(`Score: ${PwPolicy.score(f)}/100`, ...f.map((x) => `- ${x.area}: ${mark[x.verdict]}. Yours: ${x.yours}. ${x.guidance}${x.fix ? ` Fix: ${x.fix}` : ''}`))
+    },
+  }),
+  tool({
+    name: 'extract_iocs',
+    slug: 'ioc-extractor',
+    title: 'IOC extractor',
+    description: 'Pulls indicators of compromise (URLs, domains, IPs, email addresses, hashes, CVE IDs, MITRE ATT&CK IDs) out of text such as a threat report, refanging hxxp and [.] first. Runs locally.',
+    input: {
+      text: z.string().max(Ioc.MAX_INPUT),
+      excludePrivate: z.boolean().default(true).describe('Leave out private and reserved IPs'),
+      allowList: z.string().default('').describe('Domains to leave out, comma-separated'),
+      defang: z.boolean().default(true).describe('Return values defanged (hxxp, [.]) so they are not clickable'),
+    },
+    run: ({ text, excludePrivate, allowList, defang }) => {
+      const r = Ioc.extract(text, { excludePrivate, excludeAllow: allowList, includeSubdomainsOfUrls: false })
+      if (!r.iocs.length) return 'No indicators found.'
+      return lines(`${r.iocs.length} indicator(s)${r.truncated ? ' (input truncated)' : ''}:`, Ioc.asText(r.iocs, defang))
+    },
+  }),
+  tool({
+    name: 'scan_for_secrets',
+    slug: 'secrets-scanner',
+    title: 'Secrets scanner',
+    description: 'Finds passwords, API keys, tokens, private keys and connection strings in code, config or logs. Returns masked findings with line numbers and how to fix each; the secrets themselves are never repeated.',
+    input: { text: z.string().max(Secrets.MAX_CHARS) },
+    run: ({ text }) => {
+      const r = Secrets.scan(text)
+      if (!r.findings.length) return 'No secrets found.'
+      const s = Secrets.summary(r.findings)
+      return lines(
+        `Found: ${s.high} high, ${s.medium} medium, ${s.low} low${s.placeholders ? `; ${s.placeholders} look like placeholders` : ''}${r.truncated ? ' (input truncated)' : ''}`,
+        ...r.findings.map((f) => `- Line ${f.line}: ${f.rule.name} (${f.rule.severity})${f.placeholder ? ', placeholder' : ''}: ${f.masked}. ${f.rule.fix}`),
+      )
+    },
+  }),
+  tool({
+    name: 'sanitize_log',
+    slug: 'log-sanitizer',
+    title: 'Log sanitiser',
+    description: `Replaces secrets, email addresses, IPs, MAC addresses, host names, usernames and GUIDs in a log with consistent tokens (or [REDACTED]) so it can be shared. Kinds: ${Sanitizer.KINDS.map((k) => k.kind).join(', ')}. Runs locally.`,
+    input: {
+      text: z.string().max(Sanitizer.MAX_INPUT),
+      style: z.enum(['tokens', 'redact']).default('tokens'),
+      terms: z.array(z.string()).default([]).describe('Extra words to hide, such as company or server names'),
+      keepDomains: z.array(z.string()).default(Sanitizer.DEFAULT_KEEP).describe('Public domains to leave as they are'),
+      skip: z.array(z.enum(Sanitizer.KINDS.map((k) => k.kind) as [Sanitizer.Kind, ...Sanitizer.Kind[]])).default([]).describe('Kinds to leave alone'),
+    },
+    run: ({ text, style, terms, keepDomains, skip }) => {
+      const kinds = Object.fromEntries(Sanitizer.KINDS.map((k) => [k.kind, !skip.includes(k.kind)])) as Record<Sanitizer.Kind, boolean>
+      const r = Sanitizer.sanitize(text, { kinds, style, terms, keepDomains })
+      const counts = Sanitizer.KINDS.filter((k) => r.counts[k.kind]).map((k) => `${k.label}: ${r.counts[k.kind]}`)
+      return lines(counts.length ? `Replaced: ${counts.join(', ')}` : 'Nothing needed replacing.', 'Check the result before sharing it.', '', r.output)
+    },
+  }),
+
+  /* ---------------------------------------------------------------- Sysadmin and developer (batch 2) */
+  tool({
+    name: 'build_ldap_filter',
+    slug: 'ldap-filter-builder',
+    title: 'LDAP filter builder (Active Directory)',
+    description: `Builds an Active Directory LDAP filter and a matching PowerShell report command. Conditions: ${Ldap.CONDITIONS.map((c) => `${c.key}${c.needs ? ` (needs ${c.needs})` : ''}`).join(', ')}.`,
+    input: {
+      objectType: z.enum(['user', 'computer', 'group', 'contact', 'any']),
+      conditions: z.array(z.object({ key: z.enum(Ldap.CONDITIONS.map((c) => c.key) as [Ldap.CondKey, ...Ldap.CondKey[]]), value: z.string().optional() })).min(1),
+      mode: z.enum(['and', 'or']).default('and'),
+      searchBase: z.string().default('').describe('Optional OU distinguished name'),
+    },
+    run: ({ objectType, conditions, mode, searchBase }) => {
+      const bad = conditions.find((c) => !Ldap.CONDITIONS.find((x) => x.key === c.key)?.for.includes(objectType))
+      if (bad) return fail(`"${bad.key}" doesn't apply to ${objectType} objects`)
+      const missing = conditions.find((c) => Ldap.CONDITIONS.find((x) => x.key === c.key)?.needs && !c.value?.trim())
+      if (missing) return fail(`"${missing.key}" needs a value`)
+      const filter = Ldap.buildFilter(objectType, conditions, mode)
+      if (!Ldap.balanced(filter)) return fail('the filter has unbalanced brackets; check any custom clause')
+      return lines(`Filter: ${filter}`, '', '# PowerShell (RSAT ActiveDirectory module)', Ldap.powershell(objectType, filter, searchBase, conditions))
+    },
+  }),
+  tool({
+    name: 'format_sql',
+    slug: 'sql-formatter',
+    title: 'SQL formatter',
+    description: `Formats or minifies SQL for ${Object.values(Sql.DIALECT_LABEL).join(', ')}. Comments and strings are kept exactly.`,
+    input: {
+      sql: z.string().max(500_000),
+      dialect: z.enum(['tsql', 'postgres', 'mysql']).default('tsql'),
+      action: z.enum(['format', 'minify']).default('format'),
+      keywordCase: z.enum(['upper', 'lower', 'keep']).default('upper'),
+      indent: z.number().int().min(1).max(8).default(4),
+      leadingCommas: z.boolean().default(false),
+    },
+    run: ({ sql, dialect, action, keywordCase, indent, leadingCommas }) => (action === 'minify' ? Sql.minify(sql, dialect) : Sql.format(sql, { dialect, keywordCase, indent, leadingCommas })),
+  }),
+  tool({
+    name: 'diff_text',
+    slug: 'config-diff',
+    title: 'Config and text diff',
+    description: 'Compares two texts as a unified diff, or two JSON/YAML documents key by key (structural: ignores key order and formatting).',
+    input: {
+      left: z.string().max(2_000_000), right: z.string().max(2_000_000),
+      mode: z.enum(['lines', 'structure']).default('lines'),
+      ignoreWhitespace: z.boolean().default(false), ignoreCase: z.boolean().default(false), ignoreBlank: z.boolean().default(false), sortLines: z.boolean().default(false),
+    },
+    run: ({ left, right, mode, ignoreWhitespace, ignoreCase, ignoreBlank, sortLines }) => {
+      if (mode === 'structure') {
+        const a = Diff.parseStructured(left), b = Diff.parseStructured(right)
+        if (!a.ok) return fail(`left isn't valid JSON or YAML: ${a.error}`)
+        if (!b.ok) return fail(`right isn't valid JSON or YAML: ${b.error}`)
+        const ch = Diff.structuralDiff(a.value, b.value)
+        if (!ch.length) return 'No differences.'
+        const v = (x: unknown) => JSON.stringify(x)
+        return lines(`${ch.length} difference(s):`, ...ch.map((c) => `- ${c.path || '(root)'}: ${c.kind}${c.kind === 'changed' ? ` ${v(c.from)} → ${v(c.to)}` : c.kind === 'added' ? ` ${v(c.to)}` : ` (was ${v(c.from)})`}`))
+      }
+      const out = Diff.unified(Diff.diffLines(left, right, { ignoreWhitespace, ignoreCase, ignoreBlank, sortLines }))
+      return out || 'No differences.'
+    },
+  }),
+  tool({
+    name: 'generate_gitignore',
+    slug: 'gitignore-generator',
+    title: '.gitignore generator',
+    description: `Builds a .gitignore from templates, with duplicates removed. Templates: ${GITIGNORE_TEMPLATES.map((t) => `${t.key} (${t.label})`).join(', ')}.`,
+    input: { templates: z.array(z.enum(GITIGNORE_TEMPLATES.map((t) => t.key) as [string, ...string[]])).min(1), extra: z.string().default('').describe('Your own rules, one per line') },
+    run: ({ templates, extra }) => GitIgnore.gitignore(templates, extra) || fail('nothing to write'),
   }),
 ]
 
