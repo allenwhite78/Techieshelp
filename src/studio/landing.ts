@@ -33,6 +33,7 @@ export function landingContent(on: LandingNotations) {
     { title: 'Draw', points: ['Drag shapes from the palette, or click one and then click where it goes', 'Move with grid snapping; frames carry what’s inside them', 'Resize from the corner, connect by dragging from one shape to another', 'Everything works from the keyboard too, including connecting'] },
     { title: 'Model', points: ['One model behind many views: an element can appear in several views', 'A model browser, and properties and documentation for every element', '“Remove from view” keeps the element; “Delete from model” removes it everywhere', `Mix notations freely on one canvas, such as ${list.slice(0, 2).join(' and ') || 'AWS and Azure'} side by side`] },
     ...(on.archimate ? [{ title: 'Check', points: [`ArchiMate relationships are checked as you connect, for ArchiMate ${amVersions}`, ...(on.archimate4 === false ? [] : ['ArchiMate 4 checks are labelled as guidance, built from public summaries of the specification'])] }] : []),
+    { title: 'Export', points: ['A Word architecture report with every view, the element catalogue and the relationships', 'A PowerPoint deck with one slide per view', 'PNG and SVG of a view or just a selection, with a transparent background if you want one', 'PDF with one view per page, A4 or A3', 'All built in your browser, in the same house style as the rest of Techies Help'] },
     { title: 'Save', points: ['Projects are saved in your browser as you work', 'Automatic hourly snapshots and version history you can restore', 'Undo and redo for every change', 'Download a project file to keep, share or open on another computer'] },
   ]
 
@@ -41,7 +42,14 @@ export function landingContent(on: LandingNotations) {
       { name: 'Techies Help project file', ext: '.thdiagram.json' },
       { name: `Landscape from the ${generator}`, ext: '“Open in Diagram Studio”' },
     ],
-    export: [{ name: 'Techies Help project file', ext: '.thdiagram.json' }],
+    export: [
+      { name: 'Word architecture report: every view, the element catalogue and relationships', ext: '.docx' },
+      { name: 'PowerPoint deck: one slide per view', ext: '.pptx' },
+      { name: 'PNG image of a view or a selection, at 1×, 2× or 4×', ext: '.png' },
+      { name: 'SVG image of a view or a selection', ext: '.svg' },
+      { name: 'PDF, one view per page, A4 or A3', ext: '.pdf' },
+      { name: 'Techies Help project file', ext: '.thdiagram.json' },
+    ],
   }
 
   const faqs = [

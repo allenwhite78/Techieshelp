@@ -73,6 +73,7 @@ describe('landing page words', () => {
   })
   it('only lists formats that work today', () => {
     const c = landingContent(ALL)
-    expect([...c.formats.import, ...c.formats.export].map((f) => f.name).join(' ')).not.toMatch(/Visio|PowerPoint|Word|PDF|PNG|SVG/)
+    expect([...c.formats.import, ...c.formats.export].map((f) => f.name).join(' ')).not.toMatch(/Visio|Mermaid|PlantUML|draw\.io|Excel|Archi\b/)
+    expect(c.formats.export.map((f) => f.ext)).toEqual(['.docx', '.pptx', '.png', '.svg', '.pdf', '.thdiagram.json'])
   })
 })

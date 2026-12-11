@@ -16,6 +16,9 @@ import { groupStyle, manifestUrl, type CloudVendor, type StudioIcon } from './cl
 import { getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setLastOpened, takeHandoff, type Snapshot } from './store'
 import { projectFromTemplate, TEMPLATES } from './templates'
 import { TabLock } from './tabLock'
+import type { ExportKind, ExportRequest } from './export/run'
+import { downloadBlob } from '../apps/kit/download'
+import { track } from '@/lib/track'
 
 const typeLabel = (e: StudioElement) => (e.notation === 'archimate' ? ELEMENT[e.type]?.label ?? e.type : e.notation === 'c4' ? C4_NAMES[e.type] ?? e.type : groupStyle(e.notation, e.type)?.label ?? e.technology ?? e.type)
 
@@ -26,6 +29,8 @@ function download(name: string, text: string) {
   document.body.appendChild(a); a.click(); a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 1500)
 }
+
+const EXPORT_LABEL: Record<ExportKind, string> = { docx: 'Word', pptx: 'PowerPoint', png: 'PNG', svg: 'SVG', pdf: 'PDF' }
 
 type ConnectMenu = { from: string; to: string; x: number; y: number; options: RelationOption[] }
 const isTyping = (t: EventTarget | null) => t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
@@ -63,6 +68,10 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   const lock = useRef<TabLock | null>(null)
   const appRef = useRef<HTMLDivElement>(null)
   const [canFull, setCanFull] = useState(false)
+  // Export (decision-studio-exports.md): Word and PowerPoint go straight away; PNG, SVG and PDF ask a few options.
+  const [exportAsk, setExportAsk] = useState<ExportKind | null>(null)
+  const [exportOpts, setExportOpts] = useState({ selectionOnly: false, scale: 2, transparent: false, source: true, allViews: true, size: 'A4' as 'A4' | 'A3', orientation: 'landscape' as 'landscape' | 'portrait' })
+  const [exporting, setExporting] = useState<ExportKind | null>(null)
   const [isFull, setIsFull] = useState(false)
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const nameInput = useRef<HTMLInputElement>(null)
@@ -314,6 +323,32 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
     }
   }
 
+  const doExport = async (kind: ExportKind) => {
+    const cur = projectRef.current
+    if (!cur || !view) return
+    const o = exportOpts
+    const req: ExportRequest = {
+      kind, viewId: view.id,
+      selection: o.selectionOnly && selected.length ? selected : undefined,
+      scale: o.scale, transparent: o.transparent, source: o.source,
+      allViews: o.allViews, size: o.size, orientation: o.orientation,
+    }
+    setExporting(kind)
+    setStatus(`Building ${EXPORT_LABEL[kind]}…`)
+    try {
+      const { runExport } = await import('./export/run')
+      const { name, blob } = await runExport(cur, req)
+      downloadBlob(name, blob)
+      track('studio_action', { action: `export_${kind}` })
+      setStatus(`${EXPORT_LABEL[kind]} downloaded`)
+      setExportAsk(null)
+    } catch {
+      setStatus(`Couldn’t build the ${EXPORT_LABEL[kind]} file. Try again, or download the project file instead.`)
+    } finally {
+      setExporting(null)
+    }
+  }
+
   const centreOfView = () => {
     if (!view?.nodes.length) return { x: 400, y: 250 }
     const xs = view.nodes.map((n) => n.x + n.w), ys = view.nodes.map((n) => n.y + n.h)
@@ -336,6 +371,18 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
           {project && <>
             <button type="button" className="btn ghost sm" onClick={doUndo} disabled={readOnly || !histSize.past} title="Undo (Ctrl+Z)">Undo</button>
             <button type="button" className="btn ghost sm" onClick={doRedo} disabled={readOnly || !histSize.future} title="Redo (Ctrl+Y)">Redo</button>
+            <details className="sd-help">
+              <summary className="btn ghost sm">Export</summary>
+              <div className="sd-help-menu" role="menu" aria-label="Export">
+                {(['docx', 'pptx', 'png', 'svg', 'pdf'] as ExportKind[]).map((k) => (
+                  <button key={k} type="button" role="menuitem" disabled={exporting !== null} onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); if (k === 'docx' || k === 'pptx') void doExport(k); else setExportAsk(k) }}>
+                    {exporting === k ? 'Building…' : EXPORT_LABEL[k]}
+                  </button>
+                ))}
+                <hr />
+                <button type="button" role="menuitem" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); download(projectFileName(project), JSON.stringify(project, null, 2)); track('studio_action', { action: 'export_project' }) }}>Project file (.thdiagram.json)</button>
+              </div>
+            </details>
             <details className="sd-help">
               <summary className="btn ghost sm">Project</summary>
               <div className="sd-help-menu">
@@ -546,6 +593,45 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
         </div>
       ) : (
         <div className="sd-empty"><p>Pick a notation and a starting point to begin.</p><button type="button" className="btn primary" onClick={() => setPicker(true)}>New diagram</button></div>
+      )}
+
+      {exportAsk && project && view && (
+        <div className="sd-dialog-back" onClick={() => setExportAsk(null)}>
+          <form className="sd-dialog" role="dialog" aria-modal="true" aria-label={`Export ${EXPORT_LABEL[exportAsk]}`} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => { if (e.key === 'Escape') setExportAsk(null) }} onSubmit={(e) => { e.preventDefault(); void doExport(exportAsk) }}>
+            <h2 className="sd-h">Export {EXPORT_LABEL[exportAsk]}</h2>
+            {exportAsk === 'pdf' ? (
+              <>
+                <fieldset><legend>Views</legend>
+                  <label><input type="radio" name="pv" checked={!exportOpts.allViews} onChange={() => setExportOpts({ ...exportOpts, allViews: false })} /> This view ({view.name})</label>
+                  <label><input type="radio" name="pv" checked={exportOpts.allViews} onChange={() => setExportOpts({ ...exportOpts, allViews: true })} /> All {project.views.length} view{project.views.length === 1 ? '' : 's'}, one per page</label>
+                </fieldset>
+                <fieldset><legend>Paper</legend>
+                  {(['A4', 'A3'] as const).map((z) => <label key={z}><input type="radio" name="ps" checked={exportOpts.size === z} onChange={() => setExportOpts({ ...exportOpts, size: z })} /> {z}</label>)}
+                  {(['landscape', 'portrait'] as const).map((z) => <label key={z}><input type="radio" name="po" checked={exportOpts.orientation === z} onChange={() => setExportOpts({ ...exportOpts, orientation: z })} /> {z === 'landscape' ? 'Landscape' : 'Portrait'}</label>)}
+                </fieldset>
+              </>
+            ) : (
+              <>
+                <fieldset><legend>What</legend>
+                  <label><input type="radio" name="pa" checked={!exportOpts.selectionOnly || !selected.length} onChange={() => setExportOpts({ ...exportOpts, selectionOnly: false })} /> This view ({view.name})</label>
+                  <label className={selected.length ? '' : 'muted'}><input type="radio" name="pa" disabled={!selected.length} checked={exportOpts.selectionOnly && selected.length > 0} onChange={() => setExportOpts({ ...exportOpts, selectionOnly: true })} /> The selection{selected.length ? ` (${selected.length})` : ' (select shapes first)'}</label>
+                </fieldset>
+                {exportAsk === 'png' && (
+                  <fieldset><legend>Size</legend>
+                    {[1, 2, 4].map((k) => <label key={k}><input type="radio" name="pk" checked={exportOpts.scale === k} onChange={() => setExportOpts({ ...exportOpts, scale: k })} /> {k}×</label>)}
+                  </fieldset>
+                )}
+                <label className="sd-check"><input type="checkbox" checked={exportOpts.transparent} onChange={(e) => setExportOpts({ ...exportOpts, transparent: e.target.checked })} /> Transparent background</label>
+                <label className="sd-check"><input type="checkbox" checked={exportOpts.source} onChange={(e) => setExportOpts({ ...exportOpts, source: e.target.checked })} /> Add “Techies Help · techieshelp.com” underneath</label>
+              </>
+            )}
+            <p className="muted sd-tip">Built in your browser. Your diagram isn’t uploaded anywhere.</p>
+            <div className="sd-actions">
+              <button type="submit" className="btn primary sm" disabled={exporting !== null}>{exporting ? 'Building…' : `Download ${EXPORT_LABEL[exportAsk]}`}</button>
+              <button type="button" className="btn ghost sm" onClick={() => setExportAsk(null)}>Cancel</button>
+            </div>
+          </form>
+        </div>
       )}
 
       {menu && (
