@@ -166,6 +166,7 @@ export const adCsTwoTierPki: GuideSeed = {
     { question: 'Should the root CA be joined to the domain?', answer: 'No. An offline root is a standalone CA; enterprise CAs must be domain-joined, so they’re used for the issuing tier.' },
     { question: 'What happens if the root CA’s CRL expires?', answer: 'Clients can’t complete revocation checks for certificates under it, and the issuing CA’s service may not start. Republish it before its Next Update date.' },
     { question: 'What does CAPolicy.inf do?', answer: 'It sets CA options at install and renewal, such as renewal key length, CRL periods and whether default templates load. It must be saved as ANSI with the .inf extension.' },
+    { question: 'Why is the issuing CA’s certificate valid for fewer years than I asked for?', answer: 'The root CA decides. ValidityPeriodUnits and ValidityPeriod in the root’s registry (10 years in this guide) set how long the certificates it signs last, whatever the request asks for. To change it, run certutil -setreg CA\\ValidityPeriodUnits on the root and restart certsvc before you sign the issuing CA’s request or its renewal.' },
   ],
   status: 'published',
   reviewIntervalDays: 180,

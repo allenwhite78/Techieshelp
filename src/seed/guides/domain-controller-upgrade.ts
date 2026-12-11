@@ -163,6 +163,7 @@ export const domainControllerUpgrade: GuideSeed = {
     { question: 'Do I need to run adprep?', answer: 'No. adprep runs automatically when you promote the first domain controller on the newer version.' },
     { question: 'How do I move FSMO roles to a new domain controller?', answer: 'Use Move-ADDirectoryServerOperationMasterRole with the new DC and the five role names. Only use -Force (seize) if the old holder has failed for good.' },
     { question: 'When should I raise the functional levels?', answer: 'After every old domain controller has been demoted, and only to a level every remaining DC supports.' },
+    { question: 'Can I add new domain controllers if the old ones run Windows Server 2003 or 2008?', answer: 'Not straight away. Windows Server 2016, 2019 and 2022 domain controllers need at least the Windows Server 2012 R2 functional level, and Windows Server 2025 needs 2016. The domain must also replicate SYSVOL with DFSR rather than FRS. So migrate SYSVOL to DFSR and replace the oldest domain controllers in stages, checking Microsoft’s functional level matrix at each one, before you follow this guide.' },
   ],
   status: 'draft',
   needsChalksReview: true,
