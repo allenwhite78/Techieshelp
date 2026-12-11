@@ -7,7 +7,10 @@ import ExportButtons, { type ExportSpec } from './export/ExportButtons'
 export { useUrlState, readQuery, readHash, urlHas, toQueryString, type Query, type UrlMode } from './url-state'
 
 /** Props every coded tool receives. `query` is the page's search params (for shared links). */
-export type ToolProps = { query?: Record<string, string | string[] | undefined>; slug?: string }
+/** Site-wide switches an admin can flip (Site settings → Diagram notations). */
+export type NotationSettings = { archimate: boolean; archimate4: boolean; aws: boolean; azure: boolean }
+export const ALL_NOTATIONS_ON: NotationSettings = { archimate: true, archimate4: true, aws: true, azure: true }
+export type ToolProps = { query?: Record<string, string | string[] | undefined>; slug?: string; notations?: NotationSettings }
 
 export { downloadText, downloadBlob } from './download'
 export type { ExportSpec }

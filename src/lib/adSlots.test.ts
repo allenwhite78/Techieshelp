@@ -47,7 +47,7 @@ describe('aliases', () => {
 })
 
 describe('ad-free routes', () => {
-  it.each(['/studio', '/studio/diagram', '/embed/x', '/my-toolkit', '/search', '/privacy', '/terms/', '/accessibility', '/advertise/policy', '/security', '/licences', '/llms.txt', '/sitemap.xml', '/walkthroughs/x.md'])('blocks %s', (p) => {
+  it.each(['/apps/architecture-diagram-generator', '/studio', '/studio/diagram', '/embed/x', '/my-toolkit', '/search', '/privacy', '/terms/', '/accessibility', '/advertise/policy', '/security', '/licences', '/llms.txt', '/sitemap.xml', '/walkthroughs/x.md'])('blocks %s', (p) => {
     expect(isAdFreeRoute(p)).toBe(true)
   })
   it.each(['/', '/apps', '/apps/subnet-calculator', '/advertise', '/walkthroughs/x', '/searching', '/studios'])('allows %s', (p) => {

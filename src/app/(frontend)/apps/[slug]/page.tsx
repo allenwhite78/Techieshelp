@@ -6,6 +6,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import AdSlot from '@/components/AdSlot'
+import { AD_FREE_TOOLS } from '@/lib/adSlots'
+import TrademarkNotice, { TOOL_NOTICES } from '@/components/TrademarkNotice'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import RichText from '@/components/RichText'
@@ -20,7 +22,7 @@ import EmbedToolButton from '@/apps/EmbedToolButton'
 import { appRegistry } from '@/apps/registry'
 import { MCP_SLUGS } from '@/mcp/tools'
 import { MCP_RELEASED } from '@/mcp/meta'
-import { getApp, getCheatSheetsForApp, getWalkthroughsForApp } from '@/lib/data'
+import { getApp, getCheatSheetsForApp, getNotations, getWalkthroughsForApp } from '@/lib/data'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import { getAppsWhere, getArticlesWhere, ids, objs, relatedApps, relatedArticles } from '@/lib/taxonomy'
 import { appLd, faqLd, howToLd, pageMeta } from '@/lib/seo'
@@ -56,6 +58,8 @@ export default async function AppPage({ params, searchParams }: P) {
   const cats = objs<Category>(app.categories)
   const tags = objs<Tag>(app.tags)
   const catIds = ids(app.categories)
+  const adFree = AD_FREE_TOOLS.includes(app.slug ?? '')
+  const notations = await getNotations()
   const tagIds = ids(app.tags)
   const primary = cats[0]
   const Tool = app.appType === 'internal' && app.component ? appRegistry[app.component] : null
@@ -121,7 +125,7 @@ export default async function AppPage({ params, searchParams }: P) {
 
       <div style={{ marginTop: 24 }}>
         <SponsorDisclosure s={app.sponsorship} />
-        <AdSlot pageType="app" position="top" appId={app.id} categoryIds={catIds} />
+        {!adFree && <AdSlot pageType="app" position="top" appId={app.id} categoryIds={catIds} />}
       </div>
 
       <section className="app-stage" aria-label={`${app.name} tool`}>
@@ -148,15 +152,16 @@ export default async function AppPage({ params, searchParams }: P) {
             <a href={app.externalUrl} target="_blank" rel="noopener" className="btn primary">Launch {app.name} →</a>
           </div>
         ) : Tool ? (
-          <div className="app-stage-body"><Tool query={query} slug={app.slug ?? ''} /></div>
+          <div className="app-stage-body"><Tool query={query} slug={app.slug ?? ''} notations={notations} /></div>
         ) : (
           <div className="coming-soon"><p>Tool not configured.</p></div>
         )}
       </section>
+      {!isSoon && TOOL_NOTICES[app.slug ?? ''] && <TrademarkNotice notations={TOOL_NOTICES[app.slug ?? '']!.filter((n) => n !== 'archimate' || notations.archimate)} />}
 
       <div className="with-aside">
         <div>
-          <AdSlot pageType="app" position="end" appId={app.id} categoryIds={catIds} />
+          {!adFree && <AdSlot pageType="app" position="end" appId={app.id} categoryIds={catIds} />}
           {!isSoon && <InShort text={app.summary} />}
           {!!app.features?.length && (
             <>
@@ -212,7 +217,7 @@ export default async function AppPage({ params, searchParams }: P) {
               <ol>{similar.map((s) => <li key={s.id}><Link href={`/apps/${s.slug}`}>{s.icon} {s.name}</Link></li>)}</ol>
             </nav>
           )}
-          <AdSlot pageType="app" position="sidebar" appId={app.id} categoryIds={catIds} />
+          {!adFree && <AdSlot pageType="app" position="sidebar" appId={app.id} categoryIds={catIds} />}
         </aside>
       </div>
 

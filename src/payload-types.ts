@@ -3334,6 +3334,22 @@ export interface SiteSetting {
    * As set in Google Analytics → Admin → Data collection and modification → Data retention.
    */
   analyticsRetention?: ('2 months' | '14 months') | null;
+  /**
+   * Off: the ArchiMate view, its colours and the ArchiMate exports (Exchange XML, PlantUML ArchiMate) are hidden; the coloured systems map and C4 stay.
+   */
+  notationArchimate?: boolean | null;
+  /**
+   * Off: ArchiMate 4 isn’t offered (ArchiMate 3.2 is unaffected). Also off whenever ArchiMate 3.2 is off.
+   */
+  notationArchimate4?: boolean | null;
+  /**
+   * For Diagram Studio. Walkthroughs keep their own icons.
+   */
+  notationAws?: boolean | null;
+  /**
+   * For Diagram Studio. Walkthroughs keep their own icons.
+   */
+  notationAzure?: boolean | null;
   heroEyebrow?: string | null;
   heroTitle?: string | null;
   heroSubtitle?: string | null;
@@ -3756,6 +3772,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   vatNumber?: T;
   serverLogRetention?: T;
   analyticsRetention?: T;
+  notationArchimate?: T;
+  notationArchimate4?: T;
+  notationAws?: T;
+  notationAzure?: T;
   heroEyebrow?: T;
   heroTitle?: T;
   heroSubtitle?: T;

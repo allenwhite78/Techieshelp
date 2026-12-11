@@ -88,8 +88,14 @@ export function slotKeys(slot: string): string[] {
   return [canonical, ...Object.entries(SLOT_ALIASES).filter(([, v]) => v === canonical).map(([k]) => k)]
 }
 
+/**
+ * Tools that never show ads. The C4 & ArchiMate Diagram Generator is ad-free at Chalks' request (11 Dec 2026),
+ * which keeps the ArchiMate tooling clearly non-commercial alongside the ad-free Studio.
+ */
+export const AD_FREE_TOOLS = ['architecture-diagram-generator']
+
 /** Routes that never show ads (§1.3). Prefix match on path segments. */
-export const AD_FREE_ROUTES = ['/studio', '/embed', '/my-toolkit', '/search', '/privacy', '/terms', '/accessibility', '/advertise/policy', '/security', '/licences']
+export const AD_FREE_ROUTES = [...AD_FREE_TOOLS.map((s) => `/apps/${s}`), '/studio', '/embed', '/my-toolkit', '/search', '/privacy', '/terms', '/accessibility', '/advertise/policy', '/security', '/licences']
 
 export function isAdFreeRoute(pathname: string | null | undefined): boolean {
   if (!pathname) return false
