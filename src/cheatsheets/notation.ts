@@ -5,6 +5,7 @@
 import { icon, markerDefs, REL_STYLE } from '../apps/Archi.svg'
 import { ARCHI_ELEMENTS, ARCHI_RELATIONSHIPS, LAYER_INFO, type ArchiLayer } from '../reference/archimate'
 import { ADM_PHASES } from '../reference/togaf'
+import { elementsFor, type Domain, type NotationElement } from '../notation/archimate'
 
 const INK = '#2B2B2B'
 
@@ -88,3 +89,40 @@ export function admWheel(opts: { links?: boolean } = {}): string {
   const prelim = link('preliminary', 'Preliminary phase', `<rect x="${cx - 46}" y="2" width="92" height="18" rx="9" fill="#F6F8FB" stroke="#5F6B7D"/><text x="${cx}" y="15" text-anchor="middle" font-size="9" fill="#0B1220">Preliminary</text>`) + `<path d="M${cx} 20V${cy - r - 25}" stroke="#5F6B7D" stroke-width="1"/>`
   return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="${opts.links ? 'group' : 'img'}" aria-label="The ADM cycle: Preliminary, then phases A to H in a loop around Requirements Management." font-family="inherit">${prelim}${arc}${spokes}${centre}${nodes}</svg>`
 }
+
+/* ---- ArchiMate 4 (from the shared notation catalogue, so the sheet and the converter list the same elements) ---- */
+
+
+/** Definitions in our own words for the ArchiMate 4 generic elements, which have no 3.2 entry. */
+const GENERIC_DEFS: Record<string, string> = {
+  role: 'A responsibility that any person, team, system or device can be assigned to, in any domain.',
+  collaboration: 'Two or more active structure elements working together, from any domain (people with systems, for example).',
+  process: 'A sequence of behaviour that achieves a result. What used to be a business, application or technology process.',
+  function: 'Behaviour grouped by skill, resource or purpose, with no set order. Replaces the per-layer functions.',
+  event: 'Something that happens and can trigger or interrupt behaviour. Replaces the per-layer events, including Implementation Event.',
+  service: 'Behaviour offered to others through a defined interface. Replaces business, application and technology services.',
+}
+
+const DOMAIN_FILL: Record<Domain, string> = {
+  common: '#FFFFFF', strategy: LAYER_INFO.strategy.colour, business: LAYER_INFO.business.colour, application: LAYER_INFO.application.colour,
+  technology: LAYER_INFO.technology.colour, physical: LAYER_INFO.physical.colour, motivation: LAYER_INFO.motivation.colour,
+  implementation: LAYER_INFO.implementation.colour, other: '#FFFFFF',
+}
+
+/** Box form of an ArchiMate 4 element: domain colour, shape by aspect, corner icon from the shared glyphs. */
+export function archi4Box(e: NotationElement): string {
+  const fill = DOMAIN_FILL[e.domain['4'] ?? 'common']
+  const stroke = '#6B6B6B'
+  if (e.key === 'grouping') return `<svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true"><path d="M1 7V27H43V7H20V1H1Z" fill="none" stroke="${INK}" stroke-width="1" stroke-dasharray="4 3"/></svg>`
+  const shape =
+    e.aspect === 'behaviour' ? `<rect x="1" y="1" width="42" height="26" rx="7" fill="${fill}" stroke="${stroke}"/>`
+    : e.aspect === 'motivation' ? `<path d="M6 1H38L43 6V22L38 27H6L1 22V6Z" fill="${fill}" stroke="${stroke}"/>`
+    : `<rect x="1" y="1" width="42" height="26" fill="${fill}" stroke="${stroke}"/>`
+  return `<svg viewBox="0 0 44 28" width="44" height="28" aria-hidden="true">${shape}${icon(e.glyph, 25, 3, fill)}</svg>`
+}
+
+/** ArchiMate 4 elements in one or more domains, as sheet symbols. */
+export const archi4Items = (...domains: Domain[]) =>
+  elementsFor('4')
+    .filter((e) => domains.includes(e.domain['4']!))
+    .map((e) => ({ label: e.label, svg: archi4Box(e), desc: GENERIC_DEFS[e.key] ?? ARCHI_ELEMENTS.find((x) => x.id === e.key)?.definition }))

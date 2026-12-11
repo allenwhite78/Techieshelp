@@ -38,6 +38,8 @@ export const CHEATSHEETS: CatalogueEntry[] = [
   C('sql-joins', 'SQL joins', 'data', 'Every join type with a picture and an example.', 'live'),
   C('regular-expressions', 'Regular expressions', 'data', 'Tokens, quantifiers, groups and lookarounds, with flavour differences.', 'live'),
   C('archimate-notation', 'ArchiMate 3.2 notation', 'architecture', 'Every element by layer with its symbol, the eleven relationships and common mistakes.', 'live'),
+  C('archimate-4-notation', 'ArchiMate 4 notation', 'architecture', 'All 42 ArchiMate 4 elements by domain, the Common domain and the relationships.', 'live'),
+  C('archimate-3-2-to-4-changes', 'ArchiMate 3.2 to 4 changes', 'architecture', 'Removed and merged elements, what to use instead, and a migration checklist.', 'live'),
   C('c4-model', 'C4 model notation', 'architecture', 'The abstractions, the diagram levels, notation rules and common mistakes.', 'live'),
   C('togaf-adm', 'TOGAF ADM at a glance', 'architecture', 'The ADM phases, what each produces and the core concepts, in our own words.', 'live'),
 ]

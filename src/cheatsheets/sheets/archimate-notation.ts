@@ -10,11 +10,11 @@ export const sheet: Sheet = {
   inShort:
     'ArchiMate describes an enterprise in layers (strategy, business, application, technology, physical) plus motivation and implementation, and each layer has active structure (who does it), behaviour (what is done) and passive structure (what it’s done to). Eleven relationships connect elements, told apart by line style and arrowhead. Read bottom-up: technology serves applications, which serve business processes.',
   version: '1.0',
-  checked: '2026-12-08',
+  checked: '2026-12-11',
   pages: 2,
   tools: ['architecture-diagram-generator', 'adr-generator', 'architecture-principles'],
   walkthroughs: ['kerberos-authentication', 'request-through-all-layers', 'capability-to-application-map', 'motivation-chain', 'baseline-to-target-architecture'],
-  sheets: ['c4-model', 'togaf-adm'],
+  sheets: ['archimate-4-notation', 'archimate-3-2-to-4-changes', 'c4-model', 'togaf-adm'],
   articles: ['c4-vs-archimate-architecture-diagrams', 'writing-architecture-principles'],
   attribution: 'ArchiMate® is a registered trademark of The Open Group. This sheet is an independent summary in our own words; it is not endorsed by The Open Group.',
   sources: [
@@ -25,7 +25,7 @@ export const sheet: Sheet = {
     { question: 'What is the difference between a Node, a Device and System Software in ArchiMate?', answer: 'A Device is physical hardware, System Software is a platform such as an operating system or database engine, and a Node is a computational resource that combines them, often used for a server or VM when you don’t need the detail.' },
     { question: 'What is the difference between an ArchiMate process and a function?', answer: 'A process is a sequence with a start and a result (handle an incident). A function is ongoing behaviour grouped by skill or resource, with no set order (service management).' },
     { question: 'How do I tell ArchiMate relationships apart?', answer: 'By the line and its end: serving is a solid line with an open arrowhead, realization is dashed with a hollow triangle, assignment has a dot at the start, composition and aggregation have a diamond, flow is dashed with a filled arrowhead and triggering is solid with a filled arrowhead.' },
-    { question: 'Which version of ArchiMate is this?', answer: 'ArchiMate 3.2, the current version of the standard published by The Open Group, and the version most modelling tools support.' },
+    { question: 'Which version of ArchiMate is this?', answer: 'ArchiMate 3.2. The Open Group published ArchiMate 4 in 2026; see our ArchiMate 4 notation and 3.2 to 4 changes sheets for the new version.' },
   ],
   blocks: [
     {
