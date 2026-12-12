@@ -9,9 +9,9 @@ import { describe, expect, it } from 'vitest'
  */
 const SOURCES_BACKLOG = [
   'AiModel', 'AiPolicy', 'AiRoi', 'CertPath', 'Compliance', 'DataContract', 'DataProduct',
-  'DataQuality', 'DomainHealth', 'Esphome', 'FileFormat', 'HomeAssistant', 'IotBattery', 'IotCost',
+  'DataQuality', 'DomainHealth', 'Esphome', 'HomeAssistant', 'IotBattery', 'IotCost',
   'IotProtocol', 'LoraAirtime', 'MailFlow', 'ObsCost', 'PowerShellBuilder', 'QueryCost',
-  'RagPlanner', 'Retention', 'Retry', 'Synthetic',
+  'RagPlanner', 'Retention', 'Synthetic',
 ]
 
 const DIR = join(__dirname)
@@ -38,7 +38,7 @@ describe('official sources next to "last checked" (APP_PRINCIPLES 4.3)', () => {
     const unknown = SOURCES_BACKLOG.filter((t) => !dated.includes(t))
     expect(done, 'These now have SOURCES: remove them from SOURCES_BACKLOG').toEqual([])
     expect(unknown, 'Not a dated tool: remove from SOURCES_BACKLOG').toEqual([])
-    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(24)
+    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(22)
   })
 })
 
