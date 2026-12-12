@@ -13,7 +13,7 @@ import { hasArchimate, sceneIn4 } from './archimate4'
 import { kindHelp, type KindHelp } from '../reference/kinds'
 import CodePanel from './CodePanel'
 
-type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean; autoplay?: boolean }
+type Props = { scene: Scene; query?: Record<string, string | string[] | undefined>; embed?: boolean; autoplay?: boolean; loop?: boolean }
 const SPEEDS = [0.5, 1, 1.5, 2]
 const DEPTHS: CaptionDepth[] = ['beginner', 'practitioner', 'expert']
 
@@ -23,7 +23,7 @@ const themeNow = (): Theme => (typeof document !== 'undefined' && isLightFamily(
  * The walkthrough player. The SVG is built once per theme; each animation frame only sets attributes
  * on it (no React render per frame). Step is in the URL (?step=4), so a shared link opens paused there.
  */
-export default function WalkthroughPlayer({ scene: authored, query, embed, autoplay }: Props) {
+export default function WalkthroughPlayer({ scene: authored, query, embed, autoplay, loop }: Props) {
   const uid = `wt${useId().replace(/[^a-zA-Z0-9]/g, '')}-`
   const [url, setUrl] = useUrlState({ step: 1, x: '', depth: 'practitioner', am: '' }, query as Record<string, string>)
   // “View in ArchiMate 4” (AM4): the scene is authored in 3.2 and converted on screen; ?am=4 deep-links to it.
@@ -219,7 +219,12 @@ export default function WalkthroughPlayer({ scene: authored, query, embed, autop
       t.current += (now - last) * speed
       last = now
       if (t.current >= dur) {
-        if (n + 1 >= total) { t.current = dur; paint(n, dur); setProgress(1); setPlaying(false); return }
+        if (n + 1 >= total) {
+          // The home page preview (loop) holds the last step for a moment, then starts again.
+          if (loop && t.current < dur + 2500) { paint(n, dur); raf = requestAnimationFrame(tick); return }
+          if (loop) { t.current = 0; setStep(0); raf = requestAnimationFrame(tick); return }
+          t.current = dur; paint(n, dur); setProgress(1); setPlaying(false); return
+        }
         t.current = 0
         setStep(n + 1)
       } else {
@@ -231,7 +236,7 @@ export default function WalkthroughPlayer({ scene: authored, query, embed, autop
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [playing, live, speed, scene, total, paint, setStep])
+  }, [playing, live, speed, scene, total, paint, setStep, loop])
 
   // Autoplay (the home page demo): start once the drawing is ready, unless the visitor prefers reduced motion,
   // in which case step 1 stays on screen with the Play button.

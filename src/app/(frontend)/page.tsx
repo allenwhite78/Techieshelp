@@ -57,6 +57,7 @@ export default async function HomePage() {
   const builtWalks = walks.filter((w) => w.status !== 'planned' && getScene(w.slug)).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   const demoSlug = (settings.homeWalkthrough ?? '').trim()
   const demoWalk = demoSlug ? builtWalks.find((w) => w.slug === demoSlug) : undefined
+  const demoScene = demoWalk ? getScene(demoWalk.slug) : undefined
   // Ready-made: published templates (with previews) and live cheat sheets, newest first, mixed.
   const tplItems = templates
     .map((d) => ({ d, t: TEMPLATES.find((t) => t.slug === d.slug), m: getManifest(d.slug) }))
@@ -84,6 +85,8 @@ export default async function HomePage() {
   const words = (settings.heroTitle ?? '').split(' ')
 
 
+  const flagCount = patchList[0] ? (patchList[0].stats.exploited > 0 ? patchList[0].stats.exploited : patchList[0].stats.critical) : 0
+
   return (
     <>
       <section className="hero">
@@ -109,64 +112,46 @@ export default async function HomePage() {
               </nav>
             )}
           </div>
-          <div className="hero-side home-flagships" role="list" aria-label="Start here">
-            <Link prefetch={false} href="/studio" className="hero-card flagship flagship-studio" role="listitem">
-              <span className="eyebrow">Diagram Studio</span>
-              <b>Draw AWS, Azure, C4 and ArchiMate diagrams in your browser.</b>
-              <span className="flagship-cta">Open Diagram Studio <span aria-hidden="true">→</span></span>
-            </Link>
-            <Link prefetch={false} href="/apps/domain-health-check" className="hero-card flagship" role="listitem">
-              <span className="eyebrow">Domain Health Check</span>
-              <b>Grade a domain’s DNS, email and security setup, A to F.</b>
-              <span className="flagship-cta">Check a domain <span aria-hidden="true">→</span></span>
-            </Link>
-            {patchList[0] && (
-              <Link prefetch={false} href={`/patch-tuesday/${patchList[0].slug}`} className="hero-card flagship hero-pt" role="listitem">
-                <span className="eyebrow">Patch Tuesday · {monthLabel(patchList[0].slug)}</span>
-                <b>{patchList[0].stats.exploited > 0 ? `${patchList[0].stats.exploited} exploited zero-day${patchList[0].stats.exploited === 1 ? '' : 's'}` : `${patchList[0].stats.critical} critical fixes`}, sorted into what to patch first.</b>
-                <span className="flagship-cta">See what to patch first <span aria-hidden="true">→</span></span>
-              </Link>
-            )}
-          </div>
+          {demoWalk && demoScene && (
+            <figure className="hero-side home-preview">
+              <HomeWalkthrough slug={demoWalk.slug} title={demoWalk.title} ratio={demoScene.canvas.w / demoScene.canvas.h} />
+              <figcaption>
+                <span>Animated walkthrough: {demoWalk.title}</span>
+                <Link prefetch={false} href={`/walkthroughs/${demoWalk.slug}`} className="link-arrow">Play it step by step →</Link>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 
+      {/* Start here: the three flagships, each with a small visual (Chalks, 12 Dec 2026). */}
       <div className="wrap">
-        <div className="stats reveal">
-          <div><b className="grad-text">Free</b><span>no sign-up, and your data stays in your browser</span></div>
-          <div><b>{live.length}</b><span>tools live{roadmapCount > 0 ? `, ${roadmapCount} more on the roadmap` : ''}</span></div>
-          <div><b>{builtWalks.length}</b><span>animated walkthroughs</span></div>
-          <div><b>{tplItems.length + sheetItems.length}</b><span>templates &amp; cheat sheets</span></div>
-        </div>
-        <div style={{ marginTop: 32 }}><AdSlot pageType="home" position="top" /></div>
-        <div className="shelves">
-          <Shelf id="shelf-picks" title="Editor’s picks" items={picks.slice(0, 12)} showPickNote />
-          <BrowserShelves />
-          <Shelf id="shelf-new" title="Recently added" items={recent} more={{ href: '/apps?sort=newest', label: 'Newest tools' }} />
+        <div className="home-flagships" role="list" aria-label="Start here">
+          <Link prefetch={false} href="/studio" className="hero-card flagship flagship-studio" role="listitem">
+            <svg className="flagship-art" viewBox="0 0 120 64" aria-hidden="true"><rect x="4" y="6" width="34" height="20" rx="4" /><rect x="82" y="6" width="34" height="20" rx="4" /><rect x="43" y="38" width="34" height="20" rx="4" /><path d="M38 16h44M21 26v22h22M99 26v22H77" /></svg>
+            <span className="eyebrow">Diagram Studio</span>
+            <b>Draw AWS, Azure, C4 and ArchiMate diagrams in your browser.</b>
+            <span className="flagship-cta">Open Diagram Studio <span aria-hidden="true">→</span></span>
+          </Link>
+          <Link prefetch={false} href="/apps/domain-health-check" className="hero-card flagship flagship-health" role="listitem">
+            <span className="flagship-art flagship-grade" aria-hidden="true">A</span>
+            <span className="eyebrow">Domain Health Check</span>
+            <b>Grade a domain’s DNS, email and security setup, A to F.</b>
+            <span className="flagship-cta">Check a domain <span aria-hidden="true">→</span></span>
+          </Link>
+          {patchList[0] && (
+            <Link prefetch={false} href={`/patch-tuesday/${patchList[0].slug}`} className="hero-card flagship hero-pt" role="listitem">
+              <span className="flagship-art flagship-count" aria-hidden="true">{flagCount}</span>
+              <span className="eyebrow">Patch Tuesday · {monthLabel(patchList[0].slug)}</span>
+              <b>{patchList[0].stats.exploited > 0 ? `${patchList[0].stats.exploited} exploited zero-day${patchList[0].stats.exploited === 1 ? '' : 's'}` : `${patchList[0].stats.critical} critical fixes`}, sorted into what to patch first.</b>
+              <span className="flagship-cta">See what to patch first <span aria-hidden="true">→</span></span>
+            </Link>
+          )}
         </div>
       </div>
 
-
-      {demoWalk && (
-        <section className="section home-demo" style={{ paddingTop: 0 }} aria-labelledby="home-demo-h">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <span className="eyebrow">Walkthroughs</span>
-                <h2 id="home-demo-h">See how it fits together.</h2>
-                <p>Animated diagrams of real architectures and flows. This one follows {demoWalk.title.replace(/^One /, 'one ')}. Play, pause, step through, export.</p>
-              </div>
-              <div className="home-links">
-                <Link href={`/walkthroughs/${demoWalk.slug}`} className="link-arrow">Open this walkthrough →</Link>
-                <Link href="/walkthroughs" className="link-arrow">All {builtWalks.length} walkthroughs →</Link>
-              </div>
-            </div>
-            <HomeWalkthrough slug={demoWalk.slug} title={demoWalk.title} />
-          </div>
-        </section>
-      )}
       {topics.length > 0 && (
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section className="section home-topics">
           <div className="wrap">
             <div className="section-head">
               <div>
@@ -180,8 +165,15 @@ export default async function HomePage() {
         </section>
       )}
 
+      <div className="wrap">
+        <div className="shelves home-shelves">
+          <Shelf id="shelf-picks" title="Editor’s picks" items={picks.slice(0, 12)} showPickNote />
+          <BrowserShelves />
+        </div>
+      </div>
+
       {readyMade.length > 0 && (
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section className="section">
           <div className="wrap">
             <div className="section-head">
               <div>
@@ -209,7 +201,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      <div className="wrap"><AdSlot pageType="home" position="inline" /></div>
+      <div className="wrap">
+        <div className="shelves">
+          <Shelf id="shelf-new" title="Recently added" items={recent} more={{ href: '/apps?sort=newest', label: 'Newest tools' }} />
+        </div>
+      </div>
 
       {articles.docs.length > 0 && (
         <section className="section">
@@ -231,6 +227,18 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* The numbers and the advertising slots close the page rather than open it (Chalks, 12 Dec 2026). */}
+      <div className="wrap home-footer-band">
+        <div className="stats reveal">
+          <div><b className="grad-text">Free</b><span>no sign-up, and your data stays in your browser</span></div>
+          <div><b>{live.length}</b><span>tools live{roadmapCount > 0 ? `, ${roadmapCount} more on the roadmap` : ''}</span></div>
+          <div><b>{builtWalks.length}</b><span>animated walkthroughs</span></div>
+          <div><b>{tplItems.length + sheetItems.length}</b><span>templates &amp; cheat sheets</span></div>
+        </div>
+        <AdSlot pageType="home" position="top" />
+        <AdSlot pageType="home" position="inline" />
+      </div>
+
       {supporters.length > 0 && (
         <div className="wrap">
           <div className="supporters">
@@ -247,7 +255,6 @@ export default async function HomePage() {
           </div>
         </div>
       )}
-
     </>
   )
 }
