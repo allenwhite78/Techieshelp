@@ -28,6 +28,8 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'How many IP addresses does Azure reserve in a subnet?', answer: 'Five: the network address, the default gateway, two addresses for Azure DNS, and the broadcast address. A /29 therefore gives you 3 usable addresses.' },
       { question: 'How many IP addresses does AWS reserve in a subnet?', answer: 'Five: the network address, the VPC router, the DNS server, one reserved for future use, and the broadcast address. The smallest subnet AWS allows is a /28, which gives 11 usable addresses.' },
       { question: 'What is a wildcard mask?', answer: 'The inverse of the subnet mask, used in Cisco ACLs and OSPF. For a /24 (255.255.255.0) the wildcard mask is 0.0.0.255.' },
+      { question: 'How many usable hosts are in a /24, /26 and /30?', answer: 'A /24 has 256 addresses and 254 usable hosts, a /26 has 64 addresses and 62 usable hosts, and a /30 has 4 addresses and 2 usable hosts. In each case the first address is the network and the last is the broadcast. In Azure and AWS, subtract 5 rather than 2.' },
+      { question: 'How do I find the network and broadcast address of a subnet?', answer: 'A /n block holds 2 to the power (32 − n) addresses and always starts on a multiple of that size. For 192.168.10.70/26 the block size is 64, so the network is 192.168.10.64 and the broadcast is the last address before the next block, 192.168.10.127. Paste any address with its prefix into the subnet calculator to check.' },
       { question: 'Why does the planner allocate the biggest subnets first?', answer: 'Larger blocks must start on larger boundaries. Placing them first avoids gaps and keeps the remaining space in one contiguous range for future subnets.' },
     ],
   },

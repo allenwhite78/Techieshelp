@@ -3,6 +3,7 @@ import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
 import { audienceChip } from '@/lib/audiences'
 import type { Metadata } from 'next'
+import SubnetReference from '@/apps/CidrPlanner.reference'
 import Link from '../../../../components/Link'
 import { notFound } from 'next/navigation'
 import AdSlot from '@/components/AdSlot'
@@ -49,6 +50,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
     markdown: true,
   })
 }
+
+/** Server-rendered reference sections for tools that have one (SEO quick wins), shown after "How to use it". */
+const TOOL_REFERENCE: Record<string, () => React.ReactElement> = { 'cidr-subnet-planner': SubnetReference }
 
 export default async function AppPage({ params, searchParams }: P) {
   const app = await getApp((await params).slug)
@@ -181,6 +185,7 @@ export default async function AppPage({ params, searchParams }: P) {
               </ol>
             </>
           )}
+          {!isSoon && TOOL_REFERENCE[app.slug ?? ''] && (() => { const Ref = TOOL_REFERENCE[app.slug ?? '']!; return <Ref /> })()}
           {app.body && (
             <>
               <h2 className="sub" id="the-guide">The guide</h2>
