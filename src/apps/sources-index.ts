@@ -19,7 +19,7 @@ import { LAST_CHECKED as DeadlineChecked, SOURCES as DeadlineSources } from './D
 import { LAST_CHECKED as DayRateChecked, SOURCES as DayRateSources } from './DayRate.logic'
 import { LAST_CHECKED as DomainHealthChecked } from './DomainHealth.logic'
 import { LAST_CHECKED as EgressChecked, SOURCES as EgressSources } from './Egress.logic'
-import { LAST_CHECKED as EmailAuthChecked } from './EmailAuth.logic'
+import { LAST_CHECKED as EmailAuthChecked, SOURCES as EmailAuthSources } from './EmailAuth.logic'
 import { LAST_CHECKED as EsphomeChecked } from './Esphome.logic'
 import { LAST_CHECKED as FileFormatChecked } from './FileFormat.logic'
 import { LAST_CHECKED as HomeAssistantChecked } from './HomeAssistant.logic'
@@ -31,10 +31,10 @@ import { LAST_CHECKED as LlmVramChecked, SOURCES as LlmVramSources } from './Llm
 import { LAST_CHECKED as LoraAirtimeChecked } from './LoraAirtime.logic'
 import { LAST_CHECKED as M365LicencesChecked, SOURCES as M365LicencesSources } from './M365Licences.logic'
 import { LAST_CHECKED as MailFlowChecked } from './MailFlow.logic'
-import { LAST_CHECKED as McpConfigChecked } from './McpConfig.logic'
+import { LAST_CHECKED as McpConfigChecked, SOURCES as McpConfigSources } from './McpConfig.logic'
 import { LAST_CHECKED as ObsCostChecked } from './ObsCost.logic'
 import { LAST_CHECKED as PowerShellBuilderChecked } from './PowerShellBuilder.logic'
-import { LAST_CHECKED as PstiChecked } from './Psti.logic'
+import { LAST_CHECKED as PstiChecked, SOURCES as PstiSources } from './Psti.logic'
 import { LAST_CHECKED as QueryCostChecked } from './QueryCost.logic'
 import { LAST_CHECKED as RagPlannerChecked } from './RagPlanner.logic'
 import { LAST_CHECKED as RetentionChecked } from './Retention.logic'
@@ -64,7 +64,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'day-rate-salary-converter': { lastChecked: DayRateChecked, sources: DayRateSources },
   'domain-health-check': { lastChecked: DomainHealthChecked, sources: [] },
   'egress-estimator': { lastChecked: EgressChecked, sources: EgressSources },
-  'email-auth-records': { lastChecked: EmailAuthChecked, sources: [] },
+  'email-auth-records': { lastChecked: EmailAuthChecked, sources: EmailAuthSources },
   'esphome-builder': { lastChecked: EsphomeChecked, sources: [] },
   'file-format-comparer': { lastChecked: FileFormatChecked, sources: [] },
   'home-assistant-yaml': { lastChecked: HomeAssistantChecked, sources: [] },
@@ -76,10 +76,10 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'lorawan-airtime': { lastChecked: LoraAirtimeChecked, sources: [] },
   'm365-licences': { lastChecked: M365LicencesChecked, sources: M365LicencesSources },
   'mail-flow-troubleshooter': { lastChecked: MailFlowChecked, sources: [] },
-  'mcp-config-builder': { lastChecked: McpConfigChecked, sources: [] },
+  'mcp-config-builder': { lastChecked: McpConfigChecked, sources: McpConfigSources },
   'observability-cost': { lastChecked: ObsCostChecked, sources: [] },
   'powershell-builder': { lastChecked: PowerShellBuilderChecked, sources: [] },
-  'psti-readiness': { lastChecked: PstiChecked, sources: [] },
+  'psti-readiness': { lastChecked: PstiChecked, sources: PstiSources },
   'query-cost-estimator': { lastChecked: QueryCostChecked, sources: [] },
   'rag-planner': { lastChecked: RagPlannerChecked, sources: [] },
   'data-retention-planner': { lastChecked: RetentionChecked, sources: [] },

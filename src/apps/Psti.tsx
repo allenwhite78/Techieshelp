@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { EMPTY, ETSI, LAST_CHECKED, PRODUCT_TYPES, PSTI, SAMPLE, disclosure, gapReport, scope, securityTxt, statement, summary, supportWording, warnings, type Group, type Spec, type Status } from './Psti.logic'
+import { EMPTY, ETSI, LAST_CHECKED, SOURCES, PRODUCT_TYPES, PSTI, SAMPLE, disclosure, gapReport, scope, securityTxt, statement, summary, supportWording, warnings, type Group, type Spec, type Status } from './Psti.logic'
 
 const TOOL = 'psti-readiness'
 const OPTS: { v: Status; label: string }[] = [{ v: 'yes', label: 'Done' }, { v: 'partly', label: 'Partly' }, { v: 'no', label: 'No' }, { v: 'na', label: 'N/A' }]
@@ -93,7 +93,7 @@ export default function Psti(_: ToolProps) {
           {out === 'support' && <OutputBox tool={TOOL} label="Wording for product pages and packaging" value={supportWording(s)} filename="support-period.txt" minRows={2} wrap />}
         </>
       )}
-      <p className="note">Based on the PSTI Act 2022 and the 2023 Security Requirements Regulations as amended in 2025 (deemed compliance also accepts Japan’s JC-STAR STAR-1 label and Singapore’s Cybersecurity Labelling Scheme). The regulator is the Office for Product Safety and Standards (OPSS). This checklist isn’t legal advice; last checked {LAST_CHECKED}. Saved in this browser only.</p>
+      <p className="note">Based on the PSTI Act 2022 and the 2023 Security Requirements Regulations as amended in 2025 (deemed compliance also accepts Japan’s JC-STAR STAR-1 label and Singapore’s Cybersecurity Labelling Scheme). The regulator is the Office for Product Safety and Standards (OPSS). This checklist isn’t legal advice; last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> Saved in this browser only.</p>
     </div>
   )
 }
