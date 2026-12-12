@@ -22,6 +22,7 @@ const PAGES = [
   { path: '/apps/cidr-subnet-planner', heading: /subnet/i },
   { path: '/guides/azure-arc-servers', heading: /arc/i },
   { path: '/diagram-studio', heading: /diagram/i },
+  { path: '/studio/it-calendar', heading: /IT Calendar/ },
 ]
 
 const failures = []
