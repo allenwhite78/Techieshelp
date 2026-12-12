@@ -15,7 +15,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <div className="wrap">
       <header className="page-head">
-        <Breadcrumbs items={[{ name: 'Search', href: '/search' }]} /><span className="eyebrow">Search</span><h1>Find a tool, walkthrough or article</h1></header>
+        <Breadcrumbs items={[{ name: 'Search', href: '/search' }]} /><h1>Find a tool, walkthrough or article</h1></header>
       <form className="search-form" action="/search" role="search">
         <input name="q" defaultValue={q} placeholder="e.g. subnet, certificate, VMware" aria-label="Search" autoFocus />
         <button className="btn primary" type="submit">Search</button>

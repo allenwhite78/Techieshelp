@@ -50,7 +50,7 @@ export default function McpPage() {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Tools', href: '/apps' }, { name: 'AI assistants (MCP)', href: '/mcp' }]} />
-          <span className="eyebrow">For AI assistants · MCP</span>
+          <span className="eyebrow">For AI assistants</span>
           <h1>Use Techies Help from your AI assistant</h1>
           <p className="lede">Ask Claude, Copilot or Cursor to plan your subnets, check an SPF record or score a CVSS vector, and it uses the same tools as this site, running on your own computer.</p>
           {!MCP_RELEASED && <p className="callout info" role="status"><strong>Coming soon.</strong> The package is being published to npm. The set-up below will work once it is live.</p>}

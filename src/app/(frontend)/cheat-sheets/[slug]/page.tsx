@@ -65,7 +65,7 @@ export default async function CheatSheetPage({ params }: P) {
       <div className="wrap">
         <header className="page-head">
           <Breadcrumbs items={crumbs} />
-          <span className="eyebrow">{area} · Coming soon</span>
+          <span className="eyebrow">Coming soon</span>
           <h1>{doc.title} cheat sheet</h1>
           <p className="lede">{CHEATSHEETS.find((c) => c.slug === slug)?.summary} This sheet is on the way.</p>
           <p><Link href="/cheat-sheets" className="btn ghost sm">All cheat sheets →</Link></p>
@@ -98,7 +98,7 @@ export default async function CheatSheetPage({ params }: P) {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={crumbs} />
-          <span className="eyebrow">Cheat sheet · {area} · v{sheet.version}</span>
+          <span className="eyebrow">Printable · version {sheet.version}</span>
           <h1>{sheet.title}</h1>
           <p className="lede">{doc.summary || sheet.summary}</p>
           <p className="muted updated-line">

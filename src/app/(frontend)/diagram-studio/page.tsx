@@ -63,7 +63,7 @@ export default async function DiagramStudioLanding() {
       <div className="ds-hero">
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Diagram Studio', href: PATH }]} />
-          <span className="eyebrow">Diagram Studio · free, in your browser</span>
+          <span className="eyebrow">Free, in your browser</span>
           <h1>Draw architecture diagrams with {c.listText}</h1>
           <p className="lede">A free diagram editor for architects and engineers. Start from a template, draw with the shapes you already know, and keep one model behind every view. Your diagrams never leave your browser.</p>
           <p className="ds-cta">

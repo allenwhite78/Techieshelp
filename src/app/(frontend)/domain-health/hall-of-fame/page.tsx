@@ -38,7 +38,6 @@ export default async function HallOfFamePage() {
       <JsonLd data={ld} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Tools', href: '/apps' }, { name: 'Domain Health Check', href: '/apps/domain-health-check' }, { name: 'Hall of Fame', href: PATH }]} />
-        <span className="eyebrow">Domain Health</span>
         <h1>Domain Health Hall of Fame</h1>
         <p>{DESCRIPTION}</p>
       </header>

@@ -83,7 +83,6 @@ export default async function TemplatesIndex({ searchParams }: { searchParams: S
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/templates', name: 'Techies Help templates', items: live.map((t) => ({ name: `${t.title} template`, path: `/templates/${t.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Templates', href: '/templates' }]} />
-        <span className="eyebrow">Templates</span>
         <h1>Documents and decks that look finished before you start.</h1>
         <p className="lede">
           Free Word and PowerPoint templates for the documents IT teams write again and again. One clean house style, built on real styles, layouts and placeholders, with guidance in every section. Use them at work under CC BY 4.0, and switch them to your company colours in one click with Design → Colors.

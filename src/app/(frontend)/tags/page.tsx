@@ -24,7 +24,6 @@ export default async function TagsPage() {
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/tags', name: 'All tags', items: tags.map((t) => ({ name: t.name, path: `/tags/${t.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Tags', href: '/tags' }]} />
-        <span className="eyebrow">Tags</span>
         <h1>Every subject, A to Z.</h1>
         <p>Tags connect tools and articles about the same thing. Pick one to see everything on it.</p>
       </header>

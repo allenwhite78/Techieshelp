@@ -60,7 +60,6 @@ export default async function RoleHub({ params }: P) {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Roles', href: '/for' }, { name: r.name, href: `/for/${r.slug}` }]} />
-          <span className="eyebrow">For {r.name.toLowerCase()}</span>
           <h1>{r.title}</h1>
           <p>{total} free tools, walkthroughs, guides, templates and articles picked for {r.name.toLowerCase()}.</p>
         </header>

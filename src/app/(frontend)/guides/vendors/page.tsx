@@ -29,7 +29,6 @@ export default async function VendorsIndex() {
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/guides/vendors', name: 'Setup guides by vendor', items: shown.filter((v) => (counts.get(v.slug) ?? 0) >= HUB_MIN_GUIDES).map((v) => ({ name: `${v.name} setup guides`, path: `/guides/vendor/${v.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Guides', href: '/guides' }, { name: 'Vendors', href: '/guides/vendors' }]} />
-        <span className="eyebrow">Setup guides</span>
         <h1>Setup guides by vendor</h1>
         <p className="lede">Pick a vendor to see its guides grouped by product, with related tools and walkthroughs.</p>
       </header>

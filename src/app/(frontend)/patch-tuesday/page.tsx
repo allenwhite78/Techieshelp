@@ -53,7 +53,7 @@ export default async function PatchTuesdayHub() {
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/patch-tuesday', name: 'Patch Tuesday releases', description: 'Monthly Microsoft security update summaries', items: list.map((x) => ({ name: x.title, path: `/patch-tuesday/${x.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Patch Tuesday', href: '/patch-tuesday' }]} />
-        <span className="eyebrow">Patch Tuesday · Microsoft only</span>
+        <span className="eyebrow">Microsoft only</span>
         <h1>Patch Tuesday, sorted.</h1>
         <p className="lede">Microsoft releases security updates on the second Tuesday of every month at 18:00 UK time. This page turns Microsoft&rsquo;s own data into what to patch first, how to install each update and how to check it worked. It refreshes itself every day.</p>
         <p className="muted">

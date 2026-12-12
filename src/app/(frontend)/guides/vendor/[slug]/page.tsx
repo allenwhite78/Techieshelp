@@ -61,7 +61,6 @@ export default async function VendorHub({ params }: P) {
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: `/guides/vendor/${v.slug}`, name: `${v.name} setup guides`, description: v.summary, items: live.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Guides', href: '/guides' }, { name: v.name, href: `/guides/vendor/${v.slug}` }]} />
-        <span className="eyebrow">Setup guides</span>
         <h1>{v.name} setup guides</h1>
       </header>
       <InShort text={v.summary} />

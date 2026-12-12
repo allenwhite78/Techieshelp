@@ -75,7 +75,6 @@ export default async function TopicPage({ params }: P) {
       />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Topics', href: '/topics' }, { name: c.name, href: `/topics/${c.slug}` }]} />
-        <span className="eyebrow">{c.icon} Topic</span>
         <h1>{c.name}</h1>
         {c.description && <p>{c.description}</p>}
       </header>

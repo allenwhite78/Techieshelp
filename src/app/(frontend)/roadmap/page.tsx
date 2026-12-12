@@ -65,7 +65,6 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
       />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Roadmap', href: '/roadmap' }]} />
-        <span className="eyebrow">Roadmap</span>
         <h1>{apps.length} tools. One job each.</h1>
         <p>Everything that’s live, being built and planned, grouped by category and delivery wave. Order may change based on what people ask for.</p>
         <div style={{ marginTop: 16 }}><ShareBar title="Techies Help tool roadmap" url={absoluteUrl('/roadmap')} compact /></div>
