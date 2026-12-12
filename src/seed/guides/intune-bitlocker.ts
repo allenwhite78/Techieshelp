@@ -30,7 +30,7 @@ export const intuneBitlocker: GuideSeed = {
     { point: 'Rotate a recovery key after anyone has read it out.' },
   ],
   guideType: 'baseline',
-  category: 'endpoint',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Microsoft Intune',
   difficulty: 'intermediate',

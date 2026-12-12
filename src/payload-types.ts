@@ -1085,7 +1085,10 @@ export interface Walkthrough {
     | 'ai'
     | 'itsm-sre'
     | 'developer'
-    | 'enterprise-apps';
+    | 'enterprise-apps'
+    | 'windows'
+    | 'linux'
+    | 'mcp';
   notation?: ('archimate' | 'c4' | 'network' | 'sequence' | 'togaf' | 'decision' | 'aws' | 'azure') | null;
   order?: number | null;
   /**
@@ -1526,6 +1529,7 @@ export interface Guide {
   category:
     | 'identity'
     | 'microsoft-365'
+    | 'windows'
     | 'endpoint'
     | 'windows-server'
     | 'azure'
@@ -1538,10 +1542,12 @@ export interface Guide {
     | 'endpoint-security'
     | 'backup'
     | 'email'
+    | 'linux'
     | 'linux-devops'
     | 'monitoring'
     | 'virtualisation'
     | 'self-hosting'
+    | 'mcp'
     | 'enterprise-apps';
   vendors?: (number | Vendor)[] | null;
   /**
@@ -1853,6 +1859,9 @@ export interface Topic {
         | 'itsm-sre'
         | 'developer'
         | 'enterprise-apps'
+        | 'windows'
+        | 'linux'
+        | 'mcp'
       )[]
     | null;
   /**

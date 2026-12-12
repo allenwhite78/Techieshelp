@@ -7,6 +7,8 @@ import { ITEM_TYPE_LABELS } from '@/lib/engage'
 import type { TopicHub } from '@/lib/topicHubs'
 import { absoluteUrl } from '@/lib/site'
 import type { TopicCollection } from './match'
+import CategoryLinks from '@/components/CategoryLinks'
+import { CATEGORY_FOR_HUB } from '@/lib/newCategories'
 
 const TYPE_OF: Record<TopicCollection, keyof typeof ITEM_TYPE_LABELS> = { apps: 'app', walkthroughs: 'walkthrough', guides: 'guide', templates: 'template', 'cheat-sheets': 'cheat-sheet', articles: 'article' }
 export const SHOWN = 6
@@ -38,6 +40,7 @@ export default function TopicHubPage({ hub }: { hub: TopicHub }) {
           <p>{total} free {total === 1 ? "resource" : "resources"} in this hub, from tools and walkthroughs to templates and articles.</p>
         </header>
         <InShort text={topic.inShort} />
+        {CATEGORY_FOR_HUB[slug] && <CategoryLinks category={CATEGORY_FOR_HUB[slug]} />}
       </div>
 
       {startHere.length > 0 && (

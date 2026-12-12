@@ -28,7 +28,7 @@ export const intuneWindowsUpdateRingsAutopatch: GuideSeed = {
     { point: 'Windows Autopatch creates and maintains its own rings: don’t assign custom rings to Autopatch devices.' },
   ],
   guideType: 'operate',
-  category: 'endpoint',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Microsoft Intune',
   difficulty: 'beginner',

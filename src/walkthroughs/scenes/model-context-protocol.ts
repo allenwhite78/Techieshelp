@@ -11,7 +11,7 @@ export const modelContextProtocol: Scene = {
   slug: 'model-context-protocol',
   title: 'Model Context Protocol (MCP)',
   summary: 'How an AI app uses tools through the Model Context Protocol: the host and its clients, servers on stdio or HTTP, discovering tools with tools/list, the user approving a call, tools/call, and why tool output is untrusted input.',
-  category: 'ai',
+  category: 'mcp',
   notation: 'archimate',
   canvas: { w: 1200, h: 560 },
   groups: [{ id: 'host', kind: 'archimate:grouping', label: 'Host: the AI app (desktop, IDE or chat)', x: 200, y: 30, w: 500, h: 500 }],

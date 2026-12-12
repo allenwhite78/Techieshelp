@@ -30,6 +30,7 @@ async function idsBySlug(collection: 'apps' | 'articles' | 'walkthroughs', slugs
 
 let created = 0, updated = 0, toolLinks = 0
 const ADD_TOOLS = process.env.WALKTHROUGHS_ADD_TOOLS === '1'
+const QUIET_KEYS = new Set(['category', 'order', 'relatedApps'])
 const idOf = (v: unknown) => (typeof v === 'object' && v !== null ? (v as Doc).id : (v as number))
 // Pass 1: every page exists. Pass 2: links between walkthroughs (they need each other's ids).
 for (const pass of [1, 2]) {
@@ -57,7 +58,15 @@ for (const pass of [1, 2]) {
       // Who it's for: from the tools it relates to, where empty (admin choices win)
       if ((!found || empty(found.audiences)) && audiencesForTools(scene?.related.tools).length) fill.audiences = audiencesForTools(scene?.related.tools)
       if (!found) { await payload.create({ collection: 'walkthroughs', data: { slug: w.slug, ...managed, ...fill } as never }); created++ }
-      else { await payload.update({ collection: 'walkthroughs', id: found.id, data: { ...managed, ...fill } as never }); updated++ }
+      else {
+        const data: Record<string, unknown> = { ...managed, ...fill }
+        // Re-filing (category), re-ordering and added tool links aren't content changes: keep the "Updated" date.
+        const norm = (v: unknown) => JSON.stringify(Array.isArray(v) ? v.map(idOf) : v ?? null)
+        const changed = Object.keys(data).filter((k) => norm(found[k]) !== norm(data[k]))
+        const quiet = changed.length > 0 && changed.every((k) => QUIET_KEYS.has(k))
+        await payload.update({ collection: 'walkthroughs', id: found.id, data: data as never, ...(quiet ? { context: { keepContentDate: true } } : {}) } as never)
+        updated++
+      }
     } else if (found && scene?.related.walkthroughs?.length && empty(found.relatedWalkthroughs)) {
       await payload.update({ collection: 'walkthroughs', id: found.id, data: { relatedWalkthroughs: await idsBySlug('walkthroughs', scene.related.walkthroughs) } as never })
     }

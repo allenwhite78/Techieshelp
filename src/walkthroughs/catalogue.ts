@@ -417,7 +417,7 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'Just-in-time admin access is one of the most effective ways to protect privileged accounts. This walkthrough follows an admin activating an eligible role in Privileged Identity Management, with MFA, a ticket and approval, using it, and watching it expire.',
   },
   {
-    ...W('intune-compliance-conditional-access', 'Intune enrolment, compliance and Conditional Access', 'identity-security', 'azure', 'live'),
+    ...W('intune-compliance-conditional-access', 'Intune enrolment, compliance and Conditional Access', 'windows', 'azure', 'live'),
     intro: 'Requiring a compliant device is a core Zero Trust control in Microsoft 365. This walkthrough enrols a laptop in Intune, checks it against a compliance policy, writes the result to Entra ID and follows two sign-ins: one allowed and one blocked until it is fixed.',
   },
   {
@@ -533,7 +533,7 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'Tiering is how you stop one stolen laptop becoming a stolen domain. This walkthrough sets up Tier 0, 1 and 2 with separate admin accounts, blocks a sign-in down a tier, adds a privileged access workstation and links it to Microsoft’s enterprise access model.',
   },
   {
-    ...W('windows-laps', 'Windows LAPS', 'identity-security', 'archimate', 'live'),
+    ...W('windows-laps', 'Windows LAPS', 'windows', 'archimate', 'live'),
     intro: 'Shared local admin passwords are one of the easiest ways for attackers to spread. This walkthrough turns on Windows LAPS: unique passwords per device, backup to Entra ID or AD, rotation, controlled read access and reset after use.',
   },
   {
@@ -673,7 +673,7 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'Some questions need the whole collection, not the closest few chunks. This walkthrough builds a GraphRAG index from incident reports, with entities, a knowledge graph, communities and summaries, then answers a big-picture question with map-reduce and a specific one from the graph.',
   },
   {
-    ...W('model-context-protocol', 'Model Context Protocol (MCP)', 'ai', 'archimate', 'live'),
+    ...W('model-context-protocol', 'Model Context Protocol (MCP)', 'mcp', 'archimate', 'live'),
     intro: 'MCP is how many AI apps now connect to tools. This walkthrough follows a question from a user to a ticketing tool and back: the host and its clients, tool discovery, the model choosing a call, the user approving it, and why every server is treated as untrusted.',
   },
   {

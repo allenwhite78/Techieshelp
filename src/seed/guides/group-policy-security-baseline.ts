@@ -35,7 +35,7 @@ export const groupPolicySecurityBaseline: GuideSeed = {
     { point: 'Never link a new baseline at the domain root or the Domain Controllers OU first.' },
   ],
   guideType: 'baseline',
-  category: 'windows-server',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Group Policy',
   difficulty: 'intermediate',

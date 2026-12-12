@@ -4,7 +4,7 @@
  */
 
 export type Accent = 'cyan' | 'violet' | 'lime' | 'amber' | 'rose' | 'blue'
-export type WalkthroughCategory = 'identity-security' | 'networking' | 'email' | 'cloud-infrastructure' | 'archimate' | 'data-integration' | 'ai' | 'itsm-sre' | 'developer' | 'enterprise-apps'
+export type WalkthroughCategory = 'identity-security' | 'networking' | 'email' | 'cloud-infrastructure' | 'archimate' | 'data-integration' | 'ai' | 'itsm-sre' | 'developer' | 'enterprise-apps' | 'windows' | 'linux' | 'mcp'
 export type Notation = 'archimate' | 'c4' | 'network' | 'sequence' | 'togaf' | 'decision' | 'aws' | 'azure'
 
 /** `archimate:<element key from Archi.model>` · `net:<icon>` · `c4:<shape>` · `seq:lifeline` · `togaf:<ADM phase id>` · `aws:<icon key>` / `azure:<icon key>` (icons/manifest.ts). */
@@ -149,6 +149,9 @@ export const CATEGORY_LABELS: Record<WalkthroughCategory, string> = {
   'itsm-sre': 'ITSM and SRE',
   developer: 'Developer',
   'enterprise-apps': 'Enterprise applications (Oracle, SAP)',
+  windows: 'Windows and endpoints',
+  linux: 'Linux',
+  mcp: 'MCP',
 }
 
 /** Caption depths (Diagram Studio handoff §7). Practitioner is the default and is always the step's `caption`. */
