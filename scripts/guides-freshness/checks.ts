@@ -306,7 +306,7 @@ export function robotsDisallows(robots: string, path: string): boolean {
 /** This week's report issue title (the week starts on Monday, UTC). */
 export function weekTitle(now: Date): string {
   const monday = new Date(now); monday.setUTCDate(now.getUTCDate() - ((now.getUTCDay() + 6) % 7))
-  return `Guides freshness: week of ${monday.toISOString().slice(0, 10)}`
+  return `Site freshness: week of ${monday.toISOString().slice(0, 10)}`
 }
 
 // ---------- Setup preflight (live runs) ----------

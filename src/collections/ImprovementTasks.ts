@@ -28,7 +28,7 @@ export const ImprovementTasks: CollectionConfig = {
     group: 'Engagement',
     useAsTitle: 'itemId',
     defaultColumns: ['itemType', 'itemId', 'reason', 'status', 'createdAt'],
-    description: 'Reader feedback from “Was this useful? 👎”, and later the freshness bot. Work through them and set the status.',
+    description: 'Reader feedback from “Was this useful? 👎”, reader reports, and the weekly site freshness check (guides, articles, cheat sheets, walkthroughs, tools). Work through them and set the status; the check closes its own tasks once the problem has gone.',
   },
   access: { read: botRead, create: ({ req: { user } }) => isEditor(user as U) || isFreshnessBot(user as U), update: botOwn, delete: isAdmin },
   hooks: { beforeChange: [guideTaskHook] },
@@ -52,8 +52,9 @@ export const ImprovementTasks: CollectionConfig = {
     // Setup guides: which guide and step, what the freshness check found, and de-duplication.
     {
       type: 'collapsible',
-      label: 'Setup guide details',
-      admin: { initCollapsed: false, condition: (d) => d?.itemType === 'guide' },
+      label: 'Freshness check details',
+      // Guides, and anything the site freshness check raised (articles, cheat sheets, walkthroughs, tools).
+      admin: { initCollapsed: false, condition: (d) => d?.itemType === 'guide' || d?.source === 'freshnessBot' },
       fields: [
         { name: 'guide', type: 'relationship', relationTo: 'guides', admin: { description: 'Opens the guide to fix it.' } },
         {
