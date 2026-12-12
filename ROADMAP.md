@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**208 tools in 14 categories.** 198 live · 0 in development · 10 planned.
+**209 tools in 14 categories.** 199 live · 0 in development · 10 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -81,6 +81,7 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 
 - ✅ Live **C4 & ArchiMate Diagram Generator** (Architecture & Design)
 - ✅ Live **ArchiMate 4 Converter** (Architecture & Design)
+- ✅ Live **IT Deadline Calendar** (Sysadmin & Command Builders)
 - ✅ Live **RACI Matrix Builder** (Architecture & Design)
 - ✅ Live **Application Capacity Planner** (Architecture & Design)
 - ✅ Live **Migration Wave Planner** (Architecture & Design)
@@ -366,6 +367,7 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 | **LDAP & AD Filter Builder** <br>`/apps/ldap-filter-builder` | Builds Active Directory LDAP filters by ticking conditions such as disabled, stale or nested group membership, with the bitwise and in-chain rules done correctly. You get the raw filter, a Get-ADUser or Get-ADComputer command that exports CSV, and ldapsearch, plus audit presets. | 4 | ✅ Live | Microsoft 365 & Endpoint | active-directory, powershell, identity |
 | **M365 & Exchange PowerShell Builder** <br>`/apps/powershell-admin-builder` | Builds ready-to-run PowerShell for over 120 Microsoft 365 admin tasks across Exchange Online, Entra ID, Intune, Teams, SharePoint and Purview. Each script connects with least-privilege scopes, makes the change, checks the result and disconnects, with -WhatIf and undo options. | 2 | ✅ Live | Microsoft 365 & Endpoint | powershell, exchange, microsoft-365, identity |
 | **systemd Unit File Generator** <br>`/apps/systemd-unit-generator` | Generates systemd service and timer unit files, for a long-running service or a oneshot job that replaces cron, with restart policies, an unprivileged user and network dependencies. Optional sandboxing options are explained, and you get the commands to install, enable and check it. | 4 | ✅ Live |  | linux, automation |
+| **IT Deadline Calendar** <br>`/apps/it-deadline-calendar` | Every IT deadline for 2027 in one list: Windows Server 2016, System Center 2016, SQL Server 2017, vSphere 8, the UK PSTN switch-off, 100-day TLS certificates, the EU Cyber Resilience Act and more, each checked against the vendor’s own page. Filter by vendor and type, mark the products you run, and download them as an .ics calendar with reminders. Runs in your browser. | 5 | ✅ Live |  | windows, governance |
 | **Group Policy to Intune Mapper** <br>`/apps/gpo-intune-mapper` | Maps Group Policy settings to where they belong in Intune: the Settings catalog, Endpoint security, a script or a cloud replacement, with the Policy CSP path where one exists. Paste a Get-GPOReport XML to get a migration plan with notes on behaviour changes, settings to drop and conflicts. Runs in your browser; nothing is uploaded. | 5 | ✅ Live | Microsoft 365 & Endpoint | intune, active-directory, windows |
 | **Windows Event ID Lookup** <br>`/apps/windows-event-id-lookup` | Explains important Windows security, system and application event IDs such as 4625, 4740 and 7045, with the patterns that suggest an attack or a fault. Logon types and failure codes are decoded, and you get PowerShell, an Event Viewer XML filter or KQL to query them. | 5 | ✅ Live | Security & Compliance | windows, troubleshooting, active-directory |
 | **logrotate Config Generator** <br>`/apps/logrotate-generator` | Generates logrotate configs for Nginx, Apache, apps, Docker json-file logs and custom files, with rotation schedule, retention, compression and postrotate scripts. Optional comments explain each directive on its own line, and you get the commands to install, dry-run and force a rotation. | 5 | ✅ Live |  | linux, automation |

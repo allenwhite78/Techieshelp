@@ -2459,6 +2459,27 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is my domain sent anywhere?', answer: 'Only if you run the domain check. Your browser then asks Cloudflare or Google public DNS (your choice) for the domain’s records over HTTPS. Bounce messages you paste are never sent anywhere.' },
     ],
   },
+  'it-deadline-calendar': {
+    component: 'it-deadline-calendar',
+    features: [
+      { title: 'Every 2027 deadline, checked', description: 'End of support, end of servicing, the last Extended Security Updates, cloud retirements, certificate rule changes and regulations, each linked to the vendor’s or regulator’s own page.' },
+      { title: 'Mark the products you run', description: 'Tick the products in your estate and show only those. The list is remembered in this browser only.' },
+      { title: 'Straight into your calendar', description: 'Download the dates as an .ics file with reminders 90 and 30 days before, each event carrying what to do and the source. Works with Outlook, Google Calendar and Apple Calendar.' },
+      { title: 'What to do next', description: 'Each date says what it means and links to our step-by-step guide where there is one, such as upgrading Windows Server 2016 or buying its ESUs.' },
+    ],
+    howTo: [
+      { step: 'Filter by vendor or type, or search', detail: 'For example “SQL” or “Retirement”.' },
+      { step: 'Tick ☆ on the products you run', detail: 'Then turn on “Only products we run”.' },
+      { step: 'Choose reminders and download the .ics', detail: 'Import it into your team calendar, or download a CSV for your change board.' },
+      { step: 'Check back during the year', detail: 'Vendors add and move dates; we re-check the sources and update the list.' },
+    ],
+    faqs: [
+      { question: 'What reaches end of support in 2027?', answer: 'The biggest dates are Windows Server 2016 and System Center 2016 (11–12 January), the last SQL Server 2014 Extended Security Updates (12 July), vSphere 8 (11 October), and SQL Server 2017 and Windows 11 Enterprise 24H2 (12 October). The UK PSTN switch-off (31 January), 100-day TLS certificates (15 March) and the EU Cyber Resilience Act (11 December) land the same year.' },
+      { question: 'Does software stop working at end of support?', answer: 'No. It keeps running, but security fixes and vendor help stop. Cloud retirements are different: the service is switched off.' },
+      { question: 'How do I add these dates to Outlook or Google Calendar?', answer: 'Download the .ics file and import it: in Outlook, open it or use Add calendar › Upload from file; in Google Calendar, Settings › Import. Each event has the source link and what to do.' },
+      { question: 'Are the products I mark sent anywhere?', answer: 'No. Your list is saved in this browser only, and the calendar file is made in your browser.' },
+    ],
+  },
   'archimate-4-converter': {
     component: 'archimate-4-converter',
     features: [

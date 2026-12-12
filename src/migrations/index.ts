@@ -55,6 +55,7 @@ import * as migration_20261211_212316_first_impressions from './20261211_212316_
 import * as migration_20261212_124037_site_bot_role from './20261212_124037_site_bot_role';
 import * as migration_20261212_133615_new_categories from './20261212_133615_new_categories';
 import * as migration_20261212_143943_archimate_4_converter from './20261212_143943_archimate_4_converter';
+import * as migration_20261212_170726_it_deadline_calendar from './20261212_170726_it_deadline_calendar';
 
 export const migrations = [
   {
@@ -340,6 +341,11 @@ export const migrations = [
   {
     up: migration_20261212_143943_archimate_4_converter.up,
     down: migration_20261212_143943_archimate_4_converter.down,
-    name: '20261212_143943_archimate_4_converter'
+    name: '20261212_143943_archimate_4_converter',
+  },
+  {
+    up: migration_20261212_170726_it_deadline_calendar.up,
+    down: migration_20261212_170726_it_deadline_calendar.down,
+    name: '20261212_170726_it_deadline_calendar'
   },
 ];

@@ -7,7 +7,7 @@ category: sysadmin
 tags: [windows, governance, compliance]
 seoTitle: "IT End-of-Support Dates 2027 by Month | Techies Help"
 metaDescription: "Every 2027 IT deadline by month: Windows Server 2016, System Center 2016, SQL Server 2017, vSphere 8, UK PSTN, 100-day TLS and the EU CRA, with sources."
-relatedApp: domain-health-check
+relatedApp: it-deadline-calendar
 keyTakeaways:
   - "January 2027 is the crunch: Windows Server 2016, System Center 2016, Windows 10 Enterprise LTSC 2021 and the UK PSTN all end within three weeks."
   - "End of support doesn't stop software working; it stops the security fixes."

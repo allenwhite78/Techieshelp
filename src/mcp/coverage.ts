@@ -21,6 +21,7 @@ export const MCP_EXCLUDED: Record<string, string> = {
   'web-serial-terminal': 'Needs the browser’s Web Serial API and a connected device.',
   'ble-explorer': 'Needs the browser’s Web Bluetooth API and a nearby device.',
   'architecture-diagram-generator': 'A visual editor; text exports (Mermaid, ArchiMate exchange) will come with Diagram Studio.',
+  'it-deadline-calendar': 'A dated list to browse and export to a calendar; an assistant can read the same dates from the page or its Markdown version.',
   'archimate-4-converter': 'Reads whole model files with the browser’s XML parser; the MCP package has no XML parser and models are too large to pass as tool arguments.',
 }
 
