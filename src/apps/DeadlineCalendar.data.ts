@@ -57,8 +57,9 @@ export const SOURCES: Source[] = [
   { label: 'Let’s Encrypt: From 90 to 45 days', url: 'https://letsencrypt.org/2025/12/02/from-90-to-45.html' },
   { label: 'European Commission: Safer and more secure digital products', url: 'https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en' },
   { label: 'Microsoft Exchange Team: SMTP AUTH Basic authentication timeline', url: 'https://techcommunity.microsoft.com/blog/exchange/updated-exchange-online-smtp-auth-basic-authentication-deprecation-timeline/4489835' },
+  { label: 'Microsoft Learn: Hardening update to Microsoft Entra Connect Sync', url: 'https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate' },
 ]
-const [MS_2027, WS2016, MS_ESU, VSPHERE, PSTN, CABF, LE, CRA, SMTP] = SOURCES as [Source, Source, Source, Source, Source, Source, Source, Source, Source]
+const [MS_2027, WS2016, MS_ESU, VSPHERE, PSTN, CABF, LE, CRA, SMTP, ENTRA_CONNECT] = SOURCES as [Source, Source, Source, Source, Source, Source, Source, Source, Source, Source]
 
 const WS_GUIDES = [
   { label: 'Upgrade Windows Server 2016 to 2025', href: '/guides/windows-server-2016-upgrade-2025' },
@@ -96,6 +97,8 @@ export const DEADLINES: Deadline[] = [
   { id: 'afd-classic', date: '2027-03-31', vendor: 'Microsoft Azure', product: 'Azure Front Door (classic)', kind: 'retirement', note: 'Migrate profiles to Azure Front Door Standard or Premium.', source: MS_2027 },
   { id: 'adf-memory-optimized', date: '2027-03-31', vendor: 'Microsoft Azure', product: 'Azure Data Factory Memory Optimized Data Flows', kind: 'retirement', note: 'Switch data flows to another compute type before then.', source: MS_2027 },
   { id: 'apim-built-in-analytics', date: '2027-03-31', vendor: 'Microsoft Azure', product: 'Azure API Management built-in analytics', kind: 'retirement', note: 'Move API analytics to the Azure Monitor-based dashboards before then.', source: MS_2027 },
+
+  { id: 'entra-connect-sync-aba', date: '2027-04-07', vendor: 'Microsoft', product: 'Microsoft Entra Connect Sync below 2.6.84.0 or without application-based authentication', kind: 'retirement', note: 'Every sync service fails from this date until the server is upgraded. Upgrade each Connect Sync server to 2.6.84.0 or later and switch it to application-based authentication, or move to Entra Cloud Sync where it fits.', source: ENTRA_CONNECT, help: [{ label: 'Set up Microsoft Entra Cloud Sync', href: '/guides/entra-connect-cloud-sync' }] },
 
   { id: 'vs-2017', date: '2027-04-13', vendor: 'Microsoft', product: 'Visual Studio 2017', kind: 'end-of-support', note: 'Build servers are easy to forget. Visual Studio 2022 is supported.', source: MS_2027 },
 
