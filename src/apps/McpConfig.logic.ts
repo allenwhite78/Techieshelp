@@ -1,5 +1,5 @@
 /**
- * MCP server configuration for Claude Desktop, Claude Code, VS Code and Cursor, with notes on
+ * MCP server configuration for Claude Desktop, Claude Code, VS Code and Grok Build (formerly Cursor), with notes on
  * what each server can reach and how to keep secrets out of the file.
  */
 export const LAST_CHECKED = 'December 2026'
@@ -26,7 +26,7 @@ export const CLIENTS: Record<Client, { label: string; file: string; note: string
   'claude-desktop': { label: 'Claude Desktop', file: 'claude_desktop_config.json', note: 'Settings › Developer › Edit Config. On macOS it’s in ~/Library/Application Support/Claude/, on Windows in %APPDATA%\\Claude\\. Restart Claude after editing. Add remote servers through Settings › Connectors instead.' },
   'claude-code': { label: 'Claude Code', file: '.mcp.json', note: 'Project-scoped servers in the repository root, shared with the team. ${VAR} is expanded from your environment, so the file never holds secrets. Or add servers with the claude mcp add commands below.' },
   vscode: { label: 'VS Code', file: '.mcp.json', note: 'VS Code’s portable format for GitHub Copilot, at the root of your workspace; use $COPILOT_HOME/mcp-config.json (or ~/.copilot/mcp-config.json) for every workspace. ${NAME} reads an environment variable, so the file never holds secrets. The older .vscode/mcp.json “servers” format is deprecated for new set-ups (VS Code MCP configuration reference, checked December 2026).' },
-  cursor: { label: 'Cursor', file: '.cursor/mcp.json', note: 'Project servers; use ~/.cursor/mcp.json for every project. ${env:NAME} reads an environment variable.' },
+  cursor: { label: 'Grok Build (formerly Cursor)', file: '.cursor/mcp.json', note: 'Project servers; use ~/.cursor/mcp.json for every project. Cursor was renamed Grok Build in November 2026 and still reads these files. ${env:NAME} reads an environment variable.' },
 }
 
 const def = (k: string) => SERVERS.find((s) => s.key === k)!

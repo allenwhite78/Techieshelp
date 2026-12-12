@@ -23,8 +23,8 @@ export const MCP_CLIENTS: { name: string; where: string; lang: 'json' | 'bash'; 
     code: JSON.stringify({ mcpServers: { techieshelp: { type: 'stdio', command: 'npx', args: ['-y', MCP_PACKAGE] } } }, null, 2),
   },
   {
-    name: 'Cursor',
-    where: '~/.cursor/mcp.json (or .cursor/mcp.json in a project)',
+    name: 'Grok Build desktop (formerly Cursor)',
+    where: '~/.cursor/mcp.json (or .cursor/mcp.json in a project). The app was renamed in November 2026; it still reads these files. In the Grok Build terminal, run: grok mcp add',
     lang: 'json',
     code: JSON.stringify({ mcpServers: { techieshelp: { command: 'npx', args: ['-y', MCP_PACKAGE] } } }, null, 2),
   },

@@ -11,15 +11,15 @@ import { MCP_CLIENTS, MCP_COMMAND, MCP_PACKAGE, MCP_RELEASED } from '@/mcp/meta'
 import { MCP_TOOLS } from '@/mcp/tools'
 
 const TITLE = 'Use Techies Help from your AI assistant (MCP)'
-const DESCRIPTION = 'A free MCP server that gives Claude, Copilot, Cursor and other AI assistants Techies Help’s IT tools. It runs on your computer and sends nothing.'
-const IN_SHORT = `The Techies Help MCP server lets AI assistants such as Claude, GitHub Copilot and Cursor use ${MCP_TOOLS.length} of our tools directly: subnet planning, DNS and email records, CVSS, cron, regex, JWTs, timestamps and more. It runs on your own computer, makes no network calls and stores nothing, and it gives the same answers as the tools on this site.`
+const DESCRIPTION = 'A free MCP server that gives Claude, Copilot, Grok Build and other AI assistants Techies Help’s IT tools. It runs on your computer and sends nothing.'
+const IN_SHORT = `The Techies Help MCP server lets AI assistants such as Claude, GitHub Copilot and Grok Build (formerly Cursor) use ${MCP_TOOLS.length} of our tools directly: subnet planning, DNS and email records, CVSS, cron, regex, JWTs, timestamps and more. It runs on your own computer, makes no network calls and stores nothing, and it gives the same answers as the tools on this site.`
 
 const FAQS = [
   { question: 'What is MCP?', answer: 'The Model Context Protocol is an open standard that lets AI assistants call tools. An MCP server describes its tools; the assistant decides when to use them and shows you the results.' },
   { question: 'Does it send my data anywhere?', answer: 'No. The server runs on your computer over standard input and output. It makes no network calls, has no telemetry and stores nothing. Your AI assistant sees the inputs and results, as with anything you ask it.' },
   { question: 'Is it free?', answer: 'Yes. The package is free and open source under the MIT licence. The tool logic is the same code that runs the tools on this site.' },
   { question: 'Why aren’t all the tools included?', answer: 'Tools are added in batches, each with tests that check it gives the same answers as the site. A few can’t work this way: the ones that need a browser feature such as Web Bluetooth, run an AI model in your browser, or look things up on the internet.' },
-  { question: 'What do I need?', answer: 'Node.js 20 or later, and an AI app that supports MCP servers, such as Claude Desktop, Claude Code, VS Code with GitHub Copilot, or Cursor.' },
+  { question: 'What do I need?', answer: 'Node.js 20 or later, and an AI app that supports MCP servers, such as Claude Desktop, Claude Code, VS Code with GitHub Copilot, or Grok Build (formerly Cursor).' },
 ]
 
 export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: '/mcp', kicker: 'For AI assistants', noindex: !MCP_RELEASED })
@@ -53,7 +53,7 @@ export default function McpPage() {
           <Breadcrumbs items={[{ name: 'Tools', href: '/apps' }, { name: 'AI assistants (MCP)', href: '/mcp' }]} />
           <span className="eyebrow">For AI assistants</span>
           <h1>Use Techies Help from your AI assistant</h1>
-          <p className="lede">Ask Claude, Copilot or Cursor to plan your subnets, check an SPF record or score a CVSS vector, and it uses the same tools as this site, running on your own computer.</p>
+          <p className="lede">Ask Claude, Copilot or Grok Build to plan your subnets, check an SPF record or score a CVSS vector, and it uses the same tools as this site, running on your own computer.</p>
           {!MCP_RELEASED && <p className="callout info" role="status"><strong>Coming soon.</strong> The package is being published to npm. The set-up below will work once it is live.</p>}
           {MCP_RELEASED && (
             <p className="muted">
