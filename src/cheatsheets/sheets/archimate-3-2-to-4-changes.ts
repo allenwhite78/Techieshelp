@@ -4,8 +4,8 @@ import { ELEMENT, ELEMENTS } from '../../notation/archimate'
 /**
  * What changed from ArchiMate 3.2 to 4, checked 11 Dec 2026 against public sources (the specification is licensed).
  * The merge table comes from the shared notation catalogue, so it matches the converter. The removals table is
- * written from the sources directly: for Representation and Gap they give different guidance from the converter's
- * current rules, which this sheet says plainly (raised with build chat 1 for AM5).
+ * written from the sources directly. Since 12 Dec 2026 (C.5) the converter follows the same guidance for
+ * Representation (Material, Data Object or Artifact) and Gap (Assessment).
  */
 const GENERIC = ['process', 'function', 'event', 'service', 'role', 'collaboration'] as const
 
@@ -22,8 +22,8 @@ export const sheet: Sheet = {
   description: 'ArchiMate 3.2 to 4 changes on one sheet: the seven removed elements and their replacements, the merged generic elements, domains and a migration checklist.',
   inShort:
     'ArchiMate 4 drops from 60 concepts to 42. The business, application and technology versions of process, function, event, service, role and collaboration merge into generic elements in a new Common domain. Seven concepts go: the three interactions, Contract, Representation, Constraint and Gap, each with a documented alternative. Layers are renamed domains, and relationships gain multiplicity.',
-  version: '1.0',
-  checked: '2026-12-11',
+  version: '1.1',
+  checked: '2026-12-12',
   pages: 2,
   tools: ['architecture-diagram-generator', 'adr-generator'],
   walkthroughs: ['archimate-in-5-minutes', 'baseline-to-target-architecture'],
@@ -70,7 +70,7 @@ export const sheet: Sheet = {
         ['Gap', 'Assessment', 'An assessment describing the difference between two Plateaus'],
       ],
       wide: true,
-      note: 'Our diagram generator’s “View in ArchiMate 4” currently maps Representation to a Business Object and keeps Gap as a note. Check those two by hand.',
+      note: 'Our diagram generator’s “View in ArchiMate 4” follows this table: a Representation becomes Material (change it to a Data Object or Artifact for a digital form), and a Gap becomes an Assessment linked to its Plateaus.',
     },
     {
       kind: 'table',
