@@ -1,7 +1,7 @@
 'use client'
-import { Field, OutputBox, ToolBar, useUrlState, useDebounced, type ToolProps } from './kit'
+import { Field, OutputBox, ToolBar, useUrlState, useDebounced, type ToolProps, SourceLinks } from './kit'
 import { ENTRIES } from './WinErrors.data'
-import { KIND_LABEL, LAST_CHECKED, hex, hresultFromWin32, learnSearch, lookup } from './WinErrors.logic'
+import { KIND_LABEL, LAST_CHECKED, SOURCES, hex, hresultFromWin32, learnSearch, lookup } from './WinErrors.logic'
 
 const TOOL = 'windows-error-translator'
 const EXAMPLES = ['0x80070005', '0x800f0922', '0xC0000234', 'DPC_WATCHDOG_VIOLATION', '1603', '0x7B', 'trust relationship']
@@ -62,7 +62,7 @@ export default function WinErrors({ query }: ToolProps) {
       )}
 
       <p className="note">
-        {ENTRIES.length} common Win32, HRESULT, NTSTATUS, Windows Update and stop codes, looked up entirely in your browser. Names and values follow the Windows SDK headers and Microsoft’s error reference (checked {LAST_CHECKED}); causes are the usual suspects from experience, not a diagnosis. Replace &lt;placeholders&gt; in commands before running them.
+        {ENTRIES.length} common Win32, HRESULT, NTSTATUS, Windows Update and stop codes, looked up entirely in your browser. Names and values follow the Windows SDK headers and Microsoft’s error reference (checked {LAST_CHECKED}); causes are the usual suspects from experience, not a diagnosis.<SourceLinks sources={SOURCES} /> Replace &lt;placeholders&gt; in commands before running them.
       </p>
     </div>
   )

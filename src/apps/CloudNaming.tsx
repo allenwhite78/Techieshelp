@@ -1,6 +1,6 @@
 'use client'
-import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULT_RESOURCES, LAST_CHECKED, REGIONS, RESOURCES, generate, type Input } from './CloudNaming.logic'
+import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { DEFAULT_RESOURCES, LAST_CHECKED, SOURCES, REGIONS, RESOURCES, generate, type Input } from './CloudNaming.logic'
 
 const TOOL = 'cloud-naming'
 const SAMPLE = { org: 'cto', workload: 'payroll', env: 'prod', region: 'uksouth', instance: 1, order: 'type-first', resources: DEFAULT_RESOURCES.join(',') }
@@ -59,7 +59,7 @@ export default function CloudNaming({ query }: ToolProps) {
         <OutputBox tool={TOOL} label="CSV" value={names.length ? csv : ''} filename="resource-names.csv" mime="text/csv" minRows={4} />
         <OutputBox tool={TOOL} label="Terraform locals" value={names.length ? tf : ''} filename="names.tf" minRows={4} />
       </div>
-      <p className="note">Abbreviations follow Microsoft’s Cloud Adoption Framework. Length and character limits are from Azure’s naming rules (last checked {LAST_CHECKED}). Use tags, not names, for owner, cost centre and data classification.</p>
+      <p className="note">Abbreviations follow Microsoft’s Cloud Adoption Framework. Length and character limits are from Azure’s naming rules (last checked {LAST_CHECKED}).<SourceLinks sources={SOURCES} /> Use tags, not names, for owner, cost centre and data classification.</p>
     </div>
   )
 }

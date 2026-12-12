@@ -1,8 +1,15 @@
+import type { Source } from './kit/sources'
 /**
  * Cloud Resource Naming Generator — pure logic.
  * Abbreviations follow the Microsoft Cloud Adoption Framework (CAF); limits are the documented Azure naming rules.
  */
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Abbreviation recommendations for Azure resources (Cloud Adoption Framework)', url: 'https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations' },
+  { label: 'Naming rules and restrictions for Azure resources (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/resource-name-rules' },
+]
 
 export type Rule = {
   key: string
