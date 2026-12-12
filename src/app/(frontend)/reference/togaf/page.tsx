@@ -3,6 +3,8 @@ import Link from '../../../../components/Link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import { InShort } from '@/components/Blocks'
+import HomeWalkthrough from '@/components/home/HomeWalkthrough'
+import { SCENES } from '@/walkthroughs/scenes'
 import { faqLd, pageMeta, referenceLd } from '@/lib/seo'
 import { absoluteUrl, formatDate } from '@/lib/site'
 import { admWheel } from '@/cheatsheets/notation'
@@ -18,6 +20,9 @@ const f = getFramework('togaf')!
 const PATH = '/reference/togaf'
 
 export const metadata: Metadata = pageMeta({ title: f.title, description: f.description, path: PATH, kicker: 'Reference', type: 'article', modifiedTime: f.updated, markdown: true })
+
+/** The animated ADM cycle walkthrough, shown under the static wheel (SEO quick win E.1). */
+const cycle = SCENES['togaf-adm-cycle']
 
 /** Templates that put the ADM to work. */
 const PRACTICE: { slug: string; title: string; note: string }[] = [
@@ -63,6 +68,12 @@ export default function TogafReference() {
         <h2 className="sub" id="wheel">The ADM cycle</h2>
         <p>Select a phase to jump to its card. The drawing is ours; the phases and their order follow the standard.</p>
         <figure className="ref-figure" dangerouslySetInnerHTML={{ __html: admWheel({ links: true }) }} />
+        {cycle && (
+          <figure className="ref-figure" style={{ maxWidth: 880 }}>
+            <HomeWalkthrough slug="togaf-adm-cycle" title={cycle.title} ratio={cycle.canvas.w / cycle.canvas.h} />
+            <figcaption className="muted">One pass round the cycle, animated. <Link href="/walkthroughs/togaf-adm-cycle">Play it step by step, with what happens in each phase →</Link></figcaption>
+          </figure>
+        )}
       </section>
 
       <section aria-labelledby="phases" className="ref-layer">

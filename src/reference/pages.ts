@@ -70,13 +70,15 @@ export const FRAMEWORKS: FrameworkPage[] = [
   },
   {
     id: 'togaf',
-    title: 'TOGAF ADM explained',
+    title: 'TOGAF ADM: the 10 phases explained',
     tagline: 'The Architecture Development Method phase by phase: what each is for, what goes in and comes out, and how teams use it in practice.',
-    description: 'Every TOGAF ADM phase explained in plain English: purpose, inputs, outputs and artifacts, plus building blocks, principles and how small teams tailor it.',
+    description: 'The TOGAF ADM phase by phase in plain English, with an animated cycle: purpose, inputs, outputs and artifacts, plus building blocks and how teams tailor it.',
     inShort:
       'The Architecture Development Method (ADM) is the core of the TOGAF Standard: a repeatable cycle for developing and governing enterprise architecture. A Preliminary phase sets up the practice, then phases A to H run from vision through business, information systems and technology to planning, governance and change, with Requirements Management at the centre.',
     faqs: [
+      { question: 'What is the TOGAF ADM?', answer: 'The Architecture Development Method: the step-by-step cycle at the heart of the TOGAF Standard for developing an enterprise architecture and keeping it up to date. It takes you from agreeing why the change is needed, through designing the business, data, application and technology architecture, to planning the move, governing the build and managing change afterwards.' },
       { question: 'What are the phases of the TOGAF ADM?', answer: 'A Preliminary phase, then A Architecture Vision, B Business Architecture, C Information Systems Architectures (data and application), D Technology Architecture, E Opportunities and Solutions, F Migration Planning, G Implementation Governance and H Architecture Change Management, with Requirements Management at the centre.' },
+      { question: 'What is Requirements Management in the ADM?', answer: 'The phase drawn at the centre of the cycle. It isn’t a step you do once: it runs alongside every other phase, recording architecture requirements, tracking how they change, and feeding each change to the phases that need it.' },
       { question: 'Do I have to follow every TOGAF phase?', answer: 'No. TOGAF expects you to tailor the ADM to your organisation: combine phases, run them at different depths, and iterate. Small teams often use a light version of A to F plus an architecture review board.' },
       { question: 'What is the difference between an Architecture Building Block and a Solution Building Block?', answer: 'An Architecture Building Block describes a required capability in general terms (for example, “identity provider”). A Solution Building Block is the specific product or component that delivers it (for example, a named single sign-on service).' },
       { question: 'How does ArchiMate relate to TOGAF?', answer: 'Both come from The Open Group and are designed to work together: TOGAF describes the method and the deliverables, and ArchiMate is a language for drawing the models inside them. Each phase card on this page says which ArchiMate elements are commonly used.' },
