@@ -90,6 +90,10 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'proxmox-cluster', title: 'Build a Proxmox VE cluster', wave: 'V', category: 'virtualisation', guideType: 'deploy', vendors: ['proxmox'], status: 'live', notation: 'network' },
   { slug: 'proxmox-backup-server', title: 'Back up Proxmox VE with Proxmox Backup Server', wave: 'V', category: 'backup', guideType: 'deploy', vendors: ['proxmox'], status: 'live', notation: 'network' },
   { slug: 'hyper-v-first-vms', title: 'Hyper-V on Windows Server: first virtual switch and VMs', wave: 'V', category: 'virtualisation', guideType: 'deploy', vendors: ['microsoft'], status: 'live', notation: 'network' },
+  // Wave G3 core (content plan section 2, wave 3): AWS first, then Cloudflare and Google Workspace.
+  { slug: 'aws-vpc-public-private-subnets-nat', title: 'AWS VPC with public and private subnets and NAT gateways', wave: 'G3', category: 'aws', guideType: 'deploy', vendors: ['aws'], status: 'live', notation: 'aws' },
+  { slug: 'aws-iam-identity-center-entra-id', title: 'AWS IAM Identity Center with Microsoft Entra ID (SAML and SCIM)', wave: 'G3', category: 'sso', guideType: 'integrate', vendors: ['aws', 'microsoft'], status: 'in-development', lockoutRisk: true, notation: 'aws' },
+  { slug: 'aws-ec2-session-manager', title: 'EC2 without SSH: connect with AWS Systems Manager Session Manager', wave: 'G3', category: 'aws', guideType: 'deploy', vendors: ['aws'], status: 'live', notation: 'aws' },
   { slug: 'mcp-server-claude-vscode', title: 'Add an MCP server to Claude Desktop, Claude Code and VS Code', wave: 'M', category: 'mcp', guideType: 'integrate', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
   { slug: 'mcp-servers-safely-organisation', title: 'Run MCP servers safely in an organisation', wave: 'M', category: 'mcp', guideType: 'baseline', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
   { slug: 'exchange-online-smtp-auth-basic', title: 'Exchange Online: move printers and apps off SMTP AUTH Basic authentication', wave: 'D', category: 'email', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
