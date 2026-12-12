@@ -7,8 +7,9 @@
  *   npm run guides:freshness -- --preflight      check only that the site, key and bot role are set up
  *   npm run guides:freshness -- --seeds          PR mode: check src/seed/guides (standard, links, CLI, IaC); no API; exit 1 on errors or High
  *
- * Env: PAYLOAD_URL (the site), PAYLOAD_FRESHNESS_BOT_KEY (API key of the "freshness-bot" user: it can only write the
- * freshness group and its own tasks), GITHUB_TOKEN + GITHUB_REPOSITORY (release feeds and the weekly digest issue).
+ * Env: PAYLOAD_URL (the site), PAYLOAD_SITE_BOT_KEY (API key of the one site bot: it can only write the freshness
+ * group and its own tasks; the old PAYLOAD_FRESHNESS_BOT_KEY is still read as a fallback), GITHUB_TOKEN +
+ * GITHUB_REPOSITORY (release feeds and the weekly digest issue).
  *
  * The bot never edits instructions. The only automatic fix is a source URL that permanently redirects to the same
  * document; it's logged on a task as auto-fixed.
@@ -23,8 +24,9 @@ import { fill } from '../../src/guides/template'
 import type { Fingerprint, FreshnessSignal, GuideData, GuideStep, Severity, Signal } from '../../src/guides/types'
 import {
   RELEASE_WATCH, checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, newMajor, parseCli, parsePowerShell,
-  planTasks, recheckDue, RECHECK_DAYS, reviewDue, robotsDisallows, setupProblem, stateOf, type CliHelp, type Hop, type PsCall,
+  planTasks, recheckDue, RECHECK_DAYS, reviewDue, robotsDisallows, setupProblem, stateOf, weekTitle, type CliHelp, type Hop, type PsCall,
 } from './checks'
+import { permissionReport, siteBotKey } from '../site-bot/bot'
 
 const args = process.argv.slice(2)
 const flag = (f: string) => args.includes(f)
@@ -37,7 +39,7 @@ const NOW = new Date()
 const NOW_ISO = NOW.toISOString()
 const UA = 'TechiesHelpFreshnessBot/1.0 (+https://techieshelp.com/guides; checks that guide sources still exist)'
 const BASE = (process.env.PAYLOAD_URL ?? '').replace(/\/$/, '')
-const KEY = process.env.PAYLOAD_FRESHNESS_BOT_KEY ?? ''
+const { key: KEY, from: KEY_FROM } = siteBotKey(process.env)
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 const log = (...m: unknown[]) => console.log(...m)
 
@@ -286,12 +288,21 @@ async function writeResults(g: Guide, signals: Found[], fps: Fingerprint[]) {
 
 // ---------- Weekly digest issue ----------
 
+/** Scheduled catch-up runs (Tuesday to Thursday) skip themselves once this week's report issue exists. */
+async function alreadyRanThisWeek(): Promise<boolean> {
+  const repo = process.env.GITHUB_REPOSITORY, token = process.env.GITHUB_TOKEN
+  if (!repo || !token) return false
+  const r = await fetch(`https://api.github.com/repos/${repo}/issues?labels=guides-freshness&state=all&per_page=10`, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } }).catch(() => undefined)
+  if (!r?.ok) return false
+  const issues = (await r.json()) as { title: string }[]
+  return issues.some((i) => i.title === weekTitle(NOW))
+}
+
 async function digest(items: { severity: Severity; title: string }[], summary: string) {
   const repo = process.env.GITHUB_REPOSITORY, token = process.env.GITHUB_TOKEN
   if (!repo || !token) return
   const gh = (path: string, init: RequestInit = {}) => fetch(`https://api.github.com/repos/${repo}${path}`, { ...init, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'User-Agent': UA, 'Content-Type': 'application/json' } })
-  const monday = new Date(NOW); monday.setUTCDate(NOW.getUTCDate() - ((NOW.getUTCDay() + 6) % 7))
-  const title = `Guides freshness: week of ${monday.toISOString().slice(0, 10)}`
+  const title = weekTitle(NOW)
   const important = items.filter((i) => i.severity !== 'low')
   const text = [`New High and Medium tasks from the weekly setup-guides freshness check. Fix them in the admin panel (Setup guides → Improvement tasks), then use “Mark reviewed” on the guide.`, '', ...(important.length ? important.map((i) => `- **${i.severity.toUpperCase()}** ${i.title}`) : ['Nothing new this week.']), '', summary].join('\n')
   await gh('/labels', { method: 'POST', body: JSON.stringify({ name: 'guides-freshness', color: 'c58a1d' }) }).catch(() => undefined)
@@ -318,17 +329,27 @@ async function preflight() {
       body = await r.json().catch(() => undefined)
     } catch (e) { error = (e as Error).message }
   }
-  const problem = setupProblem({ url: BASE, key: KEY, status, body, error })
-  if (!problem) { log(`Setup OK: ${BASE} accepts the freshness-bot key.`); return }
-  console.log(`::error title=Guides freshness isn’t set up::${problem.title}`)
-  log(`✗ ${problem.title}\n  How to fix: ${problem.fix}`)
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Setup guides freshness: not set up\n\n**${problem.title}**\n\n**How to fix:** ${problem.fix}\n\nThen run the workflow again from the Actions tab (Guides freshness → Run workflow).\n`)
+  const problem = setupProblem({ url: BASE, key: KEY, from: KEY_FROM, status, body, error })
+  const report = body ? permissionReport(body) : []
+  const used = KEY_FROM ? `Key from the ${KEY_FROM} secret${KEY_FROM === 'PAYLOAD_SITE_BOT_KEY' ? '' : ' (an old name: move it to PAYLOAD_SITE_BOT_KEY)'}.` : ''
+  if (!problem) {
+    log(`Setup OK: ${BASE} accepts the site bot key. ${used}\n${report.join('\n')}`)
+    if (PREFLIGHT_ONLY && process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Site bot: set up ✅\n\n${used}\n\n${report.map((l) => `- ${l}`).join('\n')}\n`)
+    return
+  }
+  console.log(`::error title=Site bot isn’t set up::${problem.title}`)
+  log(`✗ ${problem.title}\n  How to fix: ${problem.fix}\n${report.join('\n')}`)
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Site bot: not set up\n\n**${problem.title}**\n\n**How to fix:** ${problem.fix}\n\n${used}\n\n${report.map((l) => `- ${l}`).join('\n')}\n\nThen run the workflow again with “setup_check” ticked.\n`)
   process.exit(1)
 }
 
 // ---------- Main ----------
 
 async function main() {
+  if (process.env.GITHUB_EVENT_NAME === 'schedule' && (await alreadyRanThisWeek())) {
+    log(`This week's check has already run (issue “${weekTitle(NOW)}” exists): this catch-up run has nothing to do.`)
+    return
+  }
   if (!SEEDS) await preflight()
   if (PREFLIGHT_ONLY) return
   const guides = await loadGuides()
