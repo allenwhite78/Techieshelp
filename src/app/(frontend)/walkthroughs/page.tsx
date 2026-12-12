@@ -49,7 +49,6 @@ export default async function WalkthroughsPage({ searchParams }: { searchParams:
       />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Walkthroughs', href: '/walkthroughs' }]} />
-        <span className="eyebrow">Walkthroughs</span>
         <h1>See how it actually works.</h1>
         <p>Animated, step-by-step explainers of the protocols and patterns IT runs on. Each step says what happens and why. Pause, step through at your own pace, share a link to any step, or embed one in your own docs.</p>
         <p className="muted">New to the notation? Hover any shape in a walkthrough for what it means, or read <Link href="/reference">ArchiMate, C4 and TOGAF explained</Link>.</p>

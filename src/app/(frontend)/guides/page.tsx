@@ -54,7 +54,6 @@ export default async function GuidesIndex() {
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/guides', name: 'Techies Help setup guides', items: live.map((g) => ({ name: g.title, path: `/guides/${g.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Guides', href: '/guides' }]} />
-        <span className="eyebrow">Setup guides</span>
         <h1>Set it up once, set it up right.</h1>
         <p className="lede">
           Step-by-step guides that take you from nothing to a working, secure setup, and explain why at every step. Portal, CLI, PowerShell and infrastructure-as-code tabs, your own values filled in, a check and a way back for every step, and a runbook to download.

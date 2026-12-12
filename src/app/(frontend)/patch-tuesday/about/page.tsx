@@ -41,7 +41,6 @@ export default function PatchTuesdayAbout() {
       <JsonLd data={{ '@context': 'https://schema.org', ...faqLd(FAQS, url) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Patch Tuesday', href: '/patch-tuesday' }, { name: 'How it works', href: '/patch-tuesday/about' }]} />
-        <span className="eyebrow">Patch Tuesday</span>
         <h1>How our Patch Tuesday pages are made</h1>
       </header>
       <InShort text="A bot in GitHub Actions reads Microsoft's public security data every month, adds CISA's list of exploited vulnerabilities and Microsoft's known issues, sorts everything with fixed rules, and publishes the result here. It never guesses: if a fact is missing, the page says to check Microsoft's KB." />

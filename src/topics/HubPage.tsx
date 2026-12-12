@@ -34,7 +34,6 @@ export default function TopicHubPage({ hub }: { hub: TopicHub }) {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Topics', href: '/topics' }, { name: topic.name, href: `/topics/${slug}` }]} />
-          <span className="eyebrow">{topic.icon} Topic</span>
           <h1>{topic.name}</h1>
           <p>{total} free {total === 1 ? "resource" : "resources"} in this hub, from tools and walkthroughs to templates and articles.</p>
         </header>

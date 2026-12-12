@@ -47,7 +47,6 @@ export default function C4Reference() {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Reference', href: '/reference' }, { name: 'C4 model', href: PATH }]} />
-          <span className="eyebrow">Reference · C4 model</span>
           <h1>{f.title}</h1>
           <p className="lede">{f.tagline}</p>
           <p className="muted updated-line">Updated <time dateTime={f.updated}>{formatDate(f.updated)}</time></p>

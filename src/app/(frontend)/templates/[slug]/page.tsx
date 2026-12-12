@@ -129,7 +129,7 @@ export default async function TemplatePageView({ params }: P) {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={crumbs} />
-          <span className="eyebrow">Template · {FORMAT_LABELS[entry.format]} · {category} · v{manifest.version}</span>
+          <span className="eyebrow">{FORMAT_LABELS[entry.format]} · version {manifest.version}</span>
           <h1>{heading}</h1>
           <p className="lede">{doc.summary || entry.summary}</p>
           <ul className="tpl-facts">

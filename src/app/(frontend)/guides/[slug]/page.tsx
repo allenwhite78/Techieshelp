@@ -105,7 +105,7 @@ export default async function GuidePage({ params }: P) {
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': guideLd(g, { vendorNames }) }} />
       <header className="page-head">
         <Breadcrumbs items={crumbs} />
-        <span className="eyebrow">{cat} · Setup guide</span>
+        <span className="eyebrow">{cat}</span>
         <h1>{g.title}</h1>
         <p className="lede">{g.outcome}</p>
         <ul className="gd-meta" aria-label="About this guide">

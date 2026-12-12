@@ -40,7 +40,6 @@ export default async function TagPage({ params }: P) {
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: `/tags/${t.slug}`, name: t.name, description: t.description, items: [...apps.map((a) => ({ name: a.name, path: `/apps/${a.slug}` })), ...articles.map((a) => ({ name: a.title, path: `/articles/${a.slug}` }))] }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Tags', href: '/tags' }, { name: `#${t.slug}`, href: `/tags/${t.slug}` }]} />
-        <span className="eyebrow">Tag</span>
         <h1>{t.name}</h1>
         <p>{t.description || `Tools and articles about ${t.name}.`}</p>
       </header>

@@ -66,7 +66,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
       <div className="wrap">
         <header className="page-head">
           <Breadcrumbs items={crumbs} />
-          <span className="eyebrow">{cat} · Coming soon</span>
+          <span className="eyebrow">Coming soon</span>
           <h1>{w.title}</h1>
           <p className="lede">This animated walkthrough is on the way. In the meantime, see the walkthroughs that are ready.</p>
           <p><Link href="/walkthroughs" className="btn ghost sm">All walkthroughs →</Link></p>
@@ -115,7 +115,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={crumbs} />
-          <span className="eyebrow">{cat} · {notation} walkthrough</span>
+          <span className="eyebrow">{notation}</span>
           <h1>{w.title}</h1>
           <p className="lede">{w.summary || scene.summary}</p>
           <div className="item-actions"><Badges pick={w.editorsPick} note={w.editorsPickNote} isNew={isNew(w.createdAt)} /><ItemEngage itemType="walkthrough" slug={w.slug} title={w.title} /></div>

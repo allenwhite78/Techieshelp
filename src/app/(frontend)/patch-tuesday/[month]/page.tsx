@@ -114,7 +114,7 @@ export default async function PatchMonthPage({ params, searchParams }: P) {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Patch Tuesday', href: '/patch-tuesday' }, { name: label, href: `/patch-tuesday/${r.slug}` }]} />
-          <span className="eyebrow">Patch Tuesday · Microsoft · Released {formatDate(r.releaseDate)}</span>
+          <span className="eyebrow">Microsoft · Released {formatDate(r.releaseDate)}</span>
           <h1>{doc.title}</h1>
           <p className="lede">What Microsoft fixed in {label}, what to patch first, and how to install and check each update. Built from Microsoft&rsquo;s own data and refreshed every day.</p>
           <p className="muted updated-line">

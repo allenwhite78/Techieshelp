@@ -23,7 +23,6 @@ export default async function RolesIndex() {
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Browse by role', url: absoluteUrl('/for'), mainEntity: { '@type': 'ItemList', itemListElement: ROLES.map((r, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(`/for/${r.slug}`), name: r.title })) } }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Roles', href: '/for' }]} />
-        <span className="eyebrow">Roles</span>
         <h1>Browse by role</h1>
         <p>Everything on Techies Help, grouped by who it’s for.</p>
       </header>

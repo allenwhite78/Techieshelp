@@ -26,7 +26,6 @@ export default function ReferenceHub() {
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/reference', name: 'Architecture framework reference', items: FRAMEWORKS.map((f) => ({ name: f.title, path: `/reference/${f.id}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Reference', href: '/reference' }]} />
-        <span className="eyebrow">Reference</span>
         <h1>New to architecture frameworks? Start here.</h1>
         <p className="lede">
           Three frameworks come up again and again in IT architecture. ArchiMate is a language for drawing the whole enterprise, the C4 model is a simple way to describe one software system, and TOGAF is a method for doing architecture work. Each guide explains every element or phase in plain English, links to a five-minute animated walkthrough and to a printable cheat sheet.

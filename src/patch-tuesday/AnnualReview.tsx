@@ -117,7 +117,6 @@ export default async function AnnualReview({ year }: { year: number }) {
       <div className="head-split">
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Patch Tuesday', href: '/patch-tuesday' }, { name: `${year} in review`, href: path }]} />
-          <span className="eyebrow">Patch Tuesday · annual review</span>
           <h1>{title}</h1>
           <p className="lede">The year in Microsoft security updates, worked out from the {plural(d.state.months, 'monthly release')} on this site. Every number links back to its month.</p>
           <p className="muted">

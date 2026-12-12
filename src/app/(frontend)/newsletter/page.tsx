@@ -22,7 +22,6 @@ export default async function NewsletterPage() {
     <div className="wrap">
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Newsletter', href: '/newsletter' }]} />
-        <span className="eyebrow">Newsletter</span>
         <h1>One useful email a month.</h1>
         <p>{DESCRIPTION}</p>
       </header>

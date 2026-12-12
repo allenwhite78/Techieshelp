@@ -27,7 +27,6 @@ export default async function TopicsPage() {
       />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Topics', href: '/topics' }]} />
-        <span className="eyebrow">Topics</span>
         <h1>Browse by topic.</h1>
         <p>Every tool and article is filed under one or more topics. Pick the area you’re working in.</p>
       </header>

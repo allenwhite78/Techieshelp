@@ -73,7 +73,6 @@ export default async function AppsPage({ searchParams }: { searchParams: SP }) {
       />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Tools', href: '/apps' }]} />
-        <span className="eyebrow">Tools</span>
         <h1>Tools that save you an afternoon.</h1>
         <p>Free, fast, browser-based tools for the jobs IT people actually do. Each one has a plain-English guide and answers to the questions people really ask.</p>
       </header>
