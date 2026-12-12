@@ -23,6 +23,7 @@ export const VENDORS: VendorData[] = [
   { slug: 'opnsense', name: 'OPNsense', website: 'https://opnsense.org', products: ['OPNsense'], summary: 'OPNsense from install to a hardened, default-deny firewall with VLANs, encrypted DNS, WireGuard and cloud VPNs.' },
   { slug: 'netgate', name: 'Netgate', website: 'https://www.netgate.com', products: ['pfSense'], summary: 'pfSense baselines, WireGuard and site-to-site VPNs to Azure and AWS.' },
   { slug: 'caddy', name: 'Caddy', website: 'https://caddyserver.com', products: ['Caddy'], summary: 'Caddy as a reverse proxy with automatic HTTPS, security headers and rate limiting, run in Docker Compose.' },
+  { slug: 'lets-encrypt', name: 'Let’s Encrypt', website: 'https://letsencrypt.org', products: ['Certbot', 'win-acme'], summary: 'Free, automated public TLS certificates over ACME: issuing and renewing them with Certbot on Linux and win-acme on Windows and IIS, testing renewals and alerting when one fails.' },
   { slug: 'github', name: 'GitHub', website: 'https://github.com', products: ['GitHub Actions', 'GitHub Container Registry'], summary: 'GitHub Actions pipelines that build containers into a private registry and deploy to servers safely, with rollback by tag.' },
 ]
 

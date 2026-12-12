@@ -883,7 +883,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-52 of 62 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+53 of 63 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -948,7 +948,8 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 59 | **Windows Server 2016 end of support 2027: upgrade to 2025** <br>`/guides/windows-server-2016-upgrade-2025` | D | migrate | ✅ Live |
 | 60 | **Windows Server 2016 ESUs in 2027 through Azure Arc** <br>`/guides/windows-server-2016-esu-azure-arc` | D | operate | ✅ Live |
 | 61 | **Secure Boot 2023 certificates: update managed Windows devices** 🔒 <br>`/guides/secure-boot-2023-certificates` | D | operate | 🛠 In development |
-| 62 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 62 | **Automate TLS certificate renewal before the 2027 100-day limit** <br>`/guides/automate-certificate-renewal` | D | operate | ✅ Live |
+| 63 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
