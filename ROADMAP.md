@@ -885,7 +885,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-60 of 70 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+61 of 71 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -956,9 +956,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 65 | **Migrate VMware ESXi virtual machines to Proxmox VE** <br>`/guides/vmware-to-proxmox-migration` | V | migrate | ✅ Live |
 | 66 | **Build a Proxmox VE cluster** <br>`/guides/proxmox-cluster` | V | deploy | ✅ Live |
 | 67 | **Back up Proxmox VE with Proxmox Backup Server** <br>`/guides/proxmox-backup-server` | V | deploy | ✅ Live |
-| 68 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 69 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 70 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 68 | **Hyper-V on Windows Server: first virtual switch and VMs** <br>`/guides/hyper-v-first-vms` | V | deploy | ✅ Live |
+| 69 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 70 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 71 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
