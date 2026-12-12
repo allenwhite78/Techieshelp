@@ -23,8 +23,8 @@ import type { GuideSeed } from '.'
 const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
   lifecycle: { title: 'Windows Server 2016 lifecycle', url: `${LEARN}/lifecycle/products/windows-server-2016` },
-  plan: { title: 'Plan your Windows Server upgrade', url: `${LEARN}/windows-server/get-started/upgrade-overview` },
-  perform: { title: 'Perform an in-place upgrade of Windows Server', url: `${LEARN}/windows-server/get-started/perform-in-place-upgrade` },
+  plan: { title: 'Plan your Windows Server upgrade', url: `${LEARN}/windows-server/get-started/install-upgrade-migrate` },
+  perform: { title: 'Perform an in-place upgrade of Windows Server', url: `${LEARN}/windows-server/get-started/upgrade-in-place` },
   roles: { title: 'Upgrade and migrate roles and features in Windows Server', url: `${LEARN}/windows-server/get-started/upgrade-migrate-roles-features` },
   azure: { title: 'In-place upgrade for VMs running Windows Server in Azure', url: `${LEARN}/azure/virtual-machines/windows-in-place-upgrade` },
   features: { title: 'Get-WindowsFeature', url: `${LEARN}/powershell/module/servermanager/get-windowsfeature` },
