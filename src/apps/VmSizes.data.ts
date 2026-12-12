@@ -1,8 +1,10 @@
 /**
- * Common current-generation VM sizes across AWS, Azure and Google Cloud (December 2026).
+ * A common set of VM sizes across AWS, Azure and Google Cloud (December 2026). Not the newest generations: AWS
+ * 8th generation (M8i, M8g, C8i, R8i), Azure v6 and Google Cloud N4/C4 aren't listed yet, and the page says so.
  * vCPU and memory (GiB) from each provider's documentation. A small, representative set:
  * general purpose, compute optimised, memory optimised and burstable, x86 and Arm.
  */
+import type { Source } from './kit/sources'
 export type Cloud = 'aws' | 'azure' | 'gcp'
 export type Family = 'general' | 'compute' | 'memory' | 'burstable'
 export type Arch = 'x86' | 'arm'
@@ -34,8 +36,16 @@ export const SIZES: Size[] = [
   ...s('gcp', 'general', 'x86', 'N2', ladder((c) => `n2-standard-${c}`, 4, [2, 4, 8, 16, 32, 48, 64, 80, 96, 128])),
   ...s('gcp', 'general', 'arm', 'T2A (Ampere)', ladder((c) => `t2a-standard-${c}`, 4, [1, 2, 4, 8, 16, 32, 48])),
   ...s('gcp', 'compute', 'x86', 'N2 high-CPU', ladder((c) => `n2-highcpu-${c}`, 1, [2, 4, 8, 16, 32, 48, 64, 80, 96])),
-  ...s('gcp', 'memory', 'x86', 'N2 high-memory', ladder((c) => `n2-highmem-${c}`, 8, [2, 4, 8, 16, 32, 48, 64, 80, 96, 128])),
+  // 8 GB per vCPU up to 96; n2-highmem-128 has 864 GB, not 1,024 (Google's N2 machine type table).
+  ...s('gcp', 'memory', 'x86', 'N2 high-memory', [...ladder((c) => `n2-highmem-${c}`, 8, [2, 4, 8, 16, 32, 48, 64, 80, 96]), ['n2-highmem-128', 128, 864]]),
 ]
 
 export const CLOUD_LABEL: Record<Cloud, string> = { aws: 'AWS', azure: 'Azure', gcp: 'Google Cloud' }
 export const FAMILY_LABEL: Record<Family, string> = { general: 'General purpose', compute: 'Compute optimised', memory: 'Memory optimised', burstable: 'Burstable' }
+
+/** Official sources for the figures (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Amazon EC2 instance types (AWS)', url: 'https://aws.amazon.com/ec2/instance-types/' },
+  { label: 'Virtual machine sizes overview (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/overview' },
+  { label: 'General-purpose machine family (Google Cloud)', url: 'https://docs.cloud.google.com/compute/docs/general-purpose-machines' },
+]

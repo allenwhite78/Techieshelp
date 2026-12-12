@@ -13,6 +13,7 @@ export const ALL_NOTATIONS_ON: NotationSettings = { archimate: true, archimate4:
 export type ToolProps = { query?: Record<string, string | string[] | undefined>; slug?: string; notations?: NotationSettings }
 
 export { downloadText, downloadBlob } from './download'
+export { SourceLinks, type Source } from './sources'
 export type { ExportSpec }
 
 async function copyText(text: string) {

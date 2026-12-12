@@ -1,9 +1,17 @@
+import type { Source } from './kit/sources'
 // Contractor day rate ↔ permanent salary, 2026/27, England, Wales and Northern Ireland.
 // Compares a limited company outside IR35, an umbrella company inside IR35 and a sole trader,
 // and finds the permanent salary that gives the same take-home plus pension and benefits.
 
 export const TAX_YEAR = '2026/27'
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the figures (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Income Tax rates and allowances (GOV.UK)', url: 'https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past' },
+  { label: 'Tax on dividends (GOV.UK)', url: 'https://www.gov.uk/tax-on-dividends' },
+  { label: 'Corporation Tax rates (GOV.UK)', url: 'https://www.gov.uk/corporation-tax-rates' },
+]
 
 export const T = {
   personalAllowance: 12570, taperFrom: 100000,

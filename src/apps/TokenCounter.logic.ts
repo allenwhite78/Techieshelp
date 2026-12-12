@@ -1,9 +1,17 @@
+import type { Source } from './kit/sources'
 // Approximate token counting without shipping a tokenizer. Text is split the way modern BPE
 // tokenizers pre-split it (words with their leading space, 1–3 digit runs, punctuation runs,
 // whitespace), then each piece is costed with rules calibrated against o200k-style vocabularies.
 // Good to roughly ±15% for English prose and code; use the provider's own count endpoint for exact figures.
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the figures (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Token counting (Claude Platform Docs)', url: 'https://platform.claude.com/docs/en/build-with-claude/token-counting' },
+  { label: 'Understand and count tokens (Gemini API)', url: 'https://ai.google.dev/gemini-api/docs/tokens' },
+  { label: 'tiktoken (OpenAI, GitHub)', url: 'https://github.com/openai/tiktoken' },
+]
 
 export type PieceKind = 'word' | 'number' | 'punct' | 'space' | 'cjk' | 'emoji' | 'other'
 export type Piece = { text: string; kind: PieceKind; tokens: number }

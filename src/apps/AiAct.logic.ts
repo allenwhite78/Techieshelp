@@ -1,7 +1,13 @@
+import type { Source } from './kit/sources'
 // EU AI Act risk classifier, reflecting Regulation (EU) 2024/1689 as amended by the Digital Omnibus
 // on AI (Regulation (EU) 2026/1744, in force 27 July 2026). A structured first assessment, not legal advice.
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the figures (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Regulation (EU) 2024/1689, the AI Act (EUR-Lex)', url: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj' },
+]
 
 export type Role = 'provider' | 'deployer' | 'importer' | 'distributor'
 export const ROLES: { key: Role; label: string; hint: string }[] = [
@@ -84,12 +90,21 @@ export function classify(a: Answers) {
   return { tiers, reasons, highRoute, derogates }
 }
 
+/** The intimate-imagery and CSAM ban was added by the 2026 Omnibus and applies from 2 December 2026; the rest of Article 5 since 2 February 2025. */
+export function prohibitedSince(keys: string[]): string {
+  const ncii = keys.includes('ncii')
+  const other = keys.some((k) => k !== 'ncii')
+  if (ncii && !other) return 'Since 2 December 2026 (added by the 2026 Omnibus)'
+  if (ncii) return 'Since 2 February 2025; the intimate-imagery and child sexual abuse material ban since 2 December 2026'
+  return 'Since 2 February 2025'
+}
+
 export function obligations(a: Answers): { group: string; items: Ob[] }[] {
   const c = classify(a)
   if (c.tiers.includes('out')) return []
   const out: { group: string; items: Ob[] }[] = []
   out.push({ group: 'Everyone', items: [{ text: 'Take measures to support sufficient AI literacy among staff and others operating AI on your behalf', when: 'Since 2 February 2025 (wording softened by the 2026 Omnibus)', ref: 'Art. 4' }] })
-  if (c.tiers.includes('prohibited')) out.push({ group: 'Prohibited practice', items: [{ text: 'Stop: this use is banned in the EU. Fines up to €35 million or 7% of worldwide annual turnover', when: 'Since 2 February 2025 (the intimate-imagery ban was added in 2026)', ref: 'Art. 5, 99' }] })
+  if (c.tiers.includes('prohibited')) out.push({ group: 'Prohibited practice', items: [{ text: 'Stop: this use is banned in the EU. Fines up to €35 million or 7% of worldwide annual turnover', when: prohibitedSince(a.prohibited), ref: 'Art. 5, 99' }] })
   if (c.tiers.includes('high')) {
     const when = c.highRoute === 'annexI' ? 'From 2 August 2028 (Annex I products, as amended by the Omnibus)' : 'From 2 December 2027 (Annex III, as amended by the Omnibus)'
     if (a.role === 'provider') out.push({ group: 'High-risk: provider', items: [

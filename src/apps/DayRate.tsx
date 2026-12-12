@@ -1,6 +1,6 @@
 'use client'
-import { Field, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, LAST_CHECKED, TAX_YEAR, byRate, compare, gbp, notes, perm, rateFor, type Inputs } from './DayRate.logic'
+import { Field, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { DEFAULTS, LAST_CHECKED, TAX_YEAR, byRate, compare, gbp, notes, perm, rateFor, type Inputs, SOURCES } from './DayRate.logic'
 
 const TOOL = 'day-rate-salary-converter'
 const COLOURS = ['var(--lime)', 'var(--amber)', 'var(--cyan)']
@@ -80,7 +80,7 @@ export default function DayRate({ query }: ToolProps) {
         <tbody>{byRate(s).map((x) => <tr key={x.rate} className={x.rate === s.rate ? 'on' : undefined}><td><button type="button" className="linkish" onClick={() => set({ rate: x.rate })}>{gbp(x.rate)}</button></td><td className="mono">{gbp(x.ltd)}</td><td className="mono">{gbp(x.umb)}</td><td className="mono">{gbp(x.ltd - x.umb)}</td></tr>)}</tbody>
       </table></div>
 
-      <p className="note">{TAX_YEAR} rates for England, Wales and Northern Ireland: personal allowance £12,570 (tapered over £100,000), 20/40/45% income tax, dividends 10.75/35.75/39.35% with a £500 allowance, employee NI 8% and 2%, employer NI 15% above £5,000, corporation tax 19–25% with marginal relief, Class 4 NI 6% and 2%. Scottish income tax bands differ and aren’t modelled; neither are student loans, VAT schemes, IR35 itself or associated companies. Whether a contract is inside IR35 is for the client to decide for medium and large clients. Last checked {LAST_CHECKED}; not tax advice, so check with an accountant.</p>
+      <p className="note">{TAX_YEAR} rates for England, Wales and Northern Ireland: personal allowance £12,570 (tapered over £100,000), 20/40/45% income tax, dividends 10.75/35.75/39.35% with a £500 allowance, employee NI 8% and 2%, employer NI 15% above £5,000, corporation tax 19–25% with marginal relief, Class 4 NI 6% and 2%. Scottish income tax bands differ and aren’t modelled; neither are student loans, VAT schemes, IR35 itself or associated companies. Whether a contract is inside IR35 is for the client to decide for medium and large clients. Last checked {LAST_CHECKED}; not tax advice, so check with an accountant.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

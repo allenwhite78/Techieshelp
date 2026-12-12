@@ -71,3 +71,17 @@ describe('hardware fit', () => {
     expect(warnings(big, m('llama-3.2-1b'), memory(big), g('h100')).join(' ')).toMatch(/KV cache is bigger/)
   })
 })
+
+describe('model list (tool audit, 11 Dec 2026)', () => {
+  it('includes current open models with their published architecture', async () => {
+    const { MODELS } = await import('./LlmVram.logic')
+    const by = Object.fromEntries(MODELS.map((m) => [m.key, m]))
+    expect(by['qwen3-8b']).toMatchObject({ layers: 36, kvHeads: 8, headDim: 128 })
+    expect(by['qwen3-30b-a3b']).toMatchObject({ layers: 48, kvHeads: 4, active: 3.3 })
+    expect(by['gpt-oss-120b']).toMatchObject({ layers: 36, kvLayers: 18, kvHeads: 8, headDim: 64, active: 5.1 })
+    for (const m of MODELS) {
+      expect(m.active ?? m.params, m.key).toBeLessThanOrEqual(m.params)
+      expect(m.kvLayers ?? m.layers, m.key).toBeLessThanOrEqual(m.layers)
+    }
+  })
+})

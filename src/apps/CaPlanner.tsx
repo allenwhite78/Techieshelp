@@ -1,6 +1,7 @@
 'use client'
 import { useMemo, useState } from 'react'
-import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { SOURCES } from './CaPlanner.logic'
 import { useLocalDraft } from './kit/local'
 import { PolicyEditor } from './CaPlanner.editor'
 import {
@@ -221,7 +222,7 @@ export default function CaPlanner({ query }: ToolProps) {
       )}
 
       <p className="note">
-        Covers every Conditional Access setting in Microsoft Graph: users, guests, roles and workload identities; apps, user actions and authentication contexts; risk, platforms, locations, client apps, device filters and authentication flows; every grant and session control. Templates follow Microsoft’s recommended policies; always test in report-only mode. Names you type become {'{{placeholders}}'} that the script looks up in your tenant. Schema checked against Microsoft Learn, {LAST_CHECKED}. Custom policies and locations stay in this browser.
+        Covers every Conditional Access setting in Microsoft Graph: users, guests, roles and workload identities; apps, user actions and authentication contexts; risk, platforms, locations, client apps, device filters and authentication flows; every grant and session control. Templates follow Microsoft’s recommended policies; always test in report-only mode. Names you type become {'{{placeholders}}'} that the script looks up in your tenant. Schema checked against Microsoft Learn, {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> Custom policies and locations stay in this browser.
       </p>
     </div>
   )
