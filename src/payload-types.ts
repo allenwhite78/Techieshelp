@@ -2233,7 +2233,7 @@ export interface User {
   id: number;
   name?: string | null;
   /**
-   * Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Guides freshness bot: can only write guide freshness results and freshness tasks; its key goes in PAYLOAD_FRESHNESS_BOT_KEY. Domain Health bot: can only read and update Hall of Fame entries; its key goes in PAYLOAD_DOMAIN_HEALTH_BOT_KEY.
+   * Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Site freshness bot: the one bot for scheduled checks. It can only write freshness results and tasks, and read and update Domain Health Hall of Fame entries; its key goes in PAYLOAD_FRESHNESS_BOT_KEY. Domain Health bot: retired; use the site freshness bot instead.
    */
   role: 'admin' | 'patch-bot' | 'freshness-bot' | 'domain-health-bot';
   updatedAt: string;
