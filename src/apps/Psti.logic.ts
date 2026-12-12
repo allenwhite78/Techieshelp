@@ -1,8 +1,17 @@
+import type { Source } from './kit/sources'
 // UK PSTI readiness: scope and exceptions (Schedule 3), the three security requirements (Schedule 1),
 // deemed-compliance routes (Schedule 2), statement of compliance contents (Schedule 4),
 // plus a self-assessment against the wider ETSI EN 303 645 provisions.
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'The UK PSTI product security regime (GOV.UK)', url: 'https://www.gov.uk/government/publications/the-uk-product-security-and-telecommunications-infrastructure-product-security-regime' },
+  { label: 'Product Security and Telecommunications Infrastructure Act 2022 (legislation.gov.uk)', url: 'https://www.legislation.gov.uk/ukpga/2022/46/contents' },
+  { label: 'PSTI (Security Requirements for Relevant Connectable Products) Regulations 2023 (legislation.gov.uk)', url: 'https://www.legislation.gov.uk/uksi/2023/1007/contents' },
+  { label: 'ETSI EN 303 645 V2.1.1: Cyber security for consumer IoT (ETSI)', url: 'https://www.etsi.org/deliver/etsi_en/303600_303699/303645/02.01.01_60/en_303645v020101p.pdf' },
+]
 
 export const PRODUCT_TYPES = [
   { key: 'smart', label: 'Smart home, wearable, toy, camera, speaker, router or other connected product', scope: 'in' },

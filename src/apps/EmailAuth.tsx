@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
-import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { LAST_CHECKED, PROVIDERS, buildDkim, buildDmarc, buildSpf, checkSpf, splitTxt, type Built, type DmarcInput, type SpfInput } from './EmailAuth.logic'
+import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { LAST_CHECKED, PROVIDERS, SOURCES, buildDkim, buildDmarc, buildSpf, checkSpf, splitTxt, type Built, type DmarcInput, type SpfInput } from './EmailAuth.logic'
 
 const TOOL = 'email-auth-records'
 const SAMPLE = {
@@ -62,7 +62,7 @@ export default function EmailAuth({ query }: ToolProps) {
               <Check label="This domain’s MX servers" hint="mx" checked={s.mx} onChange={(mx) => set({ mx })} />
               <Check label="This domain’s A record" hint="a (e.g. the web server sends mail)" checked={s.a} onChange={(a) => set({ a })} />
             </div>
-            <p className="note">Provider includes last checked {LAST_CHECKED}. Confirm in your provider’s documentation, as they occasionally change.</p>
+            <p className="note">Provider includes last checked {LAST_CHECKED}. Confirm in your provider’s documentation, as they occasionally change.<SourceLinks sources={SOURCES} /></p>
             <div className="tool-grid">
               <Field label="Your own sending IPs (IPv4)" hint="Space or comma-separated; ranges allowed">{(id) => <input id={id} className="mono" value={s.ip4} onChange={(e) => set({ ip4: e.target.value })} placeholder="203.0.113.10 198.51.100.0/24" />}</Field>
               <Field label="IPv6 (optional)">{(id) => <input id={id} className="mono" value={s.ip6} onChange={(e) => set({ ip6: e.target.value })} placeholder="2001:db8::/32" />}</Field>

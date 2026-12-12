@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
-import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Field, OutputBox, Segmented, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { CLIENTS, LAST_CHECKED, SERVERS, claudeCommands, config, warnings, type Client, type Pick } from './McpConfig.logic'
+import { CLIENTS, LAST_CHECKED, SERVERS, SOURCES, claudeCommands, config, warnings, type Client, type Pick } from './McpConfig.logic'
 
 const TOOL = 'mcp-config-builder'
 const RISK = { low: 'var(--lime)', medium: 'var(--amber)', high: 'var(--rose)' }
@@ -54,7 +54,7 @@ export default function McpConfig(_: ToolProps) {
         {client === 'claude-code' && <OutputBox tool={TOOL} label="Or add them with the CLI" value={claudeCommands(picks)} minRows={3} />}
         {client === 'claude-desktop' && picks.some((p) => SERVERS.find((s) => s.key === p.key)!.transport === 'http') && <p className="mb-small">Remote servers are bridged with <code>mcp-remote</code> here; adding them in Settings › Connectors is usually simpler and keeps tokens out of the file.</p>}
       </>}
-      <p className="note">Every MCP server runs with your permissions or your credentials, and the model decides when to call it. Install servers from sources you trust, pin versions, and keep auto-approve off for anything that can change data. Package names and config formats last checked {LAST_CHECKED}. Saved in this browser only.</p>
+      <p className="note">Every MCP server runs with your permissions or your credentials, and the model decides when to call it. Install servers from sources you trust, pin versions, and keep auto-approve off for anything that can change data. Package names and config formats last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> Saved in this browser only.</p>
     </div>
   )
 }

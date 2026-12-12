@@ -1,8 +1,18 @@
+import type { Source } from './kit/sources'
 /**
  * MCP server configuration for Claude Desktop, Claude Code, VS Code and Grok Build (formerly Cursor), with notes on
  * what each server can reach and how to keep secrets out of the file.
  */
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Connect to local MCP servers: Claude Desktop (modelcontextprotocol.io)', url: 'https://modelcontextprotocol.io/docs/develop/connect-local-servers' },
+  { label: 'Connect Claude Code to tools via MCP (Claude Code docs)', url: 'https://code.claude.com/docs/en/mcp' },
+  { label: 'Add and use MCP servers in VS Code (Visual Studio Code docs)', url: 'https://code.visualstudio.com/docs/copilot/customization/mcp-servers' },
+  { label: 'Model Context Protocol (Cursor / Grok Build desktop docs)', url: 'https://cursor.com/docs/mcp' },
+  { label: 'MCP servers (Grok Build terminal docs)', url: 'https://docs.x.ai/build/features/mcp-servers' },
+]
 
 export type Field = { key: string; label: string; secret?: boolean; placeholder: string; env?: string; arg?: boolean }
 export type ServerDef = { key: string; label: string; transport: 'stdio' | 'http'; command?: string; args?: string[]; url?: string; fields: Field[]; access: string; risk: 'low' | 'medium' | 'high'; advice: string }

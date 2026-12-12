@@ -1,6 +1,16 @@
+import type { Source } from './kit/sources'
 /** SPF, DKIM & DMARC Record Generator — pure logic. */
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Set up SPF for your Microsoft 365 domain (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure' },
+  { label: 'Set up SPF (Google Workspace Help)', url: 'https://knowledge.workspace.google.com/admin/security/set-up-spf' },
+  { label: 'Using a custom MAIL FROM domain (Amazon SES)', url: 'https://docs.aws.amazon.com/ses/latest/dg/mail-from.html' },
+  { label: 'RFC 7208: Sender Policy Framework (SPF)', url: 'https://www.rfc-editor.org/rfc/rfc7208' },
+  { label: 'RFC 7489: DMARC', url: 'https://www.rfc-editor.org/rfc/rfc7489' },
+]
 
 /** Common senders' SPF includes. Providers change these occasionally: confirm in their docs. */
 export const PROVIDERS: { key: string; label: string; include: string }[] = [
