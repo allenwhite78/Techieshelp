@@ -6,13 +6,25 @@ import { track } from '@/lib/track'
 import { requestPersistence } from '@/studio/platform/safeguards'
 import { CATEGORIES, CERTAINTY_LABEL, KIND_LABEL, MILESTONE_LABEL, type CalendarData, type Category, type EventKind, type ItEvent, type ProductInfo } from '../model'
 import {
-  DEFAULT_FILTERS, HORIZON_LABEL, SAMPLE_STACK, deadlineFor, displayDate, eventTitle, exportSettings, filterEvents, groupEvents, horizonOf, inStack, isoDay, monthGrid, newId,
+  DEFAULT_FILTERS, HORIZON_LABEL, SAMPLE_STACK, deadlineFor, expandStack, riskSummary, stackIcsEvents, timelineRows, displayDate, eventTitle, exportSettings, filterEvents, groupEvents, horizonOf, inStack, isoDay, monthGrid, newId,
   parseImport, productStrip, readSettingsFile, relative, urgency, type Filters, type GroupBy, type ImportResult, type SavedView, type Settings, type Stack, type ViewName,
 } from '../logic'
 import { clearAll, deleteStack, deleteView, getMeta, getPrefs, isPersistent, listStacks, listViews, saveStack, saveView, setMeta, setPrefs, type Prefs } from './store'
+import { buildIcs } from '@/lib/ics'
+import Timeline from './Timeline'
+import RiskSummary from './RiskSummary'
 import './itcal.css'
 
 type Data = CalendarData & { revision?: string; pending?: number; attribution?: string }
+
+const VIEW_LABEL: Record<ViewName, string> = { list: 'List', month: 'Month', timeline: 'Timeline' }
+
+/** Swap views with the View Transitions API where the browser has it, unless the reader prefers less motion. */
+function withTransition(fn: () => void) {
+  const d = document as Document & { startViewTransition?: (cb: () => void) => unknown }
+  if (d.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.startViewTransition(fn)
+  else fn()
+}
 
 const KIND_SHAPE: Record<EventKind, string> = { ends: '■', arrives: '▲', changes: '◆', recurring: '●' }
 const PAGE = 120
@@ -81,6 +93,32 @@ export default function ItCalendarApp() {
   const noteChange = () => updatePrefs({ changesSinceBackup: (prefs?.changesSinceBackup ?? 0) + 1 })
 
   const visible = useMemo(() => (data && today ? filterEvents(data.events, filters, stack, today, products) : []), [data, filters, stack, today, products])
+  const changeView = (v: ViewName) => withTransition(() => setView(v))
+
+  // Risk horizon and timeline rows for the active stack (handoff §6.3, §6.4).
+  const stackItems = useMemo(() => (data && stack && today ? expandStack(stack, products, data.events, today) : []), [data, stack, products, today])
+  const risk = useMemo(() => (data && today && settings && stackItems.length ? riskSummary(stackItems, data.events, today, settings.deadline) : null), [data, today, settings, stackItems])
+  const rows = useMemo(() => {
+    if (!data || view !== 'timeline') return []
+    if (stackItems.length) return timelineRows(stackItems, products, data.events)
+    // No stack: the products in the current filtered list, one row per version.
+    const seen = new Map<string, { product: string; cycle?: string }>()
+    for (const e of visible) if (e.kind !== 'recurring') { const k = `${e.product}/${e.cycle ?? ''}`; if (!seen.has(k)) seen.set(k, { product: e.product, ...(e.cycle ? { cycle: e.cycle } : {}) }) }
+    return timelineRows([...seen.values()], products, data.events, 60)
+  }, [data, view, stackItems, visible, products])
+
+  const downloadIcs = () => {
+    if (!data || !stack || !today || !settings) return
+    const ics = buildIcs(stackIcsEvents(stackItems, data.events, products, today, stack.leadDays ?? settings.leadDays), { calendarName: `IT Calendar: ${stack.name || 'My stack'}`, now: new Date() })
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${(stack.name || 'my-stack').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'my-stack'}.ics`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1500)
+    track('itcal_ics_downloaded')
+    setStatus('Calendar file downloaded. Open it to add your stack’s dates, with reminders, to Outlook, Google or Apple Calendar. It’s a one-off copy: download again after you change the stack.')
+  }
 
   const upsertStack = async (s: Stack) => {
     const isNew = !stacks.some((x) => x.id === s.id)
@@ -95,6 +133,17 @@ export default function ItCalendarApp() {
     void upsertStack({ id: newId(), name: 'Contoso sample stack', items: SAMPLE_STACK.filter((i) => products.has(i.product)), createdAt: now, updatedAt: now })
     setFilters({ stackOnly: true })
   }
+  // The landing page's "Try it with a sample stack" link (?sample=1): load the sample once, only with no stacks yet.
+  const sampleDone = useRef(false)
+  useEffect(() => {
+    if (sampleDone.current || !data || !prefs) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('sample') !== '1') return
+    sampleDone.current = true
+    params.delete('sample')
+    window.history.replaceState(null, '', `${window.location.pathname}${params.size ? `?${params}` : ''}`)
+    queueMicrotask(() => { if (!stacks.length) startSample(); else setFilters({ stackOnly: true }) })
+  })
   const toggleInStack = (e: ItEvent) => {
     const now = new Date().toISOString()
     const base: Stack = stack ?? { id: newId(), name: 'My stack', items: [], createdAt: now, updatedAt: now }
@@ -135,8 +184,8 @@ export default function ItCalendarApp() {
 
   const backupDue = (prefs?.changesSinceBackup ?? 0) >= 5
 
-  if (loadError) return <main className="ic-app"><p className="sd-banner" role="alert">{loadError}</p></main>
-  if (!data || !prefs || !settings || !today || !month) return <main className="ic-app" aria-busy="true"><p className="ic-loading">Loading the IT Calendar…</p></main>
+  if (loadError) return <div className="ic-app"><p className="sd-banner" role="alert">{loadError}</p></div>
+  if (!data || !prefs || !settings || !today || !month) return <div className="ic-app" aria-busy="true"><p className="ic-loading">Loading the IT Calendar…</p></div>
 
   return (
     <div className={`ic-app density-${settings.density}`}>
@@ -157,6 +206,8 @@ export default function ItCalendarApp() {
           <summary className="btn ghost sm">More</summary>
           <div className="ic-more-menu">
             <button type="button" className="btn ghost sm" onClick={(e) => { setPanel('settings'); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Settings</button>
+            {stack && <button type="button" className="btn ghost sm" onClick={(e) => { downloadIcs(); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Add my stack to my calendar (.ics)</button>}
+            <Link href="/apps/it-deadline-calendar#feeds" className="btn ghost sm">Subscribe to a public feed</Link>
             <button type="button" className="btn ghost sm" onClick={(e) => { download(); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Download settings</button>
             <button type="button" className="btn ghost sm" onClick={(e) => { importFile.current?.click(); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Import settings</button>
             <Link href="/studio/projects" className="btn ghost sm">All projects</Link>
@@ -174,7 +225,7 @@ export default function ItCalendarApp() {
       {panel === 'views' && (
         <ViewsPanel
           views={views}
-          onApply={(v) => { updatePrefs({ filters: v.filters, settings: { ...settings, groupBy: v.groupBy } }); setView(v.view); setPanel(null) }}
+          onApply={(v) => { updatePrefs({ filters: v.filters, settings: { ...settings, groupBy: v.groupBy } }); changeView(v.view); setPanel(null) }}
           onSave={async (name) => { const v: SavedView = { id: newId(), name, filters, view, groupBy: settings.groupBy, createdAt: new Date().toISOString() }; await saveView(v); setViews(await listViews()); noteChange(); track('itcal_view_saved') }}
           onDelete={async (id) => { await deleteView(id); setViews(await listViews()) }}
           onClose={() => setPanel(null)}
@@ -182,7 +233,7 @@ export default function ItCalendarApp() {
       )}
       {panel === 'settings' && <SettingsPanel settings={settings} onChange={setSettings} onClear={clearEverything} onClose={() => setPanel(null)} />}
 
-      <FilterBar filters={filters} setFilters={setFilters} hasStack={Boolean(stack?.items.length)} view={view} setView={setView} groupBy={settings.groupBy} setGroupBy={(g) => setSettings({ groupBy: g })} count={visible.length} />
+      <FilterBar filters={filters} setFilters={setFilters} hasStack={Boolean(stack?.items.length)} view={view} setView={changeView} groupBy={settings.groupBy} setGroupBy={(g) => setSettings({ groupBy: g })} count={visible.length} />
 
       {!stacks.length && (
         <section className="ic-welcome" aria-label="Get started">
@@ -191,9 +242,16 @@ export default function ItCalendarApp() {
         </section>
       )}
 
+      {risk && <RiskSummary risk={risk} products={products} onSelect={setSelected} />}
+
       <div className="ic-main">
-        <section className="ic-view" aria-label={view === 'list' ? 'Dates by horizon' : 'Month calendar'}>
-          {view === 'list' ? (
+        <section className="ic-view" aria-label={view === 'list' ? 'Dates by horizon' : view === 'month' ? 'Month calendar' : 'Lifecycle timeline'}>
+          {view === 'timeline' ? (
+            <>
+              {!stackItems.length && rows.length > 0 && <p className="muted small">Showing the first {rows.length} versions in your filtered list. Build a stack to see just yours.</p>}
+              <Timeline rows={rows} today={today} onSelect={setSelected} selectedId={selected?.id} />
+            </>
+          ) : view === 'list' ? (
             <HorizonList events={visible} groupBy={settings.groupBy} today={today} products={products} stack={stack} leadDays={stack?.leadDays ?? settings.leadDays} shown={shown} setShown={setShown} onSelect={setSelected} selected={selected?.id} />
           ) : (
             <MonthView events={visible} month={month} setMonth={setMonth} weekStart={settings.weekStart} today={today} products={products} stack={stack} onSelect={setSelected} />
@@ -232,7 +290,7 @@ function FilterBar({ filters, setFilters, hasStack, view, setView, groupBy, setG
       <div className="ic-filter-row">
         <label className="ic-search"><span className="sr-only">Search products</span><input type="search" placeholder="Search products, vendors, versions" value={filters.q} onChange={(e) => setFilters({ q: e.target.value })} /></label>
         <div className="sd-tabs" role="tablist" aria-label="View">
-          {(['list', 'month'] as ViewName[]).map((v) => <button key={v} type="button" role="tab" aria-selected={view === v} className={`chip-btn${view === v ? ' on' : ''}`} onClick={() => setView(v)}>{v === 'list' ? 'List' : 'Month'}</button>)}
+          {(['list', 'month', 'timeline'] as ViewName[]).map((v) => <button key={v} type="button" role="tab" aria-selected={view === v} className={`chip-btn${view === v ? ' on' : ''}`} onClick={() => setView(v)}>{VIEW_LABEL[v]}</button>)}
         </div>
         {view === 'list' && (
           <label className="ic-inline">Group by{' '}
@@ -509,7 +567,7 @@ function ViewsPanel({ views, onApply, onSave, onDelete, onClose }: { views: Save
         <label className="ic-inline">Save the current filters and view as <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Microsoft, next 12 months" /></label> <button type="submit" className="btn primary sm" disabled={!name.trim()}>Save view</button>
       </form>
       {views.length === 0 ? <p className="muted">No saved views yet.</p> : (
-        <ul className="ic-stack-items">{views.map((v) => <li key={v.id}><button type="button" className="linkish" onClick={() => onApply(v)}>{v.name}</button> <span className="muted small">{v.view === 'month' ? 'Month' : 'List'}</span> <button type="button" className="linkish" onClick={() => void onDelete(v.id)}>Delete</button></li>)}</ul>
+        <ul className="ic-stack-items">{views.map((v) => <li key={v.id}><button type="button" className="linkish" onClick={() => onApply(v)}>{v.name}</button> <span className="muted small">{VIEW_LABEL[v.view] ?? 'List'}</span> <button type="button" className="linkish" onClick={() => void onDelete(v.id)}>Delete</button></li>)}</ul>
       )}
     </section>
   )

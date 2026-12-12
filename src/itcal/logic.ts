@@ -15,7 +15,7 @@ export type Stack = { id: string; name: string; items: StackItem[]; createdAt: s
 /** Which milestone counts as "the deadline" for a product (handoff §5 "What counts"). */
 export type DeadlineChoice = 'mainstream' | 'support' | 'paid'
 export type GroupBy = 'horizon' | 'vendor' | 'category'
-export type ViewName = 'list' | 'month'
+export type ViewName = 'list' | 'month' | 'timeline'
 
 export type Filters = {
   q: string
@@ -295,3 +295,113 @@ export const SAMPLE_STACK: StackItem[] = [
   { product: 'kubernetes' },
   { product: 'patch-tuesday' },
 ]
+
+// ---------- risk horizon (handoff §6.4) ----------
+
+export type Risk = {
+  /** Stack items with a known deadline. */
+  total: number
+  ended: { item: StackItem; e: ItEvent }[]
+  within90: { item: StackItem; e: ItEvent }[]
+  withinYear: { item: StackItem; e: ItEvent }[]
+  /** Items past their deadline at the end of each of the next 12 quarters (exposure over three years). */
+  exposure: { label: string; end: string; count: number }[]
+  /** Stack items we hold no deadline for. */
+  unknown: StackItem[]
+}
+
+/** Expand "all versions" items to the cycles that still have a future or recent date, so risk counts versions. */
+export function expandStack(stack: Stack, products: Map<string, ProductInfo>, events: ItEvent[], today: string): StackItem[] {
+  const out: StackItem[] = []
+  for (const i of stack.items) {
+    if (i.cycle) { out.push(i); continue }
+    const p = products.get(i.product)
+    if (!p?.cycles.length) { out.push(i); continue }
+    const live = p.cycles.filter((c) => events.some((e) => e.product === i.product && e.cycle === c.id && e.kind === 'ends' && daysBetween(today, e.date) > -365))
+    out.push(...(live.length ? live.slice(0, 4) : p.cycles.slice(0, 1)).map((c) => ({ product: i.product, cycle: c.id })))
+  }
+  return out
+}
+
+export function riskSummary(items: StackItem[], events: ItEvent[], today: string, choice: DeadlineChoice): Risk {
+  const r: Risk = { total: 0, ended: [], within90: [], withinYear: [], exposure: [], unknown: [] }
+  const deadlines: { item: StackItem; e: ItEvent }[] = []
+  for (const item of items) {
+    const e = deadlineFor(item, events, choice)
+    if (!e) { r.unknown.push(item); continue }
+    deadlines.push({ item, e })
+    const n = daysBetween(today, e.date)
+    if (n < 0) r.ended.push({ item, e })
+    else if (n <= 90) r.within90.push({ item, e })
+    else if (n <= 365) r.withinYear.push({ item, e })
+  }
+  r.total = deadlines.length
+  const y = Number(today.slice(0, 4))
+  const q0 = Math.floor((Number(today.slice(5, 7)) - 1) / 3)
+  for (let k = 0; k < 12; k++) {
+    const qi = q0 + k
+    const yy = y + Math.floor(qi / 4)
+    const q = qi % 4
+    const end = isoDay(new Date(Date.UTC(yy, q * 3 + 3, 0)))
+    r.exposure.push({ label: `Q${q + 1} ${yy}`, end, count: deadlines.filter((d) => d.e.date <= end).length })
+  }
+  return r
+}
+
+// ---------- lifecycle timeline (handoff §6.3) ----------
+
+export type Phase = 'supported' | 'extended' | 'paid' | 'ended'
+export type Segment = { phase: Phase; from: string; to?: string }
+export type TimelineRow = { product: string; cycle?: string; label: string; segments: Segment[]; milestones: ItEvent[] }
+
+/**
+ * One row per product version: supported until mainstream end (or end of support if there's no mainstream date),
+ * then extended support, then paid updates (ESU), then ended. A row with no start date starts at the left edge.
+ */
+export function timelineRow(product: string, cycle: string | undefined, label: string, events: ItEvent[]): TimelineRow {
+  const mine = events.filter((e) => e.product === product && (cycle === undefined || e.cycle === cycle)).sort((a, b) => a.date.localeCompare(b.date))
+  const at = (m: Milestone) => mine.find((e) => e.milestone === m)?.date
+  const start = at('ga') ?? ''
+  const main = at('mainstream-end')
+  const sup = at('end-of-support') ?? at('end-of-servicing') ?? at('retirement')
+  const esu = at('esu-end') ?? at('extended-end')
+  const segments: Segment[] = []
+  const firstEnd = main ?? sup ?? esu
+  if (firstEnd) segments.push({ phase: 'supported', from: start, to: firstEnd })
+  if (main && sup && sup > main) segments.push({ phase: 'extended', from: main, to: sup })
+  const last = sup ?? main
+  if (esu && last && esu > last) segments.push({ phase: 'paid', from: last, to: esu })
+  const endOfAll = [esu, sup, main].filter(Boolean).sort().pop()
+  if (endOfAll) segments.push({ phase: 'ended', from: endOfAll })
+  return { product, cycle, label, segments, milestones: mine.filter((e) => e.kind !== 'recurring') }
+}
+
+export function timelineRows(items: StackItem[], products: Map<string, ProductInfo>, events: ItEvent[], limit = 80): TimelineRow[] {
+  const rows: TimelineRow[] = []
+  for (const i of items) {
+    const p = products.get(i.product)
+    const label = `${p?.name ?? i.product}${i.cycle ? ` ${p?.cycles.find((c) => c.id === i.cycle)?.label ?? i.cycle}` : ''}`
+    const row = timelineRow(i.product, i.cycle, label, events)
+    if (row.milestones.length) rows.push(row)
+    if (rows.length >= limit) break
+  }
+  return rows
+}
+
+/** Calendar entries for a stack's own dates (the personal .ics download, handoff §7). */
+export function stackIcsEvents(items: StackItem[], events: ItEvent[], products: Map<string, ProductInfo>, today: string, leadDays: number): { uid: string; title: string; date: string; description: string; url: string; reminders: { daysBefore: number }[] }[] {
+  const keep = events.filter((e) => e.kind !== 'recurring' && e.kind !== 'arrives' && e.date >= today && items.some((i) => i.product === e.product && (!i.cycle || i.cycle === e.cycle)))
+  return keep.map((e) => ({
+    uid: `${e.id.replace(/[^a-z0-9.-]+/gi, '-')}@techieshelp.com`,
+    title: `${eventTitle(e, products)}: ${MILESTONE_LABEL_SHORT[e.milestone] ?? e.milestone}`,
+    date: e.date,
+    description: `${e.notes ? `${e.notes} ` : ''}Source: ${e.source}${e.precision !== 'day' ? ` (date known to the ${e.precision} only)` : ''}`,
+    url: 'https://techieshelp.com/studio/it-calendar',
+    reminders: [...new Set([leadDays, 30])].filter((d) => d > 0).map((daysBefore) => ({ daysBefore })),
+  }))
+}
+
+const MILESTONE_LABEL_SHORT: Partial<Record<Milestone, string>> = {
+  'mainstream-end': 'end of mainstream support', 'end-of-support': 'end of support', 'extended-end': 'end of extended support', 'esu-end': 'end of paid security updates',
+  'end-of-servicing': 'end of servicing', retirement: 'retirement', deprecation: 'deprecation', ga: 'released', regulation: 'regulation applies', change: 'change', 'patch-release': 'security updates',
+}

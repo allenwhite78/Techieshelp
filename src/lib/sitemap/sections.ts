@@ -1,3 +1,4 @@
+import { showStudiosMenu } from '@/studio/platform/studios'
 import type { MetadataRoute } from 'next'
 import { contentDate } from '@/lib/contentDate'
 import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getWalkthroughs } from '@/lib/data'
@@ -34,6 +35,7 @@ export const SITEMAP_SECTIONS: Record<string, () => Promise<Entries>> = {
       { url: absoluteUrl('/templates'), lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
       { url: absoluteUrl('/diagram-studio'), changeFrequency: 'weekly', priority: 0.9 },
       { url: absoluteUrl('/studio'), changeFrequency: 'weekly', priority: 0.8 },
+      ...(showStudiosMenu() ? [{ url: absoluteUrl('/studios'), changeFrequency: 'weekly' as const, priority: 0.8 }] : []),
       { url: absoluteUrl('/patch-tuesday/about'), changeFrequency: 'monthly', priority: 0.4 },
       { url: absoluteUrl('/vision'), changeFrequency: 'monthly', priority: 0.6 },
       ...(MCP_RELEASED ? [{ url: absoluteUrl('/mcp'), changeFrequency: 'monthly' as const, priority: 0.6 }] : []),

@@ -49,7 +49,7 @@ export const STUDIOS: StudioInfo[] = [
     icon: '▦',
     app: '/studio/it-calendar',
     landing: '/apps/it-deadline-calendar',
-    status: 'next',
+    status: 'live',
     storeDataByDefault: true,
   },
   {

@@ -16,11 +16,12 @@ describe('studio registry', () => {
     expect(STUDIOS.filter((s) => s.status === 'next').length).toBeLessThanOrEqual(1)
   })
   it('keeps the single Diagram Studio button until a second studio is live', () => {
-    expect(liveStudios().map((s) => s.id)).toEqual(['diagram'])
-    expect(showStudiosMenu()).toBe(false)
-    const two: StudioInfo[] = STUDIOS.map((s) => (s.id === 'it-calendar' ? { ...s, status: 'live' } : s))
-    expect(showStudiosMenu(two)).toBe(true)
-    expect(nextStudio(two)).toBeUndefined()
+    const one: StudioInfo[] = STUDIOS.map((s) => (s.id === 'it-calendar' ? { ...s, status: 'next' } : s))
+    expect(liveStudios(one).map((s) => s.id)).toEqual(['diagram'])
+    expect(showStudiosMenu(one)).toBe(false)
+    expect(liveStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar'])
+    expect(showStudiosMenu()).toBe(true)
+    expect(nextStudio()).toBeUndefined()
   })
   it('keeps existing URLs: Diagram Studio at /studio and /diagram-studio', () => {
     expect(studioById('diagram')).toMatchObject({ app: '/studio', landing: '/diagram-studio' })

@@ -23,6 +23,8 @@ const PAGES = [
   { path: '/guides/azure-arc-servers', heading: /arc/i },
   { path: '/diagram-studio', heading: /diagram/i },
   { path: '/studio/it-calendar', heading: /IT Calendar/ },
+  { path: '/apps/it-deadline-calendar', heading: /calendar/i },
+  { path: '/studios', heading: /Studios/ },
 ]
 
 const failures = []

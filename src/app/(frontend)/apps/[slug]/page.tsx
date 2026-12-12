@@ -4,6 +4,8 @@ import UsefulVote from '@/components/engage/UsefulVote'
 import { audienceChip } from '@/lib/audiences'
 import type { Metadata } from 'next'
 import SubnetReference from '@/apps/CidrPlanner.reference'
+import StudioHero from '@/itcal/landing/StudioHero'
+import ItCalendarFeeds from '@/itcal/landing/Feeds'
 import Link from '../../../../components/Link'
 import { notFound } from 'next/navigation'
 import AdSlot from '@/components/AdSlot'
@@ -52,7 +54,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 /** Server-rendered reference sections for tools that have one (SEO quick wins), shown after "How to use it". */
-const TOOL_REFERENCE: Record<string, () => React.ReactElement> = { 'cidr-subnet-planner': SubnetReference }
+const TOOL_REFERENCE: Record<string, () => React.ReactElement> = { 'cidr-subnet-planner': SubnetReference, 'it-deadline-calendar': ItCalendarFeeds }
 
 export default async function AppPage({ params, searchParams }: P) {
   const app = await getApp((await params).slug)
@@ -132,6 +134,8 @@ export default async function AppPage({ params, searchParams }: P) {
         <SponsorDisclosure s={app.sponsorship} />
         {!adFree && <AdSlot pageType="app" position="top" appId={app.id} categoryIds={catIds} />}
       </div>
+
+      {!isSoon && <StudioHero slug={app.slug ?? ''} />}
 
       <section className="app-stage" aria-label={`${app.name} tool`}>
         <div className="app-stage-bar">
