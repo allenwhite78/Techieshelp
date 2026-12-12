@@ -86,3 +86,24 @@ export function reachableNextSteps<T extends { href: string }>(steps: T[] | null
     return !m || reachable.has(m[1])
   })
 }
+
+/**
+ * Default meta description for a published guide with no SEO description set in the admin. The SEO standard asks
+ * for 140–160 characters; guides with short titles came out at 129–137 (found 12 Dec 2026), so use the longer
+ * wording when it still fits in 160, and never cut a sentence mid-word.
+ */
+const VERB_START = /^(how to|create|build|set up|deploy|configure|enable|move|switch|rotate|install|connect|publish|lock|migrate|upgrade|renew|apply|protect|onboard|enrol|enroll|back up|recover|secure|automate|monitor)\b/i
+
+export function guideMetaDescription(title: string, minutes?: number | null): string {
+  const lead = VERB_START.test(title) ? title : `Set up ${title}`
+  const time = minutes ? ` Takes about ${minutes} minutes.` : ''
+  const candidates = [
+    `${lead} step by step with portal, CLI and IaC instructions, checks and rollback, and your own values filled in.${time}`,
+    `${lead} step by step with portal, CLI and IaC steps, checks and rollback, and your own values filled in.${time}`,
+    `${lead} with portal, CLI and IaC steps, checks and rollback, and your own values filled in.${time}`,
+    `${lead} with portal and CLI steps, checks, rollback and your own values filled in.${time}`,
+    `${lead} with portal and CLI steps, checks, rollback and your values.${time}`,
+    `${lead} with portal and CLI steps, checks and rollback.${time}`,
+  ]
+  return candidates.find((c) => c.length <= 160) ?? candidates[candidates.length - 1]
+}
