@@ -13,7 +13,8 @@ import {
 } from './edit'
 import { paletteFor, searchPalette, type PaletteItem } from './palette'
 import { groupStyle, manifestUrl, type CloudVendor, type StudioIcon } from './cloud'
-import { getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setLastOpened, takeHandoff, type Snapshot } from './store'
+import { getBackupMeta, getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setBackupMeta, setLastOpened, takeHandoff, type Snapshot } from './store'
+import { backupDue, DAY_MS, persistState, requestPersistence, saveErrorMessage, type PersistState } from './safeguards'
 import { projectFromTemplate, TEMPLATES } from './templates'
 import { TabLock } from './tabLock'
 import type { ExportKind, ExportRequest } from './export/run'
@@ -62,6 +63,11 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   const [memoryOnly, setMemoryOnly] = useState(false)
   const [snapshots, setSnapshots] = useState<Snapshot[] | null>(null)
   const [status, setStatus] = useState('')
+  // Saving safeguards (safeguards.ts): a failed save, whether the browser keeps our storage, the backup reminder.
+  const [saveError, setSaveError] = useState('')
+  const [persist, setPersist] = useState<PersistState>('unsupported')
+  const [backup, setBackup] = useState<{ lastBackupAt: string | null } | false>(false)
+  const pendingSave = useRef<StudioProject | null>(null)
   // Another tab is editing this project (cross-tab lock): this tab only shows it until it takes over.
   const [readOnly, setReadOnly] = useState(false)
   const readOnlyRef = useRef(false)
@@ -79,6 +85,20 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
 
   const syncHist = () => setHistSize({ past: hist.current.past.length, future: hist.current.future.length })
 
+  /** Write the pending change now. Says so plainly if the browser refuses it. */
+  const flushSave = useCallback(async () => {
+    if (saveTimer.current) { clearTimeout(saveTimer.current); saveTimer.current = null }
+    const p = pendingSave.current
+    if (!p) return
+    try {
+      await saveProject(p)
+      if (pendingSave.current === p) pendingSave.current = null
+      setSaveError(''); setStatus('Saved'); lock.current?.saved()
+    } catch (e) {
+      setSaveError(saveErrorMessage(e)); setStatus('Not saved')
+    }
+  }, [])
+
   /** Show and autosave a new state. `before` records one undo step. */
   const put = useCallback((next: StudioProject, before?: StudioProject) => {
     if (readOnlyRef.current) { setStatus('Read-only: this project is being edited in another tab'); return }
@@ -88,7 +108,28 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
     setProject(stamped)
     if (saveTimer.current) clearTimeout(saveTimer.current)
     setStatus('Saving…')
-    saveTimer.current = setTimeout(() => { void saveProject(stamped).then(() => { setStatus('Saved'); lock.current?.saved() }) }, 600)
+    pendingSave.current = stamped
+    saveTimer.current = setTimeout(() => void flushSave(), 600)
+    void requestPersistence().then(setPersist)
+  }, [])
+
+  // Don't lose the last edit when the tab is hidden or closed inside the autosave delay, and warn before
+  // leaving with a change the browser hasn't stored.
+  useEffect(() => {
+    const hide = () => { if (document.visibilityState === 'hidden') void flushSave() }
+    const leave = () => void flushSave()
+    const warn = (e: BeforeUnloadEvent) => { if (pendingSave.current) { void flushSave(); e.preventDefault(); e.returnValue = '' } }
+    document.addEventListener('visibilitychange', hide)
+    window.addEventListener('pagehide', leave)
+    window.addEventListener('beforeunload', warn)
+    return () => { document.removeEventListener('visibilitychange', hide); window.removeEventListener('pagehide', leave); window.removeEventListener('beforeunload', warn) }
+  }, [flushSave])
+
+  /** Download the project file and remember when, for the backup reminder. */
+  const downloadProject = useCallback((p: StudioProject) => {
+    download(projectFileName(p), JSON.stringify(p, null, 2))
+    setBackup(false)
+    void setBackupMeta(p.id, { lastBackupAt: new Date().toISOString() })
   }, [])
 
   /** Apply a change with one undo step. */
@@ -120,6 +161,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   useEffect(() => {
     void (async () => {
       setMemoryOnly(!(await isPersistent()))
+      setPersist(await persistState())
       // A hand-off from another page (Diagram Generator, landing page templates) comes in the URL fragment,
       // which never reaches the server: #import=<one-time key> or #template=<template id>.
       const hash = new URLSearchParams(window.location.hash.slice(1))
@@ -149,10 +191,23 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   }, [open, enabled])
 
   const create = async (p: StudioProject) => {
+    void requestPersistence().then(setPersist)
     await saveProject(p)
     await saveSnapshot(p, 'Created')
     await open(p)
   }
+
+  // Backup reminder: checked when a project opens and when the storage promise changes, not on every edit.
+  const projectId = project?.id
+  useEffect(() => {
+    const p = projectRef.current
+    if (!projectId || !p || readOnlyRef.current) { setBackup(false); return }
+    let live = true
+    void getBackupMeta(projectId).then((m) => {
+      if (live) setBackup(backupDue({ elements: p.elements.length, createdAt: p.createdAt, updatedAt: p.updatedAt, lastBackupAt: m.lastBackupAt, snoozedUntil: m.snoozedUntil, persist }))
+    })
+    return () => { live = false }
+  }, [projectId, persist])
 
   // Automatic hourly snapshot while the project is open.
   useEffect(() => {
@@ -380,7 +435,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
                   </button>
                 ))}
                 <hr />
-                <button type="button" role="menuitem" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); download(projectFileName(project), JSON.stringify(project, null, 2)); track('studio_action', { action: 'export_project' }) }}>Project file (.thdiagram.json)</button>
+                <button type="button" role="menuitem" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); downloadProject(project); track('studio_action', { action: 'export_project' }) }}>Project file (.thdiagram.json)</button>
               </div>
             </details>
             <details className="sd-help">
@@ -388,7 +443,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
               <div className="sd-help-menu">
                 <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); void saveSnapshot(project, 'Saved by you').then(() => setStatus('Snapshot saved')) }}>Save a snapshot</button>
                 <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); void listSnapshots(project.id).then(setSnapshots) }}>Version history</button>
-                <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); download(projectFileName(project), JSON.stringify(project, null, 2)) }}>Download project file</button>
+                <button type="button" onClick={(e) => { e.currentTarget.closest('details')?.removeAttribute('open'); downloadProject(project) }}>Download project file</button>
                 <a href={`/studio?project=${encodeURIComponent(project.id)}`} target="_blank" rel="noopener">Open in new tab ↗</a>
               </div>
             </details>
@@ -415,6 +470,19 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
         <p className="sd-banner sd-locked" role="status">
           This project is open for editing in another tab, so it’s read-only here and follows that tab’s changes. Switch to that tab, or
           {' '}<button type="button" className="btn sm" onClick={() => void takeOver()}>Take over editing here</button>
+        </p>
+      )}
+      {saveError && project && (
+        <p className="sd-banner sd-save-error" role="alert">
+          {saveError} <button type="button" className="btn sm" onClick={() => downloadProject(project)}>Download project file</button>{' '}
+          <button type="button" className="btn ghost sm" onClick={() => { pendingSave.current = projectRef.current; void flushSave() }}>Try saving again</button>
+        </p>
+      )}
+      {!saveError && !memoryOnly && backup && project && (
+        <p className="sd-banner" role="status">
+          This project is only kept in this browser{backup.lastBackupAt ? <> and you last downloaded a copy on {new Date(backup.lastBackupAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</> : <> and you haven’t downloaded a copy yet</>}.{' '}
+          <button type="button" className="btn sm" onClick={() => downloadProject(project)}>Download a copy</button>{' '}
+          <button type="button" className="btn ghost sm" onClick={() => { setBackup(false); void setBackupMeta(project.id, { snoozedUntil: new Date(Date.now() + 7 * DAY_MS).toISOString() }) }}>Remind me in a week</button>
         </p>
       )}
       {memoryOnly && <p className="sd-banner" role="alert">This browser isn’t letting us save projects, so your work only lasts until you close this tab. Use <b>Project → Download project file</b> to keep a copy.</p>}

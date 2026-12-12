@@ -141,6 +141,10 @@ npm run seed           # optional starter content
 
 In dev, the schema is pushed automatically. Don't point dev mode at the production database. Production uses migrations.
 
+Browser checks against a running site (both need `npx playwright install chromium` once):
+- `node scripts/smoke/run.mjs --base http://localhost:3000`: the PR smoke and accessibility test (runs in CI).
+- `node scripts/smoke/studio-e2e.mjs --base=http://localhost:3000 [--shots=/tmp/shots]`: the full Diagram Studio pass. It covers each notation, every export, reopening, tablet and phone, and the saving safeguards (a few minutes; run it before Studio changes ship).
+
 ## Adding a new tool
 
 Follow [APP_PRINCIPLES.md](APP_PRINCIPLES.md), including its Definition of Done checklist.
