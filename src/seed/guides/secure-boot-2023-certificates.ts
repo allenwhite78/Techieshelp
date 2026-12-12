@@ -30,13 +30,13 @@ import type { GuideSeed } from '.'
 const SUP = 'https://support.microsoft.com/help'
 const S = {
   expiry: { title: 'Windows Secure Boot certificate expiration and CA updates (KB5062710)', url: `${SUP}/5062710` },
-  itManaged: { title: 'Secure Boot certificate updates: guidance for IT professionals and organizations (KB5062713)', url: `${SUP}/5062713` },
-  intune: { title: 'Microsoft Intune method of Secure Boot for Windows devices with IT-managed updates (KB5073196)', url: `${SUP}/5073196` },
-  models: { title: 'Applying Secure Boot certificate update settings using model-based targeting in Microsoft Intune (KB5084490)', url: `${SUP}/5084490` },
-  registry: { title: 'Registry key updates for Secure Boot: Windows devices with IT-managed updates (KB5068202)', url: `${SUP}/5068202` },
-  events: { title: 'Secure Boot DB and DBX variable update events (KB5016061)', url: `${SUP}/5016061` },
-  faq: { title: 'Frequently asked questions about the Secure Boot update process (KB5068008)', url: `${SUP}/5068008` },
-  issues: { title: 'Known issues and resolutions for Secure Boot certificates updates (KB5085790)', url: `${SUP}/5085790` },
+  itManaged: { title: 'Secure Boot certificate updates: guidance for IT professionals and organizations (KB5062713)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/06/secure-boot-certificate-updates-guidance-for-it-professionals-and-organizations' },
+  intune: { title: 'Microsoft Intune method of Secure Boot for Windows devices with IT-managed updates (KB5073196)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/11/microsoft-intune-method-of-secure-boot-for-windows-devices-with-it-managed-updates' },
+  models: { title: 'Applying Secure Boot certificate update settings using model-based targeting in Microsoft Intune (KB5084490)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/applying-secure-boot-certificate-update-settings-using-model-based-targeting-in-microsoft-intune' },
+  registry: { title: 'Registry key updates for Secure Boot: Windows devices with IT-managed updates (KB5068202)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/registry-key-updates-for-secure-boot-windows-devices-with-it-managed-updates' },
+  events: { title: 'Secure Boot DB and DBX variable update events (KB5016061)', url: 'https://support.microsoft.com/en-us/servicing/os/windows/2022/06/secure-boot-db-and-dbx-variable-update-events' },
+  faq: { title: 'Frequently asked questions about the Secure Boot update process (KB5068008)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/frequently-asked-questions-about-the-secure-boot-update-process' },
+  issues: { title: 'Known issues and resolutions for Secure Boot certificates updates (KB5085790)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/known-issues-and-resolutions-for-secure-boot-certificates-updates' },
 }
 
 const STATUS = "Get-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\SecureBoot\\Servicing' | Format-List UEFICA2023Status, UEFICA2023Error"
@@ -169,7 +169,7 @@ export const secureBoot2023Certificates: GuideSeed = {
       watchOut: 'Allow about 48 hours and at least one restart. Event 1795 is a firmware error: contact the manufacturer. Event 1032 means BitLocker would go into recovery: suspend it for two restarts with Manage-bde -Protectors -Disable %systemdrive% -RebootCount 2, restart twice, then check it’s back on with Manage-bde -Protectors -Enable %systemdrive%.',
       verify: { shell: 'powershell', code: STATUS, expected: 'UEFICA2023Status is Updated, UEFICA2023Error is 0, event 1808 is logged, and the device still boots normally after another restart.' },
       rollback: 'If a device misbehaves, remove it from the assignment and contact the manufacturer with the event details. Have its BitLocker recovery key ready.',
-      sources: [S.itManaged, S.registry, S.events, S.issues],
+      sources: [S.itManaged, S.registry, S.events, S.issues, S.faq],
     },
     {
       key: 'widen',
