@@ -4,12 +4,12 @@
   "title": "Techies Help",
   "description": "Free IT tools for AI agents: subnets, DNS and email records, CVSS, cron, regex, JWT. Runs locally.",
   "websiteUrl": "https://techieshelp.com/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@techieshelp.com/mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": { "type": "stdio" }
     }
   ]

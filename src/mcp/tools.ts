@@ -765,8 +765,15 @@ export const MCP_TOOLS: McpTool[] = [
   }),
 ]
 
-/** The link that ends every result, so the agent (and the person) can open the full tool. */
+/** A tool's page on the site (README links). */
 export const pageUrl = (slug: string) => `${SITE}/apps/${slug}`
+
+/**
+ * The link that ends every MCP result, so the agent (and the person) can open the full tool. Tagged so analytics
+ * can count visits that came from an AI assistant: fixed values and the tool's slug only, never the input or
+ * anything about the user. The site's canonical tags ignore the query, so search engines see one URL.
+ */
+export const resultUrl = (slug: string) => `${pageUrl(slug)}?utm_source=mcp&utm_medium=ai-assistant&utm_campaign=${encodeURIComponent(slug)}`
 
 /** Tool slugs on the site that have at least one MCP tool. */
 export const MCP_SLUGS = new Set(MCP_TOOLS.map((t) => t.slug))

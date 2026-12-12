@@ -4,7 +4,7 @@
  */
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { MCP_TOOLS, pageUrl } from '../../../src/mcp/tools'
+import { MCP_TOOLS, resultUrl } from '../../../src/mcp/tools'
 
 declare const __VERSION__: string
 
@@ -17,7 +17,7 @@ export function createServer(): McpServer {
       async (args: Record<string, unknown>) => {
         try {
           const text = await t.run(args)
-          return { content: [{ type: 'text' as const, text: `${text}\n\nFull tool: ${pageUrl(t.slug)}` }], isError: /^Error:/.test(text) }
+          return { content: [{ type: 'text' as const, text: `${text}\n\nFull tool: ${resultUrl(t.slug)}` }], isError: /^Error:/.test(text) }
         } catch (e) {
           return { content: [{ type: 'text' as const, text: `Error: ${(e as Error).message}` }], isError: true }
         }
