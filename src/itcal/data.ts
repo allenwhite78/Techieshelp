@@ -7,6 +7,7 @@
  */
 import imported from './data/endoflife.json'
 import { curatedEvents, curatedProducts } from './curated'
+import { CURATED_DATES, CURATED_DATE_PRODUCTS } from './curated-dates'
 import { RECURRING_PRODUCTS, recurringEvents } from './recurring'
 import { SCHEMA_VERSION, type CalendarData, type ItEvent, type ProductInfo } from './model'
 import type { ImportedFile } from './review'
@@ -32,6 +33,6 @@ export function mergeCalendar(file: Pick<ImportedFile, 'events' | 'products'>, c
 export function calendarData(now = new Date()): CalendarData & { conflicts: Conflict[]; pending: number; revision?: string } {
   const from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1)).toISOString().slice(0, 10)
   const file = imported as unknown as ImportedFile
-  const { data, conflicts } = mergeCalendar(file, curatedEvents(), recurringEvents(from, 26, now.toISOString().slice(0, 10)), [...curatedProducts(), ...RECURRING_PRODUCTS])
+  const { data, conflicts } = mergeCalendar(file, [...curatedEvents(), ...CURATED_DATES.map((e) => ({ ...e }))], recurringEvents(from, 26, now.toISOString().slice(0, 10)), [...curatedProducts(), ...CURATED_DATE_PRODUCTS, ...RECURRING_PRODUCTS])
   return { ...data, generatedAt: now.toISOString(), conflicts, pending: file.pending.length, revision: file.revision }
 }
