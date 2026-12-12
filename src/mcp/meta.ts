@@ -1,10 +1,10 @@
 /**
  * Release state of the MCP package. Kept apart from ./tools so pages can read it without loading the tool logic.
- * Set MCP_RELEASED to true in the same PR that follows the first `npm publish`: until then /mcp is noindex
- * and the tool pages say "coming soon", so nobody copies an install command that doesn't work yet.
+ * MCP_RELEASED: true since 12 Dec 2026, when 0.1.0 went out on npm and in the MCP Registry (com.techieshelp/tools).
+ * While false, /mcp is noindex and the tool pages say "coming soon", so nobody copies a command that doesn't work.
  */
 export const MCP_PACKAGE = '@techieshelp.com/mcp'
-export const MCP_RELEASED = false
+export const MCP_RELEASED = true
 export const MCP_COMMAND = `npx -y ${MCP_PACKAGE}`
 
 /** Client set-up snippets for the /mcp page and the package README. */
