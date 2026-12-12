@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function ItCalendarPage() {
   return (
-    <>
+    <main>
       <h1 className="sr-only">IT Calendar</h1>
       <ItCalendarApp />
-    </>
+    </main>
   )
 }

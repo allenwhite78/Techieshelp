@@ -101,3 +101,38 @@
 .ic-more > summary::-webkit-details-marker { display: none; }
 .ic-more-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; display: grid; gap: 4px; padding: 8px; min-width: 200px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 12px 30px rgb(0 0 0 / 0.35); }
 .ic-more-menu .btn { justify-content: flex-start; text-align: left; }
+
+/* K3: risk horizon, lifecycle timeline, view transitions. */
+.ic-risk { margin: 12px 16px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(220px, 1.3fr); gap: 10px; }
+.ic-risk-card { padding: 10px 12px; border: 1px solid var(--line-2); border-left-width: 4px; border-radius: 10px; background: var(--bg-2); min-width: 0; }
+.ic-risk-card.ended { border-left-color: #e5534b; }
+.ic-risk-card.soon { border-left-color: #d29922; }
+.ic-risk-card.year { border-left-color: var(--cyan); }
+.ic-risk-n { font-size: 26px; line-height: 1; margin-right: 6px; }
+.ic-risk-card ul { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13px; }
+.ic-risk-card li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ic-risk-chart { margin: 0; padding: 8px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); }
+.ic-risk-chart svg { width: 100%; height: 64px; display: block; }
+.ic-risk-chart .bar { fill: var(--cyan); }
+.ic-risk-chart .bar.zero { fill: var(--line-2); }
+.ic-risk-chart .axis { fill: var(--muted); font-size: 7px; }
+.ic-risk-chart figcaption { margin-top: 4px; }
+.ic-timeline { display: grid; gap: 8px; padding-top: 8px; }
+.ic-tl-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ic-tl-legend { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.ic-tl-legend .sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; font-style: normal; }
+.ic-tl-legend .sw.supported { background: #3fb950; }
+.ic-tl-legend .sw.extended { background: repeating-linear-gradient(135deg, #d29922 0 4px, color-mix(in oklab, #d29922 45%, var(--bg)) 4px 6px); }
+.ic-tl-legend .sw.paid { background: radial-gradient(circle, var(--bg) 1px, #a371f7 1.5px) 0 0 / 5px 5px; }
+.ic-tl-legend .sw.ended { background: color-mix(in oklab, #6e7681 40%, transparent); }
+.ic-tl-legend .sw.ms { width: auto; height: auto; color: var(--text); }
+.ic-tl-wrap { overflow: hidden; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); }
+.ic-tl-wrap canvas { display: block; cursor: grab; touch-action: pan-y; }
+.ic-tl-wrap canvas:active { cursor: grabbing; }
+.ic-tl-wrap canvas:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.ic-tl-table table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+.ic-tl-table th, .ic-tl-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line-2); vertical-align: top; }
+.ic-view { view-transition-name: ic-view; }
+@media (max-width: 900px) { .ic-risk { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ic-risk-chart { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .ic-risk { grid-template-columns: 1fr; } .ic-risk-card ul { display: none; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }

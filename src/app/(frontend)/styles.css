@@ -2228,3 +2228,16 @@ svg.flagship-art path { fill: none; }
 .deadline-date { font-size: 13px; margin-top: 2px; }
 .deadline-links { font-size: 14px; }
 .deadline-star { font-size: 18px; line-height: 1; }
+
+/* Studio hero on a studio's landing tool page (IT Calendar K3). */
+.studio-hero { display: flex; gap: 18px; align-items: flex-start; margin: 20px 0; padding: 18px 20px; border: 1px solid color-mix(in oklab, var(--cyan) 45%, var(--line-2)); border-radius: 14px; background: linear-gradient(135deg, color-mix(in oklab, var(--cyan) 9%, var(--bg-2)), var(--bg-2)); }
+.studio-hero-icon { font-size: 34px; line-height: 1; color: var(--cyan); }
+.studio-hero h2 { margin: 0 0 6px; font-size: 20px; }
+.studio-hero p { margin: 0 0 8px; }
+.studio-hero-kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--cyan); margin-bottom: 2px !important; }
+.studio-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px !important; }
+@media (max-width: 560px) { .studio-hero { flex-direction: column; gap: 8px; } }
+.itcal-feed-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.itcal-feed-list li { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; }
+.itcal-feed-list code { overflow-wrap: anywhere; font-size: 12px; }
+@media (max-width: 640px) { .itcal-feed-list li { grid-template-columns: 1fr; } }

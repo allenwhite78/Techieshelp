@@ -1,4 +1,5 @@
 'use client'
+import { liveStudios } from '@/studio/platform/studios'
 /**
  * ⌘K search palette (navigation handoff §4). Opens with ⌘K / Ctrl K, with "/" outside text fields, or from the
  * header Search button. The index loads on first open; matching runs in the browser, so queries never leave the
@@ -96,6 +97,7 @@ function Palette({ studioHref, onClose }: { studioHref: string; onClose: () => v
     }
     const out: Section[] = []
     const jumps: Row[] = [{ key: 'j-studio', label: 'Open Diagram Studio', item: { t: 'tool', n: 'Open Diagram Studio', u: studioHref, s: 'Draw architecture diagrams in your browser' } }]
+    for (const st of liveStudios().filter((x) => x.id !== 'diagram')) jumps.push({ key: `j-${st.id}`, label: `Open ${st.name}`, item: { t: 'tool', n: `Open ${st.name}`, u: st.app, s: st.tagline } })
     const latestPatch = items?.find((i) => i.t === 'patch')
     if (latestPatch) jumps.push({ key: 'j-patch', label: 'Latest Patch Tuesday', item: { ...latestPatch, n: `Latest: ${latestPatch.n}` } })
     const dhc = items?.find((i) => i.u === '/apps/domain-health-check')

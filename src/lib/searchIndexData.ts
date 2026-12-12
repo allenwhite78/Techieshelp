@@ -1,4 +1,5 @@
 import 'server-only'
+import { liveStudios, showStudiosMenu } from '@/studio/platform/studios'
 import { cachedQuery } from './contentCache'
 import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getWalkthroughs } from './data'
 import { getTopicsWithCounts, objs } from './taxonomy'
@@ -58,6 +59,9 @@ export const getSearchIndex = cachedQuery('search-index', async (): Promise<Inde
   const out: IndexItem[] = []
   for (const a of apps.filter((x) => x.status === 'live' || x.status === 'beta'))
     out.push(item('tool', a.name, `/apps/${a.slug}`, a.tagline, kw(names(a.categories), names(a.tags), audienceWords(a.audiences)), a.editorsPick))
+  // Each live studio's app, and the /studios hub once there are two (CIO direction §4.8).
+  for (const st of liveStudios()) out.push(item('tool', `${st.name} (studio)`, st.app, st.tagline, kw('studio', st.name)))
+  if (showStudiosMenu()) out.push(item('tool', 'All studios', '/studios', 'Free studios that run in your browser: no sign-up, your files stay on your device', kw('studios')))
   for (const w of walks) {
     const cat = WALK_CATEGORY_LABELS[w.category as WalkthroughCategory]
     out.push(item('walkthrough', w.title, `/walkthroughs/${w.slug}`, w.summary, kw(cat, names((w as { tags?: unknown[] }).tags), audienceWords(w.audiences)), w.editorsPick))
