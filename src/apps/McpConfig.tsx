@@ -38,7 +38,7 @@ export default function McpConfig(_: ToolProps) {
               </div>
               <p className="mb-small"><b>Can access:</b> {d.access} {d.advice}</p>
               {d.fields.filter((f) => !f.secret).length > 0 && <div className="tool-grid">{d.fields.filter((f) => !f.secret).map((f) => <Field key={f.key} label={f.label}>{(id) => <input id={id} className="mono" value={p.values[f.key] ?? ''} placeholder={f.placeholder} onChange={(e) => setPicks(picks.map((x, k) => (k === i ? { ...x, values: { ...x.values, [f.key]: e.target.value } } : x)))} spellCheck={false} />}</Field>)}</div>}
-              {d.fields.filter((f) => f.secret).map((f) => <p key={f.key} className="mb-small">🔑 {f.label}: kept out of the file as <code>{f.env}</code>. Set it in your environment{client === 'vscode' ? ' (VS Code will prompt for it)' : ''}.</p>)}
+              {d.fields.filter((f) => f.secret).map((f) => <p key={f.key} className="mb-small">🔑 {f.label}: kept out of the file as <code>{f.env}</code>. Set it in your environment.</p>)}
             </div>
           )
         })}
