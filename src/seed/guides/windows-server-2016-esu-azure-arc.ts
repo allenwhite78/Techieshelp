@@ -37,7 +37,7 @@ const S = {
 
 export const windowsServer2016EsuAzureArc: GuideSeed = {
   slug: 'windows-server-2016-esu-azure-arc',
-  title: 'Windows Server 2016 Extended Security Updates through Azure Arc',
+  title: 'Windows Server 2016 ESUs in 2027 through Azure Arc',
   summary: 'Keep Windows Server 2016 servers you can’t upgrade by 12 January 2027 patched for up to three more years. Decide which servers really need ESUs, check they qualify, connect them to Azure Arc, create a Windows Server 2016 ESU licence, enable it on each server and confirm the agent shows ESUs as active.',
   outcome: 'By the end each 2016 server you can’t upgrade in time is enrolled in Extended Security Updates through Azure Arc, with the agent showing ESUs as Active and billing starting on 13 January 2027.',
   inShort: 'Windows Server 2016 Extended Security Updates give Critical and Important security updates after support ends on 12 January 2027, for up to three years (to 8 January 2030). Through Azure Arc, connect the server with agent 1.62 or later, create a Windows Server 2016 ESU licence in Azure Arc → Licenses (Standard or Datacenter, number of cores), then select the server under Eligible resources → Enable ESUs and choose physical or virtual cores. Check with azcmagent show. You need Software Assurance, a subscription or SPLA; billing starts on 13 January 2027.',
@@ -49,7 +49,7 @@ export const windowsServer2016EsuAzureArc: GuideSeed = {
     { point: 'Unlike 2012, Windows Server 2016 ESUs aren’t free on Azure VMs.' },
   ],
   guideType: 'operate',
-  category: 'windows-server',
+  category: 'windows',
   vendors: ['microsoft', 'azure'],
   product: 'Azure Arc',
   difficulty: 'intermediate',

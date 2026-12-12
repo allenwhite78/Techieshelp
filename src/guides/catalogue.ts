@@ -80,8 +80,9 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'azure-log-analytics-alerts', title: 'Log Analytics workspace and alerts', wave: 'G2', category: 'monitoring', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-static-web-apps-entra-sign-in', title: 'Static Web Apps with Microsoft Entra sign-in', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-arc-servers', title: 'Azure Arc-enabled servers', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
-  { slug: 'windows-server-2016-upgrade-2025', title: 'Windows Server 2016 end of support: upgrade to Windows Server 2025', wave: 'D', category: 'windows-server', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
-  { slug: 'windows-server-2016-esu-azure-arc', title: 'Windows Server 2016 Extended Security Updates through Azure Arc', wave: 'D', category: 'windows-server', guideType: 'operate', vendors: ['microsoft', 'azure'], status: 'live', notation: 'azure' },
+  { slug: 'windows-server-2016-upgrade-2025', title: 'Windows Server 2016 end of support 2027: upgrade to 2025', wave: 'D', category: 'windows', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
+  { slug: 'windows-server-2016-esu-azure-arc', title: 'Windows Server 2016 ESUs in 2027 through Azure Arc', wave: 'D', category: 'windows', guideType: 'operate', vendors: ['microsoft', 'azure'], status: 'live', notation: 'azure' },
+  { slug: 'secure-boot-2023-certificates', title: 'Secure Boot 2023 certificates: update managed Windows devices', wave: 'D', category: 'windows', guideType: 'operate', vendors: ['microsoft'], status: 'in-development', lockoutRisk: true, notation: 'network' },
   { slug: 'exchange-online-smtp-auth-basic', title: 'Exchange Online: move printers and apps off SMTP AUTH Basic authentication', wave: 'D', category: 'email', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
 ]
 
