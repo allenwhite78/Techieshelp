@@ -122,6 +122,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
           <div className="item-actions"><Badges pick={w.editorsPick} note={w.editorsPickNote} isNew={isNew(w.createdAt)} /><ItemEngage itemType="walkthrough" slug={w.slug} title={w.title} /></div>
           <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
           {isNewCategory(w.category) && <p className="muted"><Link href={NEW_CATEGORIES[w.category].hub}>{NEW_CATEGORIES[w.category].hubText} →</Link></p>}
+          {w.notation === 'togaf' && <p className="muted"><Link href="/reference/togaf">TOGAF ADM: every phase explained, with inputs, outputs and artifacts →</Link></p>}
         </header>
 
         <InShort text={inShort} />
