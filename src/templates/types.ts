@@ -33,6 +33,14 @@ export type TemplatePage = {
   articles?: string[]
   /** Other template slugs. */
   related?: string[]
+  /** Search title when the default "Free <title> template (<format>)" misses how people search (SEO quick win E.4). */
+  seoTitle?: string
+  /** Search description to use instead of the generic one. 140–160 characters. */
+  seoDescription?: string
+  /** H1 when it should differ from "<title> template", e.g. to carry a common abbreviation. */
+  heading?: string
+  /** A filled-in example, shown on the page and in the Markdown twin. Fictional organisations only. */
+  example?: { title: string; intro: string; fields: { label: string; value: string }[]; sections: { heading: string; paragraphs?: string[]; items?: string[] }[] }
 }
 
 /** Written by scripts/templates/build.ts next to the files. */
