@@ -885,7 +885,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-57 of 67 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+60 of 70 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -953,9 +953,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 62 | **Automate TLS certificate renewal before the 2027 100-day limit** <br>`/guides/automate-certificate-renewal` | D | operate | ✅ Live |
 | 63 | **SQL Server 2017 end of support 2027: upgrade to SQL Server 2025** <br>`/guides/sql-server-2017-upgrade` | D | migrate | ✅ Live |
 | 64 | **Windows 11 24H2 end of servicing 2027: move Enterprise devices on with Intune** <br>`/guides/windows-11-24h2-feature-update-intune` | D | operate | ✅ Live |
-| 65 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 66 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 67 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 65 | **Migrate VMware ESXi virtual machines to Proxmox VE** <br>`/guides/vmware-to-proxmox-migration` | V | migrate | ✅ Live |
+| 66 | **Build a Proxmox VE cluster** <br>`/guides/proxmox-cluster` | V | deploy | ✅ Live |
+| 67 | **Back up Proxmox VE with Proxmox Backup Server** <br>`/guides/proxmox-backup-server` | V | deploy | ✅ Live |
+| 68 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 69 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 70 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
