@@ -1,0 +1,58 @@
+# IT Calendar nightly import (build-handoff-it-calendar-studio.md §4, freshness rule 1).
+# Reads endoflife.date's product files from GitHub and opens (or updates) one pull request with the diff.
+# New products, cycles and milestones merge after CI; a changed or removed date is never applied here: it waits
+# in the file's "pending" list for a person to check the vendor's page and run `npm run itcal:accept`.
+# Needs repository setting: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+name: IT Calendar import
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: itcal-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
+      - name: Fetch endoflife.date
+        run: |
+          git clone --depth 1 https://github.com/endoflife-date/endoflife.date.git "$RUNNER_TEMP/eol"
+          echo "EOL_REV=$(git -C "$RUNNER_TEMP/eol" rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Import through the review gate
+        run: npx tsx scripts/itcal/import-endoflife.ts --src "$RUNNER_TEMP/eol" --revision "$EOL_REV" --summary "$RUNNER_TEMP/summary.md"
+      - name: Check the accuracy gate
+        run: npx vitest run src/itcal
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/itcal/data; then echo "No changes."; exit 0; fi
+          git config user.name "techieshelp-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=itcal/nightly-import
+          git checkout -B "$branch"
+          git add src/itcal/data
+          git commit -m "IT Calendar: endoflife.date import (${EOL_REV:0:7})"
+          git push -f origin "$branch"
+          if gh pr view "$branch" --json state -q .state 2>/dev/null | grep -q OPEN; then
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --head "$branch" --base main --title "IT Calendar: nightly endoflife.date import" --body-file "$RUNNER_TEMP/summary.md"
+          fi
