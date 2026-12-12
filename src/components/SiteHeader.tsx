@@ -10,10 +10,13 @@ import ToolkitLink from './nav/ToolkitLink'
 import CommandPalette from './nav/CommandPalette'
 import SearchButton from './nav/SearchButton'
 import StudioLaunch from '@/studio/StudioLaunch'
+import StudiosMenu from './nav/StudiosMenu'
+import { showStudiosMenu } from '@/studio/platform/studios'
 
 /**
  * Site header (navigation handoff §3): Tools ▾ · Diagram Studio · Learn ▾ · Guides & templates ▾, then Search,
  * My toolkit and the theme toggle. Menus and their items hide until their sections have published content.
+ * The Diagram Studio button becomes a "Studios ▾" menu once a second studio is live (studio platform registry).
  */
 export default async function SiteHeader({ settings }: { settings: SiteSetting }) {
   const [cfg, data] = await Promise.all([getNavConfig(), getNavData()])
@@ -34,7 +37,7 @@ export default async function SiteHeader({ settings }: { settings: SiteSetting }
             </span>
           </Link>
           <nav className="nav" aria-label="Main">
-            <MegaMenus menus={menus} afterFirst={<StudioLaunch href={cfg.studioHref} source="header" className="studio-btn">{cfg.labels.studio}</StudioLaunch>} />
+            <MegaMenus menus={menus} afterFirst={showStudiosMenu() ? <StudiosMenu /> : <StudioLaunch href={cfg.studioHref} source="header" className="studio-btn">{cfg.labels.studio}</StudioLaunch>} />
           </nav>
           <div className="header-utils">
             <SearchButton />
