@@ -52,6 +52,7 @@ import * as migration_20261211_084452_diagram_notations from './20261211_084452_
 import * as migration_20261211_161821_content_domain_health from './20261211_161821_content_domain_health';
 import * as migration_20261211_172355_content_domain_health_hall_of_fame from './20261211_172355_content_domain_health_hall_of_fame';
 import * as migration_20261211_212316_first_impressions from './20261211_212316_first_impressions';
+import * as migration_20261212_124037_site_bot_role from './20261212_124037_site_bot_role';
 
 export const migrations = [
   {
@@ -322,6 +323,11 @@ export const migrations = [
   {
     up: migration_20261211_212316_first_impressions.up,
     down: migration_20261211_212316_first_impressions.down,
-    name: '20261211_212316_first_impressions'
+    name: '20261211_212316_first_impressions',
+  },
+  {
+    up: migration_20261212_124037_site_bot_role.up,
+    down: migration_20261212_124037_site_bot_role.down,
+    name: '20261212_124037_site_bot_role'
   },
 ];

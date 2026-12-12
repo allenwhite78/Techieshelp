@@ -13,8 +13,14 @@
 name: Guides freshness
 
 on:
+  # GitHub drops and delays scheduled runs for this repo (12 Dec 2026: the hourly uptime check ran once in 14 hours,
+  # the daily Patch Tuesday check ran 17 hours late). Monday is the slot; Tuesday to Thursday are catch-ups that
+  # skip themselves once this week's report issue exists.
   schedule:
     - cron: '30 5 * * 1'
+    - cron: '47 7 * * 2'
+    - cron: '13 6 * * 3'
+    - cron: '29 9 * * 4'
   workflow_dispatch:
     inputs:
       guide:
@@ -26,7 +32,7 @@ on:
         type: boolean
         default: false
       setup_check:
-        description: 'Only check the setup (site reachable, key set, key is the freshness-bot): takes seconds.'
+        description: 'Only check the setup (site reachable, key set, key is the site bot with exactly the permissions it needs): takes seconds.'
         type: boolean
         default: false
   pull_request:
@@ -87,6 +93,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           PAYLOAD_URL: https://techieshelp.com
+          PAYLOAD_SITE_BOT_KEY: ${{ secrets.PAYLOAD_SITE_BOT_KEY }}
           PAYLOAD_FRESHNESS_BOT_KEY: ${{ secrets.PAYLOAD_FRESHNESS_BOT_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
           IN_GUIDE: ${{ inputs.guide }}

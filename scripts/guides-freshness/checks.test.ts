@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, recheckDue, reviewDue, robotsDisallows, setupProblem, stateOf, worksWithMajor } from './checks'
+import { checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, recheckDue, reviewDue, robotsDisallows, setupProblem, stateOf, weekTitle, worksWithMajor } from './checks'
 import { scopeBotUpdate, BotScopeError } from '../../src/guides/botScope'
 import { FIXTURE_GUIDE } from '../../src/guides/fixtures'
 import { mergeReport, parseReport } from '../../src/guides/report'
@@ -198,24 +198,45 @@ describe('robots.txt', () => {
   })
 })
 
-describe('setup preflight', () => {
+describe('setup preflight (the shared site bot check)', () => {
   const url = 'https://techieshelp.com'
-  const bot = { collections: { guides: { update: true }, 'improvement-tasks': { create: { permission: true } } } }
-  it('passes only for the freshness-bot (writes guides and tasks, no admin panel)', () => {
+  const yes = { permission: true }
+  const bot = { canAccessAdmin: false, collections: {
+    guides: { read: yes, update: yes, create: { permission: false }, delete: { permission: false } },
+    'improvement-tasks': { read: yes, create: yes, update: yes, delete: { permission: false } },
+    'hall-of-fame': { read: yes, update: yes, create: { permission: false }, delete: { permission: false } },
+    articles: { read: yes, update: { permission: false } },
+    users: { create: { permission: false }, update: { permission: false } },
+  } }
+  it('passes only for the site bot (exactly the permissions the jobs need, no admin panel)', () => {
     expect(setupProblem({ url, key: 'k', status: 200, body: bot })).toBeNull()
   })
-  it('explains a missing secret', () => {
-    expect(setupProblem({ url, key: '' })?.title).toMatch(/secret is missing/)
+  it('names the missing secret', () => {
+    expect(setupProblem({ url, key: '' })?.title).toMatch(/PAYLOAD_SITE_BOT_KEY secret is missing/)
   })
-  it('treats the public answer as a key the site didn’t accept', () => {
-    expect(setupProblem({ url, key: 'k', status: 200, body: { collections: { guides: { read: true } } } })?.title).toMatch(/didn’t accept/)
+  it('lists what the key can’t do', () => {
+    const p = setupProblem({ url, key: 'k', status: 200, body: { collections: { guides: { read: yes } } } })
+    expect(p?.title).toMatch(/can’t do everything.*update guides/)
+    expect(p?.title).toMatch(/hall-of-fame/)
   })
-  it('refuses a key that opens the admin panel, even with every permission', () => {
+  it('refuses a key that can do too much', () => {
+    const p = setupProblem({ url, key: 'k', status: 200, body: { ...bot, collections: { ...bot.collections, articles: { read: yes, update: yes } } } })
+    expect(p?.title).toMatch(/more than the site bot should.*update articles/)
+  })
+  it('refuses a person’s key', () => {
     expect(setupProblem({ url, key: 'k', status: 200, body: { ...bot, canAccessAdmin: true } })?.title).toMatch(/admin-panel user/)
   })
-  it('reports refused keys, server errors and network failures', () => {
+  it('explains transport failures', () => {
     expect(setupProblem({ url, key: 'k', status: 401 })?.title).toMatch(/refused/)
     expect(setupProblem({ url, key: 'k', status: 502 })?.title).toMatch(/HTTP 502/)
     expect(setupProblem({ url, key: 'k', error: 'fetch failed' })?.title).toMatch(/Couldn’t reach/)
+  })
+})
+
+describe('weekTitle', () => {
+  it('names the Monday of the week (UTC)', () => {
+    expect(weekTitle(new Date('2026-12-17T09:00:00Z'))).toBe('Guides freshness: week of 2026-12-14')
+    expect(weekTitle(new Date('2026-12-14T00:05:00Z'))).toBe('Guides freshness: week of 2026-12-14')
+    expect(weekTitle(new Date('2026-12-13T23:59:00Z'))).toBe('Guides freshness: week of 2026-12-07')
   })
 })

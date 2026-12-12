@@ -27,11 +27,12 @@ export const Users: CollectionConfig = {
       options: [
         { label: 'Admin', value: 'admin' },
         { label: 'Patch Tuesday bot (API only)', value: 'patch-bot' },
-        { label: 'Site freshness bot (API only)', value: 'freshness-bot' },
-        { label: 'Domain Health bot (retired: use the site freshness bot)', value: 'domain-health-bot' },
+        { label: 'Site bot (API only)', value: 'site-bot' },
+        { label: 'Freshness bot (retired: use Site bot)', value: 'freshness-bot' },
+        { label: 'Domain Health bot (retired: use Site bot)', value: 'domain-health-bot' },
       ],
       access: { update: isAdminField, create: isAdminField },
-      admin: { position: 'sidebar', description: 'Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Site freshness bot: the one bot for scheduled checks. It can only write freshness results and tasks, and read and update Domain Health Hall of Fame entries; its key goes in PAYLOAD_FRESHNESS_BOT_KEY. Domain Health bot: retired; use the site freshness bot instead.' },
+      admin: { position: 'sidebar', description: 'Patch Tuesday bot: can only write Patch Tuesday releases through the API. Turn on "Enable API key" below and copy the key into the GitHub secret PAYLOAD_PATCH_BOT_KEY. Site bot: the one bot for every scheduled job (freshness checks and the Domain Health Hall of Fame). It can only write freshness results and its own tasks, and read and update Hall of Fame entries; its key goes in PAYLOAD_SITE_BOT_KEY. Freshness bot and Domain Health bot: retired; use Site bot instead.' },
     },
   ],
 }
