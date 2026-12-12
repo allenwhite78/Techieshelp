@@ -233,12 +233,50 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
   },
   {
     slug: 'architecture-decision-record',
+    seoTitle: 'Free ADR template (Word, Markdown, Confluence)',
+    seoDescription: 'Free architecture decision record (ADR) template for Word, Markdown and Confluence, with a filled-in example, a decision log and tips on writing good ADRs.',
+    heading: 'Architecture decision record (ADR) template',
     inShort:
       'An architecture decision record (ADR) captures one significant decision: the context, the options considered, what was decided and the consequences. A set of ADRs becomes the memory of why a system is the way it is. This free Word template gives you a one-decision record and a decision log.',
     about: [
       'Write an ADR when a decision is hard to reverse, affects several teams, or will puzzle someone later: choosing a database, an integration pattern, a hosting model. Write it when the decision is made, keep it short, and never rewrite an accepted one; supersede it instead.',
       'The template has sections for context, decision drivers, options with pros and cons, the decision stated in one sentence, positive and negative consequences, compliance and review, related decisions, and a decision log table to index the set.',
+      'It comes as a Word document and Word template, as Markdown for a docs/adr folder in your repository, and as a page you can paste straight into Confluence. To draft one from a few answers, use the free ADR generator; to compare the options first, score them in the decision matrix.',
     ],
+    example: {
+      title: 'ADR-012: Use Azure Service Bus queues for order events',
+      intro: 'A short, realistic record for a fictional company, Contoso, to show the level of detail that works. Most ADRs fit on one or two pages.',
+      fields: [
+        { label: 'Status', value: 'Accepted' },
+        { label: 'Date', value: '18 November 2026' },
+        { label: 'Deciders', value: 'Contoso platform architect, order service tech lead, operations lead' },
+        { label: 'Supersedes', value: 'None' },
+      ],
+      sections: [
+        { heading: 'Context', paragraphs: ['The order service calls the warehouse and invoicing services directly over HTTP. When either is slow or down, orders fail at checkout. We want the order service to hand off each order and carry on, with the other services processing it when they can.'] },
+        { heading: 'Decision drivers', items: ['No lost orders, even when a downstream service is down for hours', 'Orders for the same customer processed in the order they were placed', 'Failed messages kept aside for investigation, not retried forever', 'A managed service the operations team already supports in Azure'] },
+        {
+          heading: 'Options considered',
+          items: [
+            'Azure Service Bus queues: durable, dead-letter queue built in, sessions keep messages for one key in order. Costs more than Storage queues and adds a namespace to manage.',
+            'Azure Storage queues: cheapest and simplest, but no ordering guarantee and no built-in dead-letter queue, so we would build both ourselves.',
+            'Keep direct HTTP calls and add retries: no new service, but checkout still depends on every downstream service being up.',
+          ],
+        },
+        { heading: 'Decision', paragraphs: ['We will publish each order to an Azure Service Bus queue, using the customer ID as the session ID, and the warehouse and invoicing services will consume from it.'] },
+        {
+          heading: 'Consequences',
+          items: [
+            'Good: checkout no longer fails when the warehouse or invoicing service is down.',
+            'Good: failed messages land in the dead-letter queue, which operations will alert on.',
+            'Bad: processing is now eventually consistent, so the order page must show “processing” until invoicing confirms.',
+            'Bad: one more Azure resource to secure, monitor and budget for.',
+          ],
+        },
+        { heading: 'Compliance and review', paragraphs: ['The architecture review board checks new services against this pattern. Review in May 2027, or sooner if message volumes pass the current tier’s limits.'] },
+        { heading: 'Related decisions', items: ['ADR-009: Use managed identities for service-to-service authentication', 'ADR-011: Keep order data in the UK South region'] },
+      ],
+    },
     faqs: [
       {
         question: 'What is an architecture decision record?',
@@ -247,6 +285,14 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
       {
         question: 'What happens when a decision changes?',
         answer: 'Write a new ADR with the new decision and set the old one to Superseded, linking the two. Keeping the old record shows how thinking evolved.',
+      },
+      {
+        question: 'What format should an ADR follow?',
+        answer: 'Any format your team will actually use. The most common are Michael Nygard’s original five headings (title, status, context, decision, consequences) and MADR, which adds decision drivers and the options considered. This template follows the fuller MADR-style layout; delete the sections you don’t need.',
+      },
+      {
+        question: 'How long should an ADR be?',
+        answer: 'Usually one or two pages. Record enough context that someone joining in two years understands why, and link out to designs, benchmarks or tickets rather than copying them in.',
       },
       {
         question: 'Where should ADRs be kept?',

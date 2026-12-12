@@ -50,12 +50,12 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params
-  const { doc, entry, ready } = await load(slug)
+  const { doc, entry, page, ready } = await load(slug)
   if (!doc || !entry) return {}
   return pageMeta({
-    title: `Free ${entry.title} template (${FORMAT_LABELS[entry.format]})`,
+    title: page?.seoTitle ?? `Free ${entry.title} template (${FORMAT_LABELS[entry.format]})`,
     fullTitle: doc.meta?.title,
-    description: doc.meta?.description || `A clean, professional ${entry.title} template for IT teams. Free to download and re-brand in one click. ${entry.format === 'word' ? 'Word .docx and .dotx, A4 and Letter.' : 'PowerPoint .pptx and .potx, 16:9.'}`,
+    description: doc.meta?.description || page?.seoDescription || `A clean, professional ${entry.title} template for IT teams. Free to download and re-brand in one click. ${entry.format === 'word' ? 'Word .docx and .dotx, A4 and Letter.' : 'PowerPoint .pptx and .potx, 16:9.'}`,
     path: `/templates/${slug}`,
     image: doc.meta?.image,
     kicker: 'Template',
@@ -77,7 +77,7 @@ export default async function TemplatePageView({ params }: P) {
     { name: category, href: `/templates#${entry.category}` },
     { name: entry.title, href: `/templates/${slug}` },
   ]
-  const heading = `${entry.title} template`
+  const heading = page?.heading ?? `${entry.title} template`
 
   if (!ready || !page || !manifest) {
     return (
@@ -193,6 +193,26 @@ export default async function TemplatePageView({ params }: P) {
         <h2 className="sub" id="about">What it is and when to use it</h2>
         {page.about.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
       </section>
+
+      {page.example && (
+        <section aria-labelledby="example" className="tpl-example">
+          <h2 className="sub" id="example">A filled-in example</h2>
+          <p className="muted">{page.example.intro}</p>
+          <article className="prose card" style={{ padding: '18px 22px' }}>
+            <h3 style={{ marginTop: 0 }}>{page.example.title}</h3>
+            <dl className="tpl-example-fields">
+              {page.example.fields.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+            </dl>
+            {page.example.sections.map((s) => (
+              <div key={s.heading}>
+                <h4>{s.heading}</h4>
+                {s.paragraphs?.map((x) => <p key={x.slice(0, 32)}>{x}</p>)}
+                {s.items && <ul>{s.items.map((x) => <li key={x.slice(0, 32)}>{x}</li>)}</ul>}
+              </div>
+            ))}
+          </article>
+        </section>
+      )}
 
       <section aria-labelledby="how">
         <h2 className="sub" id="how">How to use it</h2>

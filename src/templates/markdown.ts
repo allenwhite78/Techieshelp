@@ -10,6 +10,19 @@ export function templateMarkdown(entry: CatalogueEntry, page: TemplatePage, m: T
     '## What it is and when to use it',
     '',
     ...page.about.flatMap((p) => [p, '']),
+    ...(page.example
+      ? [
+          '## A filled-in example',
+          '',
+          page.example.intro,
+          '',
+          `### ${page.example.title}`,
+          '',
+          ...page.example.fields.map((f) => `- **${f.label}:** ${f.value}`),
+          '',
+          ...page.example.sections.flatMap((s) => [`#### ${s.heading}`, '', ...(s.paragraphs ?? []).flatMap((x) => [x, '']), ...(s.items?.length ? [...s.items.map((x) => `- ${x}`), ''] : [])]),
+        ]
+      : []),
     `## What's inside`,
     '',
     ...m.contents.map((c, i) => `${i + 1}. ${c}`),
