@@ -7,6 +7,8 @@
 import type { Source } from './kit/sources'
 
 export const LAST_CHECKED = 'December 2026'
+/** The day the dates were last checked (YYYY-MM-DD), for the IT Calendar studio's accuracy gate. */
+export const CHECKED_ON = '2026-12-12'
 
 export type DeadlineKind = 'end-of-support' | 'end-of-servicing' | 'esu-end' | 'retirement' | 'change' | 'regulation'
 export const KIND_LABEL: Record<DeadlineKind, string> = {
