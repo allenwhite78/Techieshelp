@@ -20,6 +20,7 @@ input.sd-name:hover, input.sd-name:focus { border-color: var(--line); }
 .sd-help-menu a { padding: 6px 8px; border-radius: 6px; }
 
 .sd-banner { margin: 0; padding: 8px 14px; background: rgba(251, 191, 36, 0.12); border-bottom: 1px solid rgba(251, 191, 36, 0.4); font-size: 14px; }
+.sd-banner.sd-save-error { background: rgba(239, 68, 68, 0.12); border-bottom-color: rgba(239, 68, 68, 0.5); }
 
 .sd-main { display: grid; grid-template-columns: 260px minmax(0, 1fr) 300px; flex: 1; min-height: 0; }
 .sd-side, .sd-props { padding: 12px; border-right: 1px solid var(--line); overflow: auto; max-height: calc(100vh - 52px); font-size: 14px; }

@@ -82,8 +82,9 @@ export async function saveProject(p: StudioProject): Promise<void> {
 
 export async function deleteProject(id: string): Promise<void> {
   const d = await db()
-  if (!d) { memory.projects.delete(id); memory.snapshots = memory.snapshots.filter((s) => s.projectId !== id); return }
+  if (!d) { memory.projects.delete(id); memory.snapshots = memory.snapshots.filter((s) => s.projectId !== id); memoryBackup.delete(id); return }
   await tx(d, 'projects', 'readwrite', (s) => { s.delete(id) })
+  await tx(d, 'meta', 'readwrite', (s) => { s.delete(`backup:${id}`) })
   for (const s of await listSnapshots(id)) await tx(d, 'snapshots', 'readwrite', (st) => { st.delete([s.projectId, s.at]) })
 }
 
@@ -114,6 +115,20 @@ export async function setLastOpened(id: string): Promise<void> {
   const d = await db()
   if (d) await tx(d, 'meta', 'readwrite', (s) => { s.put(id, 'last') })
   else memory.last = id
+}
+
+/** When a project file was last downloaded, and any "remind me later" for the backup reminder (meta store). */
+export type BackupMeta = { lastBackupAt?: string; snoozedUntil?: string }
+const memoryBackup = new Map<string, BackupMeta>()
+export async function getBackupMeta(projectId: string): Promise<BackupMeta> {
+  const d = await db()
+  return (d ? await tx<BackupMeta>(d, 'meta', 'readonly', (s) => s.get(`backup:${projectId}`)) : memoryBackup.get(projectId)) ?? {}
+}
+export async function setBackupMeta(projectId: string, patch: BackupMeta): Promise<void> {
+  const next = { ...(await getBackupMeta(projectId)), ...patch }
+  const d = await db()
+  if (d) await tx(d, 'meta', 'readwrite', (s) => { s.put(next, `backup:${projectId}`) })
+  else memoryBackup.set(projectId, next)
 }
 
 /** A random one-time key for a hand-off: only ever put in a URL fragment, which isn't sent to the server. */
