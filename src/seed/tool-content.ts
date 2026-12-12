@@ -2457,6 +2457,27 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is my domain sent anywhere?', answer: 'Only if you run the domain check. Your browser then asks Cloudflare or Google public DNS (your choice) for the domain’s records over HTTPS. Bounce messages you paste are never sent anywhere.' },
     ],
   },
+  'archimate-4-converter': {
+    component: 'archimate-4-converter',
+    features: [
+      { title: 'Open the model you already have', description: 'Reads ArchiMate 3.1 and 3.2 models in The Open Group’s exchange format, which Archi, Sparx EA, BiZZdesign, ADOIT and most modelling tools export, and Archi’s own .archimate files. Paste the XML or open the file.' },
+      { title: 'A report of every change', description: 'Which elements change type (a Business Process becomes a Process), which need a choice (an Interaction becomes a Process or a Function), which have no ArchiMate 4 equivalent, and which relationships to check against the version 4 rules.' },
+      { title: 'Your model back, with notes', description: 'Download your original file with an “ArchiMate 4 type” and an “ArchiMate 4 note” property on each affected element and relationship. It stays a valid 3.x file, so it re-imports into your tool with its views and layout intact.' },
+      { title: 'Private by design', description: 'The model is read and converted in your browser. Nothing is uploaded, stored or logged, so you can use it on real architecture models.' },
+    ],
+    howTo: [
+      { step: 'Export your model', detail: 'In Archi: File → Export → Model to Open Exchange File, or use the .archimate file itself. Other tools: export to the Open Group exchange format.' },
+      { step: 'Open the file or paste the XML', detail: 'It stays in the page.' },
+      { step: 'Work through the report', detail: 'Start with “Needs a choice” and “No ArchiMate 4 equivalent”, then check the flagged relationships.' },
+      { step: 'Download the model with notes, or the report', detail: 'Re-import the model and filter on the “ArchiMate 4 type” property, or share the Markdown or CSV report with your team.' },
+    ],
+    faqs: [
+      { question: 'What changes in ArchiMate 4?', answer: 'The layer-specific behaviour elements are merged into generic ones: business, application and technology processes become one Process, and the same for functions, events and services. Interactions, collaborations and roles are simplified, and a few elements such as Constraint, Gap, Representation, Contract and Implementation Event are removed or folded into others. Our 3.2 to 4 changes cheat sheet lists every one.' },
+      { question: 'Can my modelling tool open an ArchiMate 4 file yet?', answer: 'Check with your vendor. There is no published version of the Open Group exchange format for ArchiMate 4 yet, so this converter doesn’t write one. It gives you the plan and a 3.x file with notes, which every tool can open, so you can make the changes in your tool when it supports version 4.' },
+      { question: 'Does converting lose anything?', answer: 'Nothing is lost from your file: the download is your original model with two properties added. In the conversion itself, elements with no ArchiMate 4 equivalent are listed so you can decide what to do with them, and relationships that don’t match the version 4 rules are flagged rather than removed.' },
+      { question: 'Is my model uploaded?', answer: 'No. The file is read and converted in your browser and never leaves your device. Nothing is stored, and analytics only records that the tool was used.' },
+    ],
+  },
   'architecture-diagram-generator': {
     component: 'architecture-diagram-generator',
     features: [

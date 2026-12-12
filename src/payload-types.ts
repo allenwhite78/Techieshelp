@@ -577,6 +577,7 @@ export interface App {
         | 'wifi-planner'
         | 'mail-flow-troubleshooter'
         | 'architecture-diagram-generator'
+        | 'archimate-4-converter'
         | 'llm-vram-calculator'
         | 'lorawan-airtime'
         | 'schema-converter'
