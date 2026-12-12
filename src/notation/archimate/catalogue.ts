@@ -79,7 +79,7 @@ export const ELEMENTS: NotationElement[] = [
   el({ key: 'business-contract', label: 'Contract', domain: only32('business'), aspect: 'passive', replacedBy: { to: ['business-object'], rule: 'Contract was removed. Use a Business Object (a specialization named “Contract” keeps the meaning).' } }),
   el({
     key: 'representation', label: 'Representation', domain: only32('business'), aspect: 'passive',
-    replacedBy: { to: ['business-object', 'data-object', 'artifact'], rule: 'Representation was removed. Use a Business Object for a paper or human-readable form, a Data Object for an electronic one, or an Artifact for a file.' },
+    replacedBy: { to: ['material', 'data-object', 'artifact'], rule: 'Representation was removed. Use Material for a paper or physical form, a Data Object for a digital one, or an Artifact for a file.' },
   }),
   el({ key: 'product', label: 'Product', domain: both('business'), aspect: 'composite' }),
 
@@ -134,7 +134,7 @@ export const ELEMENTS: NotationElement[] = [
   el({ key: 'plateau', label: 'Plateau', domain: both('implementation'), aspect: 'composite' }),
   el({
     key: 'gap', label: 'Gap', domain: only32('implementation'), aspect: 'passive',
-    replacedBy: { to: [], rule: 'Gap was removed and the public sources name no single replacement. The converter keeps it as a note on the relationship between the two plateaus and reports it.' },
+    replacedBy: { to: ['assessment'], rule: 'Gap was removed. It becomes an Assessment describing the difference between the two Plateaus it connected.' },
   }),
 
   // ---- Composite elements: “other” in 3.2, Common domain in 4
