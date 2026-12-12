@@ -19,10 +19,10 @@ import type { GuideSeed } from '.'
 
 const ONE = 'https://developers.cloudflare.com/cloudflare-one'
 const S = {
-  overview: { title: 'Cloudflare Tunnel (Cloudflare docs)', url: `${ONE}/connections/connect-networks/` },
-  remote: { title: 'Create a remotely-managed tunnel (Cloudflare docs)', url: `${ONE}/connections/connect-networks/get-started/create-remote-tunnel/` },
-  access: { title: 'Add a self-hosted public application (Cloudflare docs)', url: `${ONE}/applications/configure-apps/self-hosted-public-app/` },
-  downloads: { title: 'Downloads: cloudflared (Cloudflare docs)', url: `${ONE}/connections/connect-networks/downloads/` },
+  overview: { title: 'Cloudflare Tunnel (Cloudflare docs)', url: `${ONE}/networks/connectors/cloudflare-tunnel/` },
+  remote: { title: 'Create a remotely-managed tunnel (Cloudflare docs)', url: `${ONE}/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/` },
+  access: { title: 'Add a self-hosted public application (Cloudflare docs)', url: `${ONE}/access-controls/applications/http-apps/self-hosted-public-app/` },
+  downloads: { title: 'Downloads: cloudflared (Cloudflare docs)', url: `${ONE}/networks/connectors/cloudflare-tunnel/downloads/` },
   service: { title: 'cloudflared source: Linux service commands', url: 'https://github.com/cloudflare/cloudflared/blob/master/cmd/cloudflared/linux_service.go' },
 }
 

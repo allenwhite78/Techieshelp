@@ -28,7 +28,7 @@ const S = {
   createDist: { title: 'aws cloudfront create-distribution', url: `${CLI}/cloudfront/create-distribution.html` },
   invalidate: { title: 'aws cloudfront create-invalidation', url: `${CLI}/cloudfront/create-invalidation.html` },
   requestCert: { title: 'aws acm request-certificate', url: `${CLI}/acm/request-certificate.html` },
-  kc: { title: 'How do I use CloudFront to serve a static website hosted on Amazon S3?', url: 'https://aws.amazon.com/premiumsupport/knowledge-center/cloudfront-serve-static-website/' },
+  kc: { title: 'How do I use CloudFront to serve a static website hosted on Amazon S3?', url: 'https://repost.aws/knowledge-center/cloudfront-serve-static-website' },
   putPab: { title: 'aws s3api put-public-access-block', url: `${CLI}/s3api/put-public-access-block.html` },
 }
 
