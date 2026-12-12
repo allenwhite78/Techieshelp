@@ -2206,3 +2206,13 @@ svg.flagship-art path { fill: none; }
 .subnet-dl dt { color: var(--muted); }
 .subnet-dl dd { margin: 0; }
 .subnet-ref table th[scope='row'] { font-weight: 600; }
+
+/* IT deadline calendar (content plan section 7). */
+.deadline-list { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 10px; }
+.deadline { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.deadline.mine { border-color: var(--line-2); box-shadow: inset 3px 0 0 var(--amber); }
+.deadline p { margin: 6px 0 0; }
+.deadline-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.deadline-date { font-size: 13px; margin-top: 2px; }
+.deadline-links { font-size: 14px; }
+.deadline-star { font-size: 18px; line-height: 1; }

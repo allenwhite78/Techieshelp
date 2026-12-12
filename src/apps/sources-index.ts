@@ -15,6 +15,7 @@ import { LAST_CHECKED as ComplianceChecked } from './Compliance.logic'
 import { LAST_CHECKED as DataContractChecked } from './DataContract.logic'
 import { LAST_CHECKED as DataProductChecked } from './DataProduct.logic'
 import { LAST_CHECKED as DataQualityChecked } from './DataQuality.logic'
+import { LAST_CHECKED as DeadlineChecked, SOURCES as DeadlineSources } from './DeadlineCalendar.logic'
 import { LAST_CHECKED as DayRateChecked, SOURCES as DayRateSources } from './DayRate.logic'
 import { LAST_CHECKED as DomainHealthChecked } from './DomainHealth.logic'
 import { LAST_CHECKED as EgressChecked, SOURCES as EgressSources } from './Egress.logic'
@@ -90,6 +91,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'windows-errors': { lastChecked: WinErrorsChecked, sources: [] },
   'hybrid-benefit-calculator': { lastChecked: HybridBenefitChecked, sources: HybridBenefitSources },
   'vm-size-converter': { lastChecked: VmSizesChecked, sources: VmSizesSources },
+  'it-deadline-calendar': { lastChecked: DeadlineChecked, sources: DeadlineSources },
 }
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']

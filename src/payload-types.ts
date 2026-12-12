@@ -578,6 +578,7 @@ export interface App {
         | 'mail-flow-troubleshooter'
         | 'architecture-diagram-generator'
         | 'archimate-4-converter'
+        | 'it-deadline-calendar'
         | 'llm-vram-calculator'
         | 'lorawan-airtime'
         | 'schema-converter'
