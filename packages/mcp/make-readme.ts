@@ -31,7 +31,7 @@ export function readme(): string {
   ].join('\n')
 }
 
-if (process.argv[1]?.endsWith('readme.ts')) {
+if (process.argv[1]?.endsWith('make-readme.ts')) {
   writeFileSync(new URL('./README.md', import.meta.url), readme())
   console.log('wrote packages/mcp/README.md')
 }

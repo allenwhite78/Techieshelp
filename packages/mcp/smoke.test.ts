@@ -28,7 +28,7 @@ describe('MCP server (stdio)', () => {
 describe('package README', () => {
   it('is up to date with the tool list (run npm run mcp:readme)', async () => {
     const { readFileSync } = await import('node:fs')
-    const { readme } = await import('./readme')
+    const { readme } = await import('./make-readme')
     expect(readFileSync(new URL('./README.md', import.meta.url), 'utf8')).toBe(readme())
   })
 })

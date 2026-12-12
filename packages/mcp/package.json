@@ -9,6 +9,7 @@
   "files": ["dist", "README.md", "LICENSE", "server.json"],
   "engines": { "node": ">=20" },
   "homepage": "https://techieshelp.com/mcp",
+  "repository": { "type": "git", "url": "git+https://github.com/allenwhite78/Techieshelp.git", "directory": "packages/mcp" },
   "keywords": ["mcp", "model-context-protocol", "it-tools", "subnet", "dns", "cvss", "cron", "regex", "jwt", "sysadmin"],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
