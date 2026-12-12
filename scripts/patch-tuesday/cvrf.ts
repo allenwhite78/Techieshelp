@@ -164,7 +164,9 @@ export function normalise(docs: CvrfDoc[]): Normalised {
       const byId = new Map(classified.map((c) => [c.id, c]))
       const famCount = new Map<FamilyId, number>()
       for (const c of classified) famCount.set(c.family, (famCount.get(c.family) ?? 0) + 1)
-      const families = [...famCount.keys()]
+      // Microsoft sometimes publishes or revises a CVE with no products attached yet. File it under Other rather
+      // than leave it with no family, which the release schema rejects (December 2026 run, issue #72).
+      const families: FamilyId[] = famCount.size ? [...famCount.keys()] : ['other']
       const family = FAMILY_ORDER.find((f) => f !== 'other' && famCount.has(f)) ?? 'other'
 
       let severity: Severity | null = null
