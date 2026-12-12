@@ -9,7 +9,8 @@ export type GuidePlanStatus = 'planned' | 'in-development' | 'live'
 export type GuidePlan = {
   slug: string
   title: string
-  wave: 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8'
+  /** D = deadline guides (content plan, 12 Dec 2026), written ahead of the G waves. */
+  wave: 'D' | 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8'
   category: GuideCategory
   guideType: GuideType
   vendors: string[]
@@ -79,6 +80,9 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'azure-log-analytics-alerts', title: 'Log Analytics workspace and alerts', wave: 'G2', category: 'monitoring', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-static-web-apps-entra-sign-in', title: 'Static Web Apps with Microsoft Entra sign-in', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
   { slug: 'azure-arc-servers', title: 'Azure Arc-enabled servers', wave: 'G2', category: 'azure', guideType: 'deploy', vendors: ['azure'], status: 'live', notation: 'azure' },
+  { slug: 'windows-server-2016-upgrade-2025', title: 'Windows Server 2016 end of support: upgrade to Windows Server 2025', wave: 'D', category: 'windows-server', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
+  { slug: 'windows-server-2016-esu-azure-arc', title: 'Windows Server 2016 Extended Security Updates through Azure Arc', wave: 'D', category: 'windows-server', guideType: 'operate', vendors: ['microsoft', 'azure'], status: 'live', notation: 'azure' },
+  { slug: 'exchange-online-smtp-auth-basic', title: 'Exchange Online: move printers and apps off SMTP AUTH Basic authentication', wave: 'D', category: 'email', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
 ]
 
 export const guidePlan = (slug: string) => GUIDE_PLAN.find((g) => g.slug === slug)

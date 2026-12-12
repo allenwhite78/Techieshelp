@@ -881,7 +881,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-49 of 58 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+52 of 61 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -943,6 +943,9 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 56 | **Log Analytics workspace and alerts** <br>`/guides/azure-log-analytics-alerts` | G2 | deploy | ✅ Live |
 | 57 | **Static Web Apps with Microsoft Entra sign-in** <br>`/guides/azure-static-web-apps-entra-sign-in` | G2 | deploy | ✅ Live |
 | 58 | **Azure Arc-enabled servers** <br>`/guides/azure-arc-servers` | G2 | deploy | ✅ Live |
+| 59 | **Windows Server 2016 end of support: upgrade to Windows Server 2025** <br>`/guides/windows-server-2016-upgrade-2025` | D | migrate | ✅ Live |
+| 60 | **Windows Server 2016 Extended Security Updates through Azure Arc** <br>`/guides/windows-server-2016-esu-azure-arc` | D | operate | ✅ Live |
+| 61 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
