@@ -1,12 +1,17 @@
-# Setup guides freshness check (setup guides handoff §3). Detects drift and raises tasks in the Payload admin
-# panel; it never rewrites instructions. Everything heavy runs here, never on the droplet.
+# Weekly site freshness check (setup guides handoff §3; widened to the whole site 12 Dec 2026). Detects drift and
+# broken links and raises tasks in the Payload admin panel; it never edits content. Everything heavy runs here,
+# never on the droplet. The workflow keeps its name ("Guides freshness") so its history and links stay put.
 #
-# Weekly (Mondays 05:30 UTC) and on demand it checks every published guide through the Payload API as the
-# least-privilege "freshness-bot" user (repository secret PAYLOAD_FRESHNESS_BOT_KEY), and keeps one pinned issue
-# "Guides freshness: week of <date>" up to date so GitHub emails the repo owner.
+# Weekly (Mondays 05:30 UTC, with catch-up slots Tuesday to Thursday because GitHub drops scheduled runs) and on
+# demand, as the one least-privilege site bot (repository secret PAYLOAD_SITE_BOT_KEY; the old
+# PAYLOAD_FRESHNESS_BOT_KEY is read as a fallback):
+#   1. guides: sources, CLI and PowerShell commands, IaC, review dates (scripts/guides-freshness);
+#   2. articles, cheat sheets, walkthroughs and tools: external links and 90-day review flags (scripts/site-freshness).
+# Both add to one pinned issue "Site freshness: week of <date>", so GitHub emails the repo owner.
 #
-# Every live run starts with a setup check (site reachable, key set, key belongs to the freshness-bot and not to
-# an admin-panel user); if it fails, the job summary says exactly what to fix. Run with "setup_check" to test only that.
+# Every live run starts with a setup check (site reachable, key set, key belongs to the site bot with exactly the
+# permissions it needs, not to an admin-panel user); the job summary lists each permission. Run with "setup_check"
+# to test only that.
 #
 # On pull requests that touch guides it runs the same checks against the seed files (no API, no writes), so CLI
 # and IaC snippets must pass before merge (part 2 §2.2.6).
@@ -55,6 +60,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
+      # Catch-up slots (Tuesday to Thursday) do nothing once this week's report issue exists.
+      - name: Already ran this week?
+        id: week
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          monday=$(date -u -d "-$(( $(date -u +%u) - 1 )) days" +%F)
+          if gh issue list --repo "$GITHUB_REPOSITORY" --label guides-freshness --state all --limit 20 --json title --jq '.[].title' | grep -qx "Site freshness: week of $monday"; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "This week's check has already run (issue “Site freshness: week of $monday”): nothing to do." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -66,20 +83,24 @@ jobs:
 
       # CLIs, no credentials: only `--help` is ever run. az, aws, gcloud and pwsh come with the runner image.
       - uses: hashicorp/setup-terraform@v3
+        if: steps.week.outputs.skip != 'true'
         with:
           terraform_wrapper: false
       - name: Bicep, OCI CLI and versions
+        if: steps.week.outputs.skip != 'true'
         run: |
           az bicep install
           pipx install oci-cli
           az version --output table; aws --version; gcloud --version | head -1; oci --version; terraform version; pwsh --version
       - name: Cache PowerShell modules
+        if: steps.week.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.local/share/powershell/Modules
           key: pwsh-modules-${{ runner.os }}-${{ github.run_id }}
           restore-keys: pwsh-modules-${{ runner.os }}-
       - name: PowerShell modules (Microsoft Graph, Az, Exchange Online)
+        if: steps.week.outputs.skip != 'true'
         shell: pwsh
         run: |
           Set-PSRepository PSGallery -InstallationPolicy Trusted
@@ -90,7 +111,7 @@ jobs:
         run: npx tsx scripts/guides-freshness/run.ts --seeds
 
       - name: Check published guides
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && steps.week.outputs.skip != 'true'
         env:
           PAYLOAD_URL: https://techieshelp.com
           PAYLOAD_SITE_BOT_KEY: ${{ secrets.PAYLOAD_SITE_BOT_KEY }}
@@ -105,3 +126,18 @@ jobs:
           if [ -n "$IN_GUIDE" ]; then args+=(--guide "$IN_GUIDE"); fi
           if [ "$IN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
           npx tsx scripts/guides-freshness/run.ts "${args[@]}"
+
+      # Articles, cheat sheets, walkthroughs and tools (roadmap C2 item 2): same bot, same weekly issue. Skipped for
+      # a setup check or a single-guide run; runs even if the guides step reported problems.
+      - name: Check articles, cheat sheets, walkthroughs and tools
+        if: ${{ !cancelled() && github.event_name != 'pull_request' && steps.week.outputs.skip != 'true' && !inputs.setup_check && !inputs.guide }}
+        env:
+          PAYLOAD_URL: https://techieshelp.com
+          PAYLOAD_SITE_BOT_KEY: ${{ secrets.PAYLOAD_SITE_BOT_KEY }}
+          PAYLOAD_FRESHNESS_BOT_KEY: ${{ secrets.PAYLOAD_FRESHNESS_BOT_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          IN_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ "$IN_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          npx tsx scripts/site-freshness/run.ts "${args[@]}"

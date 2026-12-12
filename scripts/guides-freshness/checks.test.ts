@@ -235,8 +235,8 @@ describe('setup preflight (the shared site bot check)', () => {
 
 describe('weekTitle', () => {
   it('names the Monday of the week (UTC)', () => {
-    expect(weekTitle(new Date('2026-12-17T09:00:00Z'))).toBe('Guides freshness: week of 2026-12-14')
-    expect(weekTitle(new Date('2026-12-14T00:05:00Z'))).toBe('Guides freshness: week of 2026-12-14')
-    expect(weekTitle(new Date('2026-12-13T23:59:00Z'))).toBe('Guides freshness: week of 2026-12-07')
+    expect(weekTitle(new Date('2026-12-17T09:00:00Z'))).toBe('Site freshness: week of 2026-12-14')
+    expect(weekTitle(new Date('2026-12-14T00:05:00Z'))).toBe('Site freshness: week of 2026-12-14')
+    expect(weekTitle(new Date('2026-12-13T23:59:00Z'))).toBe('Site freshness: week of 2026-12-07')
   })
 })

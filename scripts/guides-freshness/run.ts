@@ -27,6 +27,7 @@ import {
   planTasks, recheckDue, RECHECK_DAYS, reviewDue, robotsDisallows, setupProblem, stateOf, weekTitle, type CliHelp, type Hop, type PsCall,
 } from './checks'
 import { permissionReport, siteBotKey } from '../site-bot/bot'
+import { politeFetcher } from './fetch'
 
 const args = process.argv.slice(2)
 const flag = (f: string) => args.includes(f)
@@ -67,45 +68,9 @@ async function loadGuides(): Promise<Guide[]> {
   return out
 }
 
-// ---------- Fetching sources, politely ----------
+// ---------- Fetching sources, politely (shared with the site-wide check: ./fetch.ts) ----------
 
-const robotsCache = new Map<string, string>()
-const lastHit = new Map<string, number>()
-async function polite(host: string) {
-  const wait = (lastHit.get(host) ?? 0) + 1500 - Date.now()
-  if (wait > 0) await sleep(wait)
-  lastHit.set(host, Date.now())
-}
-async function allowed(url: string): Promise<boolean> {
-  const u = new URL(url)
-  if (!robotsCache.has(u.host)) {
-    try {
-      const r = await fetch(`${u.origin}/robots.txt`, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) })
-      robotsCache.set(u.host, r.ok ? await r.text() : '')
-    } catch { robotsCache.set(u.host, '') }
-  }
-  return !robotsDisallows(robotsCache.get(u.host)!, u.pathname)
-}
-
-const pageCache = new Map<string, { hops: Hop[]; html: string; headers: Record<string, string> }>()
-async function fetchPage(url: string) {
-  if (pageCache.has(url)) return pageCache.get(url)!
-  const hops: Hop[] = []
-  let cur = url, html = '', headers: Record<string, string> = {}
-  for (let i = 0; i < 6; i++) {
-    await polite(new URL(cur).host)
-    try {
-      const r = await fetch(cur, { redirect: 'manual', headers: { 'User-Agent': UA, Accept: 'text/html' }, signal: AbortSignal.timeout(20000) })
-      hops.push({ url: cur, status: r.status })
-      if (r.status >= 300 && r.status < 400 && r.headers.get('location')) { cur = new URL(r.headers.get('location')!, cur).toString(); continue }
-      if (r.ok) { html = await r.text(); headers = Object.fromEntries(r.headers.entries()) }
-      break
-    } catch { hops.push({ url: cur, status: 0 }); break }
-  }
-  const res = { hops, html, headers }
-  pageCache.set(url, res)
-  return res
-}
+const { allowed, fetchPage } = politeFetcher(UA)
 
 // ---------- CLIs and PowerShell on the runner ----------
 
@@ -288,15 +253,6 @@ async function writeResults(g: Guide, signals: Found[], fps: Fingerprint[]) {
 
 // ---------- Weekly digest issue ----------
 
-/** Scheduled catch-up runs (Tuesday to Thursday) skip themselves once this week's report issue exists. */
-async function alreadyRanThisWeek(): Promise<boolean> {
-  const repo = process.env.GITHUB_REPOSITORY, token = process.env.GITHUB_TOKEN
-  if (!repo || !token) return false
-  const r = await fetch(`https://api.github.com/repos/${repo}/issues?labels=guides-freshness&state=all&per_page=10`, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } }).catch(() => undefined)
-  if (!r?.ok) return false
-  const issues = (await r.json()) as { title: string }[]
-  return issues.some((i) => i.title === weekTitle(NOW))
-}
 
 async function digest(items: { severity: Severity; title: string }[], summary: string) {
   const repo = process.env.GITHUB_REPOSITORY, token = process.env.GITHUB_TOKEN
@@ -304,7 +260,7 @@ async function digest(items: { severity: Severity; title: string }[], summary: s
   const gh = (path: string, init: RequestInit = {}) => fetch(`https://api.github.com/repos/${repo}${path}`, { ...init, headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}`, 'User-Agent': UA, 'Content-Type': 'application/json' } })
   const title = weekTitle(NOW)
   const important = items.filter((i) => i.severity !== 'low')
-  const text = [`New High and Medium tasks from the weekly setup-guides freshness check. Fix them in the admin panel (Setup guides → Improvement tasks), then use “Mark reviewed” on the guide.`, '', ...(important.length ? important.map((i) => `- **${i.severity.toUpperCase()}** ${i.title}`) : ['Nothing new this week.']), '', summary].join('\n')
+  const text = ['## Setup guides', '', `New High and Medium tasks from this week’s guide checks. Fix them in the admin panel (Engagement → Improvement tasks, or the “Content needing attention” box on the dashboard), then use “Mark reviewed” on the guide. Articles, cheat sheets, walkthroughs and tools follow below.`, '', ...(important.length ? important.map((i) => `- **${i.severity.toUpperCase()}** ${i.title}`) : ['Nothing new this week.']), '', summary].join('\n')
   await gh('/labels', { method: 'POST', body: JSON.stringify({ name: 'guides-freshness', color: 'c58a1d' }) }).catch(() => undefined)
   const issues = (await (await gh('/issues?labels=guides-freshness&state=open&per_page=20')).json()) as { number: number; title: string }[]
   const current = issues.find((i) => i.title === title)
@@ -346,10 +302,6 @@ async function preflight() {
 // ---------- Main ----------
 
 async function main() {
-  if (process.env.GITHUB_EVENT_NAME === 'schedule' && (await alreadyRanThisWeek())) {
-    log(`This week's check has already run (issue “${weekTitle(NOW)}” exists): this catch-up run has nothing to do.`)
-    return
-  }
   if (!SEEDS) await preflight()
   if (PREFLIGHT_ONLY) return
   const guides = await loadGuides()

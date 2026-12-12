@@ -2120,7 +2120,7 @@ export interface HallOfFame {
   createdAt: string;
 }
 /**
- * Reader feedback from “Was this useful? 👎”, and later the freshness bot. Work through them and set the status.
+ * Reader feedback from “Was this useful? 👎”, reader reports, and the weekly site freshness check (guides, articles, cheat sheets, walkthroughs, tools). Work through them and set the status; the check closes its own tasks once the problem has gone.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "improvement-tasks".
