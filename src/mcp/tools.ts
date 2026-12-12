@@ -1,6 +1,6 @@
 /**
  * Techies Help tools for AI agents (competitive improvements §5). One registry, used by:
- * - packages/mcp: the local MCP server (`npx @techieshelp/mcp`), which runs on the user's machine over stdio;
+ * - packages/mcp: the local MCP server (`npx @techieshelp.com/mcp`), which runs on the user's machine over stdio;
  * - the site: the /mcp page, and the "Use this from your AI assistant" line on each tool page.
  *
  * Every tool calls the same pure logic as the web tool (src/apps/*.logic.ts), so results match the site.

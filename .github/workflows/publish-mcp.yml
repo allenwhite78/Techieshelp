@@ -1,6 +1,8 @@
-# Publishes the Techies Help MCP server (packages/mcp) to npm as @techieshelp/mcp.
+# Publishes the Techies Help MCP server (packages/mcp) to npm as @techieshelp.com/mcp.
 # Run it by pushing a tag mcp-v<version> that matches packages/mcp/package.json, e.g. mcp-v0.1.0,
-# or from the Actions tab. Needs the NPM_TOKEN repository secret (an npm automation token for the techieshelp org).
+# or from the Actions tab. npm sign-in: trusted publishing (OIDC, no token) once it's set up on npmjs.com for this
+# workflow; until then the NPM_TOKEN repository secret (a granular token with bypass 2FA), used for the first release
+# only, since a trusted publisher can only be added to a package that exists. Delete the token after that.
 # After npm, it registers the server in the official MCP Registry as com.techieshelp/tools, proving the domain
 # with the TXT record on techieshelp.com and the MCP_REGISTRY_PRIVATE_KEY secret (README: "MCP Registry").
 # A registry failure is reported but never undoes or fails the npm release; re-run from the Actions tab.
@@ -24,6 +26,8 @@ jobs:
           node-version: 22
           cache: npm
           registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@11
       - run: npm ci --no-audit --no-fund
       - name: Tag matches the package version
         if: startsWith(github.ref, 'refs/tags/')
@@ -38,13 +42,16 @@ jobs:
         working-directory: packages/mcp
         run: |
           v=$(node -p "require('./package.json').version")
-          if npm view "@techieshelp/mcp@$v" version >/dev/null 2>&1; then
-            echo "@techieshelp/mcp@$v is already on npm, so only the registry step runs (a re-run)."
+          if npm view "@techieshelp.com/mcp@$v" version >/dev/null 2>&1; then
+            echo "@techieshelp.com/mcp@$v is already on npm, so only the registry step runs (a re-run)."
           else
-            npm publish --access public --provenance
+            # Provenance needs a public repository; it's skipped while the repo is private.
+            if [ "$REPO_PRIVATE" = "true" ]; then npm publish --access public; else npm publish --access public --provenance; fi
           fi
         env:
+          # Empty once NPM_TOKEN is deleted: npm then signs in with trusted publishing (OIDC).
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
       - name: Register in the official MCP Registry
         id: registry
         continue-on-error: true

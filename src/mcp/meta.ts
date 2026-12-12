@@ -3,7 +3,7 @@
  * Set MCP_RELEASED to true in the same PR that follows the first `npm publish`: until then /mcp is noindex
  * and the tool pages say "coming soon", so nobody copies an install command that doesn't work yet.
  */
-export const MCP_PACKAGE = '@techieshelp/mcp'
+export const MCP_PACKAGE = '@techieshelp.com/mcp'
 export const MCP_RELEASED = false
 export const MCP_COMMAND = `npx -y ${MCP_PACKAGE}`
 
