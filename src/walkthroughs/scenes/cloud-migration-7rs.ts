@@ -83,5 +83,5 @@ export const cloudMigration7rs: Scene = {
     },
   ],
   transcript: 'The 7 Rs (retire, retain, rehost, relocate, repurchase, replatform and refactor) are the migration strategies described in AWS Prescriptive Guidance, building on Gartner’s earlier 5 Rs. Product names are examples of each approach, not recommendations. The order system is fictional.',
-  related: { tools: ['migration-wave-planner'], walkthroughs: ['application-portfolio-time', 'strangler-fig-migration', 'cloud-landing-zones-compared'] },
+  related: { tools: ['migration-wave-planner', 'vmware-exit-calculator', 'vm-size-converter'], walkthroughs: ['application-portfolio-time', 'strangler-fig-migration', 'cloud-landing-zones-compared'] },
 }

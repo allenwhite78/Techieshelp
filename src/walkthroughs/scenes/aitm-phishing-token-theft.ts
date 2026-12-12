@@ -72,5 +72,5 @@ export const aitmPhishingTokenTheft: Scene = {
     },
   ],
   transcript: 'Adversary-in-the-middle phishing as described by Microsoft’s threat intelligence reporting and CISA’s guidance on phishing-resistant MFA: a relay proxying the legitimate sign-in, session cookie theft and replay, and the mitigations of phishing-resistant authentication, Conditional Access device requirements, token protection, risk-based detection, continuous access evaluation and session revocation. Defensive explanation only, in our own words; names are fictional.',
-  related: { tools: ['phishing-triage-checklist', 'conditional-access-planner', 'incident-response-playbooks'], articles: ['incident-response-first-hour-m365-phishing-ransomware', 'identity-architecture-oidc-saml-zero-trust'], walkthroughs: ['passkeys-webauthn', 'mfa-number-matching', 'intune-compliance-conditional-access'] },
+  related: { tools: ['phishing-triage-checklist', 'conditional-access-planner', 'incident-response-playbooks', 'email-header-analyzer'], articles: ['incident-response-first-hour-m365-phishing-ransomware', 'identity-architecture-oidc-saml-zero-trust'], walkthroughs: ['passkeys-webauthn', 'mfa-number-matching', 'intune-compliance-conditional-access'] },
 }

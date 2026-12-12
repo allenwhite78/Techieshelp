@@ -73,5 +73,5 @@ export const containerBuildDeploy: Scene = {
       actions: [{ do: 'highlight', target: ['registry', 'gitops', 'cluster'], colour: 'lime' }],
     },
   ],
-  related: { tools: [], articles: [], walkthroughs: ['kubernetes-service-request', 'blue-green-vs-canary', 'cicd-pipeline-stages'] },
+  related: { tools: ['docker-compose-builder'], articles: [], walkthroughs: ['kubernetes-service-request', 'blue-green-vs-canary', 'cicd-pipeline-stages'] },
 }

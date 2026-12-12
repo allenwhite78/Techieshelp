@@ -97,5 +97,5 @@ export const privateEndpointDns: Scene = {
       actions: [{ do: 'highlight', target: ['zone', 'resolver', 'ondns'], colour: 'amber' }],
     },
   ],
-  related: { tools: ['dns-record-generator'], articles: ['dns-records-explained'], walkthroughs: ['dns-resolution', 'azure-hub-spoke-packet-path'] },
+  related: { tools: ['dns-record-generator', 'dns-lookup'], articles: ['dns-records-explained'], walkthroughs: ['dns-resolution', 'azure-hub-spoke-packet-path'] },
 }

@@ -83,5 +83,5 @@ export const bgpRoutePropagation: Scene = {
       actions: [{ do: 'highlight', target: ['b', 'c'], colour: 'lime' }, { do: 'badge', target: 'b', text: 'Filter customer routes', tone: 'ok', place: 'top-left' }],
     },
   ],
-  related: { tools: ['cidr-subnet-planner'], articles: [], walkthroughs: ['dns-resolution', 'vpn-vs-ztna'] },
+  related: { tools: ['cidr-subnet-planner', 'route-summarisation-calculator'], articles: [], walkthroughs: ['dns-resolution', 'vpn-vs-ztna'] },
 }

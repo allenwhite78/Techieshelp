@@ -94,5 +94,5 @@ export const mailFlowSpfDkimDmarc: Scene = {
       actions: [{ do: 'highlight', target: 'dmarc', colour: 'amber', pulse: true }, { do: 'badge', target: 'dmarc', text: 'none → quarantine → reject', tone: 'ok', place: 'top-left' }],
     },
   ],
-  related: { tools: ['dns-record-generator'], articles: ['dns-records-explained'], walkthroughs: ['exchange-hybrid-mail-routing', 'dns-resolution'] },
+  related: { tools: ['dns-record-generator', 'email-auth-record-generator', 'mail-flow-troubleshooter', 'reverse-dns-checker', 'email-header-analyzer'], articles: ['dns-records-explained'], walkthroughs: ['exchange-hybrid-mail-routing', 'dns-resolution'] },
 }

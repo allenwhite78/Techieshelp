@@ -88,5 +88,5 @@ export const lakehouseTableFormats: Scene = {
     },
   ],
   transcript: 'Snapshots, atomic commits, optimistic concurrency, copy-on-write and merge-on-read, time travel and cleanup as found in Delta Lake, Apache Iceberg and Apache Hudi, simplified to the ideas they share and explained in our own words. Each format’s file layout and commands differ; see their documentation. The table is fictional.',
-  related: { tools: ['data-pattern-advisor'], walkthroughs: ['medallion-lakehouse', 'etl-vs-elt', 'star-schema-query'] },
+  related: { tools: ['data-pattern-advisor', 'file-format-comparer'], walkthroughs: ['medallion-lakehouse', 'etl-vs-elt', 'star-schema-query'] },
 }

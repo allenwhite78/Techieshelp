@@ -80,5 +80,5 @@ export const incidentLifecycle: Scene = {
       actions: [{ do: 'show', target: 'prob' }, { do: 'draw', edge: 'handoff', at: 400 }, { do: 'highlight', target: 'prob', colour: 'amber', at: 1100 }],
     },
   ],
-  related: { tools: [], articles: ['incident-priority-matrix-impact-urgency', 'major-incident-communication-templates'], walkthroughs: ['alert-on-call-postmortem', 'change-advisory-board'] },
+  related: { tools: ['incident-comms-builder'], articles: ['incident-priority-matrix-impact-urgency', 'major-incident-communication-templates'], walkthroughs: ['alert-on-call-postmortem', 'change-advisory-board'] },
 }

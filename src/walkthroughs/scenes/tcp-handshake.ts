@@ -80,5 +80,5 @@ export const tcpHandshake: Scene = {
       actions: [{ do: 'packet', edge: 'syn', label: 'SYN', colour: 'rose' }, { do: 'packet', edge: 'synack', label: 'RST', colour: 'rose', at: 1300 }, { do: 'badge', target: 'client', text: 'Refused or timed out', tone: 'fail', at: 2400 }],
     },
   ],
-  related: { tools: ['port-lookup', 'packet-capture-filter-builder'], articles: ['common-tcp-udp-ports-sysadmins', 'tcpdump-and-wireshark-filters', 'latency-and-tcp-throughput'], walkthroughs: ['tls-13-handshake', 'what-happens-when-you-type-a-url'] },
+  related: { tools: ['port-lookup', 'packet-capture-filter-builder', 'latency-throughput-calculator', 'mtu-mss-calculator'], articles: ['common-tcp-udp-ports-sysadmins', 'tcpdump-and-wireshark-filters', 'latency-and-tcp-throughput'], walkthroughs: ['tls-13-handshake', 'what-happens-when-you-type-a-url'] },
 }

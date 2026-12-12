@@ -86,5 +86,5 @@ export const natPortForwarding: Scene = {
       actions: [{ do: 'highlight', target: ['router', 'internet'], colour: 'amber' }],
     },
   ],
-  related: { tools: ['cidr-subnet-planner', 'port-lookup'], articles: ['common-tcp-udp-ports-sysadmins'], walkthroughs: ['vpn-vs-ztna', 'tcp-handshake'] },
+  related: { tools: ['cidr-subnet-planner', 'port-lookup', 'whats-my-ip'], articles: ['common-tcp-udp-ports-sysadmins'], walkthroughs: ['vpn-vs-ztna', 'tcp-handshake'] },
 }
