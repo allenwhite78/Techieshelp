@@ -71,6 +71,51 @@ export function updatesByFamily(r: PatchRelease): { family: FamilyId; label: str
   return FAMILY_ORDER.map((f) => ({ family: f, label: FAMILY_LABELS[f], rows: r.updates.filter((u) => u.family === f) })).filter((g) => g.rows.length)
 }
 
+/** One KB number this month, with every product row it covers (Search Console week 1, B.3: per-KB anchors). */
+export type KbEntry = {
+  kb: string
+  /** The page anchor, e.g. "kb5136059". */
+  id: string
+  kind: string
+  products: { label: string; version: string; build: string | null }[]
+  restart: string | null
+  kbUrl: string | null
+  catalogUrl: string | null
+  channels: string[]
+  prerequisites: string[]
+  knownIssueIds: string[]
+  cveCount: number
+  exploitedCount: number
+}
+
+export const kbAnchor = (kb: string) => kb.toLowerCase()
+/** "Windows 11, version 24H2" rather than "Windows 11 Windows 11, version 24H2": versions often carry the product name. */
+export const productName = (p: { label: string; version: string }) => (p.version.toLowerCase().startsWith(p.label.toLowerCase()) ? p.version : `${p.label} ${p.version}`)
+
+/** Every KB in the month once, in product order, merging rows that share a KB (some cover several versions). */
+export function kbIndex(r: PatchRelease): KbEntry[] {
+  const out = new Map<string, KbEntry>()
+  for (const g of updatesByFamily(r)) {
+    for (const u of g.rows) {
+      if (!u.kb) continue
+      let e = out.get(u.kb)
+      if (!e) {
+        e = { kb: u.kb, id: kbAnchor(u.kb), kind: u.kind, products: [], restart: u.restart, kbUrl: u.kbUrl, catalogUrl: u.catalogUrl, channels: [], prerequisites: [], knownIssueIds: [], cveCount: 0, exploitedCount: 0 }
+        out.set(u.kb, e)
+      }
+      e.products.push({ label: g.label, version: u.version, build: u.build })
+      for (const c of u.channels) if (!e.channels.includes(c)) e.channels.push(c)
+      for (const p of u.prerequisites) if (!e.prerequisites.includes(p.text)) e.prerequisites.push(p.text)
+      for (const k of u.knownIssueIds) if (!e.knownIssueIds.includes(k)) e.knownIssueIds.push(k)
+      e.cveCount = Math.max(e.cveCount, u.cveCount)
+      e.exploitedCount = Math.max(e.exploitedCount, u.exploitedCount)
+      if (!e.restart && u.restart) e.restart = u.restart
+      if (!e.catalogUrl && u.catalogUrl) e.catalogUrl = u.catalogUrl
+    }
+  }
+  return [...out.values()]
+}
+
 export function verifySnippet(u: Update): string | null {
   if (!['windows-11', 'windows-server', 'windows-10'].includes(u.family)) return null
   return windowsVerifySnippet(u.build, u.kind === 'Hotpatch' ? null : u.kb)
@@ -96,6 +141,15 @@ export function releaseMarkdown(r: PatchRelease, url: string, updated: string): 
     L.push('')
   }
   L.push(`## ${TIER_LABELS[3]}`, '', `Everything else that needs action: ${r.cves.filter((c) => cveTier(c) === 3).length} CVEs. ${r.stats.customerActionNotRequired} cloud-service CVEs need no action.`, '')
+  const kbs = kbIndex(r)
+  if (kbs.length) {
+    L.push('## KB numbers this month', '')
+    for (const k of kbs) {
+      const covers = k.products.map((p) => `${productName(p)}${p.build ? ` (build ${p.build})` : ''}`).join('; ')
+      L.push(`- **${k.kb}** (${k.kind.toLowerCase()}): ${covers}. ${k.cveCount} CVE${k.cveCount === 1 ? '' : 's'}${k.exploitedCount ? `, ${k.exploitedCount} exploited` : ''}.${k.restart ? ` Restart: ${k.restart}.` : ''}${k.channels.length ? ` Install via ${k.channels.join(', ')}.` : ''}${k.kbUrl ? ` [Microsoft's KB](${k.kbUrl})` : ''}`)
+    }
+    L.push('')
+  }
   L.push('## Updates by product', '')
   for (const g of updatesByFamily(r)) {
     L.push(`### ${g.label}`, '', '| Version | Update | KB | Build | Restart | CVEs |', '|---|---|---|---|---|---|')
