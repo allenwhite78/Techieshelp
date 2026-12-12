@@ -18,7 +18,7 @@ describe('MCP server (stdio)', () => {
     const r = await client.callTool({ name: 'subnet_info', arguments: { cidr: '10.0.0.0/24' } })
     const text = (r.content as { type: string; text: string }[])[0]!.text
     expect(text).toContain('broadcast: 10.0.0.255')
-    expect(text).toContain('https://techieshelp.com/apps/cidr-subnet-planner')
+    expect(text).toContain('https://techieshelp.com/apps/cidr-subnet-planner?utm_source=mcp&utm_medium=ai-assistant&utm_campaign=cidr-subnet-planner')
     const bad = await client.callTool({ name: 'subnet_info', arguments: { cidr: 'nope' } })
     expect(bad.isError).toBe(true)
     await client.close()
