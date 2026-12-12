@@ -9,8 +9,8 @@ export type GuidePlanStatus = 'planned' | 'in-development' | 'live'
 export type GuidePlan = {
   slug: string
   title: string
-  /** D = deadline and 2027 guides, M = MCP guides (content plan, 12 Dec 2026), written ahead of the G waves. */
-  wave: 'D' | 'M' | 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8'
+  /** D = deadline and 2027 guides, M = MCP guides, V = VMware exit and virtualisation guides (content plan, 12 Dec 2026), written ahead of the G waves. */
+  wave: 'D' | 'M' | 'V' | 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8'
   category: GuideCategory
   guideType: GuideType
   vendors: string[]
@@ -86,6 +86,9 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'automate-certificate-renewal', title: 'Automate TLS certificate renewal before the 2027 100-day limit', wave: 'D', category: 'linux-devops', guideType: 'operate', vendors: ['lets-encrypt', 'azure'], status: 'live', notation: 'network' },
   { slug: 'sql-server-2017-upgrade', title: 'SQL Server 2017 end of support 2027: upgrade to SQL Server 2025', wave: 'D', category: 'windows-server', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
   { slug: 'windows-11-24h2-feature-update-intune', title: 'Windows 11 24H2 end of servicing 2027: move Enterprise devices on with Intune', wave: 'D', category: 'windows', guideType: 'operate', vendors: ['microsoft'], status: 'live', notation: 'network' },
+  { slug: 'vmware-to-proxmox-migration', title: 'Migrate VMware ESXi virtual machines to Proxmox VE', wave: 'V', category: 'virtualisation', guideType: 'migrate', vendors: ['proxmox'], status: 'live', notation: 'network' },
+  { slug: 'proxmox-cluster', title: 'Build a Proxmox VE cluster', wave: 'V', category: 'virtualisation', guideType: 'deploy', vendors: ['proxmox'], status: 'live', notation: 'network' },
+  { slug: 'proxmox-backup-server', title: 'Back up Proxmox VE with Proxmox Backup Server', wave: 'V', category: 'backup', guideType: 'deploy', vendors: ['proxmox'], status: 'live', notation: 'network' },
   { slug: 'mcp-server-claude-vscode', title: 'Add an MCP server to Claude Desktop, Claude Code and VS Code', wave: 'M', category: 'mcp', guideType: 'integrate', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
   { slug: 'mcp-servers-safely-organisation', title: 'Run MCP servers safely in an organisation', wave: 'M', category: 'mcp', guideType: 'baseline', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
   { slug: 'exchange-online-smtp-auth-basic', title: 'Exchange Online: move printers and apps off SMTP AUTH Basic authentication', wave: 'D', category: 'email', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
