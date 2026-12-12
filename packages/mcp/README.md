@@ -55,9 +55,9 @@ claude mcp add techieshelp -- npx -y @techieshelp.com/mcp
 }
 ```
 
-### Cursor
+### Grok Build desktop (formerly Cursor)
 
-~/.cursor/mcp.json (or .cursor/mcp.json in a project):
+~/.cursor/mcp.json (or .cursor/mcp.json in a project). The app was renamed in November 2026; it still reads these files. In the Grok Build terminal, run: grok mcp add:
 
 ```json
 {
