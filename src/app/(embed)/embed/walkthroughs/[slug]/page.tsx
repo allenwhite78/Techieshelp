@@ -19,13 +19,15 @@ export default async function EmbedWalkthrough({ params, searchParams }: P) {
   const [w, query] = await Promise.all([getWalkthrough(slug), searchParams])
   const scene = getScene(slug)
   if (!w || !scene || w.status === 'planned') notFound()
+  // ?preview=1 is the home page hero: just the animated diagram, looping, with no captions or controls.
+  const preview = query.preview === '1'
   return (
-    <main className="embed-main">
+    <main className={`embed-main${preview ? ' embed-preview' : ''}`}>
       <h1 className="sr-only">{scene.title}</h1>
-      <WalkthroughPlayer scene={scene} query={query} embed autoplay={query.autoplay === '1'} />
-      <p className="embed-credit">
+      <WalkthroughPlayer scene={scene} query={query} embed autoplay={preview || query.autoplay === '1'} loop={preview} />
+      {!preview && <p className="embed-credit">
         <a href={absoluteUrl(`/walkthroughs/${slug}`)} target="_blank" rel="noopener">{scene.title}</a> · <a href={absoluteUrl('/')} target="_blank" rel="noopener">techieshelp.com</a>
-      </p>
+      </p>}
     </main>
   )
 }
