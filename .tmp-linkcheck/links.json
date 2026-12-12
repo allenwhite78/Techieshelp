@@ -1,0 +1,829 @@
+{
+"http://127.0.0.1:3000": [
+"reverse-proxy-configuration-guide.md"
+],
+"https://$host$request_uri": [
+"reverse-proxy-configuration-guide.md"
+],
+"https://www.rfc-editor.org/rfc/rfc9293": [
+"why-first-https-visit-is-slower.md"
+],
+"https://www.rfc-editor.org/rfc/rfc8446": [
+"tls-versions-cipher-suites.ts",
+"why-first-https-visit-is-slower.md"
+],
+"https://www.rfc-editor.org/rfc/rfc5246": [
+"why-first-https-visit-is-slower.md"
+],
+"https://www.rfc-editor.org/rfc/rfc1034": [
+"why-dns-changes-take-time-to-reach-everyone.md",
+"why-first-https-visit-is-slower.md"
+],
+"https://www.rfc-editor.org/rfc/rfc9113": [
+"why-first-https-visit-is-slower.md"
+],
+"https://www.rfc-editor.org/rfc/rfc9000": [
+"why-first-https-visit-is-slower.md"
+],
+"https://user:pass@host": [
+"finding-secrets-in-code-and-logs.md",
+"redact-logs-before-pasting-into-ai.md"
+],
+"https://evil.com": [
+"extracting-defanging-iocs.md"
+],
+"https://login-micros0ft.com/auth?u=abc": [
+"extracting-defanging-iocs.md"
+],
+"https://www.rfc-editor.org/rfc/rfc1035": [
+"dns-record-types.ts",
+"why-dns-changes-take-time-to-reach-everyone.md"
+],
+"https://www.rfc-editor.org/rfc/rfc2308": [
+"why-dns-changes-take-time-to-reach-everyone.md"
+],
+"https://www.rfc-editor.org/rfc/rfc8767": [
+"why-dns-changes-take-time-to-reach-everyone.md"
+],
+"https://www.googletagmanager.com": [
+"security-headers-csp-hsts-guide.md"
+],
+"https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xed--unmountable-boot-volume": [
+"windows-error-codes-hresult-bsod.md"
+],
+"https://www.rfc-editor.org/rfc/rfc4120": [
+"how-kerberos-avoids-sending-your-password.md",
+"kerberos-ntlm.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc3962": [
+"how-kerberos-avoids-sending-your-password.md"
+],
+"https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview": [
+"how-kerberos-avoids-sending-your-password.md"
+],
+"https://attack.mitre.org/techniques/T1558/003/": [
+"how-kerberos-avoids-sending-your-password.md"
+],
+"https://attack.mitre.org/techniques/T1558/004/": [
+"how-kerberos-avoids-sending-your-password.md"
+],
+"https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/maximum-tolerance-for-computer-clock-synchronization": [
+"how-kerberos-avoids-sending-your-password.md"
+],
+"https://app.contoso.com/api/orders": [
+"http-status-codes-troubleshooting-502-504.md"
+],
+"http://backend:8080": [
+"compare-config-files-diff.md"
+],
+"http://backend:8008": [
+"compare-config-files-diff.md"
+],
+"https://docs.docker.com/reference/cli/docker/": [
+"docker.ts"
+],
+"https://docs.docker.com/reference/dockerfile/": [
+"docker.ts"
+],
+"https://docs.docker.com/reference/cli/docker/compose/": [
+"docker.ts"
+],
+"https://docs.docker.com/engine/storage/volumes/": [
+"docker.ts"
+],
+"https://learn.microsoft.com/cli/azure/reference-index": [
+"azure-cli.ts"
+],
+"https://learn.microsoft.com/cli/azure/authenticate-azure-cli": [
+"azure-cli.ts"
+],
+"https://learn.microsoft.com/cli/azure/query-azure-cli": [
+"azure-cli.ts"
+],
+"https://learn.microsoft.com/cli/azure/deployment/group": [
+"azure-cli.ts"
+],
+"https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml": [
+"common-ports.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc6335": [
+"common-ports.ts"
+],
+"https://learn.microsoft.com/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements": [
+"common-ports.ts",
+"kerberos-ntlm.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc8314": [
+"common-ports.ts"
+],
+"https://learn.microsoft.com/azure/azure-resource-manager/bicep/overview": [
+"bicep.ts"
+],
+"https://learn.microsoft.com/azure/azure-resource-manager/bicep/file": [
+"bicep.ts"
+],
+"https://learn.microsoft.com/azure/azure-resource-manager/bicep/parameter-files": [
+"bicep.ts"
+],
+"https://learn.microsoft.com/azure/azure-resource-manager/bicep/deploy-what-if": [
+"bicep.ts"
+],
+"https://awscli.amazonaws.com/v2/documentation/api/latest/index.html": [
+"aws-cli.ts"
+],
+"https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html": [
+"aws-cli.ts",
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html": [
+"aws-cli.ts"
+],
+"https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html": [
+"aws-cli.ts"
+],
+"https://learn.microsoft.com/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor": [
+"windows-security-event-ids.ts"
+],
+"https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624": [
+"windows-security-event-ids.ts"
+],
+"https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625": [
+"windows-security-event-ids.ts"
+],
+"https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/advanced-security-audit-policy-settings": [
+"windows-security-event-ids.ts"
+],
+"https://man.openbsd.org/ssh": [
+"ssh-config.ts"
+],
+"https://man.openbsd.org/ssh_config": [
+"ssh-config.ts"
+],
+"https://man.openbsd.org/sshd_config": [
+"ssh-config.ts"
+],
+"https://man.openbsd.org/ssh-keygen": [
+"ssh-config.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc9110#name-status-codes": [
+"http-status-codes.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc6585": [
+"http-status-codes.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc7725": [
+"http-status-codes.ts"
+],
+"https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml": [
+"http-status-codes.ts"
+],
+"https://publications.opengroup.org/c260": [
+"archimate-3-2-to-4-changes.ts",
+"archimate-4-notation.ts"
+],
+"https://pubs.opengroup.org/architecture/archimate32-doc/": [
+"archimate-3-2-to-4-changes.ts",
+"archimate-notation.ts"
+],
+"https://bizzdesign.com/blog/archimate-4-changes": [
+"archimate-3-2-to-4-changes.ts",
+"archimate-4-notation.ts"
+],
+"https://guides.visual-paradigm.com/whats-new-in-archimate-4-evolution-of-enterprise-architecture/": [
+"archimate-3-2-to-4-changes.ts",
+"archimate-4-notation.ts"
+],
+"https://www.opengroup.org/togaf": [
+"togaf-adm.ts"
+],
+"https://publications.opengroup.org/togaf-library": [
+"togaf-adm.ts"
+],
+"https://learn.microsoft.com/windows-server/security/kerberos/kerberos-authentication-overview": [
+"kerberos-ntlm.ts"
+],
+"https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4768": [
+"kerberos-ntlm.ts"
+],
+"https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4776": [
+"kerberos-ntlm.ts"
+],
+"https://learn.microsoft.com/windows/whats-new/deprecated-features": [
+"kerberos-ntlm.ts"
+],
+"https://learn.microsoft.com/kusto/query/": [
+"kql.ts"
+],
+"https://learn.microsoft.com/kusto/query/kql-quick-reference": [
+"kql.ts"
+],
+"https://learn.microsoft.com/kusto/query/best-practices": [
+"kql.ts"
+],
+"https://learn.microsoft.com/azure/azure-monitor/reference/tables/signinlogs": [
+"kql.ts"
+],
+"https://learn.microsoft.com/azure/architecture/aws-professional/": [
+"cloud-service-equivalents.ts"
+],
+"https://cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison": [
+"cloud-service-equivalents.ts"
+],
+"https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html": [
+"cloud-service-equivalents.ts"
+],
+"http://www.w3.org/2000/svg": [
+"osi-tcp-ip-models.ts",
+"sql-joins.ts"
+],
+"https://www.iso.org/standard/20269.html": [
+"osi-tcp-ip-models.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc1122": [
+"osi-tcp-ip-models.ts"
+],
+"https://learn.microsoft.com/windows/release-health/windows11-release-information": [
+"windows-build-numbers.ts"
+],
+"https://learn.microsoft.com/windows/release-health/release-information": [
+"windows-build-numbers.ts"
+],
+"https://learn.microsoft.com/windows/release-health/windows-server-release-info": [
+"windows-build-numbers.ts"
+],
+"https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-monthly-updates-explained/3773544": [
+"windows-build-numbers.ts"
+],
+"https://learn.microsoft.com/windows/deployment/update/catalog-checkpoint-cumulative-updates": [
+"windows-build-numbers.ts"
+],
+"https://learn.microsoft.com/windows/whats-new/extended-security-updates": [
+"windows-build-numbers.ts"
+],
+"https://git-scm.com/docs": [
+"git.ts"
+],
+"https://git-scm.com/book/en/v2": [
+"git.ts"
+],
+"https://git-scm.com/docs/git-restore": [
+"git.ts"
+],
+"https://git-scm.com/docs/git-reset": [
+"git.ts"
+],
+"https://developer.hashicorp.com/terraform/cli/commands": [
+"terraform.ts"
+],
+"https://developer.hashicorp.com/terraform/language": [
+"terraform.ts"
+],
+"https://developer.hashicorp.com/terraform/language/state": [
+"terraform.ts"
+],
+"https://developer.hashicorp.com/terraform/language/import": [
+"terraform.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc2181": [
+"dns-record-types.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc2782": [
+"dns-record-types.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc8659": [
+"dns-record-types.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc9460": [
+"dns-record-types.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc4034": [
+"dns-record-types.ts"
+],
+"https://learn.microsoft.com/powershell/module/dnsclient/resolve-dnsname": [
+"dns-record-types.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc8996": [
+"tls-versions-cipher-suites.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc9325": [
+"tls-versions-cipher-suites.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc7465": [
+"tls-versions-cipher-suites.ts"
+],
+"https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-4": [
+"tls-versions-cipher-suites.ts"
+],
+"https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/": [
+"tls-versions-cipher-suites.ts"
+],
+"https://learn.microsoft.com/powershell/module/tls/get-tlsciphersuite": [
+"tls-versions-cipher-suites.ts"
+],
+"https://learn.microsoft.com/entra/identity/conditional-access/overview": [
+"conditional-access-building-blocks.ts"
+],
+"https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies": [
+"conditional-access-building-blocks.ts"
+],
+"https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-grant": [
+"conditional-access-building-blocks.ts"
+],
+"https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-session": [
+"conditional-access-building-blocks.ts"
+],
+"https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access": [
+"conditional-access-building-blocks.ts"
+],
+"https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions": [
+"regular-expressions.ts"
+],
+"https://docs.python.org/3/library/re.html": [
+"regular-expressions.ts"
+],
+"https://learn.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference": [
+"regular-expressions.ts"
+],
+"https://www.gnu.org/software/grep/manual/html_node/Regular-Expressions.html": [
+"regular-expressions.ts"
+],
+"https://github.com/google/re2/wiki/Syntax": [
+"regular-expressions.ts"
+],
+"https://www.opengroup.org/archimate-forum/archimate-overview": [
+"archimate-notation.ts"
+],
+"https://vimhelp.org/quickref.txt.html": [
+"vim.ts"
+],
+"https://vimhelp.org/editing.txt.html": [
+"vim.ts"
+],
+"https://vimhelp.org/change.txt.html#%3Asubstitute": [
+"vim.ts"
+],
+"https://learn.microsoft.com/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing": [
+"group-policy-processing.ts"
+],
+"https://learn.microsoft.com/troubleshoot/windows-server/group-policy/loopback-processing-of-group-policy": [
+"group-policy-processing.ts"
+],
+"https://learn.microsoft.com/windows-server/administration/windows-commands/gpresult": [
+"group-policy-processing.ts"
+],
+"https://learn.microsoft.com/windows/client-management/mdm/policy-csp-admx-grouppolicy": [
+"group-policy-processing.ts"
+],
+"https://www.freedesktop.org/software/systemd/man/latest/systemctl.html": [
+"systemd-journalctl.ts"
+],
+"https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html": [
+"systemd-journalctl.ts"
+],
+"https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html": [
+"systemd-journalctl.ts"
+],
+"https://www.freedesktop.org/software/systemd/man/latest/journalctl.html": [
+"systemd-journalctl.ts"
+],
+"https://www.gnu.org/software/coreutils/manual/html_node/File-permissions.html": [
+"linux-permissions-chmod.ts"
+],
+"https://man7.org/linux/man-pages/man1/chmod.1.html": [
+"linux-permissions-chmod.ts"
+],
+"https://man7.org/linux/man-pages/man2/umask.2.html": [
+"linux-permissions-chmod.ts"
+],
+"https://man7.org/linux/man-pages/man5/acl.5.html": [
+"linux-permissions-chmod.ts"
+],
+"https://www.postgresql.org/docs/current/tutorial-join.html": [
+"sql-joins.ts"
+],
+"https://www.postgresql.org/docs/current/queries-table-expressions.html": [
+"sql-joins.ts"
+],
+"https://learn.microsoft.com/sql/relational-databases/performance/joins": [
+"sql-joins.ts"
+],
+"https://man7.org/linux/man-pages/man5/crontab.5.html": [
+"cron-syntax.ts"
+],
+"https://man7.org/linux/man-pages/man1/crontab.1.html": [
+"cron-syntax.ts"
+],
+"https://pubs.opengroup.org/onlinepubs/9799919799/utilities/crontab.html": [
+"cron-syntax.ts"
+],
+"https://learn.microsoft.com/windows-server/administration/windows-commands/robocopy": [
+"robocopy.ts"
+],
+"https://learn.microsoft.com/troubleshoot/windows-server/backup-and-storage/return-codes-used-robocopy-utility": [
+"robocopy.ts"
+],
+"https://learn.microsoft.com/powershell/exchange/connect-to-exchange-online-powershell": [
+"exchange-online-powershell.ts"
+],
+"https://learn.microsoft.com/powershell/exchange/exchange-online-powershell-v2": [
+"exchange-online-powershell.ts"
+],
+"https://learn.microsoft.com/powershell/module/exchangepowershell/get-messagetracev2": [
+"exchange-online-powershell.ts"
+],
+"https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients": [
+"exchange-online-powershell.ts"
+],
+"https://kubernetes.io/docs/reference/kubectl/quick-reference/": [
+"kubectl.ts"
+],
+"https://kubernetes.io/docs/reference/kubectl/generated/": [
+"kubectl.ts"
+],
+"https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/": [
+"kubectl.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc7208": [
+"spf-dkim-dmarc.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc6376": [
+"spf-dkim-dmarc.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc8301": [
+"spf-dkim-dmarc.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc7489": [
+"spf-dkim-dmarc.ts"
+],
+"https://learn.microsoft.com/defender-office-365/email-authentication-spf-configure": [
+"spf-dkim-dmarc.ts"
+],
+"https://support.google.com/a/answer/81126": [
+"spf-dkim-dmarc.ts"
+],
+"https://www.gnu.org/software/bash/manual/bash.html": [
+"bash-one-liners.ts"
+],
+"https://www.gnu.org/software/findutils/manual/html_mono/find.html": [
+"bash-one-liners.ts"
+],
+"https://www.gnu.org/software/grep/manual/grep.html": [
+"bash-one-liners.ts"
+],
+"https://www.gnu.org/software/gawk/manual/gawk.html": [
+"bash-one-liners.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc4632": [
+"subnetting-cidr.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc1918": [
+"subnetting-cidr.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc6890": [
+"subnetting-cidr.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc3021": [
+"subnetting-cidr.ts"
+],
+"https://learn.microsoft.com/azure/virtual-network/virtual-networks-faq": [
+"subnetting-cidr.ts"
+],
+"https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html": [
+"subnetting-cidr.ts"
+],
+"https://www.rfc-editor.org/rfc/rfc4291": [
+"subnetting-cidr.ts"
+],
+"https://learn.microsoft.com/powershell/scripting/overview": [
+"powershell-essentials.ts"
+],
+"https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_pipelines": [
+"powershell-essentials.ts"
+],
+"https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_comparison_operators": [
+"powershell-essentials.ts"
+],
+"https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_try_catch_finally": [
+"powershell-essentials.ts"
+],
+"https://c4model.com/": [
+"c4-model.ts"
+],
+"https://c4model.com/diagrams": [
+"c4-model.ts"
+],
+"https://c4model.com/diagrams/notation": [
+"c4-model.ts"
+],
+"https://learn.microsoft.com/powershell/microsoftgraph/overview": [
+"graph-powershell-m365.ts"
+],
+"https://learn.microsoft.com/powershell/microsoftgraph/authentication-commands": [
+"graph-powershell-m365.ts"
+],
+"https://learn.microsoft.com/powershell/microsoftgraph/find-mg-graph-command": [
+"graph-powershell-m365.ts"
+],
+"https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell": [
+"graph-powershell-m365.ts"
+],
+"https://learn.microsoft.com/en-us": [
+"azure-app-service-vnet-integration.ts",
+"azure-arc-servers.ts",
+"azure-backup-vms.ts",
+"azure-bastion.ts",
+"azure-budgets-cost-alerts.ts",
+"azure-hub-and-spoke-network.ts",
+"azure-key-vault-managed-identity.ts",
+"azure-log-analytics-alerts.ts",
+"azure-private-endpoint-dns.ts",
+"azure-static-web-apps-entra-sign-in.ts",
+"conditional-access-baseline.ts",
+"defender-antivirus-asr-baseline.ts",
+"defender-endpoint-onboarding-intune.ts",
+"defender-for-cloud-baseline.ts",
+"defender-office-365-preset-policies.ts",
+"entra-access-reviews.ts",
+"entra-app-secret-certificate-rotation.ts",
+"entra-b2b-guest-settings.ts",
+"entra-break-glass-accounts.ts",
+"entra-id-tenant-security-baseline.ts",
+"entra-saml-sso-enterprise-app.ts",
+"entra-self-service-password-reset.ts",
+"exchange-online-spf-dkim-dmarc.ts",
+"exchange-shared-room-mailboxes.ts",
+"fortigate-azure-site-to-site-vpn.ts",
+"intune-app-protection-policies.ts",
+"intune-bitlocker.ts",
+"intune-macos-enrolment.ts",
+"intune-windows-laps.ts",
+"intune-windows-update-rings-autopatch.ts",
+"purview-data-loss-prevention.ts",
+"purview-retention-policies.ts",
+"purview-sensitivity-labels.ts",
+"teams-external-access-guest-settings.ts"
+],
+"https://entra.microsoft.com": [
+"entra-break-glass-accounts.ts",
+"entra-id-tenant-security-baseline.ts"
+],
+"https://learn.microsoft.com/en-us/exchange/hybrid-deployment": [
+"exchange-hybrid.ts"
+],
+"https://learn.microsoft.com/en-us/troubleshoot/exchange/administration/exchange-2019-2016-end-of-support": [
+"exchange-hybrid.ts"
+],
+"https://learn.microsoft.com/en-us/exchange/hybrid-deployment-prerequisites": [
+"exchange-hybrid.ts"
+],
+"https://learn.microsoft.com/en-us/exchange/hybrid-configuration-wizard": [
+"exchange-hybrid.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/get-hybridconfiguration": [
+"exchange-hybrid.ts"
+],
+"https://docs.github.com/en": [
+"github-actions-pull-only-deploy.ts"
+],
+"https://github.com/docker/metadata-action": [
+"github-actions-pull-only-deploy.ts"
+],
+"https://docs.docker.com/reference/cli/docker/compose/pull/": [
+"github-actions-pull-only-deploy.ts"
+],
+"https://docs.docker.com/reference/cli/docker/compose/up/": [
+"github-actions-pull-only-deploy.ts"
+],
+"https://docs.aws.amazon.com/IAM/latest/UserGuide": [
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/cli/latest/reference": [
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/singlesignon/latest/userguide/enable-identity-center.html": [
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/singlesignon/latest/userguide/getting-started.html": [
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html": [
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail-by-using-the-aws-cli-create-trail.html": [
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_settingup.html": [
+"aws-new-account-lockdown.ts"
+],
+"https://docs.aws.amazon.com/AmazonS3/latest/userguide/configuring-block-public-access-account.html": [
+"aws-new-account-lockdown.ts"
+],
+"https://learn.microsoft.com/en-us/azure/vpn-gateway": [
+"azure-site-to-site-vpn-gateway.ts"
+],
+"https://learn.microsoft.com/en-us/cli/azure/network": [
+"azure-site-to-site-vpn-gateway.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/storage/dfs-namespaces": [
+"dfs-namespaces.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/dfsn/new-dfsnroot": [
+"dfs-namespaces.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/dfsn/new-dfsnfolder": [
+"dfs-namespaces.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/networking": [
+"windows-server-dns-dhcp.ts"
+],
+"https://learn.microsoft.com/en-us/sharepoint": [
+"sharepoint-onedrive-external-sharing.ts"
+],
+"https://contoso.sharepoint.com/sites/hr": [
+"sharepoint-onedrive-external-sharing.ts"
+],
+"https://[a-z0-9-": [
+"purview-sensitivity-labels.ts",
+"sharepoint-onedrive-external-sharing.ts"
+],
+"https://graph.microsoft.com/v1.0/policies/defaultAppManagementPolicy": [
+"entra-app-secret-certificate-rotation.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/grouppolicy": [
+"group-policy-security-baseline.ts"
+],
+"https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/security-compliance-toolkit-10": [
+"group-policy-security-baseline.ts"
+],
+"https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines": [
+"group-policy-security-baseline.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult": [
+"group-policy-security-baseline.ts",
+"wsus-windows-updates.ts"
+],
+"https://learn.microsoft.com/en-us/entra/identity/authentication": [
+"entra-mfa-passkey-rollout.ts"
+],
+"https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access": [
+"entra-mfa-passkey-rollout.ts",
+"entra-privileged-identity-management.ts"
+],
+"https://graph.microsoft.com/beta/identity/conditionalAccess/authenticationStrength/policies?": [
+"conditional-access-baseline.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/identity/ad-ds": [
+"active-directory-new-forest.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsforest": [
+"active-directory-new-forest.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/addsdeployment/uninstall-addsdomaincontroller": [
+"active-directory-new-forest.ts"
+],
+"https://learn.microsoft.com/en-us/azure/site-recovery": [
+"azure-site-recovery.ts"
+],
+"https://azure.microsoft.com/en-gb/pricing/details/site-recovery/": [
+"azure-site-recovery.ts"
+],
+"https://contoso-admin.sharepoint.com": [
+"purview-sensitivity-labels.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/activedirectory": [
+"domain-controller-upgrade.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/addsdeployment": [
+"domain-controller-upgrade.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers": [
+"domain-controller-upgrade.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dcdiag": [
+"domain-controller-upgrade.ts"
+],
+"https://learn.microsoft.com/en-us/entra/global-secure-access": [
+"entra-global-secure-access-private-access.ts"
+],
+"https://learn.microsoft.com/en-us/cli/azure": [
+"azure-landing-zone-starter.ts"
+],
+"https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/resource-org-management-groups": [
+"azure-landing-zone-starter.ts"
+],
+"https://learn.microsoft.com/en-us/azure/governance/management-groups/manage": [
+"azure-landing-zone-starter.ts"
+],
+"https://github.com/Azure/azure-policy/blob/master/built-in-policies/policyDefinitions/General/AllowedLocations_Deny.json": [
+"azure-landing-zone-starter.ts"
+],
+"https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-policies": [
+"azure-landing-zone-starter.ts"
+],
+"https://caddyserver.com/docs": [
+"caddy-reverse-proxy-automatic-https.ts"
+],
+"https://dl.cloudsmith.io/public/caddy/stable/gpg.key": [
+"caddy-reverse-proxy-automatic-https.ts"
+],
+"https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt": [
+"caddy-reverse-proxy-automatic-https.ts"
+],
+"https://acme-staging-v02.api.letsencrypt.org/directory": [
+"caddy-reverse-proxy-automatic-https.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy": [
+"wsus-windows-updates.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server": [
+"wsus-windows-updates.ts"
+],
+"https://your-server:8531": [
+"wsus-windows-updates.ts"
+],
+"https://login.microsoftonline.com/": [
+"azure-static-web-apps-entra-sign-in.ts"
+],
+"https://learn.microsoft.com/en-us/autopilot": [
+"intune-windows-autopilot.ts"
+],
+"https://learn.microsoft.com/en-us/intune/device-enrollment/windows/enable-automatic-mdm": [
+"intune-windows-autopilot.ts"
+],
+"https://docs.fortinet.com/document": [
+"fortigate-azure-site-to-site-vpn.ts"
+],
+"https://learn.microsoft.com/en-us/intune/device-security/compliance": [
+"intune-compliance-conditional-access.ts"
+],
+"https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance": [
+"intune-compliance-conditional-access.ts"
+],
+"https://graph.microsoft.com/v1.0/directoryObjects/$($user.Id": [
+"entra-b2b-guest-settings.ts"
+],
+"https://mysignins.microsoft.com/security-info": [
+"entra-break-glass-accounts.ts"
+],
+"https://learn.microsoft.com/en-us/azure/aks": [
+"aks-baseline-cluster.ts"
+],
+"https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management": [
+"entra-privileged-identity-management.ts"
+],
+"https://learn.microsoft.com/en-us/entra/id-governance/licensing-fundamentals": [
+"entra-privileged-identity-management.ts"
+],
+"https://docs.opnsense.org/manual": [
+"opnsense-baseline.ts"
+],
+"https://your": [
+"opnsense-baseline.ts"
+],
+"https://learn.microsoft.com/en-us/cli/azure/group?view=azure-cli-latest": [
+"azure-hub-and-spoke-network.ts"
+],
+"https://[^": [
+"entra-saml-sso-enterprise-app.ts",
+"entra-self-service-password-reset.ts"
+],
+"https://aka.ms/ssprsetup": [
+"entra-self-service-password-reset.ts"
+],
+"https://aka.ms/sspr": [
+"entra-self-service-password-reset.ts"
+],
+"https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/hh831348(v=ws.11": [
+"ad-cs-two-tier-pki.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/adcsdeployment/install-adcscertificationauthority": [
+"ad-cs-two-tier-pki.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil": [
+"ad-cs-two-tier-pki.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certreq_1": [
+"ad-cs-two-tier-pki.ts"
+],
+"http://pki\u2026": [
+"ad-cs-two-tier-pki.ts"
+],
+"https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync": [
+"entra-connect-cloud-sync.ts"
+],
+"https://learn.microsoft.com/en-us/powershell/module/failoverclusters": [
+"hyper-v-failover-cluster.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/failover-clustering/create-failover-cluster": [
+"hyper-v-failover-cluster.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/failover-clustering/deploy-quorum-witness": [
+"hyper-v-failover-cluster.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/get-started/install-hyper-v": [
+"hyper-v-failover-cluster.ts"
+],
+"https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-cluster-csvs": [
+"hyper-v-failover-cluster.ts"
+]
+}
