@@ -82,6 +82,16 @@ describe('CVRF normaliser on real documents', () => {
     expect(normalise([nov, extra]).cves.length).toBe(normalise([nov]).cves.length)
     expect(rawTotals([extra]).microsoft).toBe(0)
   })
+  it('a CVE published with no products yet is filed under Other, not left with no family', () => {
+    // December 2026: Microsoft revised the month with two CVEs carrying no ProductStatuses or Remediations,
+    // and the release schema (families: min 1) failed the whole month.
+    const nov = cvrf('2026-Nov')
+    const v = nov.Vulnerability!.find((x) => isMicrosoftCve(x))!
+    const bare = { ...v, ProductStatuses: [], Remediations: [] }
+    const n = normalise([{ ...nov, Vulnerability: [bare] }])
+    expect(n.cves).toHaveLength(1)
+    expect(n.cves[0]).toMatchObject({ id: v.CVE, families: ['other'], family: 'other' })
+  })
   it('reads the exploit flags string', () => {
     expect(parseFlags('Publicly Disclosed:No;Exploited:Yes;Latest Software Release:Exploitation Detected')).toEqual({ disclosed: false, exploited: true, exploitability: 'Exploitation Detected' })
     expect(parseFlags('Publicly Disclosed:Yes;Exploited:No;Latest Software Release:Exploitation More Likely')).toEqual({ disclosed: true, exploited: false, exploitability: 'Exploitation More Likely' })
@@ -94,6 +104,10 @@ describe('CVRF normaliser on real documents', () => {
     expect(classify('Microsoft Exchange Server 2019 Cumulative Update 15')).toMatchObject({ family: 'exchange' })
     expect(classify('HEIF Image Extension on Windows 11 version 24H2')).toMatchObject({ family: 'store-apps' })
     expect(classify('Something Brand New 2027')).toMatchObject({ family: 'other', known: false })
+    // Names from the December 2026 run's unknown-products warning.
+    for (const n of ['dotnet-dump', 'dotnet-debugger-extensions', 'Microsoft.PowerShell.PlatyPS 1.0', 'msquic.openssl on Linux']) expect(classify(n)).toMatchObject({ family: 'dotnet-dev', known: true })
+    expect(classify('Microsoft Tunnel VPN Gateway')).toMatchObject({ family: 'cloud', known: true })
+    for (const n of ['Linux', 'RD Core Linux SDK on Linux', 'Microsoft Identity Manager on Windows Server 2022', 'Microsoft AutoUpdate for Mac', 'kernel-mshv-6.6.137.mshv2-2.azl3.x86_64 on Azure Linux 3.0']) expect(classify(n)).toMatchObject({ family: 'other', known: true })
   })
 })
 
