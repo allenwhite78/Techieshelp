@@ -40,18 +40,25 @@ describe('convert32to4', () => {
     expect(model.version).toBe('4')
     for (const e of model.elements) expect(inVersion(ELEMENT[e.type], '4'), e.type).toBe(true)
     const t = Object.fromEntries(model.elements.map((e) => [e.id, e.type]))
-    expect(t).toMatchObject({ clerk: 'business-actor', role: 'role', proc: 'process', app: 'application-component', svc: 'service', int: 'process', rep: 'business-object', con: 'business-object' })
+    expect(t).toMatchObject({ clerk: 'business-actor', role: 'role', proc: 'process', app: 'application-component', svc: 'service', int: 'process', rep: 'material', con: 'business-object', gap: 'assessment' })
     expect(model.elements.find((e) => e.id === 'svc')!.props).toEqual({ owner: 'Fabrikam', [ORIGINAL_TYPE]: 'application-service' })
-    expect(report.changed.map((l) => l.id).sort()).toEqual(['con', 'proc', 'role', 'svc'])
+    expect(report.changed.map((l) => l.id).sort()).toEqual(['con', 'gap', 'proc', 'role', 'svc'])
     expect(report.choices.map((l) => l.id).sort()).toEqual(['int', 'rep'])
     expect(report.choices[0]!.note).toMatch(/We chose/)
   })
-  it('drops what has no replacement, with the relationships attached to it, and says why', () => {
+  it('turns a Gap into an Assessment and keeps its relationships to the Plateaus (ArchiMate 4 guidance)', () => {
     const { model, report } = convert32to4(sample())
-    expect(model.elements.find((e) => e.id === 'gap')).toBeUndefined()
-    expect(model.relationships.find((r) => r.id === 'r5')).toBeUndefined()
-    expect(report.dropped.map((l) => l.id)).toEqual(['gap', 'r5'])
-    expect(model.relationships).toHaveLength(5)
+    expect(model.elements.find((e) => e.id === 'gap')).toMatchObject({ type: 'assessment', name: 'Order tracking gap' })
+    expect(model.relationships.find((r) => r.id === 'r5')).toBeTruthy()
+    expect(report.dropped).toEqual([])
+    expect(model.relationships).toHaveLength(6)
+  })
+  it('offers Material, Data Object or Artifact for a Representation, choosing Material (paper forms)', () => {
+    const { report } = convert32to4(sample())
+    const rep = report.choices.find((l) => l.id === 'rep')!
+    expect(rep.to).toBe('Material')
+    expect(rep.note).toMatch(/Data Object/)
+    expect(rep.note).toMatch(/Artifact/)
   })
   it('flags relationships the version 4 rules don’t accept, without removing them', () => {
     const m = sample()
@@ -63,8 +70,8 @@ describe('convert32to4', () => {
   it('handles every 3.2 element type', () => {
     const m: ArchiModel = { version: '3.2', elements: elementsFor('3.2').map((e) => ({ id: e.key, type: e.key, name: e.label })), relationships: [] }
     const { model, report } = convert32to4(m)
-    expect(model.elements.length + report.dropped.length).toBe(60)
-    expect(report.dropped.map((l) => l.id)).toEqual(['gap'])
+    expect(model.elements.length).toBe(60)
+    expect(report.dropped).toEqual([])
   })
   it('refuses a model in the wrong version', () => {
     expect(() => convert32to4({ version: '4', elements: [], relationships: [] })).toThrow()
@@ -72,12 +79,11 @@ describe('convert32to4', () => {
 })
 
 describe('convert4to32', () => {
-  it('round-trips a converted model exactly (apart from what 4 couldn’t hold)', () => {
+  it('round-trips a converted model exactly', () => {
     const original = sample()
     const back = convert4to32(convert32to4(original).model).model
-    const keep = original.elements.filter((e) => e.id !== 'gap')
-    expect(back.elements).toEqual(keep.map((e) => ({ ...e, props: e.props })))
-    expect(back.relationships.map((r) => r.id)).toEqual(['r1', 'r2', 'r3', 'r4', 'r6'])
+    expect(back.elements).toEqual(original.elements.map((e) => ({ ...e, props: e.props })))
+    expect(back.relationships.map((r) => r.id)).toEqual(['r1', 'r2', 'r3', 'r4', 'r5', 'r6'])
   })
   it('places new generic elements in the layer of what’s assigned to them, or business by default', () => {
     const m: ArchiModel = {
