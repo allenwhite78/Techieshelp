@@ -1,0 +1,297 @@
+/**
+ * IT Calendar studio: pure logic for the screens (build-handoff-it-calendar-studio.md §5–6). No React, no storage:
+ * filtering, horizons, grouping, the month grid, a product's lifecycle strip, "my stack" matching and import
+ * parsing, and the settings file. Everything here runs in the reader's browser on the static data.
+ */
+import { CATEGORIES, displayDate, type Category, type EventKind, type ItEvent, type Milestone, type ProductInfo } from './model'
+
+export const STORE_SCHEMA = 1
+
+// ---------- reader state ----------
+
+export type StackItem = { product: string; cycle?: string }
+export type Stack = { id: string; name: string; items: StackItem[]; createdAt: string; updatedAt: string; leadDays?: number }
+
+/** Which milestone counts as "the deadline" for a product (handoff §5 "What counts"). */
+export type DeadlineChoice = 'mainstream' | 'support' | 'paid'
+export type GroupBy = 'horizon' | 'vendor' | 'category'
+export type ViewName = 'list' | 'month'
+
+export type Filters = {
+  q: string
+  categories: Category[]
+  kinds: EventKind[]
+  /** Pattern-only dates are off by default (handoff §3). */
+  showExpected: boolean
+  stackOnly: boolean
+  /** Show items that already happened. */
+  showPast: boolean
+}
+export const DEFAULT_FILTERS: Filters = { q: '', categories: [], kinds: [], showExpected: false, stackOnly: false, showPast: false }
+
+export type Settings = { deadline: DeadlineChoice; leadDays: number; groupBy: GroupBy; density: 'comfortable' | 'compact'; weekStart: 0 | 1 }
+export const DEFAULT_SETTINGS: Settings = { deadline: 'support', leadDays: 180, groupBy: 'horizon', density: 'comfortable', weekStart: 1 }
+
+export type SavedView = { id: string; name: string; filters: Filters; view: ViewName; groupBy: GroupBy; createdAt: string }
+
+// ---------- dates ----------
+
+const DAY = 86_400_000
+const toTime = (d: string) => Date.parse(`${d}T00:00:00Z`)
+export const isoDay = (d: Date) => d.toISOString().slice(0, 10)
+export const daysBetween = (from: string, to: string) => Math.round((toTime(to) - toTime(from)) / DAY)
+
+export type Horizon = 'past' | 'this-month' | 'next-3-months' | 'this-year' | 'next-year' | 'later'
+export const HORIZON_LABEL: Record<Horizon, string> = {
+  past: 'Already happened',
+  'this-month': 'This month',
+  'next-3-months': 'Next three months',
+  'this-year': 'Later this year',
+  'next-year': 'Next year',
+  later: 'Further ahead',
+}
+export const HORIZON_ORDER: Horizon[] = ['this-month', 'next-3-months', 'this-year', 'next-year', 'later', 'past']
+
+export function horizonOf(date: string, today: string): Horizon {
+  if (date < today) return 'past'
+  if (date.slice(0, 7) === today.slice(0, 7)) return 'this-month'
+  if (daysBetween(today, date) <= 92) return 'next-3-months'
+  const y = Number(today.slice(0, 4))
+  const dy = Number(date.slice(0, 4))
+  if (dy === y) return 'this-year'
+  if (dy === y + 1) return 'next-year'
+  return 'later'
+}
+
+/** "in 31 days", "today", "12 days ago", for day-precision dates; month/quarter dates get "in about N months". */
+export function relative(e: Pick<ItEvent, 'date' | 'precision'>, today: string): string {
+  const n = daysBetween(today, e.date)
+  if (e.precision !== 'day') {
+    const months = Math.round(n / 30.4)
+    if (Math.abs(months) < 1) return n >= 0 ? 'this month' : 'last month'
+    return n >= 0 ? `in about ${months} month${months === 1 ? '' : 's'}` : `about ${-months} month${months === -1 ? '' : 's'} ago`
+  }
+  if (n === 0) return 'today'
+  if (n === 1) return 'tomorrow'
+  if (n > 0) return `in ${n} days`
+  return n === -1 ? 'yesterday' : `${-n} days ago`
+}
+
+// ---------- stacks ----------
+
+export function inStack(e: Pick<ItEvent, 'product' | 'cycle'>, stack: Stack | undefined): boolean {
+  if (!stack) return false
+  return stack.items.some((i) => i.product === e.product && (!i.cycle || i.cycle === e.cycle))
+}
+
+const DEADLINE_MILESTONES: Record<DeadlineChoice, Milestone[]> = {
+  mainstream: ['mainstream-end', 'end-of-support', 'end-of-servicing', 'retirement'],
+  support: ['end-of-support', 'end-of-servicing', 'retirement'],
+  paid: ['esu-end', 'extended-end', 'end-of-support', 'end-of-servicing', 'retirement'],
+}
+
+/**
+ * The one "deadline" date for a stack item under the reader's choice: the earliest event among the chosen
+ * milestones, preferring the first milestone in the list that exists for that cycle.
+ */
+export function deadlineFor(item: StackItem, events: ItEvent[], choice: DeadlineChoice): ItEvent | undefined {
+  const mine = events.filter((e) => e.product === item.product && (!item.cycle || e.cycle === item.cycle) && e.kind === 'ends')
+  for (const m of DEADLINE_MILESTONES[choice]) {
+    const hit = mine.filter((e) => e.milestone === m).sort((a, b) => a.date.localeCompare(b.date))[0]
+    if (hit) return hit
+  }
+  return undefined
+}
+
+export type Urgency = 'ended' | 'soon' | 'warning' | 'fine'
+/** How urgent a date is against the reader's lead time ("warn me 180 days before"). */
+export function urgency(e: Pick<ItEvent, 'date'>, today: string, leadDays: number): Urgency {
+  const n = daysBetween(today, e.date)
+  if (n < 0) return 'ended'
+  if (n <= 90) return 'soon'
+  if (n <= leadDays) return 'warning'
+  return 'fine'
+}
+
+// ---------- filtering and grouping ----------
+
+export function filterEvents(events: ItEvent[], f: Filters, stack: Stack | undefined, today: string, products?: Map<string, ProductInfo>): ItEvent[] {
+  const q = f.q.trim().toLowerCase()
+  return events.filter((e) => {
+    if (!f.showPast && e.date < today) return false
+    if (!f.showExpected && e.certainty === 'expected') return false
+    if (f.categories.length && !f.categories.includes(e.category)) return false
+    if (f.kinds.length && !f.kinds.includes(e.kind)) return false
+    if (f.stackOnly && !inStack(e, stack)) return false
+    if (q) {
+      const name = products?.get(e.product)?.name ?? e.product
+      const hay = `${name} ${e.vendor} ${e.cycle ?? ''} ${e.product} ${CATEGORIES[e.category]}`.toLowerCase()
+      if (!q.split(/\s+/).every((w) => hay.includes(w))) return false
+    }
+    return true
+  })
+}
+
+export type Group = { key: string; label: string; events: ItEvent[] }
+
+export function groupEvents(events: ItEvent[], by: GroupBy, today: string): Group[] {
+  const map = new Map<string, Group>()
+  const add = (key: string, label: string, e: ItEvent) => {
+    const g = map.get(key) ?? { key, label, events: [] }
+    g.events.push(e)
+    map.set(key, g)
+  }
+  for (const e of events) {
+    if (by === 'horizon') { const h = horizonOf(e.date, today); add(h, HORIZON_LABEL[h], e) }
+    else if (by === 'vendor') add(e.vendor, e.vendor, e)
+    else add(e.category, CATEGORIES[e.category], e)
+  }
+  const groups = [...map.values()]
+  for (const g of groups) g.events.sort((a, b) => (g.key === 'past' ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || a.id.localeCompare(b.id))
+  if (by === 'horizon') return HORIZON_ORDER.map((h) => groups.find((g) => g.key === h)).filter((g): g is Group => Boolean(g))
+  return groups.sort((a, b) => a.label.localeCompare(b.label))
+}
+
+// ---------- month grid ----------
+
+export type GridDay = { date: string; inMonth: boolean; events: ItEvent[] }
+
+/** Weeks for a calendar month. Month- and quarter-precision events sit in a "this month" strip, not on a day. */
+export function monthGrid(year: number, month0: number, events: ItEvent[], weekStart: 0 | 1): { weeks: GridDay[][]; undated: ItEvent[] } {
+  const first = new Date(Date.UTC(year, month0, 1))
+  const offset = (first.getUTCDay() - weekStart + 7) % 7
+  const start = new Date(first.getTime() - offset * DAY)
+  const ym = `${year}-${String(month0 + 1).padStart(2, '0')}`
+  const byDay = new Map<string, ItEvent[]>()
+  const undated: ItEvent[] = []
+  for (const e of events) {
+    if (e.precision === 'day') byDay.set(e.date, [...(byDay.get(e.date) ?? []), e])
+    else if (e.date.slice(0, 7) === ym) undated.push(e)
+  }
+  const weeks: GridDay[][] = []
+  for (let w = 0; w < 6; w++) {
+    const week: GridDay[] = []
+    for (let d = 0; d < 7; d++) {
+      const day = isoDay(new Date(start.getTime() + (w * 7 + d) * DAY))
+      week.push({ date: day, inMonth: day.slice(0, 7) === ym, events: byDay.get(day) ?? [] })
+    }
+    if (w >= 4 && !week.some((x) => x.inMonth)) break
+    weeks.push(week)
+  }
+  return { weeks, undated }
+}
+
+// ---------- detail ----------
+
+/** A product's whole lifecycle for the detail panel: each cycle with its milestones in date order. */
+export function productStrip(productId: string, events: ItEvent[]): { cycle: string | undefined; events: ItEvent[] }[] {
+  const mine = events.filter((e) => e.product === productId)
+  const cycles = new Map<string | undefined, ItEvent[]>()
+  for (const e of mine) cycles.set(e.cycle, [...(cycles.get(e.cycle) ?? []), e])
+  return [...cycles.entries()]
+    .map(([cycle, list]) => ({ cycle, events: list.sort((a, b) => a.date.localeCompare(b.date)) }))
+    .sort((a, b) => (b.events[0]?.date ?? '').localeCompare(a.events[0]?.date ?? ''))
+}
+
+export function eventTitle(e: ItEvent, products: Map<string, ProductInfo>): string {
+  const p = products.get(e.product)
+  const cycle = e.cycle ? p?.cycles.find((c) => c.id === e.cycle)?.label ?? e.cycle : ''
+  return [p?.name ?? e.product, cycle].filter(Boolean).join(' ')
+}
+
+export { displayDate }
+
+// ---------- importing a stack ----------
+
+export type ImportMatch = { product: string; cycle?: string; line: string }
+export type ImportResult = { matched: ImportMatch[]; unmatched: string[] }
+
+const norm = (s: string) => s.toLowerCase().replace(/^microsoft\s+/, '').replace(/[^a-z0-9.]+/g, ' ').trim()
+
+/** Pick the cycle a version string belongs to: the longest cycle id or label that the version starts with. */
+export function matchCycle(p: ProductInfo, version: string): string | undefined {
+  const v = version.toLowerCase().trim()
+  if (!v) return undefined
+  let best: { id: string; len: number } | undefined
+  for (const c of p.cycles) {
+    for (const k of [c.id, c.label.toLowerCase()]) {
+      const hit = v === k || v.startsWith(`${k}.`) || v.startsWith(`${k} `) || v.startsWith(`${k}-`)
+      if (hit && (!best || k.length > best.len)) best = { id: c.id, len: k.length }
+    }
+  }
+  return best?.id
+}
+
+/**
+ * Read a pasted or uploaded list into stack items, entirely in the browser (handoff §5 "import"). Understands:
+ * CSV or "name, version" lines (with or without a header), `lsb_release -a` / os-release output, Debian-style
+ * package lists ("nginx/stable 1.24.0 amd64") and plain "Product version" lines. Lines it can't place are returned
+ * so the reader can add them by hand. Nothing is sent anywhere.
+ */
+export function parseImport(text: string, products: ProductInfo[]): ImportResult {
+  const byName: { key: string; p: ProductInfo }[] = []
+  for (const p of products) {
+    byName.push({ key: norm(p.name), p }, { key: norm(p.id.replace(/-/g, ' ')), p })
+  }
+  byName.sort((a, b) => b.key.length - a.key.length)
+  const matched: ImportMatch[] = []
+  const unmatched: string[] = []
+  const seen = new Set<string>()
+  for (const raw of text.split(/\r?\n/)) {
+    let line = raw.trim()
+    if (!line || /^(name|product|software)\s*[,;\t]/i.test(line) || /^listing\.\.\./i.test(line)) continue
+    // lsb_release / os-release: "Description: Ubuntu 24.04.1 LTS", PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+    line = line.replace(/^(description|pretty_name|name)\s*[:=]\s*"?/i, '').replace(/"$/, '')
+    // Debian package list: "nginx/stable,now 1.24.0-1 amd64 [installed]"
+    const pkg = /^([a-z0-9.+-]+)\/\S+\s+(\d[\w.:~+-]*)/i.exec(line)
+    const text2 = pkg ? `${pkg[1]} ${pkg[2]!.replace(/^\d+:/, '')}` : line.replace(/[,;\t]+/g, ' ')
+    const n = norm(text2)
+    const hit = byName.find((b) => n === b.key || n.startsWith(`${b.key} `))
+    if (!hit) { unmatched.push(raw.trim()); continue }
+    const rest = n.slice(hit.key.length).trim()
+    const version = /^(?:version\s+)?(\d[\w.]*)/.exec(rest)?.[1] ?? rest.split(' ')[0] ?? ''
+    const cycle = matchCycle(hit.p, version)
+    const key = `${hit.p.id}/${cycle ?? ''}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    matched.push({ product: hit.p.id, cycle, line: raw.trim() })
+  }
+  return { matched, unmatched }
+}
+
+// ---------- the settings file (backup and moving devices) ----------
+
+export const SETTINGS_KIND = 'techieshelp-it-calendar-settings'
+export type SettingsFile = { kind: typeof SETTINGS_KIND; schema: number; exportedAt: string; stacks: Stack[]; views: SavedView[]; settings: Settings; activeStack?: string }
+
+export function exportSettings(stacks: Stack[], views: SavedView[], settings: Settings, activeStack: string | undefined, now = new Date()): SettingsFile {
+  return { kind: SETTINGS_KIND, schema: STORE_SCHEMA, exportedAt: now.toISOString(), stacks, views, settings, activeStack }
+}
+
+/** Check a settings file before importing it. Returns an error in plain English, or the file. */
+export function readSettingsFile(text: string): { file?: SettingsFile; error?: string } {
+  let data: unknown
+  try { data = JSON.parse(text) } catch { return { error: 'That isn’t an IT Calendar settings file (it isn’t valid JSON).' } }
+  const f = data as Partial<SettingsFile>
+  if (!f || f.kind !== SETTINGS_KIND) return { error: 'That isn’t an IT Calendar settings file.' }
+  if (typeof f.schema !== 'number' || f.schema > STORE_SCHEMA) return { error: 'This file is from a newer version of the IT Calendar. Reload the page and try again.' }
+  if (!Array.isArray(f.stacks) || !Array.isArray(f.views)) return { error: 'The file is incomplete.' }
+  const okStack = (s: Stack) => typeof s?.id === 'string' && typeof s.name === 'string' && Array.isArray(s.items) && s.items.every((i) => typeof i?.product === 'string')
+  if (!f.stacks.every(okStack)) return { error: 'A stack in the file is damaged.' }
+  return { file: { ...f, settings: { ...DEFAULT_SETTINGS, ...(f.settings ?? {}) } } as SettingsFile }
+}
+
+export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')
+
+/** A fictional sample stack (handoff §9 "one-click sample"): a small Contoso estate. */
+export const SAMPLE_STACK: StackItem[] = [
+  { product: 'windows-server', cycle: '2016' },
+  { product: 'windows-server', cycle: '2022' },
+  { product: 'mssqlserver', cycle: '14.0' },
+  { product: 'ubuntu', cycle: '22.04' },
+  { product: 'vmware-esxi', cycle: '8.0' },
+  { product: 'postgresql', cycle: '15' },
+  { product: 'nodejs', cycle: '20' },
+  { product: 'kubernetes' },
+  { product: 'patch-tuesday' },
+]
