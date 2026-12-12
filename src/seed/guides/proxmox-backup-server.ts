@@ -8,7 +8,7 @@
  *   prune jobs as a ransomware-protection best practice.
  * - PBS User Management: proxmox-backup-manager user create; acl update /datastore/NAME ROLE --auth-id;
  *   DatastoreBackup = back up and restore owned backups; DatastorePowerUser adds prune; 2FA only for the web UI.
- * - PBS, Proxmox VE integration: pvesm add pbs NAME --server --datastore; pvesm set --username --password (prompts if omitted);
+ * - PBS, Proxmox VE integration: pvesm add pbs NAME --server --datastore; pvesm set --username --password (with no value, it prompts);
  *   proxmox-backup-manager cert info | grep Fingerprint; pvesm set --fingerprint; pvesm status --storage.
  * - pvesm(1), Proxmox VE 9.3.1: pbs options --server, --datastore, --username, --password, --fingerprint, default port 8007.
  * - Proxmox VE Backup and Restore (vzdump) chapter: Datacenter > Backup jobs; snapshot mode recommended for VMs;
@@ -120,7 +120,7 @@ export const proxmoxBackupServer: GuideSeed = {
       title: 'Add the backup server to Proxmox VE',
       diagramFocus: ['pve', 'pbs'],
       why: 'Proxmox VE treats the backup server as storage. Pinning its certificate fingerprint stops anything else pretending to be it.',
-      cli: { tool: 'other', code: '# On the backup server: read the fingerprint\nproxmox-backup-manager cert info | grep Fingerprint\n\n# On a Proxmox VE node (prompts for the password)\npvesm add pbs pbs-{{datastore}} --server {{pbsHost}} --datastore {{datastore}} --username {{pbsUser}} --fingerprint <fingerprint>' },
+      cli: { tool: 'other', code: '# On the backup server: read the fingerprint\nproxmox-backup-manager cert info | grep Fingerprint\n\n# On a Proxmox VE node\npvesm add pbs pbs-{{datastore}} --server {{pbsHost}} --datastore {{datastore}} --fingerprint <fingerprint>\n# --password with no value prompts for it, so it never lands in your shell history\npvesm set pbs-{{datastore}} --username {{pbsUser}} --password' },
       portal: {
         breadcrumb: [{ item: 'Proxmox VE' }, { item: 'Datacenter' }, { item: 'Storage' }, { item: 'Add' }, { item: 'Proxmox Backup Server' }],
         settings: [

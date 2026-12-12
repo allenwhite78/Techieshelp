@@ -33,6 +33,7 @@ const S = {
   assignCli: { title: 'aws sso-admin create-account-assignment', url: `${CLI}/sso-admin/create-account-assignment.html` },
   groupId: { title: 'aws identitystore get-group-id', url: `${CLI}/identitystore/get-group-id.html` },
   faqs: { title: 'IAM Identity Center FAQs', url: 'https://aws.amazon.com/iam/identity-center/faqs/' },
+  rootConsole: { title: 'Delegate who can assign single sign-on access to users and groups in the management account', url: `${IDC}/howtodelegatessoaccess.html` },
   cliSso: { title: 'Configure IAM Identity Center authentication with the AWS CLI', url: 'https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html' },
 }
 
@@ -118,7 +119,7 @@ export const awsIamIdentityCenterEntraId: GuideSeed = {
       watchOut: 'Entra guest accounts send a Name ID like name_domain.com#EXT#@tenant.onmicrosoft.com, which won’t match. AWS’s advice is to send user.mail for guests and user.userprincipalname for members.',
       verify: { expected: 'Every user name in the list has a matching Entra account, and you’ve signed in as root with MFA.' },
       rollback: 'Nothing changed yet.',
-      sources: [S.considerations, S.awsEntra],
+      sources: [S.considerations, S.awsEntra, S.rootConsole],
     },
     {
       key: 'entra-gallery-app',
