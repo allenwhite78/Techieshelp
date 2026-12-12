@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { EMPTY, LAST_CHECKED, PRESETS, anthropic, checks, example, gemini, jsonSchema, mcp, openaiChat, openaiResponses, p, typescript, validate, type PType, type Param, type Tool } from './ToolSchema.logic'
+import { EMPTY, LAST_CHECKED, SOURCES, PRESETS, anthropic, checks, example, gemini, jsonSchema, mcp, openaiChat, openaiResponses, p, typescript, validate, type PType, type Param, type Tool } from './ToolSchema.logic'
 
 const TOOL = 'tool-schema-builder'
 const TYPES: PType[] = ['string', 'integer', 'number', 'boolean', 'array', 'object']
@@ -86,7 +86,7 @@ export default function ToolSchema(_: ToolProps) {
       <div className="bc-tool"><Field label="Arguments the model sent (JSON)" hint="Paste a real tool call’s arguments to check them against the schema">{(id) => <textarea id={id} rows={6} className="mono" value={call} onChange={(e) => setCall(e.target.value)} placeholder={example(t)} spellCheck={false} />}</Field></div>
       <button type="button" className="btn ghost sm" onClick={() => setCall(example(t))}>Use an example call</button>
       {v && (v.parseError ? <p className="bad">Not valid JSON: {v.parseError}</p> : v.ok ? <p style={{ color: 'var(--lime)' }}>✓ Matches the schema.</p> : <ul className="itb-checks">{v.issues.map((i, k) => <li key={k} className="warn"><span className="mono">{i.path}</span> {i.message}</li>)}</ul>)}
-      <p className="note">Formats follow each provider’s documented tool definitions as last checked {LAST_CHECKED}; check the provider’s docs for keyword support (for example, which JSON Schema keywords strict mode accepts). Saved in this browser only. To give a coding agent a set of tools through MCP, see the <Link href="/apps/mcp-config-builder">MCP config builder</Link>.</p>
+      <p className="note">Formats follow each provider’s documented tool definitions as last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> Also check the provider’s docs for keyword support (for example, which JSON Schema keywords strict mode accepts). Saved in this browser only. To give a coding agent a set of tools through MCP, see the <Link href="/apps/mcp-config-builder">MCP config builder</Link>.</p>
     </div>
   )
 }

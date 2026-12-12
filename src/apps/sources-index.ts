@@ -10,7 +10,7 @@ import { LAST_CHECKED as AiPolicyChecked } from './AiPolicy.logic'
 import { LAST_CHECKED as AiRoiChecked } from './AiRoi.logic'
 import { LAST_CHECKED as CaPlannerChecked, SOURCES as CaPlannerSources } from './CaPlanner.logic'
 import { LAST_CHECKED as CertPathChecked } from './CertPath.data'
-import { LAST_CHECKED as CloudNamingChecked } from './CloudNaming.logic'
+import { LAST_CHECKED as CloudNamingChecked, SOURCES as CloudNamingSources } from './CloudNaming.logic'
 import { LAST_CHECKED as ComplianceChecked } from './Compliance.logic'
 import { LAST_CHECKED as DataContractChecked } from './DataContract.logic'
 import { LAST_CHECKED as DataProductChecked } from './DataProduct.logic'
@@ -41,11 +41,11 @@ import { LAST_CHECKED as RetentionChecked } from './Retention.logic'
 import { LAST_CHECKED as RetryChecked } from './Retry.logic'
 import { LAST_CHECKED as SyntheticChecked } from './Synthetic.logic'
 import { LAST_CHECKED as TokenCounterChecked, SOURCES as TokenCounterSources } from './TokenCounter.logic'
-import { LAST_CHECKED as ToolSchemaChecked } from './ToolSchema.logic'
+import { LAST_CHECKED as ToolSchemaChecked, SOURCES as ToolSchemaSources } from './ToolSchema.logic'
 import { LAST_CHECKED as HybridBenefitChecked, SOURCES as HybridBenefitSources } from './HybridBenefit.logic'
 import { LAST_CHECKED as VmSizesChecked, SOURCES as VmSizesSources } from './VmSizes.data'
 import { LAST_CHECKED as VmwareExitChecked, SOURCES as VmwareExitSources } from './VmwareExit.logic'
-import { LAST_CHECKED as WinErrorsChecked } from './WinErrors.logic'
+import { LAST_CHECKED as WinErrorsChecked, SOURCES as WinErrorsSources } from './WinErrors.logic'
 
 export type ToolSources = { lastChecked: string; sources: Source[] }
 
@@ -56,7 +56,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'ai-roi-calculator': { lastChecked: AiRoiChecked, sources: [] },
   'ca-planner': { lastChecked: CaPlannerChecked, sources: CaPlannerSources },
   'cert-path-planner': { lastChecked: CertPathChecked, sources: [] },
-  'cloud-naming': { lastChecked: CloudNamingChecked, sources: [] },
+  'cloud-naming': { lastChecked: CloudNamingChecked, sources: CloudNamingSources },
   'compliance-mapper': { lastChecked: ComplianceChecked, sources: [] },
   'data-contract-generator': { lastChecked: DataContractChecked, sources: [] },
   'data-product-canvas': { lastChecked: DataProductChecked, sources: [] },
@@ -86,9 +86,9 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'integration-retry-builder': { lastChecked: RetryChecked, sources: [] },
   'synthetic-check-planner': { lastChecked: SyntheticChecked, sources: [] },
   'token-counter': { lastChecked: TokenCounterChecked, sources: TokenCounterSources },
-  'tool-schema-builder': { lastChecked: ToolSchemaChecked, sources: [] },
+  'tool-schema-builder': { lastChecked: ToolSchemaChecked, sources: ToolSchemaSources },
   'vmware-exit': { lastChecked: VmwareExitChecked, sources: VmwareExitSources },
-  'windows-errors': { lastChecked: WinErrorsChecked, sources: [] },
+  'windows-errors': { lastChecked: WinErrorsChecked, sources: WinErrorsSources },
   'hybrid-benefit-calculator': { lastChecked: HybridBenefitChecked, sources: HybridBenefitSources },
   'vm-size-converter': { lastChecked: VmSizesChecked, sources: VmSizesSources },
   'it-deadline-calendar': { lastChecked: DeadlineChecked, sources: DeadlineSources },

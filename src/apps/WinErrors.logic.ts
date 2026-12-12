@@ -1,6 +1,13 @@
+import type { Source } from './kit/sources'
 import { ENTRIES, FACILITIES, type ErrorEntry, type Kind } from './WinErrors.data'
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: '[MS-ERREF] Windows Error Codes: HRESULT, Win32 and NTSTATUS values (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref' },
+  { label: 'Bug check code reference (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2' },
+]
 export const KIND_LABEL: Record<Kind, string> = { win32: 'Win32 error', hresult: 'HRESULT', ntstatus: 'NTSTATUS', stop: 'Stop code (BSOD)', setup: 'Windows setup' }
 
 export const hex = (n: number, pad = 8) => '0x' + (n >>> 0).toString(16).toUpperCase().padStart(pad, '0')

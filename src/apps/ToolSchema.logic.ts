@@ -1,7 +1,16 @@
+import type { Source } from './kit/sources'
 // Tool (function calling) definition builder: one parameter list → JSON Schema and tool definitions
 // for OpenAI, Anthropic, Gemini and MCP, plus a validator for a sample call.
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Define tools (Claude API docs)', url: 'https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools' },
+  { label: 'Function calling (OpenAI API docs)', url: 'https://developers.openai.com/api/docs/guides/function-calling' },
+  { label: 'Function calling with the Gemini API (Google AI for Developers)', url: 'https://ai.google.dev/gemini-api/docs/function-calling' },
+  { label: 'Tools (Model Context Protocol specification)', url: 'https://modelcontextprotocol.io/specification/latest/server/tools' },
+]
 export type PType = 'string' | 'integer' | 'number' | 'boolean' | 'array' | 'object'
 export type Param = { name: string; type: PType; description: string; required: boolean; enumValues: string; min: string; max: string; pattern: string; format: string; items: Exclude<PType, 'array' | 'object'>; children: Param[] }
 export type Tool = { name: string; description: string; strict: boolean; params: Param[] }
