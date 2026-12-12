@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**207 tools in 14 categories.** 197 live · 0 in development · 10 planned.
+**208 tools in 14 categories.** 198 live · 0 in development · 10 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -80,6 +80,7 @@ _Useful long-tail tools, prioritised by search demand and feedback._
 _The next 38 tools across every category, from the December 2026 backlog review._
 
 - ✅ Live **C4 & ArchiMate Diagram Generator** (Architecture & Design)
+- ✅ Live **ArchiMate 4 Converter** (Architecture & Design)
 - ✅ Live **RACI Matrix Builder** (Architecture & Design)
 - ✅ Live **Application Capacity Planner** (Architecture & Design)
 - ✅ Live **Migration Wave Planner** (Architecture & Design)
@@ -282,6 +283,7 @@ Decision tools for architects and tech leads: service selection, HA/DR, data sto
 | **Cloud Resource Naming Generator** <br>`/apps/cloud-naming-generator` | Builds a cloud resource naming convention from your organisation, environment, region and workload, in line with Azure CAF and AWS tagging guidance. Every name it generates is checked against that resource type’s length and character rules. | 2 | ✅ Live | Cloud & FinOps | azure, aws, automation |
 | **Well-Architected Review Checklist** <br>`/apps/well-architected-checklist` | Scores a workload against the six Well-Architected pillars (operations, security, reliability, performance, cost and sustainability) with 34 plain questions. Every gap becomes a risk ranked High, Medium or Low, and you can export a Markdown report. Answers are saved in your browser only. | 3 | ✅ Live | Cloud & FinOps | aws, azure, high-availability, cost |
 | **C4 & ArchiMate Diagram Generator** <br>`/apps/architecture-diagram-generator` | Draws an ArchiMate 3.2 view in the real notation, with auto-layout and routed lines, from a landscape you describe as simple text or import from Excel or JSON. Exports include Archi Exchange XML, draw.io, PlantUML, Mermaid C4, SVG and PNG. Runs in your browser; your landscape is not uploaded. | 5 | ✅ Live |  | documentation |
+| **ArchiMate 4 Converter** <br>`/apps/archimate-4-converter` | Open an ArchiMate 3.1 or 3.2 model in the Open Exchange format or as an Archi .archimate file and get an ArchiMate 4 conversion report: elements that change type, those that need a choice, those with no equivalent and relationships to check. Download your model with ArchiMate 4 notes, or the report as Markdown or CSV. Runs in your browser; nothing is uploaded. | 5 | ✅ Live |  | documentation |
 | **RACI Matrix Builder** <br>`/apps/raci-matrix-builder` | Builds a RACI matrix for a project or service by clicking cells, and catches tasks with no Accountable owner, more than one, nobody Responsible or too many Consulted. Templates cover change and release, major incidents, landing zones and JML, and you can export Markdown or CSV. | 5 | ✅ Live |  | governance, documentation |
 | **Application Capacity Planner** <br>`/apps/capacity-planner` | Turns users, activity and peak factors into requests per second, concurrency and the number of instances or pods you need. It adds headroom, checks the service survives losing a zone, and suggests autoscaling settings. | 5 | ✅ Live | Infrastructure & Capacity | high-availability, cost |
 | **Migration Wave Planner** <br>`/apps/migration-wave-planner` | Plans cloud migration waves by choosing one of the 7 Rs for each application and keeping applications that depend on each other in the same wave. Waves run from a low-risk pilot to the most critical systems, with checks for missing dependencies and exports to Markdown or CSV. | 5 | ✅ Live | Cloud & FinOps | azure, aws, cost |
@@ -690,7 +692,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 99 | **Managed identity token flow to Key Vault** <br>`/walkthroughs/azure-managed-identity-key-vault` | Cloud and infrastructure | azure | ✅ Live |
 | 100 | **Entra Connect and Cloud Sync: AD to Entra ID** <br>`/walkthroughs/entra-connect-sync` | Identity and security | azure | ✅ Live |
 | 101 | **Privileged Identity Management: just-in-time activation** <br>`/walkthroughs/entra-pim-activation` | Identity and security | azure | ✅ Live |
-| 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Identity and security | azure | ✅ Live |
+| 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Windows and endpoints | azure | ✅ Live |
 | 103 | **AKS: ingress to pod** <br>`/walkthroughs/aks-ingress-to-pod` | Cloud and infrastructure | azure | ✅ Live |
 | 104 | **Azure Arc for on-premises servers** <br>`/walkthroughs/azure-arc-servers` | Cloud and infrastructure | azure | ✅ Live |
 | 105 | **Google Cloud resource hierarchy and organisation policies** <br>`/walkthroughs/gcp-resource-hierarchy-org-policy` | Cloud and infrastructure | archimate | ✅ Live |
@@ -719,7 +721,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 128 | **Adversary-in-the-middle phishing and token theft** <br>`/walkthroughs/aitm-phishing-token-theft` | Identity and security | archimate | ✅ Live |
 | 129 | **Active Directory attack paths: the defender’s view** <br>`/walkthroughs/ad-attack-paths-defender-view` | Identity and security | archimate | ✅ Live |
 | 130 | **Tiered admin model and privileged access workstations** <br>`/walkthroughs/tiered-admin-paws` | Identity and security | archimate | ✅ Live |
-| 131 | **Windows LAPS** <br>`/walkthroughs/windows-laps` | Identity and security | archimate | ✅ Live |
+| 131 | **Windows LAPS** <br>`/walkthroughs/windows-laps` | Windows and endpoints | archimate | ✅ Live |
 | 132 | **EDR: detect, contain, remediate** <br>`/walkthroughs/edr-detect-contain-remediate` | Identity and security | archimate | ✅ Live |
 | 133 | **SIEM to SOAR pipeline** <br>`/walkthroughs/siem-soar-pipeline` | Identity and security | archimate | ✅ Live |
 | 134 | **The vulnerability management lifecycle** <br>`/walkthroughs/vulnerability-management-lifecycle` | Identity and security | archimate | ✅ Live |
@@ -754,7 +756,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 163 | **Hybrid search and reranking** <br>`/walkthroughs/hybrid-search-reranking` | AI | archimate | ✅ Live |
 | 164 | **Vector index (HNSW) search** <br>`/walkthroughs/hnsw-vector-index` | AI | archimate | ✅ Live |
 | 165 | **GraphRAG** <br>`/walkthroughs/graphrag` | AI | archimate | ✅ Live |
-| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | AI | archimate | ✅ Live |
+| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | MCP | archimate | ✅ Live |
 | 167 | **Multi-agent orchestration** <br>`/walkthroughs/multi-agent-orchestration` | AI | archimate | ✅ Live |
 | 168 | **Prompt injection and guardrails** <br>`/walkthroughs/prompt-injection-guardrails` | AI | archimate | ✅ Live |
 | 169 | **LLM evaluation pipeline** <br>`/walkthroughs/llm-evaluation-pipeline` | AI | archimate | ✅ Live |

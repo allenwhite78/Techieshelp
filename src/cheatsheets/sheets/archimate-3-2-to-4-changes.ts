@@ -25,7 +25,7 @@ export const sheet: Sheet = {
   version: '1.1',
   checked: '2026-12-12',
   pages: 2,
-  tools: ['architecture-diagram-generator', 'adr-generator'],
+  tools: ['archimate-4-converter', 'architecture-diagram-generator', 'adr-generator'],
   walkthroughs: ['archimate-in-5-minutes', 'baseline-to-target-architecture'],
   sheets: ['archimate-4-notation', 'archimate-notation', 'togaf-adm'],
   articles: ['c4-vs-archimate-architecture-diagrams'],

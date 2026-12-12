@@ -124,6 +124,7 @@ export const appComponentOptions = [
   { label: 'Wi-Fi Channel & Capacity Planner', value: 'wifi-planner' },
   { label: 'Email Delivery Troubleshooter', value: 'mail-flow-troubleshooter' },
   { label: 'C4 & ArchiMate Diagram Generator', value: 'architecture-diagram-generator' },
+  { label: 'ArchiMate 4 Converter', value: 'archimate-4-converter' },
   { label: 'LLM VRAM & GPU Calculator', value: 'llm-vram-calculator' },
   { label: 'LoRaWAN Airtime & Duty-Cycle Calculator', value: 'lorawan-airtime' },
   { label: 'Schema Converter', value: 'schema-converter' },
