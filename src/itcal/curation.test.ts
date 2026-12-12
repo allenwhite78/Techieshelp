@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import data from './data/endoflife.json'
 import { CATEGORY_OVERRIDES } from './endoflife'
 import type { Category } from './model'
+import { eventProblems } from './model'
+import { CURATED_DATES, CURATED_DATE_PRODUCTS } from './curated-dates'
+import { calendarData } from './data'
 
 /**
  * C2 curation (IT Calendar handoff §4 and §11): products we have guides or tools for sit in the category a reader
@@ -35,5 +38,22 @@ describe('IT Calendar category curation', () => {
   it('has re-imported the data after every override change', () => {
     const stale = Object.entries(CATEGORY_OVERRIDES).filter(([id, cat]) => category.has(id) && category.get(id) !== cat)
     expect(stale).toEqual([])
+  })
+})
+
+
+describe('IT Calendar curated dates (C2)', () => {
+  it('pass the accuracy gate, have unique ids and a catalogue entry', () => {
+    expect(CURATED_DATES.flatMap((e) => eventProblems(e).map((p) => `${e.id}: ${p}`))).toEqual([])
+    expect(new Set(CURATED_DATES.map((e) => e.id)).size).toBe(CURATED_DATES.length)
+    const products = new Set(CURATED_DATE_PRODUCTS.map((p) => p.id))
+    expect(CURATED_DATES.filter((e) => !products.has(e.product)).map((e) => e.id)).toEqual([])
+  })
+
+  it('reach the published calendar without clashing with imported events', () => {
+    const data = calendarData(new Date('2026-12-12T12:00:00Z'))
+    const ids = new Set(data.events.map((e) => e.id))
+    for (const e of CURATED_DATES) expect(ids.has(e.id), e.id).toBe(true)
+    expect(data.conflicts).toEqual([])
   })
 })
