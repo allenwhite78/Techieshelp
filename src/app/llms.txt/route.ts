@@ -25,6 +25,7 @@ export async function GET() {
     '## Tools',
     ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => `- [${a.name}](${absoluteUrl(`/apps/${a.slug}.md`)}): ${a.tagline.replace(/\s+/g, ' ')}`),
     `- [Diagram Studio](${absoluteUrl('/diagram-studio.md')}): a free architecture diagram editor that runs in the browser, with ready-made templates`,
+    `- [MCP server](${absoluteUrl('/mcp')}): use these tools from an AI assistant (Claude, Copilot, Cursor) with the free \`@techieshelp.com/mcp\` package`,
     `- [Roadmap of upcoming tools](${absoluteUrl('/roadmap')})`,
     '',
     ...(walks.length ? ['## Walkthroughs', ...walks.filter((w) => w.status !== 'planned').map((w) => `- [${w.title}](${absoluteUrl(`/walkthroughs/${w.slug}.md`)}): ${(w.summary ?? '').replace(/\s+/g, ' ')}`), ''] : []),

@@ -5,6 +5,7 @@ import { getTopicsWithCounts } from './taxonomy'
 import { mergeNav, type NavConfig, type NavData, type NavSource } from './nav'
 import { FRAMEWORKS } from '../reference/pages'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '../walkthroughs/types'
+import { categoryShown } from './newCategories'
 import { monthLabel } from '../patch-tuesday/types'
 import { CATEGORY_LABELS as TEMPLATE_CATEGORY_LABELS, type TemplateCategory } from '../templates/types'
 
@@ -65,6 +66,7 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
     liveTools,
     categories: topics.filter((t) => t.apps > 0).map((t) => ({ slug: t.slug ?? '', name: t.name, icon: t.icon, count: t.apps })),
     walkthroughCategories: [...perCat.entries()]
+      .filter(([key, n]) => categoryShown(key, n))
       .map(([key, n]) => ({ key, label: CATEGORY_LABELS[key as WalkthroughCategory] ?? key, count: n }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 6),

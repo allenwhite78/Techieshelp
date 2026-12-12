@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from '../../../components/Link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import CopyButton from '@/components/CopyButton'
+import CategoryLinks from '@/components/CategoryLinks'
 import JsonLd from '@/components/JsonLd'
 import { Faq, InShort } from '@/components/Blocks'
 import { faqLd, pageMeta } from '@/lib/seo'
@@ -60,6 +61,8 @@ export default function McpPage() {
               <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.techieshelp" rel="noopener" target="_blank">MCP Registry</a> as <code>com.techieshelp/tools</code>.
             </p>
           )}
+          <p className="muted">New to MCP? <Link href="/walkthroughs/model-context-protocol">Watch how an AI assistant calls a tool over MCP, step by step →</Link></p>
+          <CategoryLinks category="mcp" />
         </header>
         <InShort text={IN_SHORT} />
       </div>

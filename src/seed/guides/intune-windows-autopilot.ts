@@ -35,7 +35,7 @@ export const intuneWindowsAutopilot: GuideSeed = {
     { point: 'A registered device isn’t enrolled in Intune until Autopilot runs on it the first time.' },
   ],
   guideType: 'deploy',
-  category: 'endpoint',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Windows Autopilot',
   difficulty: 'intermediate',

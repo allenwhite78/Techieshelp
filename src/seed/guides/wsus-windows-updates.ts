@@ -35,7 +35,7 @@ export const wsusWindowsUpdates: GuideSeed = {
     { point: 'Approve to a pilot group first; be careful auto-approving the Upgrades classification.' },
   ],
   guideType: 'deploy',
-  category: 'windows-server',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Windows Server Update Services',
   difficulty: 'intermediate',

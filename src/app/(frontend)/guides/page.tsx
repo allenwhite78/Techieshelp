@@ -10,6 +10,7 @@ import GuideCard from '@/guides/components/GuideCard'
 import AdSlot from '@/components/AdSlot'
 import { LISTING_EVERY, LISTING_MAX } from '@/lib/adSlots'
 import GuideFilter from '@/guides/components/GuideFilter'
+import { guideSection } from '@/lib/newCategories'
 import '@/guides/guides.css'
 
 export const dynamic = 'force-dynamic'
@@ -30,8 +31,13 @@ export default async function GuidesIndex() {
   const live = all.filter((g) => g.status === 'published')
   const counts = vendorCounts(all)
   const start = live.filter((g) => g.startHere).slice(0, 3)
-  const cats = (Object.keys(GUIDE_CATEGORIES) as GuideCategory[]).filter((c) => all.some((g) => g.category === c))
-  const byCat = (c: GuideCategory) => all.filter((g) => g.category === c).sort((a, b) => Number(b.status === 'published') - Number(a.status === 'published') || a.title.localeCompare(b.title))
+  // A new category (Windows and endpoints, Linux, MCP) gets its own section once it holds 3 published guides;
+  // until then its guides are listed under the fallback section (src/lib/newCategories.ts).
+  const published = new Map<string, number>()
+  for (const g of live) published.set(String(g.category), (published.get(String(g.category)) ?? 0) + 1)
+  const sectionOf = (g: { category?: unknown }) => guideSection(String(g.category), published.get(String(g.category)) ?? 0)
+  const cats = (Object.keys(GUIDE_CATEGORIES) as GuideCategory[]).filter((c) => all.some((g) => sectionOf(g) === c))
+  const byCat = (c: GuideCategory) => all.filter((g) => sectionOf(g) === c).sort((a, b) => Number(b.status === 'published') - Number(a.status === 'published') || a.title.localeCompare(b.title))
   // Listing cards between category sections (advertising v2 §2.2): one per 12 cards in total, at most 3,
   // never after the last section. Only the first may show the house promo. Categories are short, so a
   // per-grid card would never appear.

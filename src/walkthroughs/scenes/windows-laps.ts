@@ -10,7 +10,7 @@ export const windowsLaps: Scene = {
   slug: 'windows-laps',
   title: 'Windows LAPS',
   summary: 'How Windows LAPS gives every PC its own local administrator password: a policy from Intune or Group Policy, passwords backed up to Entra ID or AD, automatic rotation, who can read them, and resetting after use.',
-  category: 'identity-security',
+  category: 'windows',
   notation: 'archimate',
   canvas: { w: 1200, h: 600 },
   nodes: [

@@ -20,6 +20,7 @@ export const GUIDE_TYPE_LABELS: Record<GuideType, string> = {
 export const GUIDE_CATEGORIES = {
   identity: 'Identity and access',
   'microsoft-365': 'Microsoft 365',
+  windows: 'Windows and endpoints',
   endpoint: 'Endpoint management',
   'windows-server': 'Windows Server and on-premises',
   azure: 'Azure',
@@ -32,10 +33,12 @@ export const GUIDE_CATEGORIES = {
   'endpoint-security': 'Endpoint security',
   backup: 'Backup',
   email: 'Email',
+  linux: 'Linux',
   'linux-devops': 'Linux and DevOps',
   monitoring: 'Monitoring',
   virtualisation: 'Virtualisation',
   'self-hosting': 'Self-hosting and AI',
+  mcp: 'MCP',
   'enterprise-apps': 'Enterprise applications',
 } as const
 export type GuideCategory = keyof typeof GUIDE_CATEGORIES

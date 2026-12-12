@@ -43,7 +43,7 @@ log(`vendors ✓  ${vCreated} created, ${vFilled} filled`)
 const ids = (slugs: string[]) => slugs.map((s) => vendorIds.get(s)).filter((x): x is number => typeof x === 'number')
 const findGuide = async (slug: string) => (await payload.find({ collection: 'guides', where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true } as never)).docs[0] as unknown as Doc | undefined
 
-let planned = 0, created = 0, updated = 0, notesUpdated = 0
+let planned = 0, created = 0, updated = 0, notesUpdated = 0, refiled = 0
 const skipped: string[] = []
 const seeded = new Set(GUIDE_SEEDS.map((g) => g.slug))
 
@@ -62,9 +62,10 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   const src = hashOf(data)
   const found = await findGuide(g.slug)
   /** seedHash = "<hash of the stored doc after the last sync>:<hash of the seed it came from>". */
+  // Bookkeeping only, so it never moves the "Updated" date itself.
   const stamp = async (id: number) => {
     const doc = (await payload.findByID({ collection: 'guides', id, depth: 0, draft: true } as never)) as unknown as Doc
-    await payload.update({ collection: 'guides', id, data: { seedHash: `${hashOf(doc)}:${src}` } as never })
+    await payload.update({ collection: 'guides', id, data: { seedHash: `${hashOf(doc)}:${src}` } as never, context: { keepContentDate: true } } as never)
   }
   if (!found) {
     const c = await payload.create({ collection: 'guides', data: { ...data, ...(g.status === 'published' && !lockout ? { lastReviewedAt: lastReviewedAt ?? new Date().toISOString(), reviewedBy: reviewedBy ?? 'seed', reviewNotes } : {}) } as never })
@@ -86,8 +87,12 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   if (lockout && found.status === 'published' && found.chalksApproved) data.status = 'published'
   // A guide published from its seed was reviewed when it was written: start its review clock now, not "never".
   const firstReview = data.status === 'published' && !found.lastReviewedAt ? { lastReviewedAt: lastReviewedAt ?? new Date().toISOString(), reviewedBy: reviewedBy ?? 'seed' } : {}
-  // The seed changed, so the guide's content did: lets the "Updated" date move even on the first save after the v2 content hash.
-  await payload.update({ collection: 'guides', id: found.id, data: { ...data, ...firstReview, ...(reviewNotes ? { reviewNotes } : {}) } as never, context: { contentChanged: true } } as never)
+  // Only the category moved (a re-filing, e.g. into Windows and endpoints on 12 Dec 2026): not a content change,
+  // so the "Updated" date stays put. Otherwise the seed changed, so the guide's content did: lets the date move
+  // even on the first save after the v2 content hash.
+  const refiledOnly = !!lastSrc && hashOf({ ...data, category: found.category }) === lastSrc
+  if (refiledOnly) refiled++
+  await payload.update({ collection: 'guides', id: found.id, data: { ...data, ...firstReview, ...(reviewNotes ? { reviewNotes } : {}) } as never, context: refiledOnly ? { keepContentDate: true } : { contentChanged: true } } as never)
   await stamp(found.id)
   updated++
 }
@@ -120,5 +125,5 @@ for (const g of GUIDE_SEEDS as GuideSeed[]) {
   linked++
 }
 log(`related ✓  ${linked} guide(s) linked${missing.size ? `; not in the database yet (run their sync first): ${[...missing].join(', ')}` : ''}`)
-log(`guides ✓  ${planned} planned, ${created} created, ${updated} updated${notesUpdated ? `, ${notesUpdated} review notes updated` : ''}${skipped.length ? `, ${skipped.length} skipped (edited in admin: ${skipped.join(', ')})` : ''}`)
+log(`guides ✓  ${planned} planned, ${created} created, ${updated} updated${refiled ? ` (${refiled} only re-filed to a new category, date kept)` : ''}${notesUpdated ? `, ${notesUpdated} review notes updated` : ''}${skipped.length ? `, ${skipped.length} skipped (edited in admin: ${skipped.join(', ')})` : ''}`)
 process.exit(0)

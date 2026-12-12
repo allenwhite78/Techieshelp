@@ -53,6 +53,9 @@ export const stampContentDate: CollectionBeforeChangeHook = ({ data, originalDoc
   if (operation === 'create') data.contentUpdatedAt = data.contentUpdatedAt ?? new Date().toISOString()
   // First save after the migration: record the hash, keep the backfilled date.
   else if (!prev) data.contentUpdatedAt = prevDate?.contentUpdatedAt ?? prevDate?.updatedAt ?? new Date().toISOString()
+  // A re-filing or link-only change the caller marks as not a content change (taxonomy moves, added related
+  // links): record the new hash, keep the date, so "Updated" isn't bumped on pages whose text didn't change.
+  else if ((context as { keepContentDate?: boolean } | undefined)?.keepContentDate) data.contentUpdatedAt = prevDate?.contentUpdatedAt ?? prevDate?.updatedAt ?? new Date().toISOString()
   // First save since the v2 hash: the old hash can't tell us whether content changed, so keep the date, unless the
   // caller knows it did (the guides sync passes context.contentChanged when the seed changed).
   else if (!prev.startsWith(HASH_VERSION)) data.contentUpdatedAt = (context as { contentChanged?: boolean } | undefined)?.contentChanged ? new Date().toISOString() : (prevDate?.contentUpdatedAt ?? prevDate?.updatedAt ?? new Date().toISOString())

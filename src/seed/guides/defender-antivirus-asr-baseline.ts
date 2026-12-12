@@ -35,7 +35,7 @@ export const defenderAntivirusAsrBaseline: GuideSeed = {
     { point: 'Intune or Group Policy settings override local PowerShell settings.' },
   ],
   guideType: 'baseline',
-  category: 'endpoint-security',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Microsoft Defender for Endpoint',
   difficulty: 'intermediate',

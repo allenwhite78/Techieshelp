@@ -25,6 +25,7 @@ import { kindHelp } from '@/reference/kinds'
 import WalkthroughPlayer from '@/walkthroughs/Player'
 import { legend } from '@/walkthroughs/render'
 import { getScene } from '@/walkthroughs/scenes'
+import { NEW_CATEGORIES, isNewCategory } from '@/lib/newCategories'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '@/walkthroughs/types'
 import type { App, Article, Walkthrough } from '@/payload-types'
 
@@ -120,6 +121,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
           <p className="lede">{w.summary || scene.summary}</p>
           <div className="item-actions"><Badges pick={w.editorsPick} note={w.editorsPickNote} isNew={isNew(w.createdAt)} /><ItemEngage itemType="walkthrough" slug={w.slug} title={w.title} /></div>
           <p className="muted updated-line">Updated <time dateTime={modified}>{formatDate(modified)}</time></p>
+          {isNewCategory(w.category) && <p className="muted"><Link href={NEW_CATEGORIES[w.category].hub}>{NEW_CATEGORIES[w.category].hubText} →</Link></p>}
         </header>
 
         <InShort text={inShort} />

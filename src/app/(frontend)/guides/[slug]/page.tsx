@@ -18,6 +18,7 @@ import { guideLd } from '@/guides/ld'
 import { fill } from '@/guides/template'
 import { getGuideScene } from '@/guides/scenes'
 import { trademarkLine } from '@/guides/vendors'
+import { NEW_CATEGORIES, isNewCategory } from '@/lib/newCategories'
 import { DIFFICULTY_LABELS, GUIDE_CATEGORIES, GUIDE_TYPE_LABELS, type GuideCategory } from '@/guides/types'
 import GuideClient from '@/guides/components/GuideClient'
 import { TopAd, SidebarAd, EndAd } from '@/components/ads/PageAds'
@@ -117,6 +118,7 @@ export default async function GuidePage({ params }: P) {
         </ul>
         <p className="updated-line"><span className="updated-pill">Updated <time dateTime={modified}>{formatDate(modified)}</time></span></p>
         <div className="item-actions"><Badges pick={doc.editorsPick} note={doc.editorsPickNote} isNew={isNew(doc.publishedAt ?? doc.createdAt)} /><ItemEngage itemType="guide" slug={doc.slug} title={doc.title} /></div>
+        {isNewCategory(doc.category) && <p className="muted"><Link href={NEW_CATEGORIES[doc.category].hub}>{NEW_CATEGORIES[doc.category].hubText} →</Link></p>}
       </header>
 
       <div className="with-aside gd-layout">

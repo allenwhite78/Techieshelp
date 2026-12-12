@@ -39,4 +39,10 @@ describe('contentUpdatedAt', () => {
     expect(run({ title: 'y' }, doc, { contentChanged: true }).contentUpdatedAt).not.toBe('2026-01-01T00:00:00.000Z')
     expect(String(run({ title: 'x' }, doc).contentHash).startsWith('v2:')).toBe(true)
   })
+  it('keeps the date but records the new hash when the caller marks a re-filing (keepContentDate)', () => {
+    const doc = { title: 'x', category: 'endpoint', contentUpdatedAt: '2026-01-01T00:00:00.000Z', contentHash: contentHashOf({ title: 'x', category: 'endpoint' }) }
+    const out = run({ category: 'windows' }, doc, { keepContentDate: true })
+    expect(out.contentUpdatedAt).toBe('2026-01-01T00:00:00.000Z')
+    expect(out.contentHash).toBe(contentHashOf({ title: 'x', category: 'windows' }))
+  })
 })

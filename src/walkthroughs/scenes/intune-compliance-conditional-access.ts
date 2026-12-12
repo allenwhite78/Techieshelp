@@ -11,7 +11,7 @@ export const intuneComplianceConditionalAccess: Scene = {
   slug: 'intune-compliance-conditional-access',
   title: 'Intune enrolment, compliance and Conditional Access',
   summary: 'How a company laptop earns access to Microsoft 365: enrolment in Intune, a compliance policy check, the result recorded in Microsoft Entra ID, and a Conditional Access policy that only lets compliant devices in.',
-  category: 'identity-security',
+  category: 'windows',
   notation: 'azure',
   canvas: { w: 1200, h: 620 },
   nodes: [

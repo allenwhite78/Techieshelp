@@ -33,7 +33,7 @@ export const intuneWindowsLaps: GuideSeed = {
     { point: 'Reading a password is audited, and the password resets automatically after it’s used.' },
   ],
   guideType: 'baseline',
-  category: 'endpoint',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Microsoft Intune',
   difficulty: 'beginner',

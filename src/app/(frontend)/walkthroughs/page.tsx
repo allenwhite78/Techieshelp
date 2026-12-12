@@ -8,6 +8,7 @@ import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import ListControls from '@/components/engage/ListControls'
 import { PAGE_SIZE, applyList, listHref, readListParams, readShow } from '@/lib/listing'
 import LoadMore from '@/components/LoadMore'
+import { categoryShown } from '@/lib/newCategories'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '@/walkthroughs/types'
 import { WithListingAds } from '@/components/ads/PageAds'
 
@@ -31,8 +32,11 @@ export default async function WalkthroughsPage({ searchParams }: { searchParams:
   const { category = '' } = sp
   const lp = readListParams(sp, SORTS)
   const all = await getWalkthroughs({ includePlanned: true })
-  const cats = (Object.keys(CATEGORY_LABELS) as WalkthroughCategory[]).filter((c) => all.some((w) => w.category === c))
-  const active = cats.includes(category as WalkthroughCategory) ? (category as WalkthroughCategory) : null
+  const withItems = (Object.keys(CATEGORY_LABELS) as WalkthroughCategory[]).filter((c) => all.some((w) => w.category === c))
+  // A new category (Windows and endpoints, Linux, MCP) gets a filter chip once it holds 3 ready walkthroughs. Its
+  // filter link still works before that (breadcrumbs use it); filtered views are noindex either way.
+  const cats = withItems.filter((c) => categoryShown(c, all.filter((w) => w.category === c && w.status !== 'planned').length))
+  const active = withItems.includes(category as WalkthroughCategory) ? (category as WalkthroughCategory) : null
   const list = all.filter((w) => !active || w.category === active)
   const ready = applyList(list.filter((w) => w.status !== 'planned'), lp, { date: (w) => w.createdAt })
   const show = readShow(sp.show)
