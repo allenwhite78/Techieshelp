@@ -13,7 +13,7 @@ import { absoluteUrl, formatDate } from '@/lib/site'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import type { App, Article, Guide, Walkthrough } from '@/payload-types'
 import { asGuideData, getGuide, getGuides, vendorsOf } from '@/guides/data'
-import { guideSeoTitle, reachableNextSteps, toPublicGuide, updatedDate } from '@/guides/public'
+import { guideMetaDescription, guideSeoTitle, reachableNextSteps, toPublicGuide, updatedDate } from '@/guides/public'
 import { guideLd } from '@/guides/ld'
 import { fill } from '@/guides/template'
 import { getGuideScene } from '@/guides/scenes'
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   return pageMeta({
     title: guideSeoTitle(g.title),
     fullTitle: g.meta?.title,
-    description: g.meta?.description || (planned ? `A step-by-step setup guide for ${g.title} is on the way.` : `Set up ${g.title} with portal, CLI and IaC steps, checks and rollback, with your own values filled in. Takes about ${g.timeMinutes} minutes.`.slice(0, 160)),
+    description: g.meta?.description || (planned ? `A step-by-step setup guide for ${g.title} is on the way.` : guideMetaDescription(g.title, g.timeMinutes)),
     path: `/guides/${g.slug}`,
     image: g.meta?.image,
     kicker: 'Setup guide',
