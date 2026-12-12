@@ -2805,19 +2805,19 @@ export const TOOL_CONTENT: Record<string, Content> = {
     features: [
       { title: 'Four clients', description: 'Configuration for Claude Desktop, Claude Code (.mcp.json and claude mcp add commands), VS Code and Cursor.' },
       { title: 'Common servers', description: 'Filesystem, GitHub, Git, PostgreSQL, Fetch, Playwright, Memory and Time, plus your own local or remote servers.' },
-      { title: 'Secrets kept out', description: 'Tokens and connection strings become environment variable or input references in each client’s own syntax.' },
+      { title: 'Secrets kept out', description: 'Tokens and connection strings become environment variable references in each client’s own syntax.' },
       { title: 'Know what you’re granting', description: 'What each server can reach, its risk level, and warnings about risky combinations that enable prompt injection.' },
     ],
     howTo: [
       { step: 'Add the servers you want', detail: 'Name them and fill in folders or repository paths.' },
       { step: 'Read the access notes', detail: 'Narrow folders and token scopes before you start.' },
       { step: 'Choose your client', detail: 'Claude Desktop, Claude Code, VS Code or Cursor.' },
-      { step: 'Copy the config and set the secrets', detail: 'Put tokens in environment variables or inputs, not in the file.' },
+      { step: 'Copy the config and set the secrets', detail: 'Put tokens in environment variables, not in the file.' },
     ],
     faqs: [
       { question: 'What is an MCP server?', answer: 'A program that gives an AI assistant tools through the Model Context Protocol: reading files, querying a database, calling an API. The assistant decides when to call them, with your permission.' },
       { question: 'Are MCP servers safe?', answer: 'They run with your permissions or credentials, so only install ones you trust, limit what each can reach, and approve calls individually. Servers that read web pages or issues can bring in instructions planted by someone else.' },
-      { question: 'Where does the config file go?', answer: 'Claude Code reads .mcp.json in the project root, VS Code reads .vscode/mcp.json, Cursor reads .cursor/mcp.json, and Claude Desktop uses claude_desktop_config.json in its settings folder.' },
+      { question: 'Where does the config file go?', answer: 'Claude Code and VS Code both read .mcp.json in the project root (VS Code’s older .vscode/mcp.json with a “servers” key is deprecated for new set-ups), Cursor reads .cursor/mcp.json, and Claude Desktop uses claude_desktop_config.json in its settings folder.' },
     ],
   },
   'postmortem-generator': {

@@ -14,11 +14,12 @@ describe('MCP config', () => {
     expect(c.github).toEqual({ type: 'http', url: 'https://api.githubcopilot.com/mcp/', headers: { Authorization: 'Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}' } })
     expect(c['contoso-db'].args).toContain('${DATABASE_URL}')
   })
-  it('writes VS Code config with typed servers and password inputs', () => {
+  it('writes VS Code’s portable .mcp.json: mcpServers, typed servers, ${NAME} references, no inputs', () => {
     const v = JSON.parse(config(picks, 'vscode'))
-    expect(v.servers.filesystem.type).toBe('stdio')
-    expect(v.servers.github.headers.Authorization).toBe('Bearer ${input:github-personal-access-token}')
-    expect(v.inputs).toContainEqual({ type: 'promptString', id: 'github-personal-access-token', description: 'GitHub: GitHub token', password: true })
+    expect(v.servers).toBeUndefined()
+    expect(v.inputs).toBeUndefined()
+    expect(v.mcpServers.filesystem.type).toBe('stdio')
+    expect(v.mcpServers.github).toEqual({ type: 'http', url: 'https://api.githubcopilot.com/mcp/', headers: { Authorization: 'Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}' } })
   })
   it('writes Cursor and Claude Desktop configs', () => {
     expect(JSON.parse(config(picks, 'cursor')).mcpServers.github).toEqual({ url: 'https://api.githubcopilot.com/mcp/', headers: { Authorization: 'Bearer ${env:GITHUB_PERSONAL_ACCESS_TOKEN}' } })

@@ -18,9 +18,9 @@ export const MCP_CLIENTS: { name: string; where: string; lang: 'json' | 'bash'; 
   { name: 'Claude Code', where: 'In a terminal', lang: 'bash', code: `claude mcp add techieshelp -- npx -y ${MCP_PACKAGE}` },
   {
     name: 'VS Code (GitHub Copilot agent mode)',
-    where: '.vscode/mcp.json in your workspace',
+    where: '.mcp.json at the root of your workspace, or $COPILOT_HOME/mcp-config.json (~/.copilot/mcp-config.json) for every workspace. The older .vscode/mcp.json "servers" format is deprecated for new set-ups',
     lang: 'json',
-    code: JSON.stringify({ servers: { techieshelp: { type: 'stdio', command: 'npx', args: ['-y', MCP_PACKAGE] } } }, null, 2),
+    code: JSON.stringify({ mcpServers: { techieshelp: { type: 'stdio', command: 'npx', args: ['-y', MCP_PACKAGE] } } }, null, 2),
   },
   {
     name: 'Cursor',

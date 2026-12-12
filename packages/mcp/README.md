@@ -38,11 +38,11 @@ claude mcp add techieshelp -- npx -y @techieshelp.com/mcp
 
 ### VS Code (GitHub Copilot agent mode)
 
-.vscode/mcp.json in your workspace:
+.mcp.json at the root of your workspace, or $COPILOT_HOME/mcp-config.json (~/.copilot/mcp-config.json) for every workspace. The older .vscode/mcp.json "servers" format is deprecated for new set-ups:
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "techieshelp": {
       "type": "stdio",
       "command": "npx",
