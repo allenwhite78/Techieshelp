@@ -1,6 +1,6 @@
 'use client'
 import { Check, Field, Segmented, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
-import { CLOUD_LABEL, FAMILY_LABEL, SIZES, type Arch, type Cloud, type Family, SOURCES } from './VmSizes.data'
+import { CLOUD_LABEL, FAMILY_LABEL, SIZES, type Arch, type Cloud, type Family, SOURCES, LAST_CHECKED } from './VmSizes.data'
 import { familyFor, matches, parseName } from './VmSizes.logic'
 
 const TOOL = 'vm-size-converter'
@@ -54,7 +54,7 @@ export default function VmSizes({ query }: ToolProps) {
       </div>
       <p className="note">
         Shows the three closest sizes per cloud that meet both the vCPU and memory, smallest first; greyed rows are the nearest smaller options. A vCPU is one hyper-thread on Intel and AMD sizes but a full core on Graviton and Ampere, so Arm sizes often need fewer vCPUs for the same work.
-        Check regional availability and price in each provider’s calculator, and right-size from real utilisation rather than the old server’s spec. {SIZES.length} common sizes from AWS, Microsoft and Google documentation, last checked December 2026.<SourceLinks sources={SOURCES} /> The newest generations (AWS M8i/M8g, C8i and R8i, Azure v6, Google Cloud N4 and C4) aren’t listed yet.
+        Check regional availability and price in each provider’s calculator, and right-size from real utilisation rather than the old server’s spec. {SIZES.length} common sizes from AWS, Microsoft and Google documentation, last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> The newest generations (AWS M8i/M8g, C8i and R8i, Azure v6, Google Cloud N4 and C4) aren’t listed yet.
       </p>
     </div>
   )

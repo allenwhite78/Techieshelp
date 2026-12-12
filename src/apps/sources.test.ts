@@ -41,3 +41,24 @@ describe('official sources next to "last checked" (APP_PRINCIPLES 4.3)', () => {
     expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(30)
   })
 })
+
+describe('machine-readable sources (/data/tool-sources.json)', () => {
+  const registry = readFileSync(join(DIR, 'registry.tsx'), 'utf8')
+  const keyFor = new Map([...registry.matchAll(/'([a-z0-9-]+)':\s*dynamic\(\(\) => import\('\.\/([A-Za-z0-9]+)'\)\)/g)].map((m) => [m[2]!, m[1]!]))
+  it('indexes every dated tool, under its registry key, with a date that parses', async () => {
+    const { TOOL_SOURCES, isoMonth } = await import('./sources-index')
+    for (const t of dated) {
+      const key = keyFor.get(t)
+      expect(key, `${t} isn't in registry.tsx`).toBeTruthy()
+      expect(TOOL_SOURCES[key!], `${t} (${key}) is missing from src/apps/sources-index.ts`).toBeTruthy()
+      expect(isoMonth(TOOL_SOURCES[key!]!.lastChecked), `${t}: "${TOOL_SOURCES[key!]!.lastChecked}"`).toMatch(/^\d{4}-\d{2}$/)
+    }
+    expect(Object.keys(TOOL_SOURCES).sort()).toEqual(dated.map((t) => keyFor.get(t)!).sort())
+  })
+  it('reads month names', async () => {
+    const { isoMonth } = await import('./sources-index')
+    expect(isoMonth('December 2026')).toBe('2026-12')
+    expect(isoMonth('Dec 2026')).toBe('2026-12')
+    expect(isoMonth('sometime')).toBeNull()
+  })
+})
