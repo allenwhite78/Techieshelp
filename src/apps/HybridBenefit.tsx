@@ -1,7 +1,7 @@
 'use client'
-import { Field, OutputBox, ToolBar, type ToolProps } from './kit'
+import { Field, OutputBox, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { DEFAULTS, calc, commands, type Inputs, type Vm } from './HybridBenefit.logic'
+import { DEFAULTS, calc, commands, type Inputs, type Vm, SOURCES } from './HybridBenefit.logic'
 
 const TOOL = 'hybrid-benefit-calculator'
 const NEW: Vm = { name: 'New VMs', vcpu: 4, count: 1, hours: 730, os: 'windows', sql: 'none' }
@@ -69,7 +69,7 @@ export default function HybridBenefit(_: ToolProps) {
         </table>
       </div>
       <OutputBox tool={TOOL} label="Turn it on" value={commands()} minRows={8} />
-      <p className="note">Rules used: Windows Server needs at least 8 core licences per VM (2-core packs after that); SQL Server at least 4 cores per VM; one SQL Enterprise core with SA covers four vCPUs of SQL Standard. Windows Server Datacenter licences can be used on-premises and in Azure at the same time; Standard licences must move, apart from a 180-day migration period. Rates are examples: check the Azure pricing calculator and your agreement. Summarised from Microsoft’s Azure Hybrid Benefit guidance and Product Terms, last checked Dec 2026. Not licensing advice; confirm with your licensing partner.</p>
+      <p className="note">Rules used: Windows Server needs at least 8 core licences per VM (2-core packs after that); SQL Server at least 4 cores per VM; one SQL Enterprise core with SA covers four vCPUs of SQL Standard. Windows Server Datacenter licences can be used on-premises and in Azure at the same time; Standard licences must move, apart from a 180-day migration period. Rates are examples: check the Azure pricing calculator and your agreement. Summarised from Microsoft’s Azure Hybrid Benefit guidance and Product Terms, last checked Dec 2026.<SourceLinks sources={SOURCES} /> Not licensing advice; confirm with your licensing partner.</p>
     </div>
   )
 }

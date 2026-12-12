@@ -1,6 +1,6 @@
 'use client'
-import { Field, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, GPUS, KV_BYTES, LAST_CHECKED, MODELS, QUANTS, fit, fmtGb, gpusNeeded, maxContext, memory, quantTable, speedLabel, usable, warnings, type Inputs } from './LlmVram.logic'
+import { Field, Segmented, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { DEFAULTS, GPUS, KV_BYTES, LAST_CHECKED, MODELS, QUANTS, fit, fmtGb, gpusNeeded, maxContext, memory, quantTable, speedLabel, usable, warnings, type Inputs, SOURCES } from './LlmVram.logic'
 
 const TOOL = 'llm-vram-calculator'
 const CTX = [2048, 4096, 8192, 16384, 32768, 65536, 131072]
@@ -17,7 +17,7 @@ export default function LlmVram({ query }: ToolProps) {
   const warn = warnings(s, model, e, gpu)
   const pickModel = (key: string) => {
     const m = MODELS.find((x) => x.key === key)
-    if (m) set({ model: key, params: m.params, layers: m.layers, kvHeads: m.kvHeads, headDim: m.headDim, ctx: Math.min(s.ctx, m.ctx) })
+    if (m) set({ model: key, params: m.params, layers: m.kvLayers ?? m.layers, kvHeads: m.kvHeads, headDim: m.headDim, ctx: Math.min(s.ctx, m.ctx) })
     else set({ model: 'custom' })
   }
   const num = (k: keyof Inputs, label: string, hint?: string, step = 1) => (
@@ -85,8 +85,8 @@ export default function LlmVram({ query }: ToolProps) {
       </table></div>
 
       <p className="note">
-        Memory = weights (parameters × bits per weight) + KV cache (2 × layers × KV heads × head dimension × bytes × context × sequences) + runtime overhead. Speed assumes generation is limited by memory bandwidth, which it is for single users; prompt processing is much faster. Real numbers vary by ±20% with the runtime (llama.cpp, Ollama, vLLM, MLX), drivers and settings.
-        Model architectures from their published configs; GPU figures from vendor specifications; last checked {LAST_CHECKED}. {model && <>Licence: {model.licence}.</>}
+        Memory = weights (parameters × bits per weight) + KV cache (2 × layers × KV heads × head dimension × bytes × context × sequences) + runtime overhead. For models with sliding-window attention (gpt-oss), only the layers that keep the whole context are counted. Speed assumes generation is limited by memory bandwidth, which it is for single users; prompt processing is much faster. Real numbers vary by ±20% with the runtime (llama.cpp, Ollama, vLLM, MLX), drivers and settings.
+        Model architectures from their published configs; GPU figures from vendor specifications; last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> {model && <>Licence: {model.licence}.</>}
       </p>
     </div>
   )

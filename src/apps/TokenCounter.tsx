@@ -1,8 +1,8 @@
 'use client'
 import { useMemo, useState } from 'react'
 import Link from '../components/Link'
-import { Field, ToolBar, useDebounced, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, FAMILIES, LAST_CHECKED, SAMPLE, WINDOWS, advice, budget, fits, fmt, money, pieces, stats, type Inputs, type Segment } from './TokenCounter.logic'
+import { Field, ToolBar, useDebounced, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { DEFAULTS, FAMILIES, LAST_CHECKED, SAMPLE, WINDOWS, advice, budget, fits, fmt, money, pieces, stats, type Inputs, type Segment, SOURCES } from './TokenCounter.logic'
 
 const TOOL = 'token-counter'
 const COLOURS = ['var(--violet)', 'var(--amber)', 'var(--cyan)', 'var(--lime)', 'var(--rose)']
@@ -115,7 +115,7 @@ export default function TokenCounter({ query }: ToolProps) {
         </>
       )}
 
-      <p className="note">This is an estimate (roughly ±15% for English prose and code) made without downloading a tokenizer; nothing you paste leaves the page. For an exact {fam.label} count, use {fam.exact}. Window sizes are typical examples, last checked {LAST_CHECKED}. To plan memory for running a model yourself, see the <Link href="/apps/llm-vram-calculator">LLM VRAM calculator</Link>; to plan retrieval, the <Link href="/apps/rag-planner">RAG sizing and cost planner</Link>.</p>
+      <p className="note">This is an estimate (roughly ±15% for English prose and code) made without downloading a tokenizer; nothing you paste leaves the page. For an exact {fam.label} count, use {fam.exact}. Window sizes are typical examples, last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> To plan memory for running a model yourself, see the <Link href="/apps/llm-vram-calculator">LLM VRAM calculator</Link>; to plan retrieval, the <Link href="/apps/rag-planner">RAG sizing and cost planner</Link>.</p>
     </div>
   )
 }

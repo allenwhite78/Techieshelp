@@ -49,3 +49,12 @@ describe('EU AI Act classifier', () => {
     expect(r).toMatch(/Art\. 26/)
   })
 })
+
+describe('prohibited-practice dates (tool audit, 11 Dec 2026)', () => {
+  it('gives the intimate-imagery and CSAM ban its own date, 2 December 2026', async () => {
+    const { prohibitedSince } = await import('./AiAct.logic')
+    expect(prohibitedSince(['ncii'])).toMatch(/^Since 2 December 2026/)
+    expect(prohibitedSince(['social-scoring'])).toBe('Since 2 February 2025')
+    expect(prohibitedSince(['social-scoring', 'ncii'])).toMatch(/2 February 2025.*2 December 2026/)
+  })
+})

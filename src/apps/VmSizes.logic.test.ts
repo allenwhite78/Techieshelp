@@ -40,3 +40,11 @@ describe('VM size converter', () => {
     expect(parseName('banana')).toBeNull()
   })
 })
+
+describe('size table corrections (tool audit, 11 Dec 2026)', () => {
+  it('n2-highmem-128 has 864 GB, as Google lists it, not 8 GB per vCPU', async () => {
+    const { SIZES } = await import('./VmSizes.data')
+    expect(SIZES.find((s) => s.name === 'n2-highmem-128')).toMatchObject({ vcpu: 128, mem: 864 })
+    expect(SIZES.find((s) => s.name === 'n2-highmem-96')).toMatchObject({ vcpu: 96, mem: 768 })
+  })
+})

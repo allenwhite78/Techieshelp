@@ -81,7 +81,7 @@ Applies to the HA/DR Planner, Service Selector, Compliance Mapper, M365 Licence 
 
 **4.2 Transparent trade-offs.** Show pros, cons and relative **cost** ($ / $$ / $$$) and **complexity** (Low / Med / High) for every option shown, including the ones not recommended.
 
-**4.3 Show assumptions and sources.** List the assumptions behind any figure (prices, ratios, limits) with a "last checked" date and a link to the vendor's official source. Prices and licensing change, so every pricing tool must say when its data was last verified.
+**4.3 Show assumptions and sources.** List the assumptions behind any figure (prices, ratios, limits) with a "last checked" date and a link to the vendor's official source. Prices and licensing change, so every pricing tool must say when its data was last verified. In code: export `LAST_CHECKED` and `SOURCES` (label and https URL) from the tool's logic or data file, and render `<SourceLinks sources={SOURCES} />` from `./kit` next to the date. `src/apps/sources.test.ts` fails a dated tool with no sources.
 
 **4.4 Clear sponsor separation.** Tool logic is never influenced by sponsorship: results are identical with or without a sponsor. Any sponsored suggestion in a results panel sits outside the results, in its own bordered box with an unmistakable **Sponsored** label, and links use `rel="sponsored"`.
 
@@ -143,7 +143,7 @@ Copy this into the pull request for each tool.
 **Decision tools only**
 - [ ] Every recommendation explains why (4.1)
 - [ ] Pros, cons, cost and complexity shown for every option (4.2)
-- [ ] Assumptions and sources listed with a "last checked" date (4.3)
+- [ ] Assumptions and sources listed with a "last checked" date and `SOURCES` links (4.3)
 - [ ] Sponsored content outside results, labelled, `rel="sponsored"` (4.4)
 
 **Code**

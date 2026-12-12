@@ -2,6 +2,7 @@
  * Azure Hybrid Benefit for Windows Server and SQL Server: licences needed and savings.
  * Licensing rules summarised from Microsoft's Azure Hybrid Benefit and Product Terms pages, last checked Dec 2026.
  */
+import type { Source } from './kit/sources'
 
 export type Vm = { name: string; vcpu: number; count: number; hours: number; os: 'windows' | 'linux'; sql: 'none' | 'standard' | 'enterprise' }
 export type Inputs = {
@@ -80,3 +81,9 @@ export function commands(): string {
     "resources | where type =~ 'microsoft.compute/virtualmachines' | where properties.storageProfile.osDisk.osType =~ 'Windows' | where isnull(properties.licenseType) | project name, resourceGroup",
   ].join('\n')
 }
+
+/** Official sources for the figures (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Azure Hybrid Benefit for Windows VMs (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/virtual-machines/windows/hybrid-use-benefit-licensing' },
+  { label: 'Azure Hybrid Benefit for Azure SQL (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/azure-sql/azure-hybrid-benefit' },
+]

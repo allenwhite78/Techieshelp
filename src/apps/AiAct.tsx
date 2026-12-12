@@ -1,8 +1,8 @@
 'use client'
 import Link from '../components/Link'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { ANNEX_III, DEROGATION, EMPTY, LAST_CHECKED, PROHIBITED, ROLES, SAMPLE, TIER_TEXT, TRANSPARENCY, classify, obligations, record, type Answers } from './AiAct.logic'
+import { ANNEX_III, DEROGATION, EMPTY, LAST_CHECKED, PROHIBITED, ROLES, SAMPLE, TIER_TEXT, TRANSPARENCY, classify, obligations, record, type Answers, SOURCES } from './AiAct.logic'
 
 const TOOL = 'eu-ai-act-classifier'
 
@@ -72,7 +72,7 @@ export default function AiAct(_: ToolProps) {
         </>
       )}
       <OutputBox tool={TOOL} label="Assessment record (Markdown)" value={record(a)} filename="eu-ai-act-assessment.md" mime="text/markdown" minRows={12} wrap />
-      <p className="note">Based on Regulation (EU) 2024/1689 as amended by the Digital Omnibus on AI (Regulation (EU) 2026/1744, in force since 27 July 2026), which moved high-risk obligations to 2 December 2027 for Annex III systems and 2 August 2028 for Annex I products. The UK has no equivalent law; UK organisations are affected when they serve the EU. A first assessment, not legal advice; last checked {LAST_CHECKED}. Saved in this browser only. For a staff policy, see the <Link href="/apps/ai-acceptable-use-policy">AI acceptable use policy generator</Link>.</p>
+      <p className="note">Based on Regulation (EU) 2024/1689 as amended by the Digital Omnibus on AI (Regulation (EU) 2026/1744, in force since 27 July 2026), which moved high-risk obligations to 2 December 2027 for Annex III systems and 2 August 2028 for Annex I products. The UK has no equivalent law; UK organisations are affected when they serve the EU. A first assessment, not legal advice; last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> Saved in this browser only. For a staff policy, see the <Link href="/apps/ai-acceptable-use-policy">AI acceptable use policy generator</Link>.</p>
     </div>
   )
 }

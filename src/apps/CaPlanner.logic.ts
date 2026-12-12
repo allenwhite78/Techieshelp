@@ -10,8 +10,14 @@ import {
   ADMIN_ROLE_IDS, APP_KEYWORDS, CLIENT_APPS, COUNTRY_RE, GRANTS, GUEST_TYPES, MFA_STRENGTH, PHISHING_RESISTANT, PLATFORMS, STRENGTHS, USER_ACTIONS,
   appName, roleName,
 } from './CaPlanner.data'
+import type { Source } from './kit/sources'
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the figures (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Microsoft Entra built-in roles (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/permissions-reference' },
+]
 
 // ---------------------------------------------------------------- types
 

@@ -2,10 +2,21 @@
  * LLM memory and speed estimates. Weights + KV cache + runtime overhead; decode speed is
  * memory-bandwidth bound. Architecture figures are from each model's published config.
  */
+import type { Source } from './kit/sources'
 export const LAST_CHECKED = 'December 2026'
 
-export type Model = { key: string; name: string; params: number; active?: number; layers: number; kvHeads: number; headDim: number; ctx: number; licence: string }
-/** Parameters in billions. active = parameters used per token for mixture-of-experts models. */
+/** Official sources for the figures (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Qwen3 32B config (Hugging Face)', url: 'https://huggingface.co/Qwen/Qwen3-32B' },
+  { label: 'gpt-oss-120b config (Hugging Face)', url: 'https://huggingface.co/openai/gpt-oss-120b' },
+  { label: 'other models: each model’s page on Hugging Face', url: 'https://huggingface.co/models' },
+]
+
+export type Model = { key: string; name: string; params: number; active?: number; layers: number; kvLayers?: number; kvHeads: number; headDim: number; ctx: number; licence: string }
+/**
+ * Parameters in billions. active = parameters used per token for mixture-of-experts models. kvLayers = layers that
+ * keep the whole context in the KV cache, where the others use a short sliding window (gpt-oss: 128 tokens).
+ */
 export const MODELS: Model[] = [
   { key: 'llama-3.2-1b', name: 'Llama 3.2 1B', params: 1.24, layers: 16, kvHeads: 8, headDim: 64, ctx: 131072, licence: 'Llama 3.2 Community' },
   { key: 'llama-3.2-3b', name: 'Llama 3.2 3B', params: 3.21, layers: 28, kvHeads: 8, headDim: 128, ctx: 131072, licence: 'Llama 3.2 Community' },
@@ -17,6 +28,12 @@ export const MODELS: Model[] = [
   { key: 'qwen2.5-14b', name: 'Qwen2.5 14B', params: 14.8, layers: 48, kvHeads: 8, headDim: 128, ctx: 131072, licence: 'Apache-2.0' },
   { key: 'gemma-2-27b', name: 'Gemma 2 27B', params: 27.2, layers: 46, kvHeads: 16, headDim: 128, ctx: 8192, licence: 'Gemma terms' },
   { key: 'qwen2.5-32b', name: 'Qwen2.5 32B', params: 32.8, layers: 64, kvHeads: 8, headDim: 128, ctx: 131072, licence: 'Apache-2.0' },
+  // Added 12 Dec 2026 from each model's config.json on Hugging Face (tool audit C.2.2). Qwen3's native context is 32,768.
+  { key: 'qwen3-8b', name: 'Qwen3 8B', params: 8.19, layers: 36, kvHeads: 8, headDim: 128, ctx: 32768, licence: 'Apache-2.0' },
+  { key: 'qwen3-32b', name: 'Qwen3 32B', params: 32.8, layers: 64, kvHeads: 8, headDim: 128, ctx: 32768, licence: 'Apache-2.0' },
+  { key: 'qwen3-30b-a3b', name: 'Qwen3 30B-A3B (MoE)', params: 30.5, active: 3.3, layers: 48, kvHeads: 4, headDim: 128, ctx: 32768, licence: 'Apache-2.0' },
+  { key: 'gpt-oss-20b', name: 'gpt-oss-20b (MoE)', params: 20.9, active: 3.6, layers: 24, kvLayers: 12, kvHeads: 8, headDim: 64, ctx: 131072, licence: 'Apache-2.0' },
+  { key: 'gpt-oss-120b', name: 'gpt-oss-120b (MoE)', params: 116.8, active: 5.1, layers: 36, kvLayers: 18, kvHeads: 8, headDim: 64, ctx: 131072, licence: 'Apache-2.0' },
   { key: 'mixtral-8x7b', name: 'Mixtral 8x7B (MoE)', params: 46.7, active: 12.9, layers: 32, kvHeads: 8, headDim: 128, ctx: 32768, licence: 'Apache-2.0' },
   { key: 'llama-3.1-70b', name: 'Llama 3.1 70B', params: 70.6, layers: 80, kvHeads: 8, headDim: 128, ctx: 131072, licence: 'Llama 3.1 Community' },
   { key: 'qwen2.5-72b', name: 'Qwen2.5 72B', params: 72.7, layers: 80, kvHeads: 8, headDim: 128, ctx: 131072, licence: 'Qwen licence' },
