@@ -73,5 +73,5 @@ export const sloErrorBudgetBurn: Scene = {
       actions: [{ do: 'badge', target: 'slo', text: '0%: freeze risky releases', tone: 'fail' }, { do: 'highlight', target: ['slo', 'svc'], colour: 'amber' }],
     },
   ],
-  related: { tools: [], articles: ['incident-priority-matrix-impact-urgency'], walkthroughs: ['alert-on-call-postmortem', 'incident-lifecycle'] },
+  related: { tools: ['slo-error-budget'], articles: ['incident-priority-matrix-impact-urgency'], walkthroughs: ['alert-on-call-postmortem', 'incident-lifecycle'] },
 }

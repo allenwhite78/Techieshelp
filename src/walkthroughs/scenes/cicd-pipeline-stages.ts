@@ -80,5 +80,5 @@ export const cicdPipelineStages: Scene = {
       actions: [{ do: 'packet', edge: 'fb', label: 'learnings', colour: 'violet' }, { do: 'highlight', target: ['commit', 'monitor'], colour: 'lime', at: 1200 }],
     },
   ],
-  related: { tools: [], articles: [], walkthroughs: ['container-build-deploy', 'blue-green-vs-canary', 'git-branching-strategies'] },
+  related: { tools: ['cicd-pipeline-generator'], articles: [], walkthroughs: ['container-build-deploy', 'blue-green-vs-canary', 'git-branching-strategies'] },
 }
