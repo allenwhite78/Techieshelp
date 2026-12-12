@@ -41,6 +41,7 @@ These dates are close enough that the work should already be under way.
 ## January to March: certificates and inventory
 
 - **Automate certificate renewal** before 15 March 2027, when publicly trusted TLS certificates drop to a 100-day maximum. Let's Encrypt moves to 64-day certificates by default on 10 February 2027. Read [TLS certificates in 2027](https://techieshelp.com/articles/tls-certificates-100-day-limit), then follow the [certificate renewal guide](https://techieshelp.com/guides/automate-certificate-renewal).
+- **Upgrade Entra Connect Sync** before 7 April 2027. Every Connect Sync server needs version 2.6.84.0 or later and application-based authentication, or directory synchronisation stops until it's fixed. Microsoft suggests considering [Entra Cloud Sync](https://techieshelp.com/guides/entra-connect-cloud-sync) where it fits. The details are on our [IT end-of-support dates 2027](https://techieshelp.com/articles/it-end-of-support-dates) page.
 - **Build one inventory** of servers, databases, hypervisors, Windows versions and certificates, each with an owner and the date it goes out of support. Every later item depends on it.
 - **Check your domains.** While certificates and mail are on the list, run the free [Domain Health Check](https://techieshelp.com/apps/domain-health-check) on each domain for SPF, DKIM, DMARC, DNSSEC and CAA in one go.
 - **Budget for the October work** (licences, new servers, consultancy) now, before budgets close.

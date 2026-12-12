@@ -23,6 +23,8 @@ faqs:
     answer: "Yes. Microsoft sells Extended Security Updates for Windows Server 2016 Standard and Datacenter, for up to three years to January 2030, through Azure Arc or Volume Licensing. They're security updates only, and each year costs the full licence price."
   - question: "Does SQL Server 2017 get Extended Security Updates?"
     answer: "Microsoft hadn't announced any as of December 2026: its ESU page listed SQL Server 2014 and 2016 only. Plan to upgrade SQL Server 2017 before 12 October 2027."
+  - question: "What happens to Entra Connect Sync on 7 April 2027?"
+    answer: "Microsoft says every Entra Connect Sync server must be on version 2.6.84.0 or later and use application-based authentication by 7 April 2027. On a server that doesn't meet both, all synchronisation services fail until it's upgraded, so changes in Active Directory stop reaching Entra ID."
   - question: "Will software stop working when support ends?"
     answer: "No. It keeps running, but new vulnerabilities aren't fixed, vendors stop supporting it, and frameworks such as Cyber Essentials expect software to be supported."
 ---
@@ -56,6 +58,8 @@ Visual Studio 2022 and Windows 10 IoT Enterprise LTSC 2021 move from mainstream 
 **15 and 31 March**: a batch of Azure retirements, including Azure Front Door (classic), the Azure AI Content Moderator and Windows Server 2022 on AKS. Microsoft's 2027 list has the full set.
 
 ## April 2027
+
+**7 April**: every Microsoft Entra Connect Sync server must run version **2.6.84.0 or later** and use **application-based authentication** (a certificate-backed app identity instead of the old sync account's password). Microsoft's hardening notice says all synchronisation services fail on any server that doesn't meet both, until it's upgraded. Upgrade each server, then run the wizard's *Configure application-based authentication to Microsoft Entra ID* task. Microsoft also suggests eligible organisations consider moving to [Entra Cloud Sync](https://techieshelp.com/guides/entra-connect-cloud-sync).
 
 **13 April**: Visual Studio 2017 reaches end of support. The System Center 2022 products move to extended support.
 
@@ -104,6 +108,7 @@ This one starts at the end of December 2026: Exchange Online turns SMTP AUTH Bas
 ## Sources
 
 - Microsoft Learn, [Ending Support in 2027](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027) and [Windows Server 2016 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016)
+- Microsoft Learn, [Hardening update to Microsoft Entra Connect Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate)
 - Microsoft, [Extended Security Updates for SQL Server and Windows Server](https://www.microsoft.com/windows-server/extended-security-updates)
 - Broadcom, [End of General Support for vSphere 8.0](https://knowledge.broadcom.com/external/article/459135/end-of-general-support-for-vsphere-80.html)
 - GOV.UK, [Telecommunications modernisation connectivity timeline](https://www.gov.uk/guidance/telecommunications-modernisation-connectivity-timeline)

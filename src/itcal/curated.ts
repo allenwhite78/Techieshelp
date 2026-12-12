@@ -30,6 +30,7 @@ export const PLACEMENT: Record<string, Placement> = {
   'uk-pstn': { category: 'networking' },
   'le-64-days': { category: 'certificates' },
   'tls-100-days': { category: 'certificates' },
+  'entra-connect-sync-aba': { category: 'identity' },
   'aks-ws2022': { category: 'azure' },
   'content-moderator': { category: 'azure' },
   'afd-classic': { category: 'azure' },
