@@ -12,6 +12,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { buildIssue, itemsInWindow, parseFeed } from '../../src/newsletter/issue'
 import { MONTHS, releaseSchema, type PatchRelease } from '../../src/patch-tuesday/types'
+import { MCP_PACKAGE, MCP_RELEASED } from '../../src/mcp/meta'
 
 const args = process.argv.slice(2)
 const dryRun = args.includes('--dry-run')
@@ -35,7 +36,8 @@ async function latestRelease(): Promise<PatchRelease | null> {
 }
 
 async function mcpPublished(): Promise<boolean> {
-  const r = await fetch('https://registry.npmjs.org/@techieshelp%2Fmcp').catch(() => null)
+  if (!MCP_RELEASED) return false
+  const r = await fetch(`https://registry.npmjs.org/${MCP_PACKAGE.replace('/', '%2F')}`).catch(() => null)
   return Boolean(r?.ok)
 }
 

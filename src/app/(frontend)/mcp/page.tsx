@@ -54,6 +54,12 @@ export default function McpPage() {
           <h1>Use Techies Help from your AI assistant</h1>
           <p className="lede">Ask Claude, Copilot or Cursor to plan your subnets, check an SPF record or score a CVSS vector, and it uses the same tools as this site, running on your own computer.</p>
           {!MCP_RELEASED && <p className="callout info" role="status"><strong>Coming soon.</strong> The package is being published to npm. The set-up below will work once it is live.</p>}
+          {MCP_RELEASED && (
+            <p className="muted">
+              Published on npm as <a href={`https://www.npmjs.com/package/${MCP_PACKAGE}`} rel="noopener" target="_blank">{MCP_PACKAGE}</a> and listed in the official{' '}
+              <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.techieshelp" rel="noopener" target="_blank">MCP Registry</a> as <code>com.techieshelp/tools</code>.
+            </p>
+          )}
         </header>
         <InShort text={IN_SHORT} />
       </div>
