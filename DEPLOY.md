@@ -6,7 +6,7 @@ A step-by-step guide to running techieshelp.com on the same DigitalOcean droplet
 
 Allow about an hour. Each step says what you should see before you move on.
 
-**Nothing is built on the droplet.** GitHub Actions builds the image every time `main` changes (`.github/workflows/docker-image.yml`), and the server just downloads it. Building needs about 4 GB of memory, and the droplet has 1 GB shared with SAFC Stats. At runtime Techies Help uses about 270 MB, plus about 40 MB for its database. Both are capped (384 MB and 160 MB) so they can never squeeze SAFC Stats.
+**Nothing is built on the droplet.** GitHub Actions builds the image every time `main` changes (`.github/workflows/docker-image.yml`), and the server just downloads it. Building needs about 4 GB of memory, and the droplet has 1 GB shared with SAFC Stats. At runtime Techies Help uses about 270 MB, plus about 40 MB for its database. Both are capped (512 MB and 160 MB) so they can never squeeze SAFC Stats.
 
 ---
 
@@ -381,7 +381,7 @@ Check the site, then `docker compose logs --tail 50 techieshelp` for errors.
 | Symptom | Fix |
 |---|---|
 | `docker compose pull` says *denied* or *unauthorized* | The package is private: make it public (step 1) or log in (step 7) |
-| `techieshelp` keeps restarting with exit code 137 | It hit its 384 MB cap: tell me, or raise `mem_limit` in `docker-compose.yml` if `free -h` has room |
+| `techieshelp` keeps restarting with exit code 137 | It hit its 512 MB cap: tell me, or raise `mem_limit` in `docker-compose.yml` if `free -h` has room |
 | `502 Bad Gateway` | The app isn't up yet. Run `docker compose ps` and `docker compose logs techieshelp` |
 | Browser certificate error | DNS isn't pointing at the droplet yet, or Cloudflare proxying is on. See step 4 |
 | `port is already allocated` | Change `127.0.0.1:3100` in `docker-compose.yml` and in the Caddy snippet to another free port, such as 3110 |

@@ -11,14 +11,16 @@ services:
     image: ${TH_IMAGE:-ghcr.io/allenwhite78/techieshelp}:${TH_TAG:-latest}
     pull_policy: always # never build on the server: images come from GitHub Actions
     container_name: techieshelp
-    mem_limit: 384m # small droplet shared with SAFC Stats (uses ~270 MB)
+    mem_limit: 512m # small droplet shared with SAFC Stats (uses ~270 MB)
     restart: unless-stopped
     env_file: .env
     environment:
       NODE_ENV: production
-      # Heap cap. Keep it about half of mem_limit: Next.js needs ~150 MB outside the heap. Load-tested Dec 2026:
-      # 40 parallel /apps loads plus 191 tool pages peak at ~340 MB RSS. Don't raise the heap without raising mem_limit.
-      NODE_OPTIONS: --max-old-space-size=192
+      # Heap cap. Keep it about half of mem_limit: Next.js needs ~150 MB outside the heap. Load-tested 12 Dec 2026:
+      # at 192 MB, 12-20 readers browsing a mix of 9 pages (home, /studio, /diagram-studio, tools, guides, Patch
+      # Tuesday, walkthrough embed, sitemap) ran out of heap. At 256 MB, 20 and 30 readers survived every run,
+      # peaking at ~400 MB RSS. Don't raise the heap without raising mem_limit.
+      NODE_OPTIONS: --max-old-space-size=256
       DATABASE_URL: postgres://techieshelp:${POSTGRES_PASSWORD}@techieshelp-db:5432/techieshelp
     depends_on:
       techieshelp-db:
