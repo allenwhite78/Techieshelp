@@ -127,3 +127,9 @@ input.sd-name:hover, input.sd-name:focus { border-color: var(--line); }
 .sd-dialog fieldset label { flex: 1 1 100%; }
 .sd-dialog fieldset:has(input[name="pk"]) label, .sd-dialog fieldset:has(input[name="ps"]) label { flex: 0 0 auto; }
 .sd-help-menu hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+
+/* Studio platform (S1): the project library's type filter and the "Store data in this browser" switch. */
+.sd-type-filter { margin: 0 0 12px; }
+.sd-type-filter select { margin-left: 4px; }
+.sd-store-data label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.sd-store-data p { margin: 4px 0 0; }
