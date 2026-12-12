@@ -32,7 +32,7 @@ const S = {
 
 export const windowsServer2016Upgrade2025: GuideSeed = {
   slug: 'windows-server-2016-upgrade-2025',
-  title: 'Windows Server 2016 end of support: upgrade to Windows Server 2025',
+  title: 'Windows Server 2016 end of support 2027: upgrade to 2025',
   summary: 'Windows Server 2016 leaves extended support on 12 January 2027. Check each server can upgrade in place, list its roles against Microsoft’s matrix, take a tested backup, collect diagnostics, then run Windows Server 2025 Setup with “Keep files, settings, and apps” and confirm the result.',
   outcome: 'By the end the server runs Windows Server 2025 with its apps, settings and data kept, you’ve confirmed it with Get-ComputerInfo and your app checks, and you hold a tested backup in case you need to go back.',
   inShort: 'Windows Server 2016 extended support ends on 12 January 2027. Microsoft supports upgrading 2016 straight to Windows Server 2025 in place, keeping the edition. Don’t upgrade domain controllers, AD FS or print servers in place, or switch between Server Core and Desktop Experience. Take a full backup and test a restore, record the build with Get-ComputerInfo, shut down any VMs, then run setup.exe from the 2025 media and choose “Keep files, settings, and apps”. Check with Get-ComputerInfo -Property WindowsProductName; if Setup fails, read C:\\Windows\\Panther.',
@@ -44,7 +44,7 @@ export const windowsServer2016Upgrade2025: GuideSeed = {
     { point: 'A tested backup is the way back: Microsoft documents no other rollback.' },
   ],
   guideType: 'migrate',
-  category: 'windows-server',
+  category: 'windows',
   vendors: ['microsoft'],
   product: 'Windows Server',
   difficulty: 'intermediate',

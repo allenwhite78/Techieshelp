@@ -690,7 +690,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 99 | **Managed identity token flow to Key Vault** <br>`/walkthroughs/azure-managed-identity-key-vault` | Cloud and infrastructure | azure | ✅ Live |
 | 100 | **Entra Connect and Cloud Sync: AD to Entra ID** <br>`/walkthroughs/entra-connect-sync` | Identity and security | azure | ✅ Live |
 | 101 | **Privileged Identity Management: just-in-time activation** <br>`/walkthroughs/entra-pim-activation` | Identity and security | azure | ✅ Live |
-| 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Identity and security | azure | ✅ Live |
+| 102 | **Intune enrolment, compliance and Conditional Access** <br>`/walkthroughs/intune-compliance-conditional-access` | Windows and endpoints | azure | ✅ Live |
 | 103 | **AKS: ingress to pod** <br>`/walkthroughs/aks-ingress-to-pod` | Cloud and infrastructure | azure | ✅ Live |
 | 104 | **Azure Arc for on-premises servers** <br>`/walkthroughs/azure-arc-servers` | Cloud and infrastructure | azure | ✅ Live |
 | 105 | **Google Cloud resource hierarchy and organisation policies** <br>`/walkthroughs/gcp-resource-hierarchy-org-policy` | Cloud and infrastructure | archimate | ✅ Live |
@@ -719,7 +719,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 128 | **Adversary-in-the-middle phishing and token theft** <br>`/walkthroughs/aitm-phishing-token-theft` | Identity and security | archimate | ✅ Live |
 | 129 | **Active Directory attack paths: the defender’s view** <br>`/walkthroughs/ad-attack-paths-defender-view` | Identity and security | archimate | ✅ Live |
 | 130 | **Tiered admin model and privileged access workstations** <br>`/walkthroughs/tiered-admin-paws` | Identity and security | archimate | ✅ Live |
-| 131 | **Windows LAPS** <br>`/walkthroughs/windows-laps` | Identity and security | archimate | ✅ Live |
+| 131 | **Windows LAPS** <br>`/walkthroughs/windows-laps` | Windows and endpoints | archimate | ✅ Live |
 | 132 | **EDR: detect, contain, remediate** <br>`/walkthroughs/edr-detect-contain-remediate` | Identity and security | archimate | ✅ Live |
 | 133 | **SIEM to SOAR pipeline** <br>`/walkthroughs/siem-soar-pipeline` | Identity and security | archimate | ✅ Live |
 | 134 | **The vulnerability management lifecycle** <br>`/walkthroughs/vulnerability-management-lifecycle` | Identity and security | archimate | ✅ Live |
@@ -754,7 +754,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 163 | **Hybrid search and reranking** <br>`/walkthroughs/hybrid-search-reranking` | AI | archimate | ✅ Live |
 | 164 | **Vector index (HNSW) search** <br>`/walkthroughs/hnsw-vector-index` | AI | archimate | ✅ Live |
 | 165 | **GraphRAG** <br>`/walkthroughs/graphrag` | AI | archimate | ✅ Live |
-| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | AI | archimate | ✅ Live |
+| 166 | **Model Context Protocol (MCP)** <br>`/walkthroughs/model-context-protocol` | MCP | archimate | ✅ Live |
 | 167 | **Multi-agent orchestration** <br>`/walkthroughs/multi-agent-orchestration` | AI | archimate | ✅ Live |
 | 168 | **Prompt injection and guardrails** <br>`/walkthroughs/prompt-injection-guardrails` | AI | archimate | ✅ Live |
 | 169 | **LLM evaluation pipeline** <br>`/walkthroughs/llm-evaluation-pipeline` | AI | archimate | ✅ Live |
@@ -881,7 +881,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-52 of 61 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+52 of 62 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -943,9 +943,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 56 | **Log Analytics workspace and alerts** <br>`/guides/azure-log-analytics-alerts` | G2 | deploy | ✅ Live |
 | 57 | **Static Web Apps with Microsoft Entra sign-in** <br>`/guides/azure-static-web-apps-entra-sign-in` | G2 | deploy | ✅ Live |
 | 58 | **Azure Arc-enabled servers** <br>`/guides/azure-arc-servers` | G2 | deploy | ✅ Live |
-| 59 | **Windows Server 2016 end of support: upgrade to Windows Server 2025** <br>`/guides/windows-server-2016-upgrade-2025` | D | migrate | ✅ Live |
-| 60 | **Windows Server 2016 Extended Security Updates through Azure Arc** <br>`/guides/windows-server-2016-esu-azure-arc` | D | operate | ✅ Live |
-| 61 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 59 | **Windows Server 2016 end of support 2027: upgrade to 2025** <br>`/guides/windows-server-2016-upgrade-2025` | D | migrate | ✅ Live |
+| 60 | **Windows Server 2016 ESUs in 2027 through Azure Arc** <br>`/guides/windows-server-2016-esu-azure-arc` | D | operate | ✅ Live |
+| 61 | **Secure Boot 2023 certificates: update managed Windows devices** 🔒 <br>`/guides/secure-boot-2023-certificates` | D | operate | 🛠 In development |
+| 62 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
