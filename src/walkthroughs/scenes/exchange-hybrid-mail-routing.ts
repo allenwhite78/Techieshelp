@@ -84,5 +84,5 @@ export const exchangeHybridMailRouting: Scene = {
       actions: [{ do: 'highlight', target: 'onex', colour: 'amber', pulse: true }, { do: 'badge', target: 'onex', text: 'Exchange SE + valid cert', tone: 'ok' }],
     },
   ],
-  related: { tools: ['dns-record-generator', 'ssl-certificate-csr-toolkit'], articles: ['dns-records-explained'], walkthroughs: ['mail-flow-spf-dkim-dmarc'] },
+  related: { tools: ['dns-record-generator', 'ssl-certificate-csr-toolkit', 'mail-flow-troubleshooter'], articles: ['dns-records-explained'], walkthroughs: ['mail-flow-spf-dkim-dmarc'] },
 }

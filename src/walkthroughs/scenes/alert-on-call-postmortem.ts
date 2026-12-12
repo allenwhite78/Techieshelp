@@ -72,5 +72,5 @@ export const alertOnCallPostmortem: Scene = {
       actions: [{ do: 'highlight', target: ['eng', 'stake'], colour: 'lime' }, { do: 'badge', target: 'stake', text: '2 actions, owners, dates', tone: 'ok' }],
     },
   ],
-  related: { tools: [], articles: ['major-incident-communication-templates', 'incident-priority-matrix-impact-urgency'], walkthroughs: ['slo-error-budget-burn', 'incident-lifecycle', 'blue-green-vs-canary'] },
+  related: { tools: ['alert-rule-builder', 'postmortem-generator', 'oncall-rota-planner'], articles: ['major-incident-communication-templates', 'incident-priority-matrix-impact-urgency'], walkthroughs: ['slo-error-budget-burn', 'incident-lifecycle', 'blue-green-vs-canary'] },
 }

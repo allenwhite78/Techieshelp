@@ -82,5 +82,5 @@ export const backup321Restore: Scene = {
       actions: [{ do: 'highlight', target: ['bk', 'repo', 'cloud'], colour: 'lime' }],
     },
   ],
-  related: { tools: ['backup-retention-calculator'], articles: ['backup-storage-retention-gfs-3-2-1', 'incident-response-first-hour-m365-phishing-ransomware'], walkthroughs: ['ransomware-kill-chain', 'dr-failover-failback'] },
+  related: { tools: ['backup-retention-calculator', 'robocopy-rsync-builder'], articles: ['backup-storage-retention-gfs-3-2-1', 'incident-response-first-hour-m365-phishing-ransomware'], walkthroughs: ['ransomware-kill-chain', 'dr-failover-failback'] },
 }

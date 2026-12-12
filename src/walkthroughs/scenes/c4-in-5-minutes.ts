@@ -105,5 +105,5 @@ export const c4In5Minutes: Scene = {
       actions: [{ do: 'highlight', target: ['ctrl', 'payc', 'repo', 'notif'], colour: 'lime' }],
     },
   ],
-  related: { tools: ['architecture-diagram-generator'], cheatSheets: ['c4-model'], walkthroughs: ['container-build-deploy', 'archimate-in-5-minutes'] },
+  related: { tools: ['architecture-diagram-generator', 'hld-generator'], cheatSheets: ['c4-model'], walkthroughs: ['container-build-deploy', 'archimate-in-5-minutes'] },
 }

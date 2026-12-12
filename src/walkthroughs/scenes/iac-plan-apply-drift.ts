@@ -74,5 +74,5 @@ export const iacPlanApplyDrift: Scene = {
     },
   ],
   transcript: 'The Terraform core workflow (write, plan, apply), state, remote backends and state locking, and drift detection through refresh, as described in HashiCorp’s Terraform documentation, explained in our own words. Bicep and OpenTofu follow similar ideas; Bicep uses what-if instead of a state file. Resource names are fictional.',
-  related: { tools: ['iac-snippet-generator', 'cicd-pipeline-generator', 'cloud-naming-generator'], articles: ['terraform-vs-bicep-secure-defaults', 'secure-cicd-pipelines-github-actions-azure-devops'], walkthroughs: ['gitops-reconcile-loop', 'cicd-pipeline-stages', 'azure-policy-effects'] },
+  related: { tools: ['iac-snippet-generator', 'cicd-pipeline-generator', 'cloud-naming-generator', 'ansible-snippet-generator', 'config-diff'], articles: ['terraform-vs-bicep-secure-defaults', 'secure-cicd-pipelines-github-actions-azure-devops'], walkthroughs: ['gitops-reconcile-loop', 'cicd-pipeline-stages', 'azure-policy-effects'] },
 }

@@ -80,5 +80,5 @@ export const arbDecisionFlow: Scene = {
     },
   ],
   transcript: 'TOGAF® is a registered trademark of The Open Group. This walkthrough summarises architecture contracts, compliance reviews, levels of conformance, the Architecture Board and dispensations from the TOGAF Standard, 10th Edition, in our own words. The project and its decisions are fictional.',
-  related: { tools: ['adr-generator'], cheatSheets: ['togaf-adm'], walkthroughs: ['architecture-repository-continuum', 'change-advisory-board', 'togaf-adm-cycle'] },
+  related: { tools: ['adr-generator', 'hld-generator'], cheatSheets: ['togaf-adm'], walkthroughs: ['architecture-repository-continuum', 'change-advisory-board', 'togaf-adm-cycle'] },
 }

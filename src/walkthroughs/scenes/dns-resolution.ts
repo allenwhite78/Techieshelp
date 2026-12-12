@@ -85,5 +85,5 @@ export const dnsResolution: Scene = {
       actions: [{ do: 'packet', edge: 'q', label: 'DoH / DoT', colour: 'violet', locked: true }, { do: 'packet', edge: 'r-auth', label: 'DNSSEC signed', colour: 'violet', at: 600 }],
     },
   ],
-  related: { tools: ['dns-record-generator'], articles: ['dns-records-explained'], walkthroughs: ['what-happens-when-you-type-a-url', 'private-endpoint-dns'] },
+  related: { tools: ['dns-record-generator', 'dns-lookup', 'dns-propagation-checker', 'reverse-dns-checker'], articles: ['dns-records-explained'], walkthroughs: ['what-happens-when-you-type-a-url', 'private-endpoint-dns'] },
 }

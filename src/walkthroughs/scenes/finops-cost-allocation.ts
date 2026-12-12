@@ -73,5 +73,5 @@ export const finopsCostAllocation: Scene = {
     },
   ],
   transcript: 'Cost allocation, tagging, shared-cost splitting, showback and chargeback as described in the FinOps Foundation’s FinOps Framework capabilities, explained in our own words. Team names and amounts are fictional.',
-  related: { tools: ['tag-strategy-builder', 'idle-resource-finder', 'budget-alert-generator'], articles: ['cloud-tagging-strategy', 'cloud-budgets-and-alerts', 'cloud-unit-economics'], walkthroughs: ['azure-management-hierarchy', 'vms-containers-serverless'] },
+  related: { tools: ['tag-strategy-builder', 'idle-resource-finder', 'budget-alert-generator', 'unit-economics-calculator'], articles: ['cloud-tagging-strategy', 'cloud-budgets-and-alerts', 'cloud-unit-economics'], walkthroughs: ['azure-management-hierarchy', 'vms-containers-serverless'] },
 }

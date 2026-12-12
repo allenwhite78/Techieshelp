@@ -71,5 +71,5 @@ export const intuneComplianceConditionalAccess: Scene = {
     },
   ],
   transcript: 'Microsoft Intune enrolment and device compliance policies, device objects in Microsoft Entra ID, compliance state used by Conditional Access with the “Require device to be marked as compliant” grant control, grace periods, the Company Portal and report-only mode, as documented by Microsoft. Explained in our own words with official Azure icons; names are fictional.',
-  related: { tools: ['intune-compliance-baseline', 'conditional-access-planner', 'windows11-readiness'], articles: ['intune-compliance-policies-guide', 'conditional-access-planning-automation'], walkthroughs: ['conditional-access-evaluation', 'zero-trust-request-path', 'mfa-number-matching'] },
+  related: { tools: ['intune-compliance-baseline', 'conditional-access-planner', 'windows11-readiness', 'gpo-intune-mapper'], articles: ['intune-compliance-policies-guide', 'conditional-access-planning-automation'], walkthroughs: ['conditional-access-evaluation', 'zero-trust-request-path', 'mfa-number-matching'] },
 }

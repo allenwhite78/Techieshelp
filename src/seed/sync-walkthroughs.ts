@@ -5,6 +5,10 @@
  *   - fills title, summary, intro, In short, key points, FAQs and related links only where they're empty (admin edits win)
  *
  * On the server:  docker compose --profile seed run --rm techieshelp-seed npm run sync:walkthroughs
+ *
+ * WALKTHROUGHS_ADD_TOOLS=1 also adds tools that the code lists for a walkthrough but its related tools don't have
+ * yet (it never removes one). Use it once after a PR adds tool links to walkthroughs that already had some.
+ *   docker compose --profile seed run --rm -e WALKTHROUGHS_ADD_TOOLS=1 techieshelp-seed npm run sync:walkthroughs
  */
 import { getPayload } from 'payload'
 import config from '@payload-config'
@@ -24,7 +28,9 @@ async function idsBySlug(collection: 'apps' | 'articles' | 'walkthroughs', slugs
   return (r.docs as unknown as Doc[]).map((d) => d.id)
 }
 
-let created = 0, updated = 0
+let created = 0, updated = 0, toolLinks = 0
+const ADD_TOOLS = process.env.WALKTHROUGHS_ADD_TOOLS === '1'
+const idOf = (v: unknown) => (typeof v === 'object' && v !== null ? (v as Doc).id : (v as number))
 // Pass 1: every page exists. Pass 2: links between walkthroughs (they need each other's ids).
 for (const pass of [1, 2]) {
   for (const [i, w] of WALKTHROUGHS.entries()) {
@@ -41,6 +47,11 @@ for (const pass of [1, 2]) {
       if (c && (!found || empty(found.keyPoints))) fill.keyPoints = c.keyPoints.map((point) => ({ point }))
       if (c && (!found || empty(found.faqs))) fill.faqs = c.faqs
       if (!found || empty(found.relatedApps)) fill.relatedApps = await idsBySlug('apps', scene?.related.tools)
+      else if (ADD_TOOLS && scene?.related.tools?.length) {
+        const have = (found.relatedApps as unknown[]).map(idOf)
+        const missing = (await idsBySlug('apps', scene.related.tools)).filter((id) => !have.includes(id))
+        if (missing.length) { fill.relatedApps = [...have, ...missing]; toolLinks += missing.length }
+      }
       if (!found || empty(found.relatedArticles)) fill.relatedArticles = await idsBySlug('articles', scene?.related.articles)
       if (!found || empty(found.relatedCheatSheets)) fill.relatedCheatSheets = scene?.related.cheatSheets ?? []
       // Who it's for: from the tools it relates to, where empty (admin choices win)
@@ -52,5 +63,5 @@ for (const pass of [1, 2]) {
     }
   }
 }
-log(`done ✓  ${created} created, ${updated} updated`)
+log(`done ✓  ${created} created, ${updated} updated${ADD_TOOLS ? `, ${toolLinks} tool links added` : ''}`)
 process.exit(0)

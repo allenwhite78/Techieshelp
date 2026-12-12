@@ -69,5 +69,5 @@ export const siemSoarPipeline: Scene = {
     },
   ],
   transcript: 'A vendor-neutral SIEM and SOAR workflow: log collection and normalisation, scheduled and near-real-time detection rules, alert grouping into incidents, enrichment, automated playbooks with human approval for high-impact actions, and tuning with metrics such as mean time to detect and contain. Explained in our own words; names are fictional.',
-  related: { tools: ['log-query-translator', 'log-sanitizer', 'incident-response-playbooks'], articles: ['log-query-languages-kql-spl-logql', 'incident-response-first-hour-m365-phishing-ransomware'], walkthroughs: ['edr-detect-contain-remediate', 'incident-lifecycle', 'aitm-phishing-token-theft'] },
+  related: { tools: ['log-query-translator', 'log-sanitizer', 'incident-response-playbooks', 'ioc-extractor'], articles: ['log-query-languages-kql-spl-logql', 'incident-response-first-hour-m365-phishing-ransomware'], walkthroughs: ['edr-detect-contain-remediate', 'incident-lifecycle', 'aitm-phishing-token-theft'] },
 }

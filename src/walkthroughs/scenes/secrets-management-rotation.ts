@@ -68,5 +68,5 @@ export const secretsManagementRotation: Scene = {
     },
   ],
   transcript: 'Vendor-neutral secrets management practice as described in the OWASP Secrets Management Cheat Sheet and secrets manager documentation: central encrypted storage with access policies, workload identity authentication, runtime retrieval, dynamic secrets with leases, zero-downtime rotation with overlapping credentials, auditing and secret scanning. Explained in our own words; names are fictional.',
-  related: { tools: ['secrets-scanner', 'iam-blueprint-generator'], articles: ['finding-secrets-in-code-and-logs'], walkthroughs: ['azure-managed-identity-key-vault', 'oci-dynamic-groups-instance-principals', 'acme-certificate-automation'] },
+  related: { tools: ['secrets-scanner', 'iam-blueprint-generator', 'password-key-generator'], articles: ['finding-secrets-in-code-and-logs'], walkthroughs: ['azure-managed-identity-key-vault', 'oci-dynamic-groups-instance-principals', 'acme-certificate-automation'] },
 }
