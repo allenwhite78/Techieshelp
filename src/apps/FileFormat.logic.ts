@@ -1,8 +1,16 @@
+import type { Source } from './kit/sources'
 /**
  * Estimated file size and query scan cost for CSV, JSON, Avro, Parquet and ORC. These are
  * engineering estimates from typical encodings and compression ratios, not exact figures.
  */
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Amazon Athena pricing (AWS)', url: 'https://aws.amazon.com/athena/pricing/' },
+  { label: 'BigQuery pricing (Google Cloud)', url: 'https://cloud.google.com/bigquery/pricing' },
+  { label: 'Amazon Redshift pricing, Redshift Spectrum (AWS)', url: 'https://aws.amazon.com/redshift/pricing/' },
+]
 
 export type Inputs = {
   rows: number

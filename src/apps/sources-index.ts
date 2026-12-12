@@ -21,7 +21,7 @@ import { LAST_CHECKED as DomainHealthChecked } from './DomainHealth.logic'
 import { LAST_CHECKED as EgressChecked, SOURCES as EgressSources } from './Egress.logic'
 import { LAST_CHECKED as EmailAuthChecked, SOURCES as EmailAuthSources } from './EmailAuth.logic'
 import { LAST_CHECKED as EsphomeChecked } from './Esphome.logic'
-import { LAST_CHECKED as FileFormatChecked } from './FileFormat.logic'
+import { LAST_CHECKED as FileFormatChecked, SOURCES as FileFormatSources } from './FileFormat.logic'
 import { LAST_CHECKED as HomeAssistantChecked } from './HomeAssistant.logic'
 import { LAST_CHECKED as IotBatteryChecked } from './IotBattery.logic'
 import { LAST_CHECKED as IotCostChecked } from './IotCost.logic'
@@ -38,7 +38,7 @@ import { LAST_CHECKED as PstiChecked, SOURCES as PstiSources } from './Psti.logi
 import { LAST_CHECKED as QueryCostChecked } from './QueryCost.logic'
 import { LAST_CHECKED as RagPlannerChecked } from './RagPlanner.logic'
 import { LAST_CHECKED as RetentionChecked } from './Retention.logic'
-import { LAST_CHECKED as RetryChecked } from './Retry.logic'
+import { LAST_CHECKED as RetryChecked, SOURCES as RetrySources } from './Retry.logic'
 import { LAST_CHECKED as SyntheticChecked } from './Synthetic.logic'
 import { LAST_CHECKED as TokenCounterChecked, SOURCES as TokenCounterSources } from './TokenCounter.logic'
 import { LAST_CHECKED as ToolSchemaChecked, SOURCES as ToolSchemaSources } from './ToolSchema.logic'
@@ -66,7 +66,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'egress-estimator': { lastChecked: EgressChecked, sources: EgressSources },
   'email-auth-records': { lastChecked: EmailAuthChecked, sources: EmailAuthSources },
   'esphome-builder': { lastChecked: EsphomeChecked, sources: [] },
-  'file-format-comparer': { lastChecked: FileFormatChecked, sources: [] },
+  'file-format-comparer': { lastChecked: FileFormatChecked, sources: FileFormatSources },
   'home-assistant-yaml': { lastChecked: HomeAssistantChecked, sources: [] },
   'iot-battery-calculator': { lastChecked: IotBatteryChecked, sources: [] },
   'iot-platform-cost': { lastChecked: IotCostChecked, sources: [] },
@@ -83,7 +83,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'query-cost-estimator': { lastChecked: QueryCostChecked, sources: [] },
   'rag-planner': { lastChecked: RagPlannerChecked, sources: [] },
   'data-retention-planner': { lastChecked: RetentionChecked, sources: [] },
-  'integration-retry-builder': { lastChecked: RetryChecked, sources: [] },
+  'integration-retry-builder': { lastChecked: RetryChecked, sources: RetrySources },
   'synthetic-check-planner': { lastChecked: SyntheticChecked, sources: [] },
   'token-counter': { lastChecked: TokenCounterChecked, sources: TokenCounterSources },
   'tool-schema-builder': { lastChecked: ToolSchemaChecked, sources: ToolSchemaSources },

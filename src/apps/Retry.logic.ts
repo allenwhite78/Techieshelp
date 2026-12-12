@@ -1,9 +1,21 @@
+import type { Source } from './kit/sources'
 /**
  * Integration retry and error-handling builder: one retry policy, shown as a
  * timeline and written out for Step Functions, Azure Functions, Logic Apps,
  * Python (tenacity), .NET (Polly v8), TypeScript, SQS, Service Bus and SnapLogic.
  */
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Handling errors in Step Functions workflows (AWS)', url: 'https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html' },
+  { label: 'Azure Functions error handling and retries (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-errors' },
+  { label: 'Handle errors and exceptions in Azure Logic Apps (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/logic-apps/error-exception-handling' },
+  { label: 'tenacity API reference', url: 'https://tenacity.readthedocs.io/en/stable/api.html' },
+  { label: 'Retry resilience strategy (Polly v8 docs)', url: 'https://www.pollydocs.org/strategies/retry' },
+  { label: 'Amazon SQS dead-letter queues (AWS)', url: 'https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html' },
+  { label: 'Service Bus dead-letter queues (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues' },
+]
 
 export type Jitter = 'none' | 'full' | 'equal' | 'decorrelated'
 export type Policy = {

@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, JITTERS, LAST_CHECKED, SAMPLE, advice, azureFunctions, fmtS, logicApps, polly, python, queues, stepFunctions, summary, timeline, typescript, type Jitter, type Policy } from './Retry.logic'
+import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { DEFAULTS, JITTERS, LAST_CHECKED, SOURCES, SAMPLE, advice, azureFunctions, fmtS, logicApps, polly, python, queues, stepFunctions, summary, timeline, typescript, type Jitter, type Policy } from './Retry.logic'
 
 const TOOL = 'integration-retry-builder'
 type Q = Omit<Policy, 'codes'> & { codes: string }
@@ -123,7 +123,7 @@ export default function Retry({ query }: ToolProps) {
         <Segmented label="Output" value={out} onChange={(v) => setOut(v as Out)} options={OUTS.map(({ value: v, label }) => ({ value: v, label }))} />
       </div>
       <OutputBox tool={TOOL} label={o.label} value={value} filename={o.file} mime={o.mime} minRows={14} />
-      <p className="note">Account IDs, ARNs and URLs are placeholders. Syntax checked against Step Functions, Azure Functions, Logic Apps, tenacity, Polly v8 and the SQS and Service Bus docs in {LAST_CHECKED}. Runs in your browser.</p>
+      <p className="note">Account IDs, ARNs and URLs are placeholders. Syntax checked against Step Functions, Azure Functions, Logic Apps, tenacity, Polly v8 and the SQS and Service Bus docs in {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> Runs in your browser.</p>
       <p className="note">Related: pick the integration pattern with the <Link href="/apps/data-pattern-advisor">data integration pattern advisor</Link>, or write the incident update for when retries run out with the <Link href="/apps/incident-comms-builder">incident comms builder</Link>.</p>
     </div>
   )

@@ -1,6 +1,6 @@
 'use client'
-import { Field, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, LAST_CHECKED, PRICES, advice, bytes, compare, money, type Inputs } from './FileFormat.logic'
+import { Field, ToolBar, useUrlState, type ToolProps, SourceLinks } from './kit'
+import { DEFAULTS, LAST_CHECKED, SOURCES, PRICES, advice, bytes, compare, money, type Inputs } from './FileFormat.logic'
 
 const TOOL = 'file-format-comparer'
 
@@ -69,7 +69,7 @@ export default function FileFormat({ query }: ToolProps) {
           <tr><td>ORC</td><td>Hive and Trino workloads</td><td>Less widely supported than Parquet outside the Hadoop world</td></tr>
         </tbody>
       </table></div>
-      <p className="note">Sizes are estimates from typical encodings (dictionary and run-length encoding for columnar formats, variable-length integers for Avro) and typical compression ratios; real data varies by ±50%. Convert a sample and measure before deciding. Example prices last checked {LAST_CHECKED}.</p>
+      <p className="note">Sizes are estimates from typical encodings (dictionary and run-length encoding for columnar formats, variable-length integers for Avro) and typical compression ratios; real data varies by ±50%. Convert a sample and measure before deciding. Example prices last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }
