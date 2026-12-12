@@ -9,8 +9,8 @@ export type GuidePlanStatus = 'planned' | 'in-development' | 'live'
 export type GuidePlan = {
   slug: string
   title: string
-  /** D = deadline guides (content plan, 12 Dec 2026), written ahead of the G waves. */
-  wave: 'D' | 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8'
+  /** D = deadline and 2027 guides, M = MCP guides (content plan, 12 Dec 2026), written ahead of the G waves. */
+  wave: 'D' | 'M' | 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6' | 'G7' | 'G8'
   category: GuideCategory
   guideType: GuideType
   vendors: string[]
@@ -84,6 +84,8 @@ export const GUIDE_PLAN: GuidePlan[] = [
   { slug: 'windows-server-2016-esu-azure-arc', title: 'Windows Server 2016 ESUs in 2027 through Azure Arc', wave: 'D', category: 'windows', guideType: 'operate', vendors: ['microsoft', 'azure'], status: 'live', notation: 'azure' },
   { slug: 'secure-boot-2023-certificates', title: 'Secure Boot 2023 certificates: update managed Windows devices', wave: 'D', category: 'windows', guideType: 'operate', vendors: ['microsoft'], status: 'in-development', lockoutRisk: true, notation: 'network' },
   { slug: 'automate-certificate-renewal', title: 'Automate TLS certificate renewal before the 2027 100-day limit', wave: 'D', category: 'linux-devops', guideType: 'operate', vendors: ['lets-encrypt', 'azure'], status: 'live', notation: 'network' },
+  { slug: 'mcp-server-claude-vscode', title: 'Add an MCP server to Claude Desktop, Claude Code and VS Code', wave: 'M', category: 'mcp', guideType: 'integrate', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
+  { slug: 'mcp-servers-safely-organisation', title: 'Run MCP servers safely in an organisation', wave: 'M', category: 'mcp', guideType: 'baseline', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
   { slug: 'exchange-online-smtp-auth-basic', title: 'Exchange Online: move printers and apps off SMTP AUTH Basic authentication', wave: 'D', category: 'email', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
 ]
 
