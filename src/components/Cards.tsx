@@ -1,4 +1,5 @@
 import Link from './Link'
+import ArticleArt from './ArticleArt'
 import Image from 'next/image'
 import type { App, Article, Category, Media, Tag } from '@/payload-types'
 import { formatDate } from '@/lib/site'
@@ -51,8 +52,8 @@ export function ArticleCard({ article }: { article: Article }) {
         {hero?.url ? (
           <Image src={hero.sizes?.card?.url || hero.url} alt={hero.alt} width={960} height={540} />
         ) : (
-          // The label is drawn by CSS from data-label, so it isn't page text that crawlers and AI tools read.
-          <div className="thumb-gen" aria-hidden="true" data-label={`</${cats[0]?.slug ?? 'insight'}>`} />
+          // A generated picture per article (decorative, aria-hidden), in the topic's colour with its icon.
+          <div className="thumb-gen"><ArticleArt seed={article.slug ?? String(article.id)} icon={cats[0]?.icon} /></div>
         )}
       </div>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
