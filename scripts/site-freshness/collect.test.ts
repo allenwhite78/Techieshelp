@@ -50,3 +50,14 @@ describe('planSiteTasks', () => {
     expect(p.close).toEqual([2]) // never a reader's task (3) or a guide task (4)
   })
 })
+
+describe('toolFacts (read from the real tool files)', async () => {
+  const { toolFacts } = await import('./collect')
+  const facts = toolFacts()
+  it('finds the "last checked" dates and official sources the tools declare', () => {
+    expect([...facts.values()].filter((f) => f.checked).length).toBeGreaterThanOrEqual(30)
+    const withSources = [...facts.values()].filter((f) => f.sources.length)
+    expect(withSources.length).toBeGreaterThanOrEqual(7)
+    for (const f of withSources) for (const u of f.sources) expect(u).toMatch(/^https:\/\//)
+  })
+})

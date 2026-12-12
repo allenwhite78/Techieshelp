@@ -8,21 +8,20 @@
  *
  * For each published item: every external link (dead, or moved to a different page, as the guides check decides)
  * and a 90-day review flag (articles and walkthroughs: last content update; cheat sheets: their "checked" date;
- * tools: their "last checked" date in code). Output is improvement tasks only: it never edits content. Tasks it
- * raised close themselves once the problem has gone. Tool source links follow once C1's Sources component gives
- * them a machine-readable form; until then, links on the tool pages are checked.
+ * tools: their "last checked" date in code). Tools' links are their page links plus the official sources their
+ * code lists (SOURCES, from C1's #194). Output is improvement tasks only: it never edits content. Tasks it
+ * raised close themselves once the problem has gone.
  *
  * Env: PAYLOAD_URL, PAYLOAD_SITE_BOT_KEY (old secret names read as fallbacks), GITHUB_TOKEN + GITHUB_REPOSITORY;
  * FRESHNESS_NOW (testing only: pretend it's that date).
  */
-import { appendFileSync, readFileSync, readdirSync } from 'node:fs'
-import { join } from 'node:path'
+import { appendFileSync } from 'node:fs'
 import { classifyLink, weekTitle } from '../guides-freshness/checks'
 import { politeFetcher } from '../guides-freshness/fetch'
 import { siteBotKey } from '../site-bot/bot'
 import { getSheet } from '../../src/cheatsheets'
 import { getScene } from '../../src/walkthroughs/scenes'
-import { extractUrls, parseChecked, planSiteTasks, reviewFinding, type Finding, type ItemType, type OpenTask } from './collect'
+import { extractUrls, parseChecked, planSiteTasks, reviewFinding, toolFacts, type Finding, type ItemType, type OpenTask } from './collect'
 
 const args = process.argv.slice(2)
 const DRY = args.includes('--dry-run')
@@ -53,21 +52,6 @@ async function all<T>(collection: string, where: string): Promise<T[]> {
 type Doc = { id: number; slug?: string | null; title?: string | null; name?: string | null; contentUpdatedAt?: string | null; updatedAt?: string; component?: string | null; status?: string | null }
 type Item = { itemType: ItemType; itemId: string; title: string; urls: string[]; review: Finding | null }
 
-/** Each coded tool's "last checked" date, read from its source files (LAST_CHECKED = 'December 2026'). */
-function toolCheckedDates(): Map<string, string> {
-  const dir = join(process.cwd(), 'src/apps')
-  const registry = readFileSync(join(dir, 'registry.tsx'), 'utf8')
-  const files = readdirSync(dir).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.test.ts'))
-  const out = new Map<string, string>()
-  for (const m of registry.matchAll(/'([a-z0-9-]+)':\s*dynamic\(\(\)\s*=>\s*import\('\.\/([A-Za-z0-9]+)'\)\)/g)) {
-    const [, key, base] = m
-    for (const f of files.filter((f) => f === `${base}.tsx` || f.startsWith(`${base}.`))) {
-      const hit = /LAST_CHECKED\s*=\s*'([^']+)'/.exec(readFileSync(join(dir, f), 'utf8'))
-      if (hit) { out.set(key!, hit[1]!); break }
-    }
-  }
-  return out
-}
 
 async function loadItems(): Promise<Item[]> {
   const items: Item[] = []
@@ -92,10 +76,12 @@ async function loadItems(): Promise<Item[]> {
     }
   }
   if (want('app')) {
-    const checked = toolCheckedDates()
+    const facts = toolFacts()
     for (const t of await all<Doc & Record<string, unknown>>('apps', 'where[status][in]=live,beta')) {
-      const lc = t.component ? checked.get(t.component) : undefined
-      items.push({ itemType: 'app', itemId: t.slug!, title: t.name ?? t.title ?? '', urls: extractUrls(t), review: lc ? reviewFinding('app', t.slug!, t.name ?? '', parseChecked(lc), NOW, `"Last checked ${lc}":`) : null })
+      const f = t.component ? facts.get(t.component) : undefined
+      const lc = f?.checked
+      // Tool page links (CMS), plus the tool's official sources where its code lists them (SOURCES, #194).
+      items.push({ itemType: 'app', itemId: t.slug!, title: t.name ?? t.title ?? '', urls: extractUrls([t, f?.sources ?? []]), review: lc ? reviewFinding('app', t.slug!, t.name ?? '', parseChecked(lc), NOW, `"Last checked ${lc}":`) : null })
     }
   }
   return items
