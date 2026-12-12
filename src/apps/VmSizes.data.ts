@@ -5,6 +5,8 @@
  * general purpose, compute optimised, memory optimised and burstable, x86 and Arm.
  */
 import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
 export type Cloud = 'aws' | 'azure' | 'gcp'
 export type Family = 'general' | 'compute' | 'memory' | 'burstable'
 export type Arch = 'x86' | 'arm'

@@ -4,6 +4,8 @@
  */
 import type { Source } from './kit/sources'
 
+export const LAST_CHECKED = 'December 2026'
+
 export type Vm = { name: string; vcpu: number; count: number; hours: number; os: 'windows' | 'linux'; sql: 'none' | 'standard' | 'enterprise' }
 export type Inputs = {
   vms: Vm[]
