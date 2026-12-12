@@ -73,3 +73,16 @@ export function guideSeoTitle(title: string): string {
   const short = `How to set up ${title}`
   return short.length <= 60 ? short : title
 }
+
+/**
+ * "Next steps" links are typed into each guide, so one can point at a guide that isn't public: a lock-out
+ * draft waiting for Chalks' approval 404s (found 12 Dec 2026: six published guides linked to three drafts).
+ * Keep every link except a `/guides/<slug>` whose slug isn't in `reachable` (published or planned guides).
+ * Once the draft is published, the link comes back by itself.
+ */
+export function reachableNextSteps<T extends { href: string }>(steps: T[] | null | undefined, reachable: Set<string>): T[] {
+  return (steps ?? []).filter((n) => {
+    const m = /^\/guides\/([a-z0-9-]+)\/?(?:[?#].*)?$/.exec(n.href)
+    return !m || reachable.has(m[1])
+  })
+}

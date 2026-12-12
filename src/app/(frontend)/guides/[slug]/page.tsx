@@ -12,8 +12,8 @@ import { pageMeta } from '@/lib/seo'
 import { absoluteUrl, formatDate } from '@/lib/site'
 import WalkthroughCard from '@/walkthroughs/WalkthroughCard'
 import type { App, Article, Guide, Walkthrough } from '@/payload-types'
-import { asGuideData, getGuide, vendorsOf } from '@/guides/data'
-import { guideSeoTitle, toPublicGuide, updatedDate } from '@/guides/public'
+import { asGuideData, getGuide, getGuides, vendorsOf } from '@/guides/data'
+import { guideSeoTitle, reachableNextSteps, toPublicGuide, updatedDate } from '@/guides/public'
 import { guideLd } from '@/guides/ld'
 import { fill } from '@/guides/template'
 import { getGuideScene } from '@/guides/scenes'
@@ -72,7 +72,9 @@ export default async function GuidePage({ params }: P) {
     )
   }
 
-  const g = toPublicGuide(asGuideData(doc))
+  const reachable = new Set((await getGuides({ includePlanned: true })).map((x) => x.slug))
+  const pub = toPublicGuide(asGuideData(doc))
+  const g = { ...pub, nextSteps: reachableNextSteps(pub.nextSteps, reachable) }
   const scene = getGuideScene(doc.sceneSlug)
   const url = absoluteUrl(`/guides/${g.slug}`)
   const vars = g.variables ?? []
