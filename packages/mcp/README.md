@@ -8,7 +8,7 @@ Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/
 
 ## Set up
 
-Needs Node.js 20 or later. The server runs with `npx -y @techieshelp/mcp`.
+Needs Node.js 20 or later. The server runs with `npx -y @techieshelp.com/mcp`.
 
 ### Claude Desktop
 
@@ -21,7 +21,7 @@ Settings → Developer → Edit config (claude_desktop_config.json), then restar
       "command": "npx",
       "args": [
         "-y",
-        "@techieshelp/mcp"
+        "@techieshelp.com/mcp"
       ]
     }
   }
@@ -33,7 +33,7 @@ Settings → Developer → Edit config (claude_desktop_config.json), then restar
 In a terminal:
 
 ```bash
-claude mcp add techieshelp -- npx -y @techieshelp/mcp
+claude mcp add techieshelp -- npx -y @techieshelp.com/mcp
 ```
 
 ### VS Code (GitHub Copilot agent mode)
@@ -48,7 +48,7 @@ claude mcp add techieshelp -- npx -y @techieshelp/mcp
       "command": "npx",
       "args": [
         "-y",
-        "@techieshelp/mcp"
+        "@techieshelp.com/mcp"
       ]
     }
   }
@@ -66,7 +66,7 @@ claude mcp add techieshelp -- npx -y @techieshelp/mcp
       "command": "npx",
       "args": [
         "-y",
-        "@techieshelp/mcp"
+        "@techieshelp.com/mcp"
       ]
     }
   }
@@ -119,4 +119,4 @@ claude mcp add techieshelp -- npx -y @techieshelp/mcp
 
 ## Licence
 
-MIT. @techieshelp/mcp is maintained by Techies Help.
+MIT. @techieshelp.com/mcp is maintained by Techies Help.

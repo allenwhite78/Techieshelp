@@ -56,7 +56,7 @@ type Input = {
   issueSlug: string
   release: PatchRelease | null
   items: FeedItem[]
-  /** Include the "use our tools from your AI assistant" note (only once @techieshelp/mcp is on npm). */
+  /** Include the "use our tools from your AI assistant" note (only once @techieshelp.com/mcp is on npm). */
   mcp: boolean
 }
 

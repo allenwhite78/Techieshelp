@@ -110,7 +110,7 @@ Never do this for sensitive inputs (1.5).
 
 **5.6 Performance budget.** A tool's own JavaScript is at most 50 KB gzipped (lazy-loaded by the registry). Interactive within 1s on a mid-range phone. Anything heavy goes in a Web Worker.
 
-**5.7 Available to AI assistants (MCP).** Every tool whose logic is pure (5.3) is also offered to AI assistants through the Techies Help MCP server (`src/mcp/tools.ts`, published as `@techieshelp/mcp`). Add an entry that calls the same `.logic.ts` functions: a snake_case name, a description written for an AI agent, a zod input schema and a plain-text result, plus a test case in `src/mcp/tools.test.ts`, then run `npm run mcp:readme`. The tool page then shows "Use this tool from your AI assistant" automatically. A tool that can't work this way (it needs a browser feature, runs an AI model in the browser, or looks things up on the internet) goes in `MCP_EXCLUDED` in `src/mcp/coverage.ts` with the reason. CI fails if a live tool is in neither list.
+**5.7 Available to AI assistants (MCP).** Every tool whose logic is pure (5.3) is also offered to AI assistants through the Techies Help MCP server (`src/mcp/tools.ts`, published as `@techieshelp.com/mcp`). Add an entry that calls the same `.logic.ts` functions: a snake_case name, a description written for an AI agent, a zod input schema and a plain-text result, plus a test case in `src/mcp/tools.test.ts`, then run `npm run mcp:readme`. The tool page then shows "Use this tool from your AI assistant" automatically. A tool that can't work this way (it needs a browser feature, runs an AI model in the browser, or looks things up on the internet) goes in `MCP_EXCLUDED` in `src/mcp/coverage.ts` with the reason. CI fails if a live tool is in neither list.
 
 ---
 

@@ -16,4 +16,4 @@ await build({
   legalComments: 'none',
   logLevel: 'warning',
 })
-console.log(`built @techieshelp/mcp ${pkg.version}`)
+console.log(`built @techieshelp.com/mcp ${pkg.version}`)

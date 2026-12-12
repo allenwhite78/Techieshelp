@@ -71,12 +71,12 @@ Any URL that doesn't exist on the new site goes **in one hop**:
 
 ## MCP package (npm and the MCP Registry)
 
-`packages/mcp` is published to npm as `@techieshelp/mcp` and listed in the official MCP Registry as **`com.techieshelp/tools`** (`server.json`, and `mcpName` in its `package.json`). Push the tag `mcp-v<version>` (e.g. `mcp-v0.1.0`) and `.github/workflows/publish-mcp.yml` tests, builds, publishes to npm, then registers the same version. A registry failure is reported as an error but never undoes the npm release; re-run the workflow from the Actions tab (it skips npm if that version is already there).
+`packages/mcp` is published to npm as `@techieshelp.com/mcp` and listed in the official MCP Registry as **`com.techieshelp/tools`** (`server.json`, and `mcpName` in its `package.json`). Push the tag `mcp-v<version>` (e.g. `mcp-v0.1.0`) and `.github/workflows/publish-mcp.yml` tests, builds, publishes to npm, then registers the same version. A registry failure is reported as an error but never undoes the npm release; re-run the workflow from the Actions tab (it skips npm if that version is already there).
 
 One-off set-up for npm:
 
-1. On npmjs.com, with two-factor authentication on your account, create the free organisation **`techieshelp`** (public packages only).
-2. For the first release only, create a granular access token (Read and write on the `@techieshelp` scope, **Bypass 2FA** ticked, short expiry) and add it as the repository secret **`NPM_TOKEN`**. A trusted publisher can only be added to a package that already exists, hence the token.
+1. On npmjs.com, with two-factor authentication on your account, create the free organisation **`techieshelp.com`** (public packages only; `techieshelp` was taken), which gives the `@techieshelp.com` scope.
+2. For the first release only, create a granular access token (Read and write on the `@techieshelp.com` scope, **Bypass 2FA** ticked, short expiry) and add it as the repository secret **`NPM_TOKEN`**. A trusted publisher can only be added to a package that already exists, hence the token.
 3. After `0.1.0` is on npm: on the package's Settings page, add a **trusted publisher** (GitHub Actions, `allenwhite78/Techieshelp`, workflow `publish-mcp.yml`), then delete the `NPM_TOKEN` secret and the token. Later releases sign in with OIDC and need no token (npm ends direct publishing with tokens in January 2027).
 
 One-off set-up for the registry, which proves we own techieshelp.com with a DNS record:

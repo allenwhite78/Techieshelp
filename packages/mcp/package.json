@@ -1,5 +1,5 @@
 {
-  "name": "@techieshelp/mcp",
+  "name": "@techieshelp.com/mcp",
   "mcpName": "com.techieshelp/tools",
   "version": "0.1.0",
   "description": "Free IT tools for AI agents: subnets, DNS and email records, CVSS, cron, regex, JWT, timestamps and more. Runs locally over stdio; sends nothing.",
