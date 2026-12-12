@@ -23,6 +23,7 @@
  *     Manage-bde -Protectors -Disable %systemdrive% -RebootCount 2, then Manage-bde -Protectors -Enable %systemdrive%.
  * - KB5068008 FAQ (Q7): after a firmware reset to defaults, a device that boots the 2023-signed boot manager won't boot if the firmware
  *   lacks Windows UEFI CA 2023; reapply the certificate to DB from a recovery USB. Expired devices still boot (Q1).
+ * - KB5079373 (re-audit, 12 Dec 2026): Secure Boot should not be disabled to work around certificate expiration (the FAQ answer).
  * - KB5085790, known issues: event 1795 on some Azure Trusted Launch VMs (KEK), with no customer action yet.
  */
 import type { GuideSeed } from '.'
@@ -36,6 +37,7 @@ const S = {
   registry: { title: 'Registry key updates for Secure Boot: Windows devices with IT-managed updates (KB5068202)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/registry-key-updates-for-secure-boot-windows-devices-with-it-managed-updates' },
   events: { title: 'Secure Boot DB and DBX variable update events (KB5016061)', url: 'https://support.microsoft.com/en-us/servicing/os/windows/2022/06/secure-boot-db-and-dbx-variable-update-events' },
   faq: { title: 'Frequently asked questions about the Secure Boot update process (KB5068008)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2025/09/frequently-asked-questions-about-the-secure-boot-update-process' },
+  expire: { title: 'When Secure Boot certificates expire on Windows devices (KB5079373)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/02/when-secure-boot-certificates-expire-on-windows-devices' },
   issues: { title: 'Known issues and resolutions for Secure Boot certificates updates (KB5085790)', url: 'https://support.microsoft.com/en-us/servicing/os/secure-boot/2026/03/known-issues-and-resolutions-for-secure-boot-certificates-updates' },
 }
 
@@ -93,7 +95,7 @@ export const secureBoot2023Certificates: GuideSeed = {
       powershell: 'Confirm-SecureBootUEFI',
       verify: { shell: 'powershell', code: 'Confirm-SecureBootUEFI', expected: 'True.' },
       rollback: 'Nothing to undo: this only reads.',
-      sources: [S.itManaged],
+      sources: [S.itManaged, S.expire],
     },
     {
       key: 'baseline',

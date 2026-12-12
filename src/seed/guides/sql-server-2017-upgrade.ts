@@ -34,6 +34,7 @@ const S = {
   cmdline: { title: 'Install SQL Server from the command prompt', url: `${SQL}/database-engine/install-windows/install-sql-server-from-the-command-prompt` },
   compat: { title: 'ALTER DATABASE compatibility level', url: `${SQL}/t-sql/statements/alter-database-transact-sql-compatibility-level` },
   qs: { title: 'Query Store usage scenarios', url: `${SQL}/relational-databases/performance/query-store-usage-scenarios` },
+  qsMonitor: { title: 'Monitor performance by using the Query Store', url: `${SQL}/relational-databases/performance/monitoring-performance-by-using-the-query-store` },
   serverprop: { title: 'SERVERPROPERTY (Transact-SQL)', url: `${SQL}/t-sql/functions/serverproperty-transact-sql` },
   backup: { title: 'BACKUP (Transact-SQL)', url: `${SQL}/t-sql/statements/backup-transact-sql` },
   checkdb: { title: 'DBCC CHECKDB (Transact-SQL)', url: `${SQL}/t-sql/database-console-commands/dbcc-checkdb-transact-sql` },
@@ -184,7 +185,7 @@ export const sqlServer2017Upgrade: GuideSeed = {
       cli: { tool: 'other', code: QUERY_STORE },
       verify: { expected: 'sys.databases shows compatibility_level 140 for {{database}}, and Query Store is collecting (READ_WRITE).' },
       rollback: 'ALTER DATABASE [{{database}}] SET QUERY_STORE = OFF;',
-      sources: [S.qs, S.compat],
+      sources: [S.qsMonitor, S.qs, S.compat],
     },
     {
       key: 'raise',
@@ -195,7 +196,7 @@ export const sqlServer2017Upgrade: GuideSeed = {
       watchOut: 'Wait a full business cycle (month end included) at 140 first. If a query regresses, force its previous good plan in Query Store.',
       verify: { expected: 'Query Store’s Regressed Queries report shows nothing worse than the baseline after a few days at 170.' },
       rollback: 'ALTER DATABASE [{{database}}] SET COMPATIBILITY_LEVEL = 140;',
-      sources: [S.qs, S.compat],
+      sources: [S.qs, S.qsMonitor, S.compat],
     },
     {
       key: 'retire',
