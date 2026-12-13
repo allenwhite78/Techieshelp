@@ -2,7 +2,7 @@
  * Linux and self-hosting wave (content plan order 5, G7 pulled forward), batch 2, guide 1: Tailscale for remote admin
  * access with grants (the access-policy syntax Tailscale now recommends), tags and Tailscale SSH, then closing public SSH.
  * LOCK-OUT RISK (replacing the allow-all policy and closing port 22 to the internet), so it goes in as a draft for Chalks.
- * Sources checked 13 Dec 2026 on tailscale.com/kb:
+ * Sources checked 13 Dec 2026 on Tailscale’s docs (tailscale.com/kb, which moved to tailscale.com/docs the same day):
  * - Install on Linux: `curl -fsSL https://tailscale.com/install.sh | sh` (or the packages page), `sudo tailscale up`
  *   prints a sign-in URL; `tailscale set --ssh`; `--force-reauth`.
  * - Access control (1018): grants are the recommended syntax for new policies, ACLs keep working; edit on the admin
@@ -20,16 +20,15 @@
  */
 import type { GuideSeed } from '.'
 
-const KB = 'https://tailscale.com/kb'
 const S = {
-  install: { title: 'Install Tailscale on Linux', url: `${KB}/1031/install-linux` },
-  acls: { title: 'Tailscale access control', url: `${KB}/1018/acls` },
-  grants: { title: 'Grants (Tailscale)', url: `${KB}/1324/grants` },
-  syntax: { title: 'Tailnet policy file syntax', url: `${KB}/1337/policy-syntax` },
-  tags: { title: 'Tags (Tailscale)', url: `${KB}/1068/tags` },
-  ssh: { title: 'Tailscale SSH', url: `${KB}/1193/tailscale-ssh` },
-  expiry: { title: 'Key expiry (Tailscale)', url: `${KB}/1028/key-expiry` },
-  authKeys: { title: 'Auth keys (Tailscale)', url: `${KB}/1085/auth-keys` },
+  install: { title: 'Install Tailscale on Linux', url: 'https://tailscale.com/docs/install/linux' },
+  acls: { title: 'Tailscale access control', url: 'https://tailscale.com/docs/features/access-control/acls' },
+  grants: { title: 'Grants (Tailscale)', url: 'https://tailscale.com/docs/features/access-control/grants' },
+  syntax: { title: 'Tailnet policy file syntax', url: 'https://tailscale.com/docs/reference/syntax/policy-file' },
+  tags: { title: 'Tags (Tailscale)', url: 'https://tailscale.com/docs/features/tags' },
+  ssh: { title: 'Tailscale SSH', url: 'https://tailscale.com/docs/features/tailscale-ssh' },
+  expiry: { title: 'Key expiry (Tailscale)', url: 'https://tailscale.com/docs/features/access-control/key-expiry' },
+  authKeys: { title: 'Auth keys (Tailscale)', url: 'https://tailscale.com/docs/features/access-control/auth-keys' },
   ufwMan: { title: 'ufw(8) manual page (Ubuntu)', url: 'https://manpages.ubuntu.com/manpages/noble/man8/ufw.8.html' },
 }
 
@@ -214,5 +213,5 @@ export const tailscaleAclsRemoteAdmin: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 13 Dec 2026 by build chat 2 (Linux wave, batch 2). Lock-out risk (policy replacement and closing public SSH), so a draft for Chalks. From Tailscale’s KB: install-linux, access control, grants, policy syntax, tags, Tailscale SSH, key expiry, auth keys; ufw(8) for the interface rule (ufw --dry-run here). The policy combines the KB’s documented forms (groups, tagOwners, grants with "tcp:443"-style ip, an ssh check rule) and was checked as valid JSON once comments are stripped; it wasn’t saved to a live tailnet. The KB gives no tests example for grants with tags, so the guide points to the tests section instead of guessing one. The Tailscale-vs-WireGuard FAQ is general, not quoted.',
+  reviewNotes: 'Written 13 Dec 2026 by build chat 2 (Linux wave, batch 2). Lock-out risk (policy replacement and closing public SSH), so a draft for Chalks. From Tailscale’s docs (moved from /kb to /docs on 13 Dec 2026; links updated): install on Linux, access control, grants, policy syntax, tags, Tailscale SSH, key expiry, auth keys; ufw(8) for the interface rule (ufw --dry-run here). The policy combines the KB’s documented forms (groups, tagOwners, grants with "tcp:443"-style ip, an ssh check rule) and was checked as valid JSON once comments are stripped; it wasn’t saved to a live tailnet. The KB gives no tests example for grants with tags, so the guide points to the tests section instead of guessing one. The Tailscale-vs-WireGuard FAQ is general, not quoted.',
 }

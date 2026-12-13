@@ -25,7 +25,7 @@ const S = {
   security: { title: 'Local Server Security (Model Context Protocol)', url: 'https://modelcontextprotocol.io/docs/tutorials/security/local-server-security' },
   managed: { title: 'Control MCP server access for your organization (Claude Code)', url: 'https://code.claude.com/docs/en/managed-mcp' },
   claudeCode: { title: 'Connect Claude Code to tools via MCP', url: 'https://code.claude.com/docs/en/mcp' },
-  vscodeRef: { title: 'MCP configuration reference (VS Code)', url: 'https://code.visualstudio.com/docs/copilot/reference/mcp-configuration' },
+  vscodeRef: { title: 'MCP configuration reference (VS Code)', url: 'https://code.visualstudio.com/docs/agents/reference/mcp-configuration' },
   local: { title: 'Connect to local MCP servers (Claude Desktop)', url: 'https://modelcontextprotocol.io/docs/develop/connect-local-servers' },
 }
 

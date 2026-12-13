@@ -3,7 +3,7 @@
  * sign-in, but DMARC enforcement can stop legitimate mail, so every enforcement step is staged.
  * Sources checked 12 Dec 2026 on Google Workspace Help (now served from knowledge.workspace.google.com):
  * - Set up SPF: v=spf1 include:_spf.google.com ~all at the domain root, one SPF record per domain, subdomains need their
- *   own, at most 10 include: lookups, ~all recommended, up to 48 hours to take effect.
+ *   own, at most 10 include: tags, ~all recommended, up to 48 hours to take effect.
  * - Set up DKIM: Admin console Menu > Apps > Google Workspace > Gmail > Authenticate email; Generate New Record; 2048-bit
  *   (1024 only where the DNS host can't take 2048); prefix selector google; host google._domainkey; wait 24–72 hours after
  *   turning Gmail on; up to 48 hours for DNS, then Start authentication; status "Authenticating email with DKIM"; check

@@ -22,8 +22,8 @@ const MCP = 'https://modelcontextprotocol.io/docs/develop'
 const S = {
   local: { title: 'Connect to local MCP servers (Claude Desktop)', url: `${MCP}/connect-local-servers` },
   claudeCode: { title: 'Connect Claude Code to tools via MCP', url: 'https://code.claude.com/docs/en/mcp' },
-  vscode: { title: 'Add and manage MCP servers in VS Code', url: 'https://code.visualstudio.com/docs/copilot/customization/mcp-servers' },
-  vscodeRef: { title: 'MCP configuration reference (VS Code)', url: 'https://code.visualstudio.com/docs/copilot/reference/mcp-configuration' },
+  vscode: { title: 'Add and manage MCP servers in VS Code', url: 'https://code.visualstudio.com/docs/agent-customization/mcp-servers' },
+  vscodeRef: { title: 'MCP configuration reference (VS Code)', url: 'https://code.visualstudio.com/docs/agents/reference/mcp-configuration' },
   pkg: { title: '@techieshelp.com/mcp on npm', url: 'https://www.npmjs.com/package/@techieshelp.com/mcp' },
   node: { title: 'Node.js downloads', url: 'https://nodejs.org/en/download' },
 }
