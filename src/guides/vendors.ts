@@ -30,6 +30,9 @@ export const VENDORS: VendorData[] = [
   { slug: 'canonical', name: 'Canonical (Ubuntu)', website: 'https://ubuntu.com', products: ['Ubuntu Server'], summary: 'Ubuntu Server set up safely: admin accounts, SSH keys, the ufw firewall, automatic security updates and WireGuard, from Ubuntu’s own documentation.' },
   { slug: 'docker', name: 'Docker', website: 'https://www.docker.com', products: ['Docker Engine', 'Docker Compose'], summary: 'Docker Engine and Compose on Linux servers, installed from Docker’s own repository, with log rotation and ports that don’t bypass your firewall by accident.' },
   { slug: 'wireguard', name: 'WireGuard', website: 'https://www.wireguard.com', products: ['WireGuard'], summary: 'WireGuard VPNs on Linux: remote access into a home or office network, keys kept out of config files, and peers added without dropping tunnels.' },
+  { slug: 'tailscale', name: 'Tailscale', website: 'https://tailscale.com', products: ['Tailscale'], summary: 'Tailscale for private admin access: servers tagged by role, grants that open only the ports admins need, Tailscale SSH with re-authentication, and no SSH on the open internet.' },
+  { slug: 'uptime-kuma', name: 'Uptime Kuma', website: 'https://github.com/louislam/uptime-kuma', products: ['Uptime Kuma'], summary: 'Uptime Kuma, the self-hosted uptime monitor: run it in Docker behind a reverse proxy, add monitors and alerts, and publish a status page.' },
+  { slug: 'ollama', name: 'Ollama and Open WebUI', website: 'https://ollama.com', products: ['Ollama', 'Open WebUI'], summary: 'Local language models with Ollama and a private chat interface with Open WebUI, kept off the internet and on your own hardware.' },
 ]
 
 export const vendorBySlug = (slug: string) => VENDORS.find((v) => v.slug === slug)

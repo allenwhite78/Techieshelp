@@ -3,11 +3,11 @@
  * sign-in, but DMARC enforcement can stop legitimate mail, so every enforcement step is staged.
  * Sources checked 12 Dec 2026 on Google Workspace Help (now served from knowledge.workspace.google.com):
  * - Set up SPF: v=spf1 include:_spf.google.com ~all at the domain root, one SPF record per domain, subdomains need their
- *   own, at most 10 include: lookups, ~all recommended, up to 48 hours to take effect.
+ *   own, at most 10 include: tags, ~all recommended, up to 48 hours to take effect.
  * - Set up DKIM: Admin console Menu > Apps > Google Workspace > Gmail > Authenticate email; Generate New Record; 2048-bit
  *   (1024 only where the DNS host can't take 2048); prefix selector google; host google._domainkey; wait 24–72 hours after
  *   turning Gmail on; up to 48 hours for DNS, then Start authentication; status "Authenticating email with DKIM"; check
- *   Authentication-Results for dkim=pass. Needs a super administrator (or the Gmail Settings privilege).
+ *   Authentication-Results for dkim=pass. Generating the key needs a super administrator; the Gmail pages need the Gmail Settings privilege.
  * - Turn off DKIM: Stop authentication, Gmail Settings privilege, wait at least 4 days before removing a new DKIM record.
  * - Set up DMARC: SPF and DKIM first (wait 48 hours), TXT at _dmarc.<domain>, start at p=none, roll out with pct, always
  *   include rua, relaxed alignment is the default, sp sets the subdomain policy (otherwise inherited).
@@ -29,7 +29,7 @@ export const googleWorkspaceSpfDkimDmarc: GuideSeed = {
   outcome: 'By the end you’ll have SPF and DKIM passing for mail Gmail sends as your domain, DMARC at p=reject, and aggregate reports showing nobody else can send as you.',
   inShort: 'Publish one SPF TXT record (v=spf1 include:_spf.google.com ~all plus your other senders), generate a 2048-bit DKIM key in the Admin console and publish it at google._domainkey, click Start authentication, then publish DMARC at p=none with a rua address, read the reports and raise it to quarantine and reject in stages.',
   keyPoints: [
-    { point: 'SPF lists who may send: one TXT record per domain, at most 10 include: lookups.' },
+    { point: 'SPF lists who may send: one TXT record per domain, at most 10 include: tags.' },
     { point: 'DKIM: you generate the key in the Admin console and publish it as a TXT record at google._domainkey.' },
     { point: 'Wait 24–72 hours after turning Gmail on before generating the DKIM key.' },
     { point: 'DMARC goes p=none → quarantine → reject, ramping pct, only after reports show your senders pass.' },
@@ -46,7 +46,7 @@ export const googleWorkspaceSpfDkimDmarc: GuideSeed = {
   freeToTry: false,
   worksWith: 'Google Workspace Admin console (December 2026)',
   licences: 'Any Google Workspace edition with Gmail.',
-  roles: [{ role: 'Super administrator, or an admin role with the Gmail Settings privilege (DKIM)' }, { role: 'Access to edit DNS at your registrar or DNS host' }],
+  roles: [{ role: 'Super administrator (Google requires one to generate the DKIM key), with the Gmail Settings privilege' }, { role: 'Access to edit DNS at your registrar or DNS host' }],
   prerequisites: [
     { item: 'The domain is verified in Google Workspace and Gmail has been on for it for at least 24–72 hours.' },
     { item: 'A list of every service that sends mail as your domain: marketing platforms, CRM, ticketing, invoicing, scanners.' },
@@ -65,7 +65,7 @@ export const googleWorkspaceSpfDkimDmarc: GuideSeed = {
       title: 'List every service that sends mail as your domain',
       diagramFocus: ['gmail'],
       why: 'SPF and DMARC only help if they include everything legitimate. A forgotten invoicing system or newsletter tool is what ends up in spam when you enforce DMARC.',
-      watchOut: 'SPF allows at most 10 include: lookups. If you have many third-party senders, consider moving bulk mail to a subdomain, which needs its own SPF record.',
+      watchOut: 'Google allows at most 10 include: tags in the record. If you have many third-party senders, consider moving bulk mail to a subdomain, which needs its own SPF record.',
       verify: { expected: 'A table of senders for {{domain}}: service, owner, its SPF include or IP range, and whether it can DKIM-sign as your domain.' },
       rollback: 'Nothing to undo.',
       sources: [S.spf, S.dmarc],
@@ -194,7 +194,7 @@ export const googleWorkspaceSpfDkimDmarc: GuideSeed = {
   ],
   finalChecks: 'Send a message from Gmail to an external mailbox and open its headers: Authentication-Results shows spf=pass, dkim=pass with header.d={{domain}} and dmarc=pass. dig +short TXT _dmarc.{{domain}} returns p=reject. Your DMARC reports for the last week show no legitimate source failing.',
   goodLooksLike: [
-    { item: 'One SPF record per sending domain, within 10 include: lookups' },
+    { item: 'One SPF record per sending domain, within 10 include: tags' },
     { item: 'DKIM with a 2048-bit key and status Authenticating email with DKIM' },
     { item: 'DMARC p=reject at pct=100 with aggregate reports going to a group or reporting service' },
     { item: 'Third-party and bulk senders signing with DKIM as your domain or a subdomain' },

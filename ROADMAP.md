@@ -841,7 +841,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Templates
 
-37 of 37 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
+41 of 41 built. Content lives in `templates/content`; build with `npm run templates:build`, run `npm run sync:templates` after a release, then tick "QA checked" in the admin after testing in real Office.
 
 | # | Template | Format | Category | Status |
 |---|---|---|---|---|
@@ -850,42 +850,46 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 3 | **High-Level Design** <br>`/templates/high-level-design` | Word | Architecture | ✅ Live |
 | 4 | **Low-Level Design** <br>`/templates/low-level-design` | Word | Architecture | ✅ Live |
 | 5 | **Architecture Decision Record** <br>`/templates/architecture-decision-record` | Word | Architecture | ✅ Live |
-| 6 | **Post-Incident Review** <br>`/templates/post-incident-review` | Word | Operations and incidents | ✅ Live |
-| 7 | **Change Request (CAB submission)** <br>`/templates/change-request` | Word | Projects and change | ✅ Live |
-| 8 | **Disaster Recovery Plan** <br>`/templates/disaster-recovery-plan` | Word | Operations and incidents | ✅ Live |
-| 9 | **Business Continuity Plan** <br>`/templates/business-continuity-plan` | Word | Operations and incidents | ✅ Live |
-| 10 | **Runbook / Standard Operating Procedure** <br>`/templates/runbook` | Word | Operations and incidents | ✅ Live |
-| 11 | **Cutover Plan** <br>`/templates/cutover-plan` | Word | Projects and change | ✅ Live |
-| 12 | **Migration Plan** <br>`/templates/migration-plan` | Word | Projects and change | ✅ Live |
-| 13 | **Business Case** <br>`/templates/business-case` | Word | Strategy and leadership | ✅ Live |
-| 14 | **RFP and Vendor Evaluation** <br>`/templates/rfp-vendor-evaluation` | Word | Projects and change | ✅ Live |
-| 15 | **Project Initiation Document** <br>`/templates/project-initiation-document` | Word | Projects and change | ✅ Live |
-| 16 | **Service Catalogue Entry** <br>`/templates/service-catalogue-entry` | Word | Operations and incidents | ✅ Live |
-| 17 | **Data Protection Impact Assessment** <br>`/templates/dpia` | Word | Security and risk | ✅ Live |
-| 18 | **Security Incident Response Plan** <br>`/templates/security-incident-response-plan` | Word | Security and risk | ✅ Live |
-| 19 | **Acceptable Use Policy** <br>`/templates/acceptable-use-policy` | Word | Policies | ✅ Live |
-| 20 | **Password and Authentication Policy** <br>`/templates/password-authentication-policy` | Word | Policies | ✅ Live |
-| 21 | **Test Plan** <br>`/templates/test-plan` | Word | Projects and change | ✅ Live |
-| 22 | **Service Handover Document** <br>`/templates/service-handover` | Word | Operations and incidents | ✅ Live |
-| 23 | **Architecture Review Board Pack** <br>`/templates/architecture-review-board-pack` | PowerPoint | Architecture | ✅ Live |
-| 24 | **IT Strategy and Roadmap** <br>`/templates/it-strategy-roadmap` | PowerPoint | Strategy and leadership | ✅ Live |
-| 25 | **Project Status / Steering Committee Report** <br>`/templates/project-status-report` | PowerPoint | Projects and change | ✅ Live |
-| 26 | **Executive Incident Briefing** <br>`/templates/executive-incident-briefing` | PowerPoint | Operations and incidents | ✅ Live |
-| 27 | **Business Case Pitch** <br>`/templates/business-case-pitch` | PowerPoint | Strategy and leadership | ✅ Live |
-| 28 | **Project Kick-off** <br>`/templates/project-kick-off` | PowerPoint | Projects and change | ✅ Live |
-| 29 | **Quarterly IT Update (KPIs)** <br>`/templates/quarterly-it-update` | PowerPoint | Strategy and leadership | ✅ Live |
-| 30 | **Vendor Selection Outcome** <br>`/templates/vendor-selection-outcome` | PowerPoint | Projects and change | ✅ Live |
-| 31 | **Cloud Migration Plan** <br>`/templates/cloud-migration-plan` | PowerPoint | Projects and change | ✅ Live |
-| 32 | **Security Posture Board Report** <br>`/templates/security-posture-report` | PowerPoint | Security and risk | ✅ Live |
-| 33 | **Tech Radar** <br>`/templates/tech-radar` | PowerPoint | Architecture | ✅ Live |
-| 34 | **Post-Mortem Readout** <br>`/templates/post-mortem-readout` | PowerPoint | Operations and incidents | ✅ Live |
-| 35 | **New Starter IT Onboarding** <br>`/templates/it-onboarding` | PowerPoint | Operations and incidents | ✅ Live |
-| 36 | **Architecture Principles** <br>`/templates/architecture-principles` | PowerPoint | Architecture | ✅ Live |
-| 37 | **ArchiMate and C4 Diagram Kit** <br>`/templates/archimate-c4-diagram-kit` | PowerPoint | Architecture | ✅ Live |
+| 6 | **Architecture Governance Charter** <br>`/templates/architecture-governance-charter` | Word | Architecture | ✅ Live |
+| 7 | **Architecture Compliance Review Checklist** <br>`/templates/architecture-compliance-review` | Word | Architecture | ✅ Live |
+| 8 | **Architecture Dispensation (Waiver) Request** <br>`/templates/architecture-dispensation-request` | Word | Architecture | ✅ Live |
+| 9 | **Architecture Contract** <br>`/templates/architecture-contract` | Word | Architecture | ✅ Live |
+| 10 | **Post-Incident Review** <br>`/templates/post-incident-review` | Word | Operations and incidents | ✅ Live |
+| 11 | **Change Request (CAB submission)** <br>`/templates/change-request` | Word | Projects and change | ✅ Live |
+| 12 | **Disaster Recovery Plan** <br>`/templates/disaster-recovery-plan` | Word | Operations and incidents | ✅ Live |
+| 13 | **Business Continuity Plan** <br>`/templates/business-continuity-plan` | Word | Operations and incidents | ✅ Live |
+| 14 | **Runbook / Standard Operating Procedure** <br>`/templates/runbook` | Word | Operations and incidents | ✅ Live |
+| 15 | **Cutover Plan** <br>`/templates/cutover-plan` | Word | Projects and change | ✅ Live |
+| 16 | **Migration Plan** <br>`/templates/migration-plan` | Word | Projects and change | ✅ Live |
+| 17 | **Business Case** <br>`/templates/business-case` | Word | Strategy and leadership | ✅ Live |
+| 18 | **RFP and Vendor Evaluation** <br>`/templates/rfp-vendor-evaluation` | Word | Projects and change | ✅ Live |
+| 19 | **Project Initiation Document** <br>`/templates/project-initiation-document` | Word | Projects and change | ✅ Live |
+| 20 | **Service Catalogue Entry** <br>`/templates/service-catalogue-entry` | Word | Operations and incidents | ✅ Live |
+| 21 | **Data Protection Impact Assessment** <br>`/templates/dpia` | Word | Security and risk | ✅ Live |
+| 22 | **Security Incident Response Plan** <br>`/templates/security-incident-response-plan` | Word | Security and risk | ✅ Live |
+| 23 | **Acceptable Use Policy** <br>`/templates/acceptable-use-policy` | Word | Policies | ✅ Live |
+| 24 | **Password and Authentication Policy** <br>`/templates/password-authentication-policy` | Word | Policies | ✅ Live |
+| 25 | **Test Plan** <br>`/templates/test-plan` | Word | Projects and change | ✅ Live |
+| 26 | **Service Handover Document** <br>`/templates/service-handover` | Word | Operations and incidents | ✅ Live |
+| 27 | **Architecture Review Board Pack** <br>`/templates/architecture-review-board-pack` | PowerPoint | Architecture | ✅ Live |
+| 28 | **IT Strategy and Roadmap** <br>`/templates/it-strategy-roadmap` | PowerPoint | Strategy and leadership | ✅ Live |
+| 29 | **Project Status / Steering Committee Report** <br>`/templates/project-status-report` | PowerPoint | Projects and change | ✅ Live |
+| 30 | **Executive Incident Briefing** <br>`/templates/executive-incident-briefing` | PowerPoint | Operations and incidents | ✅ Live |
+| 31 | **Business Case Pitch** <br>`/templates/business-case-pitch` | PowerPoint | Strategy and leadership | ✅ Live |
+| 32 | **Project Kick-off** <br>`/templates/project-kick-off` | PowerPoint | Projects and change | ✅ Live |
+| 33 | **Quarterly IT Update (KPIs)** <br>`/templates/quarterly-it-update` | PowerPoint | Strategy and leadership | ✅ Live |
+| 34 | **Vendor Selection Outcome** <br>`/templates/vendor-selection-outcome` | PowerPoint | Projects and change | ✅ Live |
+| 35 | **Cloud Migration Plan** <br>`/templates/cloud-migration-plan` | PowerPoint | Projects and change | ✅ Live |
+| 36 | **Security Posture Board Report** <br>`/templates/security-posture-report` | PowerPoint | Security and risk | ✅ Live |
+| 37 | **Tech Radar** <br>`/templates/tech-radar` | PowerPoint | Architecture | ✅ Live |
+| 38 | **Post-Mortem Readout** <br>`/templates/post-mortem-readout` | PowerPoint | Operations and incidents | ✅ Live |
+| 39 | **New Starter IT Onboarding** <br>`/templates/it-onboarding` | PowerPoint | Operations and incidents | ✅ Live |
+| 40 | **Architecture Principles** <br>`/templates/architecture-principles` | PowerPoint | Architecture | ✅ Live |
+| 41 | **ArchiMate and C4 Diagram Kit** <br>`/templates/archimate-c4-diagram-kit` | PowerPoint | Architecture | ✅ Live |
 
 ### Setup guides
 
-71 of 83 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+73 of 86 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -969,9 +973,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 78 | **Ubuntu Server hardening: SSH keys, ufw and automatic updates** 🔒 <br>`/guides/ubuntu-server-hardening` | G7 | baseline | 🛠 In development |
 | 79 | **Docker Engine and Compose on Ubuntu Server, set up safely** <br>`/guides/docker-compose-ubuntu` | G7 | deploy | ✅ Live |
 | 80 | **WireGuard remote access to your network with Ubuntu Server** <br>`/guides/wireguard-vpn-ubuntu` | G7 | deploy | ✅ Live |
-| 81 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 82 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 83 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 81 | **Tailscale for remote server admin: grants, tags and Tailscale SSH** 🔒 <br>`/guides/tailscale-acls-remote-admin` | G7 | deploy | 🛠 In development |
+| 82 | **Uptime Kuma: self-hosted uptime monitoring with Docker and Caddy** <br>`/guides/uptime-kuma-docker` | G7 | deploy | ✅ Live |
+| 83 | **Ollama and Open WebUI: a private AI chat server with Docker** <br>`/guides/ollama-open-webui-docker` | G7 | deploy | ✅ Live |
+| 84 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 85 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 86 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 

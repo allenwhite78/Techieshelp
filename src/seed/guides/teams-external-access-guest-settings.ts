@@ -15,7 +15,7 @@ const S = {
   external: { title: 'Manage external meetings and chat in Microsoft Teams', url: `${LEARN}/microsoftteams/trusted-organizations-external-meetings-chat` },
   guests: { title: 'Guest access in Microsoft Teams', url: `${LEARN}/microsoftteams/guest-access` },
   setupGuests: { title: 'Turn on or off guest access to Microsoft Teams', url: `${LEARN}/microsoftteams/set-up-guests` },
-  fedCmdlet: { title: 'Set-CsTenantFederationConfiguration', url: `${LEARN}/powershell/module/teams/set-cstenantfederationconfiguration` },
+  fedCmdlet: { title: 'Set-CsTenantFederationConfiguration', url: `${LEARN}/powershell/module/microsoftteams/set-cstenantfederationconfiguration?view=teams-ps` },
 }
 
 export const teamsExternalAccessGuestSettings: GuideSeed = {

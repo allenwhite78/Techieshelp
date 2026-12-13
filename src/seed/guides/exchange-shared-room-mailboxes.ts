@@ -13,7 +13,7 @@ const LEARN = 'https://learn.microsoft.com/en-us'
 const S = {
   about: { title: 'About shared mailboxes', url: `${LEARN}/microsoft-365/admin/email/about-shared-mailboxes` },
   shared: { title: 'Shared mailboxes in Exchange Online', url: `${LEARN}/exchange/collaboration-exo/shared-mailboxes` },
-  sendAs: { title: 'Add-RecipientPermission', url: `${LEARN}/powershell/module/exchange/add-recipientpermission` },
+  sendAs: { title: 'Add-RecipientPermission', url: `${LEARN}/powershell/module/exchangepowershell/add-recipientpermission?view=exchange-ps` },
   resources: { title: 'Manage resource mailboxes in Exchange Online', url: `${LEARN}/exchange/recipients-in-exchange-online/manage-resource-mailboxes` },
   connect: { title: 'Connect to Exchange Online PowerShell', url: `${LEARN}/powershell/exchange/connect-to-exchange-online-powershell` },
 }

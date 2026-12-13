@@ -23,7 +23,7 @@ const S = {
   vaultLock: { title: 'AWS Backup Vault Lock', url: `${DG}/vault-lock.html` },
   roles: { title: 'IAM service roles (AWS Backup)', url: `${DG}/iam-service-roles.html` },
   assign: { title: 'Assign resources to a backup plan', url: `${DG}/assigning-resources.html` },
-  condition: { title: 'Condition (AWS Backup API reference)', url: `${DG}/API_Condition.html` },
+  condition: { title: 'Condition (AWS Backup API reference)', url: 'https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_Condition.html' },
   restoreTesting: { title: 'Restore testing', url: `${DG}/restore-testing.html` },
   createVault: { title: 'aws backup create-backup-vault', url: `${CLI}/create-backup-vault.html` },
   createPlan: { title: 'aws backup create-backup-plan', url: `${CLI}/create-backup-plan.html` },
