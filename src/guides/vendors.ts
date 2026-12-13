@@ -33,6 +33,10 @@ export const VENDORS: VendorData[] = [
   { slug: 'tailscale', name: 'Tailscale', website: 'https://tailscale.com', products: ['Tailscale'], summary: 'Tailscale for private admin access: servers tagged by role, grants that open only the ports admins need, Tailscale SSH with re-authentication, and no SSH on the open internet.' },
   { slug: 'uptime-kuma', name: 'Uptime Kuma', website: 'https://github.com/louislam/uptime-kuma', products: ['Uptime Kuma'], summary: 'Uptime Kuma, the self-hosted uptime monitor: run it in Docker behind a reverse proxy, add monitors and alerts, and publish a status page.' },
   { slug: 'ollama', name: 'Ollama and Open WebUI', website: 'https://ollama.com', products: ['Ollama', 'Open WebUI'], summary: 'Local language models with Ollama and a private chat interface with Open WebUI, kept off the internet and on your own hardware.' },
+  { slug: 'prometheus', name: 'Prometheus', website: 'https://prometheus.io', products: ['Prometheus', 'node_exporter'], summary: 'Prometheus metrics and node_exporter host monitoring, run in Docker on 127.0.0.1 and drawn in Grafana.' },
+  { slug: 'grafana', name: 'Grafana', website: 'https://grafana.com', products: ['Grafana'], summary: 'Grafana dashboards for your metrics: provisioned data sources, a changed admin password and HTTPS through a reverse proxy.' },
+  { slug: 'postgresql', name: 'PostgreSQL', website: 'https://www.postgresql.org', products: ['PostgreSQL'], summary: 'PostgreSQL on Ubuntu Server, kept local, with nightly pg_dump backups on a systemd timer and a tested restore.' },
+  { slug: 'hashicorp', name: 'HashiCorp (Terraform)', website: 'https://developer.hashicorp.com/terraform', products: ['Terraform'], summary: 'Terraform set up safely: remote state in S3 with native locking, least-privilege access and recovery of earlier state.' },
 ]
 
 export const vendorBySlug = (slug: string) => VENDORS.find((v) => v.slug === slug)
