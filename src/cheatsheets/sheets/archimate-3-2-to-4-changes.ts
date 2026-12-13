@@ -28,7 +28,7 @@ export const sheet: Sheet = {
   tools: ['archimate-4-converter', 'architecture-diagram-generator', 'adr-generator'],
   walkthroughs: ['archimate-in-5-minutes', 'baseline-to-target-architecture'],
   sheets: ['archimate-4-notation', 'archimate-notation', 'togaf-adm'],
-  articles: ['c4-vs-archimate-architecture-diagrams'],
+  articles: ['architecture-governance-framework', 'c4-vs-archimate-architecture-diagrams'],
   attribution: 'ArchiMate® is a registered trademark of The Open Group. This sheet is an independent summary in our own words, based on public sources; it is not endorsed by The Open Group.',
   sources: [
     { title: 'The Open Group: ArchiMate 4 Specification (C260)', url: 'https://publications.opengroup.org/c260' },

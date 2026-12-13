@@ -136,3 +136,5 @@ The traditional first ADR is "Record architecture decisions", which commits the 
 **[Open the ADR Generator →](https://techieshelp.com/apps/adr-generator)**
 
 Need help with the decision itself? The [Cloud Architecture & Service Selector](https://techieshelp.com/apps/cloud-service-selector), [Database & Storage Decision Matrix](https://techieshelp.com/apps/database-storage-selector) and [API & Integration Pattern Advisor](https://techieshelp.com/apps/integration-pattern-advisor) give you options and trade-offs to record.
+
+**Putting it into practice:** ADRs are the record at the centre of architecture governance. [How to build an architecture governance framework](https://techieshelp.com/articles/architecture-governance-framework) shows where they fit alongside review tiers, dispensations and metrics.

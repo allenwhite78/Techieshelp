@@ -114,6 +114,7 @@ export default function TogafReference() {
         <ul>
           {PRACTICE.map((t) => <li key={t.slug}><Link href={`/templates/${t.slug}`}>{t.title} template</Link>: {t.note}</li>)}
         </ul>
+        <p>Setting up the board, review tiers, decision records and exceptions around this? <Link href="/articles/architecture-governance-framework" className="link-arrow">How to build an architecture governance framework →</Link></p>
       </section>
 
       <section aria-labelledby="mistakes">

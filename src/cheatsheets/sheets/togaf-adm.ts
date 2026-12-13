@@ -18,7 +18,7 @@ export const sheet: Sheet = {
   tools: ['architecture-principles', 'adr-generator', 'architecture-diagram-generator'],
   walkthroughs: ['baseline-to-target-architecture', 'motivation-chain', 'capability-to-application-map'],
   sheets: ['archimate-notation', 'c4-model'],
-  articles: ['writing-architecture-principles', 'architecture-decision-records-guide'],
+  articles: ['architecture-governance-framework', 'writing-architecture-principles', 'architecture-decision-records-guide'],
   attribution: 'TOGAF® is a registered trademark of The Open Group. This is a factual summary of the TOGAF Standard, 10th Edition, in our own words; it doesn’t reproduce the standard and isn’t endorsed by The Open Group.',
   sources: [
     { title: 'The Open Group: The TOGAF Standard, 10th Edition', url: 'https://www.opengroup.org/togaf' },

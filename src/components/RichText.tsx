@@ -90,7 +90,8 @@ const converters =
 
       // Tables use the site's .prose table styles rather than Lexical's inline borders
       table: ({ node, nodesToJSX }) => (
-        <div className="table-scroll">
+        // Focusable so keyboard users can scroll a wide table sideways on a phone.
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Table">
           <table>
             <tbody>{nodesToJSX({ nodes: node.children })}</tbody>
           </table>
