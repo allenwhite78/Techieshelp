@@ -25,7 +25,7 @@ import type { GuideSeed } from '.'
 
 const OW = 'https://docs.openwebui.com'
 const S = {
-  rag: { title: 'RAG (Open WebUI docs)', url: `${OW}/features/chat-conversations/rag/` },
+  rag: { title: 'RAG (Open WebUI docs)', url: `${OW}/features/chat-conversations/rag` },
   knowledge: { title: 'Knowledge (Open WebUI docs)', url: `${OW}/features/knowledge` },
   kb: { title: 'Knowledge bases (Open WebUI docs)', url: `${OW}/features/knowledge/knowledge-bases` },
   docSettings: { title: 'Document settings (Open WebUI docs)', url: `${OW}/features/knowledge/document-settings` },
