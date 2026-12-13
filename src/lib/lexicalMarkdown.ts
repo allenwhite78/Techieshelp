@@ -3,6 +3,7 @@
  * Covers the node types the site's editor and article importer produce. Unknown nodes fall back to their text.
  */
 import { absoluteUrl } from './site'
+import { getFigure } from '../articles/figures'
 
 type N = {
   type?: string; tag?: string; text?: string; format?: number | string; listType?: string
@@ -82,6 +83,8 @@ function block(n: N, depth = 0): string {
       if (f.blockType === 'callout') return `> **${String(f.title || { info: 'Note', tip: 'Tip', warning: 'Warning', field: 'From the field' }[String(f.tone ?? 'info')] || 'Note')}:** ${String(f.body ?? '')}`
       if (f.blockType === 'walkthroughStep') {
         const slug = String(f.walkthrough ?? '')
+        const fig = getFigure(slug)
+        if (fig) return `> **Figure: ${fig.title}.** ${f.note ? String(f.note) : fig.summary}`
         const step = Math.max(1, Number(f.step) || 1)
         return `> **Walkthrough step:** [${slug.replace(/-/g, ' ')}, step ${step}](${absoluteUrl(`/walkthroughs/${slug}?step=${step}`)})${f.note ? `. ${String(f.note)}` : ''}`
       }

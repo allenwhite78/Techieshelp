@@ -77,3 +77,5 @@ Ten to fifteen principles is a good size. If there are more, merge the overlappi
 **[Open the Architecture Principles Generator →](https://techieshelp.com/apps/architecture-principles)**
 
 Recording an exception? Use the [ADR Generator](https://techieshelp.com/apps/adr-generator). Writing a design for review? Start from the [Solution Design (HLD) Generator](https://techieshelp.com/apps/hld-generator).
+
+**Putting it into practice:** principles are one part of a governance framework. [How to build an architecture governance framework](https://techieshelp.com/articles/architecture-governance-framework) shows how they fit with review tiers, decision records, exceptions and metrics.
