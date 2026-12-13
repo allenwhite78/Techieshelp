@@ -1,0 +1,110 @@
+# Architecture Compliance Review checklist (Word). Content is ours; prompts in [brackets] become grey content controls.
+# Companion to the article "How to build an architecture governance framework" (brief §6.2).
+slug: architecture-compliance-review
+name: Architecture Compliance Review Checklist
+format: word
+category: architecture
+version: '1.0'
+summary: Check a project against your architecture at a stage gate, with questions by area, a conformance level for each answer, findings and actions.
+cover:
+  label: Architecture compliance review
+  title: '[Project name]: architecture compliance review'
+  subtitle: Checked against the agreed architecture and standards
+  fields:
+    - [Stage gate, '[Before build / before go-live]']
+    - [Reviewer, '[Name, role]']
+    - [Review date, '[Date]']
+    - [Related ADRs, '[ADR-0000, ADR-0000]']
+howToUse:
+  - Run the review at the stage gates in your charter, normally before build and before go-live.
+  - Delete the questions that don't apply and add your own. A short checklist that gets used beats a long one that doesn't.
+  - Record a conformance level for each area. Anything non-conformant needs a fix or a dispensation before the gate passes.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: Review summary
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - ['Overall result', '[Pass / Pass with conditions / Not yet]']
+            - ['Specification reviewed against', '[e.g. solution design v1.2, standards v3]']
+            - ['Findings', '[Number: high / medium / low]']
+            - ['Dispensations needed', '[None / D-000]']
+  - title: Conformance levels
+    blocks:
+      - guidance: These levels describe how well what's built matches what was agreed. They follow the idea of graded conformance in the TOGAF Standard, in our own words.
+      - table:
+          columns: [Level, Meaning]
+          rows:
+            - ['Fully conformant', 'What is built matches the specification completely.']
+            - ['Conformant', 'Everything specified is built correctly, plus some extras the specification doesn’t cover.']
+            - ['Compliant', 'Everything built is covered by the specification and correct, but some specified features are missing.']
+            - ['Consistent', 'Some specified features are built correctly, some are missing, and there are extras.']
+            - ['Non-conformant', 'Something is built in a way that contradicts the specification.']
+            - ['Irrelevant', 'The specification doesn’t apply to this part of the project.']
+  - title: Checklist
+    subsections:
+      - title: Business fit and principles
+        blocks:
+          - table:
+              columns: [Question, Answer, Level, Evidence]
+              rows:
+                - ['Does the design meet the requirements and outcomes in the approved business case?', '[Answer]', '[Level]', '[Link]']
+                - ['Which principles does it follow, and does it break any?', '[Answer]', '[Level]', '[Link]']
+                - ['Does it reuse existing capabilities instead of adding a duplicate?', '[Answer]', '[Level]', '[Link]']
+      - title: Applications and integration
+        blocks:
+          - table:
+              columns: [Question, Answer, Level, Evidence]
+              rows:
+                - ['Are all integrations on an approved pattern (API, events, file)?', '[Answer]', '[Level]', '[Link]']
+                - ['Is every new component and integration in the architecture repository?', '[Answer]', '[Level]', '[Link]']
+                - ['Are the technologies on the approved or trial list, and supported for the expected life?', '[Answer]', '[Level]', '[Link]']
+      - title: Data
+        blocks:
+          - table:
+              columns: [Question, Answer, Level, Evidence]
+              rows:
+                - ['Is there one system of record for each data entity?', '[Answer]', '[Level]', '[Link]']
+                - ['Is personal data classified, minimised and stored in approved locations?', '[Answer]', '[Level]', '[Link]']
+                - ['Are retention and deletion defined?', '[Answer]', '[Level]', '[Link]']
+      - title: Security
+        blocks:
+          - table:
+              columns: [Question, Answer, Level, Evidence]
+              rows:
+                - ['Does sign-in use the company identity provider with MFA?', '[Answer]', '[Level]', '[Link]']
+                - ['Are secrets held in an approved vault, never in code or config?', '[Answer]', '[Level]', '[Link]']
+                - ['Has a threat model or security review been done for the design?', '[Answer]', '[Level]', '[Link]']
+      - title: Infrastructure and hosting
+        blocks:
+          - table:
+              columns: [Question, Answer, Level, Evidence]
+              rows:
+                - ['Is it hosted on an approved platform or landing zone?', '[Answer]', '[Level]', '[Link]']
+                - ['Are availability and recovery targets defined and tested?', '[Answer]', '[Level]', '[Link]']
+                - ['Is infrastructure defined as code?', '[Answer]', '[Level]', '[Link]']
+      - title: Operations and support
+        blocks:
+          - table:
+              columns: [Question, Answer, Level, Evidence]
+              rows:
+                - ['Are logging, monitoring and alerting in place on the central platforms?', '[Answer]', '[Level]', '[Link]']
+                - ['Is there a support model, runbook and handover to the run team?', '[Answer]', '[Level]', '[Link]']
+                - ['Are costs tagged and within the agreed budget?', '[Answer]', '[Level]', '[Link]']
+  - title: Findings and actions
+    blocks:
+      - guidance: Every finding needs an owner and a date. Repeat findings across projects are a sign a standard or pattern is missing; raise them with the board.
+      - table:
+          columns: [No., Finding, Severity, Action, Owner, Due]
+          rows:
+            - ['1', '[What was found]', '[High / Medium / Low]', '[What will be done]', '[Name]', '[Date]']
+            - ['2', '[What was found]', '[High / Medium / Low]', '[What will be done]', '[Name]', '[Date]']
+  - title: Sign-off
+    blocks:
+      - table:
+          columns: [Role, Name, Decision, Date]
+          rows:
+            - ['Reviewer', '[Name]', '[Pass / Pass with conditions / Not yet]', '[Date]']
+            - ['Project lead', '[Name]', '[Accepted]', '[Date]']
+            - ['Design authority or board', '[Name]', '[Approved]', '[Date]']

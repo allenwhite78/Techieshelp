@@ -1,0 +1,76 @@
+# Architecture Dispensation (Waiver) Request (Word). Content is ours; prompts in [brackets] become grey content controls.
+# Companion to the article "How to build an architecture governance framework" (brief §6.3).
+slug: architecture-dispensation-request
+name: Architecture Dispensation (Waiver) Request
+format: word
+category: architecture
+version: '1.0'
+summary: Ask for an approved exception to an architecture principle or standard, with the reason, risk, compensating controls, owner, conditions and an expiry date.
+cover:
+  label: Architecture dispensation request
+  title: 'D-[000]: [Short description of the exception]'
+  subtitle: Architecture dispensation (waiver) request
+  fields:
+    - [Project, '[Project name]']
+    - [Requested by, '[Name, role]']
+    - [Date requested, '[Date]']
+    - [Status, '[Requested / Approved / Refused / Expired / Closed]']
+howToUse:
+  - Use this when a project needs to depart from a principle, standard or approved pattern. A dispensation makes the exception visible and owned, rather than quiet drift.
+  - Every dispensation needs an expiry date. An exception with no end date is a new standard nobody agreed.
+  - Keep it to one or two pages, and link to the design and the related ADR.
+  - Delete the italic guidance notes when you're done (Home → Select → Select Text with Similar Formatting).
+sections:
+  - title: What is being departed from
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - ['Principle, standard or pattern', '[e.g. Standard S-12: approved databases]']
+            - ['What the project will do instead', '[e.g. use [product] for the returns portal]']
+            - ['Scope', '[Which system, environment and data]']
+  - title: Why
+    blocks:
+      - guidance: Explain why following the standard isn't reasonable here. Include the options you considered and why they don't work, so the board can see the exception is the least-bad choice.
+      - prompt: '[Describe the reason, e.g. the chosen supplier only supports this database.]'
+      - table:
+          columns: [Option, Why it was not chosen]
+          rows:
+            - ['[Follow the standard]', '[Reason]']
+            - ['[Another option]', '[Reason]']
+  - title: Risk and compensating controls
+    blocks:
+      - table:
+          columns: [Risk, Likelihood, Impact, Compensating control]
+          rows:
+            - ['[e.g. no in-house skills to support the database]', '[Low / Medium / High]', '[Low / Medium / High]', '[e.g. supplier support contract, runbook]']
+            - ['[e.g. backups outside the standard tooling]', '[Low / Medium / High]', '[Low / Medium / High]', '[e.g. weekly restore test]']
+  - title: Owner, conditions and expiry
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - ['Owner', '[Name, role: accountable until the dispensation is closed]']
+            - ['Conditions', '[e.g. nightly sync to the system of record; no new data types]']
+            - ['Expiry date', '[Date: the project conforms by then, or asks for a new decision]']
+            - ['Exit plan', '[How and when the project will move to the standard]']
+            - ['Review checkpoints', '[e.g. board review every 6 months]']
+  - title: Decision
+    blocks:
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - ['Decision', '[Approved / Approved with conditions / Refused]']
+            - ['Decided by', '[Architecture Board or design authority, chair name]']
+            - ['Date', '[Date]']
+            - ['Related ADR', '[ADR-0000]']
+            - ['Notes', '[Any extra conditions set by the board]']
+  - title: Closure
+    blocks:
+      - guidance: Fill this in when the dispensation ends, whether the project conformed, the exception was renewed with a new decision, or the standard changed.
+      - table:
+          columns: [Item, Detail]
+          rows:
+            - ['Closed on', '[Date]']
+            - ['Outcome', '[Conformed / Renewed as D-000 / Standard changed / System retired]']
+            - ['Lessons', '[Should the standard or a pattern change?]']
