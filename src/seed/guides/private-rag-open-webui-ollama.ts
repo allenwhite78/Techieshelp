@@ -2,26 +2,35 @@
  * Linux and self-hosting wave (content plan order 5, G7 pulled forward), batch 5, guide 1: a small private RAG stack:
  * Open WebUI's built-in retrieval over your own documents, with embeddings from Ollama, on the stack from the Ollama and
  * Open WebUI guide.
- * Sources checked 13 Dec 2026:
- * - Open WebUI RAG: retrieved text is combined with a RAG template and placed before the prompt; documents are uploaded
- *   in Workspace and referenced with #; a document icon confirms retrieval; the template and the embedding model are set
- *   in Admin Panel > Settings > Documents; embeddings support Ollama and OpenAI models; optional hybrid search (BM25 with
- *   CrossEncoder re-ranking and relevance thresholds); Ollama defaults to a 2048-token context, raise it to 8192+.
- * - Open WebUI Knowledge: Workspace > Knowledge > Create; upload text-based PDFs or text files and wait for processing;
- *   # in chat or attach to a model in Workspace > Models; access through the row's three-dot menu > Access.
- * - Open WebUI environment configuration: CHUNK_SIZE default 1500, CHUNK_OVERLAP 100, RAG_TOP_K 5; a local ChromaDB is
- *   used by default.
+ * Sources checked 13 Dec 2026 (Open WebUI reorganised its docs on 13 Dec; the guide cites the new pages):
+ * - Chat conversations, RAG: retrieved text is formatted with the RAG template and prefixed to the message; on GPUs with
+ *   less than 24 GiB Ollama defaults to a 4096-token context, which severely limits RAG; raise it (8192+) under
+ *   Settings > Models > Edit > Advanced Params; change the embedding model in Settings > Documents (admin) and Reindex.
+ * - Knowledge: text-layer PDFs, .docx, .pptx, Excel, EPUB, .odt, .msg, HTML, Markdown, CSV and plain-text files work; # in
+ *   chat; knowledge attached to a model is only used if the model calls its knowledge tools (Default and Native function
+ *   calling) or is preloaded (Legacy); numbered citations under the answer.
+ * - Knowledge bases: Workspace > Knowledge > Create; + Add Content; wait for processing; Access from the row menu or the
+ *   Access button (admins, or users with Knowledge Sharing who can edit); # in chat under Knowledge.
+ * - Document settings: Embedding Model Engine (Default SentenceTransformers, Ollama, OpenAI, Azure OpenAI); Embedding
+ *   Model required with Ollama; defaults Chunk Size 1024, Chunk Overlap 100, Top K 10, Hybrid Search off; Reindex
+ *   Vectors in the Danger Zone.
+ * - RAG tuning: nomic-embed-text or mxbai-embed-large via Ollama for self-hosted (no external calls); reindex after
+ *   changing the embedding model; Top K 3-5 for 8K-or-smaller context; an 8K window leaves about 2-3K tokens for the
+ *   conversation.
+ * - Ollama context length: defaults by VRAM (under 24 GiB: 4k; 24-48 GiB: 32k; 48 GiB+: 256k); ollama ps shows it.
  * - Ollama library, nomic-embed-text: an embedding model that can only generate embeddings; ollama pull nomic-embed-text.
- * Not run here: Ollama and Open WebUI (Docker Hub and ghcr.io images can't be pulled into this workspace). Settings
- * labels are from Open WebUI's docs, not a click-through; check them at the 90-day review.
+ * Not run here: Ollama and Open WebUI (the images can't be pulled into this workspace).
  */
 import type { GuideSeed } from '.'
 
 const OW = 'https://docs.openwebui.com'
 const S = {
-  rag: { title: 'Retrieval Augmented Generation (Open WebUI docs)', url: `${OW}/features/rag/` },
-  knowledge: { title: 'Knowledge (Open WebUI docs)', url: `${OW}/features/workspace/knowledge/` },
-  env: { title: 'Environment variable configuration (Open WebUI docs)', url: `${OW}/getting-started/env-configuration/` },
+  rag: { title: 'RAG (Open WebUI docs)', url: `${OW}/features/chat-conversations/rag/` },
+  knowledge: { title: 'Knowledge (Open WebUI docs)', url: `${OW}/features/knowledge` },
+  kb: { title: 'Knowledge bases (Open WebUI docs)', url: `${OW}/features/knowledge/knowledge-bases` },
+  docSettings: { title: 'Document settings (Open WebUI docs)', url: `${OW}/features/knowledge/document-settings` },
+  tuning: { title: 'RAG tuning (Open WebUI docs)', url: `${OW}/getting-started/advanced-topics/rag-tuning` },
+  ctx: { title: 'Context length (Ollama docs)', url: 'https://docs.ollama.com/context-length' },
   nomic: { title: 'nomic-embed-text (Ollama library)', url: 'https://ollama.com/library/nomic-embed-text' },
 }
 
@@ -30,12 +39,12 @@ export const privateRagOpenWebuiOllama: GuideSeed = {
   title: 'A small private RAG stack with Open WebUI and Ollama',
   summary: 'Add retrieval-augmented generation to your own Ollama and Open WebUI server. Generate embeddings locally with nomic-embed-text, raise the chat model’s context so retrieved text fits, and put team documents in a Knowledge base with access control. Then ask questions that cite your documents, without anything leaving the server.',
   outcome: 'By the end your team can ask the local model questions about your own documents and get answers that show which documents they came from, with the files, the embeddings and the model all staying on your server.',
-  inShort: 'On the Ollama and Open WebUI stack, run ollama pull nomic-embed-text, then in Admin Panel → Settings → Documents set the embedding engine to Ollama and the model to nomic-embed-text before uploading anything. Raise the chat model’s context length to at least 8192 tokens (Ollama defaults to 2048). Create a Knowledge base in Workspace → Knowledge, upload text-based PDFs or text files, set who can access it, then type # in a chat to use it and check the document citations.',
+  inShort: 'On the Ollama and Open WebUI stack, run ollama pull nomic-embed-text, then in the admin Settings → Documents set the embedding engine to Ollama and the model to nomic-embed-text before uploading anything. Raise the chat model’s context length to at least 8192 tokens (on GPUs under 24 GiB Ollama defaults to 4096). Create a Knowledge base in Workspace → Knowledge, add documents, set who can access it, then type # in a chat to use it and check the numbered citations.',
   keyPoints: [
     { point: 'RAG finds the most relevant chunks of your documents and puts them in front of your question, so the model answers from them instead of from memory.' },
     { point: 'Use a local embedding model (nomic-embed-text through Ollama) so neither documents nor embeddings go to a cloud service.' },
     { point: 'Set the embedding model before uploading documents, so every document is processed the same way.' },
-    { point: 'Ollama’s default 2048-token context is too small for retrieved text; Open WebUI recommends 8192 or more.' },
+    { point: 'On GPUs under 24 GiB Ollama defaults to a 4096-token context, which Open WebUI says severely limits RAG; raise it to 8192 or more.' },
     { point: 'A Knowledge base is only as private as its access settings: restrict it to the groups who should see those documents.' },
   ],
   guideType: 'deploy',
@@ -53,7 +62,7 @@ export const privateRagOpenWebuiOllama: GuideSeed = {
   prerequisites: [
     { item: 'Ollama and Open WebUI running in ~/local-ai on {{serverName}} (see the Ollama and Open WebUI guide), with a chat model such as {{model}} pulled.' },
     { item: 'Enough memory for the chat model with a bigger context plus the embedding model; use the LLM VRAM calculator to check.' },
-    { item: 'Documents you’re allowed to put in an internal AI tool, in text-based PDF or text formats (scanned PDFs need OCR first).' },
+    { item: 'Documents you’re allowed to put in an internal AI tool: PDFs with a text layer, Word, PowerPoint, Excel, Markdown, HTML or plain text (scanned PDFs need OCR; save legacy .doc and .ppt as .docx and .pptx).' },
   ],
   blastRadius: 'Pulls one embedding model, changes Open WebUI’s document settings and one model’s parameters, and stores uploaded documents and their embeddings on {{serverName}}.',
   productionWarning: 'Uploaded documents can be quoted back to anyone who can use the Knowledge base. Check your data classification and AI acceptable use policy before uploading anything confidential or personal.',
@@ -74,76 +83,76 @@ export const privateRagOpenWebuiOllama: GuideSeed = {
       watchOut: 'nomic-embed-text can only generate embeddings: it won’t appear as something to chat with, and that’s expected.',
       verify: { shell: 'bash', code: 'docker compose exec ollama ollama list', expected: 'nomic-embed-text listed alongside {{model}}.' },
       rollback: 'docker compose exec ollama ollama rm nomic-embed-text',
-      sources: [S.nomic],
+      sources: [S.nomic, S.tuning],
     },
     {
       key: 'settings',
       title: 'Point Open WebUI’s document settings at Ollama',
       diagramFocus: ['webui', 'ollama'],
-      why: 'Open WebUI can create embeddings with Ollama models, set under Admin Panel → Settings → Documents. Do it before uploading, so every document is embedded the same way. Chunk size 1500 with 100 overlap and the top 5 results are the defaults and a sensible start.',
+      why: 'Open WebUI’s RAG tuning guide recommends nomic-embed-text through Ollama for self-hosted set-ups, so nothing goes to an external service. Set it before uploading, because embeddings from different models aren’t compatible. With an 8K context, Open WebUI suggests a Top K of 3–5, so retrieved text leaves room for the conversation.',
       portal: {
-        breadcrumb: [{ item: 'Open WebUI' }, { item: 'Admin Panel' }, { item: 'Settings' }, { item: 'Documents' }],
+        breadcrumb: [{ item: 'Open WebUI' }, { item: 'Settings (admin)' }, { item: 'Documents' }],
         settings: [
-          { setting: 'Embedding model engine', value: 'Ollama' },
-          { setting: 'Embedding model', value: 'nomic-embed-text' },
-          { setting: 'Chunk size / overlap', value: '1500 / 100 (defaults)' },
-          { setting: 'Top K', value: '5 (default)' },
-          { setting: 'Hybrid search', value: 'Off to start; try it later if answers miss exact terms' },
+          { setting: 'Embedding Model Engine', value: 'Ollama' },
+          { setting: 'Embedding Model', value: 'nomic-embed-text' },
+          { setting: 'Chunk Size / Chunk Overlap', value: '1024 / 100 (defaults)' },
+          { setting: 'Top K', value: '5 for an 8K context (the default is 10)' },
+          { setting: 'Hybrid Search', value: 'Off to start; try it later if answers miss exact terms' },
         ],
       },
-      watchOut: 'If you change the embedding model after uploading documents, re-process them, or old and new embeddings won’t match. Hybrid search adds BM25 keyword matching and re-ranking, which helps with product codes and error numbers but uses more CPU.',
+      watchOut: 'If you change the embedding model after uploading documents, use Reindex Vectors (in the Danger Zone on the same page) so every document is re-embedded. Hybrid search adds keyword matching and re-ranking, which helps with product codes and error numbers; with it on, Top K Reranker sets how many chunks reach the model.',
       verify: { expected: 'Settings saved with Ollama and nomic-embed-text, with no connection error.' },
-      rollback: 'Set the embedding engine back to its default and save.',
-      sources: [S.rag, S.env],
+      rollback: 'Set the embedding engine back to Default and save, then Reindex Vectors.',
+      sources: [S.docSettings, S.tuning, S.rag],
     },
     {
       key: 'context',
       title: 'Give the chat model room for retrieved text',
       diagramFocus: ['ollama', 'webui'],
-      why: 'Retrieved chunks are placed before your question. Ollama defaults to a 2048-token context, so the chunks get cut off; Open WebUI recommends 8192 tokens or more.',
+      why: 'Retrieved chunks are added in front of your question. Ollama sets its default context from GPU memory: 4096 tokens below 24 GiB, which Open WebUI says severely limits RAG. It recommends 8192 or more, set on the model in Open WebUI.',
       portal: {
-        breadcrumb: [{ item: 'Open WebUI' }, { item: 'Workspace' }, { item: 'Models' }, { item: '{{model}}' }, { item: 'Advanced params' }],
-        settings: [{ setting: 'Context length (num_ctx)', value: '8192' }],
+        breadcrumb: [{ item: 'Open WebUI' }, { item: 'Settings (admin)' }, { item: 'Models' }, { item: '{{model}}' }, { item: 'Edit' }, { item: 'Advanced Params' }],
+        settings: [{ setting: 'Context Length', value: '8192' }],
       },
       watchOut: 'A bigger context uses more memory. If replies slow to a crawl or the model fails to load, lower it or move to a smaller model; the LLM VRAM calculator shows the trade-off.',
-      verify: { expected: 'A long question with a pasted page of text is answered without the start being ignored.' },
-      rollback: 'Clear the context length parameter to go back to Ollama’s default.',
-      sources: [S.rag],
+      verify: { shell: 'bash', code: 'cd ~/local-ai\ndocker compose exec ollama ollama ps', expected: 'After a chat with {{model}}, its CONTEXT column shows 8192 (or more).' },
+      rollback: 'Clear the Context Length parameter to go back to Ollama’s default.',
+      sources: [S.rag, S.ctx],
     },
     {
       key: 'knowledge',
       title: 'Create a Knowledge base and control who sees it',
       diagramFocus: ['kb', 'webui'],
-      why: 'A Knowledge base groups documents for retrieval. Open WebUI processes each upload into chunks and embeddings; wait for processing to finish before asking about it. Access settings decide who can use it.',
+      why: 'A Knowledge base groups documents for retrieval. Open WebUI extracts and indexes each file after upload, and rejects a file whose text duplicates one already there; wait for processing to finish before asking about it. Access settings decide who can use it.',
       portal: {
         breadcrumb: [{ item: 'Open WebUI' }, { item: 'Workspace' }, { item: 'Knowledge' }, { item: 'Create' }],
         settings: [
           { setting: 'Name and description', value: '{{kbName}}, what’s in it and who it’s for' },
-          { setting: 'Upload', value: 'Text-based PDFs or text files' },
-          { setting: '⋯ → Access', value: 'Only the {{kbGroup}} group' },
+          { setting: '+ (Add Content)', value: 'Upload files or a folder' },
+          { setting: '⋯ → Access', value: 'Not Public; grant only the {{kbGroup}} group' },
         ],
       },
       watchOut: 'Only admins and users with the Knowledge Sharing permission can change access, and changes save straight away. Don’t upload passwords, keys or personal data: anything in the Knowledge base can be quoted in an answer.',
       verify: { expected: 'The Knowledge base lists every file as processed, and a user outside {{kbGroup}} can’t see it.' },
       rollback: 'Delete the files or the Knowledge base from Workspace → Knowledge.',
-      sources: [S.knowledge],
+      sources: [S.kb, S.knowledge],
     },
     {
       key: 'ask',
       title: 'Ask questions that cite your documents',
       diagramFocus: ['user', 'webui', 'kb'],
-      why: 'Typing # and choosing the Knowledge base tells Open WebUI to retrieve from it for this chat. The answer shows which documents were used, so readers can check it against the source.',
+      why: 'Typing # and choosing the Knowledge base tells Open WebUI to retrieve from it for this chat. Numbered markers in the answer point to the sources listed under it, and clicking one opens the file at the cited page.',
       portal: {
         breadcrumb: [{ item: 'Open WebUI' }, { item: 'New chat' }],
         settings: [
           { setting: 'Message', value: 'Type #, choose {{kbName}}, then ask your question' },
-          { setting: 'Or permanently', value: 'Workspace → Models → a model → Knowledge: {{kbName}}' },
+          { setting: 'Or on a model', value: 'Knowledge: {{kbName}} (see the watch-out)' },
         ],
       },
-      watchOut: 'Ask about something you know is in the documents first, and check the cited file says what the answer claims. Retrieval narrows mistakes but doesn’t remove them.',
-      verify: { expected: 'The answer quotes or paraphrases the right document, and the document citation appears under it.' },
+      watchOut: 'Knowledge attached to a model is only used if the model calls its knowledge tools (Default and Native function calling), or is preloaded with Legacy function calling, so # is the dependable way. Ask about something you know is in the documents first, and check the cited file says what the answer claims.',
+      verify: { expected: 'The answer has numbered markers, and the sources under it are the right documents.' },
       rollback: 'Remove the Knowledge base from the model, or start a chat without #.',
-      sources: [S.rag, S.knowledge],
+      sources: [S.kb, S.knowledge],
     },
   ],
   finalChecks: 'Questions about your documents return answers with document citations. nomic-embed-text and {{model}} are the only models involved, both on {{serverName}}. Users outside {{kbGroup}} can’t see or use the Knowledge base.',
@@ -162,11 +171,11 @@ export const privateRagOpenWebuiOllama: GuideSeed = {
   ],
   faqs: [
     { question: 'Does anything leave my server?', answer: 'Not in this set-up: documents, embeddings (from nomic-embed-text through Ollama) and the chat model all run on your server.' },
-    { question: 'Why are answers ignoring my documents?', answer: 'Usually the context is too small (Ollama defaults to 2048 tokens), the file was a scanned PDF with no text, or processing hadn’t finished. Raise the context to 8192+, use text-based files, and wait for processing.' },
-    { question: 'What chunk size should I use?', answer: 'Start with Open WebUI’s defaults (1500 with 100 overlap, top 5 results) and change one thing at a time while testing questions you know the answers to.' },
+    { question: 'Why are answers ignoring my documents?', answer: 'Usually the context is too small (Ollama defaults to 4096 tokens on GPUs under 24 GiB), the file was a scanned PDF with no text layer, processing hadn’t finished, or the knowledge was attached to a model that didn’t call its knowledge tools. Raise the context to 8192+, use files with text, wait for processing, and use # in the chat.' },
+    { question: 'What chunk size should I use?', answer: 'Start with the defaults (1024 with 100 overlap) and a Top K of 3–5 for an 8K context; Open WebUI’s RAG tuning guide suggests larger chunks and higher Top K only for large-context models. Change one thing at a time while testing questions you know the answers to.' },
     { question: 'Can different teams have separate documents?', answer: 'Yes: create a Knowledge base per team and set each one’s access to that team’s group.' },
   ],
   status: 'published',
   reviewIntervalDays: 90,
-  reviewNotes: 'Written 13 Dec 2026 by build chat 2 (Linux wave, batch 5) from Open WebUI’s RAG, Knowledge and environment configuration pages and the Ollama library page for nomic-embed-text. Not run here: the images can’t be pulled into this workspace. The settings labels (embedding engine, model, chunk size, Advanced params → Context length) and the “re-process after changing the embedding model” advice are from Open WebUI’s docs and how embeddings work, not a click-through; the environment configuration page shows no retrieval date. Check them at the 90-day review.',
+  reviewNotes: 'Written 13 Dec 2026 by build chat 2 (Linux wave, batch 5). Open WebUI reorganised its docs the same day: the first draft cited pages that now 404 and older defaults (chunk 1500, Top K 5, a 2048-token Ollama context), which the PR’s freshness check caught; rewritten from the current RAG, Knowledge, Knowledge bases, Document settings and RAG tuning pages and Ollama’s context-length page. Not run here: the images can’t be pulled into this workspace, so labels are from the docs, not a click-through. Check them at the 90-day review.',
 }

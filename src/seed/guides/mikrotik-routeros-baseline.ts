@@ -13,7 +13,6 @@
  *   management to the internet, use a VPN such as WireGuard; a user with an SSH key can't log in to SSH by password.
  * - Upgrade: /system/package/update/check-for-updates then install (downloads and reboots); upgrade the bootloader after
  *   RouterOS on RouterBOARD devices (/system/routerboard upgrade, then reboot).
- * - RouterBOARD "Securing your router" knowledge base: WinBox System > Users > +, group full, then disable admin.
  * Not run here (no RouterOS). The ssh available-from line uses the same /ip/service set form as the documented winbox
  * line; the print commands are standard RouterOS menu commands.
  */
@@ -24,7 +23,6 @@ const S = {
   first: { title: 'First time configuration (RouterOS manual)', url: `${MT}/first-time-configuration` },
   secure: { title: 'Securing your router (RouterOS manual)', url: `${MT}/securing-your-router` },
   upgrade: { title: 'Upgrade (RouterOS manual)', url: `${MT}/installation-and-upgrade/upgrade/` },
-  kbUsers: { title: 'Securing your router: change default user name (MikroTik knowledge base)', url: 'https://help.mikrotik.com/docs/spaces/RKB/pages/8323164/Securing+your+router' },
 }
 
 const SERVICES = `/ip/service/disable telnet,ftp,www,api
@@ -122,7 +120,7 @@ export const mikrotikRouterosBaseline: GuideSeed = {
       watchOut: 'Set the password in WinBox rather than with password= on the command line, so it doesn’t sit in the command history. Sign in as {{adminName}} in a second session before removing admin. Adding an SSH key to the user disables SSH password login for that user.',
       verify: { expected: 'Only {{adminName}} listed in /user/print, with group full and address {{mgmtSubnet}}.' },
       rollback: 'Add a user back from the open session; if you lost all access, reset and restore the backup.',
-      sources: [S.kbUsers, S.secure],
+      sources: [S.secure],
     },
     {
       key: 'services',
@@ -180,5 +178,5 @@ export const mikrotikRouterosBaseline: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 13 Dec 2026 by build chat 2 (firewalls wave). Lock-out risk (users, service restrictions, MAC access), so a draft for Chalks. From MikroTik’s new manual (manual.mikrotik.com, 7.26): first time configuration, securing your router, upgrade; plus the RouterBOARD knowledge base for the WinBox user steps. Not run here (no RouterOS). The ssh available-from line follows the documented winbox form; /file/print, /user/print, /system/routerboard/print, /ip/firewall/filter/print and /system/backup/load are standard RouterOS menu commands not each re-fetched. Check them at the 60-day review.',
+  reviewNotes: 'Written 13 Dec 2026 by build chat 2 (firewalls wave). Lock-out risk (users, service restrictions, MAC access), so a draft for Chalks. From MikroTik’s new manual (manual.mikrotik.com, 7.26): first time configuration, securing your router, upgrade The WinBox System → Users path is WinBox’s standard menu; the manual documents the same user with /user/add (the old knowledge base page that showed the WinBox steps now redirects to the new manual). Not run here (no RouterOS). The ssh available-from line follows the documented winbox form; /file/print, /user/print, /system/routerboard/print, /ip/firewall/filter/print and /system/backup/load are standard RouterOS menu commands not each re-fetched. Check them at the 60-day review.',
 }
