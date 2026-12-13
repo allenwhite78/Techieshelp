@@ -175,11 +175,11 @@ The six level names are **Irrelevant**, **Consistent**, **Compliant**, **Conform
 
 ::walkthrough arb-decision-flow 4
 
-TOGAF describes a formal **compliance review**: someone requests it, the scope and checklists are tailored, the project is assessed, findings are discussed and the result is signed off by the board. TOGAF publishes example checklists by area (infrastructure, applications, information, security, operations and more). Use them for inspiration, but write your own shorter list.
+TOGAF describes a formal **compliance review**: someone requests it, the scope and checklists are tailored, the project is assessed, findings are discussed and the result is signed off by the board. TOGAF publishes example checklists by area (infrastructure, applications, information, security, operations and more). Use them for inspiration, but write your own shorter list, or start from our [Architecture Compliance Review checklist](https://techieshelp.com/templates/architecture-compliance-review), which scores each area with these levels.
 
 ### Dispensations: approved exceptions
 
-When a project needs to depart from the architecture, TOGAF calls the approved exception a **dispensation**. Recording dispensations turns quiet drift into visible, owned decisions, and shows where the architecture itself may need to change. Our strong recommendation: **every dispensation has an expiry date and an owner**, and the board reviews expiring ones every month. An exception with no end date is just a new standard nobody agreed.
+When a project needs to depart from the architecture, TOGAF calls the approved exception a **dispensation**. Recording dispensations turns quiet drift into visible, owned decisions, and shows where the architecture itself may need to change. Our strong recommendation: **every dispensation has an expiry date and an owner**, and the board reviews expiring ones every month. An exception with no end date is just a new standard nobody agreed. The [Architecture Dispensation Request](https://techieshelp.com/templates/architecture-dispensation-request) template has a field for each of these.
 
 ::walkthrough arb-decision-flow 7
 
@@ -187,7 +187,7 @@ When a project needs to depart from the architecture, TOGAF calls the approved e
 
 An **architecture contract** is an agreement between the people commissioning architecture and the people delivering it about what will be built, to what quality, and how it will be checked. TOGAF describes several kinds: the Statement of Architecture Work agreed in Phase A, contracts with design and development partners, and an agreement between the architecture function and the business stakeholders who will build and deploy the solution, drawn up once the migration plan is agreed.
 
-For most organisations a lightweight version is enough, especially for agile teams: a one-page agreement that lists what the project commits to (the standards it follows, the decisions it records, the reviews it attends), what architecture provides in return (patterns, review slots, a decision within an agreed time), the checkpoints, and who signs it.
+For most organisations a lightweight version is enough, especially for agile teams: a one-page agreement that lists what the project commits to (the standards it follows, the decisions it records, the reviews it attends), what architecture provides in return (patterns, review slots, a decision within an agreed time), the checkpoints, and who signs it. Our [Architecture Contract](https://techieshelp.com/templates/architecture-contract) template is that one-pager.
 
 ### The Architecture Repository and Enterprise Continuum
 
@@ -317,7 +317,7 @@ Ten steps. Each lists **what** to do, **who** does it, the **output**, the **tem
 - **What:** write a charter or terms of reference: purpose, scope, membership, quorum, cadence, decision rights, service levels, escalation and the emergency route. Set **review tiers** so most work never waits for a meeting.
 - **Who:** head of architecture (chair), with the sponsor approving.
 - **Output:** a charter, a membership list, a calendar and a triage table.
-- **Template:** an [Architecture Review Board Pack](https://techieshelp.com/templates/architecture-review-board-pack) for each meeting.
+- **Templates:** the [Architecture Governance Charter](https://techieshelp.com/templates/architecture-governance-charter) for the terms of reference, and an [Architecture Review Board Pack](https://techieshelp.com/templates/architecture-review-board-pack) for each meeting.
 - **Pitfall:** sending everything to the board. If the board reviews more than about five items a meeting, triage is too generous.
 
 *Contoso's review tiers:*
@@ -342,7 +342,7 @@ Ten steps. Each lists **what** to do, **who** does it, the **output**, the **tem
   7. **Hand-off to change management:** approved changes go to the change process for scheduling and risk; the CAB decides *when*, not *what*.
 - **Who:** head of architecture, with project and service management.
 - **Output:** a process page per step, and the forms behind them.
-- **Templates and tools:** [ADR Generator](https://techieshelp.com/apps/adr-generator) and [ADR template](https://techieshelp.com/templates/architecture-decision-record); [Change Request](https://techieshelp.com/templates/change-request) template; [Change Risk Assessment](https://techieshelp.com/apps/change-risk-assessment) for the CAB hand-off; [Decision Matrix](https://techieshelp.com/apps/decision-matrix) when options are close.
+- **Templates and tools:** [ADR Generator](https://techieshelp.com/apps/adr-generator) and [ADR template](https://techieshelp.com/templates/architecture-decision-record); [Dispensation Request](https://techieshelp.com/templates/architecture-dispensation-request), [Architecture Contract](https://techieshelp.com/templates/architecture-contract) and [Compliance Review checklist](https://techieshelp.com/templates/architecture-compliance-review); [Change Request](https://techieshelp.com/templates/change-request) template; [Change Risk Assessment](https://techieshelp.com/apps/change-risk-assessment) for the CAB hand-off; [Decision Matrix](https://techieshelp.com/apps/decision-matrix) when options are close.
 - **Pitfall:** a process only the architecture team understands. Test it with a project manager.
 
 ### 8. Set up the repository
@@ -494,6 +494,10 @@ Score each statement 0 (no), 1 (partly) or 2 (yes):
 
 **Templates:**
 
+- [Architecture Governance Charter](https://techieshelp.com/templates/architecture-governance-charter)
+- [Architecture Compliance Review checklist](https://techieshelp.com/templates/architecture-compliance-review)
+- [Architecture Dispensation (Waiver) Request](https://techieshelp.com/templates/architecture-dispensation-request)
+- [Architecture Contract](https://techieshelp.com/templates/architecture-contract)
 - [Architecture Principles](https://techieshelp.com/templates/architecture-principles)
 - [Architecture Review Board Pack](https://techieshelp.com/templates/architecture-review-board-pack)
 - [Architecture Decision Record](https://techieshelp.com/templates/architecture-decision-record)
