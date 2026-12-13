@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-80 of 95 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+80 of 96 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -985,9 +985,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 90 | **A small private RAG stack with Open WebUI and Ollama** <br>`/guides/private-rag-open-webui-ollama` | G7 | deploy | ✅ Live |
 | 91 | **pfSense firewall baseline** 🔒 <br>`/guides/pfsense-baseline` | G4 | baseline | 🛠 In development |
 | 92 | **MikroTik RouterOS baseline: secure a new router** 🔒 <br>`/guides/mikrotik-routeros-baseline` | G4 | baseline | 🛠 In development |
-| 93 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 94 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 95 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 93 | **Veeam hardened repository: immutable backups on Ubuntu** 🔒 <br>`/guides/veeam-hardened-repository` | G6 | deploy | 🛠 In development |
+| 94 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 95 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 96 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
