@@ -42,6 +42,7 @@ export const VENDORS: VendorData[] = [
   { slug: 'gitlab', name: 'GitLab', website: 'https://docs.gitlab.com', products: ['GitLab Runner', 'GitLab CI/CD'], summary: 'GitLab CI/CD on your own runners: GitLab Runner with the Docker executor, authentication tokens and unprivileged jobs.' },
   { slug: 'mikrotik', name: 'MikroTik', website: 'https://mikrotik.com', products: ['RouterOS'], summary: 'MikroTik RouterOS set up safely: updates, your own admin account, management services limited to your network, and the default firewall kept.' },
   { slug: 'veeam', name: 'Veeam', website: 'https://www.veeam.com', products: ['Veeam Backup & Replication'], summary: 'Veeam Backup & Replication set up for ransomware resilience: hardened Linux repositories with immutable backups and single-use credentials.' },
+  { slug: 'ubiquiti', name: 'Ubiquiti (UniFi)', website: 'https://ui.com', products: ['UniFi Network'], summary: 'UniFi networks segmented properly: VLANs on the right ports and SSIDs, and zone-based firewall policies between them.' },
 ]
 
 export const vendorBySlug = (slug: string) => VENDORS.find((v) => v.slug === slug)
