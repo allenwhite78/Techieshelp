@@ -37,6 +37,9 @@ export const VENDORS: VendorData[] = [
   { slug: 'grafana', name: 'Grafana', website: 'https://grafana.com', products: ['Grafana'], summary: 'Grafana dashboards for your metrics: provisioned data sources, a changed admin password and HTTPS through a reverse proxy.' },
   { slug: 'postgresql', name: 'PostgreSQL', website: 'https://www.postgresql.org', products: ['PostgreSQL'], summary: 'PostgreSQL on Ubuntu Server, kept local, with nightly pg_dump backups on a systemd timer and a tested restore.' },
   { slug: 'hashicorp', name: 'HashiCorp (Terraform)', website: 'https://developer.hashicorp.com/terraform', products: ['Terraform'], summary: 'Terraform set up safely: remote state in S3 with native locking, least-privilege access and recovery of earlier state.' },
+  { slug: 'ansible', name: 'Ansible', website: 'https://docs.ansible.com', products: ['Ansible', 'ansible-core'], summary: 'Ansible from a Linux or WSL control node: inventories, check-mode dry runs and playbooks that patch servers one at a time.' },
+  { slug: 'k3s', name: 'K3s', website: 'https://docs.k3s.io', products: ['K3s'], summary: 'K3s, the lightweight Kubernetes distribution: a small cluster on Ubuntu Server with the node ports kept off the internet.' },
+  { slug: 'gitlab', name: 'GitLab', website: 'https://docs.gitlab.com', products: ['GitLab Runner', 'GitLab CI/CD'], summary: 'GitLab CI/CD on your own runners: GitLab Runner with the Docker executor, authentication tokens and unprivileged jobs.' },
 ]
 
 export const vendorBySlug = (slug: string) => VENDORS.find((v) => v.slug === slug)
