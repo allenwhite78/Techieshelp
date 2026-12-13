@@ -27,6 +27,9 @@ export const VENDORS: VendorData[] = [
   { slug: 'proxmox', name: 'Proxmox', website: 'https://www.proxmox.com', products: ['Proxmox VE', 'Proxmox Backup Server'], summary: 'Open-source virtualisation and backup: moving VMs off VMware ESXi with the import wizard, building Proxmox VE clusters and backing them up with Proxmox Backup Server.' },
   { slug: 'anthropic', name: 'Anthropic', website: 'https://www.anthropic.com', products: ['Claude Desktop', 'Claude Code'], summary: 'Connecting MCP servers to Claude Desktop and Claude Code, and running them safely across an organisation with allowlists and managed configuration.' },
   { slug: 'github', name: 'GitHub', website: 'https://github.com', products: ['GitHub Actions', 'GitHub Container Registry'], summary: 'GitHub Actions pipelines that build containers into a private registry and deploy to servers safely, with rollback by tag.' },
+  { slug: 'canonical', name: 'Canonical (Ubuntu)', website: 'https://ubuntu.com', products: ['Ubuntu Server'], summary: 'Ubuntu Server set up safely: admin accounts, SSH keys, the ufw firewall, automatic security updates and WireGuard, from Ubuntu’s own documentation.' },
+  { slug: 'docker', name: 'Docker', website: 'https://www.docker.com', products: ['Docker Engine', 'Docker Compose'], summary: 'Docker Engine and Compose on Linux servers, installed from Docker’s own repository, with log rotation and ports that don’t bypass your firewall by accident.' },
+  { slug: 'wireguard', name: 'WireGuard', website: 'https://www.wireguard.com', products: ['WireGuard'], summary: 'WireGuard VPNs on Linux: remote access into a home or office network, keys kept out of config files, and peers added without dropping tunnels.' },
 ]
 
 export const vendorBySlug = (slug: string) => VENDORS.find((v) => v.slug === slug)

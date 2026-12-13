@@ -885,7 +885,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-69 of 80 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+71 of 83 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -966,9 +966,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 75 | **Google Workspace SPF, DKIM and DMARC** <br>`/guides/google-workspace-spf-dkim-dmarc` | G3 | baseline | ✅ Live |
 | 76 | **AWS Backup: a tag-based backup plan with Vault Lock and restore testing** <br>`/guides/aws-backup-plan-vault-lock` | G3 | deploy | ✅ Live |
 | 77 | **Immutable offsite backups in Amazon S3 with Object Lock** <br>`/guides/aws-s3-object-lock-immutable-backups` | G6 | deploy | ✅ Live |
-| 78 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 79 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 80 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 78 | **Ubuntu Server hardening: SSH keys, ufw and automatic updates** 🔒 <br>`/guides/ubuntu-server-hardening` | G7 | baseline | 🛠 In development |
+| 79 | **Docker Engine and Compose on Ubuntu Server, set up safely** <br>`/guides/docker-compose-ubuntu` | G7 | deploy | ✅ Live |
+| 80 | **WireGuard remote access to your network with Ubuntu Server** <br>`/guides/wireguard-vpn-ubuntu` | G7 | deploy | ✅ Live |
+| 81 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 82 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 83 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 

@@ -101,6 +101,10 @@ export const GUIDE_PLAN: GuidePlan[] = [
   // Backup and recovery wave (content plan order 4, G6 pulled forward; AWS Backup is a G3 guide).
   { slug: 'aws-backup-plan-vault-lock', title: 'AWS Backup: a tag-based backup plan with Vault Lock and restore testing', wave: 'G3', category: 'backup', guideType: 'deploy', vendors: ['aws'], status: 'live', notation: 'aws' },
   { slug: 'aws-s3-object-lock-immutable-backups', title: 'Immutable offsite backups in Amazon S3 with Object Lock', wave: 'G6', category: 'backup', guideType: 'deploy', vendors: ['aws'], status: 'live', notation: 'aws' },
+  // Linux and self-hosting wave (content plan order 5, G7 pulled forward).
+  { slug: 'ubuntu-server-hardening', title: 'Ubuntu Server hardening: SSH keys, ufw and automatic updates', wave: 'G7', category: 'linux', guideType: 'baseline', vendors: ['canonical'], status: 'in-development', lockoutRisk: true, notation: 'network' },
+  { slug: 'docker-compose-ubuntu', title: 'Docker Engine and Compose on Ubuntu Server, set up safely', wave: 'G7', category: 'linux', guideType: 'deploy', vendors: ['docker'], status: 'live', notation: 'network' },
+  { slug: 'wireguard-vpn-ubuntu', title: 'WireGuard remote access to your network with Ubuntu Server', wave: 'G7', category: 'linux', guideType: 'deploy', vendors: ['wireguard', 'canonical'], status: 'live', notation: 'network' },
   { slug: 'mcp-server-claude-vscode', title: 'Add an MCP server to Claude Desktop, Claude Code and VS Code', wave: 'M', category: 'mcp', guideType: 'integrate', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
   { slug: 'mcp-servers-safely-organisation', title: 'Run MCP servers safely in an organisation', wave: 'M', category: 'mcp', guideType: 'baseline', vendors: ['anthropic', 'microsoft'], status: 'live', notation: 'network' },
   { slug: 'exchange-online-smtp-auth-basic', title: 'Exchange Online: move printers and apps off SMTP AUTH Basic authentication', wave: 'D', category: 'email', guideType: 'migrate', vendors: ['microsoft'], status: 'live', notation: 'network' },
