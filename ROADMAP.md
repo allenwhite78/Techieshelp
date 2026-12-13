@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-76 of 89 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+79 of 92 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -979,9 +979,12 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 84 | **Prometheus, node_exporter and Grafana with Docker Compose** <br>`/guides/prometheus-grafana-docker` | G7 | deploy | ✅ Live |
 | 85 | **PostgreSQL on Ubuntu Server with automated, tested backups** <br>`/guides/postgresql-ubuntu-automated-backups` | G7 | deploy | ✅ Live |
 | 86 | **Terraform remote state in Amazon S3 with native locking** <br>`/guides/terraform-s3-remote-state` | G7 | deploy | ✅ Live |
-| 87 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 88 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 89 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 87 | **Ansible first playbook: patch Ubuntu servers safely** <br>`/guides/ansible-first-playbook-ubuntu` | G7 | operate | ✅ Live |
+| 88 | **k3s: a small Kubernetes cluster on Ubuntu Server** <br>`/guides/k3s-cluster-ubuntu` | G7 | deploy | ✅ Live |
+| 89 | **GitLab Runner on Ubuntu with the Docker executor** <br>`/guides/gitlab-runner-docker-ubuntu` | G7 | deploy | ✅ Live |
+| 90 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 91 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 92 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
