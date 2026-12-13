@@ -29,7 +29,7 @@ const S = {
   accountOpts: { title: 'Administrator account options (FortiOS 8.0)', url: `${FD}/8.0.0/administration-guide/14906` },
   hardening: { title: 'System administrator best practices (Hardening your FortiGate)', url: `${FD}/6.4.0/hardening-your-fortigate/582009` },
   cliAdmin: { title: 'config system admin (FortiOS 7.6 CLI reference)', url: `${FD}/7.6.4/cli-reference/390485493/config-system-admin` },
-  community: { title: 'System administrator best practices (Fortinet community)', url: 'https://community.fortinet.com/fortigate-3/technical-tip-system-administrator-best-practices-for-fortigate-and-fortiproxy-92241' },
+  community: { title: 'System administrator best practices (Fortinet community)', url: 'https://community.fortinet.com/fortigate-3/system-administrator-best-practices-for-fortigate-and-fortiproxy-92241' },
 }
 
 const TRUST = `config system admin
