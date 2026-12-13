@@ -93,7 +93,7 @@ export const gitlabRunnerDockerUbuntu: GuideSeed = {
   freeToTry: true,
   worksWith: 'GitLab Runner 19.x with GitLab.com or GitLab Self-Managed 19.x, Docker Engine 29 on Ubuntu Server 22.04, 24.04 and 26.04 LTS (December 2026)',
   licences: 'None.',
-  roles: [{ role: 'Maintainer (or Owner) on the GitLab project, to create a project runner' }, { role: 'sudo on the Ubuntu server' }],
+  roles: [{ role: 'Maintainer role on the GitLab project, to create a project runner' }, { role: 'sudo on the Ubuntu server' }],
   prerequisites: [
     { item: 'An Ubuntu server with Docker Engine installed (see the Docker guide), used only as a build runner.' },
     { item: 'Outbound HTTPS from the server to {{gitlabUrl}}; the runner polls GitLab, so no inbound ports are needed.' },
