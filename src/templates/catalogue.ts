@@ -9,6 +9,11 @@ export const TEMPLATES: CatalogueEntry[] = [
   T('high-level-design', 'High-Level Design', 'word', 'architecture', 'The components, integrations and key decisions of a design, before the detail.', 'live'),
   T('low-level-design', 'Low-Level Design', 'word', 'architecture', 'Build-ready detail: configuration, networking, identities and environments.', 'live'),
   T('architecture-decision-record', 'Architecture Decision Record', 'word', 'architecture', 'One decision with its context, options and consequences, plus a decision log.', 'live'),
+  // Companions to the architecture governance article (governance article brief §6, 13 Dec 2026).
+  T('architecture-governance-charter', 'Architecture Governance Charter', 'word', 'architecture', 'Terms of reference for architecture governance: scope, bodies, decision rights, review tiers, service levels and metrics.', 'live'),
+  T('architecture-compliance-review', 'Architecture Compliance Review Checklist', 'word', 'architecture', 'Check a project against the agreed architecture at a stage gate, with a conformance level per area, findings and actions.', 'live'),
+  T('architecture-dispensation-request', 'Architecture Dispensation (Waiver) Request', 'word', 'architecture', 'Ask for an approved exception to a standard, with the reason, risk, controls, owner and an expiry date.', 'live'),
+  T('architecture-contract', 'Architecture Contract', 'word', 'architecture', 'A lightweight agreement of what a project commits to, what architecture provides, and the checkpoints.', 'live'),
   T('post-incident-review', 'Post-Incident Review', 'word', 'operations-incidents', 'A blameless review: impact, timeline, root cause, what you learned and the actions that follow.', 'live'),
   T('change-request', 'Change Request (CAB submission)', 'word', 'projects-change', 'What is changing, why, the risk, the test and the back-out plan, for the change board.', 'live'),
   T('disaster-recovery-plan', 'Disaster Recovery Plan', 'word', 'operations-incidents', 'Recovery objectives, scenarios, roles and the steps to bring services back.', 'live'),

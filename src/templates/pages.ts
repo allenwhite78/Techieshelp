@@ -94,6 +94,98 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
     related: ['post-mortem-readout', 'executive-incident-briefing', 'runbook'],
   },
   {
+    slug: 'architecture-governance-charter',
+    inShort:
+      'An architecture governance charter is the terms of reference for how architecture decisions are made: who decides what, by what rules, how quickly, and how you know it works. This free Word template covers purpose, scope, the board and design authority, decision rights, review tiers with service levels, escalation and metrics.',
+    about: [
+      'Write the charter when you set up architecture governance or formalise what you already do, and agree it with your sponsor before the first review. Publish it where every project team can find it, and review it every year.',
+      'It keeps to who decides and how. Principles, standards and process detail stay in their own documents and are linked from the charter, so it stays short enough to read. The review tiers send most changes to a self-assessment or the design authority, so the board only sees the decisions that are hard to reverse.',
+    ],
+    faqs: [
+      { question: 'Do small teams need a governance charter?', answer: 'Usually not a full one. A small team can keep the purpose, principles, decision rights and the decision-record rule on one page and grow into the rest when it needs a board.' },
+      { question: 'Who approves the charter?', answer: 'The sponsor who gives architecture governance its authority, usually the CIO or CTO. The Architecture Board owns it day to day and proposes changes.' },
+      { question: 'What are review tiers?', answer: 'Levels of review matched to risk. Low-risk changes on approved patterns are self-assessed, medium-risk ones go to the design authority, and only hard-to-reverse or cross-domain decisions reach the board.' },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['raci-matrix-builder', 'adr-generator', 'architecture-principles'],
+    articles: ['architecture-governance-framework', 'architecture-decision-records-guide', 'writing-architecture-principles'],
+    walkthroughs: ['arb-decision-flow', 'togaf-adm-cycle'],
+    cheatsheets: ['togaf-adm'],
+    related: ['architecture-compliance-review', 'architecture-dispensation-request', 'architecture-contract', 'architecture-review-board-pack'],
+  },
+  {
+    slug: 'architecture-compliance-review',
+    inShort:
+      'An architecture compliance review checks that what a project is building still matches the design and standards that were agreed. This free Word checklist covers business fit, applications and integration, data, security, hosting and operations, with a conformance level for each answer, findings with owners and a sign-off.',
+    about: [
+      'Run it at the stage gates in your governance charter, usually before build and before go-live. Delete the questions that don’t apply and add your own: a short checklist that gets used is better than a long one that doesn’t.',
+      'Each area is scored with a conformance level, from fully conformant to non-conformant, following the idea of graded conformance in the TOGAF Standard, in our own words. Anything non-conformant needs a fix or a dispensation before the gate passes, and findings that repeat across projects show where a standard or pattern is missing.',
+    ],
+    faqs: [
+      { question: 'When should a compliance review happen?', answer: 'Before decisions become hard to change: before build starts and again before go-live, for projects your charter puts in scope. Reviewing only at go-live can only say no, too late.' },
+      { question: 'What does non-conformant mean?', answer: 'Something has been built in a way that contradicts the agreed specification or standard. The project either fixes it or asks for a time-limited dispensation.' },
+      { question: 'Is this the same as a security review?', answer: 'No. It includes security questions, but checks the whole design against the agreed architecture. Keep your detailed security review or threat model as separate evidence and link it.' },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['well-architected-checklist', 'adr-generator', 'change-risk-assessment'],
+    articles: ['architecture-governance-framework', 'architecture-decision-records-guide', 'writing-architecture-principles'],
+    walkthroughs: ['arb-decision-flow'],
+    cheatsheets: ['togaf-adm'],
+    related: ['architecture-governance-charter', 'architecture-dispensation-request', 'architecture-contract', 'solution-architecture-document'],
+  },
+  {
+    slug: 'architecture-dispensation-request',
+    inShort:
+      'An architecture dispensation, or waiver, is an approved exception to a principle, standard or pattern. This free Word template records what the project is departing from and why, the risk and compensating controls, the owner, the conditions and an expiry date, plus the decision and how it was closed.',
+    about: [
+      'Use it whenever a project needs to break a standard for a good reason, such as a supplier that only supports one database. Recording the exception makes it visible and owned, instead of quiet drift that nobody remembers agreeing.',
+      'Every dispensation has an expiry date and an exit plan. By that date the project either conforms or comes back for a new decision. Reviewing expiring dispensations every month stops exceptions becoming permanent standards nobody agreed.',
+    ],
+    faqs: [
+      { question: 'Why does a dispensation need an expiry date?', answer: 'Without one, a temporary exception becomes a permanent standard that nobody chose. The date forces a decision: conform, renew it with fresh reasons, or change the standard.' },
+      { question: 'Who approves a dispensation?', answer: 'Whoever your charter gives that decision to, usually the Architecture Board. The approval is recorded in the template and linked to an architecture decision record.' },
+      { question: 'What are compensating controls?', answer: 'Extra measures that reduce the risk the exception creates, such as a supplier support contract, extra monitoring or a regular restore test.' },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['adr-generator', 'raid-log-generator', 'change-risk-assessment'],
+    articles: ['architecture-governance-framework', 'architecture-decision-records-guide', 'writing-architecture-principles'],
+    walkthroughs: ['arb-decision-flow'],
+    cheatsheets: ['togaf-adm'],
+    related: ['architecture-governance-charter', 'architecture-decision-record', 'architecture-compliance-review', 'architecture-review-board-pack'],
+  },
+  {
+    slug: 'architecture-contract',
+    inShort:
+      'An architecture contract is an agreement between a project and the architecture team about what will be built, to what standard, and how it will be checked. This free Word template is a lightweight, two-page version: scope and approved design, what each side commits to, acceptance criteria, checkpoints and sign-off.',
+    about: [
+      'Use it for large or high-risk projects once the design has been approved, so that delivery stays on the agreed path without weekly policing. Small projects don’t need one; a recorded decision is enough.',
+      'The idea comes from the TOGAF Standard, which describes architecture contracts between the people commissioning architecture and those delivering it. This version keeps the useful core in our own words and suits agile teams: commitments both ways, checkpoints at the stage gates, and a post-implementation review that closes it.',
+    ],
+    faqs: [
+      { question: 'Is an architecture contract a legal contract?', answer: 'No. It is an internal agreement that records commitments on both sides. Supplier contracts stay with procurement; this one can be referenced from them.' },
+      { question: 'Do agile teams need one?', answer: 'Only for large or risky work. When they do, keep it short and specific: the standards they follow, the decisions they record and the reviews they attend, and what architecture provides in return.' },
+      { question: 'How does it relate to compliance reviews?', answer: 'The contract’s commitments become the checklist for the compliance reviews at each checkpoint.' },
+      COMMON.licence,
+      COMMON.rebrand('Word'),
+      COMMON.google('Docs'),
+      COMMON.template('dotx'),
+    ],
+    tools: ['raci-matrix-builder', 'adr-generator', 'well-architected-checklist'],
+    articles: ['architecture-governance-framework', 'architecture-decision-records-guide', 'writing-architecture-principles'],
+    walkthroughs: ['arb-decision-flow', 'togaf-adm-cycle'],
+    cheatsheets: ['togaf-adm'],
+    related: ['architecture-governance-charter', 'architecture-compliance-review', 'project-initiation-document', 'solution-architecture-document'],
+  },
+  {
     slug: 'architecture-review-board-pack',
     inShort:
       'An Architecture Review Board (ARB) pack is the deck you take to the board to get a design approved. It opens with the decision you need, then shows the context, the proposed architecture, the options, how the design fits your principles, and the risks, cost and plan. This free 16:9 PowerPoint template has every slide laid out, with speaker notes on what the board looks for.',
