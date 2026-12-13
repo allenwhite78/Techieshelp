@@ -40,6 +40,7 @@ export const VENDORS: VendorData[] = [
   { slug: 'ansible', name: 'Ansible', website: 'https://docs.ansible.com', products: ['Ansible', 'ansible-core'], summary: 'Ansible from a Linux or WSL control node: inventories, check-mode dry runs and playbooks that patch servers one at a time.' },
   { slug: 'k3s', name: 'K3s', website: 'https://docs.k3s.io', products: ['K3s'], summary: 'K3s, the lightweight Kubernetes distribution: a small cluster on Ubuntu Server with the node ports kept off the internet.' },
   { slug: 'gitlab', name: 'GitLab', website: 'https://docs.gitlab.com', products: ['GitLab Runner', 'GitLab CI/CD'], summary: 'GitLab CI/CD on your own runners: GitLab Runner with the Docker executor, authentication tokens and unprivileged jobs.' },
+  { slug: 'mikrotik', name: 'MikroTik', website: 'https://mikrotik.com', products: ['RouterOS'], summary: 'MikroTik RouterOS set up safely: updates, your own admin account, management services limited to your network, and the default firewall kept.' },
 ]
 
 export const vendorBySlug = (slug: string) => VENDORS.find((v) => v.slug === slug)

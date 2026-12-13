@@ -32,7 +32,7 @@ const S = {
   grafanaConfig: { title: 'Configure Grafana', url: 'https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/' },
   grafanaSignIn: { title: 'Sign in to Grafana', url: 'https://grafana.com/docs/grafana/latest/setup-grafana/sign-in-to-grafana/' },
   grafanaPromDs: { title: 'Configure the Prometheus data source', url: 'https://grafana.com/docs/grafana/latest/datasources/prometheus/configure/' },
-  grafanaImport: { title: 'Import dashboards', url: 'https://grafana.com/docs/grafana/latest/dashboards/build-dashboards/import-dashboards/' },
+  grafanaImport: { title: 'Import dashboards', url: 'https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/import-dashboards/' },
   dash1860: { title: 'Node Exporter Full (grafana.com dashboard 1860)', url: 'https://grafana.com/grafana/dashboards/1860-node-exporter-full/' },
   caddy: { title: 'reverse_proxy (Caddy docs)', url: 'https://caddyserver.com/docs/caddyfile/directives/reverse_proxy' },
 }

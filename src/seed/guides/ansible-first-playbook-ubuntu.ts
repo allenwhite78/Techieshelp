@@ -17,7 +17,7 @@
  */
 import type { GuideSeed } from '.'
 
-const AD = 'https://docs.ansible.com/ansible/latest'
+const AD = 'https://docs.ansible.com/projects/ansible/latest'
 const S = {
   install: { title: 'Installing Ansible', url: `${AD}/installation_guide/intro_installation.html` },
   inventory: { title: 'Building an inventory', url: `${AD}/getting_started/get_started_inventory.html` },
