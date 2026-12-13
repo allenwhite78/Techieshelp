@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-80 of 96 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+80 of 98 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -986,9 +986,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 91 | **pfSense firewall baseline** 🔒 <br>`/guides/pfsense-baseline` | G4 | baseline | 🛠 In development |
 | 92 | **MikroTik RouterOS baseline: secure a new router** 🔒 <br>`/guides/mikrotik-routeros-baseline` | G4 | baseline | 🛠 In development |
 | 93 | **Veeam hardened repository: immutable backups on Ubuntu** 🔒 <br>`/guides/veeam-hardened-repository` | G6 | deploy | 🛠 In development |
-| 94 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 95 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 96 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 94 | **UniFi VLANs and zone-based firewall rules** 🔒 <br>`/guides/unifi-vlans-zone-firewall` | G4 | baseline | 🛠 In development |
+| 95 | **FortiGate initial setup: harden administrative access** 🔒 <br>`/guides/fortigate-admin-hardening` | G4 | baseline | 🛠 In development |
+| 96 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 97 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 98 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
