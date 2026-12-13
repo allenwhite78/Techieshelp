@@ -3,7 +3,8 @@
  * Open WebUI's built-in retrieval over your own documents, with embeddings from Ollama, on the stack from the Ollama and
  * Open WebUI guide.
  * Sources checked 13 Dec 2026 (Open WebUI reorganised its docs on 13 Dec; the guide cites the new pages):
- * - Chat conversations, RAG: retrieved text is formatted with the RAG template and prefixed to the message; on GPUs with
+ * - (Chat conversations, RAG page: read on 13 Dec, then removed from Open WebUI's site the same evening; its points are on the
+ *   pages below.) retrieved text is formatted with the RAG template and prefixed to the message; on GPUs with
  *   less than 24 GiB Ollama defaults to a 4096-token context, which severely limits RAG; raise it (8192+) under
  *   Settings > Models > Edit > Advanced Params; change the embedding model in Settings > Documents (admin) and Reindex.
  * - Knowledge: text-layer PDFs, .docx, .pptx, Excel, EPUB, .odt, .msg, HTML, Markdown, CSV and plain-text files work; # in
@@ -25,7 +26,6 @@ import type { GuideSeed } from '.'
 
 const OW = 'https://docs.openwebui.com'
 const S = {
-  rag: { title: 'RAG (Open WebUI docs)', url: `${OW}/features/chat-conversations/rag` },
   knowledge: { title: 'Knowledge (Open WebUI docs)', url: `${OW}/features/knowledge` },
   kb: { title: 'Knowledge bases (Open WebUI docs)', url: `${OW}/features/knowledge/knowledge-bases` },
   docSettings: { title: 'Document settings (Open WebUI docs)', url: `${OW}/features/knowledge/document-settings` },
@@ -44,7 +44,7 @@ export const privateRagOpenWebuiOllama: GuideSeed = {
     { point: 'RAG finds the most relevant chunks of your documents and puts them in front of your question, so the model answers from them instead of from memory.' },
     { point: 'Use a local embedding model (nomic-embed-text through Ollama) so neither documents nor embeddings go to a cloud service.' },
     { point: 'Set the embedding model before uploading documents, so every document is processed the same way.' },
-    { point: 'On GPUs under 24 GiB Ollama defaults to a 4096-token context, which Open WebUI says severely limits RAG; raise it to 8192 or more.' },
+    { point: 'On GPUs under 24 GiB Ollama defaults to a 4096-token context, too little for retrieved text; raise it to 8192 or more.' },
     { point: 'A Knowledge base is only as private as its access settings: restrict it to the groups who should see those documents.' },
   ],
   guideType: 'deploy',
@@ -103,13 +103,13 @@ export const privateRagOpenWebuiOllama: GuideSeed = {
       watchOut: 'If you change the embedding model after uploading documents, use Reindex Vectors (in the Danger Zone on the same page) so every document is re-embedded. Hybrid search adds keyword matching and re-ranking, which helps with product codes and error numbers; with it on, Top K Reranker sets how many chunks reach the model.',
       verify: { expected: 'Settings saved with Ollama and nomic-embed-text, with no connection error.' },
       rollback: 'Set the embedding engine back to Default and save, then Reindex Vectors.',
-      sources: [S.docSettings, S.tuning, S.rag],
+      sources: [S.docSettings, S.tuning],
     },
     {
       key: 'context',
       title: 'Give the chat model room for retrieved text',
       diagramFocus: ['ollama', 'webui'],
-      why: 'Retrieved chunks are added in front of your question. Ollama sets its default context from GPU memory: 4096 tokens below 24 GiB, which Open WebUI says severely limits RAG. It recommends 8192 or more, set on the model in Open WebUI.',
+      why: 'Retrieved chunks are added in front of your question. Ollama sets its default context from GPU memory: 4096 tokens below 24 GiB, which is too little for retrieved text. Raise it on the model’s Advanced Params in Open WebUI; 8192 or more is a sensible start.',
       portal: {
         breadcrumb: [{ item: 'Open WebUI' }, { item: 'Settings (admin)' }, { item: 'Models' }, { item: '{{model}}' }, { item: 'Edit' }, { item: 'Advanced Params' }],
         settings: [{ setting: 'Context Length', value: '8192' }],
@@ -117,7 +117,7 @@ export const privateRagOpenWebuiOllama: GuideSeed = {
       watchOut: 'A bigger context uses more memory. If replies slow to a crawl or the model fails to load, lower it or move to a smaller model; the LLM VRAM calculator shows the trade-off.',
       verify: { shell: 'bash', code: 'cd ~/local-ai\ndocker compose exec ollama ollama ps', expected: 'After a chat with {{model}}, its CONTEXT column shows 8192 (or more).' },
       rollback: 'Clear the Context Length parameter to go back to Ollama’s default.',
-      sources: [S.rag, S.ctx],
+      sources: [S.knowledge, S.ctx],
     },
     {
       key: 'knowledge',
