@@ -1,7 +1,8 @@
 'use client'
 /**
- * Cost Explorer's views (C2): the shared filter bar and saved views, and the tabs Overview (cost cockpit), What
- * changed (waterfall and summary), Spend map, and Calendar. Every view reads the same filtered `costs` table.
+ * Cost Explorer's views: the shared filter bar and saved views, and the tabs Overview (cost cockpit), What changed
+ * (waterfall and summary), Spend map and Calendar (C2), then Teams, Tags, Commitments, Budgets and Unit costs (C3,
+ * ./Business.tsx). Every view reads the same filtered `costs` table.
  */
 import { useEffect, useMemo, useState } from 'react'
 import type { SqlEngine } from '@/engines/sql/engine'
@@ -15,15 +16,23 @@ import HeatCalendar from './charts/HeatCalendar'
 import SpendMap, { type Zoom } from './charts/SpendMap'
 import TrendChart from './charts/TrendChart'
 import Waterfall from './charts/Waterfall'
+import { BudgetsView, CommitmentsView, TagsView, TeamsView, UnitCostsView } from './Business'
+import { notesIn } from '../business'
 
-export type Tab = 'overview' | 'changes' | 'map' | 'calendar' | 'bills'
+export type Tab = 'overview' | 'changes' | 'map' | 'calendar' | 'teams' | 'tags' | 'commitments' | 'budgets' | 'units' | 'bills'
 export const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'changes', label: 'What changed' },
   { id: 'map', label: 'Spend map' },
   { id: 'calendar', label: 'Calendar' },
+  { id: 'teams', label: 'Teams' },
+  { id: 'tags', label: 'Tags' },
+  { id: 'commitments', label: 'Commitments' },
+  { id: 'budgets', label: 'Budgets' },
+  { id: 'units', label: 'Unit costs' },
   { id: 'bills', label: 'Bills' },
 ]
+const BUSINESS_TABS = new Set<Tab>(['teams', 'tags', 'commitments', 'budgets', 'units'])
 
 type Data = {
   currency: string
@@ -84,18 +93,21 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
         compareTotal: prev ? Number(ct.find((x) => x.currency === currency)?.total ?? 0) : undefined,
         current, previous, history,
         forecast: forecastMonth(history.filter((d) => d.day <= (current.at(-1)?.day ?? `${period}-31`)), period),
-        anomalies: findAnomalies(sd, period, sensitivity),
+        anomalies: findAnomalies(sd, period, sensitivity, 5, project.serviceSensitivity ?? {}),
         movers: mv, tree,
       })
     })()
     return () => { live = false }
-  }, [engine, version, period, prev, dim, JSON.stringify(filters), JSON.stringify(settings), sensitivity]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [engine, version, period, prev, dim, JSON.stringify(filters), JSON.stringify(settings), sensitivity, JSON.stringify(project.serviceSensitivity ?? {})]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const money = (n: number) => fmt(String(n), data?.currency)
   const setFilters = (f: CostFilters) => onProject({ ...project, filters: f })
   const openDay = async (d: string) => setDay({ day: d, items: await dayItems(engine, filters, settings, d) })
 
   if (!period) return null
+  const common = { engine, project, onProject, period, filters, money, version }
+  const notes = notesIn(project.annotations, period)
+  const addNote = (d: string, text: string) => { onProject({ ...project, annotations: [...(project.annotations ?? []), { id: cryptoId(), day: d, text }] }); track('cost_note_added') }
   const label = monthName(period)
   const prevLabel = prev ? monthName(prev) : undefined
   const change = data && data.compareTotal !== undefined ? compare(String(data.total), String(data.compareTotal)) : null
@@ -105,7 +117,15 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
     <>
       <FilterBar engine={engine} project={project} periods={periods} period={period} setPeriod={setPeriod} filters={filters} setFilters={setFilters} onProject={onProject} tab={tab} />
       {data && data.currencies > 1 && <p className="muted small ce-pad-x">This view has more than one billing currency; charts show {data.currency}. Filter by account to see the others.</p>}
-      {!data ? <p className="ce-pad-x" aria-busy="true">Working it out…</p> : (
+      {BUSINESS_TABS.has(tab) ? (
+        <>
+          {tab === 'teams' && <TeamsView {...common} />}
+          {tab === 'tags' && <TagsView {...common} />}
+          {tab === 'commitments' && <CommitmentsView {...common} />}
+          {tab === 'budgets' && <BudgetsView {...common} />}
+          {tab === 'units' && <UnitCostsView {...common} />}
+        </>
+      ) : !data ? <p className="ce-pad-x" aria-busy="true">Working it out…</p> : (
         <>
           {tab === 'overview' && (
             <>
@@ -127,9 +147,17 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
                 </Tile>
               </section>
               <section className="ce-card ce-story-card" aria-label="In short"><div className="ce-story">{summary.map((p) => <p key={p}>{p}</p>)}</div></section>
-              <TrendChart current={data.current} previous={data.previous} forecast={data.forecast} anomalies={data.anomalies} currentLabel={label} previousLabel={prevLabel} money={money} onDay={(d) => void openDay(d)} />
+              <TrendChart current={data.current} previous={data.previous} forecast={data.forecast} anomalies={data.anomalies} notes={notes} currentLabel={label} previousLabel={prevLabel} money={money} onDay={(d) => void openDay(d)} />
+              {notes.length > 0 && (
+                <section className="ce-card" aria-labelledby="ce-notes-h">
+                  <h2 id="ce-notes-h">Notes on {label}</h2>
+                  <ul className="ce-notes">{notes.map((n) => <li key={n.id}><b>{n.day}</b><span>{n.text}</span><button type="button" className="linkish" onClick={() => onProject({ ...project, annotations: (project.annotations ?? []).filter((x) => x.id !== n.id) })} aria-label={`Delete the note on ${n.day}`}>Delete</button></li>)}</ul>
+                </section>
+              )}
               <div className="ce-controls ce-pad-x">
                 <label>Unusual-day sensitivity <select value={sensitivity} onChange={(e) => onProject({ ...project, sensitivity: e.target.value as Sensitivity })}><option value="low">Low (only big spikes)</option><option value="normal">Normal</option><option value="high">High (more days flagged)</option></select></label>
+                <ServiceSensitivity project={project} onProject={onProject} services={[...new Set(data.tree.map((t) => t.service))].slice(0, 12)} />
+                <span className="muted small">Open a day from the Calendar, or an unusual day on the chart, to add a note (a migration, a launch); notes stay in this project.</span>
               </div>
             </>
           )}
@@ -146,6 +174,7 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
       {day && (
         <div className="ce-drawer" role="dialog" aria-modal="false" aria-labelledby="ce-day-h">
           <div className="ce-card-head"><h2 id="ce-day-h">{day.day}</h2><button type="button" className="btn ghost sm" onClick={() => setDay(null)}>Close</button></div>
+          <NoteForm day={day.day} notes={(project.annotations ?? []).filter((n) => n.day === day.day)} onAdd={(t) => addNote(day.day, t)} />
           <p className="muted small">The 50 largest line items that day, with the filters applied.</p>
           <div className="ce-table-wrap" tabIndex={0} role="region" aria-label="Line items">
             <table className="ce-table">
@@ -156,6 +185,37 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
         </div>
       )}
     </>
+  )
+}
+
+function NoteForm({ day, notes, onAdd }: { day: string; notes: { id: string; text: string }[]; onAdd: (t: string) => void }) {
+  const [text, setText] = useState('')
+  return (
+    <form className="ce-form" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { onAdd(text.trim()); setText('') } }}>
+      {notes.map((n) => <p key={n.id} className="small" style={{ margin: 0, flexBasis: '100%' }}>📌 {n.text}</p>)}
+      <label style={{ flex: 1 }}>Note for {day}<input type="text" value={text} maxLength={200} onChange={(e) => setText(e.target.value)} placeholder="Migration to Graviton started" /></label>
+      <button type="submit" className="btn sm" disabled={!text.trim()}>Add note</button>
+    </form>
+  )
+}
+
+function ServiceSensitivity({ project, onProject, services }: { project: CostProject; onProject: (p: CostProject) => void; services: string[] }) {
+  const own = project.serviceSensitivity ?? {}
+  const n = Object.keys(own).length
+  return (
+    <details className="ce-more">
+      <summary className="btn ghost sm">Per service{n ? ` (${n})` : ''}</summary>
+      <div className="ce-menu" style={{ minWidth: 300, left: 0, right: 'auto' }}>
+        <p className="muted small" style={{ margin: 0 }}>Make one service more or less sensitive than the rest. Highlights only; nothing is sent anywhere.</p>
+        {services.map((s) => (
+          <label key={s} className="ce-inline" style={{ justifyContent: 'space-between' }}>{s}
+            <select value={own[s] ?? ''} onChange={(e) => { const next = { ...own }; if (e.target.value) next[s] = e.target.value as Sensitivity; else delete next[s]; onProject({ ...project, serviceSensitivity: next }) }}>
+              <option value="">Same as the rest</option><option value="low">Low</option><option value="normal">Normal</option><option value="high">High</option>
+            </select>
+          </label>
+        ))}
+      </div>
+    </details>
   )
 }
 

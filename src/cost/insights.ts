@@ -119,7 +119,8 @@ const Z: Record<Sensitivity, number> = { low: 4.5, normal: 3.5, high: 2.5 }
  * same weekday over the previous 4 weeks), measured against how much it normally varies (median absolute
  * deviation). Needs 2 weeks of history; small amounts are ignored.
  */
-export function findAnomalies(rows: { service: string; day: string; cost: number }[], period: string, sensitivity: Sensitivity = 'normal', minExcess = 5): Anomaly[] {
+/** `perService` overrides the sensitivity for named services (personal thresholds, quality bar §2). */
+export function findAnomalies(rows: { service: string; day: string; cost: number }[], period: string, sensitivity: Sensitivity = 'normal', minExcess = 5, perService: Record<string, Sensitivity> = {}): Anomaly[] {
   const by = new Map<string, Map<number, number>>()
   for (const r of rows) { const m = by.get(r.service) ?? new Map<number, number>(); m.set(dayNum(r.day), (m.get(dayNum(r.day)) ?? 0) + r.cost); by.set(r.service, m) }
   const out: Anomaly[] = []
@@ -135,7 +136,7 @@ export function findAnomalies(rows: { service: string; day: string; cost: number
       const med = median(prior)
       const spread = Math.max(1.4826 * median(prior.map((v) => Math.abs(v - med))), expected * 0.05, 0.01)
       const excess = cost - expected
-      if (excess >= minExcess && excess > Z[sensitivity] * spread && cost > expected * 1.3) out.push({ service, day: d, cost, expected, excess })
+      if (excess >= minExcess && excess > Z[perService[service] ?? sensitivity] * spread && cost > expected * 1.3) out.push({ service, day: d, cost, expected, excess })
     }
   }
   return out.sort((a, b) => b.excess - a.excess)

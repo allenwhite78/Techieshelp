@@ -29,6 +29,8 @@ export type CostFilters = {
   tag?: { key: string; value: string }
   /** The spend map's zoom: provider → account → service, each optional. */
   zoom?: { provider?: string; account?: string; service?: string }
+  /** Extra SQL built by the app itself (a budget's or team's scope); never saved or typed by the reader. */
+  sql?: string
 }
 export const NO_FILTERS: CostFilters = { providers: [], accounts: [], services: [], regions: [] }
 
@@ -42,6 +44,7 @@ export function whereFor(f: CostFilters, s: CostProject['settings']): string {
   if (f.zoom?.provider) parts.push(`${DIMENSION_COLUMN.provider} = ${lit(f.zoom.provider)}`)
   if (f.zoom?.account) parts.push(`${DIMENSION_COLUMN.account} = ${lit(f.zoom.account)}`)
   if (f.zoom?.service) parts.push(`${DIMENSION_COLUMN.service} = ${lit(f.zoom.service)}`)
+  if (f.sql) parts.push(`(${f.sql})`)
   return parts.filter((p) => p !== 'TRUE').join(' AND ') || 'TRUE'
 }
 

@@ -10,6 +10,7 @@ import type { CostFormat } from './model'
 import type { Reconciliation } from './import/import'
 import type { CostFilters } from './analysis'
 import type { Sensitivity } from './insights'
+import type { Annotation, Budget, BusinessMap, Metric, TagRules } from './business'
 
 export const PROJECT_SCHEMA = 1
 
@@ -49,6 +50,19 @@ export type CostProject = {
   sensitivity?: Sensitivity
   /** Compare with the month before (default) or the same month a year earlier. */
   compareTo?: 'previous' | 'year'
+  /** Tag key and value merge rules (C3). */
+  tagRules?: TagRules
+  /** Business mappings: accounts, services and tags to teams, products or cost centres, with sharing rules (C3). */
+  maps?: BusinessMap[]
+  /** The mapping the Teams view shows. */
+  activeMap?: string
+  budgets?: Budget[]
+  metrics?: Metric[]
+  annotations?: Annotation[]
+  /** End dates the reader typed for commitments whose bill doesn't carry one, by commitment id. */
+  commitmentEnds?: Record<string, string>
+  /** Per-service unusual-day sensitivity, overriding the project's. Highlight only; nothing is sent anywhere. */
+  serviceSensitivity?: Record<string, Sensitivity>
 }
 
 export type SavedCostView = { id: string; name: string; filters: CostFilters; tab?: string }

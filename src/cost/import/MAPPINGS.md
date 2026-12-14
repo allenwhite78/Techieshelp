@@ -2,7 +2,7 @@
 
 How each supported export becomes the studio's `costs` table (FOCUS column names). Code: `mappings.ts`. **Every source column used in the code is named here** (`mappings.test.ts` checks), with the provider's documentation and the date it was last checked. Change both together, bump the version, and re-check the links.
 
-Version 1, 14 Dec 2026. Checked by build chat 1 on 14 Dec 2026.
+Version 2, 14 Dec 2026 (adds x_CommitmentEndDate). Version 1, 14 Dec 2026. Checked by build chat 1 on 14 Dec 2026.
 
 ## Rules for every format
 
@@ -10,6 +10,7 @@ Version 1, 14 Dec 2026. Checked by build chat 1 on 14 Dec 2026.
 - Dates: ISO 8601 with or without seconds (`2024-01-01T00:00Z` and `2024-01-01T00:00:00Z`), `YYYY-MM-DD`, and Azure's `MM/DD/YYYY`. All are treated as UTC.
 - **Reconciliation:** the file's own total of the column the provider invoices on must equal the imported total to the penny, or nothing is imported. Rows without a readable date are kept and counted in totals, and the reconciliation line says how many and what they're worth.
 - `x_ChargeKind` (usage, purchase, tax, credit, refund, adjustment) drives the "include credits, refunds and tax" switches.
+- `x_CommitmentEndDate` comes from AWS CUR 2.0 only. Azure cost details don't carry commitment end dates, and FOCUS has no standard column for them; a FOCUS file with our own custom column `x_CommitmentEndDate` (custom columns start `x_` in FOCUS; our sample has one) is read. Otherwise the reader enters end dates in the commitments view.
 
 ## FOCUS (1.0 to 1.5)
 
@@ -47,13 +48,14 @@ Sources (checked 14 Dec 2026):
 | RegionId | product_region_code |
 | ResourceId | line_item_resource_id; ResourceName is its last segment |
 | Tags | resource_tags (else tags), as written |
-| CommitmentDiscountId | reservation_reservation_a_r_n for DiscountedUsage and RIFee; savings_plan_savings_plan_a_r_n for the Savings Plan line types |
+| CommitmentDiscountId | reservation_reservation_a_r_n for DiscountedUsage, RIFee and a reservation's Fee; savings_plan_savings_plan_a_r_n for the Savings Plan line types |
 | CommitmentDiscountType, Status | Reservation or Savings Plan from the line type; Status "Used" on covered usage |
 | ConsumedQuantity, ConsumedUnit | line_item_usage_amount (usage lines only), pricing_unit |
 | **BilledCost** (reconciles) | line_item_unblended_cost: what the invoice totals, including discount, credit, refund and tax lines |
 | **EffectiveCost** | SavingsPlanCoveredUsage → savings_plan_savings_plan_effective_cost; SavingsPlanRecurringFee → savings_plan_total_commitment_to_date − savings_plan_used_commitment; SavingsPlanNegation and SavingsPlanUpfrontFee → 0; DiscountedUsage → reservation_effective_cost; RIFee → reservation_unused_amortized_upfront_fee_for_billing_period + reservation_unused_recurring_fee (the unused part; the used part is on DiscountedUsage); Fee for a reservation → 0; everything else → line_item_unblended_cost |
 | ListCost | pricing_public_on_demand_cost |
 | InvoiceId | bill_invoice_id (blank until the bill is final) |
+| x_CommitmentEndDate | reservation_end_time, else savings_plan_end_time (when the commitment ends; shown in the commitments view) |
 
 Known limits: AWS doesn't provide the amortized upfront fields for Dedicated Host reservations, so their amortized cost is understated. Net (after-discount) columns are not used: discounts appear as their own lines in unblended cost. Legacy CUR (`lineItem/UnblendedCost` style) is refused with a message to export CUR 2.0 or FOCUS.
 
