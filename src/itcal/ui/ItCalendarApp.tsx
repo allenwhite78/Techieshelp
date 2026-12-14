@@ -1,5 +1,6 @@
 'use client'
 
+import SiteLinks from '@/studio/platform/SiteLinks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from '@/components/Link'
 import { track } from '@/lib/track'
@@ -296,7 +297,7 @@ export default function ItCalendarApp() {
   return (
     <div className={`ic-app density-${settings.density}`}>
       <header className="sd-bar ic-bar">
-        <Link href="/" className="sd-logo" title="Back to Techies Help">th</Link>
+        <SiteLinks />
         <span className="sd-name">IT Calendar</span>
         <label className="ic-stack-pick">
           <span className="sr-only">Stack</span>

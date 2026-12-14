@@ -1,5 +1,6 @@
 'use client'
 
+import SiteLinks from '@/studio/platform/SiteLinks'
 import Link from '../components/Link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
@@ -40,7 +41,7 @@ export default function ProjectsLibrary({ enabled }: { enabled: EnabledNotations
   return (
     <div className="sd-library">
       <header className="sd-bar">
-        <Link href="/" className="sd-logo" title="Back to Techies Help">th</Link>
+        <SiteLinks />
         <span className="sd-name">Diagram Studio · Projects</span>
         <span className="sd-spacer" />
         <button type="button" className="btn primary sm" onClick={() => setPicker(true)}>New diagram</button>

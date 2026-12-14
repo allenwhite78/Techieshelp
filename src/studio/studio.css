@@ -6,6 +6,15 @@
 .sd-app, .sd-library { display: flex; flex-direction: column; min-height: 100vh; }
 
 .sd-bar { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg-2); flex-wrap: wrap; position: sticky; top: 0; z-index: 5; }
+.sd-site { display: inline-flex; align-items: center; gap: 10px; }
+.sd-home { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; border-radius: 8px; }
+.sd-home:hover .sd-home-text, .sd-home:hover .sd-home-short { text-decoration: underline; }
+.sd-home:focus-visible, .sd-site-link:focus-visible { outline: 2px solid var(--cyan, #22d3ee); outline-offset: 2px; }
+.sd-home-short { display: none; }
+.sd-site-link { color: var(--muted); font-size: 14px; text-decoration: none; }
+.sd-site-link:hover { color: var(--text); text-decoration: underline; }
+.sd-site-sep { width: 1px; height: 20px; background: var(--line-2); }
+@media (max-width: 720px) { .sd-home-text, .sd-site-link { display: none; } .sd-home-short { display: inline; } }
 .sd-logo { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; font-weight: 800; text-decoration: none; color: #001018; background: linear-gradient(135deg, var(--cyan, #22d3ee), var(--violet, #a78bfa)); }
 .sd-name { font-weight: 600; font-size: 15px; min-width: 0; }
 input.sd-name { background: transparent; border: 1px solid transparent; color: inherit; padding: 4px 8px; border-radius: 6px; width: min(320px, 50vw); }
