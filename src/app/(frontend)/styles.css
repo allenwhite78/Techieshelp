@@ -208,6 +208,8 @@ a.studios-menu-item:hover, a.studios-menu-item:focus-visible { background: color
 .ms-sec { padding: 0 2px 12px; }
 .ms-sec h2 { margin: 6px 0 4px; }
 .ms-sec ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.ms-studios { list-style: none; margin: 0; padding: 0 2px 12px; display: grid; }
+.ms-studios a { display: block; padding: 9px 0; color: var(--text-2); font-size: 16px; }
 .ms-sec a { display: block; padding: 9px 0; color: var(--text-2); font-size: 16px; }
 .ms-foot { display: grid; gap: 14px; margin-top: 8px; }
 .ms-foot nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
