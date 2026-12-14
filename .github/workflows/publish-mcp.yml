@@ -1,8 +1,9 @@
 # Publishes the Techies Help MCP server (packages/mcp) to npm as @techieshelp.com/mcp.
 # Run it by pushing a tag mcp-v<version> that matches packages/mcp/package.json, e.g. mcp-v0.1.0,
-# or from the Actions tab. npm sign-in: trusted publishing (OIDC, no token) once it's set up on npmjs.com for this
-# workflow; until then the NPM_TOKEN repository secret (a granular token with bypass 2FA), used for the first release
-# only, since a trusted publisher can only be added to a package that exists. Delete the token after that.
+# or from the Actions tab. npm sign-in: trusted publishing only (OIDC, no token; the first-release token is deleted).
+# On npmjs.com the package's trusted publisher must read exactly: GitHub Actions, owner allenwhite78, repository
+# Techieshelp (capital T: GitHub's name is case-sensitive in the OIDC claim), workflow publish-mcp.yml, environment
+# empty. A 403 "OIDC permission denied" means one of those doesn't match.
 # After npm, it registers the server in the official MCP Registry as com.techieshelp/tools, proving the domain
 # with the TXT record on techieshelp.com and the MCP_REGISTRY_PRIVATE_KEY secret (README: "MCP Registry").
 # A registry failure is reported but never undoes or fails the npm release; re-run from the Actions tab.
@@ -25,9 +26,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          registry-url: https://registry.npmjs.org
+          # No registry-url: it writes an .npmrc with a token placeholder, and a token (even empty) can stop npm
+          # trying trusted publishing.
       # Trusted publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
       - run: npm install -g npm@11
+      - name: Show what npm will match against the trusted publisher
+        run: |
+          echo "repository: ${GITHUB_REPOSITORY}  workflow: ${GITHUB_WORKFLOW_REF}"
+          npm --version
       - run: npm ci --no-audit --no-fund
       - name: Tag matches the package version
         if: startsWith(github.ref, 'refs/tags/')
@@ -49,8 +55,6 @@ jobs:
             if [ "$REPO_PRIVATE" = "true" ]; then npm publish --access public; else npm publish --access public --provenance; fi
           fi
         env:
-          # Empty once NPM_TOKEN is deleted: npm then signs in with trusted publishing (OIDC).
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           REPO_PRIVATE: ${{ github.event.repository.private }}
       - name: Register in the official MCP Registry
         id: registry
