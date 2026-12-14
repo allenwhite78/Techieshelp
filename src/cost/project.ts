@@ -8,6 +8,8 @@
  */
 import type { CostFormat } from './model'
 import type { Reconciliation } from './import/import'
+import type { CostFilters } from './analysis'
+import type { Sensitivity } from './insights'
 
 export const PROJECT_SCHEMA = 1
 
@@ -39,6 +41,22 @@ export type CostProject = {
   settings: { costBasis: 'billed' | 'effective'; includeCredits: boolean; includeRefunds: boolean; includeTax: boolean }
   /** The month the reader last reviewed, to say "new since last time". */
   lastReviewed?: string
+  /** The shared filter bar's current state (C2). */
+  filters?: CostFilters
+  /** Named filter sets (quality bar §2: saved views). */
+  views?: SavedCostView[]
+  /** How readily a day is flagged as unusual. */
+  sensitivity?: Sensitivity
+  /** Compare with the month before (default) or the same month a year earlier. */
+  compareTo?: 'previous' | 'year'
+}
+
+export type SavedCostView = { id: string; name: string; filters: CostFilters; tab?: string }
+
+/** The period to compare with, if the project has it. */
+export function comparePeriod(period: string, mode: 'previous' | 'year', available: string[]): string | undefined {
+  const want = mode === 'year' ? `${Number(period.slice(0, 4)) - 1}${period.slice(4)}` : monthBefore(period)
+  return available.includes(want) ? want : undefined
 }
 
 export const DEFAULT_SETTINGS: CostProject['settings'] = { costBasis: 'effective', includeCredits: true, includeRefunds: true, includeTax: true }

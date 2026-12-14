@@ -1,0 +1,241 @@
+'use client'
+/**
+ * Cost Explorer's views (C2): the shared filter bar and saved views, and the tabs Overview (cost cockpit), What
+ * changed (waterfall and summary), Spend map, and Calendar. Every view reads the same filtered `costs` table.
+ */
+import { useEffect, useMemo, useState } from 'react'
+import type { SqlEngine } from '@/engines/sql/engine'
+import { track } from '@/lib/track'
+import { DIMENSION_LABEL, NO_FILTERS, allDays, dailySeries, dayItems, filterOptions, movers, periodTotal, serviceDays, spendTree, tagKeys, tagValues, type CostFilters, type Day, type Dimension, type MapNode, type Mover } from '../analysis'
+import { findAnomalies, forecastMonth, summarise, waterfall, type Anomaly, type Forecast, type Sensitivity } from '../insights'
+import { compare, type PeriodTotal } from '../months'
+import { comparePeriod, cryptoId, type CostProject, type SavedCostView } from '../project'
+import { money as fmt, monthName, percent } from './format'
+import HeatCalendar from './charts/HeatCalendar'
+import SpendMap, { type Zoom } from './charts/SpendMap'
+import TrendChart from './charts/TrendChart'
+import Waterfall from './charts/Waterfall'
+
+export type Tab = 'overview' | 'changes' | 'map' | 'calendar' | 'bills'
+export const TABS: { id: Tab; label: string }[] = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'changes', label: 'What changed' },
+  { id: 'map', label: 'Spend map' },
+  { id: 'calendar', label: 'Calendar' },
+  { id: 'bills', label: 'Bills' },
+]
+
+type Data = {
+  currency: string
+  currencies: number
+  total: number
+  compareTotal?: number
+  current: Day[]
+  previous: Day[]
+  history: Day[]
+  forecast: Forecast
+  anomalies: Anomaly[]
+  movers: Mover[]
+  tree: MapNode[]
+}
+
+type Props = {
+  engine: SqlEngine
+  project: CostProject
+  totals: PeriodTotal[]
+  version: number
+  tab: Tab
+  onProject: (p: CostProject) => void
+  undatedRows: number
+}
+
+export default function Analysis({ engine, project, totals, version, tab, onProject, undatedRows }: Props) {
+  const periods = useMemo(() => [...new Set(totals.map((t) => t.period))].sort(), [totals])
+  const [period, setPeriod] = useState(periods.at(-1) ?? '')
+  useEffect(() => { if (!periods.includes(period)) setPeriod(periods.at(-1) ?? '') }, [periods, period])
+  const filters = project.filters ?? NO_FILTERS
+  const settings = project.settings
+  const mode = project.compareTo ?? 'previous'
+  const prev = period ? comparePeriod(period, mode, periods) : undefined
+  const [dim, setDim] = useState<Dimension>('service')
+  const [data, setData] = useState<Data | null>(null)
+  const [day, setDay] = useState<{ day: string; items: Record<string, unknown>[] } | null>(null)
+  const sensitivity = project.sensitivity ?? 'normal'
+
+  useEffect(() => {
+    if (!period) return
+    let live = true
+    void (async () => {
+      const t = await periodTotal(engine, filters, settings, period)
+      const ct = prev ? await periodTotal(engine, filters, settings, prev) : []
+      const currency = t[0]?.currency ?? ct[0]?.currency ?? 'GBP'
+      const history = await allDays(engine, filters, settings)
+      const [current, previous, sd, mv, tree] = await Promise.all([
+        dailySeries(engine, filters, settings, period),
+        prev ? dailySeries(engine, filters, settings, prev) : Promise.resolve([]),
+        serviceDays(engine, filters, settings),
+        prev ? movers(engine, filters, settings, dim, period, prev) : Promise.resolve([]),
+        spendTree(engine, filters, settings, period),
+      ])
+      if (!live) return
+      setData({
+        currency, currencies: t.length,
+        total: Number(t.find((x) => x.currency === currency)?.total ?? 0),
+        compareTotal: prev ? Number(ct.find((x) => x.currency === currency)?.total ?? 0) : undefined,
+        current, previous, history,
+        forecast: forecastMonth(history.filter((d) => d.day <= (current.at(-1)?.day ?? `${period}-31`)), period),
+        anomalies: findAnomalies(sd, period, sensitivity),
+        movers: mv, tree,
+      })
+    })()
+    return () => { live = false }
+  }, [engine, version, period, prev, dim, JSON.stringify(filters), JSON.stringify(settings), sensitivity]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const money = (n: number) => fmt(String(n), data?.currency)
+  const setFilters = (f: CostFilters) => onProject({ ...project, filters: f })
+  const openDay = async (d: string) => setDay({ day: d, items: await dayItems(engine, filters, settings, d) })
+
+  if (!period) return null
+  const label = monthName(period)
+  const prevLabel = prev ? monthName(prev) : undefined
+  const change = data && data.compareTotal !== undefined ? compare(String(data.total), String(data.compareTotal)) : null
+  const summary = data ? summarise({ current: data.total, previous: data.compareTotal ?? 0, currentLabel: label, previousLabel: prevLabel ?? 'the month before', movers: data.movers, unusualDays: new Set(data.anomalies.map((a) => a.day)).size, money }) : []
+
+  return (
+    <>
+      <FilterBar engine={engine} project={project} periods={periods} period={period} setPeriod={setPeriod} filters={filters} setFilters={setFilters} onProject={onProject} tab={tab} />
+      {data && data.currencies > 1 && <p className="muted small ce-pad-x">This view has more than one billing currency; charts show {data.currency}. Filter by account to see the others.</p>}
+      {!data ? <p className="ce-pad-x" aria-busy="true">Working it out…</p> : (
+        <>
+          {tab === 'overview' && (
+            <>
+              <section className="ce-tiles" aria-label={`${label} at a glance`}>
+                <Tile label={data.forecast.complete ? `${label} total` : `${label} so far`} value={money(data.total)} spark={data.current}>
+                  {settings.costBasis === 'billed' ? 'Invoiced (billed) cost' : 'Amortized (effective) cost'}
+                </Tile>
+                <Tile label={prevLabel ? `Compared with ${prevLabel}` : 'Compared with last month'} value={change?.change ? `${change.change.startsWith('-') ? '−' : '+'}${money(Math.abs(Number(change.change)))}` : '–'} tone={change?.change ? (change.change.startsWith('-') ? 'down' : 'up') : undefined} spark={data.previous}>
+                  {change?.percent != null ? percent(change.percent) : prevLabel ? '' : 'Add that month’s bill to compare'}
+                </Tile>
+                <Tile label={data.forecast.complete ? 'Month complete' : 'Estimated month end'} value={money(data.forecast.total)}>
+                  {data.forecast.complete ? 'The bill covers every day of the month' : `Estimate: ${money(data.forecast.low)} to ${money(data.forecast.high)}`}
+                </Tile>
+                <Tile label="Unusual days" value={String(new Set(data.anomalies.map((a) => a.day)).size)} tone={data.anomalies.length ? 'warn' : undefined}>
+                  {data.anomalies[0] ? `Biggest: ${data.anomalies[0].service} on ${data.anomalies[0].day}` : 'Nothing out of the ordinary'}
+                </Tile>
+                <Tile label="Rows without a date" value={undatedRows.toLocaleString('en-GB')}>
+                  {undatedRows ? 'In totals, not in daily charts' : 'Every row placed on the timeline'}
+                </Tile>
+              </section>
+              <section className="ce-card ce-story-card" aria-label="In short"><div className="ce-story">{summary.map((p) => <p key={p}>{p}</p>)}</div></section>
+              <TrendChart current={data.current} previous={data.previous} forecast={data.forecast} anomalies={data.anomalies} currentLabel={label} previousLabel={prevLabel} money={money} onDay={(d) => void openDay(d)} />
+              <div className="ce-controls ce-pad-x">
+                <label>Unusual-day sensitivity <select value={sensitivity} onChange={(e) => onProject({ ...project, sensitivity: e.target.value as Sensitivity })}><option value="low">Low (only big spikes)</option><option value="normal">Normal</option><option value="high">High (more days flagged)</option></select></label>
+              </div>
+            </>
+          )}
+          {tab === 'changes' && (
+            prev ? (
+              <Waterfall steps={waterfall(data.movers, data.compareTotal ?? 0, data.total, prevLabel!, label)} summary={summary} money={money}
+                dimensionPicker={<label className="ce-inline">By <select value={dim} onChange={(e) => setDim(e.target.value as Dimension)}>{(['service', 'account', 'region', 'provider', 'resource', 'charge'] as Dimension[]).map((d) => <option key={d} value={d}>{DIMENSION_LABEL[d]}</option>)}</select></label>} />
+            ) : <section className="ce-card"><p>Add {mode === 'year' ? 'the same month last year' : `${monthName(previousOf(period))}’s`} bill to see what changed.</p></section>
+          )}
+          {tab === 'map' && <SpendMap nodes={data.tree} zoom={filters.zoom ?? {}} onZoom={(z: Zoom) => setFilters({ ...filters, zoom: z.provider ? z : undefined })} money={money} />}
+          {tab === 'calendar' && <HeatCalendar days={data.history} unusual={new Set(data.anomalies.map((a) => a.day))} money={money} onDay={(d) => void openDay(d)} />}
+        </>
+      )}
+      {day && (
+        <div className="ce-drawer" role="dialog" aria-modal="false" aria-labelledby="ce-day-h">
+          <div className="ce-card-head"><h2 id="ce-day-h">{day.day}</h2><button type="button" className="btn ghost sm" onClick={() => setDay(null)}>Close</button></div>
+          <p className="muted small">The 50 largest line items that day, with the filters applied.</p>
+          <div className="ce-table-wrap" tabIndex={0} role="region" aria-label="Line items">
+            <table className="ce-table">
+              <thead><tr><th scope="col">Service</th><th scope="col">Resource</th><th scope="col">Account</th><th scope="col" className="num">Cost</th></tr></thead>
+              <tbody>{day.items.map((r, i) => <tr key={i}><td>{String(r.ServiceName ?? '')}</td><td>{String(r.ResourceName ?? r.ChargeDescription ?? '')}</td><td>{String(r.SubAccountName ?? '')}</td><td className="num">{money(Number(r.cost))}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </>
+  )
+}
+
+const previousOf = (p: string) => { const [y, m] = p.split('-').map(Number) as [number, number]; return new Date(Date.UTC(y, m - 2, 1)).toISOString().slice(0, 7) }
+
+function Tile({ label, value, children, spark, tone }: { label: string; value: string; children?: React.ReactNode; spark?: Day[]; tone?: 'up' | 'down' | 'warn' }) {
+  const max = Math.max(1, ...(spark ?? []).map((d) => d.cost))
+  const pts = (spark ?? []).map((d, i, a) => `${((i / Math.max(1, a.length - 1)) * 96 + 2).toFixed(1)},${(26 - (d.cost / max) * 22).toFixed(1)}`).join(' ')
+  return (
+    <div className={`ce-tile-card${tone ? ` ${tone}` : ''}`}>
+      <span className="ce-tile-label">{label}</span>
+      <b className="ce-tile-number">{value}</b>
+      <span className="muted small">{children}</span>
+      {spark && spark.length > 1 && <svg className="ce-spark" viewBox="0 0 100 28" aria-hidden="true"><polyline points={pts} /></svg>}
+    </div>
+  )
+}
+
+/** The shared filter bar: month, comparison, provider/account/service/region, a tag, the map's zoom, saved views. */
+function FilterBar({ engine, project, periods, period, setPeriod, filters, setFilters, onProject, tab }: { engine: SqlEngine; project: CostProject; periods: string[]; period: string; setPeriod: (p: string) => void; filters: CostFilters; setFilters: (f: CostFilters) => void; onProject: (p: CostProject) => void; tab: Tab }) {
+  const [opts, setOpts] = useState<Record<'provider' | 'account' | 'service' | 'region', string[]>>({ provider: [], account: [], service: [], region: [] })
+  const [keys, setKeys] = useState<string[]>([])
+  const [values, setValues] = useState<string[]>([])
+  useEffect(() => {
+    void (async () => {
+      const [provider, account, service, region] = await Promise.all((['provider', 'account', 'service', 'region'] as const).map((d) => filterOptions(engine, d, project.settings)))
+      setOpts({ provider: provider!, account: account!, service: service!, region: region! })
+      setKeys(await tagKeys(engine))
+    })()
+  }, [engine, project.files.length, project.settings])
+  useEffect(() => { if (filters.tag?.key) void tagValues(engine, filters.tag.key).then(setValues); else setValues([]) }, [engine, filters.tag?.key])
+  const field = { provider: 'providers', account: 'accounts', service: 'services', region: 'regions' } as const
+  const active = filters.providers.length + filters.accounts.length + filters.services.length + filters.regions.length + (filters.tag?.key ? 1 : 0) + (filters.zoom?.provider ? 1 : 0)
+  const saveView = () => {
+    const name = window.prompt('Name this view', 'My view')
+    if (!name?.trim()) return
+    const v: SavedCostView = { id: cryptoId(), name: name.trim(), filters, tab }
+    onProject({ ...project, views: [...(project.views ?? []), v] })
+    track('cost_view_saved', {})
+  }
+  return (
+    <div className="ce-filters" role="search" aria-label="Filters">
+      <label className="ce-inline">Month <select value={period} onChange={(e) => setPeriod(e.target.value)}>{[...periods].reverse().map((p) => <option key={p} value={p}>{monthName(p)}</option>)}</select></label>
+      <label className="ce-inline">Compare with <select value={project.compareTo ?? 'previous'} onChange={(e) => onProject({ ...project, compareTo: e.target.value as 'previous' | 'year' })}><option value="previous">the month before</option><option value="year">the same month last year</option></select></label>
+      {(['provider', 'account', 'service', 'region'] as const).map((d) => (
+        <MultiPick key={d} label={DIMENSION_LABEL[d]} options={opts[d]} chosen={filters[field[d]]} onChange={(v) => setFilters({ ...filters, [field[d]]: v })} />
+      ))}
+      <label className="ce-inline">Tag <select value={filters.tag?.key ?? ''} onChange={(e) => setFilters({ ...filters, tag: e.target.value ? { key: e.target.value, value: '' } : undefined })}><option value="">Any</option>{keys.map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
+      {filters.tag?.key && <label className="ce-inline"><span className="sr-only">Tag value</span><select value={filters.tag.value} onChange={(e) => setFilters({ ...filters, tag: { key: filters.tag!.key, value: e.target.value } })}><option value="">Choose a value</option>{values.map((v) => <option key={v} value={v}>{v}</option>)}</select></label>}
+      {filters.zoom?.provider && <span className="ce-chip">Map: {[filters.zoom.provider, filters.zoom.account, filters.zoom.service].filter(Boolean).join(' › ')} <button type="button" aria-label="Clear the map zoom" onClick={() => setFilters({ ...filters, zoom: undefined })}>×</button></span>}
+      {active > 0 && <button type="button" className="btn ghost sm" onClick={() => setFilters(NO_FILTERS)}>Clear filters</button>}
+      <span className="sd-spacer" />
+      <details className="ce-more">
+        <summary className="btn ghost sm">Saved views{project.views?.length ? ` (${project.views.length})` : ''}</summary>
+        <div className="ce-menu">
+          <button type="button" className="btn ghost sm" onClick={saveView}>Save this view…</button>
+          {(project.views ?? []).map((v) => (
+            <span key={v.id} className="ce-view-row">
+              <button type="button" className="btn ghost sm" onClick={(e) => { setFilters(v.filters); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>{v.name}</button>
+              <button type="button" className="linkish" aria-label={`Delete ${v.name}`} onClick={() => onProject({ ...project, views: (project.views ?? []).filter((x) => x.id !== v.id) })}>×</button>
+            </span>
+          ))}
+        </div>
+      </details>
+    </div>
+  )
+}
+
+function MultiPick({ label, options, chosen, onChange }: { label: string; options: string[]; chosen: string[]; onChange: (v: string[]) => void }) {
+  const [q, setQ] = useState('')
+  const shown = options.filter((o) => o.toLowerCase().includes(q.toLowerCase())).slice(0, 60)
+  return (
+    <details className="ce-more ce-pick">
+      <summary className={`btn ghost sm${chosen.length ? ' on' : ''}`}>{label}{chosen.length ? `: ${chosen.length === 1 ? chosen[0] : chosen.length}` : ''}</summary>
+      <div className="ce-menu ce-pick-menu">
+        {options.length > 8 && <input type="search" placeholder={`Find a ${label.toLowerCase()}`} aria-label={`Find a ${label.toLowerCase()}`} value={q} onChange={(e) => setQ(e.target.value)} />}
+        {shown.map((o) => <label key={o}><input type="checkbox" checked={chosen.includes(o)} onChange={(e) => onChange(e.target.checked ? [...chosen, o] : chosen.filter((x) => x !== o))} /> {o}</label>)}
+        {!options.length && <span className="muted small">Nothing to choose</span>}
+        {chosen.length > 0 && <button type="button" className="linkish" onClick={() => onChange([])}>Clear</button>}
+      </div>
+    </details>
+  )
+}

@@ -71,20 +71,26 @@ export async function tagValues(e: SqlEngine, key: string, limit = 100): Promise
 
 export type Day = { day: string; cost: number }
 
+/**
+ * Rows spread over the days they cover: a monthly fee or tax row (charge period longer than a day) is shared
+ * evenly across its days, so daily views aren't dominated by the 1st and every total is unchanged.
+ */
+const spread = (where: string, s: CostProject['settings'], extra = '') => `(
+  SELECT *, strftime(d, '%Y-%m-%d') AS day, ${costCol(s)} / n AS dcost FROM (
+    SELECT *, GREATEST(1, date_diff('day', date_trunc('day', ChargePeriodStart), date_trunc('day', COALESCE(ChargePeriodEnd, ChargePeriodStart + INTERVAL 1 DAY)))) AS n,
+      UNNEST(generate_series(date_trunc('day', ChargePeriodStart), date_trunc('day', ChargePeriodStart) + (GREATEST(1, date_diff('day', date_trunc('day', ChargePeriodStart), date_trunc('day', COALESCE(ChargePeriodEnd, ChargePeriodStart + INTERVAL 1 DAY)))) - 1) * INTERVAL 1 DAY, INTERVAL 1 DAY)) AS d
+    FROM ${COSTS_TABLE} WHERE ${where} AND ChargePeriodStart IS NOT NULL ${extra}
+  )
+)`
+
 /** Daily cost in a period (by charge period start; undated rows aren't in daily views). */
 export async function dailySeries(e: SqlEngine, f: CostFilters, s: CostProject['settings'], period: string): Promise<Day[]> {
-  return e.query<Day>(
-    `SELECT strftime(ChargePeriodStart, '%Y-%m-%d') AS day, SUM(${costCol(s)})::DOUBLE AS cost FROM ${COSTS_TABLE}
-     WHERE ${whereFor(f, s)} AND ${periodIs(period)} AND ChargePeriodStart IS NOT NULL GROUP BY 1 ORDER BY 1`,
-  )
+  return e.query<Day>(`SELECT day, SUM(dcost)::DOUBLE AS cost FROM ${spread(`${whereFor(f, s)} AND ${periodIs(period)}`, s)} GROUP BY 1 ORDER BY 1`)
 }
 
 /** Daily cost across every loaded month (the heat calendar and anomaly baselines). */
 export async function allDays(e: SqlEngine, f: CostFilters, s: CostProject['settings']): Promise<Day[]> {
-  return e.query<Day>(
-    `SELECT strftime(ChargePeriodStart, '%Y-%m-%d') AS day, SUM(${costCol(s)})::DOUBLE AS cost FROM ${COSTS_TABLE}
-     WHERE ${whereFor(f, s)} AND ChargePeriodStart IS NOT NULL GROUP BY 1 ORDER BY 1`,
-  )
+  return e.query<Day>(`SELECT day, SUM(dcost)::DOUBLE AS cost FROM ${spread(whereFor(f, s), s)} GROUP BY 1 ORDER BY 1`)
 }
 
 /** Exact total for a period (all rows, dated or not), per currency. */
@@ -127,16 +133,13 @@ export async function spendTree(e: SqlEngine, f: CostFilters, s: CostProject['se
 
 /** Per service per day, for anomaly detection. */
 export async function serviceDays(e: SqlEngine, f: CostFilters, s: CostProject['settings']): Promise<{ service: string; day: string; cost: number }[]> {
-  return e.query(
-    `SELECT COALESCE(ServiceName, '(none)') AS service, strftime(ChargePeriodStart, '%Y-%m-%d') AS day, SUM(${costCol(s)})::DOUBLE AS cost FROM ${COSTS_TABLE}
-     WHERE ${whereFor(f, s)} AND ChargePeriodStart IS NOT NULL AND x_ChargeKind = 'usage' GROUP BY 1, 2 ORDER BY 1, 2`,
-  )
+  return e.query(`SELECT COALESCE(ServiceName, '(none)') AS service, day, SUM(dcost)::DOUBLE AS cost FROM ${spread(`${whereFor(f, s)} AND x_ChargeKind = 'usage'`, s)} GROUP BY 1, 2 ORDER BY 1, 2`)
 }
 
 /** Line items behind a day (the heat calendar's drill-down), largest first. */
 export async function dayItems(e: SqlEngine, f: CostFilters, s: CostProject['settings'], day: string, limit = 50): Promise<Record<string, unknown>[]> {
   return e.query(
-    `SELECT ${['ProviderName', 'SubAccountName', 'ServiceName', 'RegionId', 'ResourceName', 'ChargeDescription', 'x_ChargeKind'].map(ident).join(', ')}, ${costCol(s)}::DOUBLE AS cost
-     FROM ${COSTS_TABLE} WHERE ${whereFor(f, s)} AND strftime(ChargePeriodStart, '%Y-%m-%d') = ${lit(day)} ORDER BY ABS(cost) DESC LIMIT ${limit}`,
+    `SELECT ${['ProviderName', 'SubAccountName', 'ServiceName', 'RegionId', 'ResourceName', 'ChargeDescription', 'x_ChargeKind'].map(ident).join(', ')}, dcost::DOUBLE AS cost, n AS days
+     FROM ${spread(whereFor(f, s), s)} WHERE day = ${lit(day)} ORDER BY ABS(cost) DESC LIMIT ${limit}`,
   )
 }

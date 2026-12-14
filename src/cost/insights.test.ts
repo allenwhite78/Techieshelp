@@ -104,3 +104,18 @@ describe('queries on the sample bill', () => {
     expect((await breakdown(e, NO_FILTERS, s, 'service', '2026-11', 3))).toHaveLength(3)
   }, 60_000)
 })
+
+describe('spreading multi-day charges', () => {
+  it('daily totals add up to the month and the 1st isn’t a spike', async () => {
+    const e = await nodeEngine()
+    const r = await importFile(e, 's', new TextEncoder().encode(sampleCsv(new Date('2026-12-14T00:00:00Z'))))
+    if (!r.ok) throw new Error(r.error)
+    const { dailySeries } = await import('./analysis')
+    const d = await dailySeries(e, NO_FILTERS, DEFAULT_SETTINGS, '2026-11')
+    const [t] = await periodTotal(e, NO_FILTERS, DEFAULT_SETTINGS, '2026-11')
+    expect(d.reduce((a, x) => a + x.cost, 0)).toBeCloseTo(Number(t!.total), 4)
+    const first = d.find((x) => x.day === '2026-11-01')!.cost
+    const median = [...d].sort((a, b) => a.cost - b.cost)[15]!.cost
+    expect(first).toBeLessThan(median * 1.5)
+  }, 60_000)
+})

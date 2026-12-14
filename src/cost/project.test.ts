@@ -48,3 +48,12 @@ describe('Cost Explorer project and the monthly loop', () => {
     expect(tagVariants[0]!.n).toBe(3)
   }, 60_000)
 })
+
+describe('comparisons', () => {
+  it('compares with the month before or the same month last year, when loaded', async () => {
+    const { comparePeriod } = await import('./project')
+    expect(comparePeriod('2026-11', 'previous', ['2026-10', '2026-11'])).toBe('2026-10')
+    expect(comparePeriod('2026-11', 'year', ['2025-11', '2026-11'])).toBe('2025-11')
+    expect(comparePeriod('2026-11', 'year', ['2026-10'])).toBeUndefined()
+  })
+})

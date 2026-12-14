@@ -20,6 +20,7 @@ import { currentAndPrevious, fileId, gaps, newProject, projectPeriods, replacedB
 import { sampleCsv } from '../sample'
 import { bytes as fmtBytes, money, monthName, percent } from './format'
 import { clearAll, deleteFile, deleteProject, deleteProjectFiles, listProjects, loadFile, saveFile, saveProject } from './store'
+import Analysis, { TABS, type Tab } from './Analysis'
 import './cost.css'
 
 const SAMPLE_NAME = 'contoso-sample-focus.csv'
@@ -35,7 +36,10 @@ export default function CostExplorerApp() {
   const [status, setStatus] = useState('')
   const [error, setError] = useState('')
   const [dragging, setDragging] = useState(false)
+  const [tab, setTab] = useState<Tab>('overview')
+  const [version, setVersion] = useState(0)
   const engineRef = useRef<SqlEngine | null>(null)
+  const [engineObj, setEngineObj] = useState<SqlEngine | null>(null)
   /** Bills read in this tab, so turning on "Store data" can keep the ones already open. Never leaves the tab. */
   const openBytes = useRef(new Map<string, Uint8Array>())
   const fileInput = useRef<HTMLInputElement>(null)
@@ -47,6 +51,7 @@ export default function CostExplorerApp() {
       const e = await loadEngine(setProgress)
       await ensureCostsTable(e)
       engineRef.current = e
+      setEngineObj(e)
       setEngineState('ready')
       return e
     } catch {
@@ -58,6 +63,7 @@ export default function CostExplorerApp() {
   const refresh = useCallback(async (p: CostProject | null) => {
     const e = engineRef.current
     setTotals(e && p ? await periodTotals(e, p.settings) : [])
+    setVersion((v) => v + 1)
   }, [])
 
   /** Load a project's bills into a fresh table: stored files and the sample come back by themselves. */
@@ -293,7 +299,13 @@ export default function CostExplorerApp() {
               </section>
             )}
 
-            <section className="ce-card" aria-labelledby="ce-months-h">
+            <nav className="ce-tabs" role="tablist" aria-label="Views">
+              {TABS.map((t) => <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>{t.label}</button>)}
+            </nav>
+            {engineObj && totals.length > 0 && tab !== 'bills' && (
+              <Analysis engine={engineObj} project={project} totals={totals} version={version} tab={tab} onProject={(np) => void persist(np)} undatedRows={project.files.reduce((a, f) => a + (loaded.has(f.id) ? f.reconciliation.undatedRows : 0), 0)} />
+            )}
+            {tab === 'overview' && <section className="ce-card" aria-labelledby="ce-months-h">
               <div className="ce-card-head">
                 <h2 id="ce-months-h">Month by month</h2>
                 <div className="ce-controls" role="group" aria-label="What to count">
@@ -335,10 +347,10 @@ export default function CostExplorerApp() {
                   </tbody>
                 </table>
               </div>
-              <p className="muted small">The views for this month (cost cockpit, what changed, spend map and more) are being built. Next month, drop in the new bill and everything updates, compared with this month.</p>
-            </section>
+              <p className="muted small">Next month, drop in the new bill and every view updates, compared with this month.</p>
+            </section>}
 
-            <section className="ce-card" aria-labelledby="ce-files-h">
+            {tab === 'bills' && <section className="ce-card" aria-labelledby="ce-files-h">
               <div className="ce-card-head">
                 <h2 id="ce-files-h">Bills in this project</h2>
                 <button type="button" className="btn ghost sm" onClick={() => fileInput.current?.click()} disabled={!!busy}>Add next month’s bill</button>
@@ -366,7 +378,7 @@ export default function CostExplorerApp() {
                 })}
               </ul>
               {!project.files.every((f) => f.sample) && <StoreDataSwitch id="ce-store" checked={storesData('cloud-costs', project)} onChange={(v) => void setStore(v)} />}
-            </section>
+            </section>}
           </>
         )}
       </main>
