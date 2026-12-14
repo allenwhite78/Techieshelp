@@ -20,6 +20,9 @@ import type { GuideSeed } from '.'
 const S = {
   ms: { title: 'Configure Slack for single sign-on with Microsoft Entra ID (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/entra/identity/saas-apps/slack-tutorial' },
   slack: { title: 'Set up SAML single sign-on for Slack (Slack Help Center)', url: 'https://slack.com/help/articles/203772216-Set-up-SAML-single-sign-on-for-Slack' },
+  manage: { title: 'Manage single sign-on settings (Slack Help Center)', url: 'https://slack.com/help/articles/220403548-Manage-single-sign-on-settings' },
+  disable: { title: 'Change your single sign-on provider (Slack Help Center)', url: 'https://slack.com/help/articles/360001845787-Change-your-single-sign-on-provider' },
+  twofa: { title: 'Mandatory workspace two-factor authentication (Slack Help Center)', url: 'https://slack.com/help/articles/212221668-Mandatory-workspace-two-factor-authentication' },
 }
 
 export const slackSsoEntraId: GuideSeed = {
@@ -55,7 +58,7 @@ export const slackSsoEntraId: GuideSeed = {
   productionWarning: 'Don’t make SSO required until a pilot user has signed in through Entra. Members not assigned to the app in Entra can’t sign in once it’s required.',
   lockout: {
     beforeYouStart: 'Confirm at least two workspace owners can sign in with email and password (owners can bypass SSO), and keep SSO optional until testing is done.',
-    undo: 'Sign in as a workspace owner with email and password, go to Admin → Workspace settings → Security → SSO & authentication and change the SSO requirement back to optional.',
+    undo: 'Sign in as a workspace owner with email and password, go to Admin → Workspace settings → Security → SSO & authentication and set Require SSO authentication back to optional. To remove SSO entirely, use Disable SSO Config on the same page.',
   },
   sceneSlug: 'guide-slack-sso',
   variables: [
@@ -134,8 +137,8 @@ export const slackSsoEntraId: GuideSeed = {
       },
       watchOut: 'Test in a private window as a {{pilotGroup}} member by opening https://{{workspace}}.slack.com and choosing the SSO button.',
       verify: { expected: 'The pilot user is sent to the Microsoft sign-in page, completes MFA and lands in the workspace.' },
-      rollback: 'Turn SSO off on the same page.',
-      sources: [S.slack, S.ms],
+      rollback: 'Admin → Workspace settings → Security → SSO & authentication → Disable SSO Config. People already signed in stay signed in.',
+      sources: [S.slack, S.ms, S.disable],
     },
     {
       key: 'require',
@@ -146,18 +149,18 @@ export const slackSsoEntraId: GuideSeed = {
         breadcrumb: [{ item: 'SSO & authentication' }],
         settings: [
           { setting: 'Entra assignments', value: 'Every group that uses Slack' },
-          { setting: 'SSO requirement', value: 'Required for all members except guests (or for all members if you have no guests)' },
-          { setting: 'Owners', value: 'Still able to sign in with email and password' },
+          { setting: 'Require SSO authentication (Edit)', value: 'All members except guests (or all members if you have no guests)' },
+          { setting: 'Owners and admins', value: 'Can still bypass SSO with email and password, and must use two-factor authentication to do so' },
         ],
       },
       watchOut: 'Members get an email to bind their Slack account to Entra; the link expires after 72 hours, so tell people before you switch.',
       verify: { expected: 'Members sign in only through Entra, a disabled Entra test user can’t sign in, and an owner can still sign in with email and password.' },
-      rollback: 'Set the SSO requirement back to optional.',
-      sources: [S.slack],
+      rollback: 'Set Require SSO authentication back to optional.',
+      sources: [S.slack, S.manage, S.twofa],
     },
   ],
   finalChecks: 'SSO is required for members, guests are handled as you chose, pilot and wider users sign in through Entra with MFA, and at least two owners can still sign in with email and password.',
-  teardown: 'Set SSO back to optional, turn SSO off in Slack, and delete the enterprise app in Entra.',
+  teardown: 'Make sure members have Slack passwords, select Disable SSO Config on the SSO & authentication page, and delete the enterprise app in Entra.',
   related: {
     tools: ['jwt-decoder', 'conditional-access-planner', 'entra-role-finder', 'cert-path-planner'],
     walkthroughs: ['saml-single-sign-on'],
@@ -178,5 +181,5 @@ export const slackSsoEntraId: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (required SSO), so a draft for Chalks. From Microsoft Learn’s Slack tutorial and the Slack Help Center’s SAML set-up article (Business+ workspace path). Microsoft’s tutorial uses the older Settings & administration menu; this guide follows Slack’s current Admin → Workspace settings → Security path. Not run here (no tenants).',
+  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (required SSO), so a draft for Chalks. From Microsoft Learn’s Slack tutorial and the Slack Help Center’s SAML set-up article (Business+ workspace path). Microsoft’s tutorial uses the older Settings & administration menu; this guide follows Slack’s current Admin → Workspace settings → Security path. Label check 14 Dec: Require SSO authentication and Disable SSO Config from Slack’s SSO settings and change-provider pages; owners bypassing SSO need 2FA. Not run here (no tenants).',
 }

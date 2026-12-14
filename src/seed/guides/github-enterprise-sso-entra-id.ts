@@ -21,6 +21,8 @@ import type { GuideSeed } from '.'
 const S = {
   ms: { title: 'Configure GitHub Enterprise Cloud - Organization for SSO (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/entra/identity/saas-apps/github-tutorial' },
   gh: { title: 'Enabling and testing SAML single sign-on for your organization (GitHub Docs)', url: 'https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/enabling-and-testing-saml-single-sign-on-for-your-organization' },
+  pat: { title: 'Authorizing a personal access token for use with single sign-on (GitHub Docs)', url: 'https://docs.github.com/en/enterprise-cloud@latest/authentication/authenticating-with-single-sign-on/authorizing-a-personal-access-token-for-use-with-single-sign-on' },
+  members: { title: 'Viewing and managing a member’s SAML access to your organization (GitHub Docs)', url: 'https://docs.github.com/en/enterprise-cloud@latest/organizations/granting-access-to-your-organization-with-saml-single-sign-on/viewing-and-managing-a-members-saml-access-to-your-organization' },
 }
 
 export const githubEnterpriseSsoEntraId: GuideSeed = {
@@ -35,6 +37,7 @@ export const githubEnterpriseSsoEntraId: GuideSeed = {
     { point: 'Switch GitHub’s signature and digest methods from SHA1 to SHA-256, as Microsoft’s tutorial says.' },
     { point: 'GitHub doesn’t enforce the certificate’s expiry, but if Entra rolls the certificate and GitHub isn’t updated, sign-ins fail with a digest mismatch.' },
     { point: 'Outside collaborators don’t have to use SSO, so review them separately.' },
+    { point: 'Members must authorise personal access tokens (classic) and SSH keys for SSO after linking, or scripts stop reaching the organisation.' },
   ],
   guideType: 'integrate',
   category: 'sso',
@@ -132,13 +135,14 @@ export const githubEnterpriseSsoEntraId: GuideSeed = {
         breadcrumb: [{ item: 'Each member' }, { item: 'https://github.com/orgs/{{org}}/sso' }],
         settings: [
           { setting: 'Sign in', value: 'With their Entra account and MFA' },
-          { setting: 'Personal access tokens and SSH keys', value: 'Authorise them for SSO where prompted' },
+          { setting: 'Personal access tokens (classic)', value: 'Settings → Developer settings → Personal access tokens → Configure SSO → Authorize next to the organisation' },
+          { setting: 'Fine-grained tokens and SSH keys', value: 'Fine-grained tokens are authorised when created; SSH keys need authorising for SSO too (GitHub’s SSH key page)' },
         ],
       },
       watchOut: 'Outside collaborators aren’t required to use SSO; review their access separately. Users not assigned to the app in Entra can’t link.',
-      verify: { expected: 'Every member (not just owners) shows a linked SAML identity on the organisation’s People page.' },
+      verify: { expected: 'For each member, People → the member → SAML identity linked shows their Entra identity under Linked SSO identity.' },
       rollback: 'Nothing to undo.',
-      sources: [S.gh],
+      sources: [S.gh, S.pat, S.members],
     },
     {
       key: 'enforce',
@@ -147,7 +151,7 @@ export const githubEnterpriseSsoEntraId: GuideSeed = {
       why: 'Enforcing means every access to the organisation needs a current Entra session. GitHub removes members who haven’t authenticated through the IdP, which is why everyone links first.',
       portal: {
         breadcrumb: [{ item: 'Settings' }, { item: 'Authentication security' }],
-        settings: [{ setting: 'Require SAML SSO authentication for all members', value: 'Ticked, after reviewing the list of members who’d be removed' }],
+        settings: [{ setting: 'Require SAML SSO authentication for all members', value: 'Ticked, once every member has a linked identity' }],
       },
       watchOut: 'When Entra rolls its signing certificate, update GitHub’s Public certificate at the same time, or sign-ins fail with a digest mismatch; GitHub doesn’t warn on expiry.',
       verify: { expected: 'Requests to the organisation’s private repositories from a browser without an Entra session are sent to the Microsoft sign-in page; disabling a test user in Entra stops their access.' },
@@ -177,5 +181,5 @@ export const githubEnterpriseSsoEntraId: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (enforcement removes unlinked members), so a draft for Chalks. From Microsoft Learn’s GitHub Enterprise Cloud - Organization tutorial and GitHub Docs on enabling and testing SAML SSO for an organisation. Organisation-level SAML only; enterprise-level SAML and Enterprise Managed Users are separate choices not covered here. The People page linked-identity check and token authorisation are from GitHub’s wider SAML docs, not re-fetched. Not run here (no tenants).',
+  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (enforcement removes unlinked members), so a draft for Chalks. From Microsoft Learn’s GitHub Enterprise Cloud - Organization tutorial and GitHub Docs on enabling and testing SAML SSO for an organisation. Organisation-level SAML only; enterprise-level SAML and Enterprise Managed Users are separate choices not covered here. Token authorisation and the per-member linked-identity check are from GitHub’s token-authorisation and member SAML access pages (label check 14 Dec). Not run here (no tenants).',
 }

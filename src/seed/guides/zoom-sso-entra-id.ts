@@ -23,6 +23,8 @@ import type { GuideSeed } from '.'
 const S = {
   zoom: { title: 'Configuring single sign-on with Microsoft Entra ID (Zoom Support)', url: 'https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0064121' },
   ms: { title: 'Configure Zoom for single sign-on with Microsoft Entra ID (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/entra/identity/saas-apps/zoom-tutorial' },
+  configure: { title: 'Configuring with single sign-on (SSO) (Zoom Support)', url: 'https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060673' },
+  domains: { title: 'Getting started with associated domains (Zoom Support)', url: 'https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0066259' },
   field: { title: 'SSO field guide (Zoom Library)', url: 'https://library.zoom.com/admin-corner/account-and-endpoint-management/sso-field-guide' },
 }
 
@@ -45,10 +47,10 @@ export const zoomSsoEntraId: GuideSeed = {
   product: 'Microsoft Entra ID and Zoom Workplace',
   difficulty: 'intermediate',
   timeMinutes: 40,
-  costNote: 'Needs a Zoom plan that allows SSO and an approved vanity URL; no extra cost in Entra',
+  costNote: 'Needs a Zoom Business, Education or Enterprise account with an approved vanity URL; no extra cost in Entra',
   freeToTry: false,
   worksWith: 'Microsoft Entra ID and a Zoom account with an approved vanity URL (December 2026)',
-  licences: 'A Zoom account that supports SSO with an approved vanity URL. Microsoft Entra ID P1 if you want Conditional Access on Zoom sign-ins.',
+  licences: 'A Zoom Business, Education or Enterprise account with an approved vanity URL. Microsoft Entra ID P1 if you want Conditional Access on Zoom sign-ins.',
   roles: [{ role: 'Entra: Application Administrator or Cloud Application Administrator' }, { role: 'Zoom: account owner or admin with SSO and security settings' }],
   prerequisites: [
     { item: 'An approved vanity URL ({{vanity}}.zoom.us) and, before enforcing, your email domain ({{domain}}) associated with the Zoom account.' },
@@ -58,8 +60,8 @@ export const zoomSsoEntraId: GuideSeed = {
   blastRadius: 'Adds SSO as a sign-in option for your Zoom account. Nobody is forced through Entra until you require SSO for the associated domain; then everyone on that domain is, except exempted users.',
   productionWarning: 'Don’t require SSO until a pilot sign-in works and an admin is exempted. If the certificate or issuer is wrong, every enforced user on the domain is locked out.',
   lockout: {
-    beforeYouStart: 'Exempt a Zoom admin from enforced SSO and check they can sign in at admin.zoom.us with a password before you require SSO.',
-    undo: 'Sign in as the exempted admin at admin.zoom.us and turn off the SSO requirement for the domain on the Security page (Sign-in Methods). If no admin can get in, contact Zoom Support.',
+    beforeYouStart: 'Add a second Zoom admin under Specify users who can bypass SSO sign-in, keep a work email sign-in method enabled for them, and check they can sign in at admin.zoom.us with a password before you require SSO.',
+    undo: 'Sign in as the exempted admin at admin.zoom.us, go to Admin Center → Security and trust → General → Sign-in Methods and untick Require users to sign in with SSO if their e-mail address belongs to one of the domains below. If no admin can get in, contact Zoom Support.',
   },
   sceneSlug: 'guide-zoom-sso',
   variables: [
@@ -74,16 +76,16 @@ export const zoomSsoEntraId: GuideSeed = {
       diagramFocus: ['zoom'],
       why: 'Zoom only offers SSO on an approved vanity URL, and you can only require SSO for a domain that’s associated and managed in your account.',
       portal: {
-        breadcrumb: [{ item: 'Zoom web portal' }, { item: 'Account Management' }, { item: 'Account Profile' }],
+        breadcrumb: [{ item: 'Zoom web portal' }, { item: 'Account Profile' }],
         settings: [
           { setting: 'Vanity URL', value: '{{vanity}}.zoom.us, approved' },
-          { setting: 'Associated domains', value: '{{domain}}, approved' },
+          { setting: 'Associated domains', value: '{{domain}}, approved, with Manage users with the same domain on (needed to require SSO)' },
         ],
       },
       watchOut: 'Vanity URLs and associated domains are approved by Zoom, which can take time. Request them first.',
       verify: { expected: 'The vanity URL shows as approved and Advanced → Single Sign-On is available.' },
       rollback: 'Nothing to undo.',
-      sources: [S.field],
+      sources: [S.configure, S.domains, S.field],
     },
     {
       key: 'entra-app',
@@ -125,8 +127,8 @@ export const zoomSsoEntraId: GuideSeed = {
         ],
       },
       verify: { expected: 'Save Changes succeeds and the page shows the vanity URL’s SSO configuration.' },
-      rollback: 'Remove the SSO configuration on the same page.',
-      sources: [S.zoom, S.field],
+      rollback: 'Turn off Allow users to sign in with Single Sign-On (SSO) under Admin Center → Security and trust → General → Sign-in Methods.',
+      sources: [S.zoom, S.field, S.domains],
     },
     {
       key: 'mapping-test',
@@ -152,21 +154,22 @@ export const zoomSsoEntraId: GuideSeed = {
       diagramFocus: ['zoom', 'admins'],
       why: 'Requiring SSO sends everyone on the associated domain to Entra on every platform. An exempted admin can still sign in at admin.zoom.us to fix things if SSO breaks.',
       portal: {
-        breadcrumb: [{ item: 'Zoom web portal' }, { item: 'Admin' }, { item: 'Advanced' }, { item: 'Security' }, { item: 'Sign-in Methods' }],
+        breadcrumb: [{ item: 'Zoom web portal' }, { item: 'Admin Center' }, { item: 'Security and trust' }, { item: 'General' }, { item: 'Sign-in Methods' }],
         settings: [
-          { setting: 'Sign-in Methods', value: 'Require SSO for {{domain}}' },
-          { setting: 'Enforced domain exceptions', value: 'Add your second admin' },
+          { setting: 'Allow users to sign in with Single Sign-On (SSO)', value: 'On' },
+          { setting: 'Require users to sign in with SSO if their e-mail address belongs to one of the domains below', value: 'Ticked; Select Domains → {{domain}}' },
+          { setting: 'Specify users who can bypass SSO sign-in', value: '+ Add Users → your second admin’s email address (keep work email sign-in enabled for them)' },
           { setting: 'Entra assignments', value: 'Every group that uses Zoom' },
         ],
       },
       watchOut: 'Assign everyone in Entra before you require SSO: people on {{domain}} who aren’t assigned can’t sign in once it’s enforced.',
       verify: { expected: 'Users on {{domain}} are redirected to Entra; the exempted admin signs in at admin.zoom.us with a password.' },
-      rollback: 'Turn off the SSO requirement for the domain.',
-      sources: [S.field],
+      rollback: 'Untick Require users to sign in with SSO… and Save.',
+      sources: [S.domains, S.field],
     },
   ],
   finalChecks: 'SSO is required for {{domain}}, users sign in through Entra with MFA, new users get the role assigned in Entra, response logs are turned off again, and an exempted admin can still sign in at admin.zoom.us.',
-  teardown: 'Turn off the SSO requirement, remove the SSO configuration in Zoom, and delete the enterprise app in Entra.',
+  teardown: 'Untick the SSO requirement, turn off Allow users to sign in with Single Sign-On (SSO), and delete the enterprise app in Entra.',
   related: {
     tools: ['jwt-decoder', 'conditional-access-planner', 'entra-role-finder', 'cert-path-planner'],
     walkthroughs: ['saml-single-sign-on'],
@@ -187,5 +190,5 @@ export const zoomSsoEntraId: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (enforced SSO for a domain), so a draft for Chalks. From Zoom Support KB0064121 (Entra ID), Microsoft Learn’s Zoom tutorial and the Zoom Library SSO field guide (vanity URL, associated domain, enforcement, exemptions, response logs). Microsoft and Zoom disagree on the binding (Redirect vs Post); Zoom’s article is followed. The field guide gives the Security page and its Sign-in Methods section but not every label, so the setting names in the last step are descriptive; check them in the portal. Not run here (no tenants).',
+  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (enforced SSO for a domain), so a draft for Chalks. From Zoom Support KB0064121 (Entra ID), Microsoft Learn’s Zoom tutorial and the Zoom Library SSO field guide (vanity URL, associated domain, enforcement, exemptions, response logs). Microsoft and Zoom disagree on the binding (Redirect vs Post); Zoom’s article is followed. Label check 14 Dec: vanity URL on the Account Profile page (KB0060673); the Sign-in Methods labels, Select Domains and Specify users who can bypass SSO sign-in from Zoom’s associated domains article (KB0066259), which also says up to 1,000 users can bypass SSO. Not run here (no tenants).',
 }

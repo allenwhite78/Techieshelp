@@ -34,6 +34,7 @@ const S = {
   sysreq: { title: 'System requirements: backup repository', url: `${VD}/system_requirements_backup_repo.html` },
   add: { title: 'Adding hardened repositories', url: `${VD}/hardened_repository_add.html` },
   creds: { title: 'Specify credentials and SSH settings', url: `${VD}/linux_server_ssh_web.html` },
+  deploy: { title: 'Deploying hardened repository (Veeam user guide, VMware vSphere)', url: 'https://helpcenter.veeam.com/docs/backup/vsphere/hardened_repository_deploy.html' },
   repoStep: { title: 'Configure hardened repository settings', url: `${VD}/hardened_repository_add_web_repository.html` },
   ubuntu: { title: 'Configuring Ubuntu Linux server (Veeam 12 archive)', url: 'https://helpcenter.veeam.com/archive/backup/120/vsphere/hardened_repository_ubuntu_configure.html' },
 }
@@ -160,7 +161,7 @@ export const veeamHardenedRepository: GuideSeed = {
       watchOut: 'Immutability needs forward incremental backups with active or synthetic fulls; reverse and forever-forward incremental aren’t allowed. Backup copy jobs only get immutability with GFS retention.',
       verify: { expected: 'The repository listed under Backup Repositories with type Hardened and the immutability period you set.' },
       rollback: 'Remove the repository from Backup Repositories (files already locked stay locked until their period ends).',
-      sources: [S.repoStep, S.reqs, S.fastClone],
+      sources: [S.repoStep, S.reqs, S.fastClone, S.deploy],
     },
     {
       key: 'lockdown',
