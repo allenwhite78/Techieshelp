@@ -191,6 +191,7 @@ export const tailscaleAclsRemoteAdmin: GuideSeed = {
     },
   ],
   finalChecks: 'From your admin laptop, ssh {{serverUser}}@{{serverName}} works through Tailscale SSH after a browser check. From a device signed in as a non-admin, the server doesn’t answer. From the internet, port 22 on the server’s public address is closed. The admin console shows the server tagged tag:server.',
+  teardown: 'To remove it, first re-open public SSH from the console or a Tailscale session (sudo ufw allow OpenSSH) and test it, then turn off Tailscale SSH (sudo tailscale set --ssh=false), run sudo tailscale logout, remove the device on the admin console’s Machines page and uninstall with sudo apt remove tailscale. Restore your saved policy if other devices still use the tailnet. Cost: free on the Personal plan for small use; see Tailscale pricing for teams.',
   related: {
     tools: ['vpn-tunnel-builder', 'port-lookup', 'cidr-subnet-planner'],
     walkthroughs: ['vpn-vs-ztna', 'zero-trust-request-path'],

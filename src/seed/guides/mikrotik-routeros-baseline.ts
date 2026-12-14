@@ -158,6 +158,14 @@ export const mikrotikRouterosBaseline: GuideSeed = {
   ],
   finalChecks: 'admin no longer exists. WinBox and SSH work from {{mgmtSubnet}} and nowhere else; telnet, FTP, HTTP and the API are off. The router isn’t visible in WinBox’s Neighbors list, RouterOS and the bootloader are current, and before/after backups are stored off the router.',
   teardown: 'Not applicable: this is a baseline. To start again, reset the configuration (System → Reset Configuration), which removes everything.',
+  goodLooksLike: [
+    { item: 'The default admin account no longer exists; your own account is limited to your management network.' },
+    { item: 'WinBox and SSH answer only from the management network; telnet, FTP, HTTP and the API are off.' },
+    { item: 'MAC access, neighbour discovery and the bandwidth server are off, so the router doesn’t show up in WinBox’s Neighbors list.' },
+    { item: 'RouterOS and the bootloader are current.' },
+    { item: 'The default firewall is still in place.' },
+    { item: 'Backups from before and after the changes are stored off the router.' },
+  ],
   related: {
     tools: ['firewall-rule-translator', 'cidr-subnet-planner', 'password-key-generator', 'port-lookup'],
     walkthroughs: ['nat-port-forwarding', 'zero-trust-request-path'],
