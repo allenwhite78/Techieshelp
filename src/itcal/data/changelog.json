@@ -1,5 +1,33 @@
 [
  {
+  "id": "drupal/10.6/end-of-support",
+  "from": "2026-12-09",
+  "to": "2026-12-11",
+  "accepted": "2026-12-14",
+  "note": "drupal.org release schedule: 10.6.x is the last Drupal 10 minor; Drupal 10 end of life 11 December 2026 (checked 14 Dec 2026)"
+ },
+ {
+  "id": "ruby/3.2/end-of-support",
+  "from": "2026-03-31",
+  "to": "2026-04-01",
+  "accepted": "2026-12-14",
+  "note": "ruby-lang.org branches: 3.2 eol, EOL 2026-04-01 (checked 14 Dec 2026)"
+ },
+ {
+  "id": "ubuntu/25.10/end-of-support",
+  "from": "2026-07-01",
+  "to": "2026-07-09",
+  "accepted": "2026-12-14",
+  "note": "Ubuntu announce list and Discourse: 25.10 reached end of life on 9 July 2026 (checked 14 Dec 2026)"
+ },
+ {
+  "id": "ubuntu/25.04/end-of-support",
+  "from": "2026-01-17",
+  "to": "2026-01-15",
+  "accepted": "2026-12-14",
+  "note": "Ubuntu list of releases: End of Life Jan 15, 2026 (checked 14 Dec 2026)"
+ },
+ {
   "id": "windows/10-1607-e-lts/esu-end",
   "from": "2029-10-13",
   "to": "2029-10-09",

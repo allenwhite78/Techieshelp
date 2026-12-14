@@ -169,6 +169,19 @@ export const CATEGORY_OVERRIDES: Record<string, Category> = {
   // Backup and BI.
   commvault: 'backup',
   looker: 'enterprise-apps',
+  // C2 curation, 14 Dec 2026: monitoring and observability (the category arrived in #250).
+  checkmk: 'monitoring',
+  grafana: 'monitoring',
+  'grafana-loki': 'monitoring',
+  graylog: 'monitoring',
+  icinga: 'monitoring',
+  'icinga-web': 'monitoring',
+  jaeger: 'monitoring',
+  kibana: 'monitoring',
+  logstash: 'monitoring',
+  prometheus: 'monitoring',
+  telegraf: 'monitoring',
+  zabbix: 'monitoring',
   // Google's Container-Optimized OS is a Google Cloud image, not a device.
   cos: 'google-cloud',
 }
