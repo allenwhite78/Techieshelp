@@ -11,7 +11,7 @@ import CommandPalette from './nav/CommandPalette'
 import SearchButton from './nav/SearchButton'
 import StudioLaunch from '@/studio/StudioLaunch'
 import StudiosMenu from './nav/StudiosMenu'
-import { showStudiosMenu } from '@/studio/platform/studios'
+import { liveStudios, showStudiosMenu } from '@/studio/platform/studios'
 
 /**
  * Site header (navigation handoff §3): Tools ▾ · Diagram Studio · Learn ▾ · Guides & templates ▾, then Search,
@@ -43,7 +43,7 @@ export default async function SiteHeader({ settings }: { settings: SiteSetting }
             <SearchButton />
             <ToolkitLink />
             <ThemeToggle />
-            <MobileSheet menus={menus} studio={{ label: cfg.labels.studio, href: cfg.studioHref }} footer={footerLinks} />
+            <MobileSheet menus={menus} studio={{ label: cfg.labels.studio, href: cfg.studioHref }} studios={showStudiosMenu() ? liveStudios().map((s) => ({ label: s.name, href: s.landing, icon: s.icon })) : undefined} footer={footerLinks} />
           </div>
         </div>
       </header>

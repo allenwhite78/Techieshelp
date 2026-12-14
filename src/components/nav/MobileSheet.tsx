@@ -12,7 +12,11 @@ import { getRecent, getToolkit, storageOk, type RecentItem } from '@/components/
  * pinned under it, the menus as accordions, then the theme toggle and footer links. Focus is kept inside while
  * it's open, Escape closes it and the page behind doesn't scroll.
  */
-export default function MobileSheet({ menus, studio, footer }: { menus: Menu[]; studio: MenuLink; footer: MenuLink[] }) {
+/**
+ * `studios`: once the Studios menu is live (`showStudiosMenu`), the sheet lists every live studio under a "Studios"
+ * accordion, matching the desktop menu, instead of the single Diagram Studio button.
+ */
+export default function MobileSheet({ menus, studio, studios, footer }: { menus: Menu[]; studio: MenuLink; studios?: (MenuLink & { icon: string })[]; footer: MenuLink[] }) {
   const [open, setOpen] = useState(false)
   const [saved, setSaved] = useState(0)
   const [recent, setRecent] = useState<RecentItem[]>([])
@@ -84,7 +88,17 @@ export default function MobileSheet({ menus, studio, footer }: { menus: Menu[]; 
             </div>
           )}
         </div>
-        <Link prefetch={false} href={studio.href} className="btn ghost sm ms-studio" onClick={() => { go('mobile', studio.label); if (studio.href.startsWith('/studio')) track('studio_open', { source: 'header' }) }}>{studio.label}</Link>
+        {studios ? (
+          <details className="ms-acc">
+            <summary>Studios</summary>
+            <Link prefetch={false} href="/studios" className="ms-hub" onClick={() => go('Studios', 'All studios')}>All studios →</Link>
+            <ul className="ms-studios">
+              {studios.map((s) => <li key={s.href}><Link prefetch={false} href={s.href} onClick={() => go('Studios', s.label)}><span aria-hidden="true">{s.icon}</span> {s.label}</Link></li>)}
+            </ul>
+          </details>
+        ) : (
+          <Link prefetch={false} href={studio.href} className="btn ghost sm ms-studio" onClick={() => { go('mobile', studio.label); if (studio.href.startsWith('/studio')) track('studio_open', { source: 'header' }) }}>{studio.label}</Link>
+        )}
         {menus.map((m) => (
           <details key={m.key} className="ms-acc">
             <summary>{m.label}</summary>
