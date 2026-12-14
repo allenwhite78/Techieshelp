@@ -9,6 +9,8 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  // The social image route reads its WOFF fonts from disk; make sure the standalone build carries them.
+  outputFileTracingIncludes: { '/og': ['./src/app/og/fonts/*.woff'] },
   // Old WordPress-style URLs end in "/": let the legacy catch-all redirect them in a single 301 hop
   skipTrailingSlashRedirect: true,
   poweredByHeader: false,
