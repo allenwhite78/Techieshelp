@@ -24,6 +24,7 @@ import type { GuideSeed } from '.'
 const S = {
   ms: { title: 'Configure Atlassian Cloud for single sign-on with Microsoft Entra ID (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/entra/identity/saas-apps/atlassian-cloud-tutorial' },
   saml: { title: 'Configure SAML single sign-on with an identity provider (Atlassian Support)', url: 'https://support.atlassian.com/security-and-access-policies/docs/configure-saml-single-sign-on-with-an-identity-provider/' },
+  disconnect: { title: 'Disconnect your identity provider (Atlassian Support)', url: 'https://support.atlassian.com/provisioning-users/docs/disconnect-your-identity-provider/' },
   policies: { title: 'Authentication policy settings for your organizations (Atlassian Support)', url: 'https://support.atlassian.com/security-and-access-policies/docs/authentication-policy-settings-for-your-organizations/' },
 }
 
@@ -83,8 +84,8 @@ export const atlassianCloudSsoEntraId: GuideSeed = {
         ],
       },
       verify: { expected: 'The Microsoft Entra ID directory listed with {{domain}} linked, and the backup admin can sign in.' },
-      rollback: 'Remove the directory.',
-      sources: [S.saml, S.ms],
+      rollback: 'Disconnect the identity provider (Atlassian deletes its directory and moves its users and linked domains back to the local directory).',
+      sources: [S.saml, S.ms, S.disconnect],
     },
     {
       key: 'entra-app',
@@ -199,5 +200,5 @@ export const atlassianCloudSsoEntraId: GuideSeed = {
   status: 'draft',
   needsChalksReview: true,
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (enforced SSO), so a draft for Chalks. From Microsoft Learn’s Atlassian Cloud tutorial and Atlassian Support’s SAML and authentication policy pages. Microsoft still calls the prerequisite Atlassian Access; Atlassian’s own pages call it Atlassian Guard Standard, which this guide uses. Not run here (no tenants).',
+  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (SSO wave). Lock-out risk (enforced SSO), so a draft for Chalks. From Microsoft Learn’s Atlassian Cloud tutorial and Atlassian Support’s SAML and authentication policy pages. Microsoft still calls the prerequisite Atlassian Access; Atlassian’s own pages call it Atlassian Guard Standard, which this guide uses. Label check 14 Dec: every path and field matched to Atlassian’s SAML, authentication policy and disconnect pages. Not run here (no tenants).',
 }

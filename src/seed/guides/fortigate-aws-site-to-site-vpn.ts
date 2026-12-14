@@ -24,7 +24,7 @@ import type { GuideSeed } from '.'
 const CLI = 'https://docs.aws.amazon.com/cli/latest/reference/ec2'
 const S = {
   setup: { title: 'Get started with AWS Site-to-Site VPN', url: 'https://docs.aws.amazon.com/vpn/latest/s2svpn/SetUpVPNConnections.html' },
-  tunnels: { title: 'Tunnel options for your Site-to-Site VPN connection', url: 'https://docs.aws.amazon.com/vpn/latest/s2svpn/VPNTunnels.html' },
+  tunnels: { title: 'Configure tunnel options for AWS Site-to-Site VPN', url: 'https://docs.aws.amazon.com/vpn/latest/s2svpn/tunnel-configure.html' },
   cgw: { title: 'aws ec2 create-customer-gateway', url: `${CLI}/create-customer-gateway.html` },
   vpn: { title: 'aws ec2 create-vpn-connection', url: `${CLI}/create-vpn-connection.html` },
   sample: { title: 'aws ec2 get-vpn-connection-device-sample-configuration', url: `${CLI}/get-vpn-connection-device-sample-configuration.html` },
