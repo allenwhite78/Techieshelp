@@ -21,6 +21,8 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   sla_downtime: [{ availability: '99.9' }, ['99.9', 'Per month: 43m']],
   slo_error_budget: [{ slo: 99.9, requests: 1_000_000, badSoFar: 200, elapsedDays: 10 }, ['Budget: 1,000 failed requests', 'Verdict']],
   raid_capacity: [{ level: 'raid6', drives: 8, driveTB: 10 }, ['Usable: 60 TB']],
+  it_upcoming_deadlines: [{ product: 'Windows Server', within_days: 3660 }, ['Windows Server', 'Dates as of']],
+  it_product_lifecycle: [{ product: 'PostgreSQL' }, ['PostgreSQL', 'Dates as of']],
   explain_cron: [{ expression: '0 9 * * 1-5' }, ['Next runs', 'OnCalendar']],
   chmod: [{ mode: '755' }, ['rwxr-xr-x']],
   test_regex: [{ pattern: '(\\d+)-(\\d+)', flags: 'g', text: 'a 10-20 b 30-40' }, ['2 match', '"10-20"']],

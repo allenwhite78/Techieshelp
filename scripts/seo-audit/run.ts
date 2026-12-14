@@ -50,7 +50,7 @@ async function main() {
     const r = await get(p)
     for (const m of r.text.matchAll(/href="(\/(?:apps|tags|walkthroughs|topics|articles|cheat-sheets|templates|guides)\/[a-z0-9-]+)"/g)) discovered.add(m[1])
   }
-  const paths = [...new Set([...listed, ...indexes, ...discovered, '/search', '/embed/walkthroughs/kerberos-authentication'])].sort()
+  const paths = [...new Set([...listed, ...indexes, ...discovered, '/search', '/embed/walkthroughs/kerberos-authentication', '/embed/it-calendar'])].sort()
 
   const reports = await pool(paths, 4, async (path): Promise<PageReport> => {
     const r = await get(path)

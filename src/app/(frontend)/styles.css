@@ -2276,3 +2276,29 @@ svg.flagship-art.itcal, .flagship-itcal svg.flagship-art { fill: color-mix(in ok
 .month-more summary { cursor: pointer; font-weight: 600; }
 .month-more h3 { font-size: 15px; margin: 12px 0 6px; }
 @media (max-width: 560px) { .month-list li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* IT Calendar widget for other sites (/embed/it-calendar) */
+.itcal-widget { padding: 12px 14px 0; }
+.itcal-widget h1 { font-size: 15px; margin: 0 0 8px; }
+.itcal-widget ol { list-style: none; margin: 0; padding: 0; }
+.itcal-widget li { display: grid; grid-template-columns: max-content 1fr; gap: 10px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.35; }
+.itcal-widget time { white-space: nowrap; min-width: 8.5em; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.itcal-widget a { color: var(--text); }
+.itcal-widget-meta { display: block; font-size: 12px; color: var(--muted); }
+.itcal-widget-empty { color: var(--muted); font-size: 14px; }
+.itcal-widget .embed-credit { padding: 8px 0 10px; text-align: left; border-top: 1px solid var(--border); }
+
+/* Widget builder on the landing page (K5) */
+.itcal-embed-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.itcal-embed-form { display: grid; gap: 10px; }
+.itcal-embed-form label { display: grid; gap: 4px; font-size: 14px; }
+.itcal-embed-form label.inline { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.itcal-embed-form fieldset { border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px 8px; margin: 0; }
+.itcal-embed-form legend { font-size: 14px; padding: 0 4px; }
+.itcal-embed-form input[type=number] { width: 5em; }
+.itcal-embed-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.itcal-embed-row label { display: inline-flex; align-items: center; gap: 6px; }
+.itcal-embed-form textarea { font-family: var(--font-mono, monospace); font-size: 12px; width: 100%; }
+.itcal-embed-form .btn { justify-self: start; }
+.itcal-embed-preview { width: 100%; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+@media (max-width: 760px) { .itcal-embed-builder { grid-template-columns: 1fr; } }

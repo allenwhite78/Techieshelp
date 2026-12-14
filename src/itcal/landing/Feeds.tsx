@@ -2,6 +2,8 @@ import { calendarData } from '../data'
 import { feedEvents, feedList } from '../feeds'
 import { absoluteUrl } from '@/lib/site'
 import FeedLink from './FeedLink'
+import EmbedBuilder from './EmbedBuilder'
+import { CATEGORIES, type Category } from '../model'
 import Link from '@/components/Link'
 
 /**
@@ -12,6 +14,10 @@ export default function Feeds() {
   const now = new Date()
   const data = calendarData(now)
   const today = now.toISOString().slice(0, 10)
+  const until = `${Number(today.slice(0, 4)) + 5}${today.slice(4)}`
+  const upcomingIds = new Set(data.events.filter((e) => e.date >= today && e.date <= until && e.kind !== 'own').map((e) => e.product))
+  const embedProducts = data.products.filter((p) => upcomingIds.has(p.id)).map((p) => ({ id: p.id, name: p.name }))
+  const embedCategories = [...new Set(data.events.filter((e) => upcomingIds.has(e.product)).map((e) => e.category))].filter((c): c is Category => c !== 'own').map((id) => ({ id, name: CATEGORIES[id] })).sort((a, b) => a.name.localeCompare(b.name))
   const feeds = feedList(data).map((f) => ({ ...f, n: feedEvents(data, f.id, today).length })).filter((f) => f.n > 0)
   return (
     <section id="feeds" className="itcal-feeds prose" aria-labelledby="itcal-feeds-h">
@@ -29,6 +35,9 @@ export default function Feeds() {
           )
         })}
       </ul>
+      <h2 id="itcal-embed-h">Put upcoming dates on your own site</h2>
+      <p>Show the next few deadlines on an intranet page, a wiki or a team site. Pick what to show, copy the code and paste it into the page. It shows the current dates every time it loads, with a link back here. It works wherever you can paste an iframe; the widget has no ads and no tracking.</p>
+      <EmbedBuilder site={absoluteUrl('').replace(/\/$/, '')} categories={embedCategories} products={embedProducts} />
       <p>Also from the same dates: <Link href="/this-month-in-it">This month in IT</Link>, and <Link href="/end-of-support">end of support dates by product</Link>.</p>
     </section>
   )

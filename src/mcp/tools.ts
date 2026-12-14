@@ -4,7 +4,8 @@
  * - the site: the /mcp page, and the "Use this from your AI assistant" line on each tool page.
  *
  * Every tool calls the same pure logic as the web tool (src/apps/*.logic.ts), so results match the site.
- * Rules: deterministic, no network calls, no storage, text in and text out. Each result ends with a link
+ * Rules: deterministic, no network calls, no storage, text in and text out. (The IT Calendar tools read the dates
+ * bundled into the package at release; each answer gives that date.) Each result ends with a link
  * to the tool page. New tools: add an entry here, or list the tool in ./coverage.ts with a reason.
  */
 import { z } from 'zod'
@@ -46,8 +47,20 @@ import * as Secrets from '../apps/SecretsScanner.logic'
 import * as Diff from '../apps/Diff.logic'
 import * as Sql from '../apps/SqlFormat.logic'
 import * as Ldap from '../apps/Ldap.logic'
+import { calendarData } from '../itcal/data'
+import importedCalendar from '../itcal/data/endoflife.json'
+import * as ItCal from '../itcal/mcp'
+import { CATEGORIES } from '../itcal/model'
 
 export const SITE = 'https://techieshelp.com'
+
+const today = () => new Date().toISOString().slice(0, 10)
+let calendarCache: { day: string; data: ReturnType<typeof calendarData> } | undefined
+/** The calendar for today, built once a day; "as of" is when the bundled dates were imported, not now. */
+const itcal = () => {
+  if (calendarCache?.day !== today()) calendarCache = { day: today(), data: calendarData() }
+  return { ...calendarCache.data, generatedAt: (importedCalendar as { importedAt: string }).importedAt }
+}
 
 export type McpTool = {
   /** snake_case, unique: what the agent calls. */
@@ -362,6 +375,29 @@ export const MCP_TOOLS: McpTool[] = [
     },
   }),
 
+  /* ---------------------------------------------------------------- IT Calendar (bundled dates, no network) */
+  tool({
+    name: 'it_upcoming_deadlines',
+    slug: 'it-deadline-calendar',
+    title: 'IT deadlines coming up',
+    description: `Upcoming end-of-support, end-of-life, extended-support, release and change dates for IT products (Windows, Windows Server, SQL Server, Exchange, VMware, Linux distributions, databases, runtimes, network gear and more), plus recurring dates such as Patch Tuesday. Filter by product (name, optionally with a version, e.g. "Windows Server 2016"), category (${Object.keys(CATEGORIES).filter((c) => c !== 'own').join(', ')}) and a window in days. Each date has its certainty and source. Uses the dates bundled with this package; the answer says how current they are.`,
+    input: {
+      product: z.string().optional().describe('A product, e.g. "SQL Server", "Ubuntu 22.04", "ESXi"'),
+      category: z.string().optional().describe('A category id or name'),
+      within_days: z.number().int().min(1).max(3660).default(90).describe('How far ahead to look, from today'),
+      include_expected: z.boolean().default(false).describe('Also include dates the vendor has not confirmed'),
+      limit: z.number().int().min(1).max(100).default(25),
+    },
+    run: ({ product, category, within_days, include_expected, limit }) => ItCal.upcoming(itcal(), { product: product as string | undefined, category: category as string | undefined, withinDays: within_days as number, includeExpected: include_expected as boolean, limit: limit as number }, today()),
+  }),
+  tool({
+    name: 'it_product_lifecycle',
+    slug: 'it-deadline-calendar',
+    title: 'Product lifecycle dates',
+    description: 'Every version of one IT product with its support dates (release, end of mainstream or active support, end of security support or life, extended support), newest first. Name a version too ("PostgreSQL 13") to get just that one. Uses the dates bundled with this package.',
+    input: { product: z.string().describe('A product, optionally with a version, e.g. "Windows Server 2019"') },
+    run: ({ product }) => ItCal.productLifecycle(itcal(), product as string, today()),
+  }),
   /* ---------------------------------------------------------------- Sysadmin and developer */
   tool({
     name: 'explain_cron',

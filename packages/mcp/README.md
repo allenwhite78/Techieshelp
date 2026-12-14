@@ -1,6 +1,6 @@
 # Techies Help MCP server
 
-Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/mcp). 39 tools: subnets, DNS and email records, CVSS, cron, regex, JWTs, timestamps and more.
+Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/mcp). 41 tools: subnets, DNS and email records, CVSS, cron, regex, JWTs, timestamps, IT end-of-support dates and more.
 
 - **Runs locally** over stdio. **No network calls, no telemetry, nothing stored.**
 - **Same answers as the website:** it uses the same code, checked by the same tests.
@@ -93,6 +93,8 @@ claude mcp add techieshelp -- npx -y @techieshelp.com/mcp
 | `sla_downtime` | Allowed downtime per day, week, month and year for an availability percentage, and the composite availability of components in series (with redundant copies). [Web version](https://techieshelp.com/apps/sla-downtime-calculator) |
 | `slo_error_budget` | Error budget for an SLO over a window, how much has been used, the projected burn and a verdict, plus the burn rate for a current error rate. [Web version](https://techieshelp.com/apps/slo-error-budget) |
 | `raid_capacity` | Usable capacity, efficiency, fault tolerance and relative read/write performance for a RAID or ZFS layout. Levels: raid0, raid1, raid5, raid6, raid10, raid50, raid60, raidz1, raidz2, raidz3, mirror3. [Web version](https://techieshelp.com/apps/raid-calculator) |
+| `it_upcoming_deadlines` | Upcoming end-of-support, end-of-life, extended-support, release and change dates for IT products (Windows, Windows Server, SQL Server, Exchange, VMware, Linux distributions, databases, runtimes, network gear and more), plus recurring dates such as Patch Tuesday. Filter by product (name, optionally with a version, e.g. "Windows Server 2016"), category (microsoft-365, windows, windows-server, azure, aws, google-cloud, linux, networking, security, databases, runtimes, dev-tools, containers, virtualisation, backup, enterprise-apps, monitoring, identity, email, certificates, regulation, ai, devices) and a window in days. Each date has its certainty and source. Uses the dates bundled with this package; the answer says how current they are. [Web version](https://techieshelp.com/apps/it-deadline-calendar) |
+| `it_product_lifecycle` | Every version of one IT product with its support dates (release, end of mainstream or active support, end of security support or life, extended support), newest first. Name a version too ("PostgreSQL 13") to get just that one. Uses the dates bundled with this package. [Web version](https://techieshelp.com/apps/it-deadline-calendar) |
 | `explain_cron` | Explains a cron expression in plain English, lists the next run times (UTC), and converts it to a systemd OnCalendar value. Also accepts simple English such as "every weekday at 9am". [Web version](https://techieshelp.com/apps/cron-task-generator) |
 | `chmod` | Converts Unix permissions between octal (755), symbolic (rwxr-xr-x) and chmod syntax, with warnings for risky modes; or shows the file and directory defaults for a umask. [Web version](https://techieshelp.com/apps/chmod-calculator) |
 | `test_regex` | Runs a JavaScript regular expression against text and returns the matches and capture groups, plus a token-by-token explanation of the pattern. [Web version](https://techieshelp.com/apps/regex-tester) |
