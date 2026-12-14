@@ -73,7 +73,7 @@ describe('IT Calendar exports', () => {
     const zip = await JSZip.loadAsync(out)
     const s1 = await zip.file('xl/worksheets/sheet1.xml')!.async('string')
     expect(s1).toContain('state="frozen"')
-    expect(s1).toContain('<autoFilter ref="A1:N5"/>')
+    expect(s1).toContain('<autoFilter ref="A1:R5"/>')
     expect(s1).toContain(`<v>${excelDate('2026-12-20')}</v>`)
     expect(s1).toContain('<hyperlinks>')
     const s3 = await zip.file('xl/worksheets/sheet3.xml')!.async('string')

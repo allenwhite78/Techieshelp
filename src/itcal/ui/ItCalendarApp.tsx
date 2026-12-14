@@ -9,11 +9,13 @@ import {
   DEFAULT_FILTERS, HORIZON_LABEL, SAMPLE_STACK, deadlineFor, expandStack, riskSummary, stackIcsEvents, timelineRows, displayDate, eventTitle, exportSettings, filterEvents, groupEvents, horizonOf, inStack, isoDay, monthGrid, newId,
   parseImport, productStrip, readSettingsFile, relative, urgency, type Filters, type GroupBy, type ImportResult, type SavedView, type Settings, type Stack, type ViewName,
 } from '../logic'
-import { clearAll, deleteStack, deleteView, getMeta, getPrefs, isPersistent, listStacks, listViews, saveStack, saveView, setMeta, setPrefs, type Prefs } from './store'
+import { clearAll, deleteCustom, deleteNote, deleteStack, deleteView, getMeta, getPrefs, isPersistent, listCustom, listNotes, listStacks, listViews, saveCustom, saveNote, saveStack, saveView, setMeta, setPrefs, type Prefs } from './store'
 import { buildIcs } from '@/lib/ics'
 import { EXPORTS, runExport, type ExportType } from '../export/run'
 import type { ExportContext } from '../export/content'
 import Timeline from './Timeline'
+import { Countdowns, HeatStrip, NoteEditor, OwnDatesPanel, ProductView, StatusBadge, TableView } from './Register'
+import { countdowns, customIdOf, customToEvents, heatStrip, isEmptyNote, itemKey, itemKeyOf, readShareHash, shareHash, type CustomEvent, type ItemNote, type Status } from '../register'
 import RiskSummary from './RiskSummary'
 import './itcal.css'
 
@@ -28,7 +30,7 @@ function uniqueItems(events: ItEvent[]): { product: string; cycle?: string }[] {
   return [...seen.values()]
 }
 
-const VIEW_LABEL: Record<ViewName, string> = { list: 'List', month: 'Month', timeline: 'Timeline' }
+const VIEW_LABEL: Record<ViewName, string> = { list: 'List', month: 'Month', timeline: 'Timeline', table: 'Table' }
 
 /** Swap views with the View Transitions API where the browser has it, unless the reader prefers less motion. */
 function withTransition(fn: () => void) {
@@ -37,7 +39,7 @@ function withTransition(fn: () => void) {
   else fn()
 }
 
-const KIND_SHAPE: Record<EventKind, string> = { ends: '■', arrives: '▲', changes: '◆', recurring: '●' }
+const KIND_SHAPE: Record<EventKind, string> = { ends: '■', arrives: '▲', changes: '◆', recurring: '●', own: '★' }
 const PAGE = 120
 
 /**
@@ -54,7 +56,11 @@ export default function ItCalendarApp() {
   const [view, setView] = useState<ViewName>('list')
   const [month, setMonth] = useState<{ y: number; m: number } | null>(null)
   const [selected, setSelected] = useState<ItEvent | null>(null)
-  const [panel, setPanel] = useState<'stack' | 'views' | 'settings' | null>(null)
+  const [panel, setPanel] = useState<'stack' | 'views' | 'settings' | 'own' | null>(null)
+  const [custom, setCustom] = useState<CustomEvent[]>([])
+  const [notes, setNotes] = useState<Map<string, ItemNote>>(new Map())
+  const [editingOwn, setEditingOwn] = useState<CustomEvent | undefined>()
+  const [productView, setProductView] = useState<string | null>(null)
   const [memoryOnly, setMemoryOnly] = useState(false)
   const [status, setStatus] = useState('')
   const [shown, setShown] = useState<Record<string, number>>({})
@@ -68,8 +74,17 @@ export default function ItCalendarApp() {
       .then((d: Data) => { if (live) setData(d) })
       .catch(() => { if (live) setLoadError('The calendar data didn’t load. Check your connection and reload the page.') })
     void (async () => {
-      const [s, v, p, persistentNow] = await Promise.all([listStacks(), listViews(), getPrefs(), isPersistent()])
+      const [s, v, p, persistentNow, c, n] = await Promise.all([listStacks(), listViews(), getPrefs(), isPersistent(), listCustom(), listNotes()])
       if (!live) return
+      setCustom(c); setNotes(new Map(n.map((x) => [x.key, x])))
+      // A share link (#v=…) carries view settings only: apply them, then tidy the address.
+      const shared = readShareHash(window.location.hash)
+      if (shared) {
+        p.filters = { ...shared.filters }
+        p.settings = { ...p.settings, groupBy: shared.groupBy }
+        setView(shared.view)
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      }
       const wanted = new URLSearchParams(window.location.search).get('stack')
       const active = (wanted && s.some((x) => x.id === wanted) ? wanted : p.activeStack) ?? s[0]?.id
       setStacks(s); setViews(v); setPrefsState({ ...p, activeStack: active }); setMemoryOnly(!persistentNow)
@@ -103,12 +118,21 @@ export default function ItCalendarApp() {
   const setSettings = (s: Partial<Settings>) => settings && updatePrefs({ settings: { ...settings, ...s } })
   const noteChange = () => updatePrefs({ changesSinceBackup: (prefs?.changesSinceBackup ?? 0) + 1 })
 
-  const visible = useMemo(() => (data && today ? filterEvents(data.events, filters, stack, today, products) : []), [data, filters, stack, today, products])
+  // Our dates plus your own (handoff §5), so every view, filter and export treats them the same.
+  const allEvents = useMemo(() => (data && today ? [...data.events, ...customToEvents(custom, today)].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)) : []), [data, custom, today])
+  const visible = useMemo(() => (today ? filterEvents(allEvents, filters, stack, today, products) : []), [allEvents, filters, stack, today, products])
+  const statusOf = useCallback((e: ItEvent): Status | undefined => notes.get(itemKey(e))?.status, [notes])
+  const heat = useMemo(() => (today ? heatStrip(visible, today) : null), [visible, today])
   const changeView = (v: ViewName) => withTransition(() => setView(v))
 
   // Risk horizon and timeline rows for the active stack (handoff §6.3, §6.4).
   const stackItems = useMemo(() => (data && stack && today ? expandStack(stack, products, data.events, today) : []), [data, stack, products, today])
   const risk = useMemo(() => (data && today && settings && stackItems.length ? riskSummary(stackItems, data.events, today, settings.deadline) : null), [data, today, settings, stackItems])
+  const nextUp = useMemo(() => {
+    if (!data || !today || !settings || !stackItems.length) return []
+    const own = customToEvents(custom, today, 1)
+    return countdowns([...stackItems.map((i) => deadlineFor(i, data.events, settings.deadline)).filter((e): e is ItEvent => Boolean(e)), ...own], today, 4)
+  }, [data, today, settings, stackItems, custom])
   const rows = useMemo(() => {
     if (!data || view !== 'timeline') return []
     if (stackItems.length) return timelineRows(stackItems, products, data.events)
@@ -130,7 +154,8 @@ export default function ItCalendarApp() {
     ].filter(Boolean)
     return {
       title: stack?.name || 'All products', events: visible, products, today, deadlineLabel: DEADLINE_LABEL[settings.deadline], filters: parts.join(', '), risk,
-      register: stack ? stackItems.map((item) => ({ item, e: deadlineFor(item, data.events, settings.deadline) })) : undefined,
+      register: stack ? stackItems.map((item) => ({ item, e: deadlineFor(item, data.events, settings.deadline), note: notes.get(itemKeyOf(item)) })) : undefined,
+      notes,
     }
   }
   const doExport = async (type: ExportType) => {
@@ -151,7 +176,9 @@ export default function ItCalendarApp() {
 
   const downloadIcs = () => {
     if (!data || !stack || !today || !settings) return
-    const ics = buildIcs(stackIcsEvents(stackItems, data.events, products, today, stack.leadDays ?? settings.leadDays), { calendarName: `IT Calendar: ${stack.name || 'My stack'}`, now: new Date() })
+    const lead = stack.leadDays ?? settings.leadDays
+    const own = customToEvents(custom, today, 3).filter((e) => e.date >= today).map((e) => ({ uid: `${e.id.replace(/[^a-z0-9.-]+/gi, '-')}@techieshelp.com`, title: e.title ?? 'Your date', date: e.date, description: e.notes ?? 'Your own date, from the Techies Help IT Calendar.', url: 'https://techieshelp.com/studio/it-calendar', reminders: [...new Set([lead, 30])].filter((d) => d > 0).map((daysBefore) => ({ daysBefore })) }))
+    const ics = buildIcs([...stackIcsEvents(stackItems, data.events, products, today, lead), ...own], { calendarName: `IT Calendar: ${stack.name || 'My stack'}`, now: new Date() })
     const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
     const a = document.createElement('a')
     a.href = url
@@ -196,7 +223,7 @@ export default function ItCalendarApp() {
 
   const download = () => {
     if (!settings) return
-    const file = exportSettings(stacks, views, settings, prefs?.activeStack)
+    const file = exportSettings(stacks, views, settings, prefs?.activeStack, new Date(), { custom, notes: [...notes.values()] })
     const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 2)], { type: 'application/json' }))
     const a = document.createElement('a')
     a.href = url
@@ -213,15 +240,51 @@ export default function ItCalendarApp() {
     if (!r.file) { setStatus(r.error ?? 'That file couldn’t be read.'); return }
     for (const s of r.file.stacks) await saveStack(s)
     for (const v of r.file.views) await saveView(v)
-    setStacks(await listStacks()); setViews(await listViews())
+    for (const c of r.file.custom ?? []) await saveCustom(c)
+    for (const n of r.file.notes ?? []) await saveNote(n)
+    setStacks(await listStacks()); setViews(await listViews()); setCustom(await listCustom()); setNotes(new Map((await listNotes()).map((x) => [x.key, x])))
     updatePrefs({ settings: r.file.settings, activeStack: r.file.activeStack ?? r.file.stacks[0]?.id })
     setStatus(`Imported ${r.file.stacks.length} stack${r.file.stacks.length === 1 ? '' : 's'} and ${r.file.views.length} saved view${r.file.views.length === 1 ? '' : 's'}.`)
   }
   const clearEverything = async () => {
-    if (!confirm('Delete every stack, saved view and setting for the IT Calendar from this browser? This can’t be undone. Download your settings first if you might want them back.')) return
+    if (!confirm('Delete every stack, saved view, your own dates, notes and settings for the IT Calendar from this browser? This can’t be undone. Download your settings first if you might want them back.')) return
     await clearAll()
-    setStacks([]); setViews([]); setPrefsState(await getPrefs()); setSelected(null)
+    setStacks([]); setViews([]); setCustom([]); setNotes(new Map()); setPrefsState(await getPrefs()); setSelected(null)
     setStatus('All IT Calendar data has been deleted from this browser.')
+  }
+
+  const saveOwn = async (c: CustomEvent) => {
+    const isNew = !custom.some((x) => x.id === c.id)
+    await saveCustom(c)
+    setCustom(await listCustom())
+    setEditingOwn(undefined)
+    noteChange()
+    if (isNew) { track('itcal_own_date_added'); void requestPersistence() }
+    setStatus(`“${c.title}” ${isNew ? 'added' : 'saved'}.`)
+  }
+  const removeOwn = async (id: string) => {
+    await deleteCustom(id)
+    await deleteNote(`own/${id}`)
+    setCustom(await listCustom())
+    if (selected && customIdOf(selected) === id) setSelected(null)
+    noteChange()
+  }
+  const saveItemNote = async (n: ItemNote) => {
+    if (isEmptyNote(n)) await deleteNote(n.key)
+    else await saveNote(n)
+    setNotes((m) => { const next = new Map(m); if (isEmptyNote(n)) next.delete(n.key); else next.set(n.key, n); return next })
+    noteChange()
+  }
+  const copyShareLink = async () => {
+    const url = `${window.location.origin}${window.location.pathname}${shareHash({ filters, view, groupBy: settings?.groupBy ?? 'horizon' })}`
+    try { await navigator.clipboard.writeText(url); setStatus('Link copied. It shares your filters and view only: not your stack, notes or own dates.') }
+    catch { setStatus(`Copy this link: ${url}`) }
+    track('itcal_share_link')
+  }
+  const pickHeat = (cat: Category, m: string) => {
+    setFilters({ categories: [cat] })
+    setMonth({ y: Number(m.slice(0, 4)), m: Number(m.slice(5, 7)) - 1 })
+    changeView('month')
   }
 
   const backupDue = (prefs?.changesSinceBackup ?? 0) >= 5
@@ -243,6 +306,7 @@ export default function ItCalendarApp() {
         </label>
         <button type="button" className="btn ghost sm" onClick={() => setPanel(panel === 'stack' ? null : 'stack')} aria-expanded={panel === 'stack'}>{stack ? 'Edit stack' : 'Build my stack'}</button>
         <button type="button" className="btn ghost sm" onClick={() => setPanel(panel === 'views' ? null : 'views')} aria-expanded={panel === 'views'}>Saved views{views.length ? ` (${views.length})` : ''}</button>
+        <button type="button" className="btn ghost sm" onClick={() => { setEditingOwn(undefined); setPanel(panel === 'own' ? null : 'own') }} aria-expanded={panel === 'own'}>Your own dates{custom.length ? ` (${custom.length})` : ''}</button>
         <span className="sd-spacer" />
         <details className="ic-more ic-export">
           <summary className="btn primary sm">Export</summary>
@@ -259,6 +323,7 @@ export default function ItCalendarApp() {
           <summary className="btn ghost sm">More</summary>
           <div className="ic-more-menu">
             <button type="button" className="btn ghost sm" onClick={(e) => { setPanel('settings'); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Settings</button>
+            <button type="button" className="btn ghost sm" onClick={(e) => { void copyShareLink(); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Copy a link to this view</button>
             {stack && <button type="button" className="btn ghost sm" onClick={(e) => { downloadIcs(); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Add my stack to my calendar (.ics)</button>}
             <Link href="/apps/it-deadline-calendar#feeds" className="btn ghost sm">Subscribe to a public feed</Link>
             <button type="button" className="btn ghost sm" onClick={(e) => { download(); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }}>Download settings</button>
@@ -269,7 +334,7 @@ export default function ItCalendarApp() {
         <input ref={importFile} type="file" accept=".json,application/json" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void onImport(f) }} />
       </header>
 
-      <p className="ic-privacy">Your stacks and views stay in this browser. Nothing is uploaded.</p>
+      <p className="ic-privacy">Your stacks, views, own dates and notes stay in this browser. Nothing is uploaded.</p>
       {memoryOnly && <p className="sd-banner" role="alert">This browser isn’t letting us save, so your stack only lasts until you close this tab. Use “Download settings” to keep it.</p>}
       {backupDue && !memoryOnly && <p className="sd-banner" role="status">You’ve made several changes since your last backup. <button type="button" className="linkish" onClick={download}>Download your settings</button> so a cleared browser doesn’t lose them.</p>}
       {status && <p className="ic-status" role="status">{status} <button type="button" className="linkish" onClick={() => setStatus('')}>Dismiss</button></p>}
@@ -284,6 +349,7 @@ export default function ItCalendarApp() {
           onClose={() => setPanel(null)}
         />
       )}
+      {panel === 'own' && <OwnDatesPanel key={editingOwn?.id ?? 'new'} list={custom} editing={editingOwn} today={today} onSave={(c) => void saveOwn(c)} onDelete={(id) => void removeOwn(id)} onClose={() => setPanel(null)} />}
       {panel === 'settings' && <SettingsPanel settings={settings} onChange={setSettings} onClear={clearEverything} onClose={() => setPanel(null)} />}
 
       <FilterBar filters={filters} setFilters={setFilters} hasStack={Boolean(stack?.items.length)} view={view} setView={changeView} groupBy={settings.groupBy} setGroupBy={(g) => setSettings({ groupBy: g })} count={visible.length} />
@@ -295,22 +361,37 @@ export default function ItCalendarApp() {
         </section>
       )}
 
+      <Countdowns items={nextUp} products={products} onSelect={setSelected} />
       {risk && <RiskSummary risk={risk} products={products} onSelect={setSelected} />}
+      {heat && view !== 'timeline' && <HeatStrip heat={heat} onPick={pickHeat} />}
+      {productView && <ProductView product={productView} info={products.get(productView)} events={data.events} today={today} onSelect={setSelected} onClose={() => setProductView(null)} />}
 
       <div className="ic-main">
-        <section className="ic-view" aria-label={view === 'list' ? 'Dates by horizon' : view === 'month' ? 'Month calendar' : 'Lifecycle timeline'}>
-          {view === 'timeline' ? (
+        <section className="ic-view" aria-label={view === 'list' ? 'Dates by horizon' : view === 'month' ? 'Month calendar' : view === 'table' ? 'Table of dates' : 'Lifecycle timeline'}>
+          {view === 'table' ? (
+            <TableView events={visible} products={products} today={today} statusOf={statusOf} onSelect={setSelected} selected={selected?.id} />
+          ) : view === 'timeline' ? (
             <>
               {!stackItems.length && rows.length > 0 && <p className="muted small">Showing the first {rows.length} versions in your filtered list. Build a stack to see just yours.</p>}
               <Timeline rows={rows} today={today} onSelect={setSelected} selectedId={selected?.id} />
             </>
           ) : view === 'list' ? (
-            <HorizonList events={visible} groupBy={settings.groupBy} today={today} products={products} stack={stack} leadDays={stack?.leadDays ?? settings.leadDays} shown={shown} setShown={setShown} onSelect={setSelected} selected={selected?.id} />
+            <HorizonList events={visible} groupBy={settings.groupBy} today={today} products={products} stack={stack} leadDays={stack?.leadDays ?? settings.leadDays} shown={shown} setShown={setShown} onSelect={setSelected} selected={selected?.id} statusOf={statusOf} />
           ) : (
             <MonthView events={visible} month={month} setMonth={setMonth} weekStart={settings.weekStart} today={today} products={products} stack={stack} onSelect={setSelected} />
           )}
         </section>
-        {selected && (
+        {selected && selected.kind === 'own' && (
+          <OwnDetail
+            e={selected}
+            today={today}
+            note={notes.get(itemKey(selected))}
+            onSaveNote={(n) => void saveItemNote(n)}
+            onEdit={() => { setEditingOwn(custom.find((c) => c.id === customIdOf(selected))); setPanel('own') }}
+            onClose={() => setSelected(null)}
+          />
+        )}
+        {selected && selected.kind !== 'own' && (
           <DetailPanel
             e={selected}
             data={data}
@@ -320,6 +401,9 @@ export default function ItCalendarApp() {
             stackName={stack?.name}
             deadline={settings.deadline}
             onToggleStack={() => toggleInStack(selected)}
+            note={notes.get(itemKey(selected))}
+            onSaveNote={(n) => void saveItemNote(n)}
+            onProductView={() => setProductView(selected.product)}
             onSelect={setSelected}
             onClose={() => setSelected(null)}
           />
@@ -343,7 +427,7 @@ function FilterBar({ filters, setFilters, hasStack, view, setView, groupBy, setG
       <div className="ic-filter-row">
         <label className="ic-search"><span className="sr-only">Search products</span><input type="search" placeholder="Search products, vendors, versions" value={filters.q} onChange={(e) => setFilters({ q: e.target.value })} /></label>
         <div className="sd-tabs" role="tablist" aria-label="View">
-          {(['list', 'month', 'timeline'] as ViewName[]).map((v) => <button key={v} type="button" role="tab" aria-selected={view === v} className={`chip-btn${view === v ? ' on' : ''}`} onClick={() => setView(v)}>{VIEW_LABEL[v]}</button>)}
+          {(['list', 'month', 'timeline', 'table'] as ViewName[]).map((v) => <button key={v} type="button" role="tab" aria-selected={view === v} className={`chip-btn${view === v ? ' on' : ''}`} onClick={() => setView(v)}>{VIEW_LABEL[v]}</button>)}
         </div>
         {view === 'list' && (
           <label className="ic-inline">Group by{' '}
@@ -377,7 +461,7 @@ function FilterBar({ filters, setFilters, hasStack, view, setView, groupBy, setG
 
 // ---------- list ----------
 
-function EventRow({ e, today, products, stack, leadDays, onSelect, selected }: { e: ItEvent; today: string; products: Map<string, ProductInfo>; stack?: Stack; leadDays: number; onSelect: (e: ItEvent) => void; selected?: boolean }) {
+function EventRow({ e, today, products, stack, leadDays, onSelect, selected, status }: { e: ItEvent; today: string; products: Map<string, ProductInfo>; stack?: Stack; leadDays: number; onSelect: (e: ItEvent) => void; selected?: boolean; status?: Status }) {
   const mine = inStack(e, stack)
   const u = e.kind === 'ends' ? urgency(e, today, leadDays) : 'fine'
   return (
@@ -390,6 +474,7 @@ function EventRow({ e, today, products, stack, leadDays, onSelect, selected }: {
         </span>
         <span className="ic-tags">
           {mine && <span className="ic-tag mine">In your stack</span>}
+          <StatusBadge status={status} />
           {e.certainty !== 'confirmed' && <span className={`ic-tag ${e.certainty}`}>{CERTAINTY_LABEL[e.certainty]}</span>}
           {u === 'soon' && mine && <span className="ic-tag soon">Within 90 days</span>}
         </span>
@@ -398,7 +483,7 @@ function EventRow({ e, today, products, stack, leadDays, onSelect, selected }: {
   )
 }
 
-function HorizonList({ events, groupBy, today, products, stack, leadDays, shown, setShown, onSelect, selected }: { events: ItEvent[]; groupBy: GroupBy; today: string; products: Map<string, ProductInfo>; stack?: Stack; leadDays: number; shown: Record<string, number>; setShown: (s: Record<string, number>) => void; onSelect: (e: ItEvent) => void; selected?: string }) {
+function HorizonList({ events, groupBy, today, products, stack, leadDays, shown, setShown, onSelect, selected, statusOf }: { events: ItEvent[]; groupBy: GroupBy; today: string; products: Map<string, ProductInfo>; stack?: Stack; leadDays: number; shown: Record<string, number>; setShown: (s: Record<string, number>) => void; onSelect: (e: ItEvent) => void; selected?: string; statusOf: (e: ItEvent) => Status | undefined }) {
   const groups = useMemo(() => groupEvents(events, groupBy, today), [events, groupBy, today])
   if (!events.length) return <p className="ic-empty">Nothing matches these filters. Try clearing them, or turn on “Show past” or “Show expected”.</p>
   return (
@@ -408,7 +493,7 @@ function HorizonList({ events, groupBy, today, products, stack, leadDays, shown,
         return (
           <section key={g.key} className="ic-group" aria-labelledby={`g-${g.key}`}>
             <h2 id={`g-${g.key}`}>{g.label} <span className="muted small">{g.events.length.toLocaleString('en-GB')}</span></h2>
-            <ul className="ic-list">{g.events.slice(0, n).map((e) => <EventRow key={e.id} e={e} today={today} products={products} stack={stack} leadDays={leadDays} onSelect={onSelect} selected={selected === e.id} />)}</ul>
+            <ul className="ic-list">{g.events.slice(0, n).map((e) => <EventRow key={e.id} e={e} today={today} products={products} stack={stack} leadDays={leadDays} onSelect={onSelect} selected={selected === e.id} status={statusOf(e)} />)}</ul>
             {g.events.length > n && <button type="button" className="btn ghost sm" onClick={() => setShown({ ...shown, [g.key]: n + PAGE })}>Show {Math.min(PAGE, g.events.length - n)} more</button>}
           </section>
         )
@@ -465,7 +550,7 @@ function MonthView({ events, month, setMonth, weekStart, today, products, stack,
 
 // ---------- detail ----------
 
-function DetailPanel({ e, data, products, today, inMyStack, stackName, deadline, onToggleStack, onSelect, onClose }: { e: ItEvent; data: Data; products: Map<string, ProductInfo>; today: string; inMyStack: boolean; stackName?: string; deadline: Settings['deadline']; onToggleStack: () => void; onSelect: (e: ItEvent) => void; onClose: () => void }) {
+function DetailPanel({ e, data, products, today, inMyStack, stackName, deadline, onToggleStack, onSelect, onClose, note, onSaveNote, onProductView }: { e: ItEvent; data: Data; products: Map<string, ProductInfo>; today: string; inMyStack: boolean; stackName?: string; deadline: Settings['deadline']; onToggleStack: () => void; onSelect: (e: ItEvent) => void; onClose: () => void; note?: ItemNote; onSaveNote: (n: ItemNote) => void; onProductView: () => void }) {
   const p = products.get(e.product)
   const strip = useMemo(() => {
     const order = new Map((p?.cycles ?? []).map((c, i) => [c.id, i]))
@@ -487,7 +572,8 @@ function DetailPanel({ e, data, products, today, inMyStack, stackName, deadline,
       {e.help && e.help.length > 0 && (
         <div><h3>Help from Techies Help</h3><ul>{e.help.map((h) => <li key={h.href}><Link href={h.href}>{h.label}</Link></li>)}</ul></div>
       )}
-      <p><button type="button" className={`btn sm ${inMyStack ? 'ghost' : 'primary'}`} onClick={onToggleStack}>{inMyStack ? `Remove from ${stackName ?? 'my stack'}` : `Add to ${stackName ?? 'my stack'}`}</button></p>
+      <p><button type="button" className={`btn sm ${inMyStack ? 'ghost' : 'primary'}`} onClick={onToggleStack}>{inMyStack ? `Remove from ${stackName ?? 'my stack'}` : `Add to ${stackName ?? 'my stack'}`}</button>{e.kind !== 'recurring' && <> <button type="button" className="btn ghost sm" onClick={onProductView}>Every version on one timeline</button></>}</p>
+      {e.kind !== 'recurring' && <NoteEditor key={itemKey(e)} itemKey={itemKey(e)} label={eventTitle(e, products)} note={note} onSave={onSaveNote} />}
       {strip.length > 0 && (
         <div className="ic-strip"><h3>{p?.name ?? e.product}: whole lifecycle</h3>
           <ul>
@@ -505,6 +591,24 @@ function DetailPanel({ e, data, products, today, inMyStack, stackName, deadline,
         <p>Source: <a href={e.source} rel="noopener" target="_blank">{new URL(e.source).hostname}</a>{e.vendorSource && <> · vendor page: <a href={e.vendorSource} rel="noopener" target="_blank">{new URL(e.vendorSource).hostname}</a></>}. Last checked {displayDate({ date: e.lastChecked, precision: 'day' })}.</p>
         <ReportWrongDate key={e.id} id={e.id} />
       </div>
+    </aside>
+  )
+}
+
+function OwnDetail({ e, today, note, onSaveNote, onEdit, onClose }: { e: ItEvent; today: string; note?: ItemNote; onSaveNote: (n: ItemNote) => void; onEdit: () => void; onClose: () => void }) {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => { ref.current?.focus() }, [e.id])
+  return (
+    <aside className="ic-detail" aria-label="Details" tabIndex={-1} ref={ref} onKeyDown={(k) => { if (k.key === 'Escape') onClose() }}>
+      <div className="ic-detail-head">
+        <h2>{e.title}</h2>
+        <button type="button" className="btn ghost sm" onClick={onClose} aria-label="Close details">✕</button>
+      </div>
+      <p className="ic-detail-when"><span className="ic-shape kind-own" aria-hidden="true">{KIND_SHAPE.own}</span> <strong>Your own date</strong>: {displayDate(e)} <span className="muted">({relative(e, today)})</span></p>
+      {e.notes && <p>{e.notes}</p>}
+      <p><button type="button" className="btn ghost sm" onClick={onEdit}>Edit or delete</button></p>
+      <NoteEditor key={itemKey(e)} itemKey={itemKey(e)} label="this date" note={note} onSave={onSaveNote} />
+      <p className="muted small">Only in this browser. It’s never sent to us.</p>
     </aside>
   )
 }

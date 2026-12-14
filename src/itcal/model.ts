@@ -9,7 +9,8 @@
 
 export const SCHEMA_VERSION = 1
 
-export type EventKind = 'ends' | 'arrives' | 'changes' | 'recurring'
+/** `own`: a reader's own date (contract renewal, certificate expiry…), kept in their browser only. */
+export type EventKind = 'ends' | 'arrives' | 'changes' | 'recurring' | 'own'
 export type Milestone =
   | 'mainstream-end'
   | 'end-of-support'
@@ -22,6 +23,7 @@ export type Milestone =
   | 'regulation'
   | 'change'
   | 'patch-release'
+  | 'own'
 export type Precision = 'day' | 'month' | 'quarter'
 /** confirmed: on the vendor's or regulator's own page; announced: said, no page yet; expected: a pattern only. */
 export type Certainty = 'confirmed' | 'announced' | 'expected'
@@ -50,10 +52,11 @@ export const CATEGORIES = {
   regulation: 'Regulation and standards',
   ai: 'AI and MCP',
   devices: 'Devices',
+  own: 'Your own dates',
 } as const
 export type Category = keyof typeof CATEGORIES
 
-export const KIND_LABEL: Record<EventKind, string> = { ends: 'Ends', arrives: 'Arrives', changes: 'Changes', recurring: 'Recurring' }
+export const KIND_LABEL: Record<EventKind, string> = { ends: 'Ends', arrives: 'Arrives', changes: 'Changes', recurring: 'Recurring', own: 'Your own' }
 export const MILESTONE_LABEL: Record<Milestone, string> = {
   'mainstream-end': 'End of mainstream support',
   'end-of-support': 'End of support',
@@ -66,10 +69,11 @@ export const MILESTONE_LABEL: Record<Milestone, string> = {
   regulation: 'Regulation applies',
   change: 'Change',
   'patch-release': 'Security updates released',
+  own: 'Your own date',
 }
 export const CERTAINTY_LABEL: Record<Certainty, string> = { confirmed: 'Confirmed', announced: 'Announced', expected: 'Expected' }
 
-export type Origin = { type: 'curated'; by: string } | { type: 'imported'; feed: 'endoflife.date'; revision?: string } | { type: 'calculated'; rule: string }
+export type Origin = { type: 'reader' } | { type: 'curated'; by: string } | { type: 'imported'; feed: 'endoflife.date'; revision?: string } | { type: 'calculated'; rule: string }
 
 export type ItEvent = {
   /** Stable: `<product>/<cycle>/<milestone>` for product events, `<rule>/<date>` for recurring ones. */
@@ -95,8 +99,10 @@ export type ItEvent = {
   origin: Origin
   /** Our own pages for this event: guides, tools, articles. */
   help?: { label: string; href: string }[]
-  /** Our own words; no copied vendor text. */
+  /** Our own words; no copied vendor text. For a reader's own date, their note. */
   notes?: string
+  /** A reader's own date: its name. Product events are named from the product and version. */
+  title?: string
 }
 
 export type ProductInfo = {

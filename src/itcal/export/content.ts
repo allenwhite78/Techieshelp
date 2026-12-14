@@ -6,6 +6,7 @@
 import { CATEGORIES, CERTAINTY_LABEL, KIND_LABEL, MILESTONE_LABEL, displayDate, type ItEvent, type ProductInfo } from '../model'
 import { HORIZON_LABEL, horizonOf, type Horizon, type Risk } from '../logic'
 import type { CellValue, Sheet } from './xlsx'
+import { STATUS_LABEL, itemKey, type ItemNote } from '../register'
 
 export const SITE = 'https://techieshelp.com'
 
@@ -23,12 +24,14 @@ export type ExportContext = {
   filters: string
   risk?: Risk | null
   /** The stack's items with the deadline chosen for each, when a stack is active. */
-  register?: { item: ExportItem; e?: ItEvent }[]
+  register?: { item: ExportItem; e?: ItEvent; note?: ItemNote }[]
+  /** The reader's notes and status, by item (product version or own date). */
+  notes?: Map<string, ItemNote>
 }
 
-export const STATUS_CHOICES = ['Not started', 'Planned', 'In progress', 'Done', 'Not affected']
+export const STATUS_CHOICES = Object.values(STATUS_LABEL)
 
-const productName = (ctx: ExportContext, e: Pick<ItEvent, 'product'>) => ctx.products.get(e.product)?.name ?? e.product
+const productName = (ctx: ExportContext, e: Pick<ItEvent, 'product'> & { title?: string }) => e.title ?? ctx.products.get(e.product)?.name ?? e.product
 const cycleLabel = (ctx: ExportContext, e: { product: string; cycle?: string }) => (e.cycle ? ctx.products.get(e.product)?.cycles.find((c) => c.id === e.cycle)?.label ?? e.cycle : '')
 const precisionLabel = (e: ItEvent) => (e.precision === 'day' ? 'Day' : e.precision === 'month' ? 'Month only' : 'Quarter only')
 const guide = (e: ItEvent) => e.help?.[0]
@@ -42,6 +45,7 @@ export const fileName = (ctx: Pick<ExportContext, 'title' | 'today'>, ext: strin
 
 /** A plain-English "what to do" for the report: our own note if C2 wrote one, otherwise by kind. */
 export function whatToDo(e: ItEvent): string {
+  if (e.kind === 'own') return e.notes ?? 'Your own date.'
   if (e.notes) return e.notes
   if (e.kind === 'ends') return e.milestone === 'esu-end' ? 'Paid updates stop: finish the move before this date.' : 'Plan the upgrade, migration or retirement before this date.'
   if (e.kind === 'arrives') return 'Check compatibility and plan when to adopt it.'
@@ -50,14 +54,17 @@ export function whatToDo(e: ItEvent): string {
 }
 
 /** The columns of the CSV and the Excel events sheet. */
-export const EVENT_COLUMNS = ['Date', 'Date shown', 'Precision', 'Product', 'Version', 'Vendor', 'Category', 'Kind', 'Milestone', 'Certainty', 'Source', 'Vendor page', 'Last checked', 'Our guide'] as const
+export const EVENT_COLUMNS = ['Date', 'Date shown', 'Precision', 'Product', 'Version', 'Vendor', 'Category', 'Kind', 'Milestone', 'Certainty', 'Source', 'Vendor page', 'Last checked', 'Our guide', 'Your status', 'Owner', 'Ticket', 'Your notes'] as const
 
 function eventCells(ctx: ExportContext, e: ItEvent): CellValue[] {
   const g = guide(e)
+  const n = ctx.notes?.get(itemKey(e))
+  const own = e.kind === 'own'
   return [
     // A month or quarter date is shown as a month, never as the day it's stored on.
     { date: e.date, month: e.precision !== 'day' }, displayDate(e), precisionLabel(e), productName(ctx, e), cycleLabel(ctx, e), e.vendor, CATEGORIES[e.category] ?? e.category,
-    KIND_LABEL[e.kind], MILESTONE_LABEL[e.milestone], CERTAINTY_LABEL[e.certainty], { link: e.source }, e.vendorSource ? { link: e.vendorSource } : '', { date: e.lastChecked }, g ? { link: abs(g.href), text: g.label } : '',
+    KIND_LABEL[e.kind], MILESTONE_LABEL[e.milestone], own ? 'Your own date' : CERTAINTY_LABEL[e.certainty], own ? 'You' : { link: e.source }, e.vendorSource ? { link: e.vendorSource } : '', own ? '' : { date: e.lastChecked }, g ? { link: abs(g.href), text: g.label } : '',
+    n ? STATUS_LABEL[n.status] : '', n?.owner ?? '', n?.ticket ?? '', [own ? e.notes : '', n?.notes].filter(Boolean).join(' / '),
   ]
 }
 
@@ -74,9 +81,9 @@ export function toCsv(ctx: ExportContext): string {
 
 /** The workbook (§7): events, by month, my stack register (with a status drop-down), sources. */
 export function workbookSheets(ctx: ExportContext): Sheet[] {
-  const widths = [13, 18, 12, 30, 12, 18, 22, 11, 26, 12, 40, 40, 13, 34]
+  const widths = [13, 18, 12, 30, 12, 18, 22, 11, 26, 12, 40, 40, 13, 34, 14, 18, 18, 40]
   const sheets: Sheet[] = [
-    { name: 'Dates', columns: EVENT_COLUMNS.map((h, i) => ({ header: h, width: widths[i] })), rows: ctx.events.map((e) => eventCells(ctx, e)) },
+    { name: 'Dates', columns: EVENT_COLUMNS.map((h, i) => ({ header: h, width: widths[i] })), rows: ctx.events.map((e) => eventCells(ctx, e)), lists: [{ col: 14, values: STATUS_CHOICES }] },
   ]
   const months = new Map<string, Record<string, number>>()
   for (const e of ctx.events) {
@@ -94,8 +101,8 @@ export function workbookSheets(ctx: ExportContext): Sheet[] {
     sheets.push({
       name: 'My stack',
       columns: [{ header: 'Product', width: 30 }, { header: 'Version', width: 12 }, { header: `Deadline (${ctx.deadlineLabel})`, width: 22 }, { header: 'Date shown', width: 14 }, { header: 'Certainty', width: 12 }, { header: 'Status', width: 14 }, { header: 'Owner', width: 18 }, { header: 'Ticket', width: 16 }, { header: 'Notes', width: 40 }, { header: 'Our guide', width: 34 }, { header: 'Source', width: 40 }],
-      rows: ctx.register.map(({ item, e }) => [
-        productName(ctx, item), cycleLabel(ctx, item), e ? { date: e.date, month: e.precision !== 'day' } : 'No date published', e ? displayDate(e) : '', e ? CERTAINTY_LABEL[e.certainty] : '', 'Not started', '', '', '',
+      rows: ctx.register.map(({ item, e, note }) => [
+        productName(ctx, item), cycleLabel(ctx, item), e ? { date: e.date, month: e.precision !== 'day' } : 'No date published', e ? displayDate(e) : '', e ? CERTAINTY_LABEL[e.certainty] : '', STATUS_LABEL[note?.status ?? 'not-started'], note?.owner ?? '', note?.ticket ?? '', note?.notes ?? '',
         e && guide(e) ? { link: abs(guide(e)!.href), text: guide(e)!.label } : '', e ? { link: e.source } : '',
       ]),
       lists: [{ col: 5, values: STATUS_CHOICES }],
@@ -109,6 +116,7 @@ export function workbookSheets(ctx: ExportContext): Sheet[] {
 export function sourcesOf(ctx: ExportContext): { url: string; checked: string; count: number }[] {
   const m = new Map<string, { url: string; checked: string; count: number }>()
   for (const e of ctx.events) {
+    if (e.kind === 'own') continue
     const s = m.get(e.source) ?? { url: e.source, checked: e.lastChecked, count: 0 }
     s.count++
     if (e.lastChecked < s.checked) s.checked = e.lastChecked
@@ -146,10 +154,12 @@ const tableOf = (ctx: ExportContext, list: ItEvent[], withWhat: boolean) => [
   withWhat ? '|---|---|---|---|---|---|' : '|---|---|---|---|',
   ...list.map((e) => {
     const name = cell(`${productName(ctx, e)} ${cycleLabel(ctx, e)}`)
-    const base = `| ${displayDate(e)} | ${name} | ${MILESTONE_LABEL[e.milestone]} | ${CERTAINTY_LABEL[e.certainty]}`
+    const base = `| ${displayDate(e)} | ${name} | ${MILESTONE_LABEL[e.milestone]} | ${e.kind === 'own' ? 'Yours' : CERTAINTY_LABEL[e.certainty]}`
     if (!withWhat) return `${base} |`
     const g = guide(e)
-    return `${base} | ${cell(whatToDo(e))} | ${g ? `[${cell(g.label)}](${abs(g.href)})` : '–'} |`
+    const n = ctx.notes?.get(itemKey(e))
+    const yours = n ? ` **${STATUS_LABEL[n.status]}**${n.owner ? `, ${n.owner}` : ''}.` : ''
+    return `${base} | ${cell(whatToDo(e) + yours)} | ${g ? `[${cell(g.label)}](${abs(g.href)})` : '–'} |`
   }),
 ].join('\n')
 
