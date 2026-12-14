@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-86 of 111 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+88 of 113 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1001,9 +1001,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 106 | **Deploy to Cloud Run privately, with its own service account and safe rollbacks** <br>`/guides/gcp-cloud-run-deploy` | G3 | deploy | ✅ Live |
 | 107 | **Google Cloud VPC with private subnets, Cloud NAT and SSH through IAP** <br>`/guides/gcp-vpc-private-subnets-nat` | G3 | deploy | ✅ Live |
 | 108 | **BigQuery dataset set-up: location, table expiry and group access** <br>`/guides/gcp-bigquery-dataset-access` | G3 | deploy | ✅ Live |
-| 109 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 110 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 111 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 109 | **OCI compartments and IAM policies: a tenancy structure with least privilege** <br>`/guides/oci-compartments-iam-policies` | G3 | baseline | ✅ Live |
+| 110 | **OCI Always Free VM: an Ampere A1 instance with SSH locked to your IP address** <br>`/guides/oci-always-free-vm` | G3 | deploy | ✅ Live |
+| 111 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 112 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 113 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
