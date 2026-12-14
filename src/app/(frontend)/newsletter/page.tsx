@@ -22,7 +22,7 @@ export default async function NewsletterPage() {
     <div className="wrap">
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Newsletter', href: '/newsletter' }]} />
-        <h1>One useful email a month.</h1>
+        <h1>The Techies Help newsletter</h1>
         <p>{DESCRIPTION}</p>
       </header>
       <section className="section" aria-labelledby="nl-what">

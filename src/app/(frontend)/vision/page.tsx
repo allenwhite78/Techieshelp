@@ -21,8 +21,8 @@ export default async function VisionPage() {
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'The vision', url: '/vision' }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Vision', href: '/vision' }]} />
-        <h1>Practical tools for people who <span className="grad-text">run technology.</span></h1>
-        <p>Search and AI can answer “how do I…?” in seconds. What’s still hard is doing the job quickly and correctly, and knowing which way to go when the choices are expensive. That’s what Techies Help is for.</p>
+        <h1>Our vision for Techies Help</h1>
+        <p>Practical tools for people who run technology. Search and AI can answer “how do I…?” in seconds. What’s still hard is doing the job quickly and correctly, and knowing which way to go when the choices are expensive. That’s what Techies Help is for.</p>
       </header>
 
       <section className="section" style={{ paddingTop: 24 }}>

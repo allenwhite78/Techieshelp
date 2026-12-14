@@ -3,6 +3,7 @@
  * admin-only (setup guides §0.4 and §3.4): no verification badges, ever. Pages, twins and JSON-LD all take
  * their data from `toPublicGuide`, and a test checks nothing internal leaks through.
  */
+import { MAX_BASE_TITLE } from '../lib/titles'
 import type { FreshnessSignal, GuideData, GuideStep } from './types'
 
 export type StepNotice = { tone: 'note' | 'warn'; text: string; href?: string }
@@ -68,10 +69,11 @@ export const stepAnchor = (i: number) => `step-${i + 1}`
 /** SEO title (standard §3): "How to set up <thing>: step-by-step guide", shortened to stay within 60 characters. */
 export function guideSeoTitle(title: string): string {
   if (/^(how to|create|build|set up|deploy|configure|enable|move|switch|rotate|install|connect|publish|lock|migrate|upgrade|renew)\b/i.test(title)) return title
+  // Budget for the " | Techies Help" the layout adds, so the whole title fits in search results.
   const full = `How to set up ${title}: step-by-step guide`
-  if (full.length <= 60) return full
+  if (full.length <= MAX_BASE_TITLE) return full
   const short = `How to set up ${title}`
-  return short.length <= 60 ? short : title
+  return short.length <= MAX_BASE_TITLE ? short : title
 }
 
 /**

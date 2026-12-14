@@ -54,7 +54,7 @@ export default async function PatchTuesdayHub() {
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Patch Tuesday', href: '/patch-tuesday' }]} />
         <span className="eyebrow">Microsoft only</span>
-        <h1>Patch Tuesday, sorted.</h1>
+        <h1>Microsoft Patch Tuesday updates by month</h1>
         <p className="lede">Microsoft releases security updates on the second Tuesday of every month at 18:00 UK time. This page turns Microsoft&rsquo;s own data into what to patch first, how to install each update and how to check it worked. It refreshes itself every day.</p>
         <p className="muted">
           Next release: <time dateTime={next.toISOString()}>{formatDate(next.toISOString())}</time>, 18:00 UK · <a href="/patch-tuesday/feed.xml">RSS feed</a> · <Link href="/patch-tuesday/about">How it works</Link>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { fontVariables } from '@/fonts'
+import { TITLE_SEPARATOR } from '@/lib/titles'
 import React from 'react'
 import './styles.css'
 import SiteHeader from '@/components/SiteHeader'
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const [s, i] = await Promise.all([getSettings(), getIntegrations()])
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: `${s.siteName} — ${s.tagline}`, template: `%s · ${s.siteName}` },
+    title: { default: `${s.siteName} — ${s.tagline}`, template: `%s${TITLE_SEPARATOR}${s.siteName}` },
     description: s.description ?? undefined,
     applicationName: s.siteName,
     alternates: {

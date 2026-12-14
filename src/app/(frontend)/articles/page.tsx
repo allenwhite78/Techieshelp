@@ -41,7 +41,7 @@ export default async function ArticlesPage({ searchParams }: SP) {
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Articles', href: '/articles' }]} />
         <span className="eyebrow">Insight</span>
-        <h1>What’s happening in tech — and what it means for you.</h1>
+        <h1>IT articles and analysis</h1>
         <p>Analysis from a working solutions architect. No churnalism, no AI filler — just what’s worth knowing and what to do about it.</p>
       </header>
       <nav className="filters" aria-label="Filter articles by topic">

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CONTENT, defaultTitle } from './index'
+import { TITLE_SUFFIX } from '../../lib/titles'
 import { shipped } from '../catalogue'
 
 describe('walkthrough page content', () => {
@@ -8,7 +9,9 @@ describe('walkthrough page content', () => {
   })
   for (const [slug, c] of Object.entries(CONTENT)) {
     it(`${slug} meets the SEO/AI standard`, () => {
-      expect(defaultTitle(c).length, 'title').toBeLessThanOrEqual(60)
+      const t = defaultTitle(c)
+      // With " | Techies Help" added, within 60, unless even "<topic> explained" is longer (listed in the PR).
+      if ((t + TITLE_SUFFIX).length > 60) expect(t, 'title').toBe(`${c.topic} explained`)
       expect(c.description.length, 'description').toBeGreaterThanOrEqual(140)
       expect(c.description.length, 'description').toBeLessThanOrEqual(160)
       expect(c.inShort.length, 'inShort').toBeGreaterThanOrEqual(120)

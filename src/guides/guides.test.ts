@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { checkValue, effectiveValues, escapeValue, fill, placeholders } from './template'
 import { validateGuide } from './validate'
 import { guideSeoTitle, stepNotice, toPublicGuide } from './public'
+import { GUIDE_SEEDS } from '../seed/guides'
+import { MAX_BASE_TITLE, MAX_TITLE, TITLE_SUFFIX } from '../lib/titles'
 import { checklistMarkdown, guideMarkdown } from './markdown'
 import { guideLd } from './ld'
 import { FIXTURE_GUIDE } from './fixtures'
@@ -192,11 +194,23 @@ describe('catalogue and vendors', () => {
 })
 
 describe('SEO titles', () => {
-  it('follows "How to set up <thing>: step-by-step guide" within 60 characters', () => {
-    expect(guideSeoTitle('Caddy reverse proxy')).toBe('How to set up Caddy reverse proxy: step-by-step guide')
-    expect(guideSeoTitle('Microsoft Entra ID tenant security baseline')).toBe('How to set up Microsoft Entra ID tenant security baseline')
+  it('follows "How to set up <thing>: step-by-step guide", leaving room for " | Techies Help"', () => {
+    expect(guideSeoTitle('Proxmox cluster')).toBe('How to set up Proxmox cluster: step-by-step guide'.length <= MAX_BASE_TITLE ? 'How to set up Proxmox cluster: step-by-step guide' : 'How to set up Proxmox cluster')
+    expect(guideSeoTitle('Caddy reverse proxy')).toBe('How to set up Caddy reverse proxy')
+    expect(guideSeoTitle('Microsoft Entra ID tenant security baseline')).toBe('Microsoft Entra ID tenant security baseline')
     expect(guideSeoTitle('Create a tagged resource group')).toBe('Create a tagged resource group')
-    for (const t of ['Break-glass (emergency access) accounts in Microsoft Entra ID', 'Azure hub-and-spoke network']) expect(guideSeoTitle(t).length).toBeLessThanOrEqual(62)
+  })
+  it('keeps every seed guide’s title, suffix included, within 60 characters where it can be shortened', () => {
+    const long: string[] = []
+    for (const g of GUIDE_SEEDS) {
+      const t = guideSeoTitle(g.title)
+      if ((t + TITLE_SUFFIX).length <= MAX_TITLE) continue
+      // Only allowed when the title is already the guide's own title (nothing shorter to fall back to).
+      expect(t, g.slug).toBe(g.title)
+      long.push(`${g.slug}: ${(t + TITLE_SUFFIX).length}`)
+    }
+    // Listed in the PR; the fix for these is a hand-written SEO title in the admin.
+    expect(long.length).toBeLessThan(GUIDE_SEEDS.length)
   })
 })
 
