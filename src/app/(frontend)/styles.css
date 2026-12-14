@@ -2188,6 +2188,11 @@ svg.flagship-art path { fill: none; }
 .flagship-grade, .flagship-count { display: grid; place-items: center; width: 52px; border-radius: 50%; font-family: var(--display, inherit); font-weight: 800; font-size: 28px; line-height: 1; }
 .flagship-grade { color: #fff; background: linear-gradient(135deg, #16a34a, #22c55e); }
 .flagship-count { color: #fff; background: linear-gradient(135deg, #e11d48, #fb7185); }
+.flagship-itcal { border-color: color-mix(in oklab, #a78bfa 50%, var(--line-2)); }
+.flagship-itcal .eyebrow { color: #c4b5fd; }
+:root:is([data-theme='light'], [data-theme='frost']) .flagship-itcal .eyebrow { color: #6d28d9; }
+svg.flagship-art.itcal, .flagship-itcal svg.flagship-art { fill: color-mix(in oklab, #a78bfa 18%, transparent); stroke: #a78bfa; }
+.section + .home-footer-band { margin-top: 0; }
 .flagship-health { border-color: color-mix(in oklab, #22c55e 45%, var(--line-2)); }
 .flagship-health .eyebrow { color: #4ade80; }
 :root:is([data-theme='light'], [data-theme='frost']) .flagship-health .eyebrow { color: #15803d; }
