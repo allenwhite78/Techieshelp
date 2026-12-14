@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-94 of 119 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+95 of 120 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1009,9 +1009,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 114 | **Switch your EDR to Microsoft Defender for Endpoint without a gap** <br>`/guides/switch-edr-defender-endpoint` | G6 | migrate | ✅ Live |
 | 115 | **Power BI on-premises data gateway: a resilient, least-privilege set-up** <br>`/guides/power-bi-on-premises-data-gateway` | G8 | deploy | ✅ Live |
 | 116 | **SnapLogic Groundplex on Linux: install, lock down and run as a service** <br>`/guides/snaplogic-groundplex-linux` | G8 | deploy | ✅ Live |
-| 117 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 118 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 119 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 117 | **Jira Service Management: an IT service space with access, request types and SLAs** <br>`/guides/jira-service-management-it-service-space` | G8 | baseline | ✅ Live |
+| 118 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 119 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 120 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
