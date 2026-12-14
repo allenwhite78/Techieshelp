@@ -27,7 +27,7 @@ const S = {
   p1: { title: 'Switch to Defender for Endpoint, phase 1: prepare', url: `${L}/switch-to-mde-phase-1` },
   p2: { title: 'Switch to Defender for Endpoint, phase 2: set up', url: `${L}/switch-to-mde-phase-2` },
   p3: { title: 'Switch to Defender for Endpoint, phase 3: onboard', url: `${L}/switch-to-mde-phase-3` },
-  server: { title: 'Configure Microsoft Defender Antivirus on Windows Server', url: `${L}/microsoft-defender-antivirus-on-windows-server` },
+  server: { title: 'Configure Microsoft Defender Antivirus on Windows Server', url: `${L}/microsoft-defender-antivirus-windows-server-configure` },
 }
 
 export const switchEdrDefenderEndpoint: GuideSeed = {
