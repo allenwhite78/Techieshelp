@@ -10,8 +10,8 @@
  *   list --location=global --recommender=... --project; IAM page Security insights column, "Recommendation available".
  * - Best practices for managing service account keys: avoid user-managed keys; attached service accounts or Workload
  *   Identity Federation; the key creation and upload constraints are enforced by default for organisations created on or
- *   after 3 May 2024.
- * - Restricting service account usage: iam.managed.disableServiceAccountKeyCreation (managed, recommended) and
+ *   after 3 May 2024 (the legacy constraints).
+ * - Restricting service account usage (moved to /organization-policy/restrict-service-accounts on 14 Dec): iam.managed.disableServiceAccountKeyCreation (managed, recommended) and
  *   iam.disableServiceAccountKeyCreation (legacy); Organization policies page > constraint > Manage policy.
  * - Cloud Audit Logs: Admin Activity audit logs are always written and can't be disabled; they record changes to IAM
  *   permissions; filters on logName:"cloudaudit.googleapis.com".
@@ -27,7 +27,7 @@ const S = {
   secure: { title: 'Use IAM securely', url: `${D}/iam/docs/using-iam-securely` },
   recs: { title: 'Review and apply role recommendations', url: `${D}/policy-intelligence/docs/review-apply-role-recommendations` },
   keys: { title: 'Best practices for managing service account keys', url: `${D}/iam/docs/best-practices-for-managing-service-account-keys` },
-  restrict: { title: 'Restricting service account usage', url: `${D}/resource-manager/docs/organization-policy/restricting-service-accounts` },
+  restrict: { title: 'Restricting service account usage', url: `${D}/organization-policy/restrict-service-accounts` },
   audit: { title: 'Cloud Audit Logs overview', url: `${D}/logging/docs/audit` },
   gProjects: { title: 'gcloud projects get-iam-policy (reference)', url: `${D}/sdk/gcloud/reference/projects/get-iam-policy` },
   gRecs: { title: 'gcloud recommender recommendations list (reference)', url: `${D}/sdk/gcloud/reference/recommender/recommendations/list` },
@@ -43,7 +43,7 @@ export const gcpIamLeastPrivilege: GuideSeed = {
     { point: 'Google says not to grant basic roles (Owner, Editor, Viewer) in production unless there’s no alternative.' },
     { point: 'Grant roles to groups at the smallest scope that works: a grant on a project applies to everything in it.' },
     { point: 'Role recommendations show grants with permissions that haven’t been used; check them before tightening.' },
-    { point: 'Avoid service account keys: the key creation constraint is enforced by default for organisations created on or after 3 May 2024.' },
+    { point: 'Avoid service account keys: the legacy key creation and upload constraints are enforced by default for organisations created on or after 3 May 2024, and Google recommends the managed versions.' },
     { point: 'Admin Activity audit logs always record IAM changes; they can’t be switched off.' },
   ],
   guideType: 'baseline',
@@ -123,7 +123,7 @@ export const gcpIamLeastPrivilege: GuideSeed = {
       key: 'keys',
       title: 'Keep service account keys switched off',
       diagramFocus: ['sa'],
-      why: 'A service account key is a long-lived credential that’s easy to leak. Google recommends attached service accounts or Workload Identity Federation instead, and enforces the key creation constraint by default for organisations created on or after 3 May 2024.',
+      why: 'A service account key is a long-lived credential that’s easy to leak. Google recommends attached service accounts or Workload Identity Federation instead. The legacy key creation and upload constraints are enforced by default for organisations created on or after 3 May 2024; Google recommends enforcing the managed versions.',
       portal: {
         breadcrumb: [{ item: 'Google Cloud console' }, { item: 'Organization policies' }],
         settings: [
@@ -132,7 +132,7 @@ export const gcpIamLeastPrivilege: GuideSeed = {
         ],
       },
       cli: { tool: 'gcloud', code: 'gcloud org-policies describe iam.managed.disableServiceAccountKeyCreation \\\n  --organization={{orgId}} --effective\ngcloud iam service-accounts keys list --iam-account=SA@{{project}}.iam.gserviceaccount.com --managed-by=user' },
-      watchOut: 'Older organisations may only have the legacy iam.disableServiceAccountKeyCreation constraint enforced, or none; Google recommends the managed one.',
+      watchOut: 'Organisations created on or after 3 May 2024 have the legacy iam.disableServiceAccountKeyCreation and iam.disableServiceAccountKeyUpload enforced by default; older ones may have neither. Enforce the managed versions either way.',
       verify: { expected: 'The constraint shows as enforced, and no service account in the project has user-managed keys.' },
       rollback: 'Set the constraint back with Manage policy if a workload genuinely can’t avoid a key (and record why).',
       sources: [S.keys, S.restrict],
@@ -174,7 +174,7 @@ export const gcpIamLeastPrivilege: GuideSeed = {
   faqs: [
     { question: 'Should I ever use Owner or Editor?', answer: 'Google says not to grant basic roles in production unless there’s no alternative. Keep Owner to a small admin group and use predefined roles for everyone else.' },
     { question: 'How do I know which smaller role to use?', answer: 'Role recommendations on the IAM page (the Security insights column) and from gcloud recommender suggest roles based on the permissions actually used.' },
-    { question: 'Are service account keys blocked by default?', answer: 'For organisations created on or after 3 May 2024, yes: the key creation and upload constraints are enforced by default.' },
+    { question: 'Are service account keys blocked by default?', answer: 'For organisations created on or after 3 May 2024, the legacy key creation and upload constraints are enforced by default. Google recommends also enforcing the managed versions, iam.managed.disableServiceAccountKeyCreation and iam.managed.disableServiceAccountKeyUpload.' },
     { question: 'Can I turn off the IAM audit logs?', answer: 'No. Admin Activity audit logs are always written and can’t be configured, excluded or disabled.' },
   ],
   status: 'published',

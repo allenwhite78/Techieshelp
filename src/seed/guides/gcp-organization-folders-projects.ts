@@ -2,7 +2,7 @@
  * G3 (Google Cloud), guide 1: organisation, admin groups, folders and projects, with the domain-wide default roles
  * removed. Written under the label-to-source check (npm run guides:labels).
  * Sources checked 14 Dec 2026 (Google moved its docs to docs.cloud.google.com this month):
- * - Set up a Google Cloud organization resource: created automatically for a Google Workspace or Cloud Identity account
+ * - Creating and managing organization resources (the old 'Set up an organization' page now redirects here): created automatically for a Google Workspace or Cloud Identity account
  *   with a verified domain (on first console sign-in or first project or billing account); one organisation per account.
  * - Creating and managing organization resources: at creation, everyone in the domain gets Project Creator
  *   (roles/resourcemanager.projectCreator) and Billing Account Creator (roles/billing.creator) on the organisation.
@@ -22,7 +22,6 @@ import type { GuideSeed } from '.'
 
 const D = 'https://docs.cloud.google.com'
 const S = {
-  createOrg: { title: 'Set up a Google Cloud organization resource', url: `${D}/resource-manager/docs/creating-organization` },
   manageOrg: { title: 'Creating and managing organization resources', url: `${D}/resource-manager/docs/creating-managing-organization` },
   defaults: { title: 'Managing default organization roles', url: `${D}/resource-manager/docs/default-access-control` },
   groups: { title: 'Recommended user groups and IAM roles', url: `${D}/docs/security/security-best-practices-catalog/recommended-iam-groups` },
@@ -87,7 +86,7 @@ export const gcpOrganizationFoldersProjects: GuideSeed = {
       cli: { tool: 'gcloud', code: 'gcloud organizations list' },
       verify: { shell: 'bash', code: 'gcloud organizations list', expected: 'One row with DISPLAY_NAME {{domain}} and its ID; use that ID as {{orgId}}.' },
       rollback: 'Nothing to undo.',
-      sources: [S.createOrg, S.manageOrg, S.gOrgs],
+      sources: [S.manageOrg, S.gOrgs],
     },
     {
       key: 'admin-groups',
