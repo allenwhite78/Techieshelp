@@ -28,6 +28,7 @@ const PAGES = [
   { path: '/this-month-in-it', heading: /This month in IT/ },
   { path: '/end-of-support', heading: /End of support/ },
   { path: '/end-of-support/windows-server', heading: /Windows Server end of support/ },
+  { path: '/embed/it-calendar?category=windows-server&kinds=ends,arrives&n=6&theme=light', heading: /Upcoming dates: Windows Server/ },
 ]
 
 const failures = []
