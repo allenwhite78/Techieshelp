@@ -167,7 +167,7 @@
 .ic-heat th[scope="row"] { text-align: left; font-weight: 500; padding-right: 8px; white-space: nowrap; }
 .ic-heat thead th { font-weight: 500; color: var(--muted); }
 .ic-heat td { text-align: center; min-width: 30px; }
-.ic-heat-cell { width: 100%; min-width: 30px; height: 24px; border: 0; border-radius: 5px; cursor: pointer; font: inherit; font-weight: 600; color: #fff; background: color-mix(in oklab, var(--cyan) calc(var(--k) * 100%), transparent); text-shadow: 0 1px 1px rgb(0 0 0 / 0.4); }
+.ic-heat-cell { width: 100%; min-width: 30px; height: 24px; border: 0; border-radius: 5px; cursor: pointer; font: inherit; font-weight: 700; color: #fff; /* Teal 700 to near-black: white text stays above 5:1 at every intensity, in every theme. */ background: color-mix(in srgb, #0e7490 calc(var(--k) * 100%), #1e293b); }
 .ic-heat-cell:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
 .ic-heat-zero { color: var(--muted); }
 .ic-table-wrap { overflow-x: auto; }

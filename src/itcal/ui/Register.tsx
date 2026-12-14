@@ -102,7 +102,7 @@ export function HeatStrip({ heat, onPick }: { heat: Heat; onPick: (cat: Category
               {c.counts.map((n, i) => (
                 <td key={heat.months[i]}>
                   {n > 0 ? (
-                    <button type="button" className="ic-heat-cell" style={{ ['--k' as string]: String(0.18 + 0.82 * (n / heat.max)) }} onClick={() => onPick(c.id, heat.months[i]!)} aria-label={`${c.label}, ${label(heat.months[i]!)}: ${n} date${n === 1 ? '' : 's'}`}>{n}</button>
+                    <button type="button" className="ic-heat-cell" style={{ ['--k' as string]: String(0.25 + 0.75 * (n / heat.max)) }} onClick={() => onPick(c.id, heat.months[i]!)} aria-label={`${c.label}, ${label(heat.months[i]!)}: ${n} date${n === 1 ? '' : 's'}`}>{n}</button>
                   ) : <span className="ic-heat-zero" aria-label="none">·</span>}
                 </td>
               ))}
