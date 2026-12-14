@@ -31,6 +31,7 @@ const S = {
   gProjects: { title: 'gcloud projects create (reference)', url: `${D}/sdk/gcloud/reference/projects/create` },
   projects: { title: 'Creating and managing projects', url: `${D}/resource-manager/docs/creating-managing-projects` },
   gBilling: { title: 'gcloud billing projects link (reference)', url: `${D}/sdk/gcloud/reference/billing/projects/link` },
+  gUndelete: { title: 'gcloud projects undelete (reference)', url: `${D}/sdk/gcloud/reference/projects/undelete` },
 }
 
 export const gcpOrganizationFoldersProjects: GuideSeed = {
@@ -141,7 +142,7 @@ export const gcpOrganizationFoldersProjects: GuideSeed = {
       watchOut: 'A project ID can’t be one that’s in use or was ever used, including by deleted projects, so pick a naming scheme first.',
       verify: { shell: 'bash', code: 'gcloud projects describe {{prefix}}-prod-app --format="value(parent.type,parent.id)"', expected: 'folder and the production folder ID.' },
       rollback: 'gcloud projects delete {{prefix}}-prod-app (soft-deleted; fully deleted after 30 days, and gcloud projects undelete brings it back before then).',
-      sources: [S.gProjects, S.gBilling, S.folders, S.projects],
+      sources: [S.gProjects, S.gBilling, S.folders, S.projects, S.gUndelete],
     },
     {
       key: 'defaults',

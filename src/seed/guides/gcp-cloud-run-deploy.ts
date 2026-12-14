@@ -21,7 +21,7 @@
  *   storage charges.
  * - gcloud CLI 570.0.0 help: run deploy (--image, --region, --service-account, --[no-]allow-unauthenticated,
  *   --[no-]invoker-iam-check, --no-traffic, --tag; sample image us-docker.pkg.dev/cloudrun/container/hello:latest),
- *   run services update-traffic, run revisions list, run services describe/delete, iam service-accounts create.
+ *   run services update (--[no-]invoker-iam-check, for an existing service), run services update-traffic, run revisions list, run services describe/delete, iam service-accounts create.
  * Not run here (no Google Cloud project); syntax checked with gcloud's own help.
  */
 import type { GuideSeed } from '.'
@@ -128,10 +128,10 @@ export const gcpCloudRunDeploy: GuideSeed = {
         breadcrumb: [{ item: 'Cloud Run' }, { item: '{{service}}' }, { item: 'Security tab' }],
         settings: [{ setting: 'Authentication', value: 'Allow public access' }],
       },
-      cli: { tool: 'gcloud', code: 'gcloud run deploy {{service}} --region={{region}} \\\n  --image=us-docker.pkg.dev/cloudrun/container/hello:latest --no-invoker-iam-check' },
+      cli: { tool: 'gcloud', code: 'gcloud run services update {{service}} --region={{region}} --no-invoker-iam-check' },
       watchOut: 'Skip this step for internal services; they stay private by default.',
       verify: { expected: 'curl "$URL" without a token now returns the page.' },
-      rollback: 'Deploy again with --invoker-iam-check (or select Require authentication) to make it private.',
+      rollback: 'gcloud run services update {{service}} --region={{region}} --invoker-iam-check (or select Require authentication, then Identity and Access Management (IAM)) makes it private again.',
       sources: [S.public, S.gDeploy],
     },
     {
