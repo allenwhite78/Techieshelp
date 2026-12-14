@@ -5,7 +5,8 @@
  */
 import { CATEGORIES, displayDate, type Category, type EventKind, type ItEvent, type Milestone, type ProductInfo } from './model'
 
-export const STORE_SCHEMA = 1
+/** 2 (14 Dec 2026): your own dates and notes and status per item. Files from schema 1 still import. */
+export const STORE_SCHEMA = 2
 
 // ---------- reader state ----------
 
@@ -15,7 +16,7 @@ export type Stack = { id: string; name: string; items: StackItem[]; createdAt: s
 /** Which milestone counts as "the deadline" for a product (handoff §5 "What counts"). */
 export type DeadlineChoice = 'mainstream' | 'support' | 'paid'
 export type GroupBy = 'horizon' | 'vendor' | 'category'
-export type ViewName = 'list' | 'month' | 'timeline'
+export type ViewName = 'list' | 'month' | 'timeline' | 'table'
 
 export type Filters = {
   q: string
@@ -35,6 +36,8 @@ export const DEFAULT_SETTINGS: Settings = { deadline: 'support', leadDays: 180, 
 export type SavedView = { id: string; name: string; filters: Filters; view: ViewName; groupBy: GroupBy; createdAt: string }
 
 // ---------- dates ----------
+
+import type { CustomEvent, ItemNote } from './register'
 
 const DAY = 86_400_000
 const toTime = (d: string) => Date.parse(`${d}T00:00:00Z`)
@@ -122,9 +125,10 @@ export function filterEvents(events: ItEvent[], f: Filters, stack: Stack | undef
     if (!f.showExpected && e.certainty === 'expected') return false
     if (f.categories.length && !f.categories.includes(e.category)) return false
     if (f.kinds.length && !f.kinds.includes(e.kind)) return false
-    if (f.stackOnly && !inStack(e, stack)) return false
+    // Your own dates are always yours, so "my stack only" keeps them.
+    if (f.stackOnly && e.kind !== 'own' && !inStack(e, stack)) return false
     if (q) {
-      const name = products?.get(e.product)?.name ?? e.product
+      const name = e.title ?? products?.get(e.product)?.name ?? e.product
       const hay = `${name} ${e.vendor} ${e.cycle ?? ''} ${e.product} ${CATEGORIES[e.category]}`.toLowerCase()
       if (!q.split(/\s+/).every((w) => hay.includes(w))) return false
     }
@@ -194,6 +198,7 @@ export function productStrip(productId: string, events: ItEvent[]): { cycle: str
 }
 
 export function eventTitle(e: ItEvent, products: Map<string, ProductInfo>): string {
+  if (e.title) return e.title
   const p = products.get(e.product)
   const cycle = e.cycle ? p?.cycles.find((c) => c.id === e.cycle)?.label ?? e.cycle : ''
   return [p?.name ?? e.product, cycle].filter(Boolean).join(' ')
@@ -262,10 +267,14 @@ export function parseImport(text: string, products: ProductInfo[]): ImportResult
 // ---------- the settings file (backup and moving devices) ----------
 
 export const SETTINGS_KIND = 'techieshelp-it-calendar-settings'
-export type SettingsFile = { kind: typeof SETTINGS_KIND; schema: number; exportedAt: string; stacks: Stack[]; views: SavedView[]; settings: Settings; activeStack?: string }
+export type SettingsFile = {
+  kind: typeof SETTINGS_KIND; schema: number; exportedAt: string; stacks: Stack[]; views: SavedView[]; settings: Settings; activeStack?: string
+  /** Schema 2: your own dates and notes and status per item. */
+  custom?: CustomEvent[]; notes?: ItemNote[]
+}
 
-export function exportSettings(stacks: Stack[], views: SavedView[], settings: Settings, activeStack: string | undefined, now = new Date()): SettingsFile {
-  return { kind: SETTINGS_KIND, schema: STORE_SCHEMA, exportedAt: now.toISOString(), stacks, views, settings, activeStack }
+export function exportSettings(stacks: Stack[], views: SavedView[], settings: Settings, activeStack: string | undefined, now = new Date(), extra: { custom?: CustomEvent[]; notes?: ItemNote[] } = {}): SettingsFile {
+  return { kind: SETTINGS_KIND, schema: STORE_SCHEMA, exportedAt: now.toISOString(), stacks, views, settings, activeStack, custom: extra.custom ?? [], notes: extra.notes ?? [] }
 }
 
 /** Check a settings file before importing it. Returns an error in plain English, or the file. */
@@ -278,7 +287,9 @@ export function readSettingsFile(text: string): { file?: SettingsFile; error?: s
   if (!Array.isArray(f.stacks) || !Array.isArray(f.views)) return { error: 'The file is incomplete.' }
   const okStack = (s: Stack) => typeof s?.id === 'string' && typeof s.name === 'string' && Array.isArray(s.items) && s.items.every((i) => typeof i?.product === 'string')
   if (!f.stacks.every(okStack)) return { error: 'A stack in the file is damaged.' }
-  return { file: { ...f, settings: { ...DEFAULT_SETTINGS, ...(f.settings ?? {}) } } as SettingsFile }
+  const custom = Array.isArray(f.custom) ? f.custom.filter((c) => typeof c?.id === 'string' && typeof c.title === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.date ?? '')) : []
+  const notes = Array.isArray(f.notes) ? f.notes.filter((n) => typeof n?.key === 'string' && typeof n.status === 'string') : []
+  return { file: { ...f, custom, notes, settings: { ...DEFAULT_SETTINGS, ...(f.settings ?? {}) } } as SettingsFile }
 }
 
 export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('')

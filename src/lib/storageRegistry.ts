@@ -140,7 +140,7 @@ export const STORAGE_REGISTRY: StorageEntry[] = [
     kind: 'indexedDB',
     category: 'functional',
     setBy: 'Techies Help',
-    purpose: 'The IT Calendar keeps your stacks (the products and versions you run), your saved views and your settings in this browser, so they’re there when you come back. Nothing is sent to our server; delete it with “Clear all data” in the IT Calendar, or by clearing your site data.',
+    purpose: 'The IT Calendar keeps your stacks (the products and versions you run), your saved views, your own dates, your notes and status per product, and your settings in this browser, so they’re there when you come back. Nothing is sent to our server; delete it with “Clear all data” in the IT Calendar, or by clearing your site data.',
     duration: 'Until you clear it',
     files: ['src/itcal/ui/store.ts', 'src/itcal/ui/lister.ts'],
   },
