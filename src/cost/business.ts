@@ -55,13 +55,16 @@ export const valueStem = (v: string) => VALUE_SYNONYMS[norm(v)] ?? norm(v)
 
 export type MergeSuggestion = { stem: string; to: string; from: { name: string; cost: number }[] }
 
-/** Groups of spellings that look like one thing; the name with the most spend is suggested as the merged name. */
+/**
+ * Groups of spellings that look like one thing. The suggested merged name is the plain full word if one of the
+ * spellings is exactly that ("production", "environment"), else the spelling with the most spend.
+ */
 export function suggestMerges(items: { name: string; cost: number }[], stem: (s: string) => string): MergeSuggestion[] {
   const by = new Map<string, { name: string; cost: number }[]>()
   for (const it of items) { if (!it.name) continue; const k = stem(it.name); by.set(k, [...(by.get(k) ?? []), it]) }
   return [...by.entries()]
     .filter(([, v]) => v.length > 1)
-    .map(([k, v]) => { const sorted = [...v].sort((a, b) => b.cost - a.cost || a.name.localeCompare(b.name)); return { stem: k, to: sorted[0]!.name, from: sorted } })
+    .map(([k, v]) => { const sorted = [...v].sort((a, b) => b.cost - a.cost || a.name.localeCompare(b.name)); return { stem: k, to: sorted.find((x) => x.name === k)?.name ?? sorted[0]!.name, from: sorted } })
     .sort((a, b) => b.from.reduce((t, x) => t + x.cost, 0) - a.from.reduce((t, x) => t + x.cost, 0))
 }
 
@@ -271,9 +274,9 @@ export async function commitments(e: SqlEngine, f: CostFilters, s: CostProject['
        strftime(MAX(x_CommitmentEndDate), '%Y-%m-%d') AS ends,
        COALESCE(SUM(EffectiveCost) FILTER (WHERE LOWER(COALESCE(CommitmentDiscountStatus, '')) = 'used'), 0)::DOUBLE AS used,
        COALESCE(SUM(EffectiveCost) FILTER (WHERE LOWER(COALESCE(CommitmentDiscountStatus, '')) = 'unused'), 0)::DOUBLE AS unused,
-       strftime(MIN(ChargePeriodStart), '%Y-%m-%d') AS first
+       (SELECT strftime(MIN(c2.ChargePeriodStart), '%Y-%m-%d') FROM ${COSTS_TABLE} c2 WHERE c2.CommitmentDiscountId = ${COSTS_TABLE}.CommitmentDiscountId) AS first
      FROM ${COSTS_TABLE} WHERE ${whereFor(f, s)} AND ${PERIOD_EXPR} = ${lit(period)} AND CommitmentDiscountId IS NOT NULL
-     GROUP BY 1 ORDER BY used + unused DESC, id`,
+     GROUP BY CommitmentDiscountId ORDER BY used + unused DESC, id`,
   )
   return rows.map((r) => {
     const ends = r.ends ?? typed[r.id]

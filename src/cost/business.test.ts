@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import { nodeEngine } from '../engines/sql/node'
 import { importFile } from './import/import'
 import { sampleCsv } from './sample'
@@ -64,7 +62,8 @@ describe('tag merges', () => {
     expect(keyStem('Env')).toBe(keyStem('environment'))
     expect(valueStem('Prod')).toBe(valueStem('production'))
     const s = suggestMerges([{ name: 'Env', cost: 10 }, { name: 'env', cost: 5 }, { name: 'environment', cost: 2 }, { name: 'team', cost: 20 }], keyStem)
-    expect(s).toEqual([{ stem: 'environment', to: 'Env', from: [{ name: 'Env', cost: 10 }, { name: 'env', cost: 5 }, { name: 'environment', cost: 2 }] }])
+    expect(s).toEqual([{ stem: 'environment', to: 'environment', from: [{ name: 'Env', cost: 10 }, { name: 'env', cost: 5 }, { name: 'environment', cost: 2 }] }])
+    expect(suggestMerges([{ name: 'Prod', cost: 10 }, { name: 'prod', cost: 5 }], valueStem)[0]!.to).toBe('Prod')
     expect(canonicalKeys(['Env', 'env', 'team'], { keys: [{ id: 'k', to: 'Environment', from: ['Env', 'env'] }], values: [] })).toEqual(['Environment', 'team'])
   })
   it('merged keys raise coverage on the sample', async () => {
@@ -77,7 +76,7 @@ describe('tag merges', () => {
     expect(after[0]!.share).toBeGreaterThan(before[0]!.share)
     expect(after[0]!.share).toBeLessThan(1)
     const values = await rawValueSpend(e, NO_FILTERS, DEFAULT_SETTINGS, LAST, 'Environment', rules)
-    expect(values.map((v) => v.name).sort()).toEqual(['dev', 'prod'])
+    expect(values.map((v) => v.name).sort()).toEqual(['Production', 'dev', 'prod', 'production'])
     expect(tagValueExpr('Environment', { ...rules, values: [{ id: 'v', key: 'Environment', to: 'production', from: ['prod'] }] })).toContain("THEN 'production'")
   }, 60_000)
 })
@@ -111,7 +110,8 @@ describe('commitments on the sample', () => {
   it('finds the Savings Plan and the reservation ending soon, with utilisation and coverage', async () => {
     const e = await sample()
     const c = await commitments(e, NO_FILTERS, DEFAULT_SETTINGS, LAST)
-    expect(c.map((x) => [x.id, x.type, x.ends, x.endsFromBill])).toEqual([['sp-compute-1', 'Savings Plan', '2027-10-31', true], ['ri-vm-erp', 'Reservation', '2026-12-31', true]])
+    expect(c.map((x) => [x.id, x.name, x.type, x.ends, x.endsFromBill])).toEqual([['sp-compute-1', 'Compute Savings Plan, 1 year', 'Savings Plan', '2027-10-31', true], ['ri-vm-erp', 'ERP VM reservation', 'Reservation', '2026-12-31', true]])
+    expect(c.find((x) => x.id === 'ri-vm-erp')?.firstSeen).toBe('2026-06-01')
     for (const x of c) { expect(x.utilisation).toBeGreaterThan(0.5); expect(x.utilisation).toBeLessThanOrEqual(1) }
     expect(daysUntil('2026-12-31', '2026-12-14')).toBe(17)
     const cov = await commitmentCoverage(e, NO_FILTERS, DEFAULT_SETTINGS, LAST)

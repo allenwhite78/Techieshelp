@@ -5,7 +5,7 @@
  *
  * Its story, so every view has something to show (quality bar §4): a new data pipeline in month 5 (EC2 in
  * eu-west-2), a Compute Savings Plan from month 6 that lowers the bill against list price, a CloudFront spike on one day of the
- * last month, tag variants (Env / env / environment) and some untagged spend, a credit, tax and a refund, and an Azure VM
+ * last month, tag variants (Env / env / environment; prod / Production / production) and some untagged spend, a credit, tax and a refund, and an Azure VM
  * reservation (monthly payments) that ends about six weeks after the last month, so the commitments view has one
  * ending soon. End dates go in our own FOCUS custom column `x_CommitmentEndDate`.
  */
@@ -14,11 +14,13 @@ type Res = { provider: 'AWS' | 'Microsoft'; account: string; accountName: string
 
 const AWS_BA = '111111111111'
 const AZ_BA = 'contoso-mca-profile'
+const SP_NAME = 'Compute Savings Plan, 1 year'
+const RI_NAME = 'ERP VM reservation'
 
 const RESOURCES: Res[] = [
   { provider: 'AWS', account: '222222222222', accountName: 'contoso-web', service: 'Amazon EC2', region: 'eu-west-2', id: 'i-web-01', daily: 18.4, tags: '{"Env":"prod","team":"web"}', unit: 'Hours' },
-  { provider: 'AWS', account: '222222222222', accountName: 'contoso-web', service: 'Amazon EC2', region: 'eu-west-2', id: 'i-web-02', daily: 18.4, tags: '{"env":"prod","team":"web"}', unit: 'Hours' },
-  { provider: 'AWS', account: '222222222222', accountName: 'contoso-web', service: 'Amazon CloudFront', region: 'global', id: 'E2CONTOSO', daily: 6.2, tags: '{"environment":"prod","team":"web"}', unit: 'GB' },
+  { provider: 'AWS', account: '222222222222', accountName: 'contoso-web', service: 'Amazon EC2', region: 'eu-west-2', id: 'i-web-02', daily: 18.4, tags: '{"env":"Production","team":"web"}', unit: 'Hours' },
+  { provider: 'AWS', account: '222222222222', accountName: 'contoso-web', service: 'Amazon CloudFront', region: 'global', id: 'E2CONTOSO', daily: 6.2, tags: '{"environment":"production","team":"web"}', unit: 'GB' },
   { provider: 'AWS', account: '222222222222', accountName: 'contoso-web', service: 'Amazon S3', region: 'eu-west-2', id: 'contoso-assets', daily: 3.1, tags: '{"Env":"prod","team":"web"}', unit: 'GB-Mo' },
   { provider: 'AWS', account: '222222222222', accountName: 'contoso-web', service: 'Amazon RDS', region: 'eu-west-2', id: 'db-orders', daily: 24.0, tags: '{"Env":"prod","team":"orders"}', unit: 'Hours' },
   { provider: 'AWS', account: '333333333333', accountName: 'contoso-data', service: 'AWS Lambda', region: 'eu-west-2', id: 'fn-ingest', daily: 4.7, tags: '{"Env":"prod","team":"data"}', unit: 'GB-Seconds' },
@@ -42,7 +44,7 @@ const pence = (x: number) => (Math.round(x * 100) / 100).toFixed(2)
 const iso = (d: Date) => d.toISOString().slice(0, 16) + ':00Z'
 const q = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s)
 
-const HEADER = ['BillingAccountId', 'BillingAccountName', 'SubAccountId', 'SubAccountName', 'BillingCurrency', 'BillingPeriodStart', 'BillingPeriodEnd', 'ChargePeriodStart', 'ChargePeriodEnd', 'ChargeCategory', 'ChargeClass', 'ChargeDescription', 'ServiceName', 'RegionId', 'ResourceId', 'ResourceName', 'Tags', 'CommitmentDiscountId', 'CommitmentDiscountType', 'CommitmentDiscountStatus', 'ConsumedQuantity', 'ConsumedUnit', 'BilledCost', 'EffectiveCost', 'ListCost', 'ProviderName', 'InvoiceIssuerName', 'x_CommitmentEndDate']
+const HEADER = ['BillingAccountId', 'BillingAccountName', 'SubAccountId', 'SubAccountName', 'BillingCurrency', 'BillingPeriodStart', 'BillingPeriodEnd', 'ChargePeriodStart', 'ChargePeriodEnd', 'ChargeCategory', 'ChargeClass', 'ChargeDescription', 'ServiceName', 'RegionId', 'ResourceId', 'ResourceName', 'Tags', 'CommitmentDiscountId', 'CommitmentDiscountName', 'CommitmentDiscountType', 'CommitmentDiscountStatus', 'ConsumedQuantity', 'ConsumedUnit', 'BilledCost', 'EffectiveCost', 'ListCost', 'ProviderName', 'InvoiceIssuerName', 'x_CommitmentEndDate']
 
 /** Months (YYYY-MM) the sample covers: the six complete months before `anchor`. */
 export function sampleMonths(anchor: Date): string[] {
@@ -88,12 +90,12 @@ export function sampleCsv(anchor = new Date()): string {
         // Every month: a one-year Azure reservation (paid monthly) covers the ERP VM at 55% of the pay-as-you-go rate.
         const reserved = res.id === 'vm-erp-01'
         if (reserved) riEffective += Number(pence(cost * 0.55))
-        const commitment = covered ? { id: 'sp-compute-1', type: 'Savings Plan', ends: SP_ENDS, rate: 0.72 } : reserved ? { id: 'ri-vm-erp', type: 'Reservation', ends: RI_ENDS, rate: 0.55 } : null
+        const commitment = covered ? { id: 'sp-compute-1', name: SP_NAME, type: 'Savings Plan', ends: SP_ENDS, rate: 0.72 } : reserved ? { id: 'ri-vm-erp', name: RI_NAME, type: 'Reservation', ends: RI_ENDS, rate: 0.55 } : null
         row({
           BillingAccountId: ba, BillingAccountName: res.provider === 'AWS' ? 'Contoso AWS' : 'Contoso Azure', SubAccountId: res.account, SubAccountName: res.accountName,
           BillingCurrency: 'GBP', BillingPeriodStart: iso(start), BillingPeriodEnd: iso(end), ChargePeriodStart: iso(day), ChargePeriodEnd: iso(new Date(+day + 86_400_000)),
           ChargeCategory: 'Usage', ChargeDescription: `${res.service} usage`, ServiceName: res.service, RegionId: res.region, ResourceId: res.id, ResourceName: res.id, Tags: res.tags,
-          CommitmentDiscountId: commitment?.id ?? '', CommitmentDiscountType: commitment?.type ?? '', CommitmentDiscountStatus: commitment ? 'Used' : '', x_CommitmentEndDate: commitment?.ends ?? '',
+          CommitmentDiscountId: commitment?.id ?? '', CommitmentDiscountName: commitment?.name ?? '', CommitmentDiscountType: commitment?.type ?? '', CommitmentDiscountStatus: commitment ? 'Used' : '', x_CommitmentEndDate: commitment?.ends ?? '',
           ConsumedQuantity: res.unit === 'Hours' ? '24' : pence(cost * 10), ConsumedUnit: res.unit,
           BilledCost: commitment ? '0.00' : billed, EffectiveCost: commitment ? pence(cost * commitment.rate) : billed, ListCost: billed,
           ProviderName: res.provider, InvoiceIssuerName: res.provider,
@@ -104,11 +106,11 @@ export function sampleCsv(anchor = new Date()): string {
       // The plan's monthly commitment, billed on the payer account; the part not used by covered usage is its
       // effective cost (unused commitment).
       const commitment = 3050
-      row({ BillingAccountId: AWS_BA, BillingAccountName: 'Contoso AWS', SubAccountId: AWS_BA, SubAccountName: 'contoso-payer', BillingCurrency: 'GBP', BillingPeriodStart: iso(start), BillingPeriodEnd: iso(end), ChargePeriodStart: iso(start), ChargePeriodEnd: iso(end), ChargeCategory: 'Purchase', ChargeDescription: 'Compute Savings Plan, 1 year, no upfront', ServiceName: 'Savings Plans', CommitmentDiscountId: 'sp-compute-1', CommitmentDiscountType: 'Savings Plan', CommitmentDiscountStatus: 'Unused', x_CommitmentEndDate: SP_ENDS, BilledCost: commitment.toFixed(2), EffectiveCost: Math.max(0, commitment - coveredEffective).toFixed(2), ProviderName: 'AWS', InvoiceIssuerName: 'AWS' })
+      row({ BillingAccountId: AWS_BA, BillingAccountName: 'Contoso AWS', SubAccountId: AWS_BA, SubAccountName: 'contoso-payer', BillingCurrency: 'GBP', BillingPeriodStart: iso(start), BillingPeriodEnd: iso(end), ChargePeriodStart: iso(start), ChargePeriodEnd: iso(end), ChargeCategory: 'Purchase', ChargeDescription: 'Compute Savings Plan, 1 year, no upfront', ServiceName: 'Savings Plans', CommitmentDiscountId: 'sp-compute-1', CommitmentDiscountName: SP_NAME, CommitmentDiscountType: 'Savings Plan', CommitmentDiscountStatus: 'Unused', x_CommitmentEndDate: SP_ENDS, BilledCost: commitment.toFixed(2), EffectiveCost: Math.max(0, commitment - coveredEffective).toFixed(2), ProviderName: 'AWS', InvoiceIssuerName: 'AWS' })
     }
     // The reservation's monthly payment; what covered usage didn't use is its unused (effective) cost.
     const riFee = 590
-    row({ BillingAccountId: AZ_BA, BillingAccountName: 'Contoso Azure', SubAccountId: 'sub-prod', SubAccountName: 'Contoso Prod', BillingCurrency: 'GBP', BillingPeriodStart: iso(start), BillingPeriodEnd: iso(end), ChargePeriodStart: iso(start), ChargePeriodEnd: iso(end), ChargeCategory: 'Purchase', ChargeDescription: 'Reserved VM instance, 1 year, monthly payment', ServiceName: 'Virtual Machines', RegionId: 'uksouth', CommitmentDiscountId: 'ri-vm-erp', CommitmentDiscountType: 'Reservation', CommitmentDiscountStatus: 'Unused', x_CommitmentEndDate: RI_ENDS, BilledCost: riFee.toFixed(2), EffectiveCost: Math.max(0, riFee - riEffective).toFixed(2), ProviderName: 'Microsoft', InvoiceIssuerName: 'Microsoft' })
+    row({ BillingAccountId: AZ_BA, BillingAccountName: 'Contoso Azure', SubAccountId: 'sub-prod', SubAccountName: 'Contoso Prod', BillingCurrency: 'GBP', BillingPeriodStart: iso(start), BillingPeriodEnd: iso(end), ChargePeriodStart: iso(start), ChargePeriodEnd: iso(end), ChargeCategory: 'Purchase', ChargeDescription: 'Reserved VM instance, 1 year, monthly payment', ServiceName: 'Virtual Machines', RegionId: 'uksouth', CommitmentDiscountId: 'ri-vm-erp', CommitmentDiscountName: RI_NAME, CommitmentDiscountType: 'Reservation', CommitmentDiscountStatus: 'Unused', x_CommitmentEndDate: RI_ENDS, BilledCost: riFee.toFixed(2), EffectiveCost: Math.max(0, riFee - riEffective).toFixed(2), ProviderName: 'Microsoft', InvoiceIssuerName: 'Microsoft' })
     const tax = (p: 'AWS' | 'Microsoft') => row({ BillingAccountId: p === 'AWS' ? AWS_BA : AZ_BA, BillingAccountName: p === 'AWS' ? 'Contoso AWS' : 'Contoso Azure', BillingCurrency: 'GBP', BillingPeriodStart: iso(start), BillingPeriodEnd: iso(end), ChargePeriodStart: iso(start), ChargePeriodEnd: iso(end), ChargeCategory: 'Tax', ChargeDescription: 'VAT', ServiceName: p === 'AWS' ? 'Tax' : 'Tax', BilledCost: p === 'AWS' ? '412.50' : '398.20', EffectiveCost: p === 'AWS' ? '412.50' : '398.20', ProviderName: p, InvoiceIssuerName: p })
     tax('AWS'); tax('Microsoft')
     if (mi === 2) row({ BillingAccountId: AWS_BA, BillingAccountName: 'Contoso AWS', SubAccountId: '222222222222', SubAccountName: 'contoso-web', BillingCurrency: 'GBP', BillingPeriodStart: iso(start), BillingPeriodEnd: iso(end), ChargePeriodStart: iso(start), ChargePeriodEnd: iso(end), ChargeCategory: 'Credit', ChargeDescription: 'Promotional credit', ServiceName: 'Amazon EC2', BilledCost: '-150.00', EffectiveCost: '-150.00', ProviderName: 'AWS', InvoiceIssuerName: 'AWS' })
