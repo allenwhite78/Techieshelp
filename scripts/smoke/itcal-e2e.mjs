@@ -67,14 +67,38 @@ await page.waitForTimeout(300)
 check(/Saved views \(1\)/.test(await page.getByRole('button', { name: /^Saved views/ }).innerText()), 'view saved')
 
 // .ics download.
-await page.locator('.ic-more summary').click()
+await page.locator('.ic-more:not(.ic-export) summary').click()
 const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Add my stack to my calendar/ }).click()])
 const ics = await readFile(await dl.path(), 'utf8')
 const vevents = (ics.match(/BEGIN:VEVENT/g) ?? []).length
 check(ics.startsWith('BEGIN:VCALENDAR') && vevents > 5 && ics.includes('BEGIN:VALARM'), `stack .ics has ${vevents} events with reminders`)
 
+// Exports (K4b): each downloads (or opens, for PDF) and has the right signature.
+for (const [label, ext, sig] of [
+  ['Excel workbook', 'xlsx', (b) => b[0] === 0x50 && b[1] === 0x4b],
+  ['Word report', 'docx', (b) => b[0] === 0x50 && b[1] === 0x4b],
+  ['PowerPoint briefing', 'pptx', (b) => b[0] === 0x50 && b[1] === 0x4b],
+  ['CSV', 'csv', (b) => b.toString('utf8').includes('Date,Date shown,Precision')],
+  ['Timeline picture (PNG)', 'png', (b) => b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47],
+  ['JSON', 'json', (b) => JSON.parse(b.toString('utf8')).schema === 1],
+]) {
+  await page.locator('.ic-export summary').click()
+  const [d] = await Promise.all([page.waitForEvent('download', { timeout: 60_000 }), page.getByRole('menuitem', { name: new RegExp(label.replace(/[()]/g, '.')) }).click()])
+  const buf = await readFile(await d.path())
+  check(d.suggestedFilename().endsWith(`.${ext}`) && sig(buf) && buf.length > 200, `${label} export (${Math.round(buf.length / 1024)} KB)`)
+  if (SHOTS) await (await import('node:fs/promises')).writeFile(`${SHOTS}/${d.suggestedFilename()}`, buf)
+}
+{
+  await page.locator('.ic-export summary').click()
+  const [popup] = await Promise.all([page.waitForEvent('popup'), page.getByRole('menuitem', { name: /PDF report/ }).click()])
+  await popup.waitForLoadState()
+  check(await popup.locator('h1').innerText().then((t) => /IT lifecycle report/.test(t)), 'PDF report opens ready to print')
+  if (SHOTS) await popup.pdf({ path: `${SHOTS}/report.pdf`, format: 'A4' })
+  await popup.close()
+}
+
 // Settings file.
-await page.locator('.ic-more summary').click()
+await page.locator('.ic-more:not(.ic-export) summary').click()
 const [dl2] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download settings' }).click()])
 const settings = JSON.parse(await readFile(await dl2.path(), 'utf8'))
 check(settings.stacks?.length === 1 && settings.views?.length === 1, 'settings file has the stack and the view')
@@ -102,7 +126,7 @@ check(!offsite.length, `no off-site requests${offsite.length ? `: ${offsite.slic
 
 // Clear all data.
 page.once('dialog', (d) => d.accept())
-await page.locator('.ic-more summary').click()
+await page.locator('.ic-more:not(.ic-export) summary').click()
 await page.getByRole('button', { name: 'Settings', exact: true }).click()
 await page.getByRole('button', { name: /Clear all data|Delete all/ }).click()
 await page.waitForTimeout(500)
