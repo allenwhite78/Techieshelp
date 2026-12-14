@@ -38,7 +38,7 @@ const S = {
   inherit: { title: 'Policy Inheritance', url: `${D}/Identity/policieshow/Policy_Inheritance.htm` },
   attach: { title: 'Policy Attachment', url: `${D}/Identity/policieshow/Policy_Attachment.htm` },
   common: { title: 'Common Policies', url: `${D}/Identity/Concepts/commonpolicies.htm` },
-  verbs: { title: 'Verbs', url: `${D}/Identity/policyreference/policyreference_topic-Verbs.htm` },
+  verbs: { title: 'Verbs', url: `${D}/Identity/policieshow/Verbs.htm` },
   createPolicy: { title: 'Creating a Policy', url: `${D}/Identity/policymgmt/managingpolicies_topic-To_create_a_policy.htm` },
   audit: { title: 'Listing Audit Log Events', url: `${D}/Audit/Tasks/listing-log-events.htm` },
   cCreate: { title: 'oci iam compartment create (reference)', url: `${CLI}/iam/compartment/create.html` },
