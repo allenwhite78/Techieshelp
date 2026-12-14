@@ -42,6 +42,7 @@ export const COST_COLUMNS = [
   ['EffectiveCost', 'DECIMAL(38,10)'],
   ['ListCost', 'DECIMAL(38,10)'],
   ['InvoiceId', 'VARCHAR'],
+  ['x_CommitmentEndDate', 'TIMESTAMP'],
   ['x_ChargeKind', 'VARCHAR'],
   ['x_SourceFile', 'VARCHAR'],
   ['x_SourceFormat', 'VARCHAR'],

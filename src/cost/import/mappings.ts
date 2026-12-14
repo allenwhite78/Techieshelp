@@ -43,7 +43,7 @@ function focus({ headers, source, sourceName, format }: MappingInput): Mapping {
     ${col('ServiceName')}, ${col('RegionId', 'RegionName')} AS RegionId, ${col('ResourceId')}, ${col('ResourceName')}, ${col('Tags')},
     ${col('CommitmentDiscountId')}, ${col('CommitmentDiscountName')}, ${col('CommitmentDiscountType')}, ${col('CommitmentDiscountStatus')},
     ${money(col('ConsumedQuantity'))}, ${col('ConsumedUnit')},
-    ${money(col('BilledCost'))}, ${money(col('EffectiveCost'))}, ${money(col('ListCost'))}, ${col('InvoiceId')},
+    ${money(col('BilledCost'))}, ${money(col('EffectiveCost'))}, ${money(col('ListCost'))}, ${col('InvoiceId')}, ${ts(col('x_CommitmentEndDate'))} AS x_CommitmentEndDate,
     CASE WHEN ${is(cls, 'Correction')} THEN 'refund' WHEN ${is(cat, 'Usage')} THEN 'usage' WHEN ${is(cat, 'Purchase')} THEN 'purchase'
       WHEN ${is(cat, 'Tax')} THEN 'tax' WHEN ${is(cat, 'Credit')} THEN 'credit' ELSE 'adjustment' END AS x_ChargeKind,
     ${lit(sourceName)} AS x_SourceFile, ${lit(format)} AS x_SourceFormat
@@ -80,9 +80,9 @@ function awsCur2({ headers, source, sourceName, format }: MappingInput): Mapping
     ${col('line_item_resource_id')} AS ResourceId,
     NULLIF(REGEXP_EXTRACT(COALESCE(${col('line_item_resource_id')}, ''), '([^/:]+)$', 1), '') AS ResourceName,
     ${col('resource_tags', 'tags')} AS Tags,
-    CASE WHEN ${is(type, 'DiscountedUsage', 'RIFee')} THEN ${riArn} WHEN ${is(type, 'SavingsPlanCoveredUsage', 'SavingsPlanRecurringFee', 'SavingsPlanUpfrontFee', 'SavingsPlanNegation')} THEN ${spArn} END AS CommitmentDiscountId,
+    CASE WHEN ${is(type, 'DiscountedUsage', 'RIFee')} OR (${is(type, 'Fee')} AND ${riArn} IS NOT NULL) THEN ${riArn} WHEN ${is(type, 'SavingsPlanCoveredUsage', 'SavingsPlanRecurringFee', 'SavingsPlanUpfrontFee', 'SavingsPlanNegation')} THEN ${spArn} END AS CommitmentDiscountId,
     NULL::VARCHAR AS CommitmentDiscountName,
-    CASE WHEN ${is(type, 'DiscountedUsage', 'RIFee')} THEN 'Reservation' WHEN ${is(type, 'SavingsPlanCoveredUsage', 'SavingsPlanRecurringFee', 'SavingsPlanUpfrontFee', 'SavingsPlanNegation')} THEN 'Savings Plan' END AS CommitmentDiscountType,
+    CASE WHEN ${is(type, 'DiscountedUsage', 'RIFee')} OR (${is(type, 'Fee')} AND ${riArn} IS NOT NULL) THEN 'Reservation' WHEN ${is(type, 'SavingsPlanCoveredUsage', 'SavingsPlanRecurringFee', 'SavingsPlanUpfrontFee', 'SavingsPlanNegation')} THEN 'Savings Plan' END AS CommitmentDiscountType,
     CASE WHEN ${is(type, 'DiscountedUsage', 'SavingsPlanCoveredUsage')} THEN 'Used' END AS CommitmentDiscountStatus,
     CASE WHEN ${is(type, 'Usage', 'DiscountedUsage', 'SavingsPlanCoveredUsage')} THEN ${money(col('line_item_usage_amount'))} END AS ConsumedQuantity,
     ${col('pricing_unit')} AS ConsumedUnit,
@@ -97,6 +97,7 @@ function awsCur2({ headers, source, sourceName, format }: MappingInput): Mapping
       ELSE ${unblended} END AS EffectiveCost,
     ${money(col('pricing_public_on_demand_cost'))} AS ListCost,
     ${col('bill_invoice_id')} AS InvoiceId,
+    COALESCE(${ts(col('reservation_end_time'))}, ${ts(col('savings_plan_end_time'))}) AS x_CommitmentEndDate,
     CASE WHEN ${is(type, 'Refund')} THEN 'refund' WHEN ${is(type, 'Tax')} THEN 'tax' WHEN ${is(type, 'Credit', 'Discount', 'BundledDiscount')} THEN 'credit'
       WHEN ${is(type, 'Fee', 'RIFee', 'SavingsPlanUpfrontFee', 'SavingsPlanRecurringFee', 'FlateRateSubscription')} THEN 'purchase'
       WHEN ${is(type, 'Usage', 'DiscountedUsage', 'SavingsPlanCoveredUsage', 'SavingsPlanNegation')} THEN 'usage' ELSE 'adjustment' END AS x_ChargeKind,
@@ -151,6 +152,7 @@ function azure({ headers, source, sourceName, format }: MappingInput): Mapping {
     CASE WHEN ${is(chargeType, 'Purchase', 'Refund')} AND ${commitment} THEN ${zero} ELSE ${cost} END AS EffectiveCost,
     ${money(col('PaygCostInBillingCurrency'))} AS ListCost,
     ${col('InvoiceId')} AS InvoiceId,
+    NULL::TIMESTAMP AS x_CommitmentEndDate,
     CASE WHEN ${is(chargeType, 'Refund')} THEN 'refund' WHEN ${is(chargeType, 'Tax')} THEN 'tax' WHEN ${is(chargeType, 'Credit')} THEN 'credit'
       WHEN ${is(chargeType, 'Purchase')} THEN 'purchase' WHEN ${is(chargeType, 'Usage', 'UnusedReservation', 'UnusedSavingsPlan')} THEN 'usage' ELSE 'adjustment' END AS x_ChargeKind,
     ${lit(sourceName)} AS x_SourceFile, ${lit(format)} AS x_SourceFormat

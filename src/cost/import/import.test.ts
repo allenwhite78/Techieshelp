@@ -77,3 +77,13 @@ describe('Cost Explorer import and reconciliation (to the penny)', () => {
     expect(detectFormat(['a', 'b'])).toMatchObject({ unsupported: expect.stringMatching(/couldn’t recognise/) })
   })
 })
+
+describe('commitment end dates', () => {
+  it('AWS CUR 2.0 carries reservation and Savings Plan end dates', async () => {
+    const e = await nodeEngine()
+    const r = await importFile(e, 'aws', fixture('aws-cur2.csv'))
+    if (!r.ok) throw new Error(r.error)
+    const ends = await e.query<{ t: string; d: string }>("SELECT DISTINCT CommitmentDiscountType t, strftime(x_CommitmentEndDate, '%Y-%m-%d') d FROM costs WHERE x_CommitmentEndDate IS NOT NULL ORDER BY 1")
+    expect(ends).toEqual([{ t: 'Reservation', d: '2027-03-31' }, { t: 'Savings Plan', d: '2027-11-30' }])
+  }, 60_000)
+})
