@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-81 of 101 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+81 of 103 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -991,9 +991,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 96 | **FortiGate to AWS site-to-site VPN with BGP** <br>`/guides/fortigate-aws-site-to-site-vpn` | G4 | integrate | ✅ Live |
 | 97 | **Google Workspace single sign-on with Microsoft Entra ID** 🔒 <br>`/guides/google-workspace-sso-entra-id` | G5 | integrate | 🛠 In development |
 | 98 | **GitHub Enterprise Cloud SAML SSO with Microsoft Entra ID** 🔒 <br>`/guides/github-enterprise-sso-entra-id` | G5 | integrate | 🛠 In development |
-| 99 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 100 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 101 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 99 | **Atlassian Cloud single sign-on with Microsoft Entra ID** 🔒 <br>`/guides/atlassian-cloud-sso-entra-id` | G5 | integrate | 🛠 In development |
+| 100 | **Slack single sign-on with Microsoft Entra ID** 🔒 <br>`/guides/slack-sso-entra-id` | G5 | integrate | 🛠 In development |
+| 101 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 102 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 103 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
