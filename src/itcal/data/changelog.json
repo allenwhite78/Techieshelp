@@ -1,1 +1,23 @@
-[]
+[
+ {
+  "id": "windows/10-1607-e-lts/esu-end",
+  "from": "2029-10-13",
+  "to": "2029-10-09",
+  "accepted": "2026-12-14",
+  "note": "Checked against Microsoft's lifecycle page on 14 Dec 2026: ESU Year 3 ends on the second Tuesday (Microsoft Learn lifecycle)."
+ },
+ {
+  "id": "windows/10-21h2-e-lts/esu-end",
+  "from": "2030-01-12",
+  "to": "2030-01-08",
+  "accepted": "2026-12-14",
+  "note": "Checked against Microsoft's lifecycle page on 14 Dec 2026: ESU Year 3 ends on the second Tuesday (Microsoft Learn lifecycle)."
+ },
+ {
+  "id": "windows-server/2016/esu-end",
+  "from": "2030-01-12",
+  "to": "2030-01-08",
+  "accepted": "2026-12-14",
+  "note": "Checked against Microsoft's lifecycle page on 14 Dec 2026: ESU Year 3 ends on the second Tuesday (Microsoft Learn lifecycle)."
+ }
+]
