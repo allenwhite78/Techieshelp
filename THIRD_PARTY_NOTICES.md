@@ -27,3 +27,11 @@ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEM
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
 OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
+
+## DuckDB-Wasm
+
+Cloud Cost Explorer's SQL engine is DuckDB compiled to WebAssembly (`@duckdb/duckdb-wasm`, https://github.com/duckdb/duckdb-wasm). The engine files are served from our own site (`/engines/duckdb/<version>/`) and run in the reader's browser. Licence: MIT, as declared in the package. DuckDB itself is MIT-licensed by the DuckDB Foundation (https://github.com/duckdb/duckdb/blob/main/LICENSE).
+
+## hyparquet and hyparquet-compressors
+
+Cloud Cost Explorer reads Parquet bill files in the browser with hyparquet and hyparquet-compressors (https://github.com/hyparam/hyparquet). Licence: MIT.

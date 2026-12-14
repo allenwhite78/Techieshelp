@@ -24,7 +24,8 @@ async function start(onProgress?: (p: LoadProgress) => void): Promise<SqlEngine>
   return {
     async register(name, data) {
       const p = importPath(name)
-      await db.registerFileBuffer(p, data)
+      // A copy: the worker takes ownership of the buffer it's given, which would empty the caller's.
+      await db.registerFileBuffer(p, data.slice())
       return p
     },
     async unregister(p) { await db.dropFile(p) },

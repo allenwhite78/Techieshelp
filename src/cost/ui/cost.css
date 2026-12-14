@@ -1,0 +1,41 @@
+/* Cloud Cost Explorer (C1). Same family as the IT Calendar: the site's theme variables and the studio bar. */
+.ce-app { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+.ce-pad { padding: 40px; }
+.ce-bar { flex-wrap: wrap; gap: 8px; }
+.ce-bar select { max-width: 240px; }
+.ce-beta { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line-2); margin-left: 4px; vertical-align: middle; }
+.ce-privacy { margin: 0; padding: 6px 16px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line-2); }
+.ce-progress, .ce-status { margin: 8px 16px 0; padding: 8px 12px; border-radius: 8px; background: color-mix(in oklab, var(--cyan) 10%, transparent); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.ce-progress progress { flex: 1; min-width: 160px; }
+.ce-main { flex: 1; padding: 12px 16px 24px; display: grid; gap: 16px; align-content: start; max-width: 1200px; width: 100%; margin: 0 auto; }
+.ce-main.dragging { outline: 2px dashed var(--cyan); outline-offset: -6px; }
+.ce-welcome { padding: 20px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); }
+.ce-welcome h2 { margin: 0 0 6px; font-size: 20px; }
+.ce-drop { margin: 14px 0; padding: 36px 16px; border: 2px dashed var(--line-2); border-radius: 12px; text-align: center; cursor: pointer; }
+.ce-drop:hover, .ce-drop:focus-visible { border-color: var(--cyan); outline: none; }
+.ce-card { padding: 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); min-width: 0; }
+.ce-card-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.ce-card h2 { margin: 0; font-size: 17px; }
+.ce-controls { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; }
+.ce-controls label { display: inline-flex; gap: 6px; align-items: center; }
+.ce-headline { font-size: 18px; margin: 12px 0 8px; }
+.ce-change { font-size: 15px; }
+.ce-change.up { color: #f0883e; }
+.ce-change.down { color: #3fb950; }
+.ce-table-wrap { overflow-x: auto; }
+.ce-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ce-table th, .ce-table td { padding: 6px 8px; border-bottom: 1px solid var(--line-2); text-align: left; white-space: nowrap; }
+.ce-table thead th { font-size: 12px; color: var(--muted); font-weight: 600; }
+.ce-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ce-files { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; }
+.ce-files li { padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 10px; }
+.ce-files li.missing { border-style: dashed; }
+.ce-file-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.ce-file-head .linkish { margin-left: auto; }
+.ce-recon { margin: 6px 0 0; font-size: 14px; }
+.ce-ok { color: #3fb950; font-weight: 700; }
+.ce-more { position: relative; }
+.ce-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; gap: 2px; padding: 6px; min-width: 200px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.ce-menu .btn { justify-content: flex-start; }
+.ce-foot { padding: 10px 16px; border-top: 1px solid var(--line-2); }
+.linkish { background: none; border: 0; padding: 0; color: var(--cyan); text-decoration: underline; cursor: pointer; font: inherit; }

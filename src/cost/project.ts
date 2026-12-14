@@ -23,6 +23,8 @@ export type ProjectFile = {
   accounts: string[]
   importedAt: string
   reconciliation: Reconciliation
+  /** The fictional sample: regenerated on open, never stored. */
+  sample?: boolean
 }
 
 export type CostProject = {
