@@ -111,7 +111,7 @@ export default async function WalkthroughPage({ params, searchParams }: P) {
   }
 
   return (
-    <div className="wrap">
+    <div className="wrap wt-page">
       <JsonLd data={ld} />
       <div className="head-split">
         <header className="page-head">
