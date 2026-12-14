@@ -189,5 +189,5 @@ export const ociAutonomousDatabaseFree: GuideSeed = {
   ],
   status: 'published',
   reviewIntervalDays: 90,
-  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (G3, OCI) under the label-to-source check. Not run (no OCI tenancy). Oracle’s Always Free resources page says 1 OCPU while the Always Free Autonomous AI Database page doesn’t give a CPU count, so the guide doesn’t state one. The Users page is on the docs.oracle.com/en/cloud host (the en-us/iaas copy wasn’t fetched). The `_low` dsn is an example; Oracle’s Python page uses db2024_low. The unzip and chmod lines are ours, following Oracle’s 600-permissions advice.',
+  reviewNotes: 'Written 14 Dec 2026 by build chat 2 (G3, OCI) under the label-to-source check. Not run (no OCI tenancy). Oracle’s Always Free resources page says 1 OCPU while the Always Free Autonomous AI Database page doesn’t give a CPU count, so the guide doesn’t state one. The Users page is on the docs.oracle.com/en/cloud host (the en-us/iaas copy wasn’t fetched). The `_low` dsn is an example; Oracle’s Python page uses db2024_low. The unzip and chmod lines are ours, following Oracle’s 600-permissions advice. Re-audit round 7 (14 Dec 2026): the Always Free resources page says 20 simultaneous sessions, the Always Free Autonomous AI Database page says 30; the guide follows the database page.',
 }
