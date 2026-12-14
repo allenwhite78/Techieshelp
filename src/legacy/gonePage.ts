@@ -22,7 +22,7 @@ export function gonePageHtml(path: string, topics: { name: string; slug: string 
 <title>This old page has gone | Techies Help</title>
 <link rel="icon" href="/favicon.ico">
 <style>
-:root{color-scheme:dark light;--bg:#05070a;--text:#e8edf5;--muted:#9aa6b8;--accent:#22d3ee;--line:#1c2430}
+:root{color-scheme:dark light;--bg:#05070a;--text:#e8edf5;--muted:#9aa6b8;--accent:#3cc6b0;--line:#1c2430}
 @media (prefers-color-scheme:light){:root{--bg:#f7f9fc;--text:#0b1220;--muted:#475467;--accent:#0e7490;--line:#dbe2ec}button{color:#fff!important}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:720px;margin:0 auto;padding:48px 20px 64px}

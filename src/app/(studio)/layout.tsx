@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
+import { fontVariables } from '@/fonts'
 import React from 'react'
 import { studioThemeBootScript } from '@/components/ThemeToggle'
 import { siteUrl } from '@/lib/site'
@@ -21,7 +20,7 @@ export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark li
 
 export default function StudioLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" data-theme="dark" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: studioThemeBootScript }} />
       </head>

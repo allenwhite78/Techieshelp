@@ -35,3 +35,12 @@ Cloud Cost Explorer's SQL engine is DuckDB compiled to WebAssembly (`@duckdb/duc
 ## hyparquet and hyparquet-compressors
 
 Cloud Cost Explorer reads Parquet bill files in the browser with hyparquet and hyparquet-compressors (https://github.com/hyparam/hyparquet). Licence: MIT.
+
+## Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (fonts)
+
+The site's typefaces, designed for the Braille Institute of America. We serve the Google Fonts distribution
+(https://github.com/googlefonts/atkinson-hyperlegible-next and https://github.com/googlefonts/atkinson-hyperlegible-next-mono),
+as packaged by Fontsource 5.3.1: the Latin subset of each variable font, unmodified, from our own site
+(`src/fonts/`). Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors and The Atkinson Hyperlegible
+Mono Project Authors. Licence: SIL Open Font License 1.1, with the Reserved Font Names "Atkinson" and
+"Hyperlegible"; the full text is in `src/fonts/OFL.txt` and at https://openfontlicense.org.

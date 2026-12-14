@@ -16,12 +16,12 @@
 .gd-side-tools a { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; }
 .gd-side-tools b { display: block; color: var(--text); font-weight: 600; font-size: 14.5px; }
 .gd-side-tools small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; }
-.gd-side-tools a:hover b { color: var(--cyan); }
+.gd-side-tools a:hover b { color: var(--brand); }
 .gd-glyph { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--line-2); font-size: 15px; }
 .gd-side .toc h2 { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0; font-weight: 500; }
 .gd-side .toc ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
 .gd-side .toc ul a { color: var(--text-2); }
-.gd-side .toc ul a:hover { color: var(--cyan); }
+.gd-side .toc ul a:hover { color: var(--brand); }
 
 .gd-player { margin: 0; border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
 .gd-stage { width: 100%; }
@@ -37,7 +37,7 @@
 
 .gd-progress { display: flex; align-items: center; gap: 12px; margin: 8px 0 4px; font-size: 13.5px; }
 .gd-progress-bar { flex: 1; height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
-.gd-progress-bar span { display: block; height: 100%; background: var(--cyan); transition: width 0.3s; }
+.gd-progress-bar span { display: block; height: 100%; background: var(--brand); transition: width 0.3s; }
 @media (prefers-reduced-motion: reduce) { .gd-progress-bar span { transition: none; } }
 
 .gd-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: none; }
@@ -82,7 +82,7 @@
 .gd-after { max-width: var(--read); margin-top: 32px; }
 .gd-after section { margin-bottom: 8px; }
 .gd-good { list-style: none; padding: 0; }
-.gd-good li::before { content: '☐ '; color: var(--cyan); }
+.gd-good li::before { content: '☐ '; color: var(--brand); }
 .gd-trademark { font-size: 13px; margin-top: 32px; }
 
 /* Index */
@@ -105,7 +105,7 @@
 .gd-step, .gd-step > details, .gd-step-body > * { min-width: 0; }
 
 /* Inputs: the same look as tool inputs (APP_PRINCIPLES 2.1), with 16px text so phones don't zoom. */
-:is(.gd-values, .gd-report, .gd-filter) { --accent: var(--cyan); }
+:is(.gd-values, .gd-report, .gd-filter) { --accent: var(--brand); }
 :is(.gd-values, .gd-report, .gd-filter) :is(input:not([type='checkbox']):not([type='radio']), textarea, select) {
   width: 100%; background: var(--bg); border: 1px solid var(--line-2); color: var(--text); border-radius: 10px;
   padding: 11px 14px; font: inherit; font-size: 16px; transition: border-color 0.2s, box-shadow 0.2s;
@@ -113,9 +113,9 @@
 :is(.gd-values, .gd-report, .gd-filter) :is(input, textarea, select):focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent); }
 .gd-values input { font-family: var(--mono); }
 .gd-values input[aria-invalid='true'] { border-color: var(--rose); }
-:is(.gd-values, .gd-report, .gd-filter) :is(input[type='checkbox'], input[type='radio']), .gd-done input { accent-color: var(--cyan); }
+:is(.gd-values, .gd-report, .gd-filter) :is(input[type='checkbox'], input[type='radio']), .gd-done input { accent-color: var(--brand); }
 @media (prefers-reduced-motion: reduce) { :is(.gd-values, .gd-report, .gd-filter) :is(input, textarea, select) { transition: none; } }
-.gd-page :not(pre) > code.mono { font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: color-mix(in oklab, var(--cyan) 10%, transparent); overflow-wrap: anywhere; }
+.gd-page :not(pre) > code.mono { font-size: 0.88em; padding: 1px 5px; border-radius: 5px; background: color-mix(in oklab, var(--brand) 10%, transparent); overflow-wrap: anywhere; }
 .gd-page :is(.gd-sources, .gd-source-list, .gd-step-body p, .gd-after li) { overflow-wrap: anywhere; }
 
 /* The sidebar stays in view; if it's taller than the window it scrolls on its own. */

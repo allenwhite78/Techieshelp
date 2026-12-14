@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
+import { fontVariables } from '@/fonts'
 import React from 'react'
 import './styles.css'
 import SiteHeader from '@/components/SiteHeader'
@@ -58,7 +57,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const [settings, integ] = await Promise.all([getSettings(), getIntegrations()])
   const ga4 = validGa4Id(integ.ga4MeasurementId)
   return (
-    <html lang="en-GB" data-theme="dark" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" data-theme="dark" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
