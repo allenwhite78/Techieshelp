@@ -15,7 +15,7 @@
  *   and SNMP, first match; config system admin, edit, set trusthost1 <ip> <mask>.
  * - Fortinet community, system administrator best practices: don't allow admin access on the internet-facing
  *   interface (Network > Interfaces, Administrative Access off); up to 10 trusted hosts; one admin without trusted hosts
- *   leaves access open from any address; admintimeout default 5 minutes.
+ *   leaves access open from any address; its example uses a five-minute idle timeout (a sample value, not the default).
  * - CLI reference 7.6, config system admin: trusthost1–10 and ip6-trusthost1–10 (default: any address).
  * Not run here (no FortiGate).
  */
@@ -129,7 +129,7 @@ export const fortigateAdminHardening: GuideSeed = {
       diagramFocus: ['admin', 'fgt'],
       why: 'Trusted hosts limit where an administrator can log in from, for HTTPS, SSH and SNMP. Fortinet notes that the protection only fully applies when every administrator has them: a single account left at the default accepts logins from any address.',
       cli: { tool: 'other', code: TRUST },
-      watchOut: 'Add the same trusted host to every other administrator account too, including API and backup accounts. Up to 10 trusted hosts per admin; trusted hosts can’t be set on SSO admin accounts directly.',
+      watchOut: 'Add the same trusted host to every other administrator account too, including API and backup accounts. Up to 10 trusted hosts per local administrator; for SSO administrators, follow Fortinet’s separate trusted-hosts guidance.',
       verify: { expected: 'show system admin lists trusthost1 {{mgmtNet}} {{mgmtMask}} for every administrator, and a login from outside {{mgmtNet}} is refused.' },
       rollback: 'edit the admin and set trusthost1 0.0.0.0 0.0.0.0 (from the console if you’re locked out).',
       sources: [S.hardening, S.accountOpts, S.cliAdmin, S.community],

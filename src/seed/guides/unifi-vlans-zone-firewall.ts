@@ -32,6 +32,7 @@ const S = {
   zbf: { title: 'Zone-based firewalls in UniFi', url: `${UI}/115003173168` },
   segmentation: { title: 'Network segmentation in UniFi', url: 'https://help.ui.com/hc/articles/18965560820247' },
   wifi: { title: 'Assigning VLANs to WiFi networks', url: `${UI}/26136823938583` },
+  backups: { title: 'Backups and migration in UniFi', url: `${UI}/360008976393` },
 }
 
 export const unifiVlansZoneFirewall: GuideSeed = {
@@ -67,7 +68,7 @@ export const unifiVlansZoneFirewall: GuideSeed = {
   blastRadius: 'Adds two networks, changes the native and tagged VLANs on the switch ports you edit, maps SSIDs and adds firewall policies. A wrong native VLAN or missing tag on an uplink or AP port can take that switch or AP offline.',
   productionWarning: 'Do this in a quiet hour. Make port changes one at a time, starting at the edge (access ports), and leave uplinks and AP ports until last.',
   lockout: {
-    beforeYouStart: 'Take a UniFi backup (Settings → System → Backups) first. Work from a laptop wired to a port on the default network that you aren’t going to change, and keep it there until the end.',
+    beforeYouStart: 'Download a System Config Backup first (Settings → Control Plane → Backups on a UniFi console). Work from a laptop wired to a port on the default network that you aren’t going to change, and keep it there until the end.',
     undo: 'Set the affected port back to the default network as native VLAN with all VLANs allowed (or restore the backup); delete the custom policies; remove the network from the SSID. A switch or AP that lost its uplink comes back once its upstream port is corrected.',
   },
   sceneSlug: 'guide-unifi-vlans',
@@ -95,7 +96,7 @@ export const unifiVlansZoneFirewall: GuideSeed = {
       watchOut: 'Each network belongs to exactly one zone. Pick subnets that don’t overlap any VPN or remote site you connect to.',
       verify: { expected: 'Both networks listed under Settings → Networks with their VLAN IDs and subnets, and in the zone matrix under the right zones.' },
       rollback: 'Delete the network (after removing it from any SSID and port).',
-      sources: [S.vlans, S.zbf],
+      sources: [S.vlans, S.zbf, S.backups],
     },
     {
       key: 'access-ports',
@@ -152,7 +153,7 @@ export const unifiVlansZoneFirewall: GuideSeed = {
       key: 'policies',
       title: 'Add the zone policies',
       diagramFocus: ['gw', 'iot', 'staff'],
-      why: 'Custom policies take precedence over the built-in ones. Allowing Internal → IoT with return traffic lets staff control IoT devices; blocking IoT → Internal stops a compromised device reaching your PCs and servers. A Hotspot → Internal block does the same for guests. The built-in rules already let every zone out to the internet and block unsolicited traffic coming in from it.',
+      why: 'Custom policies take precedence over the built-in ones. Allowing Internal → IoT with return traffic lets staff control IoT devices; blocking IoT → Internal stops a compromised device reaching your PCs and servers. The Hotspot zone already only allows return traffic to Internal by default; an explicit Hotspot → Internal block keeps that clear in your policy table. The built-in rules already let every zone out to the internet and block unsolicited traffic coming in from it.',
       portal: {
         breadcrumb: [{ item: 'Settings' }, { item: 'Policy Table' }, { item: 'Create New Policy' }],
         settings: [
