@@ -144,6 +144,15 @@ export const STORAGE_REGISTRY: StorageEntry[] = [
     duration: 'Until you clear it',
     files: ['src/itcal/ui/store.ts', 'src/itcal/ui/lister.ts'],
   },
+  {
+    key: 'th-costs',
+    kind: 'indexedDB',
+    category: 'functional',
+    setBy: 'Techies Help',
+    purpose: 'Cloud Cost Explorer keeps your projects (their names, settings and what each bill file reconciled to) in this browser. Your bill files are kept only if you turn on “Store data in this browser” for a project; otherwise they’re read in the tab and forgotten when you close it. Nothing is sent to our server; delete it with “Clear all data” in Cloud Cost Explorer, or by clearing your site data.',
+    duration: 'Until you clear it',
+    files: ['src/cost/ui/store.ts', 'src/cost/ui/lister.ts'],
+  },
 ]
 
 /** Keys that look like storage keys but are only browser event names or DOM ids: never written to storage. */

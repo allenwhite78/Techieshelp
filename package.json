@@ -7,8 +7,8 @@
   "scripts": {
     "itcal:import": "tsx scripts/itcal/import-endoflife.ts",
     "itcal:accept": "tsx scripts/itcal/accept.ts",
-    "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=4096\" next build",
-    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "node scripts/duckdb-assets.mjs && cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=4096\" next build",
+    "dev": "node scripts/duckdb-assets.mjs && cross-env NODE_OPTIONS=--no-deprecation next dev",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
@@ -45,6 +45,7 @@
     "sync:topics": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/sync-topics.ts"
   },
   "dependencies": {
+    "@duckdb/duckdb-wasm": "1.33.1-dev57.0",
     "@huggingface/transformers": "4.3.2",
     "@payloadcms/db-postgres": "3.94.2",
     "@payloadcms/next": "3.94.2",
@@ -57,6 +58,8 @@
     "geist": "^1.9.2",
     "gifenc": "1.0.3",
     "graphql": "^16.8.1",
+    "hyparquet": "1.35.1",
+    "hyparquet-compressors": "1.1.5",
     "mediabunny": "1.66.5",
     "next": "16.4.6",
     "payload": "3.94.2",
@@ -76,6 +79,7 @@
     "docx": "^9.16.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
+    "hyparquet-writer": "0.18.9",
     "jszip": "^3.10.2",
     "node-html-parser": "9.0.16",
     "playwright": "1.63.0",

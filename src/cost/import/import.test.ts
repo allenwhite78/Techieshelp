@@ -1,0 +1,79 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { gzipSync } from 'node:zlib'
+import { describe, expect, it } from 'vitest'
+import { parquetWriteBuffer } from 'hyparquet-writer'
+import { nodeEngine } from '../../engines/sql/node'
+import { detectFormat } from './detect'
+import { importFile, removeFile } from './import'
+
+const fixture = (f: string) => new Uint8Array(readFileSync(join(__dirname, '../fixtures', f)))
+const totals = async (e: Awaited<ReturnType<typeof nodeEngine>>, where = 'true') =>
+  (await e.query<{ billed: string; effective: string; rows: number }>(`SELECT SUM(BilledCost)::VARCHAR billed, SUM(EffectiveCost)::VARCHAR effective, COUNT(*)::INTEGER AS rows FROM costs WHERE ${where}`))[0]!
+
+describe('Cost Explorer import and reconciliation (to the penny)', () => {
+  it('AWS CUR 2.0: billed equals the invoice (unblended), amortized follows AWS’s rules', async () => {
+    const e = await nodeEngine()
+    const r = await importFile(e, 'aws-nov', fixture('aws-cur2.csv'))
+    if (!r.ok) throw new Error(r.error)
+    expect(r.format).toBe('aws-cur2')
+    expect(r.reconciliation).toMatchObject({ fileTotal: '216.7300123000', importedTotal: '216.7300123000', currency: 'USD', rows: 12, unreadableCostRows: 0, undatedRows: 1, undatedValue: '0.5000000000' })
+    expect(await totals(e)).toEqual({ billed: '216.7300123000', effective: '37.7300123000', rows: 12 })
+    const svc = await e.query<{ ServiceName: string }>("SELECT DISTINCT ServiceName FROM costs ORDER BY 1")
+    expect(svc.map((s) => s.ServiceName)).toEqual(['AWS Lambda', 'Amazon Elastic Compute Cloud', 'Amazon Simple Storage Service', 'Savings Plans for AWS Compute usage'])
+    const kinds = await e.query<{ k: string; n: number }>("SELECT x_ChargeKind k, COUNT(*)::INTEGER n FROM costs GROUP BY 1 ORDER BY 1")
+    expect(kinds).toEqual([{ k: 'credit', n: 1 }, { k: 'purchase', n: 3 }, { k: 'refund', n: 1 }, { k: 'tax', n: 1 }, { k: 'usage', n: 6 }])
+    expect(r.periods).toEqual(['2026-11'])
+  }, 60_000)
+
+  it('FOCUS 1.3 (ServiceProviderName, minute-only times): totals match the file', async () => {
+    const e = await nodeEngine()
+    const r = await importFile(e, 'focus', fixture('focus-1.3.csv'))
+    if (!r.ok) throw new Error(r.error)
+    expect(r).toMatchObject({ format: 'focus', version: '1.3 or later' })
+    expect(r.reconciliation).toMatchObject({ fileTotal: '323.6100000000', importedTotal: '323.6100000000', currency: 'GBP', undatedRows: 0 })
+    expect(await totals(e)).toEqual({ billed: '323.6100000000', effective: '35.8600000000', rows: 6 })
+    expect((await e.query("SELECT ProviderName FROM costs LIMIT 1"))[0]).toEqual({ ProviderName: 'Fabrikam Cloud' })
+    expect((await e.query("SELECT x_ChargeKind k FROM costs WHERE ChargeClass = 'Correction'"))[0]).toEqual({ k: 'refund' })
+  }, 60_000)
+
+  it('Azure: each dataset reconciles alone, and together they follow Microsoft’s combining rule', async () => {
+    const e = await nodeEngine()
+    const a = await importFile(e, 'az-actual', fixture('azure-ea-actual.csv'))
+    if (!a.ok) throw new Error(a.error)
+    expect(a.format).toBe('azure-actual')
+    expect(a.reconciliation).toMatchObject({ fileTotal: '458.3333333333', importedTotal: '458.3333333333' })
+    const m = await importFile(e, 'az-amortized', fixture('azure-ea-amortized.csv'))
+    if (!m.ok) throw new Error(m.error)
+    expect(m.format).toBe('azure-amortized')
+    expect(m.reconciliation).toMatchObject({ fileTotal: '133.3333333333', importedTotal: '133.3333333333' })
+    // Together: billed = the actual invoice, effective = the amortized total, nothing counted twice.
+    expect(await totals(e)).toEqual({ billed: '458.3333333333', effective: '133.3333333333', rows: 6 })
+    expect((await e.query("SELECT Tags FROM costs WHERE ResourceName = 'web1'"))[0]).toEqual({ Tags: '{"env": "prod","team": "web"}' })
+    expect((await e.query("SELECT DISTINCT RegionId FROM costs WHERE RegionId IS NOT NULL"))).toEqual([{ RegionId: 'uksouth' }])
+    // Removing the amortized file brings the actual rows back.
+    await removeFile(e, 'az-amortized')
+    const { combineAzure } = await import('./import')
+    await combineAzure(e)
+    expect(await totals(e)).toEqual({ billed: '458.3333333333', effective: '103.3333333333', rows: 5 })
+  }, 60_000)
+
+  it('reads gzipped CSV and Parquet the same way', async () => {
+    const e = await nodeEngine()
+    const r = await importFile(e, 'gz', new Uint8Array(gzipSync(fixture('focus-1.3.csv'))))
+    expect(r.ok && r.reconciliation.importedTotal).toBe('323.6100000000')
+    const text = readFileSync(join(__dirname, '../fixtures/focus-1.3.csv'), 'utf8').trim().split('\n')
+    const header = text[0]!.split(',')
+    const rows = text.slice(1).map((l) => l.match(/("([^"]|"")*"|[^,]*)(,|$)/g)!.map((c) => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"')))
+    const columnData = header.map((name, i) => ({ name, data: rows.map((r) => r[i] ?? ''), type: 'STRING' as const }))
+    const pq = new Uint8Array(parquetWriteBuffer({ columnData }))
+    const p = await importFile(e, 'pq', pq)
+    if (!p.ok) throw new Error(p.error)
+    expect(p.reconciliation.importedTotal).toBe('323.6100000000')
+  }, 60_000)
+
+  it('names what it can’t read instead of guessing', () => {
+    expect(detectFormat(['lineItem/UnblendedCost', 'bill/BillingPeriodStartDate'])).toMatchObject({ unsupported: expect.stringMatching(/legacy AWS/) })
+    expect(detectFormat(['a', 'b'])).toMatchObject({ unsupported: expect.stringMatching(/couldn’t recognise/) })
+  })
+})

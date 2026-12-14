@@ -8,6 +8,7 @@ import { copyProject, NOTATION_LABELS, parseProjectFile, projectFileName, type S
 import { deleteProject, getProject, isPersistent, listProjects, saveProject, saveSnapshot, setBackupMeta, type ProjectSummary } from './store'
 import { listAllProjects, type LibraryEntry } from './platform/library'
 import '@/itcal/ui/lister'
+import '@/cost/ui/lister'
 import { STUDIOS, type StudioId } from './platform/studios'
 import { NOT_PERSISTED_NOTE, persistState, requestPersistence, type PersistState } from './platform/safeguards'
 

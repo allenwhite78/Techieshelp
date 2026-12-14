@@ -1,5 +1,11 @@
 [
   {
+    "name": "@duckdb/duckdb-wasm",
+    "version": "1.33.1-dev57.0",
+    "license": "MIT",
+    "url": "https://github.com/duckdb/duckdb-wasm"
+  },
+  {
     "name": "@huggingface/transformers",
     "version": "4.3.2",
     "license": "Apache-2.0",
@@ -70,6 +76,18 @@
     "version": "16.15.0",
     "license": "MIT",
     "url": "https://github.com/graphql/graphql-js"
+  },
+  {
+    "name": "hyparquet",
+    "version": "1.35.1",
+    "license": "MIT",
+    "url": "https://hyperparam.app"
+  },
+  {
+    "name": "hyparquet-compressors",
+    "version": "1.1.5",
+    "license": "MIT",
+    "url": "https://hyperparam.app"
   },
   {
     "name": "mediabunny",

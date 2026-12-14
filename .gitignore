@@ -53,3 +53,4 @@ node_modules/
 /public/cheat-sheets/
 /public/templates/
 packages/mcp/dist/
+/public/engines/
