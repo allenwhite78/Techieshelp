@@ -11,11 +11,22 @@ import {
 } from '../logic'
 import { clearAll, deleteStack, deleteView, getMeta, getPrefs, isPersistent, listStacks, listViews, saveStack, saveView, setMeta, setPrefs, type Prefs } from './store'
 import { buildIcs } from '@/lib/ics'
+import { EXPORTS, runExport, type ExportType } from '../export/run'
+import type { ExportContext } from '../export/content'
 import Timeline from './Timeline'
 import RiskSummary from './RiskSummary'
 import './itcal.css'
 
 type Data = CalendarData & { revision?: string; pending?: number; attribution?: string }
+
+const DEADLINE_LABEL = { mainstream: 'end of mainstream support', support: 'end of support', paid: 'end of paid updates' } as const
+
+/** One item per product version in a list of dates (recurring dates left out). */
+function uniqueItems(events: ItEvent[]): { product: string; cycle?: string }[] {
+  const seen = new Map<string, { product: string; cycle?: string }>()
+  for (const e of events) if (e.kind !== 'recurring') { const k = `${e.product}/${e.cycle ?? ''}`; if (!seen.has(k)) seen.set(k, { product: e.product, ...(e.cycle ? { cycle: e.cycle } : {}) }) }
+  return [...seen.values()]
+}
 
 const VIEW_LABEL: Record<ViewName, string> = { list: 'List', month: 'Month', timeline: 'Timeline' }
 
@@ -102,10 +113,41 @@ export default function ItCalendarApp() {
     if (!data || view !== 'timeline') return []
     if (stackItems.length) return timelineRows(stackItems, products, data.events)
     // No stack: the products in the current filtered list, one row per version.
-    const seen = new Map<string, { product: string; cycle?: string }>()
-    for (const e of visible) if (e.kind !== 'recurring') { const k = `${e.product}/${e.cycle ?? ''}`; if (!seen.has(k)) seen.set(k, { product: e.product, ...(e.cycle ? { cycle: e.cycle } : {}) }) }
-    return timelineRows([...seen.values()], products, data.events, 60)
+    return timelineRows(uniqueItems(visible), products, data.events, 60)
   }, [data, view, stackItems, visible, products])
+
+  // Exports (handoff §7): whatever is on screen, built in the browser; libraries load only when one is chosen.
+  const [exporting, setExporting] = useState<ExportType | null>(null)
+  const exportContext = (): ExportContext | null => {
+    if (!data || !today || !settings) return null
+    const parts = [
+      filters.kinds.length ? filters.kinds.map((k) => KIND_LABEL[k]).join(', ') : 'All kinds',
+      filters.categories.length ? `${filters.categories.length} categor${filters.categories.length === 1 ? 'y' : 'ies'}` : 'all categories',
+      filters.showExpected ? 'including expected dates' : 'confirmed and announced dates',
+      filters.stackOnly && stack ? `only ${stack.name || 'this stack'}` : '',
+      filters.q ? `matching “${filters.q}”` : '',
+      filters.showPast ? 'including past dates' : 'from today',
+    ].filter(Boolean)
+    return {
+      title: stack?.name || 'All products', events: visible, products, today, deadlineLabel: DEADLINE_LABEL[settings.deadline], filters: parts.join(', '), risk,
+      register: stack ? stackItems.map((item) => ({ item, e: deadlineFor(item, data.events, settings.deadline) })) : undefined,
+    }
+  }
+  const doExport = async (type: ExportType) => {
+    const ctx = exportContext()
+    if (!ctx || !data) return
+    setExporting(type)
+    setStatus(`Building your ${EXPORTS.find((x) => x.type === type)?.label ?? 'export'}…`)
+    try {
+      const tlRows = stackItems.length ? timelineRows(stackItems, products, data.events) : timelineRows(uniqueItems(visible), products, data.events, 60)
+      await runExport(type, ctx, tlRows)
+      setStatus(type === 'pdf' ? 'The report opened in a new tab: choose “Save as PDF” as the printer.' : 'Export downloaded.')
+    } catch {
+      setStatus('That export didn’t work. Try again, or choose another format.')
+    } finally {
+      setExporting(null)
+    }
+  }
 
   const downloadIcs = () => {
     if (!data || !stack || !today || !settings) return
@@ -202,6 +244,17 @@ export default function ItCalendarApp() {
         <button type="button" className="btn ghost sm" onClick={() => setPanel(panel === 'stack' ? null : 'stack')} aria-expanded={panel === 'stack'}>{stack ? 'Edit stack' : 'Build my stack'}</button>
         <button type="button" className="btn ghost sm" onClick={() => setPanel(panel === 'views' ? null : 'views')} aria-expanded={panel === 'views'}>Saved views{views.length ? ` (${views.length})` : ''}</button>
         <span className="sd-spacer" />
+        <details className="ic-more ic-export">
+          <summary className="btn primary sm">Export</summary>
+          <div className="ic-more-menu" role="menu" aria-label="Export what you’re looking at">
+            <p className="muted small ic-export-note">Exports the {visible.length} date{visible.length === 1 ? '' : 's'} in view{stack ? `, for ${stack.name || 'this stack'}` : ''}. Built in your browser.</p>
+            {EXPORTS.map((x) => (
+              <button key={x.type} type="button" role="menuitem" className="btn ghost sm ic-export-item" disabled={!!exporting || !visible.length} onClick={(e) => { (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; void doExport(x.type) }}>
+                <b>{x.label}</b><span className="muted small">{x.hint}</span>
+              </button>
+            ))}
+          </div>
+        </details>
         <details className="ic-more">
           <summary className="btn ghost sm">More</summary>
           <div className="ic-more-menu">

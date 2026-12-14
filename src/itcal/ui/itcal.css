@@ -136,3 +136,9 @@
 @media (max-width: 900px) { .ic-risk { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ic-risk-chart { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .ic-risk { grid-template-columns: 1fr; } .ic-risk-card ul { display: none; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* K4b: the Export menu. */
+.ic-export .ic-more-menu { width: min(320px, calc(100vw - 24px)); }
+.ic-export-note { margin: 2px 4px 6px; }
+.ic-export-item { display: grid; justify-items: start; gap: 1px; text-align: left; width: 100%; white-space: normal; }
+.ic-export-item b { font-weight: 600; }
