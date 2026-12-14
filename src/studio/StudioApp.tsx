@@ -1,5 +1,6 @@
 'use client'
 
+import SiteLinks from '@/studio/platform/SiteLinks'
 import Link from '../components/Link'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { ELEMENT, RELATION } from '@/notation/archimate'
@@ -415,7 +416,7 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
   return (
     <div className={`sd-app${readOnly ? ' read-only' : ''}`} ref={appRef}>
       <header className="sd-bar">
-        <Link href="/" className="sd-logo" title="Back to Techies Help">th</Link>
+        <SiteLinks />
         {project ? (
           <input className="sd-name" aria-label="Project name" value={project.name} maxLength={200} onFocus={typingStart} onChange={(e) => typing((p) => ({ ...p, name: e.target.value }))} />
         ) : <span className="sd-name">Diagram Studio</span>}

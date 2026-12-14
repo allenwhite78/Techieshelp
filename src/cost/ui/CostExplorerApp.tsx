@@ -4,6 +4,7 @@
  * Bills are read by the SQL engine in this tab; nothing is uploaded. The cockpit, waterfall and other views
  * arrive in C2 on top of the same `costs` table.
  */
+import SiteLinks from '@/studio/platform/SiteLinks'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from '@/components/Link'
 import { track } from '@/lib/track'
@@ -243,7 +244,7 @@ export default function CostExplorerApp() {
   return (
     <div className="ce-app" onDragOver={(e) => { e.preventDefault(); setDragging(true) }} onDragLeave={(e) => { if (e.currentTarget === e.target) setDragging(false) }} onDrop={onDrop}>
       <header className="sd-bar ce-bar">
-        <Link href="/" className="sd-logo" title="Back to Techies Help">th</Link>
+        <SiteLinks />
         <span className="sd-name">Cloud Cost Explorer <span className="ce-beta">Beta</span></span>
         {projects.length > 0 && (
           <label>
