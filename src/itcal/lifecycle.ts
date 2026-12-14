@@ -1,0 +1,75 @@
+/**
+ * Product lifecycle pages (handoff §8, K5): `/end-of-support/<slug>`, one per product **only where we also have a
+ * guide or tool** for it, so there are no thin generated pages. The dates come from the IT Calendar data; the page
+ * lists only guides that are published at render time (drafts would 404).
+ */
+import { CERTAINTY_LABEL, MILESTONE_LABEL, displayDate, type ItEvent, type Milestone, type ProductInfo } from './model'
+
+export type LifecyclePage = {
+  slug: string
+  /** IT Calendar product id. */
+  product: string
+  /** Display name, if it should differ from the calendar's. */
+  name?: string
+  /** Guide slugs that help with this product (shown only when published). */
+  guides: string[]
+  /** Tools that help. */
+  tools?: { label: string; href: string }[]
+  /** Articles that help. */
+  articles?: { label: string; href: string }[]
+}
+
+export const LIFECYCLE_PAGES: LifecyclePage[] = [
+  { slug: 'windows-server', product: 'windows-server', name: 'Windows Server', guides: ['windows-server-2016-upgrade-2025', 'windows-server-2016-esu-azure-arc', 'azure-arc-servers', 'domain-controller-upgrade', 'wsus-windows-updates'], articles: [{ label: 'IT end-of-support dates 2027', href: '/articles/it-end-of-support-dates' }] },
+  { slug: 'windows', product: 'windows', name: 'Windows', guides: ['windows-11-24h2-feature-update-intune', 'intune-windows-update-rings-autopatch', 'intune-windows-autopilot'], tools: [{ label: 'Windows 11 readiness checker', href: '/apps/windows11-readiness' }] },
+  { slug: 'sql-server', product: 'mssqlserver', name: 'SQL Server', guides: ['sql-server-2017-upgrade'] },
+  { slug: 'exchange-server', product: 'msexchange', name: 'Exchange Server', guides: ['exchange-hybrid'] },
+  { slug: 'vmware-esxi', product: 'vmware-esxi', name: 'VMware ESXi', guides: ['vmware-to-proxmox-migration', 'hyper-v-first-vms'], tools: [{ label: 'VMware exit calculator', href: '/apps/vmware-exit-calculator' }] },
+  { slug: 'proxmox-ve', product: 'proxmox-ve', name: 'Proxmox VE', guides: ['proxmox-cluster', 'vmware-to-proxmox-migration'] },
+  { slug: 'proxmox-backup-server', product: 'proxmox-backup-server', guides: ['proxmox-backup-server'] },
+  { slug: 'ubuntu', product: 'ubuntu', name: 'Ubuntu', guides: ['ubuntu-server-hardening', 'docker-compose-ubuntu', 'wireguard-vpn-ubuntu', 'postgresql-ubuntu-automated-backups'] },
+  { slug: 'postgresql', product: 'postgresql', name: 'PostgreSQL', guides: ['postgresql-ubuntu-automated-backups'] },
+  { slug: 'docker-engine', product: 'docker-engine', name: 'Docker Engine', guides: ['docker-compose-ubuntu', 'uptime-kuma-docker', 'prometheus-grafana-docker'] },
+  { slug: 'kubernetes', product: 'kubernetes', name: 'Kubernetes', guides: ['k3s-cluster-ubuntu', 'aks-baseline-cluster'] },
+  { slug: 'terraform', product: 'terraform', name: 'Terraform', guides: ['terraform-s3-remote-state'] },
+  { slug: 'ansible-core', product: 'ansible-core', name: 'Ansible (ansible-core)', guides: ['ansible-first-playbook-ubuntu'] },
+  { slug: 'gitlab-runner', product: 'gitlab-runner', name: 'GitLab Runner', guides: ['gitlab-runner-docker-ubuntu'] },
+  { slug: 'grafana', product: 'grafana', name: 'Grafana', guides: ['prometheus-grafana-docker'] },
+  { slug: 'prometheus', product: 'prometheus', name: 'Prometheus', guides: ['prometheus-grafana-docker'] },
+  { slug: 'fortios', product: 'fortios', name: 'FortiOS (FortiGate)', guides: ['fortigate-admin-hardening', 'fortigate-aws-site-to-site-vpn', 'fortigate-azure-site-to-site-vpn'] },
+  { slug: 'routeros', product: 'routeros', name: 'MikroTik RouterOS', guides: ['mikrotik-routeros-baseline'] },
+  { slug: 'opnsense', product: 'opnsense', name: 'OPNsense', guides: ['opnsense-baseline'] },
+  { slug: 'veeam-backup-and-replication', product: 'veeam-backup-and-replication', name: 'Veeam Backup & Replication', guides: ['veeam-hardened-repository'] },
+]
+
+export const lifecyclePage = (slug: string) => LIFECYCLE_PAGES.find((p) => p.slug === slug)
+export const lifecyclePageFor = (product: string) => LIFECYCLE_PAGES.find((p) => p.product === product)
+
+const COLUMNS: Milestone[] = ['ga', 'mainstream-end', 'end-of-support', 'extended-end', 'esu-end']
+
+export type VersionRow = { cycle: string; label: string; dates: Partial<Record<Milestone, ItEvent>>; ended: boolean }
+
+/** One row per version, newest first, with its milestone dates. Expected dates are left out: these pages state facts. */
+export function versionRows(product: string, info: ProductInfo | undefined, events: ItEvent[], today: string): { rows: VersionRow[]; columns: Milestone[] } {
+  const mine = events.filter((e) => e.product === product && e.kind !== 'recurring' && e.certainty !== 'expected')
+  const cycles = info?.cycles.length ? info.cycles : [...new Set(mine.map((e) => e.cycle ?? ''))].map((id) => ({ id, label: id }))
+  const rows: VersionRow[] = []
+  for (const c of cycles) {
+    const dates: Partial<Record<Milestone, ItEvent>> = {}
+    for (const e of mine) if ((e.cycle ?? '') === c.id && COLUMNS.includes(e.milestone)) dates[e.milestone] ??= e
+    if (!Object.keys(dates).length) continue
+    const last = [dates['esu-end'], dates['extended-end'], dates['end-of-support']].find(Boolean)
+    rows.push({ cycle: c.id, label: c.label.replace(/\s*\(\)\s*$/, ''), dates, ended: Boolean(last && last.date < today) })
+  }
+  const columns = COLUMNS.filter((m) => rows.some((r) => r.dates[m]))
+  return { rows, columns }
+}
+
+/** The next deadline still ahead (not a release), for the page's opening sentence and FAQ. */
+export function nextDeadline(rows: VersionRow[], today: string): { row: VersionRow; e: ItEvent } | undefined {
+  let best: { row: VersionRow; e: ItEvent } | undefined
+  for (const row of rows) for (const [m, e] of Object.entries(row.dates)) if (m !== 'ga' && e && e.date >= today && (!best || e.date < best.e.date)) best = { row, e }
+  return best
+}
+
+export const describe = (e: ItEvent) => `${MILESTONE_LABEL[e.milestone].toLowerCase()} on ${displayDate(e)} (${CERTAINTY_LABEL[e.certainty].toLowerCase()})`

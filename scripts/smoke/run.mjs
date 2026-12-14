@@ -25,6 +25,9 @@ const PAGES = [
   { path: '/studio/it-calendar', heading: /IT Calendar/ },
   { path: '/apps/it-deadline-calendar', heading: /calendar/i },
   { path: '/studios', heading: /Studios/ },
+  { path: '/this-month-in-it', heading: /This month in IT/ },
+  { path: '/end-of-support', heading: /End of support/ },
+  { path: '/end-of-support/windows-server', heading: /Windows Server end of support/ },
 ]
 
 const failures = []

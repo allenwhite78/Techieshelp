@@ -2,6 +2,7 @@ import { calendarData } from '../data'
 import { feedEvents, feedList } from '../feeds'
 import { absoluteUrl } from '@/lib/site'
 import FeedLink from './FeedLink'
+import Link from '@/components/Link'
 
 /**
  * Public calendar feeds (handoff §7), listed on the landing page: one subscribe-once URL per category. Server
@@ -28,6 +29,7 @@ export default function Feeds() {
           )
         })}
       </ul>
+      <p>Also from the same dates: <Link href="/this-month-in-it">This month in IT</Link>, and <Link href="/end-of-support">end of support dates by product</Link>.</p>
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import { LIFECYCLE_PAGES } from '@/itcal/lifecycle'
+import { monthRange } from '@/itcal/month'
 import { showStudiosMenu } from '@/studio/platform/studios'
 import type { MetadataRoute } from 'next'
 import { contentDate } from '@/lib/contentDate'
@@ -36,6 +38,11 @@ export const SITEMAP_SECTIONS: Record<string, () => Promise<Entries>> = {
       { url: absoluteUrl('/diagram-studio'), changeFrequency: 'weekly', priority: 0.9 },
       { url: absoluteUrl('/studio'), changeFrequency: 'weekly', priority: 0.8 },
       ...(showStudiosMenu() ? [{ url: absoluteUrl('/studios'), changeFrequency: 'weekly' as const, priority: 0.8 }] : []),
+      // IT Calendar release 3: the monthly page (and the archive up to this month), and the product lifecycle pages.
+      { url: absoluteUrl('/this-month-in-it'), lastModified: now, changeFrequency: 'daily' as const, priority: 0.7 },
+      ...monthRange(now.toISOString().slice(0, 10)).filter((m) => m < now.toISOString().slice(0, 7)).map((m) => ({ url: absoluteUrl(`/this-month-in-it/${m}`), changeFrequency: 'monthly' as const, priority: 0.4 })),
+      { url: absoluteUrl('/end-of-support'), lastModified: now, changeFrequency: 'weekly' as const, priority: 0.7 },
+      ...LIFECYCLE_PAGES.map((p) => ({ url: absoluteUrl(`/end-of-support/${p.slug}`), lastModified: now, changeFrequency: 'weekly' as const, priority: 0.6 })),
       { url: absoluteUrl('/patch-tuesday/about'), changeFrequency: 'monthly', priority: 0.4 },
       { url: absoluteUrl('/vision'), changeFrequency: 'monthly', priority: 0.6 },
       ...(MCP_RELEASED ? [{ url: absoluteUrl('/mcp'), changeFrequency: 'monthly' as const, priority: 0.6 }] : []),
