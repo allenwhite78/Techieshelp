@@ -12,6 +12,7 @@ import {
 import { clearAll, deleteCustom, deleteNote, deleteStack, deleteView, getMeta, getPrefs, isPersistent, listCustom, listNotes, listStacks, listViews, saveCustom, saveNote, saveStack, saveView, setMeta, setPrefs, type Prefs } from './store'
 import { buildIcs } from '@/lib/ics'
 import { EXPORTS, runExport, type ExportType } from '../export/run'
+import { lifecyclePageFor } from '../lifecycle'
 import type { ExportContext } from '../export/content'
 import Timeline from './Timeline'
 import { Countdowns, HeatStrip, NoteEditor, OwnDatesPanel, ProductView, StatusBadge, TableView } from './Register'
@@ -572,7 +573,7 @@ function DetailPanel({ e, data, products, today, inMyStack, stackName, deadline,
       {e.help && e.help.length > 0 && (
         <div><h3>Help from Techies Help</h3><ul>{e.help.map((h) => <li key={h.href}><Link href={h.href}>{h.label}</Link></li>)}</ul></div>
       )}
-      <p><button type="button" className={`btn sm ${inMyStack ? 'ghost' : 'primary'}`} onClick={onToggleStack}>{inMyStack ? `Remove from ${stackName ?? 'my stack'}` : `Add to ${stackName ?? 'my stack'}`}</button>{e.kind !== 'recurring' && <> <button type="button" className="btn ghost sm" onClick={onProductView}>Every version on one timeline</button></>}</p>
+      <p><button type="button" className={`btn sm ${inMyStack ? 'ghost' : 'primary'}`} onClick={onToggleStack}>{inMyStack ? `Remove from ${stackName ?? 'my stack'}` : `Add to ${stackName ?? 'my stack'}`}</button>{e.kind !== 'recurring' && <> <button type="button" className="btn ghost sm" onClick={onProductView}>Every version on one timeline</button></>}{lifecyclePageFor(e.product) && <> <Link className="btn ghost sm" href={`/end-of-support/${lifecyclePageFor(e.product)!.slug}`}>Lifecycle page</Link></>}</p>
       {e.kind !== 'recurring' && <NoteEditor key={itemKey(e)} itemKey={itemKey(e)} label={eventTitle(e, products)} note={note} onSave={onSaveNote} />}
       {strip.length > 0 && (
         <div className="ic-strip"><h3>{p?.name ?? e.product}: whole lifecycle</h3>

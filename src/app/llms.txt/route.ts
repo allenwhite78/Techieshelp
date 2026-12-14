@@ -27,6 +27,8 @@ export async function GET() {
     `- [Diagram Studio](${absoluteUrl('/diagram-studio.md')}): a free architecture diagram editor that runs in the browser, with ready-made templates`,
     `- [IT Calendar](${absoluteUrl('/apps/it-deadline-calendar.md')}): a free studio for end-of-support, release and compliance dates for the products you run, with a zoomable lifecycle timeline and calendar feeds`,
     `- [All studios](${absoluteUrl('/studios')}): Diagram Studio and the IT Calendar, free and in the browser`,
+    `- [This month in IT](${absoluteUrl('/this-month-in-it')}): this month's IT end-of-support dates, major releases, regulation deadlines and Patch Tuesday, with sources`,
+    `- [End of support by product](${absoluteUrl('/end-of-support')}): version-by-version support dates for Windows Server, SQL Server, VMware ESXi, Ubuntu, Kubernetes and more`,
     `- [MCP server](${absoluteUrl('/mcp')}): use these tools from an AI assistant (Claude, Copilot, Grok Build) with the free \`@techieshelp.com/mcp\` package`,
     `- [Roadmap of upcoming tools](${absoluteUrl('/roadmap')})`,
     '',

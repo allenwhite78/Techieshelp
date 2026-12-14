@@ -46,6 +46,7 @@ export const CATEGORIES = {
   virtualisation: 'Virtualisation',
   backup: 'Backup',
   'enterprise-apps': 'Enterprise apps',
+  monitoring: 'Monitoring',
   identity: 'Identity',
   email: 'Email',
   certificates: 'Certificates',
