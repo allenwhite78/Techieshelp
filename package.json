@@ -79,6 +79,7 @@
     "docx": "^9.16.2",
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
+    "hyparquet-writer": "0.18.9",
     "jszip": "^3.10.2",
     "node-html-parser": "9.0.16",
     "playwright": "1.63.0",
