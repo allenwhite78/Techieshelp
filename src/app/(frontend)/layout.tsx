@@ -76,7 +76,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <RouteGate>
           <aside className="wrap" style={{ marginTop: 48 }} aria-label="Advertisement">
-            <AdSlot pageType="siteWide" position="banner" />
+            {/* Booked ads only: the layout renders apart from the page, so a house card here could repeat the page's own. */}
+            <AdSlot pageType="siteWide" position="banner" house={false} />
           </aside>
         </RouteGate>
         <SiteFooter settings={settings} showCookieButton={(integ.consentMode ?? 'builtin') === 'builtin'} />

@@ -199,3 +199,17 @@ describe('SEO titles', () => {
     for (const t of ['Break-glass (emergency access) accounts in Microsoft Entra ID', 'Azure hub-and-spoke network']) expect(guideSeoTitle(t).length).toBeLessThanOrEqual(62)
   })
 })
+
+describe('seed drafts can be published', () => {
+  // A draft saves without every published-only section, so a missing one only showed up when Chalks pressed
+  // Publish (14 Dec 2026: four baselines without "What good looks like", one deploy guide without teardown).
+  it('every seed guide passes the published checks apart from Chalks’ approval', async () => {
+    const { GUIDE_SEEDS } = await import('../seed/guides')
+    const problems = GUIDE_SEEDS.flatMap((g) =>
+      validateGuide({ ...g, status: 'published', chalksApproved: true } as unknown as GuideData)
+        .filter((i) => i.level === 'error')
+        .map((i) => `${g.slug}: ${i.msg}`),
+    )
+    expect(problems).toEqual([])
+  })
+})

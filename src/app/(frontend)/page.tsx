@@ -124,7 +124,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Start here: the three flagships, each with a small visual (Chalks, 12 Dec 2026). */}
+      {/* Start here: the three flagships, each with a small visual (Chalks, 12 Dec 2026). The Domain Health Check gave its
+          slot to the IT Calendar at launch (14 Dec 2026); it stays in the Tools menu and topic hubs. */}
       <div className="wrap">
         <div className="home-flagships" role="list" aria-label="Start here">
           <Link prefetch={false} href="/studio" className="hero-card flagship flagship-studio" role="listitem">
@@ -133,11 +134,12 @@ export default async function HomePage() {
             <b>Draw AWS, Azure, C4 and ArchiMate diagrams in your browser.</b>
             <span className="flagship-cta">Open Diagram Studio <span aria-hidden="true">→</span></span>
           </Link>
-          <Link prefetch={false} href="/apps/domain-health-check" className="hero-card flagship flagship-health" role="listitem">
-            <span className="flagship-art flagship-grade" aria-hidden="true">A</span>
-            <span className="eyebrow">Domain Health Check</span>
-            <b>Grade a domain’s DNS, email and security setup, A to F.</b>
-            <span className="flagship-cta">Check a domain <span aria-hidden="true">→</span></span>
+          {/* The live studios take the flagship slots as they launch, Patch Tuesday the last one (CIO direction §4.6). */}
+          <Link prefetch={false} href="/apps/it-deadline-calendar" className="hero-card flagship flagship-itcal" role="listitem">
+            <svg className="flagship-art" viewBox="0 0 120 64" aria-hidden="true"><rect x="4" y="8" width="70" height="10" rx="3" /><rect x="22" y="27" width="86" height="10" rx="3" /><rect x="10" y="46" width="44" height="10" rx="3" /><path d="M64 2v60" /></svg>
+            <span className="eyebrow">IT Calendar</span>
+            <b>Every end-of-support and release date for the products you run, on one timeline.</b>
+            <span className="flagship-cta">See what’s ending <span aria-hidden="true">→</span></span>
           </Link>
           {patchList[0] && (
             <Link prefetch={false} href={`/patch-tuesday/${patchList[0].slug}`} className="hero-card flagship hero-pt" role="listitem">

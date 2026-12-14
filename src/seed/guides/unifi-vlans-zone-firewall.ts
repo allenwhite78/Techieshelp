@@ -170,6 +170,13 @@ export const unifiVlansZoneFirewall: GuideSeed = {
   ],
   finalChecks: 'Every switch and AP is online. Staff, IoT and guest devices get addresses from their own subnets. IoT and guest devices can’t reach staff devices, staff can reach IoT, and everyone reaches the internet.',
   teardown: 'Move devices back to the default network, remove the SSIDs and port settings, delete the custom policies and zone, then delete the networks.',
+  goodLooksLike: [
+    { item: 'Every switch and access point stays online after the VLAN changes.' },
+    { item: 'Staff, IoT and guest devices each get addresses from their own subnet.' },
+    { item: 'Each SSID maps to the right network, and wired IoT devices sit on access ports for the IoT network.' },
+    { item: 'IoT and guest devices can’t reach staff devices; staff can reach IoT devices.' },
+    { item: 'Every network reaches the internet.' },
+  ],
   related: {
     tools: ['cidr-subnet-planner', 'wifi-planner', 'port-lookup', 'firewall-rule-translator'],
     walkthroughs: ['zero-trust-request-path', 'nat-port-forwarding'],

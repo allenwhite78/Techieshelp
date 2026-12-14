@@ -191,6 +191,14 @@ export const pfsenseBaseline: GuideSeed = {
   ],
   finalChecks: 'The password pfsense no longer works. Admins sign in as named accounts over https://{{lanIp}}. Nothing on WAN answers a scan. SSH is off or key-only. An encrypted backup is stored off the firewall and has been test-restored.',
   teardown: 'Not applicable: this is a baseline. To start again, use Diagnostics → Factory Defaults (this erases the configuration).',
+  goodLooksLike: [
+    { item: 'The default password no longer works, and every admin signs in with their own named account.' },
+    { item: 'The web GUI is HTTPS-only, and login protection is on; SSH is off or key-only.' },
+    { item: 'Nothing on WAN answers a scan, and WAN ingress filtering (block private and bogon networks) is on.' },
+    { item: 'The LAN uses an uncommon private range, so VPN users at home don’t clash with it.' },
+    { item: 'An encrypted backup is stored off the firewall, with its password in your password manager, and has been test-restored.' },
+    { item: 'You update through System → Update, after taking a backup.' },
+  ],
   related: {
     tools: ['firewall-rule-translator', 'cidr-subnet-planner', 'port-lookup', 'password-key-generator'],
     walkthroughs: ['nat-port-forwarding', 'zero-trust-request-path'],

@@ -176,6 +176,13 @@ export const fortigateAdminHardening: GuideSeed = {
   ],
   finalChecks: 'From the internet, the FortiGate answers nothing management-related. From inside {{mgmtNet}}, admins reach https://<address>:{{httpsPort}} and SSH on {{sshPort}} with MFA. Every admin account shows a trusted host, idle sessions end after 5 minutes, and repeated failed logins lock the account.',
   teardown: 'Not applicable: this is a baseline.',
+  goodLooksLike: [
+    { item: 'Every administrator is a named account with MFA, and every account, including the built-in admin, has trusted hosts set.' },
+    { item: 'Nothing management-related answers on the internet-facing interface.' },
+    { item: 'HTTPS and SSH admin access use non-standard ports from inside the management network only.' },
+    { item: 'Idle admin sessions time out after 5 minutes, and repeated failed logins lock the account.' },
+    { item: 'The remaining items on Fortinet’s hardening list (certificates, insecure protocols, password hashing) are done.' },
+  ],
   related: {
     tools: ['firewall-rule-translator', 'password-key-generator', 'port-lookup', 'cidr-subnet-planner'],
     walkthroughs: ['zero-trust-request-path', 'nat-port-forwarding'],

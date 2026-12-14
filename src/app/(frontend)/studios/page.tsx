@@ -32,7 +32,7 @@ export default function StudiosHub() {
             <span className="studios-menu-icon" aria-hidden="true">{s.icon}</span>
             <h2><Link href={s.landing}>{s.name}</Link></h2>
             <p>{s.tagline}</p>
-            <p><Link href={s.landing} className="btn ghost sm">About {s.name}</Link> <Link href={s.app} className="btn primary sm" prefetch={false}>Open</Link></p>
+            <p className="studios-hub-actions"><Link href={s.app} className="btn primary sm" prefetch={false}>Open {s.name}</Link><Link href={s.landing} className="btn ghost sm">About</Link></p>
           </li>
         ))}
         {next && (
