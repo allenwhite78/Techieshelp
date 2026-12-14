@@ -29,7 +29,7 @@ const S = {
   create: { title: 'Create a service space (Atlassian)', url: `${D}/create-a-service-project/` },
   customers: { title: 'Change service space customer permissions (Atlassian)', url: `${D}/change-project-customer-permissions/` },
   agents: { title: 'Add your service space agents to work on requests (Atlassian)', url: `${D}/add-your-service-project-agents-to-work-on-requests/` },
-  roles: { title: 'What are space roles in Jira Service Management? (Atlassian)', url: `${D}/what-service-desk-users-are-there-in-jira-service-management/` },
+  roles: { title: 'What are space roles in Jira Service Management? (Atlassian)', url: `${D}/what-users-and-roles-are-there-in-jira-service-management/` },
   requestTypes: { title: 'Create request types in company-managed spaces (Atlassian)', url: `${D}/create-request-types-in-company-managed-projects/` },
   calendars: { title: 'Set up SLA calendars (Atlassian)', url: `${D}/set-up-sla-calendars/` },
   sla: { title: 'Create and edit an SLA (Atlassian)', url: `${D}/create-an-sla/` },
