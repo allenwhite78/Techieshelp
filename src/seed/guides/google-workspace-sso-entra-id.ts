@@ -116,7 +116,7 @@ export const googleWorkspaceSsoEntraId: GuideSeed = {
           { setting: 'Sign-in page URL', value: 'The Login URL' },
           { setting: 'Sign-out page URL', value: 'https://login.microsoftonline.com/common/wsfederation?wa=wsignout1.0' },
           { setting: 'Change password URL', value: 'https://mysignins.microsoft.com/security-info/password/change' },
-          { setting: 'Verification certificate', value: 'Upload the Base64 certificate' },
+          { setting: 'Upload certificate', value: 'The Base64 certificate' },
           { setting: 'After saving: SP details', value: 'Copy the Entity ID and ACS URL' },
         ],
       },
