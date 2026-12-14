@@ -22,7 +22,7 @@ import type { GuideSeed } from '.'
 const D = 'https://docs.cloud.google.com'
 const S = {
   vpc: { title: 'Create and manage VPC networks', url: `${D}/vpc/docs/create-modify-vpc-networks` },
-  firewalls: { title: 'VPC firewall rules', url: `${D}/vpc/docs/firewalls` },
+  firewalls: { title: 'VPC firewall rules', url: `${D}/firewall/docs/firewalls` },
   iap: { title: 'Use IAP for TCP forwarding', url: `${D}/iap/docs/using-tcp-forwarding` },
   nat: { title: 'Set up and manage Cloud NAT', url: `${D}/nat/docs/set-up-manage-network-address-translation` },
   gSubnets: { title: 'gcloud compute networks subnets create (reference)', url: `${D}/sdk/gcloud/reference/compute/networks/subnets/create` },
