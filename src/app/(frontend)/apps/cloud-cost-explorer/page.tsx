@@ -15,7 +15,7 @@ const live = () => studioById('cloud-costs')?.status === 'live'
 
 export function generateMetadata(): Metadata {
   const c = costLandingContent()
-  return pageMeta({ title: c.title, fullTitle: c.title, description: c.description, path: COST_LANDING_PATH, kicker: 'Cloud Cost Explorer', noindex: !live() })
+  return pageMeta({ title: c.title, fullTitle: c.title, description: c.description, path: COST_LANDING_PATH, kicker: 'Cloud Cost Explorer', noindex: !live(), markdown: live() })
 }
 
 /** A screenshot of the app on the fictional sample, in the reader's theme (dark, or light for the light themes). */

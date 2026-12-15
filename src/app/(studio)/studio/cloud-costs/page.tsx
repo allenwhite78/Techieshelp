@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import CostExplorerApp from '@/cost/ui/CostExplorerApp'
 
-/** Cloud Cost Explorer (Beta). Not linked or indexed until its launch (premium studios handoff §4, C4). */
+/** Cloud Cost Explorer (Beta). The app is never indexed, like the other studios' apps; its landing page is /apps/cloud-cost-explorer. */
 export const metadata: Metadata = {
   title: 'Cloud Cost Explorer',
   description: 'Explore AWS and Azure bills in your browser, month after month. Your bills are never uploaded.',

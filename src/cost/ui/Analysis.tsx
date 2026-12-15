@@ -4,7 +4,7 @@
  * (waterfall and summary), Spend map and Calendar (C2), then Teams, Tags, Commitments, Budgets and Unit costs (C3,
  * ./Business.tsx). Every view reads the same filtered `costs` table.
  */
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SqlEngine } from '@/engines/sql/engine'
 import { track } from '@/lib/track'
 import { DIMENSION_LABEL, NO_FILTERS, whereFor, allDays, dailySeries, dayItems, filterOptions, movers, periodTotal, serviceDays, spendTree, tagKeys, tagValues, type CostFilters, type Day, type Dimension, type MapNode, type Mover } from '../analysis'
@@ -75,7 +75,13 @@ type Props = {
 export default function Analysis({ engine, project, totals, version, tab, onTab, onSample, onProject, undatedRows }: Props) {
   const periods = useMemo(() => [...new Set(totals.map((t) => t.period))].sort(), [totals])
   const [period, setPeriod] = useState(periods.at(-1) ?? '')
-  useEffect(() => { if (!periods.includes(period)) setPeriod(periods.at(-1) ?? '') }, [periods, period])
+  // The monthly loop: when a newer month's bill arrives, show that month (compared with the one before).
+  const latest = periods.at(-1) ?? ''
+  const seenLatest = useRef(latest)
+  useEffect(() => {
+    if (latest && latest !== seenLatest.current) { seenLatest.current = latest; setPeriod(latest) }
+    else if (!periods.includes(period)) setPeriod(latest)
+  }, [periods, period, latest])
   const filters = project.filters ?? NO_FILTERS
   const settings = project.settings
   const mode = project.compareTo ?? 'previous'
