@@ -1170,6 +1170,7 @@ table.result.mb-table td { white-space: normal; }
 .ha-card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 2px; }
 .ha-check { display: inline-flex; gap: 5px; align-items: center; font-size: 13px; color: var(--muted); }
 .ha-path { overflow-wrap: anywhere; }
+.ha-checkline { display: flex; margin: 0 0 8px; }
 .ha-values { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
 .ha-values .linkish { font-size: 12px; }
 .tool .ha-area { flex: 1 1 240px; min-width: 0; padding: 6px 9px; font-size: 13px; min-height: 0; height: auto; max-height: 160px; resize: vertical; }

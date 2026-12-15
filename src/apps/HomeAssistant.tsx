@@ -4,17 +4,19 @@ import Link from '../components/Link'
 import { Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import {
-  ACTION_LABEL, CHECKED_RELEASE, EMPTY, EXAMPLES, LAST_CHECKED, SENSOR_SAMPLES, SOURCES, ac, automationYaml, checks, co, flow, helperYaml, normalise, summary, templateYaml, tr,
+  ACTION_LABEL, CHECKED_RELEASE, EMPTY, EXAMPLES, LAST_CHECKED, SENSOR_SAMPLES, SOURCES, ac, automationYaml, checks, co, flow, normalise, summary, tr,
   type Action, type ActionKind, type Automation, type ChooseOption, type Condition, type Helper, type Sensor, type Trigger,
 } from './HomeAssistant.logic'
 import {
   EMPTY_META, EMPTY_SCRIPT, SCRIPT_EXAMPLES, SELECTOR_LABEL, blueprintChecks, blueprintPath, blueprintYaml, candidateValues, fld, inp, normaliseScript, scriptChecks, scriptId, scriptSummary, scriptYaml, sel, suggestInputs,
   type BpInput, type BpMeta, type Script, type ScriptField, type Selector,
 } from './HomeAssistant.scripts.logic'
+import { HELPER_EXAMPLES, HELPER_GROUPS, helperChecks, helperId, helperYamlX, normaliseHelper, type HelperX } from './HomeAssistant.helpers.logic'
+import { SNIPPETS, TEMPLATE_EXAMPLES, TPL_LABEL, normaliseTpl, templateChecks, templateEntityYaml, tplId, type TemplateEntity } from './HomeAssistant.templates.logic'
 
 const TOOL = 'home-assistant-yaml'
-type St = { a: Automation; sensor: Sensor; helper: Helper; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta } }
-const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' }, script: SCRIPT_EXAMPLES[0]!.s, bp: { inputs: [], meta: EMPTY_META } }
+type St = { a: Automation; sensor: Sensor; helper: Helper | HelperX; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta }; tpl?: TemplateEntity }
+const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' }, script: SCRIPT_EXAMPLES[0]!.s, bp: { inputs: [], meta: EMPTY_META }, tpl: TEMPLATE_EXAMPLES[0]!.t }
 type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper'
 /** How deep the form nests blocks (choose, if, repeat, parallel). Deeper nesting is for YAML mode. */
 const MAX_DEPTH = 2
@@ -266,6 +268,32 @@ function InputRow({ i, values, on, onDel }: { i: BpInput; values: string[]; on: 
   )
 }
 
+// ---------- Helper fields ----------
+
+type HF = { k: keyof HelperX; label: string; hint?: string; type?: 'check' | 'area' | 'select'; options?: string[]; mono?: boolean }
+/** Group fields that only apply to some group types. */
+const shown = (h: HelperX) => (f: HF) => h.kind !== 'group' || ((f.k !== 'sensorType' && f.k !== 'unit') || h.groupDomain === 'sensor') && (f.k !== 'all' || ['light', 'switch', 'binary_sensor'].includes(h.groupDomain)) && (f.k !== 'deviceClass' || ['sensor', 'binary_sensor', 'cover'].includes(h.groupDomain))
+const HSRC: HF = { k: 'source', label: 'Source entity', mono: true }
+const HELPER_FIELDS: Record<HelperX['kind'], HF[]> = {
+  input_boolean: [], input_button: [],
+  input_number: [{ k: 'min', label: 'Minimum' }, { k: 'max', label: 'Maximum' }, { k: 'step', label: 'Step' }, { k: 'unit', label: 'Unit' }, { k: 'initial', label: 'Initial value', hint: 'Optional; otherwise the last value is kept' }, { k: 'slider', label: 'Slider (off for a box)', type: 'check' }],
+  input_text: [{ k: 'min', label: 'Minimum length' }, { k: 'max', label: 'Maximum length', hint: 'Up to 255' }, { k: 'pattern', label: 'Pattern (regex, optional)', mono: true }, { k: 'initial', label: 'Initial text' }],
+  input_select: [{ k: 'options', label: 'Options', hint: 'One per line', type: 'area' }, { k: 'initial', label: 'Initial option', hint: 'Optional' }],
+  input_datetime: [{ k: 'hasDate', label: 'Has a date', type: 'check' }, { k: 'hasTime', label: 'Has a time', type: 'check' }],
+  counter: [{ k: 'initial', label: 'Initial' }, { k: 'step', label: 'Step' }, { k: 'min', label: 'Minimum' }, { k: 'max', label: 'Maximum' }, { k: 'restore', label: 'Keep the count after a restart', type: 'check' }],
+  timer: [{ k: 'duration', label: 'Duration', hint: 'HH:MM:SS', mono: true }, { k: 'restore', label: 'Carry on after a restart', type: 'check' }],
+  schedule: [{ k: 'schedule', label: 'Blocks', hint: 'One per line, such as mon-fri 06:30-08:00. A block can’t cross midnight', type: 'area', mono: true }],
+  group: [{ k: 'groupDomain', label: 'Group of', type: 'select', options: ['light', 'switch', 'binary_sensor', 'cover', 'fan', 'sensor'] }, { k: 'entities', label: 'Members', hint: 'Comma or one per line', type: 'area', mono: true }, { k: 'all', label: 'On only when all members are on (lights, switches, binary sensors)', type: 'check' }, { k: 'sensorType', label: 'Sensor group type', type: 'select', options: ['mean', 'median', 'min', 'max', 'sum', 'range', 'last', 'first_available', 'product', 'stdev'] }, { k: 'unit', label: 'Unit (sensor groups)' }, { k: 'deviceClass', label: 'Device class (optional)', mono: true }],
+  utility_meter: [HSRC, { k: 'cycle', label: 'Resets', type: 'select', options: ['quarter-hourly', 'hourly', 'daily', 'weekly', 'monthly', 'bimonthly', 'quarterly', 'yearly'] }, { k: 'tariffs', label: 'Tariffs (optional)', hint: 'One per line, such as peak and offpeak', type: 'area' }, { k: 'offset', label: 'Offset (optional)', hint: 'HH:MM, to start the cycle later', mono: true }, { k: 'netConsumption', label: 'Net meter: can go negative', type: 'check' }, { k: 'deltaValues', label: 'Source reports changes, not totals', type: 'check' }],
+  integration: [HSRC, { k: 'unitPrefix', label: 'Unit prefix', type: 'select', options: ['', 'k', 'M', 'G', 'T'] }, { k: 'unitTime', label: 'Time unit', type: 'select', options: ['s', 'min', 'h', 'd'] }, { k: 'method', label: 'Method', type: 'select', options: ['trapezoidal', 'left', 'right'] }, { k: 'round', label: 'Decimal places' }],
+  derivative: [HSRC, { k: 'unitTime', label: 'Per', type: 'select', options: ['s', 'min', 'h', 'd'] }, { k: 'timeWindow', label: 'Time window', hint: 'HH:MM:SS, smooths the result', mono: true }, { k: 'unit', label: 'Unit (optional)' }, { k: 'round', label: 'Decimal places' }],
+  statistics: [HSRC, { k: 'characteristic', label: 'Characteristic', type: 'select', options: ['mean', 'average_linear', 'average_step', 'median', 'value_max', 'value_min', 'change', 'count', 'count_on', 'standard_deviation', 'sum', 'total'] }, { k: 'maxAgeHours', label: 'Max age (hours)' }, { k: 'samplingSize', label: 'Sampling size' }, { k: 'round', label: 'Precision' }],
+  min_max: [{ k: 'entities', label: 'Sensors', hint: 'Two or more, same unit', type: 'area', mono: true }, { k: 'sensorType', label: 'Type', type: 'select', options: ['min', 'max', 'mean', 'median', 'last', 'range', 'sum'] }, { k: 'round', label: 'Decimal places' }],
+  threshold: [HSRC, { k: 'lower', label: 'Lower' }, { k: 'upper', label: 'Upper' }, { k: 'hysteresis', label: 'Hysteresis' }, { k: 'deviceClass', label: 'Device class', mono: true }],
+  trend: [HSRC, { k: 'minGradient', label: 'Min gradient (per second)' }, { k: 'sampleDuration', label: 'Sample duration (seconds)' }, { k: 'maxSamples', label: 'Max samples' }, { k: 'minSamples', label: 'Min samples' }, { k: 'deviceClass', label: 'Device class', mono: true }, { k: 'invert', label: 'On when falling', type: 'check' }],
+  history_stats: [HSRC, { k: 'state', label: 'State(s) to count', hint: 'Comma-separate several' }, { k: 'hsType', label: 'Measure', type: 'select', options: ['time', 'ratio', 'count'] }, { k: 'start', label: 'Start', mono: true }, { k: 'end', label: 'End', mono: true }, { k: 'hsDuration', label: 'Duration', hint: 'Exactly two of start, end, duration', mono: true }],
+}
+
 // ---------- The tool ----------
 
 export default function HomeAssistant(_: ToolProps) {
@@ -280,6 +308,21 @@ export default function HomeAssistant(_: ToolProps) {
   const setBp = (p: Partial<typeof bp>) => setSt({ ...st, bp: { ...bp, ...p } })
   const upI = (i: number, p: Partial<BpInput>) => setBp({ inputs: bp.inputs.map((x, k) => (k === i ? { ...x, ...p } : x)) })
   const values = candidateValues(a)
+  const tp = normaliseTpl(st.tpl, st.sensor)
+  const setT = (p: Partial<TemplateEntity>) => setSt({ ...st, tpl: { ...tp, ...p } })
+  const [snip, setSnip] = useState('')
+  const snippet = SNIPPETS.find((x) => x.key === snip)
+  const applySnippet = (key: string) => {
+    const x = SNIPPETS.find((y) => y.key === key)
+    setSnip(key)
+    if (!x) return
+    if (x.for === 'availability') return setT({ availability: x.template })
+    if (x.for === 'attribute') return setT({ attributes: [tp.attributes.trim(), `${x.key}: ${x.template}`].filter(Boolean).join('\n') })
+    setT({ kind: x.for, state: x.template, unit: x.for === 'sensor' ? x.unit ?? '' : '', deviceClass: x.deviceClass ?? '', stateClass: x.for === 'sensor' ? x.stateClass ?? '' : '' })
+  }
+  const hp = normaliseHelper(st.helper as Partial<HelperX>)
+  const setH = (p: Partial<HelperX>) => setSt({ ...st, helper: { ...hp, ...p } })
+  const snippetGroups = [...new Set(SNIPPETS.map((x) => x.group))]
   const setA = (p: Partial<Automation>) => setSt({ ...st, a: { ...a, ...p } })
   const upT = (i: number, p: Partial<Trigger>) => setA({ triggers: a.triggers.map((x, k) => (k === i ? { ...x, ...p } : x)) })
   const c = checks(a)
@@ -292,7 +335,7 @@ export default function HomeAssistant(_: ToolProps) {
           {groups.map((g) => <optgroup key={g} label={g}>{EXAMPLES.filter((x) => x.group === g).map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</optgroup>)}
         </select>
       </ToolBar>
-      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template sensor' }, { value: 'helper', label: 'Helper' }]} />
+      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template' }, { value: 'helper', label: 'Helper' }]} />
 
       {tab === 'auto' && (
         <>
@@ -379,25 +422,72 @@ export default function HomeAssistant(_: ToolProps) {
 
       {tab === 'sensor' && (
         <>
-          <Field label="Start from">{(id) => <select id={id} value="" onChange={(e) => { const x = SENSOR_SAMPLES[Number(e.target.value)]; if (x) setSt({ ...st, sensor: x.s }) }}><option value="">Choose an example…</option>{SENSOR_SAMPLES.map((x, i) => <option key={i} value={i}>{x.label}</option>)}</select>}</Field>
+          <Field label="Start from">{(id) => <select id={id} value="" onChange={(e) => { const x = TEMPLATE_EXAMPLES.find((y) => y.key === e.target.value); if (x) { setSt({ ...st, tpl: x.t }); setSnip('') } }}><option value="">Choose one of {TEMPLATE_EXAMPLES.length} examples…</option>{TEMPLATE_EXAMPLES.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>}</Field>
           <div className="tool-grid">
-            {(['name', 'unit', 'deviceClass', 'stateClass', 'icon'] as const).map((k) => <Field key={k} label={{ name: 'Name', unit: 'Unit', deviceClass: 'Device class', stateClass: 'State class', icon: 'Icon' }[k]} hint={k === 'stateClass' ? 'measurement for graphs and statistics' : k === 'icon' ? 'mdi:…' : undefined}>{(id) => <input id={id} className={k === 'name' ? undefined : 'mono'} value={st.sensor[k]} onChange={(e) => setSt({ ...st, sensor: { ...st.sensor, [k]: e.target.value } })} />}</Field>)}
+            <Field label="Type">{(id) => <select id={id} value={tp.kind} onChange={(e) => setT({ kind: e.target.value as TemplateEntity['kind'] })}>{(Object.keys(TPL_LABEL) as TemplateEntity['kind'][]).map((k) => <option key={k} value={k}>{TPL_LABEL[k]}</option>)}</select>}</Field>
+            <Field label="Name">{(id) => <input id={id} value={tp.name} onChange={(e) => setT({ name: e.target.value })} />}</Field>
+            <Field label="unique_id" hint="Lets you edit it in the UI. Never change it later">{(id) => <input id={id} className="mono" value={tp.uniqueId} placeholder={tplId(tp)} onChange={(e) => setT({ uniqueId: e.target.value })} />}</Field>
+            <Field label="Icon" hint="mdi:… (optional)">{(id) => <input id={id} className="mono" value={tp.icon} onChange={(e) => setT({ icon: e.target.value })} />}</Field>
+            {tp.kind === 'sensor' && <>
+              <Field label="Unit">{(id) => <input id={id} className="mono" value={tp.unit} onChange={(e) => setT({ unit: e.target.value })} />}</Field>
+              <Field label="Device class" hint="temperature, power, energy…">{(id) => <input id={id} className="mono" value={tp.deviceClass} onChange={(e) => setT({ deviceClass: e.target.value })} />}</Field>
+              <Field label="State class" hint="For graphs and statistics">{(id) => <select id={id} value={tp.stateClass} onChange={(e) => setT({ stateClass: e.target.value })}><option value="">none</option><option value="measurement">measurement</option><option value="total">total</option><option value="total_increasing">total_increasing</option></select>}</Field>
+            </>}
+            {(tp.kind === 'binary_sensor' || tp.kind === 'button') && <Field label="Device class" hint={tp.kind === 'button' ? 'identify, restart or update' : 'door, window, motion…'}>{(id) => <input id={id} className="mono" value={tp.deviceClass} onChange={(e) => setT({ deviceClass: e.target.value })} />}</Field>}
+            {tp.kind === 'binary_sensor' && (['delayOn', 'delayOff', 'autoOff'] as const).map((k) => <Field key={k} label={{ delayOn: 'Delay on', delayOff: 'Delay off', autoOff: 'Auto off' }[k]} hint={k === 'autoOff' ? 'Seconds or HH:MM:SS; trigger-based only' : 'Seconds or HH:MM:SS'}>{(id) => <input id={id} className="mono" value={tp[k]} onChange={(e) => setT({ [k]: e.target.value })} />}</Field>)}
+            {tp.kind === 'number' && (['min', 'max', 'step', 'unit'] as const).map((k) => <Field key={k} label={k === 'unit' ? 'Unit' : k}>{(id) => <input id={id} className="mono" value={tp[k]} onChange={(e) => setT({ [k]: e.target.value })} />}</Field>)}
+            {tp.kind === 'weather' && <Field label="Temperature unit">{(id) => <select id={id} value={tp.temperatureUnit} onChange={(e) => setT({ temperatureUnit: e.target.value })}><option>°C</option><option>°F</option><option>K</option></select>}</Field>}
           </div>
-          <div className="bc-tool"><Field label="State template (Jinja)" hint="Use | float(0) so unavailable sensors don’t break it">{(id) => <textarea id={id} rows={3} className="mono" value={st.sensor.state} onChange={(e) => setSt({ ...st, sensor: { ...st.sensor, state: e.target.value } })} spellCheck={false} />}</Field></div>
-          <OutputBox tool={TOOL} label="configuration.yaml" value={templateYaml(st.sensor)} filename="template-sensor.yaml" mime="text/yaml" minRows={9} />
+
+          <label className="ha-check"><input type="checkbox" checked={tp.triggered} onChange={(e) => setT({ triggered: e.target.checked, triggers: e.target.checked && !tp.triggers.length ? [tr({ kind: 'pattern', minutes: '/5' })] : tp.triggers })} /> Update only on triggers (trigger-based template)</label>
+          {tp.triggered && <div className="ha-nest">
+            <div className="ha-list">{tp.triggers.map((t, i) => <TriggerRow key={i} t={t} on={(p) => setT({ triggers: tp.triggers.map((x, k) => (k === i ? { ...x, ...p } : x)) })} onDel={() => setT({ triggers: tp.triggers.filter((_, k) => k !== i) })} />)}</div>
+            <button type="button" className="btn ghost sm" onClick={() => setT({ triggers: [...tp.triggers, tr({})] })}>+ Trigger</button>
+          </div>}
+
+          <Field label="Insert a Jinja snippet" hint={`${SNIPPETS.length} snippets, each with a safe default`}>{(id) => <select id={id} value={snip} onChange={(e) => applySnippet(e.target.value)}><option value="">Choose a snippet…</option>{snippetGroups.map((g) => <optgroup key={g} label={g}>{SNIPPETS.filter((x) => x.group === g).map((x) => <option key={x.key} value={x.key}>{x.label}{x.for === 'availability' ? ' (availability)' : x.for === 'attribute' ? ' (attribute)' : ''}</option>)}</optgroup>)}</select>}</Field>
+          {snippet && <p className="ha-summary">{snippet.why}</p>}
+
+          <div className="bc-tool">
+            {['sensor', 'binary_sensor', 'switch', 'number', 'select'].includes(tp.kind) && <Field label={tp.kind === 'binary_sensor' ? 'State template: true or false' : tp.kind === 'sensor' ? 'State template' : 'State template (optional; without it the entity is optimistic)'}>{(id) => <textarea id={id} rows={3} className="mono" value={tp.state} onChange={(e) => setT({ state: e.target.value })} spellCheck={false} />}</Field>}
+            {tp.kind === 'select' && <Field label="Options template" hint="A list, such as {{ ['Home', 'Away'] }}">{(id) => <textarea id={id} rows={2} className="mono" value={tp.options} onChange={(e) => setT({ options: e.target.value })} spellCheck={false} />}</Field>}
+            {tp.kind === 'image' && <><Field label="Image URL" hint="Text or a template">{(id) => <input id={id} className="mono" value={tp.url} onChange={(e) => setT({ url: e.target.value })} />}</Field>
+              <label className="ha-check"><input type="checkbox" checked={tp.verifySsl} onChange={(e) => setT({ verifySsl: e.target.checked })} /> Check the certificate (verify_ssl)</label></>}
+            {tp.kind === 'weather' && (['condition', 'temperature', 'humidity', 'pressure', 'windSpeed'] as const).map((k) => <Field key={k} label={{ condition: 'Condition template (required)', temperature: 'Temperature template (required)', humidity: 'Humidity template (required)', pressure: 'Pressure template', windSpeed: 'Wind speed template' }[k]}>{(id) => <input id={id} className="mono" value={tp[k]} onChange={(e) => setT({ [k]: e.target.value })} />}</Field>)}
+            <Field label="Availability template (optional)" hint="Shows the entity as unavailable when this is false">{(id) => <textarea id={id} rows={2} className="mono" value={tp.availability} onChange={(e) => setT({ availability: e.target.value })} spellCheck={false} />}</Field>
+            <Field label="Attributes (optional)" hint="One per line as name: template">{(id) => <textarea id={id} rows={2} className="mono" value={tp.attributes} onChange={(e) => setT({ attributes: e.target.value })} spellCheck={false} />}</Field>
+          </div>
+
+          {tp.kind === 'switch' && <><h3>Turn on</h3><ActionList list={tp.turnOn} on={(l) => setT({ turnOn: l })} depth={0} /><h3>Turn off</h3><ActionList list={tp.turnOff} on={(l) => setT({ turnOff: l })} depth={0} /></>}
+          {tp.kind === 'button' && <><h3>When pressed</h3><ActionList list={tp.press} on={(l) => setT({ press: l })} depth={0} /></>}
+          {tp.kind === 'number' && <><h3>Set value (the number is in {'{{ value }}'})</h3><ActionList list={tp.setValue} on={(l) => setT({ setValue: l })} depth={0} /></>}
+          {tp.kind === 'select' && <><h3>Select option (the choice is in {'{{ option }}'})</h3><ActionList list={tp.selectOption} on={(l) => setT({ selectOption: l })} depth={0} /></>}
+
+          <h3>Checks</h3>
+          <ul className="itb-checks">{templateChecks(tp).map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+          <OutputBox tool={TOOL} label="configuration.yaml" value={templateEntityYaml(tp)} filename={`${tplId(tp)}.yaml`} mime="text/yaml" minRows={10} />
         </>
       )}
 
       {tab === 'helper' && (
         <>
+          <Field label="Start from">{(id) => <select id={id} value="" onChange={(e) => { const x = HELPER_EXAMPLES.find((y) => y.key === e.target.value); if (x) setSt({ ...st, helper: x.h }) }}><option value="">Choose one of {HELPER_EXAMPLES.length} examples…</option>{HELPER_EXAMPLES.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>}</Field>
           <div className="tool-grid">
-            <Field label="Helper type">{(id) => <select id={id} value={st.helper.kind} onChange={(e) => setSt({ ...st, helper: { ...st.helper, kind: e.target.value as Helper['kind'] } })}><option value="input_boolean">Toggle (input_boolean)</option><option value="input_number">Number (input_number)</option><option value="input_select">Dropdown (input_select)</option><option value="timer">Timer</option></select>}</Field>
-            <Field label="Name">{(id) => <input id={id} value={st.helper.name} onChange={(e) => setSt({ ...st, helper: { ...st.helper, name: e.target.value } })} />}</Field>
-            {st.helper.kind === 'input_number' && (['min', 'max', 'step'] as const).map((k) => <Field key={k} label={k}>{(id) => <input id={id} className="mono" value={st.helper[k]} onChange={(e) => setSt({ ...st, helper: { ...st.helper, [k]: e.target.value } })} />}</Field>)}
-            {st.helper.kind === 'timer' && <Field label="Duration" hint="HH:MM:SS">{(id) => <input id={id} className="mono" value={st.helper.duration} onChange={(e) => setSt({ ...st, helper: { ...st.helper, duration: e.target.value } })} />}</Field>}
-            {st.helper.kind === 'input_select' && <Field label="Options" hint="Comma-separated">{(id) => <input id={id} value={st.helper.options} onChange={(e) => setSt({ ...st, helper: { ...st.helper, options: e.target.value } })} />}</Field>}
+            <Field label="Helper type">{(id) => <select id={id} value={hp.kind} onChange={(e) => setH({ kind: e.target.value as HelperX['kind'] })}>{HELPER_GROUPS.map((g) => <optgroup key={g.label} label={g.label}>{g.kinds.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</optgroup>)}</select>}</Field>
+            <Field label="Name" hint={`Entity ID from it: ${helperId(hp)}`}>{(id) => <input id={id} value={hp.name} onChange={(e) => setH({ name: e.target.value })} />}</Field>
+            {hp.kind.startsWith('input_') || ['counter', 'timer', 'schedule'].includes(hp.kind) ? <Field label="Icon" hint="mdi:… (optional)">{(id) => <input id={id} className="mono" value={hp.icon} onChange={(e) => setH({ icon: e.target.value })} />}</Field> : null}
+            {HELPER_FIELDS[hp.kind].filter(shown(hp)).filter((f) => f.type !== 'check' && f.type !== 'area').map((f) => (
+              <Field key={f.k} label={f.label} hint={f.hint}>{(id) => f.type === 'select'
+                ? <select id={id} value={String(hp[f.k])} onChange={(e) => setH({ [f.k]: e.target.value })}>{f.options!.map((o) => <option key={o} value={o}>{o || 'none'}</option>)}</select>
+                : <input id={id} className={f.mono || /^(min|max|step|initial|round|lower|upper|hysteresis|maxAgeHours|samplingSize|minGradient|sampleDuration|maxSamples|minSamples)$/.test(f.k) ? 'mono' : undefined} value={String(hp[f.k])} onChange={(e) => setH({ [f.k]: e.target.value })} />}</Field>
+            ))}
           </div>
-          <OutputBox tool={TOOL} label="configuration.yaml" value={helperYaml(st.helper)} filename="helper.yaml" mime="text/yaml" minRows={6} />
+          {HELPER_FIELDS[hp.kind].filter(shown(hp)).filter((f) => f.type === 'area').map((f) => <div key={f.k} className="bc-tool"><Field label={f.label} hint={f.hint}>{(id) => <textarea id={id} rows={4} className={f.mono ? 'mono' : undefined} value={String(hp[f.k])} spellCheck={false} onChange={(e) => setH({ [f.k]: e.target.value })} />}</Field></div>)}
+          {HELPER_FIELDS[hp.kind].filter(shown(hp)).filter((f) => f.type === 'check').map((f) => <label key={f.k} className="ha-check ha-checkline"><input type="checkbox" checked={Boolean(hp[f.k])} onChange={(e) => setH({ [f.k]: e.target.checked })} /> {f.label}</label>)}
+
+          <h3>Checks</h3>
+          <ul className="itb-checks">{helperChecks(hp).map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+          <OutputBox tool={TOOL} label="configuration.yaml" value={helperYamlX(hp)} filename={`${helperId(hp)}.yaml`} mime="text/yaml" minRows={8} />
         </>
       )}
       <p className="note">
