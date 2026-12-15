@@ -2,7 +2,15 @@
 // cost on Athena, BigQuery on-demand and Redshift Spectrum, plus what partitioning, columnar formats
 // and reading fewer columns would save.
 
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+/** Where the example prices and minimums come from (checked 15 Dec 2026). */
+export const SOURCES: Source[] = [
+  { label: 'Amazon Athena pricing (AWS)', url: 'https://aws.amazon.com/athena/pricing/' },
+  { label: 'BigQuery pricing, on-demand compute (Google Cloud)', url: 'https://cloud.google.com/bigquery/pricing' },
+  { label: 'Amazon Redshift pricing, Redshift Spectrum (AWS)', url: 'https://aws.amazon.com/redshift/pricing/' },
+]
 const TB = 1e12
 const TIB = 2 ** 40
 const MB10 = 10 * 1e6

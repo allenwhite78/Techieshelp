@@ -2,9 +2,9 @@
 import Link from '../components/Link'
 import { useMemo, useRef, useState } from 'react'
 import { track } from '@/lib/track'
-import { Check, Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, useDebounced, type ToolProps } from './kit'
 import {
-  bulkSender, checkDomain, cleanDomain, counts, dohResolver, fixRecords, LAST_CHECKED, ndrMarkdown, parseNdr, reportMarkdown,
+  bulkSender, checkDomain, cleanDomain, counts, dohResolver, fixRecords, LAST_CHECKED, SOURCES, ndrMarkdown, parseNdr, reportMarkdown,
   RESOLVERS, SAMPLE_DOMAIN, SAMPLE_NDR, sampleResolver, spfLines, SYMPTOMS, TRIAGE, WHO_LABEL,
   type Level, type Report, type ResolverKey, type Symptom,
 } from './MailFlow.logic'
@@ -168,7 +168,7 @@ export default function MailFlow(_: ToolProps) {
 
       <p className="note">
         Decodes RFC 3463 enhanced status codes plus specific Exchange Online and Gmail codes, and checks MX, SPF (counting every nested lookup), DKIM, DMARC, MTA-STS, TLS-RPT and BIMI.
-        DNS answers can be cached for up to an hour after a change. Codes and requirements last checked {LAST_CHECKED}.
+        DNS answers can be cached for up to an hour after a change. Codes and requirements last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} />
       </p>
     </div>
   )
