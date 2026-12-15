@@ -45,9 +45,10 @@ describe('Studio templates', () => {
     }
     expect(new Set(TEMPLATES.map((t) => t.id)).size).toBe(TEMPLATES.length)
     // D4 batch 1 (master roadmap C1 item 1.6): the most-searched ten.
+    const batch2 = ['aws-hybrid-connectivity', 'aws-data-lake', 'aws-streaming-analytics', 'azure-virtual-wan', 'azure-expressroute-vpn', 'c4-dynamic-sso-sign-in', 'c4-dynamic-card-payment', 'am-application-usage', 'am-technology-usage', 'am-implementation-deployment']
     const batch1 = ['aws-landing-zone', 'aws-hub-spoke-tgw', 'aws-genai-rag', 'azure-landing-zone', 'azure-hub-spoke-firewall', 'azure-openai-rag', 'c4-deployment-cloud', 'c4-system-landscape', 'am-baseline-target-gaps', 'am-application-cooperation']
-    for (const id of batch1) expect(TEMPLATES.some((t) => t.id === id), id).toBe(true)
-    expect(TEMPLATES).toHaveLength(30)
+    for (const id of [...batch1, ...batch2]) expect(TEMPLATES.some((t) => t.id === id), id).toBe(true)
+    expect(TEMPLATES).toHaveLength(40)
   })
   it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s is well formed and renders', (id, t) => {
     const p = build(id)
