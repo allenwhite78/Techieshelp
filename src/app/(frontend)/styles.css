@@ -2094,7 +2094,6 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
   --rose: #812038;
   --blue: #23419c;
   --header-bg: var(--frost);
-  --radius: 24px;
   --frost: rgb(255 255 255 / 0.55);
   --frost-edge: rgb(255 255 255 / 0.75);
   --frost-thick: rgb(255 255 255 / 0.82);
@@ -2156,11 +2155,10 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 :root[data-theme='frost'] .app-stage-bar { border-bottom-color: var(--frost-edge); }
 :root[data-theme='frost'] .ms-open .site-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-/* Buttons: pills; the primary button is solid ink with white text. No glows. */
-:root[data-theme='frost'] .btn { border-radius: 999px; }
-:root[data-theme='frost'] .btn.primary { background: #0b1220; color: #fff; }
+/* Buttons: the same squarer corners and teal primary as the other themes (brand pass; Chalks, 14 Dec). No glows. */
+:root[data-theme='frost'] .btn.primary { background: var(--brand); color: var(--brand-ink); }
 :root[data-theme='frost'] .btn:hover, :root[data-theme='frost'] .btn.primary:hover { box-shadow: 0 8px 24px -12px rgb(15 23 42 / 0.45); }
-:root[data-theme='frost'] .theme-toggle { border-radius: 999px; background: var(--frost); border-color: var(--frost-edge); }
+:root[data-theme='frost'] .theme-toggle { background: var(--frost); border-color: var(--frost-edge); }
 
 /* Calm: no gradient text, no glow. */
 :root[data-theme='frost'] .grad-text { color: var(--brand); }
@@ -2169,7 +2167,7 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 
 /* Ads on a solid surface. */
 :root[data-theme='frost'] :is(.ad-native, .ad-house) { background: var(--surface); }
-:root[data-theme='frost'] .ad[data-source='adsense'] { background: var(--surface); border-radius: 14px; padding: 10px; }
+:root[data-theme='frost'] .ad[data-source='adsense'] { background: var(--surface); border-radius: var(--radius); padding: 10px; }
 :root[data-theme='frost'] .cmdk-backdrop { background: rgb(15 23 42 / 0.22); }
 
 /* Home page: three flagship cards (Diagram Studio first) and the playing walkthrough (C.4, CIO home page note). */
