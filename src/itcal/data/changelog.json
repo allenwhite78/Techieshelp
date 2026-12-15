@@ -1,5 +1,33 @@
 [
  {
+  "id": "omnissa-horizon/8.2312/end-of-support",
+  "from": "2027-01-23",
+  "to": "2027-04-23",
+  "accepted": "2026-12-15",
+  "note": "Checked 15 Dec 2026: Omnissa's Product Lifecycle Matrix gives Horizon 8 2312 EOGS 2027/04/23, with an EOGS extension applied."
+ },
+ {
+  "id": "ckeditor/4/esu-end",
+  "from": "2028-12-01",
+  "to": "2029-12-01",
+  "accepted": "2026-12-15",
+  "note": "Checked 15 Dec 2026: CKEditor's CKEditor 4 support page says the Extended Support Model runs until December 2029 (month only)."
+ },
+ {
+  "id": "apache-spark/4.3/end-of-support",
+  "from": "2028-04-30",
+  "to": "2027-04-30",
+  "accepted": "2026-12-15",
+  "note": "Checked 15 Dec 2026: 4.3.0 released 30 Oct 2026; Spark's versioning policy gives feature releases 6 months of maintenance, so 30 Apr 2027."
+ },
+ {
+  "id": "apache-spark/4.2/end-of-support",
+  "from": "2028-01-11",
+  "to": "2028-01-14",
+  "accepted": "2026-12-15",
+  "note": "Checked 15 Dec 2026: Spark's news page dates 4.2.0 to 14 Jul 2026, and its versioning policy keeps the 18-month window for 4.2.x, so 14 Jan 2028."
+ },
+ {
   "id": "drupal/10.6/end-of-support",
   "from": "2026-12-09",
   "to": "2026-12-11",
