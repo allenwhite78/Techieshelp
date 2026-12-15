@@ -18,6 +18,8 @@ import TrendChart from './charts/TrendChart'
 import Waterfall from './charts/Waterfall'
 import { BudgetsView, CommitmentsView, TagsView, TeamsView, UnitCostsView } from './Business'
 import SqlConsole, { download } from './SqlConsole'
+import Boards from './Boards'
+import { PINNABLE, WIDGETS, boardsOf, pin } from '../review'
 import { CommandPalette, ShortcutHelp, useStudioKeys, type Command } from '@/studio/platform/CommandPalette'
 import { csvName, monthlyReminderIcs, toCsv } from '../tools'
 import { lit } from '@/engines/sql/engine'
@@ -25,9 +27,10 @@ import { COSTS_TABLE, COST_COLUMNS } from '../model'
 import { PERIOD_EXPR } from '../months'
 import { notesIn } from '../business'
 
-export type Tab = 'overview' | 'changes' | 'map' | 'calendar' | 'teams' | 'tags' | 'commitments' | 'budgets' | 'units' | 'sql' | 'bills'
+export type Tab = 'overview' | 'boards' | 'changes' | 'map' | 'calendar' | 'teams' | 'tags' | 'commitments' | 'budgets' | 'units' | 'sql' | 'bills'
 export const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
+  { id: 'boards', label: 'Boards' },
   { id: 'changes', label: 'What changed' },
   { id: 'map', label: 'Spend map' },
   { id: 'calendar', label: 'Calendar' },
@@ -39,7 +42,7 @@ export const TABS: { id: Tab; label: string }[] = [
   { id: 'sql', label: 'SQL' },
   { id: 'bills', label: 'Bills' },
 ]
-const BUSINESS_TABS = new Set<Tab>(['teams', 'tags', 'commitments', 'budgets', 'units', 'sql'])
+const BUSINESS_TABS = new Set<Tab>(['boards', 'teams', 'tags', 'commitments', 'budgets', 'units', 'sql'])
 
 type Data = {
   currency: string
@@ -143,6 +146,13 @@ export default function Analysis({ engine, project, totals, version, tab, onTab,
     download(csvName(project.name, what, period), toCsv(rows))
     track('cost_report_exported', { type: 'csv' })
   }
+  const [pinned, setPinned] = useState('')
+  const pinCard = (k: keyof typeof WIDGETS) => {
+    const r = pin(project, k)
+    if (!r.already) { onProject(r.project); track('cost_card_pinned') }
+    setPinned(r.already ? `${WIDGETS[k].label} is already on “${r.board.name}”.` : `${WIDGETS[k].label} pinned to “${r.board.name}”.`)
+    setTimeout(() => setPinned(''), 5000)
+  }
   const reminder = () => { download(`cloud-costs-monthly-reminder.ics`, monthlyReminderIcs(project.name, reminderDay), 'text/calendar;charset=utf-8'); track('cost_reminder_downloaded') }
 
   if (!period) return null
@@ -154,6 +164,7 @@ export default function Analysis({ engine, project, totals, version, tab, onTab,
     { id: 'csv-daily', group: 'Export', label: `Daily totals for ${monthName(period)} (CSV)`, run: () => void exportCsv('daily') },
     { id: 'csv-services', group: 'Export', label: `Cost by service for ${monthName(period)} (CSV)`, run: () => void exportCsv('services') },
     { id: 'ics', group: 'Export', label: 'Monthly reminder to import bills (.ics)', run: reminder },
+    ...(PINNABLE[tab] ?? []).map((k) => ({ id: `pin-${k}`, group: `Pin to ${boardsOf(project).find((b) => b.id === project.activeBoard)?.name ?? boardsOf(project)[0]!.name}`, label: WIDGETS[k].label, run: () => pinCard(k) })),
     { id: 'clear', group: 'Filters', label: 'Clear all filters', run: () => onProject({ ...project, filters: NO_FILTERS }) },
     ...(onSample ? [{ id: 'sample', group: 'Project', label: 'Open the sample project', run: onSample }] : []),
     { id: 'help', group: 'Help', label: 'Keyboard shortcuts', keys: '?', run: () => setHelp(true) },
@@ -181,9 +192,18 @@ export default function Analysis({ engine, project, totals, version, tab, onTab,
             <button type="button" className="btn ghost sm" onClick={reminder}>Monthly reminder to import bills (.ics)</button>
           </div>
         </details>
+        {PINNABLE[tab] && (
+          <details className="ce-more">
+            <summary className="btn ghost sm">Pin to board</summary>
+            <div className="ce-menu" style={{ left: 0, right: 'auto', minWidth: 240 }} onClick={(e) => { if ((e.target as HTMLElement).closest('button')) (e.currentTarget.parentElement as HTMLDetailsElement).open = false }}>
+              {PINNABLE[tab]!.map((k) => <button key={k} type="button" className="btn ghost sm" onClick={() => pinCard(k)}>{WIDGETS[k].label}</button>)}
+            </div>
+          </details>
+        )}
         <button type="button" className="btn ghost sm" onClick={() => setPalette(true)} aria-keyshortcuts="Control+K Meta+K">Commands <kbd>Ctrl K</kbd></button>
         <button type="button" className="btn ghost sm" onClick={() => setHelp(true)} aria-keyshortcuts="Shift+Slash">Shortcuts <kbd>?</kbd></button>
       </div>
+      {pinned && <p className="small ce-pad-x" role="status">{pinned} <button type="button" className="linkish" onClick={() => onTab('boards')}>Open the board</button></p>}
       <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands} title="Cost Explorer commands" />
       <ShortcutHelp open={help} onClose={() => setHelp(false)} shortcuts={[
         { keys: 'Ctrl K  /  ⌘ K', does: 'Open the command palette' },
@@ -196,6 +216,7 @@ export default function Analysis({ engine, project, totals, version, tab, onTab,
       {data && data.currencies > 1 && <p className="muted small ce-pad-x">This view has more than one billing currency; charts show {data.currency}. Filter by account to see the others.</p>}
       {BUSINESS_TABS.has(tab) ? (
         <>
+          {tab === 'boards' && <Boards engine={engine} project={project} onProject={onProject} period={period} periods={periods} version={version} />}
           {tab === 'teams' && <TeamsView {...common} />}
           {tab === 'tags' && <TagsView {...common} />}
           {tab === 'commitments' && <CommitmentsView {...common} />}

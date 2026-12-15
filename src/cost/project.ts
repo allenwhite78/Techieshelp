@@ -46,6 +46,10 @@ export type CostProject = {
   filters?: CostFilters
   /** Named filter sets (quality bar §2: saved views). */
   views?: SavedCostView[]
+  /** Review boards: pinned cards that regenerate each month and that the board pack is built from (C4b). */
+  boards?: import('./review').Board[]
+  /** The board shown in the Boards view. */
+  activeBoard?: string
   /** SQL console queries saved in this project. */
   queries?: { id: string; name: string; sql: string }[]
   /** How readily a day is flagged as unusual. */

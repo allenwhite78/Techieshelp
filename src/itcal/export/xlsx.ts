@@ -65,7 +65,7 @@ function sheetXml(s: Sheet): { xml: string; links: string[] } {
 }
 
 /** Builds the workbook. `JSZip` is passed in so tests can run in Node and the browser can load it lazily. */
-export async function buildXlsx(sheets: Sheet[], JSZip: typeof import('jszip'), opts: { title?: string } = {}): Promise<Blob | Uint8Array> {
+export async function buildXlsx(sheets: Sheet[], JSZip: typeof import('jszip'), opts: { title?: string; creator?: string } = {}): Promise<Blob | Uint8Array> {
   const zip = new JSZip()
   // Files only: Word and Excel have refused packages with folder entries when opened through cloud co-editing.
   const put = (name: string, data: string) => zip.file(name, data, { createFolders: false })
@@ -75,7 +75,7 @@ export async function buildXlsx(sheets: Sheet[], JSZip: typeof import('jszip'), 
   put('_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`)
   put('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${esc(opts.title ?? 'IT Calendar')}</dc:title><dc:creator>Techies Help IT Calendar</dc:creator></cp:coreProperties>`)
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>${esc(opts.title ?? 'IT Calendar')}</dc:title><dc:creator>${esc(opts.creator ?? 'Techies Help IT Calendar')}</dc:creator></cp:coreProperties>`)
   const defined = sheets.map((s, i) => ((s.table ?? true) && s.rows.length ? `<definedName name="_xlnm._FilterDatabase" localSheetId="${i}" hidden="1">'${names[i]!.replace(/'/g, "''")}'!$A$1:$${colName(s.columns.length - 1)}$${s.rows.length + 1}</definedName>` : '')).join('')
   put('xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><bookViews><workbookView/></bookViews><sheets>${names.map((n, i) => `<sheet name="${esc(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets>${defined ? `<definedNames>${defined}</definedNames>` : ''}</workbook>`)
