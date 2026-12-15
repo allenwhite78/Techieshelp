@@ -1,6 +1,6 @@
 import { LIFECYCLE_PAGES } from '@/itcal/lifecycle'
 import { monthRange } from '@/itcal/month'
-import { showStudiosMenu } from '@/studio/platform/studios'
+import { showStudiosMenu, studioById } from '@/studio/platform/studios'
 import type { MetadataRoute } from 'next'
 import { contentDate } from '@/lib/contentDate'
 import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getWalkthroughs } from '@/lib/data'
@@ -38,6 +38,8 @@ export const SITEMAP_SECTIONS: Record<string, () => Promise<Entries>> = {
       { url: absoluteUrl('/diagram-studio'), changeFrequency: 'weekly', priority: 0.9 },
       { url: absoluteUrl('/studio'), changeFrequency: 'weekly', priority: 0.8 },
       ...(showStudiosMenu() ? [{ url: absoluteUrl('/studios'), changeFrequency: 'weekly' as const, priority: 0.8 }] : []),
+      // Cloud Cost Explorer's landing page is listed once the studio is live (it's noindex until then).
+      ...(studioById('cloud-costs')?.status === 'live' ? [{ url: absoluteUrl('/apps/cloud-cost-explorer'), changeFrequency: 'weekly' as const, priority: 0.9 }] : []),
       // IT Calendar release 3: the monthly page (and the archive up to this month), and the product lifecycle pages.
       { url: absoluteUrl('/this-month-in-it'), lastModified: now, changeFrequency: 'daily' as const, priority: 0.7 },
       ...monthRange(now.toISOString().slice(0, 10)).filter((m) => m < now.toISOString().slice(0, 7)).map((m) => ({ url: absoluteUrl(`/this-month-in-it/${m}`), changeFrequency: 'monthly' as const, priority: 0.4 })),
