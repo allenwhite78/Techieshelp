@@ -74,11 +74,13 @@ export const STUDIOS: StudioInfo[] = [
   {
     id: 'cloud-costs',
     name: 'Cloud Cost Explorer',
-    tagline: 'Explore AWS and Azure bills in your browser, month after month',
+    tagline: 'Beta: explore AWS and Azure bills in your browser, month after month, without uploading them',
     icon: '£',
     app: '/studio/cloud-costs',
     landing: '/apps/cloud-cost-explorer',
-    status: 'planned',
+    // Launched as Beta on Chalks' visual review (15 Dec 2026, 15:31 UK: "they look great"). Beta until a real bill of
+    // each supported format has reconciled (premium studios handoff, amendment C).
+    status: 'live',
     storeDataByDefault: false,
   },
 ]

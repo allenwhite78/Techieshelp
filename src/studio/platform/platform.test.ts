@@ -16,10 +16,10 @@ describe('studio registry', () => {
     expect(STUDIOS.filter((s) => s.status === 'next').length).toBeLessThanOrEqual(1)
   })
   it('keeps the single Diagram Studio button until a second studio is live', () => {
-    const one: StudioInfo[] = STUDIOS.map((s) => (s.id === 'it-calendar' ? { ...s, status: 'next' } : s.id === 'patch-tuesday' ? { ...s, status: 'planned' } : s))
+    const one: StudioInfo[] = STUDIOS.map((s) => (s.id === 'it-calendar' ? { ...s, status: 'next' } : s.id === 'diagram' ? s : { ...s, status: 'planned' }))
     expect(liveStudios(one).map((s) => s.id)).toEqual(['diagram'])
     expect(showStudiosMenu(one)).toBe(false)
-    expect(liveStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar', 'patch-tuesday'])
+    expect(liveStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar', 'patch-tuesday', 'cloud-costs'])
     expect(showStudiosMenu()).toBe(true)
     expect(nextStudio()).toBeUndefined()
   })

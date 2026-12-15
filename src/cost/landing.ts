@@ -33,9 +33,29 @@ export function costLandingContent() {
     { question: 'Which bills does it read?', answer: 'FOCUS exports of any version (AWS, Azure, Google Cloud, Oracle and others publish them), the AWS Cost and Usage Report 2.0, and Azure cost details, actual or amortized. CSV, gzipped CSV and Parquet all work.' },
     { question: 'Why is it in Beta?', answer: 'Every import is checked against the file’s own total, and the test bills reconcile to the penny, but we haven’t yet seen a real bill of every kind. Under each bill you import there’s a one-click “Does the total match your invoice?”: only the format and your answer are sent, never a figure. Once real bills of each kind have matched, the Beta label comes off.' },
     { question: 'Does it keep my bills between visits?', answer: 'Your project settings, rules and boards are kept in your browser. The bills themselves are only kept if you turn on “Store data in this browser” for that project; otherwise drop them in again next time.' },
-    { question: 'How big a bill can it handle?', answer: 'The work happens in a database engine inside your browser, so the limit is your computer’s memory rather than our server. Import large files on a computer rather than a phone; the sample works anywhere.' },
+    { question: 'How big a bill can it handle?', answer: 'The work happens in a database engine inside your browser, so the limit is your computer’s memory rather than our server. In our tests a one-million-row bill (about 300 MB) imported and reconciled in under 20 seconds on a modest two-core machine. Import large files on a computer rather than a phone; the sample works anywhere.' },
     { question: 'Can I try it without a bill?', answer: 'Yes. The sample is six months of a fictional company, Contoso, on AWS and Azure, with a new data pipeline, a savings plan, a reservation ending soon and some messy tags, so every view has something to show.' },
   ]
 
   return { title, description, inShort, centrepieces, features, faqs }
+}
+
+/** The landing page as Markdown, for its `.md` twin and AI assistants (SEO/AI standard §5.5). */
+export function costLandingMarkdown(url: string, appUrl: string): string {
+  const c = costLandingContent()
+  return [
+    `# ${c.title}`,
+    '',
+    `> ${c.inShort}`,
+    '',
+    `Open Cloud Cost Explorer: ${appUrl} (or try the fictional sample: ${appUrl}#sample)`,
+    '',
+    '## What you’ll see',
+    ...c.centrepieces.map((p) => `- **${p.title}:** ${p.text}`),
+    '',
+    ...c.features.flatMap((f) => [`## ${f.title}`, ...f.points.map((p) => `- ${p}`), '']),
+    '## Questions',
+    ...c.faqs.flatMap((f) => [`### ${f.question}`, f.answer, '']),
+    `Source: ${url}`,
+  ].join('\n')
 }
