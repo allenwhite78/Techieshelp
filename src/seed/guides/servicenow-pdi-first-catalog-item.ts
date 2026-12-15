@@ -11,7 +11,7 @@
  *   the Catalog Item form; Submit. Role: admin.
  * - Catalog Item form: Name, Catalogs, Category (after Catalogs), Short Description, Description, Active, Owner,
  *   Flow / Workflow / Execution plan under Process Engine; Preview Item.
- * - Create a service catalog variable (Australia): Maintain Items; select the item; Variables related list, New;
+ * - Create a service catalog variable (Brazil): Maintain Items; select the item; Variables related list, New;
  *   select the type; Question, Name, Mandatory, Order.
  * - Resetting your PDI to its initial state; Releasing your PDI: Account menu > My Instance; Reset and wipe
  *   instance / Release instance.
@@ -27,8 +27,8 @@ const S = {
   reset: { title: 'Resetting your PDI to its initial state (ServiceNow)', url: `${D}/application-development/resetting_your_pdi_to_its_initial_state.html` },
   release: { title: 'Releasing your PDI (ServiceNow)', url: `${D}/application-development/releasing_your_pdi.html` },
   item: { title: 'Create or edit a catalog item (ServiceNow)', url: `${D}/servicenow-platform/service-catalog/t_DefineACatalogItem.html` },
-  form: { title: 'Catalog Item form (ServiceNow)', url: `${D}/Ir~NPf1dr8MGFXQE6QlBoQ/Manaf4RiFNoKfeHH4zfVXg` },
-  variable: { title: 'Create a service catalog variable (ServiceNow)', url: `${D}/q4dSP2Icgr1SFv5wanVXvQ/dN9ouBCWs~PZYe2busMgRw` },
+  form: { title: 'Catalog Item form (ServiceNow)', url: `${D}/servicenow-platform/service-catalog/catalog-item-form.html` },
+  variable: { title: 'Create a service catalog variable (ServiceNow)', url: `${D}/servicenow-platform/service-catalog/t_CreateAVariableForACatalogItem.html` },
 }
 
 export const servicenowPdiFirstCatalogItem: GuideSeed = {
