@@ -48,9 +48,10 @@ describe('Studio templates', () => {
     const batch2 = ['aws-hybrid-connectivity', 'aws-data-lake', 'aws-streaming-analytics', 'azure-virtual-wan', 'azure-expressroute-vpn', 'c4-dynamic-sso-sign-in', 'c4-dynamic-card-payment', 'am-application-usage', 'am-technology-usage', 'am-implementation-deployment']
     const batch3 = ['aws-event-driven-microservices', 'aws-dr-pilot-light', 'azure-virtual-desktop', 'azure-lakehouse', 'azure-event-driven-integration', 'c4-deployment-on-prem-dr', 'c4-containers-microservices-event-bus', 'c4-containers-multi-tenant-saas', 'am-physical', 'am-organisation-structure']
     const batch4 = ['aws-centralised-backup', 'aws-security-logging-account', 'aws-identity-center-sign-in', 'azure-global-api-front-door', 'azure-site-recovery', 'c4-containers-data-platform', 'c4-containers-integration-platform', 'c4-context-hr-system', 'am-information-structure', 'am-service-realisation']
+    const batch5 = ['aws-cicd-ecs', 'aws-data-warehouse-bi', 'azure-backup-vault', 'azure-security-operations', 'azure-identity-entra', 'c4-containers-booking-system', 'c4-containers-cms-website', 'am-motivation', 'am-strategy', 'am-projects-work-packages']
     const batch1 = ['aws-landing-zone', 'aws-hub-spoke-tgw', 'aws-genai-rag', 'azure-landing-zone', 'azure-hub-spoke-firewall', 'azure-openai-rag', 'c4-deployment-cloud', 'c4-system-landscape', 'am-baseline-target-gaps', 'am-application-cooperation']
-    for (const id of [...batch1, ...batch2, ...batch3, ...batch4]) expect(TEMPLATES.some((t) => t.id === id), id).toBe(true)
-    expect(TEMPLATES).toHaveLength(60)
+    for (const id of [...batch1, ...batch2, ...batch3, ...batch4, ...batch5]) expect(TEMPLATES.some((t) => t.id === id), id).toBe(true)
+    expect(TEMPLATES).toHaveLength(70)
   })
   it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s is well formed and renders', (id, t) => {
     const p = build(id)
