@@ -10,6 +10,9 @@ import StudioLaunch from '@/studio/StudioLaunch'
 import '@/studio/landing.css'
 import '@/cost/landing.css'
 
+/** When the landing page went live (#291). Move dateModified on when the page's content changes. */
+const LANDING_DATE = '2026-12-15'
+
 /** Indexed only once the studio is live (its status in src/studio/platform/studios.ts); until then it's for review. */
 const live = () => studioById('cloud-costs')?.status === 'live'
 
@@ -44,13 +47,15 @@ export default function CloudCostExplorerLanding() {
           '@context': 'https://schema.org',
           '@graph': [
             {
-              '@type': 'SoftwareApplication',
+              '@type': 'WebApplication',
               name: 'Cloud Cost Explorer',
               applicationCategory: 'BusinessApplication',
               operatingSystem: 'Any modern web browser',
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
               isAccessibleForFree: true,
               softwareVersion: 'Beta',
+              datePublished: LANDING_DATE,
+              dateModified: LANDING_DATE,
               url: absoluteUrl(COST_LANDING_PATH),
               description: c.description,
               publisher: { '@id': orgId },
