@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from '@/components/Link'
-import { liveStudios, nextStudio, showStudiosMenu } from '@/studio/platform/studios'
+import { isListingOnly, liveStudios, nextStudio, showStudiosMenu } from '@/studio/platform/studios'
 
 /**
  * `/studios`: the hub for the studios (CIO direction §4.4). It appears with the header's "Studios" menu, once a
@@ -9,7 +9,7 @@ import { liveStudios, nextStudio, showStudiosMenu } from '@/studio/platform/stud
  * No ads near the "Open" buttons. Existing `/studio` and `/diagram-studio` URLs don't change.
  */
 const TITLE = 'Studios: free IT tools that run in your browser'
-const DESCRIPTION = 'Techies Help studios are full browser apps for IT work: diagrams, lifecycle planning and more. Free, no sign-up, and your files stay on your device.'
+const DESCRIPTION = 'Techies Help studios are full browser apps for IT work: diagrams, lifecycle planning, Patch Tuesday and more. Free, no sign-up, and anything you make stays on your device.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -25,14 +25,14 @@ export default function StudiosHub() {
     <main id="main" className="wrap studios-hub">
       <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link> / Studios</nav>
       <h1>Studios</h1>
-      <p className="lede">Full apps for IT work, not just quick calculators. Every studio is free, runs in your browser and needs no sign-up, and your files stay on your device.</p>
+      <p className="lede">Full apps for IT work, not just quick calculators. Every studio is free and needs no sign-up, and anything you make in one stays on your device.</p>
       <ul className="studios-hub-grid">
         {liveStudios().map((s) => (
           <li key={s.id} className="card">
             <span className="studios-menu-icon" aria-hidden="true">{s.icon}</span>
             <h2><Link href={s.landing}>{s.name}</Link></h2>
             <p>{s.tagline}</p>
-            <p className="studios-hub-actions"><Link href={s.app} className="btn primary sm" prefetch={false}>Open {s.name}</Link><Link href={s.landing} className="btn ghost sm">About</Link></p>
+            <p className="studios-hub-actions"><Link href={s.app} className="btn primary sm" prefetch={false}>Open {s.name}</Link>{!isListingOnly(s) && <Link href={s.landing} className="btn ghost sm">About</Link>}</p>
           </li>
         ))}
         {next && (

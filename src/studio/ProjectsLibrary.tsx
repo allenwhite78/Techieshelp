@@ -10,7 +10,7 @@ import { deleteProject, getProject, isPersistent, listProjects, saveProject, sav
 import { listAllProjects, type LibraryEntry } from './platform/library'
 import '@/itcal/ui/lister'
 import '@/cost/ui/lister'
-import { STUDIOS, type StudioId } from './platform/studios'
+import { STUDIOS, projectStudios, type StudioId } from './platform/studios'
 import { NOT_PERSISTED_NOTE, persistState, requestPersistence, type PersistState } from './platform/safeguards'
 
 /**
@@ -69,7 +69,7 @@ export default function ProjectsLibrary({ enabled }: { enabled: EnabledNotations
             <label htmlFor="sd-type">Show </label>
             <select id="sd-type" value={type} onChange={(e) => setType(e.target.value as StudioId | 'all')}>
               <option value="all">All studios</option>
-              {types.map((t) => <option key={t} value={t}>{STUDIO_NAME[t]}</option>)}
+              {types.filter((t) => projectStudios().some((p) => p.id === t)).map((t) => <option key={t} value={t}>{STUDIO_NAME[t]}</option>)}
             </select>
           </p>
         )}
