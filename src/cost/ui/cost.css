@@ -5,14 +5,14 @@
 .ce-bar select { max-width: 240px; }
 .ce-beta { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line-2); margin-left: 4px; vertical-align: middle; }
 .ce-privacy { margin: 0; padding: 6px 16px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line-2); }
-.ce-progress, .ce-status { margin: 8px 16px 0; padding: 8px 12px; border-radius: 8px; background: color-mix(in oklab, var(--cyan) 10%, transparent); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.ce-progress, .ce-status { margin: 8px 16px 0; padding: 8px 12px; border-radius: 8px; background: color-mix(in oklab, var(--brand) 10%, transparent); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .ce-progress progress { flex: 1; min-width: 160px; }
 .ce-main { flex: 1; padding: 12px 16px 24px; display: grid; gap: 16px; align-content: start; max-width: 1200px; width: 100%; margin: 0 auto; }
-.ce-main.dragging { outline: 2px dashed var(--cyan); outline-offset: -6px; }
+.ce-main.dragging { outline: 2px dashed var(--brand); outline-offset: -6px; }
 .ce-welcome { padding: 20px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); }
 .ce-welcome h2 { margin: 0 0 6px; font-size: 20px; }
 .ce-drop { margin: 14px 0; padding: 36px 16px; border: 2px dashed var(--line-2); border-radius: 12px; text-align: center; cursor: pointer; }
-.ce-drop:hover, .ce-drop:focus-visible { border-color: var(--cyan); outline: none; }
+.ce-drop:hover, .ce-drop:focus-visible { border-color: var(--brand); outline: none; }
 .ce-card { padding: 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); min-width: 0; }
 .ce-card-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
 .ce-card h2 { margin: 0; font-size: 17px; }
@@ -37,7 +37,7 @@
 .ce-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; gap: 2px; padding: 6px; min-width: 200px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
 .ce-menu .btn { justify-content: flex-start; }
 .ce-foot { padding: 10px 16px; border-top: 1px solid var(--line-2); }
-.linkish { background: none; border: 0; padding: 0; color: var(--cyan); text-decoration: underline; cursor: pointer; font: inherit; }
+.linkish { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; font: inherit; }
 
 /* C2: charts. Palette = the validated reference instance (categorical slots 1–3, blue↔red diverging, one blue
    sequential ramp), stepped per theme. Text always uses the site's text colours, never a series colour. */
@@ -55,15 +55,15 @@
 .ce-pad-x { padding: 0 2px; }
 .ce-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--line-2); overflow-x: auto; }
 .ce-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 14px; color: var(--muted); font: inherit; cursor: pointer; white-space: nowrap; }
-.ce-tabs button.on { color: var(--text); border-bottom-color: var(--cyan); font-weight: 600; }
-.ce-tabs button:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.ce-tabs button.on { color: var(--text); border-bottom-color: var(--brand); font-weight: 600; }
+.ce-tabs button:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
 .ce-filters { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); }
 .ce-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-.ce-pick summary.on { border-color: var(--cyan); }
+.ce-pick summary.on { border-color: var(--brand); }
 .ce-pick-menu { max-height: 320px; overflow: auto; min-width: 240px; left: 0; right: auto; }
 .ce-pick-menu label { display: flex; gap: 6px; align-items: center; font-size: 14px; padding: 2px 4px; }
 .ce-pick-menu input[type=search] { margin-bottom: 4px; }
-.ce-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border: 1px solid var(--cyan); border-radius: 999px; font-size: 13px; }
+.ce-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 4px 2px 10px; border: 1px solid var(--brand); border-radius: 999px; font-size: 13px; }
 .ce-chip button { background: none; border: 0; color: inherit; cursor: pointer; font-size: 16px; line-height: 1; padding: 0 6px; }
 .ce-view-row { display: flex; align-items: center; gap: 4px; }
 .ce-view-row .btn { flex: 1; }
@@ -198,7 +198,7 @@ g.hl .ce-wf { filter: brightness(1.15); }
 .ce-key.amber { width: 18px; height: 0; border-top: 2px dashed var(--warn); }
 .ce-note-mark { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; }
 .ce-note-flag { fill: var(--text); }
-.ce-note-flag:focus-visible { outline: 2px solid var(--cyan); }
+.ce-note-flag:focus-visible { outline: 2px solid var(--brand); }
 .ce-key.note { width: 0; height: 12px; border-left: 2px dotted var(--muted); }
 .ce-notes { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
 .ce-notes li { display: flex; gap: 8px; align-items: baseline; }
@@ -210,4 +210,4 @@ g.hl .ce-wf { filter: brightness(1.15); }
 .ce-problem { margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--warn); background: color-mix(in oklab, var(--warn) 10%, transparent); font-size: 14px; }
 @media (forced-colors: active) { .ce-flow { fill: GrayText; } .ce-state .dot { forced-color-adjust: none; } }
 .ce-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.ce-main a:not(.btn) { color: var(--cyan); text-decoration: underline; }
+.ce-main a:not(.btn) { color: var(--brand); text-decoration: underline; }

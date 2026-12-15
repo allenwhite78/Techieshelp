@@ -15,7 +15,8 @@ import SheetView from '../../src/cheatsheets/SheetView'
 
 const ROOT = join(import.meta.dirname, '../..')
 const OUT = join(ROOT, 'public/cheat-sheets')
-const font = (f: string) => `data:font/woff2;base64,${readFileSync(join(ROOT, 'node_modules/geist/dist/fonts', f)).toString('base64')}`
+// The site's own fonts (brand pass), embedded so the PDF looks the same on every machine.
+const font = (f: string) => `data:font/woff2;base64,${readFileSync(join(ROOT, 'src/fonts', f)).toString('base64')}`
 const css = readFileSync(join(ROOT, 'src/cheatsheets/sheet.css'), 'utf8')
 const date = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
@@ -32,10 +33,10 @@ function html(slug: string): string {
     </div>,
   )
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>${s.title}</title><style>
-@font-face { font-family: 'Geist'; src: url(${font('geist-sans/Geist-Variable.woff2')}) format('woff2'); font-weight: 100 900; }
-@font-face { font-family: 'Geist Mono'; src: url(${font('geist-mono/GeistMono-Variable.woff2')}) format('woff2'); font-weight: 100 900; }
-:root { --mono: 'Geist Mono', Consolas, monospace; }
-html, body { margin: 0; font-family: 'Geist', Arial, sans-serif; line-height: 1.3; }
+@font-face { font-family: 'Atkinson Hyperlegible Next'; src: url(${font('atkinson-hyperlegible-next-latin-wght-normal.woff2')}) format('woff2'); font-weight: 200 800; }
+@font-face { font-family: 'Atkinson Hyperlegible Mono'; src: url(${font('atkinson-hyperlegible-mono-latin-wght-normal.woff2')}) format('woff2'); font-weight: 200 800; }
+:root { --mono: 'Atkinson Hyperlegible Mono', Consolas, monospace; }
+html, body { margin: 0; font-family: 'Atkinson Hyperlegible Next', Arial, sans-serif; line-height: 1.3; }
 ${css}
 /* This document holds only the sheet, so the browser-print trick that hides the rest of the page isn't needed. */
 @media print { body * { visibility: visible; } .cs-printable { position: static; } }

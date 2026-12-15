@@ -60,12 +60,6 @@
     "url": "https://github.com/motdotla/dotenv"
   },
   {
-    "name": "geist",
-    "version": "1.9.2",
-    "license": "SIL OPEN FONT LICENSE",
-    "url": "https://vercel.com/font"
-  },
-  {
     "name": "gifenc",
     "version": "1.0.3",
     "license": "MIT",
