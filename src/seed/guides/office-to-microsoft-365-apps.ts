@@ -3,8 +3,8 @@
  * enterprise with the Office Deployment Tool. Unlocks the /end-of-support/microsoft-office page.
  * Written under the label-to-source check (npm run guides:labels).
  * Sources checked 15 Dec 2026 (Microsoft Learn and Microsoft Support):
- * - End of support for older versions of Office: Office 2016 and 2019 ended 14 Oct 2025, Office LTSC 2021 13 Oct 2026;
- *   no more security fixes; RemoveMSI in the ODT configuration.
+ * - End of support resources for Office: Office 2016 and 2019 ended 14 Oct 2025, Office LTSC 2021 13 Oct 2026. Microsoft's
+ *   Office 2016/2019 end-of-support blog and the Office 2021 support page: no more security fixes, bug fixes or support.
  * - Plan an upgrade from older versions of Office to Microsoft 365 Apps: assess VBA macros, add-ins and complex files;
  *   Configuration Manager's Office 365 Client Management dashboard; accounts and licences first; ODT package deployed
  *   with your software distribution; the Office 2019 in-place Group Policy route; Copilot needs Monthly Enterprise or
@@ -22,12 +22,14 @@ import type { GuideSeed } from '.'
 
 const L = 'https://learn.microsoft.com/microsoft-365-apps/deploy'
 const S = {
-  eos: { title: 'End of support for older versions of Office (Microsoft Learn)', url: 'https://learn.microsoft.com/microsoft-365-apps/end-of-support/office-2010-end-support-roadmap' },
+  eos: { title: 'End of support resources for Office (Microsoft Learn)', url: 'https://learn.microsoft.com/microsoft-365-apps/end-of-support/resources' },
+  eos1619: { title: 'Office 2016/2019 support ends today (Microsoft 365 blog)', url: 'https://techcommunity.microsoft.com/blog/officeeos/office-20162019-support-ends-today-prepare-for-office-ltsc-2021-end-of-support/4461272' },
+  eos21: { title: 'End of support for Office 2021 (Microsoft Support)', url: 'https://support.microsoft.com/en-us/office/system-requirements/end-of-support-for-office-2021' },
   plan: { title: 'Plan an upgrade from older versions of Office to Microsoft 365 Apps (Microsoft Learn)', url: 'https://learn.microsoft.com/microsoft-365-apps/end-of-support/plan-upgrade-older-versions-office' },
   removemsi: { title: 'Remove existing MSI versions of Office when upgrading to Microsoft 365 Apps (Microsoft Learn)', url: `${L}/upgrade-from-msi-version` },
   odt: { title: 'Overview of the Office Deployment Tool (Microsoft Learn)', url: `${L}/overview-office-deployment-tool` },
   options: { title: 'Configuration options for the Office Deployment Tool (Microsoft Learn)', url: `${L}/office-deployment-tool-configuration-options` },
-  version: { title: 'About Office: what version of Office am I using? (Microsoft Support)', url: 'https://support.microsoft.com/office/932788b8-a3ce-44bf-bb09-e334518b8b19' },
+  version: { title: 'About Office: what version of Office am I using? (Microsoft Support)', url: 'https://support.microsoft.com/en-us/office/lifecycle/lc-account/about-office-what-version-of-office-am-i-using' },
 }
 
 export const officeToMicrosoft365Apps: GuideSeed = {
@@ -82,7 +84,7 @@ export const officeToMicrosoft365Apps: GuideSeed = {
       watchOut: 'Note which devices have Visio or Project. RemoveMSI removes MSI Visio and Project too unless you keep them with IgnoreProduct.',
       verify: { expected: 'A list of devices to upgrade, licences assigned, and macros and add-ins signed off by their owners.' },
       rollback: 'Nothing has changed yet.',
-      sources: [S.eos, S.plan, S.removemsi],
+      sources: [S.eos, S.eos1619, S.eos21, S.plan, S.removemsi],
     },
     {
       key: 'config',
