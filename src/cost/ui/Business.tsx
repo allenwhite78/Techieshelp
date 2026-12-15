@@ -18,6 +18,8 @@ import {
 import { forecastMonth } from '../insights'
 import { cryptoId, type CostProject } from '../project'
 import { monthName } from './format'
+import { commitmentDates, commitmentIcs } from '../tools'
+import { download } from './SqlConsole'
 import { BudgetBurn, CommitmentTimeline, UnitCostChart } from './charts/BusinessCharts'
 import Sankey, { type Flow } from './charts/Sankey'
 
@@ -332,8 +334,37 @@ export function CommitmentsView({ engine, project, onProject, period, filters, m
           </div>
         </section>
       )}
+      <CalendarCard project={project} items={items} />
       <p className="muted small ce-pad-x">Weighing up a renewal or a new commitment? The <Link href="/apps/reservation-breakeven">Reservations &amp; Savings Plan Break-even</Link> tool works out when it pays off.</p>
     </>
+  )
+}
+
+/** Commitment end dates into the IT Calendar (same browser, its own store) or any calendar app (.ics). */
+function CalendarCard({ project, items }: { project: CostProject; items: Commitment[] }) {
+  const dates = commitmentDates(project.id, project.name, items)
+  const [done, setDone] = useState('')
+  if (!dates.length) return null
+  const add = async () => {
+    try {
+      const { saveCustom, listCustom } = await import('@/itcal/ui/store')
+      const have = new Map((await listCustom()).map((c) => [c.id, c]))
+      const now = new Date().toISOString()
+      for (const d of dates) await saveCustom({ ...d, createdAt: have.get(d.id)?.createdAt ?? now, updatedAt: now })
+      setDone(`Added ${dates.length} date${dates.length === 1 ? '' : 's'} to your IT Calendar. Adding again updates them rather than doubling up.`)
+      track('cost_dates_to_calendar', { count: dates.length })
+    } catch { setDone('Couldn’t reach the IT Calendar’s storage in this browser. Download the .ics file instead.') }
+  }
+  return (
+    <section className="ce-card" aria-labelledby="ce-cal-h">
+      <h2 id="ce-cal-h">End dates in your calendar</h2>
+      <p className="muted small">{dates.length} commitment{dates.length === 1 ? ' has' : 's have'} an end date. Put {dates.length === 1 ? 'it' : 'them'} next to your other contract dates so the renewal decision doesn’t sneak up on you.</p>
+      <div className="ce-controls">
+        <button type="button" className="btn sm" onClick={() => void add()}>Add to my IT Calendar</button>
+        <button type="button" className="btn ghost sm" onClick={() => { download(`commitment-end-dates.ics`, commitmentIcs(project.name, dates), 'text/calendar;charset=utf-8'); track('cost_dates_ics') }}>Download .ics (reminders 90 and 30 days before)</button>
+      </div>
+      {done && <p className="small" role="status">{done} {done.startsWith('Added') && <Link href="/studio/it-calendar">Open the IT Calendar</Link>}</p>}
+    </section>
   )
 }
 

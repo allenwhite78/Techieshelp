@@ -280,7 +280,7 @@ export default function CostExplorerApp() {
       {status && <p className="ce-status" role="status">{status} <button type="button" className="linkish" onClick={() => setStatus('')}>Dismiss</button></p>}
       {error && <p className="sd-banner" role="alert">{error} <button type="button" className="linkish" onClick={() => setError('')}>Dismiss</button></p>}
 
-      <main className={`ce-main${dragging ? ' dragging' : ''}`}>
+      <div className={`ce-main${dragging ? ' dragging' : ''}`}>
         {(!project || project.files.length === 0) && (
           <section className="ce-welcome" aria-labelledby="ce-welcome-h">
             <h2 id="ce-welcome-h">{project ? `Add bills to “${project.name}”` : 'See what your cloud bill is made of'}</h2>
@@ -304,7 +304,7 @@ export default function CostExplorerApp() {
               {TABS.map((t) => <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>{t.label}</button>)}
             </nav>
             {engineObj && totals.length > 0 && tab !== 'bills' && (
-              <Analysis engine={engineObj} project={project} totals={totals} version={version} tab={tab} onProject={(np) => void persist(np)} undatedRows={project.files.reduce((a, f) => a + (loaded.has(f.id) ? f.reconciliation.undatedRows : 0), 0)} />
+              <Analysis onTab={setTab} engine={engineObj} project={project} totals={totals} version={version} tab={tab} onProject={(np) => void persist(np)} undatedRows={project.files.reduce((a, f) => a + (loaded.has(f.id) ? f.reconciliation.undatedRows : 0), 0)} />
             )}
             {tab === 'overview' && <section className="ce-card" aria-labelledby="ce-months-h">
               <div className="ce-card-head">
@@ -382,7 +382,7 @@ export default function CostExplorerApp() {
             </section>}
           </>
         )}
-      </main>
+      </div>
       <footer className="ce-foot muted small">Beta: totals are checked against every file, but we haven’t yet seen a real bill of every kind. If yours doesn’t import, tell us the format (never the file).</footer>
     </div>
   )

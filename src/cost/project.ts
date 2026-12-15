@@ -46,6 +46,8 @@ export type CostProject = {
   filters?: CostFilters
   /** Named filter sets (quality bar §2: saved views). */
   views?: SavedCostView[]
+  /** SQL console queries saved in this project. */
+  queries?: { id: string; name: string; sql: string }[]
   /** How readily a day is flagged as unusual. */
   sensitivity?: Sensitivity
   /** Compare with the month before (default) or the same month a year earlier. */
