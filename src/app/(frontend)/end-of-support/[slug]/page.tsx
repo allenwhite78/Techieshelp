@@ -62,12 +62,15 @@ export default async function LifecyclePage({ params }: { params: Promise<{ slug
     { question: `How do I get reminders before ${d.name} support ends?`, answer: `Add ${d.name} to a stack in our free IT Calendar studio and download the stack as a calendar file with reminders, or subscribe to the calendar feed for its category. Nothing you add leaves your browser.` },
   ]
   const url = absoluteUrl(path)
+  // Related lifecycle pages, by the name each page uses.
+  const related = (d.page.related ?? []).map((slug) => lifecyclePage(slug)).filter((x): x is NonNullable<typeof x> => Boolean(x)).map((x) => ({ slug: x.slug, name: x.name ?? x.product }))
   return (
     <main id="main" className="wrap lifecycle-page">
       <Breadcrumbs items={[{ name: 'End of support', href: '/end-of-support' }, { name: d.name, href: path }]} />
       <h1>{d.name} end of support dates</h1>
       <p className="muted small">Updated {displayDate({ date: d.checked, precision: 'day' })} · {d.rows.length} version{d.rows.length === 1 ? '' : 's'}</p>
       <InShort text={intro} />
+      {d.page.note && <p className="lifecycle-note">{d.page.note}</p>}
 
       <h2 id="versions">Every version</h2>
       <div className="table-scroll">
@@ -96,6 +99,15 @@ export default async function LifecyclePage({ params }: { params: Promise<{ slug
             {myGuides.map((g) => <li key={g.href}><Link href={g.href}>{g.label}</Link> <span className="muted small">guide</span></li>)}
             {d.page.tools?.map((g) => <li key={g.href}><Link href={g.href}>{g.label}</Link> <span className="muted small">tool</span></li>)}
             {d.page.articles?.map((g) => <li key={g.href}><Link href={g.href}>{g.label}</Link> <span className="muted small">article</span></li>)}
+          </ul>
+        </>
+      )}
+
+      {related.length > 0 && (
+        <>
+          <h2 id="related">Related products</h2>
+          <ul className="lifecycle-links">
+            {related.map((r) => <li key={r.slug}><Link href={`/end-of-support/${r.slug}`}>{r.name} end of support dates</Link></li>)}
           </ul>
         </>
       )}
