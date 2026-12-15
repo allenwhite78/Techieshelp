@@ -46,7 +46,8 @@ describe('IT Calendar curated dates (C2)', () => {
   it('pass the accuracy gate, have unique ids and a catalogue entry', () => {
     expect(CURATED_DATES.flatMap((e) => eventProblems(e).map((p) => `${e.id}: ${p}`))).toEqual([])
     expect(new Set(CURATED_DATES.map((e) => e.id)).size).toBe(CURATED_DATES.length)
-    const products = new Set(CURATED_DATE_PRODUCTS.map((p) => p.id))
+    // A curated date may belong to a curated product or to one the endoflife.date import already lists.
+    const products = new Set([...CURATED_DATE_PRODUCTS, ...calendarData(new Date('2026-12-12T12:00:00Z')).products].map((p) => p.id))
     expect(CURATED_DATES.filter((e) => !products.has(e.product)).map((e) => e.id)).toEqual([])
   })
 

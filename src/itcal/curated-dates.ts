@@ -29,12 +29,38 @@ const sc = (cycle: string, milestone: 'mainstream-end' | 'end-of-support', date:
   notes,
 })
 
+const GKE_SCHEDULE = 'https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule'
+const GKE_CHECKED = '2026-12-15'
+
+/** GKE extended support ends: the import carries only the end of standard support (as end-of-support). */
+const gkeExtended = (cycle: string, date: string): ItEvent => ({
+  id: `google-kubernetes-engine/${cycle}/esu-end`,
+  product: 'google-kubernetes-engine',
+  cycle,
+  vendor: 'Google',
+  category: 'google-cloud',
+  kind: 'ends',
+  milestone: 'esu-end',
+  date,
+  precision: 'day',
+  // Google's release schedule calls its dates best-effort predictions that may change.
+  certainty: 'expected',
+  source: GKE_SCHEDULE,
+  lastChecked: GKE_CHECKED,
+  origin: BY,
+  notes: `End of extended support for GKE ${cycle}, from Google's release schedule (Google calls its dates best-effort predictions). Plan the minor-version upgrade before the end of standard support.`,
+})
+
 export const CURATED_DATES: ItEvent[] = [
   sc('2022', 'mainstream-end', '2027-04-13', 'The System Center 2022 products (Operations Manager, Data Protection Manager, Virtual Machine Manager, Orchestrator and Service Manager) move to extended support, which carries security updates only.'),
   sc('2019', 'end-of-support', '2029-04-09', 'The whole System Center 2019 suite reaches end of extended support. Plan the move to System Center 2025 or a cloud replacement well before.'),
   sc('2025', 'mainstream-end', '2030-01-08', 'System Center 2025 moves to extended support, which carries security updates only.'),
   sc('2022', 'end-of-support', '2032-04-13', 'The whole System Center 2022 suite reaches end of extended support.'),
   sc('2025', 'end-of-support', '2035-01-09', 'The whole System Center 2025 suite reaches end of extended support.'),
+  gkeExtended('1.34', '2027-11-25'),
+  gkeExtended('1.35', '2028-02-11'),
+  gkeExtended('1.36', '2028-06-09'),
+  gkeExtended('1.37', '2028-10-22'),
 ]
 
 export const CURATED_DATE_PRODUCTS: ProductInfo[] = [
