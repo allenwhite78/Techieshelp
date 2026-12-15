@@ -19,6 +19,16 @@ export const SOURCES: Source[] = [
   { label: 'Scripts: calling a script with fields (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/script/' },
   { label: 'Blueprint schema: inputs and !input (home-assistant.io)', url: 'https://www.home-assistant.io/docs/blueprint/schema/' },
   { label: 'Selectors (home-assistant.io)', url: 'https://www.home-assistant.io/docs/blueprint/selectors/' },
+  { label: 'Template entities (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/template/' },
+  { label: 'Templating: filters and functions (home-assistant.io)', url: 'https://www.home-assistant.io/docs/configuration/templating/' },
+  { label: 'Number helper, input_number (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/input_number/' },
+  { label: 'Schedule helper (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/schedule/' },
+  { label: 'Group (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/group/' },
+  { label: 'Utility meter (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/utility_meter/' },
+  { label: 'Integral sensor (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/integration/' },
+  { label: 'Statistics sensor (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/statistics/' },
+  { label: 'History stats (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/history_stats/' },
+  { label: 'Trend sensor (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/trend/' },
 ]
 
 // ---------- Model ----------
@@ -372,7 +382,7 @@ export function templateYaml(s: Sensor) {
   return L.join('\n')
 }
 export const SENSOR_SAMPLES: { label: string; s: Sensor }[] = [
-  { label: 'Average of two temperatures', s: { name: 'Downstairs average temperature', state: "{{ ((states('sensor.lounge_temperature') | float(0)) + (states('sensor.kitchen_temperature') | float(0))) / 2 | round(1) }}", unit: '°C', deviceClass: 'temperature', stateClass: 'measurement', icon: '' } },
+  { label: 'Average of two temperatures', s: { name: 'Downstairs average temperature', state: "{{ (((states('sensor.lounge_temperature') | float(0)) + (states('sensor.kitchen_temperature') | float(0))) / 2) | round(1) }}", unit: '°C', deviceClass: 'temperature', stateClass: 'measurement', icon: '' } },
   { label: 'Count of lights on', s: { name: 'Lights on', state: "{{ states.light | selectattr('state', 'eq', 'on') | list | count }}", unit: '', deviceClass: '', stateClass: 'measurement', icon: 'mdi:lightbulb-group' } },
   { label: 'Power in kW from W', s: { name: 'House power kW', state: "{{ (states('sensor.house_power') | float(0) / 1000) | round(2) }}", unit: 'kW', deviceClass: 'power', stateClass: 'measurement', icon: '' } },
 ]
