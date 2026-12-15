@@ -9,7 +9,7 @@ export const LAST_CHECKED = 'December 2026'
 export const SOURCES = [
   { label: 'Microsoft 365 pricing and packaging updates (Microsoft Licensing News)', url: 'https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates' },
   { label: 'Pricing and packaging FAQ (Microsoft)', url: 'https://www.microsoft.com/en-us/licensing/news/2026-m365-packaging-pricing-updates-faq' },
-  { label: 'Microsoft 365 service descriptions (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-description/office-365-service-description' },
+  { label: 'Microsoft 365 service descriptions (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-service-descriptions-technet-library' },
 ]
 
 export type FeatureKey =

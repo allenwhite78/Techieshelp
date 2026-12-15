@@ -6,7 +6,7 @@
 export const LAST_CHECKED = 'December 2026'
 
 export const SOURCES = [
-  { label: 'VCF and VVF 2026 per-core list prices and core minimums (Redress Compliance)', url: 'https://redresscompliance.com/broadcom-vmware-vcf-vs-vvf-licensing-comparison-2026.html' },
+  { label: 'VCF and VVF per-core list prices and the 16-core minimum (Redress Compliance)', url: 'https://redresscompliance.com/vmware-cloud-foundation-vs-vsphere-foundation-cost-comparison' },
   { label: 'Windows Server 2025 pricing (Microsoft)', url: 'https://www.microsoft.com/en-us/windows-server/pricing' },
   { label: 'Proxmox VE subscription pricing (Proxmox)', url: 'https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing' },
 ]

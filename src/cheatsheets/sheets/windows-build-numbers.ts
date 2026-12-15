@@ -19,7 +19,7 @@ export const sheet: Sheet = {
     { title: 'Windows 11 release information', url: 'https://learn.microsoft.com/windows/release-health/windows11-release-information' },
     { title: 'Windows 10 release information', url: 'https://learn.microsoft.com/windows/release-health/release-information' },
     { title: 'Windows Server release information', url: 'https://learn.microsoft.com/windows/release-health/windows-server-release-info' },
-    { title: 'Windows monthly updates explained', url: 'https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-monthly-updates-explained/3773544' },
+    { title: 'Understanding Windows monthly updates', url: 'https://techcommunity.microsoft.com/blog/windows-itpro-blog/understanding-windows-monthly-updates-servicing-explained/4532290' },
     { title: 'Checkpoint cumulative updates and the Microsoft Update Catalog', url: 'https://learn.microsoft.com/windows/deployment/update/catalog-checkpoint-cumulative-updates' },
     { title: 'Extended Security Updates for Windows 10', url: 'https://learn.microsoft.com/windows/whats-new/extended-security-updates' },
   ],

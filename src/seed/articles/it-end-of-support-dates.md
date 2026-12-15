@@ -73,7 +73,7 @@ Visual Studio 2022 and Windows 10 IoT Enterprise LTSC 2021 move from mainstream 
 
 ## October 2027
 
-**11 October**: VMware [vSphere 8 general support ends](https://knowledge.broadcom.com/external/article/459135/end-of-general-support-for-vsphere-80.html) for ESXi 8, vCenter 8 and vSAN 8. That means no more patches or security fixes from Broadcom. If you're considering leaving VMware rather than upgrading, start the assessment now: migrations take months.
+**11 October**: VMware [vSphere 8 general support ends](https://broadcomcms-software.wolkenservicedesk.com/wolken-support/kbsearch/article?articleId=459135) for ESXi 8, vCenter 8 and vSAN 8. That means no more patches or security fixes from Broadcom. If you're considering leaving VMware rather than upgrading, start the assessment now: migrations take months.
 
 **12 October**:
 - **SQL Server 2017** reaches end of support. As of December 2026, Microsoft's [Extended Security Updates page](https://www.microsoft.com/windows-server/extended-security-updates) offered no ESUs for it, so treat this as a hard date.
@@ -110,7 +110,7 @@ This one starts at the end of December 2026: Exchange Online turns SMTP AUTH Bas
 - Microsoft Learn, [Ending Support in 2027](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027) and [Windows Server 2016 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016)
 - Microsoft Learn, [Hardening update to Microsoft Entra Connect Sync](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/harden-update-ad-fs-pingfederate)
 - Microsoft, [Extended Security Updates for SQL Server and Windows Server](https://www.microsoft.com/windows-server/extended-security-updates)
-- Broadcom, [End of General Support for vSphere 8.0](https://knowledge.broadcom.com/external/article/459135/end-of-general-support-for-vsphere-80.html)
+- Broadcom, [End of General Support for vSphere 8.0](https://broadcomcms-software.wolkenservicedesk.com/wolken-support/kbsearch/article?articleId=459135)
 - GOV.UK, [Telecommunications modernisation connectivity timeline](https://www.gov.uk/guidance/telecommunications-modernisation-connectivity-timeline)
 - CA/Browser Forum, [Ballot SC081v3](https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/)
 - European Commission, [Safer and more secure digital products](https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en) (11 September 2026)
