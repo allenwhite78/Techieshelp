@@ -30,7 +30,25 @@ async function start(onProgress?: (p: LoadProgress) => void): Promise<SqlEngine>
     },
     async unregister(p) { await db.dropFile(p) },
     async exec(sql) { await c.query(sql) },
-    async query(sql) { return (await c.query(sql)).toArray().map(plainRow) as never },
+    async query(sql) {
+      const t = await c.query(sql)
+      // DECIMAL columns (ROUND(SUM(x), 2), typed-in literals) arrive as Arrow big numbers without their scale; turn
+      // them into ordinary numbers so callers, the SQL console and CSV exports see 1107.13, not "110713".
+      const dec = t.schema.fields.filter((f) => f.typeId === 7).map((f) => [f.name, (f.type as { scale: number }).scale] as const)
+      return t.toArray().map((r) => {
+        const o = plainRow(r)
+        for (const [n, scale] of dec) if (o[n] !== null && o[n] !== undefined) o[n] = decimalNumber(String(o[n]), scale)
+        return o
+      }) as never
+    },
     async close() { await c.close(); await db.terminate(); worker.terminate(); pending = null },
   }
+}
+
+/** An Arrow decimal's unscaled digits ("-110713") and its scale (2) → -1107.13. */
+export function decimalNumber(digits: string, scale: number): number {
+  if (!scale) return Number(digits)
+  const neg = digits.startsWith('-')
+  const d = (neg ? digits.slice(1) : digits).padStart(scale + 1, '0')
+  return Number(`${neg ? '-' : ''}${d.slice(0, -scale)}.${d.slice(-scale)}`)
 }

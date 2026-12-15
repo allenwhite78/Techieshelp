@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { SqlEngine } from '@/engines/sql/engine'
 import { track } from '@/lib/track'
-import { DIMENSION_LABEL, NO_FILTERS, allDays, dailySeries, dayItems, filterOptions, movers, periodTotal, serviceDays, spendTree, tagKeys, tagValues, type CostFilters, type Day, type Dimension, type MapNode, type Mover } from '../analysis'
+import { DIMENSION_LABEL, NO_FILTERS, whereFor, allDays, dailySeries, dayItems, filterOptions, movers, periodTotal, serviceDays, spendTree, tagKeys, tagValues, type CostFilters, type Day, type Dimension, type MapNode, type Mover } from '../analysis'
 import { findAnomalies, forecastMonth, summarise, waterfall, type Anomaly, type Forecast, type Sensitivity } from '../insights'
 import { compare, type PeriodTotal } from '../months'
 import { comparePeriod, cryptoId, type CostProject, type SavedCostView } from '../project'
@@ -17,9 +17,15 @@ import SpendMap, { type Zoom } from './charts/SpendMap'
 import TrendChart from './charts/TrendChart'
 import Waterfall from './charts/Waterfall'
 import { BudgetsView, CommitmentsView, TagsView, TeamsView, UnitCostsView } from './Business'
+import SqlConsole, { download } from './SqlConsole'
+import { CommandPalette, ShortcutHelp, useStudioKeys, type Command } from '@/studio/platform/CommandPalette'
+import { csvName, monthlyReminderIcs, toCsv } from '../tools'
+import { lit } from '@/engines/sql/engine'
+import { COSTS_TABLE, COST_COLUMNS } from '../model'
+import { PERIOD_EXPR } from '../months'
 import { notesIn } from '../business'
 
-export type Tab = 'overview' | 'changes' | 'map' | 'calendar' | 'teams' | 'tags' | 'commitments' | 'budgets' | 'units' | 'bills'
+export type Tab = 'overview' | 'changes' | 'map' | 'calendar' | 'teams' | 'tags' | 'commitments' | 'budgets' | 'units' | 'sql' | 'bills'
 export const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'changes', label: 'What changed' },
@@ -30,9 +36,10 @@ export const TABS: { id: Tab; label: string }[] = [
   { id: 'commitments', label: 'Commitments' },
   { id: 'budgets', label: 'Budgets' },
   { id: 'units', label: 'Unit costs' },
+  { id: 'sql', label: 'SQL' },
   { id: 'bills', label: 'Bills' },
 ]
-const BUSINESS_TABS = new Set<Tab>(['teams', 'tags', 'commitments', 'budgets', 'units'])
+const BUSINESS_TABS = new Set<Tab>(['teams', 'tags', 'commitments', 'budgets', 'units', 'sql'])
 
 type Data = {
   currency: string
@@ -51,6 +58,10 @@ type Data = {
 type Props = {
   engine: SqlEngine
   project: CostProject
+  /** Switch views (keyboard shortcuts and the command palette). */
+  onTab: (t: Tab) => void
+  /** Load the sample project (command palette). */
+  onSample?: () => void
   totals: PeriodTotal[]
   version: number
   tab: Tab
@@ -58,7 +69,7 @@ type Props = {
   undatedRows: number
 }
 
-export default function Analysis({ engine, project, totals, version, tab, onProject, undatedRows }: Props) {
+export default function Analysis({ engine, project, totals, version, tab, onTab, onSample, onProject, undatedRows }: Props) {
   const periods = useMemo(() => [...new Set(totals.map((t) => t.period))].sort(), [totals])
   const [period, setPeriod] = useState(periods.at(-1) ?? '')
   useEffect(() => { if (!periods.includes(period)) setPeriod(periods.at(-1) ?? '') }, [periods, period])
@@ -104,7 +115,49 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
   const setFilters = (f: CostFilters) => onProject({ ...project, filters: f })
   const openDay = async (d: string) => setDay({ day: d, items: await dayItems(engine, filters, settings, d) })
 
+  const [palette, setPalette] = useState(false)
+  const [help, setHelp] = useState(false)
+  const [reminderDay, setReminderDay] = useState(5)
+  const step = (d: number) => { const i = periods.indexOf(period) + d; if (periods[i]) setPeriod(periods[i]!) }
+  useStudioKeys({
+    onPalette: () => setPalette(true),
+    onHelp: () => setHelp(true),
+    onKey: (k) => {
+      if (k === '[') { step(-1); return true }
+      if (k === ']') { step(1); return true }
+      const n = k === '0' ? 9 : Number(k) - 1
+      if (/^[0-9]$/.test(k) && TABS[n]) { onTab(TABS[n]!.id); return true }
+      return false
+    },
+  })
+
+  const exportCsv = async (what: 'line-items' | 'daily' | 'services') => {
+    const where = `${whereFor(filters, settings)} AND ${PERIOD_EXPR} = ${lit(period)}`
+    const c = settings.costBasis === 'billed' ? 'BilledCost' : 'EffectiveCost'
+    const sql = what === 'line-items'
+      ? `SELECT ${COST_COLUMNS.map(([n]) => n).join(', ')} FROM ${COSTS_TABLE} WHERE ${where} ORDER BY ChargePeriodStart, ServiceName`
+      : what === 'daily'
+        ? `SELECT strftime(ChargePeriodStart, '%Y-%m-%d') AS day, ROUND(SUM(${c}), 2) AS cost FROM ${COSTS_TABLE} WHERE ${where} GROUP BY 1 ORDER BY 1`
+        : `SELECT ServiceName AS service, ROUND(SUM(${c}), 2) AS cost FROM ${COSTS_TABLE} WHERE ${where} GROUP BY 1 ORDER BY cost DESC`
+    const rows = await engine.query<Record<string, unknown>>(sql)
+    download(csvName(project.name, what, period), toCsv(rows))
+    track('cost_report_exported', { type: 'csv' })
+  }
+  const reminder = () => { download(`cloud-costs-monthly-reminder.ics`, monthlyReminderIcs(project.name, reminderDay), 'text/calendar;charset=utf-8'); track('cost_reminder_downloaded') }
+
   if (!period) return null
+  const commands: Command[] = [
+    ...TABS.map((t, i) => ({ id: `tab-${t.id}`, group: 'Go to', label: t.label, keys: i < 10 ? String((i + 1) % 10) : undefined, run: () => onTab(t.id) })),
+    ...periods.map((p) => ({ id: `m-${p}`, group: 'Month', label: monthName(p), run: () => setPeriod(p) })),
+    ...(project.views ?? []).map((v) => ({ id: `v-${v.id}`, group: 'Saved views', label: v.name, run: () => { onProject({ ...project, filters: v.filters }); if (v.tab) onTab(v.tab as Tab) } })),
+    { id: 'csv-items', group: 'Export', label: `Line items for ${monthName(period)} (CSV)`, run: () => void exportCsv('line-items') },
+    { id: 'csv-daily', group: 'Export', label: `Daily totals for ${monthName(period)} (CSV)`, run: () => void exportCsv('daily') },
+    { id: 'csv-services', group: 'Export', label: `Cost by service for ${monthName(period)} (CSV)`, run: () => void exportCsv('services') },
+    { id: 'ics', group: 'Export', label: 'Monthly reminder to import bills (.ics)', run: reminder },
+    { id: 'clear', group: 'Filters', label: 'Clear all filters', run: () => onProject({ ...project, filters: NO_FILTERS }) },
+    ...(onSample ? [{ id: 'sample', group: 'Project', label: 'Open the sample project', run: onSample }] : []),
+    { id: 'help', group: 'Help', label: 'Keyboard shortcuts', keys: '?', run: () => setHelp(true) },
+  ]
   const common = { engine, project, onProject, period, filters, money, version }
   const notes = notesIn(project.annotations, period)
   const addNote = (d: string, text: string) => { onProject({ ...project, annotations: [...(project.annotations ?? []), { id: cryptoId(), day: d, text }] }); track('cost_note_added') }
@@ -116,6 +169,30 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
   return (
     <>
       <FilterBar engine={engine} project={project} periods={periods} period={period} setPeriod={setPeriod} filters={filters} setFilters={setFilters} onProject={onProject} tab={tab} />
+      <div className="ce-controls ce-pad-x ce-toolbar">
+        <details className="ce-more">
+          <summary className="btn ghost sm">Export</summary>
+          <div className="ce-menu" style={{ left: 0, right: 'auto', minWidth: 280 }} onClick={(e) => { if ((e.target as HTMLElement).closest('button')) (e.currentTarget.parentElement as HTMLDetailsElement).open = false }}>
+            <button type="button" className="btn ghost sm" onClick={() => void exportCsv('line-items')}>Line items for {label} (CSV)</button>
+            <button type="button" className="btn ghost sm" onClick={() => void exportCsv('daily')}>Daily totals for {label} (CSV)</button>
+            <button type="button" className="btn ghost sm" onClick={() => void exportCsv('services')}>Cost by service for {label} (CSV)</button>
+            <hr />
+            <label className="ce-inline small">Remind me on day <input type="number" min={1} max={28} value={reminderDay} onChange={(e) => setReminderDay(Number(e.target.value) || 5)} style={{ width: 56 }} /> of each month</label>
+            <button type="button" className="btn ghost sm" onClick={reminder}>Monthly reminder to import bills (.ics)</button>
+          </div>
+        </details>
+        <button type="button" className="btn ghost sm" onClick={() => setPalette(true)} aria-keyshortcuts="Control+K Meta+K">Commands <kbd>Ctrl K</kbd></button>
+        <button type="button" className="btn ghost sm" onClick={() => setHelp(true)} aria-keyshortcuts="Shift+Slash">Shortcuts <kbd>?</kbd></button>
+      </div>
+      <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands} title="Cost Explorer commands" />
+      <ShortcutHelp open={help} onClose={() => setHelp(false)} shortcuts={[
+        { keys: 'Ctrl K  /  ⌘ K', does: 'Open the command palette' },
+        { keys: '1 … 9, 0', does: 'Switch views (Overview is 1, the tenth view is 0)' },
+        { keys: '[  and  ]', does: 'Previous and next month' },
+        { keys: 'Ctrl Enter', does: 'Run the query (SQL view)' },
+        { keys: '?', does: 'This list' },
+        { keys: 'Esc', does: 'Close a dialog or the day panel' },
+      ]} />
       {data && data.currencies > 1 && <p className="muted small ce-pad-x">This view has more than one billing currency; charts show {data.currency}. Filter by account to see the others.</p>}
       {BUSINESS_TABS.has(tab) ? (
         <>
@@ -124,6 +201,7 @@ export default function Analysis({ engine, project, totals, version, tab, onProj
           {tab === 'commitments' && <CommitmentsView {...common} />}
           {tab === 'budgets' && <BudgetsView {...common} />}
           {tab === 'units' && <UnitCostsView {...common} />}
+          {tab === 'sql' && <SqlConsole engine={engine} project={project} onProject={onProject} />}
         </>
       ) : !data ? <p className="ce-pad-x" aria-busy="true">Working it out…</p> : (
         <>
