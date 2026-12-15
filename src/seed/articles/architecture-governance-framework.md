@@ -246,6 +246,8 @@ ArchiMate defines viewpoints as views aimed at particular stakeholders and conce
 
 ::walkthrough fig-contoso-rollout 1
 
+**Open these views in Diagram Studio:** the [Contoso Retail governance model](https://techieshelp.com/studio#template=sample-governance-contoso-retail) opens this article’s six ArchiMate figures as one ArchiMate 4 project you can edit and export.
+
 Draw your own versions in [Diagram Studio](https://techieshelp.com/studio), or start from the [ArchiMate and C4 diagram kit](https://techieshelp.com/templates/archimate-c4-diagram-kit). The [ArchiMate in 5 minutes](https://techieshelp.com/walkthroughs/archimate-in-5-minutes), [business process in ArchiMate](https://techieshelp.com/walkthroughs/business-process-in-archimate), [capability to application map](https://techieshelp.com/walkthroughs/capability-to-application-map), [baseline to target architecture](https://techieshelp.com/walkthroughs/baseline-to-target-architecture) and [application portfolio over time](https://techieshelp.com/walkthroughs/application-portfolio-time) walkthroughs show the techniques.
 
 ### C4 alongside ArchiMate
@@ -517,7 +519,7 @@ Score each statement 0 (no), 1 (partly) or 2 (yes):
 - [Architecture Diagram Generator](https://techieshelp.com/apps/architecture-diagram-generator)
 - [ArchiMate 4 Converter](https://techieshelp.com/apps/archimate-4-converter)
 - [IT Calendar](https://techieshelp.com/apps/it-deadline-calendar)
-- [Diagram Studio](https://techieshelp.com/studio)
+- [Diagram Studio](https://techieshelp.com/studio), with this article's [Contoso Retail governance model](https://techieshelp.com/studio#template=sample-governance-contoso-retail)
 
 **Cheat sheets:** [TOGAF ADM](https://techieshelp.com/cheat-sheets/togaf-adm) · [ArchiMate 4 notation](https://techieshelp.com/cheat-sheets/archimate-4-notation) · [ArchiMate 3.2 notation](https://techieshelp.com/cheat-sheets/archimate-notation) · [ArchiMate 3.2 to 4 changes](https://techieshelp.com/cheat-sheets/archimate-3-2-to-4-changes) · [C4 model](https://techieshelp.com/cheat-sheets/c4-model)
 
