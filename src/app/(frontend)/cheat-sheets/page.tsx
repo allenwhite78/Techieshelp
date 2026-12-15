@@ -65,7 +65,7 @@ export default async function CheatSheetsIndex({ searchParams }: { searchParams:
       <JsonLd data={{ '@context': 'https://schema.org', ...collectionLd({ path: '/cheat-sheets', name: 'Techies Help cheat sheets', items: live.map((c) => ({ name: `${c.title} cheat sheet`, path: `/cheat-sheets/${c.slug}` })) }) }} />
       <header className="page-head">
         <Breadcrumbs items={[{ name: 'Cheat sheets', href: '/cheat-sheets' }]} />
-        <h1>The reference you keep next to the keyboard.</h1>
+        <h1>IT cheat sheets</h1>
         <p className="lede">Dense one- and two-page references, checked against the official docs. Search them here, copy any command, or print them: each has an A4 and a US Letter PDF. And each links to the tool that does the job for you.</p>
       </header>
       <ListControls base="/cheat-sheets" current={{ sort: sp.sort, for: sp.for }} params={lp} sorts={SORTS} />

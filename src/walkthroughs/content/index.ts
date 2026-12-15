@@ -1,3 +1,4 @@
+import { MAX_BASE_TITLE } from '../../lib/titles'
 import type { WalkthroughContent } from './types'
 import { IDENTITY_SECURITY } from './identity-security'
 import { NETWORKING_EMAIL } from './networking-email'
@@ -16,7 +17,8 @@ export const CONTENT: Record<string, WalkthroughContent> = { ...IDENTITY_SECURIT
 export const getContent = (slug: string): WalkthroughContent | undefined => CONTENT[slug]
 
 /** Default title when the SEO tab is empty (standard §3). */
+/** The page title; budgets for the " | Techies Help" the layout adds (plain headings handoff §2.1). */
 export const defaultTitle = (c: WalkthroughContent) => {
   const full = `${c.topic} explained: animated walkthrough`
-  return full.length <= 60 ? full : `${c.topic} explained`
+  return full.length <= MAX_BASE_TITLE ? full : `${c.topic} explained`
 }
