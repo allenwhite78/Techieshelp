@@ -110,7 +110,7 @@ export function classifyLink(hops: Hop[]): LinkResult {
   if (!final) return { outcome: 'unknown', detail: 'no response' }
   if (final.status === 404 || final.status === 410) return { outcome: 'broken', detail: `HTTP ${final.status}` }
   if (final.status >= 500 || final.status === 429 || final.status === 0) return { outcome: 'unknown', detail: `HTTP ${final.status || 'timeout'}` }
-  if (final.status === 401 || final.status === 403) return { outcome: 'unknown', detail: `HTTP ${final.status}: blocked or behind a login` }
+  if (final.status === 401 || final.status === 403 || final.status === 406) return { outcome: 'unknown', detail: `HTTP ${final.status}: blocked, behind a login or refusing the request type` }
   if (hops.length === 1) return final.status < 400 ? { outcome: 'ok' } : { outcome: 'broken', detail: `HTTP ${final.status}` }
   const first = hops[0]!.url
   if (isLandingPage(final.url) && !isLandingPage(first)) return { outcome: 'broken', detail: `redirects to a landing page: ${final.url}` }
@@ -175,6 +175,12 @@ export const GLOBAL_FLAGS: Record<CliCall['tool'], string[]> = {
 
 export type CliHelp = { ok: boolean; text: string }
 
+/** The part of `--help` output before the options list (az "Arguments", gcloud "FLAGS", aws and oci "OPTIONS"/"Options"). */
+export function commandSection(help: string): string {
+  const m = /^[ \t]*(Arguments|Global Arguments|OPTIONS|Options|FLAGS|REQUIRED FLAGS|OPTIONAL FLAGS|POSITIONAL ARGUMENTS)[ \t]*:?[ \t]*$/m.exec(help)
+  return m ? help.slice(0, m.index) : help
+}
+
 /**
  * Check one call against the help output for its longest valid command path. `help(words)` returns the
  * `--help` result for those words. Commands with arguments mixed in (aws s3 cp src dst) resolve to the
@@ -188,9 +194,11 @@ export function checkCliCall(call: CliCall, help: (words: string[]) => CliHelp):
   const known = new Set([...(resolved.text.match(/--[a-z][a-z0-9-]*/g) ?? []), ...GLOBAL_FLAGS[call.tool]])
   const missing = call.flags.filter((f) => !known.has(f))
   if (missing.length) return { severity: 'high', signal: 'cliMissing', detail: `\`${call.tool} ${call.words.slice(0, depth).join(' ')}\`: no longer accepts ${missing.join(', ')}` }
-  const dep = /(this command (group )?(has been|is) deprecated|deprecated and will be removed|\[deprecated\])/i.exec(resolved.text)
+  // Only the command's own description counts: help text also tags individual options "[Deprecated]", and an
+  // option the guide doesn't use mustn't flag the whole command (az aks create, 14 Dec 2026).
+  const dep = /(this command (group )?(has been|is) deprecated|deprecated and will be removed|\[deprecated\])/i.exec(commandSection(resolved.text))
   if (dep) return { severity: 'medium', signal: 'cliDeprecated', detail: `\`${call.tool} ${call.words.slice(0, depth).join(' ')}\` is marked deprecated` }
-  for (const f of call.flags) if (new RegExp(`${f}[^\\n]*\\[?deprecated`, 'i').test(resolved.text)) return { severity: 'medium', signal: 'cliDeprecated', detail: `${f} is marked deprecated` }
+  for (const f of call.flags) if (new RegExp(`${f}(?![a-z0-9-])[^\\n]*\\[?deprecated`, 'i').test(resolved.text)) return { severity: 'medium', signal: 'cliDeprecated', detail: `${f} is marked deprecated` }
   return null
 }
 

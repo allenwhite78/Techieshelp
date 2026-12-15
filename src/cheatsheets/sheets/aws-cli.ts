@@ -16,7 +16,7 @@ export const sheet: Sheet = {
   sheets: ['azure-cli', 'terraform', 'cloud-service-equivalents'],
   articles: ['jq-and-jsonpath-for-cloud-cli', 'choosing-cloud-compute-aws-azure-gcp'],
   sources: [
-    { title: 'AWS CLI v2 command reference', url: 'https://awscli.amazonaws.com/v2/documentation/api/latest/index.html' },
+    { title: 'AWS CLI v2 command reference', url: 'https://docs.aws.amazon.com/cli/latest/' },
     { title: 'AWS CLI user guide: IAM Identity Center (SSO) configuration', url: 'https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html' },
     { title: 'AWS CLI user guide: filtering output with --query', url: 'https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-filter.html' },
     { title: 'AWS CLI user guide: configuration and credential file settings', url: 'https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html' },

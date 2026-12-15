@@ -51,7 +51,7 @@ export const SOURCES: Source[] = [
   { label: 'Microsoft Learn: Ending Support in 2027', url: 'https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027' },
   { label: 'Microsoft Learn: Windows Server 2016 lifecycle', url: 'https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016' },
   { label: 'Microsoft: Extended Security Updates', url: 'https://www.microsoft.com/windows-server/extended-security-updates' },
-  { label: 'Broadcom: End of General Support for vSphere 8.0', url: 'https://knowledge.broadcom.com/external/article/459135/end-of-general-support-for-vsphere-80.html' },
+  { label: 'Broadcom: End of General Support for vSphere 8.0', url: 'https://broadcomcms-software.wolkenservicedesk.com/wolken-support/kbsearch/article?articleId=459135' },
   { label: 'GOV.UK: Telecommunications modernisation connectivity timeline', url: 'https://www.gov.uk/guidance/telecommunications-modernisation-connectivity-timeline' },
   { label: 'CA/Browser Forum: Ballot SC081v3', url: 'https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/' },
   { label: 'Let’s Encrypt: From 90 to 45 days', url: 'https://letsencrypt.org/2025/12/02/from-90-to-45.html' },

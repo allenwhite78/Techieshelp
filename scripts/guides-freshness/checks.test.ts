@@ -72,6 +72,7 @@ describe('links', () => {
   it('server errors, rate limits and logins are "unknown", not tasks', () => {
     expect(classifyLink([{ url: 'u', status: 503 }]).outcome).toBe('unknown')
     expect(classifyLink([{ url: 'u', status: 403 }]).outcome).toBe('unknown')
+    expect(classifyLink([{ url: 'u', status: 406 }]).outcome).toBe('unknown')
   })
 })
 
@@ -100,6 +101,18 @@ aws s3 cp ./file.txt s3://bucket/ --sse AES256 && echo done`
   })
   it('flags deprecation as Medium', () => {
     expect(checkCliCall({ tool: 'az', words: ['ad', 'sp', 'create-for-rbac'], flags: [], line: 1 }, help({ 'ad sp create-for-rbac': 'This command has been deprecated and will be removed in a future release.' }))).toMatchObject({ severity: 'medium', signal: 'cliDeprecated' })
+  })
+  it("doesn't flag a command because an option it doesn't use is deprecated", () => {
+    const aksHelp = 'Command\n    az aks create : Create a new managed Kubernetes cluster.\n\nArguments\n    --name -n [Required]\n    --tier\n    --enable-pod-security-policy [Deprecated] : Enable pod security policy.\n        Argument \'enable_pod_security_policy\' has been deprecated and will be removed in a future release.\n'
+    expect(checkCliCall({ tool: 'az', words: ['aks', 'create'], flags: ['--name', '--tier'], line: 1 }, help({ 'aks create': aksHelp }))).toBeNull()
+  })
+  it('still flags a deprecated option the guide uses', () => {
+    const h = 'Command\n    az aks create : Create.\n\nArguments\n    --enable-pod-security-policy [Deprecated] : Enable pod security policy.\n'
+    expect(checkCliCall({ tool: 'az', words: ['aks', 'create'], flags: ['--enable-pod-security-policy'], line: 1 }, help({ 'aks create': h }))).toMatchObject({ signal: 'cliDeprecated', detail: expect.stringMatching(/--enable-pod-security-policy/) })
+  })
+  it('matches option names exactly when checking deprecation', () => {
+    const h = 'Command\n    az x create : Create.\n\nArguments\n    --enable-aad\n    --enable-aad-legacy [Deprecated]\n'
+    expect(checkCliCall({ tool: 'az', words: ['x', 'create'], flags: ['--enable-aad'], line: 1 }, help({ 'x create': h }))).toBeNull()
   })
   it('accepts positional arguments after the command path', () => {
     expect(checkCliCall({ tool: 'gcloud', words: ['config', 'set', 'project', 'demo'], flags: [], line: 1 }, help({ 'config set': 'SECTION/PROPERTY VALUE' }))).toBeNull()

@@ -9,7 +9,7 @@ export const LAST_CHECKED = 'December 2026'
 /** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
 export const SOURCES: Source[] = [
   { label: 'Handling errors in Step Functions workflows (AWS)', url: 'https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html' },
-  { label: 'Azure Functions error handling and retries (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-errors' },
+  { label: 'Azure Functions error handling and retries (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-error-pages' },
   { label: 'Handle errors and exceptions in Azure Logic Apps (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/azure/logic-apps/error-exception-handling' },
   { label: 'tenacity API reference', url: 'https://tenacity.readthedocs.io/en/stable/api.html' },
   { label: 'Retry resilience strategy (Polly v8 docs)', url: 'https://www.pollydocs.org/strategies/retry' },

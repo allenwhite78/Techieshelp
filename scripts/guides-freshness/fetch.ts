@@ -33,7 +33,7 @@ export function politeFetcher(ua: string) {
     for (let i = 0; i < 6; i++) {
       await polite(new URL(cur).host)
       try {
-        const r = await fetch(cur, { redirect: 'manual', headers: { 'User-Agent': ua, Accept: 'text/html' }, signal: AbortSignal.timeout(20000) })
+        const r = await fetch(cur, { redirect: 'manual', headers: { 'User-Agent': ua, Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' }, signal: AbortSignal.timeout(20000) })
         hops.push({ url: cur, status: r.status })
         if (r.status >= 300 && r.status < 400 && r.headers.get('location')) { cur = new URL(r.headers.get('location')!, cur).toString(); continue }
         if (r.ok) { html = await r.text(); headers = Object.fromEntries(r.headers.entries()) }

@@ -16,7 +16,7 @@ export const sheet: Sheet = {
   articles: ['regex-for-sysadmins-log-patterns', 'powershell-vs-bash-commands', 'jq-and-jsonpath-for-cloud-cli'],
   sources: [
     { title: 'GNU Bash reference manual', url: 'https://www.gnu.org/software/bash/manual/bash.html' },
-    { title: 'GNU findutils manual', url: 'https://www.gnu.org/software/findutils/manual/html_mono/find.html' },
+    { title: 'GNU findutils manual', url: 'https://www.gnu.org/software/findutils/manual/find.html' },
     { title: 'GNU grep manual', url: 'https://www.gnu.org/software/grep/manual/grep.html' },
     { title: 'GNU awk user’s guide', url: 'https://www.gnu.org/software/gawk/manual/gawk.html' },
   ],
