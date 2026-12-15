@@ -13,18 +13,21 @@ import {
 } from './HomeAssistant.scripts.logic'
 import { HELPER_EXAMPLES, HELPER_GROUPS, helperChecks, helperId, helperYamlX, normaliseHelper, type HelperX } from './HomeAssistant.helpers.logic'
 import { DashboardTab } from './HomeAssistant.dashboard'
+import { KIND_LABEL, checkPaste, parseEntityList, unknownIn } from './HomeAssistant.paste.logic'
 import type { View } from './HomeAssistant.dashboard.logic'
 import { SNIPPETS, TEMPLATE_EXAMPLES, TPL_LABEL, normaliseTpl, templateChecks, templateEntityYaml, tplId, type TemplateEntity } from './HomeAssistant.templates.logic'
 
 const TOOL = 'home-assistant-yaml'
 type St = { a: Automation; sensor: Sensor; helper: Helper | HelperX; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta }; tpl?: TemplateEntity; dash?: View }
 const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' }, script: SCRIPT_EXAMPLES[0]!.s, bp: { inputs: [], meta: EMPTY_META }, tpl: TEMPLATE_EXAMPLES[0]!.t }
-type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper' | 'dash'
+type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper' | 'dash' | 'check'
 /** How deep the form nests blocks (choose, if, repeat, parallel). Deeper nesting is for YAML mode. */
 const MAX_DEPTH = 2
 
+/** Entity fields offer the pasted entity list (a <datalist> rendered by the tool). */
+export const entityListAttr = (ph: string, label?: string) => (/entit/i.test(`${ph} ${label ?? ''}`) ? 'ha-entities' : undefined)
 function In({ v, on, ph, mono = true, w, label }: { v: string; on: (x: string) => void; ph: string; mono?: boolean; w?: number; label?: string }) {
-  return <input aria-label={label ?? ph} className={mono ? 'mono' : undefined} style={w ? { maxWidth: w } : undefined} value={v} placeholder={ph} onChange={(e) => on(e.target.value)} />
+  return <input aria-label={label ?? ph} className={mono ? 'mono' : undefined} style={w ? { maxWidth: w } : undefined} value={v} placeholder={ph} list={entityListAttr(ph, label)} onChange={(e) => on(e.target.value)} />
 }
 function Area({ v, on, ph, label, rows = 2 }: { v: string; on: (x: string) => void; ph: string; label: string; rows?: number }) {
   return <textarea aria-label={label} className="mono ha-area" rows={rows} value={v} placeholder={ph} spellCheck={false} onChange={(e) => on(e.target.value)} />
@@ -324,6 +327,15 @@ export default function HomeAssistant(_: ToolProps) {
   }
   const hp = normaliseHelper(st.helper as Partial<HelperX>)
   const setH = (p: Partial<HelperX>) => setSt({ ...st, helper: { ...hp, ...p } })
+  // Paste-in check and the entity list stay in this page only (never saved or sent).
+  const [paste, setPaste] = useState('')
+  const [entText, setEntText] = useState('')
+  const known = parseEntityList(entText)
+  const pr = checkPaste(paste, known)
+  const entityChecks = (yaml: string) => {
+    const miss = unknownIn(yaml, known)
+    return miss.length ? [{ level: 'warn' as const, text: `Not in your entity list: ${miss.slice(0, 10).join(', ')}${miss.length > 10 ? ` and ${miss.length - 10} more` : ''}.` }] : []
+  }
   const snippetGroups = [...new Set(SNIPPETS.map((x) => x.group))]
   const setA = (p: Partial<Automation>) => setSt({ ...st, a: { ...a, ...p } })
   const upT = (i: number, p: Partial<Trigger>) => setA({ triggers: a.triggers.map((x, k) => (k === i ? { ...x, ...p } : x)) })
@@ -337,7 +349,7 @@ export default function HomeAssistant(_: ToolProps) {
           {groups.map((g) => <optgroup key={g} label={g}>{EXAMPLES.filter((x) => x.group === g).map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</optgroup>)}
         </select>
       </ToolBar>
-      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template' }, { value: 'helper', label: 'Helper' }, { value: 'dash', label: 'Dashboard' }]} />
+      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template' }, { value: 'helper', label: 'Helper' }, { value: 'dash', label: 'Dashboard' }, { value: 'check', label: 'Check or upgrade' }]} />
 
       {tab === 'auto' && (
         <>
@@ -364,7 +376,7 @@ export default function HomeAssistant(_: ToolProps) {
           <FlowView a={a} />
 
           <h3>Checks</h3>
-          <ul className="itb-checks">{c.map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+          <ul className="itb-checks">{[...entityChecks(automationYaml(a)), ...c].map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
           <OutputBox tool={TOOL} label="automations.yaml" value={automationYaml(a)} filename="automation.yaml" mime="text/yaml" minRows={14} />
         </>
       )}
@@ -391,7 +403,7 @@ export default function HomeAssistant(_: ToolProps) {
           <ActionList list={sc.actions} on={(l) => setS({ actions: l })} depth={0} />
 
           <h3>Checks</h3>
-          <ul className="itb-checks">{scriptChecks(sc).map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+          <ul className="itb-checks">{[...entityChecks(scriptYaml(sc)), ...scriptChecks(sc)].map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
           <OutputBox tool={TOOL} label="scripts.yaml" value={scriptYaml(sc)} filename={`${scriptId(sc)}.yaml`} mime="text/yaml" minRows={14} />
         </>
       )}
@@ -471,7 +483,35 @@ export default function HomeAssistant(_: ToolProps) {
         </>
       )}
 
-      {tab === 'dash' && <DashboardTab value={st.dash} onChange={(d) => setSt({ ...st, dash: d })} />}
+      {tab === 'dash' && <DashboardTab value={st.dash} onChange={(d) => setSt({ ...st, dash: d })} known={known} />}
+
+      {tab === 'check' && (
+        <>
+          <p>Paste an automation, a script, <code>automations.yaml</code>, <code>scripts.yaml</code>, a blueprint, a dashboard or <code>configuration.yaml</code>. It’s checked here in your browser and never sent anywhere. Older syntax is upgraded with your comments kept.</p>
+          <div className="bc-tool">
+            <Field label="Your YAML">{(id) => <textarea id={id} rows={12} className="mono" value={paste} spellCheck={false} placeholder={'- alias: Hall light\n  trigger:\n    - platform: state\n      entity_id: binary_sensor.hall_motion\n      to: "on"\n  action:\n    - service: light.turn_on\n      target:\n        entity_id: light.hall'} onChange={(e) => setPaste(e.target.value)} />}</Field>
+          </div>
+          {paste.trim() && (pr.errors.length
+            ? <><h3>Can’t read it</h3><ul className="itb-checks">{pr.errors.map((x, i) => <li key={i} className="warn">{x.line ? `Line ${x.line}: ` : ''}{x.text}</li>)}</ul></>
+            : <>
+              <p className="ha-summary">Read as {KIND_LABEL[pr.kind] ?? pr.kind}. {pr.entities.length ? `${pr.entities.length} entit${pr.entities.length === 1 ? 'y' : 'ies'} used.` : ''}</p>
+              <h3>Checks</h3>
+              <ul className="itb-checks">{pr.checks.map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+              {pr.changes.length > 0 && <>
+                <h3>Upgraded ({pr.changes.length} change{pr.changes.length === 1 ? '' : 's'})</h3>
+                <details className="ha-more"><summary>What changed</summary><ul className="small">{pr.changes.map((x, i) => <li key={i}><code>{x.path}</code>: <code>{x.from}</code> → <code>{x.to}</code></li>)}</ul></details>
+                <OutputBox tool={TOOL} label="Upgraded YAML" value={pr.upgraded} filename="upgraded.yaml" mime="text/yaml" minRows={12} />
+              </>}
+            </>)}
+
+          <h3>Your entity list (optional)</h3>
+          <p className="muted small">Paste your entity IDs to get suggestions in every entity field and an “unknown entity” check on every tab. Copy them from Developer tools → States (select the table and copy), or any list. They stay in this page and are gone when you close it.</p>
+          <div className="bc-tool">
+            <Field label="Entity IDs" hint={known.length ? `${known.length} entities found` : 'Anything with domain.object_id in it'}>{(id) => <textarea id={id} rows={5} className="mono" value={entText} spellCheck={false} onChange={(e) => setEntText(e.target.value)} />}</Field>
+          </div>
+        </>
+      )}
+      {known.length > 0 && <datalist id="ha-entities">{known.map((e) => <option key={e} value={e} />)}</datalist>}
 
       {tab === 'helper' && (
         <>
