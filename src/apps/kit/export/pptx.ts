@@ -7,12 +7,9 @@
 import type PptxGenJS from 'pptxgenjs'
 import { colWidths, parseInline, parseMarkdown, plain, titleOf, type Block } from './md'
 
-const NAVY = '1F3A5F'
-const INK = '1F2937'
-const RULE = 'CBD5E1'
-const HEAD_FILL = 'E8EEF5'
-const ACCENT = '0EA5A4'
-const BODY = { x: 0.6, y: 1.25, w: 8.8, h: 3.85 }
+/** House colours and the content area, shared with decks built outside this file. */
+export const HOUSE = { NAVY: '1F3A5F', INK: '1F2937', RULE: 'CBD5E1', HEAD_FILL: 'E8EEF5', ACCENT: '0EA5A4', BODY: { x: 0.6, y: 1.25, w: 8.8, h: 3.85 } } as const
+const { NAVY, INK, RULE, HEAD_FILL, ACCENT, BODY } = HOUSE
 const LINE_IN = 0.3 // height of one 16pt line, with spacing
 const CHARS_PER_LINE = 88
 const CHAR_IN = 0.095 // one 12pt character in a table cell, in inches
@@ -116,7 +113,8 @@ export function paginate(markdown: string, fallbackTitle = 'Document'): { title:
 }
 
 /** The house deck: 16:9, Calibri, the navy title master and the white content master. Shared by every deck. */
-function houseDeck(P: typeof PptxGenJS, title: string, source?: string): PptxGenJS {
+/** The house deck: 16:9, Calibri, a navy 'Title' master and a white 'Content' master with the source footer. */
+export function houseDeck(P: typeof PptxGenJS, title: string, source?: string): PptxGenJS {
   const pres = new P()
   pres.layout = 'LAYOUT_16x9'
   pres.title = title
