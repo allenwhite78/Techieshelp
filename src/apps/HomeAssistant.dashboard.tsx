@@ -5,12 +5,13 @@ import {
   CARD_GROUPS, CARD_LABEL, CONTAINERS, DASH_EXAMPLES, ENERGY, FEATURES, SCREENS, card, cardYaml, dashboardChecks, dashboardYaml, normaliseView, vis,
   type Card, type Feature, type Section, type View, type Vis,
 } from './HomeAssistant.dashboard.logic'
+import { unknownIn } from './HomeAssistant.paste.logic'
 
 const TOOL = 'home-assistant-yaml'
 const MAX_DEPTH = 2
 
 function In({ v, on, ph, mono = true, w, label }: { v: string; on: (x: string) => void; ph: string; mono?: boolean; w?: number; label?: string }) {
-  return <input aria-label={label ?? ph} className={mono ? 'mono' : undefined} style={w ? { maxWidth: w } : undefined} value={v} placeholder={ph} onChange={(e) => on(e.target.value)} />
+  return <input aria-label={label ?? ph} className={mono ? 'mono' : undefined} style={w ? { maxWidth: w } : undefined} value={v} placeholder={ph} list={/entit/i.test(`${ph} ${label ?? ''}`) ? 'ha-entities' : undefined} onChange={(e) => on(e.target.value)} />
 }
 function Area({ v, on, ph, label, rows = 2 }: { v: string; on: (x: string) => void; ph: string; label: string; rows?: number }) {
   return <textarea aria-label={label} className="mono ha-area" rows={rows} value={v} placeholder={ph} spellCheck={false} onChange={(e) => on(e.target.value)} />
@@ -166,7 +167,7 @@ function Preview({ v }: { v: View }) {
   )
 }
 
-export function DashboardTab({ value, onChange }: { value: View | undefined; onChange: (v: View) => void }) {
+export function DashboardTab({ value, onChange, known = [] }: { value: View | undefined; onChange: (v: View) => void; known?: string[] }) {
   const v = normaliseView(value ?? DASH_EXAMPLES[0]!.v)
   const set = (p: Partial<View>) => onChange({ ...v, ...p })
   const upS = (i: number, p: Partial<Section>) => set({ sections: v.sections.map((s, k) => (k === i ? { ...s, ...p } : s)) })
@@ -198,7 +199,7 @@ export function DashboardTab({ value, onChange }: { value: View | undefined; onC
       <Preview v={v} />
 
       <h3>Checks</h3>
-      <ul className="itb-checks">{dashboardChecks(v).map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+      <ul className="itb-checks">{[...(unknownIn(dashboardYaml(v), known).length ? [{ level: 'warn', text: `Not in your entity list: ${unknownIn(dashboardYaml(v), known).slice(0, 10).join(', ')}.` }] : []), ...dashboardChecks(v)].map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
       <OutputBox tool={TOOL} label="Dashboard (raw configuration editor)" value={dashboardYaml(v)} filename="dashboard.yaml" mime="text/yaml" minRows={14} />
     </>
   )
