@@ -81,7 +81,7 @@ describe('Word, PowerPoint and PDF', () => {
     if (p.notation === 'aws') expect(xml).toContain('Shapes: AWS Architecture Icons')
     if (p.notation === 'archimate') expect(xml).toContain('The Open Group')
     expect(xml).not.toContain('Arriva')
-  })
+  }, 30_000) // Builds a full Word file with icons; slow CI runners have timed out at the 5-second default (14 Dec).
 
   it.each(SAMPLES.map((p) => [p.notation, p] as const))('%s: PowerPoint deck with a title slide and one slide per view', async (_n, p) => {
     const imgs = await rasterise(p)
