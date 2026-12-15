@@ -34,6 +34,7 @@ export const LIFECYCLE_PAGES: LifecyclePage[] = [
   { slug: 'ubuntu', product: 'ubuntu', name: 'Ubuntu', guides: ['ubuntu-server-hardening', 'docker-compose-ubuntu', 'wireguard-vpn-ubuntu', 'postgresql-ubuntu-automated-backups'] },
   { slug: 'debian', product: 'debian', name: 'Debian', guides: ['debian-12-to-13-upgrade'] },
   { slug: 'microsoft-office', product: 'office', name: 'Microsoft Office', guides: ['office-to-microsoft-365-apps'], tools: [{ label: 'Microsoft 365 licence comparison', href: '/apps/m365-license-matrix' }] },
+  { slug: 'mysql', product: 'mysql', name: 'MySQL', guides: ['mysql-80-to-84-upgrade'], tools: [{ label: 'SQL formatter', href: '/apps/sql-formatter' }] },
   { slug: 'rhel', product: 'rhel', name: 'Red Hat Enterprise Linux', guides: ['rhel-8-to-9-leapp-upgrade'] },
   { slug: 'postgresql', product: 'postgresql', name: 'PostgreSQL', guides: ['postgresql-ubuntu-automated-backups'] },
   { slug: 'docker-engine', product: 'docker-engine', name: 'Docker Engine', guides: ['docker-compose-ubuntu', 'uptime-kuma-docker', 'prometheus-grafana-docker'] },
