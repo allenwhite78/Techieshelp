@@ -29,6 +29,12 @@ export const SOURCES: Source[] = [
   { label: 'Statistics sensor (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/statistics/' },
   { label: 'History stats (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/history_stats/' },
   { label: 'Trend sensor (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/trend/' },
+  { label: 'Dashboards: sections view (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/sections/' },
+  { label: 'Tile card and card features (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/features/' },
+  { label: 'Conditional card and visibility conditions (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/conditional/' },
+  { label: 'Gauge card (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/gauge/' },
+  { label: 'Statistics graph card (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/statistics-graph/' },
+  { label: 'Energy cards (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/energy/' },
 ]
 
 // ---------- Model ----------
