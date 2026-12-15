@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-100 of 125 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+101 of 126 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1015,9 +1015,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 120 | **Upgrade Debian 12 (bookworm) to Debian 13 (trixie) in place** <br>`/guides/debian-12-to-13-upgrade` | G7 | migrate | ✅ Live |
 | 121 | **Move Office 2016, 2019 and 2021 to Microsoft 365 Apps with the Office Deployment Tool** <br>`/guides/office-to-microsoft-365-apps` | D | migrate | ✅ Live |
 | 122 | **Upgrade MySQL 8.0 to MySQL 8.4 LTS in place** <br>`/guides/mysql-80-to-84-upgrade` | G7 | migrate | ✅ Live |
-| 123 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 124 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 125 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 123 | **Move a PHP site from PHP 8.2 to PHP 8.4 on Debian** <br>`/guides/php-82-to-84-debian` | G7 | migrate | ✅ Live |
+| 124 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 125 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 126 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
