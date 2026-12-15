@@ -28,6 +28,7 @@ export const LIFECYCLE_PAGES: LifecyclePage[] = [
   { slug: 'proxmox-ve', product: 'proxmox-ve', name: 'Proxmox VE', guides: ['proxmox-cluster', 'vmware-to-proxmox-migration'] },
   { slug: 'proxmox-backup-server', product: 'proxmox-backup-server', guides: ['proxmox-backup-server'] },
   { slug: 'ubuntu', product: 'ubuntu', name: 'Ubuntu', guides: ['ubuntu-server-hardening', 'docker-compose-ubuntu', 'wireguard-vpn-ubuntu', 'postgresql-ubuntu-automated-backups'] },
+  { slug: 'debian', product: 'debian', name: 'Debian', guides: ['debian-12-to-13-upgrade'] },
   { slug: 'rhel', product: 'rhel', name: 'Red Hat Enterprise Linux', guides: ['rhel-8-to-9-leapp-upgrade'] },
   { slug: 'postgresql', product: 'postgresql', name: 'PostgreSQL', guides: ['postgresql-ubuntu-automated-backups'] },
   { slug: 'docker-engine', product: 'docker-engine', name: 'Docker Engine', guides: ['docker-compose-ubuntu', 'uptime-kuma-docker', 'prometheus-grafana-docker'] },

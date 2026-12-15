@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-97 of 122 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+98 of 123 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1012,9 +1012,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 117 | **Jira Service Management: an IT service space with access, request types and SLAs** <br>`/guides/jira-service-management-it-service-space` | G8 | baseline | ✅ Live |
 | 118 | **ServiceNow: a free developer instance and your first catalogue item** <br>`/guides/servicenow-pdi-first-catalog-item` | G8 | deploy | ✅ Live |
 | 119 | **Upgrade RHEL 8 to RHEL 9 in place with Leapp** <br>`/guides/rhel-8-to-9-leapp-upgrade` | G7 | migrate | ✅ Live |
-| 120 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 121 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 122 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 120 | **Upgrade Debian 12 (bookworm) to Debian 13 (trixie) in place** <br>`/guides/debian-12-to-13-upgrade` | G7 | migrate | ✅ Live |
+| 121 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 122 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 123 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
