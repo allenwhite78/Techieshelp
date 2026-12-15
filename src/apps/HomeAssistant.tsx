@@ -7,10 +7,15 @@ import {
   ACTION_LABEL, CHECKED_RELEASE, EMPTY, EXAMPLES, LAST_CHECKED, SENSOR_SAMPLES, SOURCES, ac, automationYaml, checks, co, flow, helperYaml, normalise, summary, templateYaml, tr,
   type Action, type ActionKind, type Automation, type ChooseOption, type Condition, type Helper, type Sensor, type Trigger,
 } from './HomeAssistant.logic'
+import {
+  EMPTY_META, EMPTY_SCRIPT, SCRIPT_EXAMPLES, SELECTOR_LABEL, blueprintChecks, blueprintPath, blueprintYaml, candidateValues, fld, inp, normaliseScript, scriptChecks, scriptId, scriptSummary, scriptYaml, sel, suggestInputs,
+  type BpInput, type BpMeta, type Script, type ScriptField, type Selector,
+} from './HomeAssistant.scripts.logic'
 
 const TOOL = 'home-assistant-yaml'
-type St = { a: Automation; sensor: Sensor; helper: Helper }
-const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' } }
+type St = { a: Automation; sensor: Sensor; helper: Helper; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta } }
+const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' }, script: SCRIPT_EXAMPLES[0]!.s, bp: { inputs: [], meta: EMPTY_META } }
+type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper'
 /** How deep the form nests blocks (choose, if, repeat, parallel). Deeper nesting is for YAML mode. */
 const MAX_DEPTH = 2
 
@@ -206,13 +211,75 @@ function FlowView({ a }: { a: Automation }) {
   )
 }
 
+// ---------- Selectors, script fields and blueprint inputs ----------
+
+function SelectorEditor({ s, on }: { s: Selector; on: (p: Partial<Selector>) => void }) {
+  return (
+    <div className="ha-row">
+      <select aria-label="Selector" value={s.kind} onChange={(e) => on({ kind: e.target.value as Selector['kind'] })}>{(Object.keys(SELECTOR_LABEL) as Selector['kind'][]).map((k) => <option key={k} value={k}>{SELECTOR_LABEL[k]}</option>)}</select>
+      {(s.kind === 'entity' || s.kind === 'target') && <In v={s.domain} on={(v) => on({ domain: v })} ph="domain, e.g. light" w={150} label="Only this domain (optional)" />}
+      {s.kind === 'entity' && <In v={s.deviceClass} on={(v) => on({ deviceClass: v })} ph="device class, e.g. motion" w={170} label="Only this device class (optional)" />}
+      {s.kind === 'number' && <><In v={s.min} on={(v) => on({ min: v })} ph="min" w={70} label="Minimum" /><In v={s.max} on={(v) => on({ max: v })} ph="max" w={70} label="Maximum" /><In v={s.step} on={(v) => on({ step: v })} ph="step" w={70} label="Step" /><In v={s.unit} on={(v) => on({ unit: v })} ph="unit" w={70} label="Unit (optional)" />
+        <label className="ha-check"><input type="checkbox" checked={s.slider} onChange={(e) => on({ slider: e.target.checked })} /> slider</label></>}
+      {s.kind === 'select' && <Area v={s.options} on={(v) => on({ options: v })} ph={'Options, one per line'} label="Dropdown options, one per line" />}
+      {(s.kind === 'entity' || s.kind === 'select') && <label className="ha-check"><input type="checkbox" checked={s.multiple} onChange={(e) => on({ multiple: e.target.checked })} /> several</label>}
+      {s.kind === 'text' && <label className="ha-check"><input type="checkbox" checked={s.multiline} onChange={(e) => on({ multiline: e.target.checked })} /> several lines</label>}
+    </div>
+  )
+}
+
+function FieldRow({ f, on, onDel }: { f: ScriptField; on: (p: Partial<ScriptField>) => void; onDel: () => void }) {
+  return (
+    <div className="ha-card">
+      <div className="ha-row">
+        <In v={f.key} on={(v) => on({ key: v })} ph="key, e.g. message" w={150} label="Field key (used as {{ key }})" />
+        <In v={f.name} on={(v) => on({ name: v })} ph="Name shown in the UI" mono={false} w={190} label="Field name" />
+        <In v={f.description} on={(v) => on({ description: v })} ph="Description (optional)" mono={false} label="Field description" />
+        <Del on={onDel} what="field" />
+      </div>
+      <div className="ha-row">
+        <label className="ha-check"><input type="checkbox" checked={f.required} onChange={(e) => on({ required: e.target.checked })} /> required</label>
+        <In v={f.dflt} on={(v) => on({ dflt: v })} ph="default (optional)" w={220} label="Default (fills in the UI form)" />
+        <In v={f.example} on={(v) => on({ example: v })} ph="example (optional)" mono={false} w={200} label="Example" />
+      </div>
+      <SelectorEditor s={f.selector} on={(p) => on({ selector: { ...f.selector, ...p } })} />
+    </div>
+  )
+}
+
+function InputRow({ i, values, on, onDel }: { i: BpInput; values: string[]; on: (p: Partial<BpInput>) => void; onDel: () => void }) {
+  return (
+    <div className="ha-card">
+      <div className="ha-row">
+        <In v={i.value} on={(v) => on({ value: v })} ph="value to replace, e.g. light.hall" w={240} label="Value in the automation that this input replaces" />
+        <In v={i.key} on={(v) => on({ key: v })} ph="key, e.g. motion_sensor" w={170} label="Input key (used as !input key)" />
+        <In v={i.name} on={(v) => on({ name: v })} ph="Name shown in the UI" mono={false} w={180} label="Input name" />
+        <Del on={onDel} what="input" />
+      </div>
+      {!!values.length && !values.includes(i.value) && <p className="ha-values">Values in the automation: {values.slice(0, 12).map((v) => <button key={v} type="button" className="linkish mono" onClick={() => on({ value: v })}>{v}</button>).reduce<React.ReactNode[]>((acc, x, k) => (k ? [...acc, ', ', x] : [x]), [])}</p>}
+      <div className="ha-row">
+        <In v={i.description} on={(v) => on({ description: v })} ph="Description (optional)" mono={false} label="Input description" />
+        <label className="ha-check"><input type="checkbox" checked={i.dflt} onChange={(e) => on({ dflt: e.target.checked })} /> use the current value as the default</label>
+      </div>
+      <SelectorEditor s={i.selector} on={(p) => on({ selector: { ...i.selector, ...p } })} />
+    </div>
+  )
+}
+
 // ---------- The tool ----------
 
 export default function HomeAssistant(_: ToolProps) {
   // Entity names describe your home, so they're kept in this browser only.
   const [st, setSt, clear] = useLocalDraft<St>(TOOL, INIT)
-  const [tab, setTab] = useState<'auto' | 'sensor' | 'helper'>('auto')
+  const [tab, setTab] = useState<Tab>('auto')
   const a = normalise(st.a)
+  const sc = normaliseScript(st.script ?? EMPTY_SCRIPT)
+  const setS = (p: Partial<Script>) => setSt({ ...st, script: { ...sc, ...p } })
+  const upF = (i: number, p: Partial<ScriptField>) => setS({ fields: sc.fields.map((x, k) => (k === i ? { ...x, ...p } : x)) })
+  const bp = { inputs: (st.bp?.inputs ?? []).map(inp), meta: { ...EMPTY_META, ...st.bp?.meta } }
+  const setBp = (p: Partial<typeof bp>) => setSt({ ...st, bp: { ...bp, ...p } })
+  const upI = (i: number, p: Partial<BpInput>) => setBp({ inputs: bp.inputs.map((x, k) => (k === i ? { ...x, ...p } : x)) })
+  const values = candidateValues(a)
   const setA = (p: Partial<Automation>) => setSt({ ...st, a: { ...a, ...p } })
   const upT = (i: number, p: Partial<Trigger>) => setA({ triggers: a.triggers.map((x, k) => (k === i ? { ...x, ...p } : x)) })
   const c = checks(a)
@@ -225,7 +292,7 @@ export default function HomeAssistant(_: ToolProps) {
           {groups.map((g) => <optgroup key={g} label={g}>{EXAMPLES.filter((x) => x.group === g).map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</optgroup>)}
         </select>
       </ToolBar>
-      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'sensor', label: 'Template sensor' }, { value: 'helper', label: 'Helper' }]} />
+      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template sensor' }, { value: 'helper', label: 'Helper' }]} />
 
       {tab === 'auto' && (
         <>
@@ -257,6 +324,59 @@ export default function HomeAssistant(_: ToolProps) {
         </>
       )}
 
+      {tab === 'script' && (
+        <>
+          <Field label="Start from">{(id) => <select id={id} value="" onChange={(e) => { const x = SCRIPT_EXAMPLES.find((y) => y.key === e.target.value); if (x) setSt({ ...st, script: x.s }) }}><option value="">Choose an example script…</option>{SCRIPT_EXAMPLES.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}</select>}</Field>
+          <div className="tool-grid">
+            <Field label="Name">{(id) => <input id={id} value={sc.alias} onChange={(e) => setS({ alias: e.target.value })} />}</Field>
+            <Field label="Script ID" hint={`Called as script.${scriptId(sc)}`}>{(id) => <input id={id} className="mono" value={sc.id} placeholder={scriptId(sc)} onChange={(e) => setS({ id: e.target.value })} />}</Field>
+            <Field label="Icon" hint="mdi:…">{(id) => <input id={id} className="mono" value={sc.icon} placeholder="mdi:script-text" onChange={(e) => setS({ icon: e.target.value })} />}</Field>
+            <Field label="Mode" hint="What happens if it’s called again while running">{(id) => <select id={id} value={sc.mode} onChange={(e) => setS({ mode: e.target.value as Script['mode'] })}><option value="single">single: ignore new calls</option><option value="restart">restart: start again</option><option value="queued">queued: run one after another</option><option value="parallel">parallel: run at the same time</option></select>}</Field>
+            {(sc.mode === 'queued' || sc.mode === 'parallel') && <Field label="Max runs" hint="Default 10">{(id) => <input id={id} className="mono" value={sc.max} onChange={(e) => setS({ max: e.target.value })} placeholder="10" />}</Field>}
+          </div>
+          <Field label="Description">{(id) => <input id={id} value={sc.description} onChange={(e) => setS({ description: e.target.value })} />}</Field>
+          <p className="ha-summary">{scriptSummary(sc)}</p>
+
+          <h3>Fields (what callers pass in)</h3>
+          <div className="ha-list">{sc.fields.map((f, i) => <FieldRow key={i} f={f} on={(p) => upF(i, p)} onDel={() => setS({ fields: sc.fields.filter((_, j) => j !== i) })} />)}</div>
+          <button type="button" className="btn ghost sm" onClick={() => setS({ fields: [...sc.fields, fld({ key: `field_${sc.fields.length + 1}`, selector: sel({ kind: 'text' }) })] })}>+ Field</button>
+          <p className="muted small">Use a field in the actions as a template, such as {'{{ message }}'}. A default only fills in the form in the UI; if callers may leave a field out, add | default(…) where you use it.</p>
+
+          <h3>Actions</h3>
+          <ActionList list={sc.actions} on={(l) => setS({ actions: l })} depth={0} />
+
+          <h3>Checks</h3>
+          <ul className="itb-checks">{scriptChecks(sc).map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+          <OutputBox tool={TOOL} label="scripts.yaml" value={scriptYaml(sc)} filename={`${scriptId(sc)}.yaml`} mime="text/yaml" minRows={14} />
+        </>
+      )}
+
+      {tab === 'blueprint' && (
+        <>
+          <p>Turns the automation on the Automation tab into a blueprint others can reuse. Each input replaces one exact value (an entity, a number, a time) wherever the automation uses it.</p>
+          <p className="ha-summary">{summary(a)} <button type="button" className="linkish" onClick={() => setTab('auto')}>Edit the automation</button></p>
+          <div className="tool-grid">
+            <Field label="Blueprint name">{(id) => <input id={id} value={bp.meta.name} placeholder={a.alias || 'Motion-activated light'} onChange={(e) => setBp({ meta: { ...bp.meta, name: e.target.value } })} />}</Field>
+            <Field label="Author" hint="Also the folder it goes in">{(id) => <input id={id} value={bp.meta.author} placeholder="Contoso" onChange={(e) => setBp({ meta: { ...bp.meta, author: e.target.value } })} />}</Field>
+            <Field label="Minimum Home Assistant version" hint="Optional, such as 2024.10.0">{(id) => <input id={id} className="mono" value={bp.meta.minVersion} onChange={(e) => setBp({ meta: { ...bp.meta, minVersion: e.target.value } })} />}</Field>
+          </div>
+          <Field label="Description" hint="Shown when someone picks the blueprint. Defaults to the automation’s">{(id) => <input id={id} value={bp.meta.description} placeholder={a.description} onChange={(e) => setBp({ meta: { ...bp.meta, description: e.target.value } })} />}</Field>
+          <Field label="Source URL (optional)" hint="Where the raw YAML is shared, such as a GitHub file, so others can import it and get updates">{(id) => <input id={id} className="mono" value={bp.meta.sourceUrl} placeholder="https://github.com/…/motion_light.yaml" onChange={(e) => setBp({ meta: { ...bp.meta, sourceUrl: e.target.value } })} />}</Field>
+
+          <h3>Inputs</h3>
+          <div className="ha-list">{bp.inputs.map((x, i) => <InputRow key={i} i={x} values={values} on={(p) => upI(i, p)} onDel={() => setBp({ inputs: bp.inputs.filter((_, j) => j !== i) })} />)}</div>
+          <div className="ha-row">
+            <button type="button" className="btn ghost sm" onClick={() => setBp({ inputs: [...bp.inputs, inp({ key: `input_${bp.inputs.length + 1}` })] })}>+ Input</button>
+            <button type="button" className="btn ghost sm" onClick={() => setBp({ inputs: suggestInputs(a) })}>Suggest inputs from the automation’s entities</button>
+          </div>
+
+          <h3>Checks</h3>
+          <ul className="itb-checks">{blueprintChecks(a, bp.inputs, bp.meta).map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
+          <OutputBox tool={TOOL} label="Blueprint" value={blueprintYaml(a, bp.inputs, bp.meta)} filename={blueprintPath(bp.meta, a).split('/').pop()!} mime="text/yaml" minRows={16} />
+          <p className="muted small">To use it, save the file as <code className="ha-path">{blueprintPath(bp.meta, a)}</code> in your Home Assistant configuration, reload automations, then create an automation from the blueprint. To share it, put the file somewhere public (a GitHub file or gist) and set the source URL, so others can import it from the link.</p>
+        </>
+      )}
+
       {tab === 'sensor' && (
         <>
           <Field label="Start from">{(id) => <select id={id} value="" onChange={(e) => { const x = SENSOR_SAMPLES[Number(e.target.value)]; if (x) setSt({ ...st, sensor: x.s }) }}><option value="">Choose an example…</option>{SENSOR_SAMPLES.map((x, i) => <option key={i} value={i}>{x.label}</option>)}</select>}</Field>
@@ -281,7 +401,7 @@ export default function HomeAssistant(_: ToolProps) {
         </>
       )}
       <p className="note">
-        Uses the current automation syntax (triggers, conditions and actions, with “action:” instead of “service:”, introduced in Home Assistant 2024.10) and the newer sun and zone triggers and conditions, checked against Home Assistant {CHECKED_RELEASE}. Older releases need the old keys. You can also paste the YAML into the automation editor’s “Edit in YAML” view. Last checked {LAST_CHECKED}. Saved in this browser only. For ESP32 sensors to feed it, use the <Link href="/apps/esphome-builder">ESPHome config builder</Link>.
+        Uses the current automation syntax (triggers, conditions and actions, with “action:” instead of “service:”, introduced in Home Assistant 2024.10) and the newer sun and zone triggers and conditions, checked against Home Assistant {CHECKED_RELEASE}. Older releases need the old keys. Scripts use fields and selectors as the scripts integration documents them, and blueprints follow the blueprint schema with !input references. You can also paste the YAML into the automation or script editor’s “Edit in YAML” view. Last checked {LAST_CHECKED}. Saved in this browser only. For ESP32 sensors to feed it, use the <Link href="/apps/esphome-builder">ESPHome config builder</Link>.
         <SourceLinks sources={SOURCES} />
       </p>
     </div>

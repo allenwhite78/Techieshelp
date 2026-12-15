@@ -17,6 +17,8 @@ export const SOURCES: Source[] = [
   { label: 'Text-to-speech: tts.speak (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/tts/' },
   { label: 'Calendar trigger (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/calendar/' },
   { label: 'Scripts: calling a script with fields (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/script/' },
+  { label: 'Blueprint schema: inputs and !input (home-assistant.io)', url: 'https://www.home-assistant.io/docs/blueprint/schema/' },
+  { label: 'Selectors (home-assistant.io)', url: 'https://www.home-assistant.io/docs/blueprint/selectors/' },
 ]
 
 // ---------- Model ----------
@@ -119,9 +121,11 @@ export function normalise(a: Partial<Automation>): Automation {
 
 /** Raw YAML lines (the "Other action" data box), written as typed. */
 export class Raw { constructor(public lines: string[]) {} }
-type Y = string | number | boolean | null | Y[] | M | Raw
+/** A tagged scalar written as-is, such as `!input motion_entity` in a blueprint. */
+export class Tag { constructor(public text: string) {} }
+export type Y = string | number | boolean | null | Y[] | M | Raw | Tag
 /** A YAML mapping; keys set to undefined are left out. */
-type M = { [k: string]: Y | undefined }
+export type M = { [k: string]: Y | undefined }
 
 // YAML scalar quoting: anything YAML might reinterpret gets quoted.
 export function q(v: string): string {
@@ -129,15 +133,15 @@ export function q(v: string): string {
   if (/^(on|off|yes|no|true|false|y|n|null|~)$/i.test(v) || /^[-+]?(\d[\d_]*\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v) || /^\d{1,2}:\d{2}(:\d{2})?$/.test(v) || /[:#{}[\],&*!|>'"%@`]/.test(v) || /^\s|\s$/.test(v) || /^[-?]/.test(v)) return `"${v.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
   return v
 }
-const scalar = (v: string | number | boolean | null) => (v === null ? 'null' : typeof v === 'string' ? q(v) : String(v))
-const isBlock = (v: Y) => v instanceof Raw || Array.isArray(v) || (v !== null && typeof v === 'object')
+const scalar = (v: string | number | boolean | null | Tag) => (v instanceof Tag ? v.text : v === null ? 'null' : typeof v === 'string' ? q(v) : String(v))
+const isBlock = (v: Y) => v instanceof Raw || Array.isArray(v) || (v !== null && typeof v === 'object' && !(v instanceof Tag))
 
 function emit(v: Y, indent: number): string[] {
   const pad = ' '.repeat(indent)
   if (v instanceof Raw) return v.lines.map((l) => pad + l)
   if (Array.isArray(v)) {
     return v.flatMap((item) => {
-      if (!isBlock(item)) return [`${pad}- ${scalar(item as string)}`]
+      if (!isBlock(item)) return [`${pad}- ${scalar(item as string | Tag)}`]
       const inner = emit(item, indent + 2)
       return inner.length ? [`${pad}- ${inner[0]!.slice(indent + 2)}`, ...inner.slice(1)] : [`${pad}- {}`]
     })
@@ -147,10 +151,10 @@ function emit(v: Y, indent: number): string[] {
       const val = val0 as Y
       if (Array.isArray(val) && !val.length) return [`${pad}${k}: []`]
       if (isBlock(val)) return [`${pad}${k}:`, ...emit(val, indent + 2)]
-      return [`${pad}${k}: ${scalar(val as string)}`]
+      return [`${pad}${k}: ${scalar(val as string | Tag)}`]
     })
   }
-  return [pad + scalar(v)]
+  return [pad + scalar(v as string | Tag)]
 }
 export const toYaml = (v: Y) => emit(v, 0).join('\n')
 
@@ -162,10 +166,10 @@ export const entities = (e: string) => e.split(',').map((x) => x.trim()).filter(
 const one = (e: string): Y => { const l = entities(e); return l.length > 1 ? l : (l[0] ?? '') }
 const list = (s: string): string[] => s.split(',').map((x) => x.trim()).filter(Boolean)
 /** A number if it looks like one, else the text (so YAML gets 30, not "30"). */
-const num = (s: string): string | number => (/^-?\d+(\.\d+)?$/.test(s.trim()) ? Number(s) : s)
+export const num = (s: string): string | number => (/^-?\d+(\.\d+)?$/.test(s.trim()) ? Number(s) : s)
 const isTemplate = (s: string) => /\{\{|\{%/.test(s)
 const dur = (min: number): Y => ({ minutes: min })
-const kv = (text: string): Raw | null => { const l = text.split('\n').filter((x) => x.trim()); return l.length ? new Raw(l) : null }
+export const kv = (text: string): Raw | null => { const l = text.split('\n').filter((x) => x.trim()); return l.length ? new Raw(l) : null }
 const weekdays = (s: string) => list(s).map((d) => d.toLowerCase().slice(0, 3))
 const target = (e: string) => ({ target: { entity_id: one(e) } })
 export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'automation'
@@ -226,7 +230,7 @@ export function conditionY(c: Condition): M {
 
 // ---------- Actions ----------
 
-function actionsY(list: Action[]): Y[] { return list.flatMap(actionY) }
+export function actionsY(list: Action[]): Y[] { return list.flatMap(actionY) }
 
 /** One form row can become more than one YAML step (the actionable notification is three). */
 export function actionY(a: Action): M[] {
@@ -421,7 +425,7 @@ export function checks(a0: Automation): Check[] {
     ...conds.filter((c) => ['state', 'numeric', 'zone'].includes(c.kind)).flatMap((c) => entities(c.entity)),
     ...acts.filter((x) => CONTROLS.has(x.kind) || x.kind === 'tts').flatMap((x) => entities(x.entity)).filter((e) => e !== 'all'),
   ]
-  const bad = [...new Set(ents.filter((e) => !ENTITY.test(e)))]
+  const bad = [...new Set(ents.filter((e) => !e.includes('{{') && !ENTITY.test(e)))]
   if (bad.length) out.push({ level: 'warn', text: `Entity IDs must be domain.object_id in lower case with underscores: ${bad.join(', ')}.` })
   if (entityTriggers.some((t) => !t.entity.trim())) out.push({ level: 'warn', text: 'A trigger has no entity.' })
   if (trigs.some((t) => (t.kind === 'numeric' || t.kind === 'elevation') && !t.above && !t.below)) out.push({ level: 'warn', text: 'A numeric trigger needs “above”, “below” or both.' })
