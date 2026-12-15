@@ -3,11 +3,24 @@
  * tested offline. In the browser the resolver is a public DNS-over-HTTPS JSON endpoint.
  */
 import { checkSpf } from './EmailAuth.logic'
+import type { Source } from './kit/sources'
 
 export { parseNdr, decodeCode, WHO_LABEL, SAMPLE_NDR, CODES } from './MailFlow.ndr'
 export type { Ndr, Decoded, Who } from './MailFlow.ndr'
 
 export const LAST_CHECKED = 'December 2026'
+/** Where the codes, limits and sender requirements come from (checked 15 Dec 2026). */
+export const SOURCES: Source[] = [
+  { label: 'Email nondelivery reports and SMTP errors in Exchange Online (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/non-delivery-reports-in-exchange-online/non-delivery-reports-in-exchange-online' },
+  { label: 'Exchange Online limits: recipient rate limit (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits' },
+  { label: 'Email sender guidelines (Gmail Help)', url: 'https://support.google.com/a/answer/81126' },
+  { label: 'Sender best practices (Yahoo Sender Hub)', url: 'https://senders.yahooinc.com/best-practices/' },
+  { label: 'Outlook’s requirements for high-volume senders (Microsoft Tech Community)', url: 'https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem/4399730' },
+  { label: 'RFC 3463: Enhanced mail system status codes', url: 'https://www.rfc-editor.org/rfc/rfc3463' },
+  { label: 'RFC 7208: SPF', url: 'https://www.rfc-editor.org/rfc/rfc7208' },
+  { label: 'RFC 7489: DMARC', url: 'https://www.rfc-editor.org/rfc/rfc7489' },
+  { label: 'RFC 8058: One-click unsubscribe', url: 'https://www.rfc-editor.org/rfc/rfc8058' },
+]
 
 // ---------- Resolver ----------
 

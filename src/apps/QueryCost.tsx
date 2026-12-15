@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Check, Field, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { DEFAULT_PRICES, EMPTY, ENGINES, FORMATS, LAST_CHECKED, SAMPLE, allApplied, bytes, cost, money, savings, type EngineKey, type FormatKey, type Query, type Table, type Workload } from './QueryCost.logic'
+import { DEFAULT_PRICES, EMPTY, ENGINES, FORMATS, LAST_CHECKED, SAMPLE, SOURCES, allApplied, bytes, cost, money, savings, type EngineKey, type FormatKey, type Query, type Table, type Workload } from './QueryCost.logic'
 
 const TOOL = 'query-cost-estimator'
 
@@ -63,6 +63,7 @@ export default function QueryCost(_: ToolProps) {
         </div>
         <Check label="Apply BigQuery’s free first TiB a month" checked={w.free} onChange={(v) => set({ free: v })} />
         <button type="button" className="btn ghost sm" onClick={() => set({ prices: DEFAULT_PRICES })}>Reset prices</button>
+        <p className="note">US list prices.<SourceLinks sources={SOURCES} /></p>
       </details>
 
       <div className="stat-row">
