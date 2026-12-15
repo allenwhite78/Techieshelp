@@ -35,6 +35,8 @@ function check(v: ArchiVersion, rel: string, from: NotationElement, to: Notation
   const composite = (e: NotationElement) => e.key === 'grouping' || e.key === 'location'
   // Plateaus follow one another in a migration: triggering (and flow) between them is allowed in both versions.
   if (from.key === 'plateau' && to.key === 'plateau' && (rel === 'triggering' || rel === 'flow')) return true
+  // A plateau is a stable state of the architecture: it aggregates (or is composed of) the core elements in it.
+  if (from.key === 'plateau' && (rel === 'composition' || rel === 'aggregation') && to.aspect !== 'motivation') return true
   if (composite(from) || composite(to)) return ['composition', 'aggregation', 'association', 'flow', 'serving', 'triggering', 'realization', 'influence'].includes(rel)
   switch (rel) {
     case 'specialization':

@@ -3,6 +3,7 @@ import { relAllowed } from '../notation/archimate'
 import { blankProject, copyProject, orphans, parseProjectFile, projectFileName, whereUsed } from './model'
 import { renderView } from './render'
 import { PLANNED_COUNT, TEMPLATES, pickerEntries } from './templates'
+import { convert32to4 } from '../notation/archimate/convert'
 import { C4_STYLE } from './render'
 import { readFileSync, existsSync } from 'node:fs'
 import path from 'node:path'
@@ -35,12 +36,18 @@ describe('Studio icon sets', () => {
 const build = (id: string) => { const t = TEMPLATES.find((x) => x.id === id)!; return { ...blankProject(t.notation), ...t.build() } }
 
 describe('Studio templates', () => {
-  it('plans 20 per notation and ships the first 5 of each', () => {
+  it('plans 20 per notation; every template matches a planned name exactly', () => {
     for (const n of ['aws', 'azure', 'c4', 'archimate'] as const) {
       expect(PLANNED_COUNT(n)).toBe(20)
       expect(pickerEntries(n).slice(0, 5).every((e) => e.template), n).toBe(true)
+      const names = pickerEntries(n).map((e) => e.name)
+      for (const t of TEMPLATES.filter((x) => x.notation === n)) expect(names, t.id).toContain(t.name)
     }
-    expect(TEMPLATES).toHaveLength(20)
+    expect(new Set(TEMPLATES.map((t) => t.id)).size).toBe(TEMPLATES.length)
+    // D4 batch 1 (master roadmap C1 item 1.6): the most-searched ten.
+    const batch1 = ['aws-landing-zone', 'aws-hub-spoke-tgw', 'aws-genai-rag', 'azure-landing-zone', 'azure-hub-spoke-firewall', 'azure-openai-rag', 'c4-deployment-cloud', 'c4-system-landscape', 'am-baseline-target-gaps', 'am-application-cooperation']
+    for (const id of batch1) expect(TEMPLATES.some((t) => t.id === id), id).toBe(true)
+    expect(TEMPLATES).toHaveLength(30)
   })
   it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s is well formed and renders', (id, t) => {
     const p = build(id)
@@ -56,6 +63,15 @@ describe('Studio templates', () => {
     if (t.notation === 'archimate') for (const r of p.relationships) {
       const a = p.elements.find((e) => e.id === r.source)!.type, b = p.elements.find((e) => e.id === r.target)!.type
       expect(relAllowed('3.2', r.type, a, b), `${id}: ${r.type} ${a} → ${b}`).toBe(true)
+    }
+    if (t.notation === 'archimate') {
+      // And still valid once converted to ArchiMate 4 (Gap becomes Assessment, and so on).
+      const { model } = convert32to4({ version: '3.2', elements: p.elements.map((e) => ({ id: e.id, type: e.type, name: e.name })), relationships: p.relationships.map((r) => ({ id: r.id, type: r.type, source: r.source, target: r.target })) })
+      const type4 = new Map(model.elements.map((e) => [e.id, e.type]))
+      for (const r of model.relationships) {
+        const a = type4.get(r.source), b = type4.get(r.target)
+        if (a && b) expect(relAllowed('4', r.type, a, b), `${id} (ArchiMate 4): ${r.type} ${a} → ${b}`).toBe(true)
+      }
     }
     if (t.notation === 'c4') for (const e of p.elements) expect(C4_STYLE[e.type], `${id}: ${e.type}`).toBeTruthy()
     if (t.notation === 'aws' || t.notation === 'azure') {

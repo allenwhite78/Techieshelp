@@ -6,6 +6,7 @@ import { plan } from '../apps/Archi.svg'
 import { relAllowed } from '../notation/archimate'
 import { landscapeToStudio } from './fromLandscape'
 import { landingContent, landingMarkdown } from './landing'
+import { TEMPLATES } from './templates'
 import { parseProjectFile } from './model'
 import { putHandoff, takeHandoff } from './store'
 import { renderView } from './render'
@@ -60,7 +61,7 @@ describe('landing page words', () => {
     expect(c.inShort.length).toBeGreaterThanOrEqual(120)
     expect(c.inShort.length).toBeLessThanOrEqual(400)
     expect(c.faqs.length).toBeGreaterThanOrEqual(3)
-    expect(c.templates.length).toBe(20)
+    expect(c.templates.length).toBe(TEMPLATES.length)
   })
   it('leaves switched-off notations out of every word, template and FAQ', () => {
     const c = landingContent({ ...ALL, archimate: false, archimate4: false })
