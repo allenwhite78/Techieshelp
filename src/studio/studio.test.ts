@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { relAllowed } from '../notation/archimate'
 import { blankProject, copyProject, orphans, parseProjectFile, projectFileName, whereUsed } from './model'
 import { renderView } from './render'
-import { PLANNED_COUNT, TEMPLATES, pickerEntries } from './templates'
+import { PLANNED_COUNT, SAMPLES, TEMPLATES, pickerEntries, projectFromTemplate } from './templates'
+import { GOVERNANCE_FIGURES } from './templates/samples'
 import { convert32to4 } from '../notation/archimate/convert'
 import { C4_STYLE } from './render'
 import { readFileSync, existsSync } from 'node:fs'
@@ -49,9 +50,10 @@ describe('Studio templates', () => {
     const batch3 = ['aws-event-driven-microservices', 'aws-dr-pilot-light', 'azure-virtual-desktop', 'azure-lakehouse', 'azure-event-driven-integration', 'c4-deployment-on-prem-dr', 'c4-containers-microservices-event-bus', 'c4-containers-multi-tenant-saas', 'am-physical', 'am-organisation-structure']
     const batch4 = ['aws-centralised-backup', 'aws-security-logging-account', 'aws-identity-center-sign-in', 'azure-global-api-front-door', 'azure-site-recovery', 'c4-containers-data-platform', 'c4-containers-integration-platform', 'c4-context-hr-system', 'am-information-structure', 'am-service-realisation']
     const batch5 = ['aws-cicd-ecs', 'aws-data-warehouse-bi', 'azure-backup-vault', 'azure-security-operations', 'azure-identity-entra', 'c4-containers-booking-system', 'c4-containers-cms-website', 'am-motivation', 'am-strategy', 'am-projects-work-packages']
+    const batch6 = ['aws-windows-workloads', 'aws-iot-telemetry', 'azure-cicd-github-aks', 'azure-iot-telemetry', 'c4-containers-iot-telemetry', 'c4-containers-ai-assistant', 'c4-components-identity-service', 'am-stakeholder-concerns', 'am-cloud-hosting', 'am-security-zones']
     const batch1 = ['aws-landing-zone', 'aws-hub-spoke-tgw', 'aws-genai-rag', 'azure-landing-zone', 'azure-hub-spoke-firewall', 'azure-openai-rag', 'c4-deployment-cloud', 'c4-system-landscape', 'am-baseline-target-gaps', 'am-application-cooperation']
-    for (const id of [...batch1, ...batch2, ...batch3, ...batch4, ...batch5]) expect(TEMPLATES.some((t) => t.id === id), id).toBe(true)
-    expect(TEMPLATES).toHaveLength(70)
+    for (const id of [...batch1, ...batch2, ...batch3, ...batch4, ...batch5, ...batch6]) expect(TEMPLATES.some((t) => t.id === id), id).toBe(true)
+    expect(TEMPLATES).toHaveLength(80)
   })
   it.each(TEMPLATES.map((t) => [t.id, t] as const))('%s is well formed and renders', (id, t) => {
     const p = build(id)
@@ -126,5 +128,38 @@ describe('Studio model', () => {
     const p = build('c4-context-online-shop')
     p.elements[0]!.name = '<script>alert(1)</script>'
     expect(renderView(p, p.views[0]!.id)).not.toContain('<script>')
+  })
+})
+
+describe('Sample project: architecture governance framework (Contoso Retail)', () => {
+  const sample = SAMPLES.find((s) => s.id === 'sample-governance-contoso-retail')!
+  const p = projectFromTemplate(sample, new Date(0))
+  it('has one view per ArchiMate figure in the article, in ArchiMate 4', () => {
+    expect(p.archimateVersion).toBe('4')
+    expect(p.views.map((v) => v.name)).toEqual(GOVERNANCE_FIGURES.map((f) => f.view))
+    expect(p.views).toHaveLength(6)
+    expect(new Set(p.elements.map((e) => e.id)).size).toBe(p.elements.length)
+  })
+  it('uses only relationships ArchiMate 4 allows', () => {
+    for (const r of p.relationships) {
+      const a = p.elements.find((e) => e.id === r.source)!, b = p.elements.find((e) => e.id === r.target)!
+      expect(relAllowed('4', r.type, a.type, b.type), `${r.id}: ${r.type} ${a.type} → ${b.type}`).toBe(true)
+    }
+  })
+  it('keeps every figure’s labels and draws every view without overlaps', () => {
+    for (const f of GOVERNANCE_FIGURES) for (const n of f.scene.nodes) expect(p.elements.some((e) => e.name === n.label)).toBe(true)
+    const back = parseProjectFile(JSON.stringify(p)).project!
+    expect(back.archimateVersion).toBe('4')
+    for (const v of back.views) {
+      expect(renderView(back, v.id)).toContain('data-el=')
+      const boxes = v.nodes.filter((n) => !n.container)
+      for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i]!, b = boxes[j]!
+        expect(a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h, `${v.name}: ${a.element} overlaps ${b.element}`).toBe(false)
+      }
+    }
+  })
+  it('is not in the new-project picker', () => {
+    expect(TEMPLATES.some((t) => t.id === sample.id)).toBe(false)
   })
 })

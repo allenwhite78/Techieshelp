@@ -16,7 +16,7 @@ import { paletteFor, searchPalette, type PaletteItem } from './palette'
 import { groupStyle, manifestUrl, type CloudVendor, type StudioIcon } from './cloud'
 import { getBackupMeta, getLastOpened, getProject, isPersistent, listSnapshots, saveProject, saveSnapshot, setBackupMeta, setLastOpened, takeHandoff, type Snapshot } from './store'
 import { backupDue, DAY_MS, persistState, requestPersistence, saveErrorMessage, type PersistState } from './platform/safeguards'
-import { projectFromTemplate, TEMPLATES } from './templates'
+import { projectFromTemplate, SAMPLES, TEMPLATES } from './templates'
 import { TabLock } from './platform/tabLock'
 import type { ExportKind, ExportRequest } from './export/run'
 import { downloadBlob } from '../apps/kit/download'
@@ -168,8 +168,10 @@ export default function StudioApp({ enabled }: { enabled: EnabledNotations }) {
       const hash = new URLSearchParams(window.location.hash.slice(1))
       if (hash.has('import') || hash.has('template')) {
         window.history.replaceState(null, '', window.location.pathname + window.location.search)
-        const t = TEMPLATES.find((x) => x.id === hash.get('template'))
-        const incoming = hash.has('import') ? await takeHandoff(hash.get('import')!) : t && enabled[t.notation] ? projectFromTemplate(t) : undefined
+        // Sample projects (SAMPLES) open the same way; they are ArchiMate 4, so they need version 4 switched on.
+        const t = [...TEMPLATES, ...SAMPLES].find((x) => x.id === hash.get('template'))
+        const allowed = t && enabled[t.notation] && !(t.id.startsWith('sample-') && enabled.archimate4 === false)
+        const incoming = hash.has('import') ? await takeHandoff(hash.get('import')!) : t && allowed ? projectFromTemplate(t) : undefined
         // Read back through the project-file parser, so a hand-off gets the same checks as an imported file.
         const checked = incoming ? parseProjectFile(JSON.stringify(incoming)).project : undefined
         if (checked) {

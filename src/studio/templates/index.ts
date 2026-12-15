@@ -11,6 +11,7 @@ import { C4_TEMPLATES } from './c4'
 import type { StudioTemplate } from './build'
 
 export type { StudioTemplate } from './build'
+export { SAMPLES } from './samples'
 
 const PLANNED: Record<StudioNotation, string[]> = {
   aws: [
