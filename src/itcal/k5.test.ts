@@ -22,6 +22,19 @@ describe('product lifecycle pages', () => {
       for (const g of p.guides) expect(existsSync(`src/seed/guides/${g}.ts`), g).toBe(true)
     }
   })
+  it('batch 1 pages have at least 3 dated versions, and related links go both ways to pages that exist', () => {
+    for (const slug of ['vmware-vcenter', 'azure-kubernetes-service', 'amazon-eks', 'google-kubernetes-engine', 'macos', 'jira-service-management', 'openssl']) {
+      const p = LIFECYCLE_PAGES.find((x) => x.slug === slug)!
+      expect(p, slug).toBeTruthy()
+      const info = data.products.find((x) => x.id === p.product)
+      expect(versionRows(p.product, info, data.events, TODAY).rows.length, slug).toBeGreaterThanOrEqual(3)
+    }
+    for (const p of LIFECYCLE_PAGES) for (const r of p.related ?? []) {
+      const other = LIFECYCLE_PAGES.find((x) => x.slug === r)
+      expect(other, `${p.slug} → ${r}`).toBeTruthy()
+      expect(other!.related ?? [], `${r} links back to ${p.slug}`).toContain(p.slug)
+    }
+  })
   it('list Windows Server 2016 with its dates and find the next deadline', () => {
     const info = data.products.find((x) => x.id === 'windows-server')
     const { rows, columns } = versionRows('windows-server', info, data.events, TODAY)

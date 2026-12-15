@@ -17,6 +17,10 @@ export type LifecyclePage = {
   tools?: { label: string; href: string }[]
   /** Articles that help. */
   articles?: { label: string; href: string }[]
+  /** A sentence under the opening summary, where the dates need saying how far to trust them or what they cover. */
+  note?: string
+  /** Slugs of related lifecycle pages, linked under "Related products". */
+  related?: string[]
 }
 
 export const LIFECYCLE_PAGES: LifecyclePage[] = [
@@ -24,14 +28,14 @@ export const LIFECYCLE_PAGES: LifecyclePage[] = [
   { slug: 'windows', product: 'windows', name: 'Windows', guides: ['windows-11-24h2-feature-update-intune', 'intune-windows-update-rings-autopatch', 'intune-windows-autopilot'], tools: [{ label: 'Windows 11 readiness checker', href: '/apps/windows11-readiness' }] },
   { slug: 'sql-server', product: 'mssqlserver', name: 'SQL Server', guides: ['sql-server-2017-upgrade'] },
   { slug: 'exchange-server', product: 'msexchange', name: 'Exchange Server', guides: ['exchange-hybrid'] },
-  { slug: 'vmware-esxi', product: 'vmware-esxi', name: 'VMware ESXi', guides: ['vmware-to-proxmox-migration', 'hyper-v-first-vms'], tools: [{ label: 'VMware exit calculator', href: '/apps/vmware-exit-calculator' }] },
+  { slug: 'vmware-esxi', product: 'vmware-esxi', name: 'VMware ESXi', guides: ['vmware-to-proxmox-migration', 'hyper-v-first-vms'], tools: [{ label: 'VMware exit calculator', href: '/apps/vmware-exit-calculator' }], related: ['vmware-vcenter'] },
   { slug: 'proxmox-ve', product: 'proxmox-ve', name: 'Proxmox VE', guides: ['proxmox-cluster', 'vmware-to-proxmox-migration'] },
   { slug: 'proxmox-backup-server', product: 'proxmox-backup-server', guides: ['proxmox-backup-server'] },
   { slug: 'ubuntu', product: 'ubuntu', name: 'Ubuntu', guides: ['ubuntu-server-hardening', 'docker-compose-ubuntu', 'wireguard-vpn-ubuntu', 'postgresql-ubuntu-automated-backups'] },
   { slug: 'rhel', product: 'rhel', name: 'Red Hat Enterprise Linux', guides: ['rhel-8-to-9-leapp-upgrade'] },
   { slug: 'postgresql', product: 'postgresql', name: 'PostgreSQL', guides: ['postgresql-ubuntu-automated-backups'] },
   { slug: 'docker-engine', product: 'docker-engine', name: 'Docker Engine', guides: ['docker-compose-ubuntu', 'uptime-kuma-docker', 'prometheus-grafana-docker'] },
-  { slug: 'kubernetes', product: 'kubernetes', name: 'Kubernetes', guides: ['k3s-cluster-ubuntu', 'aks-baseline-cluster'] },
+  { slug: 'kubernetes', product: 'kubernetes', name: 'Kubernetes', guides: ['k3s-cluster-ubuntu', 'aks-baseline-cluster'], related: ['azure-kubernetes-service', 'amazon-eks', 'google-kubernetes-engine'] },
   { slug: 'terraform', product: 'terraform', name: 'Terraform', guides: ['terraform-s3-remote-state'] },
   { slug: 'ansible-core', product: 'ansible-core', name: 'Ansible (ansible-core)', guides: ['ansible-first-playbook-ubuntu'] },
   { slug: 'gitlab-runner', product: 'gitlab-runner', name: 'GitLab Runner', guides: ['gitlab-runner-docker-ubuntu'] },
@@ -41,6 +45,14 @@ export const LIFECYCLE_PAGES: LifecyclePage[] = [
   { slug: 'routeros', product: 'routeros', name: 'MikroTik RouterOS', guides: ['mikrotik-routeros-baseline'] },
   { slug: 'opnsense', product: 'opnsense', name: 'OPNsense', guides: ['opnsense-baseline'] },
   { slug: 'veeam-backup-and-replication', product: 'veeam-backup-and-replication', name: 'Veeam Backup & Replication', guides: ['veeam-hardened-repository'] },
+  // End-of-support pages batch 1 (master roadmap C1 item 3b, 15 Dec 2026): products with guides or tools we already have.
+  { slug: 'vmware-vcenter', product: 'vmware-vcenter', name: 'VMware vCenter Server', guides: ['vmware-to-proxmox-migration'], tools: [{ label: 'VMware exit calculator', href: '/apps/vmware-exit-calculator' }], related: ['vmware-esxi'] },
+  { slug: 'azure-kubernetes-service', product: 'azure-kubernetes-service', name: 'Azure Kubernetes Service (AKS)', guides: ['aks-baseline-cluster'], tools: [{ label: 'Kubernetes YAML Generator', href: '/apps/kubernetes-yaml-generator' }, { label: 'Kubernetes cost per namespace estimator', href: '/apps/k8s-cost-estimator' }], note: 'Microsoft publishes AKS version dates by month, so they are shown by month here.', related: ['kubernetes', 'amazon-eks', 'google-kubernetes-engine'] },
+  { slug: 'amazon-eks', product: 'amazon-eks', name: 'Amazon EKS', guides: [], tools: [{ label: 'Kubernetes YAML Generator', href: '/apps/kubernetes-yaml-generator' }, { label: 'Kubernetes cost per namespace estimator', href: '/apps/k8s-cost-estimator' }], related: ['kubernetes', 'azure-kubernetes-service', 'google-kubernetes-engine'] },
+  { slug: 'google-kubernetes-engine', product: 'google-kubernetes-engine', name: 'Google Kubernetes Engine (GKE)', guides: [], tools: [{ label: 'Kubernetes YAML Generator', href: '/apps/kubernetes-yaml-generator' }, { label: 'Kubernetes cost per namespace estimator', href: '/apps/k8s-cost-estimator' }], related: ['kubernetes', 'azure-kubernetes-service', 'amazon-eks'] },
+  { slug: 'macos', product: 'macos', name: 'macOS', guides: ['intune-macos-enrolment'], note: 'Apple doesn’t publish end-of-support dates for macOS. In practice Apple has usually given security updates to the current release and the two before it, so the end dates here are inferred from that pattern and from when each release stopped getting updates.' },
+  { slug: 'jira-service-management', product: 'jira-service-management', name: 'Jira Service Management', guides: ['jira-service-management-it-service-space'], note: 'These dates are for Jira Service Management Data Center, which Atlassian ends on 28 March 2029. Our guide covers Jira Service Management Cloud, where you’re always on the current version.' },
+  { slug: 'openssl', product: 'openssl', name: 'OpenSSL', guides: ['automate-certificate-renewal'], tools: [{ label: 'SSL/TLS Certificate & CSR Toolkit', href: '/apps/ssl-certificate-csr-toolkit' }] },
 ]
 
 export const lifecyclePage = (slug: string) => LIFECYCLE_PAGES.find((p) => p.slug === slug)
