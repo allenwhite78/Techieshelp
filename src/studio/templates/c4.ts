@@ -1,4 +1,4 @@
-/** C4 model starter templates (decision-studio-multi-notation.md, C4 1–5). Fictional names only. */
+/** C4 model starter templates (decision-studio-multi-notation.md; 1–5 in D2, the rest in D4). Fictional names only. */
 import { diagram, type StudioTemplate } from './build'
 
 const ref = { label: 'C4 model reference', href: '/reference/c4' }
@@ -108,5 +108,64 @@ export const C4_TEMPLATES: StudioTemplate[] = [
       ['api', 'cache', 'rel', 'Stores sessions'],
       ['api', 'core', 'rel', 'Reads and posts', 'HTTPS'],
     ], { view: 'Containers' }),
+  },
+  {
+    id: 'c4-deployment-cloud', notation: 'c4', level: 'intermediate', tags: ['deployment', 'cloud', 'high availability'], learnMore: ref,
+    name: 'Deployment: cloud (one region, two zones)',
+    description: 'Where the online shop runs: a load balancer in front of API instances in two availability zones, with a primary database and a standby.',
+    build: () => diagram('c4', 'Contoso online shop: deployment (one region, two zones)', {
+      customer: { type: 'person', name: 'Customer', description: 'Buys products online.', at: [1100, 60, 200, 150] },
+      region: { type: 'deployment-node', name: 'Cloud region', technology: 'One region', at: [40, 40, 1000, 780], container: true },
+      lb: { type: 'deployment-node', name: 'Load balancer', technology: 'Managed load balancer', description: 'Spreads requests across both zones.', at: [420, 80, 240, 110] },
+      zoneA: { type: 'deployment-node', name: 'Availability zone A', at: [80, 220, 440, 520], container: true },
+      vmA: { type: 'deployment-node', name: 'App server', technology: 'Linux VM', at: [100, 260, 400, 190], container: true },
+      apiA: { type: 'container', name: 'Shop API', technology: 'Node.js', description: 'Products, baskets and orders.', at: [180, 300, 240, 120] },
+      dbNodeA: { type: 'deployment-node', name: 'Database server', technology: 'Managed PostgreSQL', at: [100, 480, 400, 220], container: true },
+      dbA: { type: 'database', name: 'Shop database (primary)', technology: 'PostgreSQL', at: [180, 530, 240, 130] },
+      zoneB: { type: 'deployment-node', name: 'Availability zone B', at: [560, 220, 440, 520], container: true },
+      vmB: { type: 'deployment-node', name: 'App server', technology: 'Linux VM', at: [580, 260, 400, 190], container: true },
+      apiB: { type: 'container', name: 'Shop API', technology: 'Node.js', description: 'Products, baskets and orders.', at: [660, 300, 240, 120] },
+      dbNodeB: { type: 'deployment-node', name: 'Database server', technology: 'Managed PostgreSQL', at: [580, 480, 400, 220], container: true },
+      dbB: { type: 'database', name: 'Shop database (standby)', technology: 'PostgreSQL', at: [660, 530, 240, 130] },
+    }, [
+      ['customer', 'lb', 'rel', 'Uses', 'HTTPS'],
+      ['lb', 'apiA', 'rel', 'Forwards requests', 'HTTPS'],
+      ['lb', 'apiB', 'rel', 'Forwards requests', 'HTTPS'],
+      ['apiA', 'dbA', 'rel', 'Reads and writes', 'SQL'],
+      ['apiB', 'dbA', 'rel', 'Reads and writes', 'SQL'],
+      ['dbA', 'dbB', 'rel', 'Replicates to', 'Synchronous replication'],
+    ], { view: 'Deployment' }),
+  },
+  {
+    id: 'c4-system-landscape', notation: 'c4', level: 'starter', tags: ['landscape', 'enterprise'], learnMore: ref,
+    name: 'System landscape: a mid-sized organisation',
+    description: 'Every system in the organisation on one page, the people who use them and the outside services they depend on.',
+    build: () => diagram('c4', 'Contoso: system landscape', {
+      customer: { type: 'person', name: 'Customer', description: 'Buys online and in store.', at: [80, 40, 200, 150] },
+      staff: { type: 'person', name: 'Employee', description: 'Sells, ships, pays and supports.', at: [480, 40, 200, 150] },
+      supplier: { type: 'person', name: 'Supplier', description: 'Sends stock and invoices.', at: [880, 40, 200, 150] },
+      contoso: { type: 'boundary', name: 'Contoso', at: [40, 240, 1080, 480], container: true },
+      shop: { type: 'software-system', name: 'Online shop', description: 'Browse, order and track.', at: [80, 290, 220, 130] },
+      crm: { type: 'software-system', name: 'CRM', description: 'Customers, cases and campaigns.', at: [340, 290, 220, 130] },
+      erp: { type: 'software-system', name: 'ERP', description: 'Stock, orders, purchasing and finance.', at: [600, 290, 220, 130] },
+      wms: { type: 'software-system', name: 'Warehouse system', description: 'Picking, packing and dispatch.', at: [860, 290, 220, 130] },
+      hr: { type: 'software-system', name: 'HR system', description: 'People, absence and pay data.', at: [80, 490, 220, 130] },
+      idp: { type: 'software-system', name: 'Identity provider', description: 'Staff sign-in and access.', at: [340, 490, 220, 130] },
+      data: { type: 'software-system', name: 'Data platform', description: 'Reporting and analytics.', at: [600, 490, 220, 130] },
+      intranet: { type: 'software-system', name: 'Intranet', description: 'News, policies and forms.', at: [860, 490, 220, 130] },
+      payments: { type: 'external-system', name: 'Payment provider', at: [80, 780, 220, 120] },
+      carrier: { type: 'external-system', name: 'Fabrikam Logistics', description: 'Delivers parcels.', at: [470, 780, 220, 120] },
+      payroll: { type: 'external-system', name: 'Payroll bureau', at: [860, 780, 220, 120] },
+    }, [
+      ['customer', 'shop', 'rel', 'Buys from'],
+      ['staff', 'crm', 'rel', 'Serves customers in'],
+      ['supplier', 'erp', 'rel', 'Sends invoices to'],
+      ['shop', 'erp', 'rel', 'Places orders in'],
+      ['erp', 'wms', 'rel', 'Sends orders to'],
+      ['wms', 'carrier', 'rel', 'Books deliveries with'],
+      ['shop', 'payments', 'rel', 'Takes payments through'],
+      ['hr', 'payroll', 'rel', 'Sends pay data to'],
+      ['erp', 'data', 'rel', 'Feeds'],
+    ], { view: 'System landscape' }),
   },
 ]

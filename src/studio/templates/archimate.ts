@@ -1,4 +1,4 @@
-/** ArchiMate starter templates (decision-studio-multi-notation.md, ArchiMate 1–5). Drawn in 3.2; fictional names only. */
+/** ArchiMate starter templates (decision-studio-multi-notation.md; 1–5 in D2, the rest in D4). Drawn in 3.2; fictional names only. */
 import { diagram, type StudioTemplate } from './build'
 
 const ref = { label: 'ArchiMate reference', href: '/reference/archimate' }
@@ -121,5 +121,57 @@ export const ARCHIMATE_TEMPLATES: StudioTemplate[] = [
       ['erp', 's1', 'realization'], ['psp', 's2', 'realization'],
       ['p3', 'obj', 'access'],
     ], { view: 'Process' }),
+  },
+  {
+    id: 'am-baseline-target-gaps', notation: 'archimate', level: 'intermediate', tags: ['migration', 'roadmap', 'gap analysis'], learnMore: ref,
+    name: 'Baseline and target with gaps',
+    description: 'Today’s architecture and the target side by side as plateaus, with the gap between them and the work package that closes it.',
+    build: () => diagram('archimate', 'Contoso sales: baseline and target with gaps', {
+      base: { type: 'plateau', name: 'Baseline: sales today', at: [20, 20, 360, 340], container: true },
+      oldCrm: { type: 'application-component', name: 'On-premises CRM', at: [60, 80] },
+      sheet: { type: 'application-component', name: 'Order spreadsheets', at: [60, 180] },
+      mail: { type: 'application-component', name: 'Email marketing tool', at: [60, 280] },
+      target: { type: 'plateau', name: 'Target: sales platform', at: [560, 20, 360, 340], container: true },
+      newCrm: { type: 'application-component', name: 'Cloud CRM', at: [600, 80] },
+      orders: { type: 'application-component', name: 'Order management service', at: [600, 180] },
+      marketing: { type: 'application-component', name: 'Marketing automation', at: [600, 280] },
+      gap: { type: 'gap', name: 'Gap: CRM, orders and marketing', description: 'Replace the CRM, retire the spreadsheets, move campaigns to marketing automation.', at: [380, 420, 180, 70] },
+      wp: { type: 'work-package', name: 'Sales platform project', at: [380, 540, 180, 70] },
+    }, [
+      ['base', 'oldCrm', 'aggregation'], ['base', 'sheet', 'aggregation'], ['base', 'mail', 'aggregation'],
+      ['target', 'newCrm', 'aggregation'], ['target', 'orders', 'aggregation'], ['target', 'marketing', 'aggregation'],
+      ['base', 'target', 'triggering'],
+      ['gap', 'base', 'association'],
+      ['gap', 'target', 'association'],
+      ['wp', 'target', 'realization'],
+    ], { view: 'Baseline and target' }),
+  },
+  {
+    id: 'am-application-cooperation', notation: 'archimate', level: 'intermediate', tags: ['applications', 'integration', 'data flow'], learnMore: ref,
+    name: 'Application cooperation',
+    description: 'How the order applications work together: the interfaces each offers, the flows between them and the data they pass.',
+    build: () => diagram('archimate', 'Contoso orders: application cooperation', {
+      shop: { type: 'application-component', name: 'Online shop', at: [40, 40] },
+      shopApi: { type: 'application-interface', name: 'Checkout API', at: [40, 180] },
+      oms: { type: 'application-component', name: 'Order management', at: [320, 40] },
+      omsApi: { type: 'application-interface', name: 'Orders API', at: [320, 180] },
+      erp: { type: 'application-component', name: 'ERP', at: [600, 40] },
+      wms: { type: 'application-component', name: 'Warehouse system', at: [600, 320] },
+      pay: { type: 'application-component', name: 'Payment gateway', at: [40, 320] },
+      crm: { type: 'application-component', name: 'CRM', at: [320, 320] },
+      order: { type: 'data-object', name: 'Order', at: [880, 40] },
+      shipment: { type: 'data-object', name: 'Shipment', at: [880, 320] },
+    }, [
+      ['shop', 'shopApi', 'composition'],
+      ['oms', 'omsApi', 'composition'],
+      ['omsApi', 'shop', 'serving'],
+      ['shop', 'pay', 'flow'],
+      ['shop', 'oms', 'flow'],
+      ['oms', 'erp', 'flow'],
+      ['oms', 'crm', 'flow'],
+      ['erp', 'wms', 'flow'],
+      ['erp', 'order', 'access'],
+      ['wms', 'shipment', 'access'],
+    ], { view: 'Application cooperation' }),
   },
 ]
