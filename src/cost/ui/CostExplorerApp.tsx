@@ -96,10 +96,22 @@ export default function CostExplorerApp() {
     await refresh(p)
   }, [engine, refresh])
 
+  /** The landing page's one-click sample (`#sample`): set after each render, so the mount effect calls the current one. */
+  const sampleRef = useRef<() => Promise<void>>(async () => {})
+  useEffect(() => { sampleRef.current = trySample })
+
   useEffect(() => {
     void (async () => {
       const list = await listProjects()
       setProjects(list)
+      if (window.location.hash === '#sample') {
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+        // Reuse a sample project already in this browser rather than adding another each visit.
+        const existing = list.find((p) => p.files.length > 0 && p.files.every((f) => f.sample))
+        if (existing) await open(existing)
+        else await sampleRef.current()
+        return
+      }
       const want = new URLSearchParams(window.location.search).get('project')
       const first = list.find((p) => p.id === want) ?? list[0]
       if (first) await open(first)
@@ -170,6 +182,12 @@ export default function CostExplorerApp() {
     const bytes = new TextEncoder().encode(csv)
     track('cost_sample_opened', {})
     await addFiles([{ name: SAMPLE_NAME, size: bytes.byteLength, bytes, sample: true }], p)
+  }
+
+  const [answered, setAnswered] = useState<Record<string, boolean>>({})
+  function answer(f: ProjectFile, matched: boolean) {
+    track('cost_bill_matched', { format: f.format, matched: matched ? 'yes' : 'no' })
+    setAnswered((a) => ({ ...a, [f.id]: true }))
   }
 
   async function removeOne(f: ProjectFile) {
@@ -374,6 +392,16 @@ export default function CostExplorerApp() {
                         {!loaded.has(f.id) && <> <b>Not open now.</b></>}
                       </p>
                       {r.notes.map((n) => <p key={n} className="muted small">{n}</p>)}
+                      {!f.sample && (
+                        // The Beta check (premium studios handoff, amendment C): only the format and yes or no are sent, never a figure.
+                        <p className="ce-beta-check small">
+                          {answered[f.id] ? <span className="muted">Thanks: that helps us take the Beta label off.</span> : <>
+                            <span>Does the total match your invoice for {f.periods.length === 1 ? 'that month' : 'those months'}?</span>{' '}
+                            <button type="button" className="linkish" onClick={() => answer(f, true)}>Yes</button>{' · '}
+                            <button type="button" className="linkish" onClick={() => answer(f, false)}>No</button>
+                          </>}
+                        </p>
+                      )}
                     </li>
                   )
                 })}
@@ -383,7 +411,7 @@ export default function CostExplorerApp() {
           </>
         )}
       </div>
-      <footer className="ce-foot muted small">Beta: totals are checked against every file, but we haven’t yet seen a real bill of every kind. If yours doesn’t import, tell us the format (never the file).</footer>
+      <footer className="ce-foot muted small">Beta: totals are checked against every file, but we haven’t yet seen a real bill of every kind. Under each of your bills you can tell us whether its total matched your invoice; only the format and your answer are sent, never a figure.</footer>
     </div>
   )
 }

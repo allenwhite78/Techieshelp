@@ -1,0 +1,12 @@
+/* Cloud Cost Explorer landing page: screenshots in the reader's theme, on top of Diagram Studio's landing layout. */
+.ce-shot { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel, #0f1720); }
+.ce-shot img { display: block; width: 100%; height: auto; }
+.ce-shot-light { display: none !important; }
+:root:is([data-theme='light'], [data-theme='frost']) .ce-shot-light { display: block !important; }
+:root:is([data-theme='light'], [data-theme='frost']) .ce-shot-dark { display: none !important; }
+.ce-hero-shot { margin: 0 0 18px; }
+.ce-centrepieces { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.ce-piece { margin: 0; display: grid; gap: 10px; align-content: start; }
+.ce-piece h3 { margin: 0 0 4px; }
+.ce-piece p { margin: 0; }
+.ce-beta { margin-top: 24px; }

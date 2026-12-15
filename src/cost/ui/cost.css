@@ -32,6 +32,7 @@
 .ce-file-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 .ce-file-head .linkish { margin-left: auto; }
 .ce-recon { margin: 6px 0 0; font-size: 14px; }
+.ce-beta-check { margin: 4px 0 0; }
 .ce-ok { color: #3fb950; font-weight: 700; }
 .ce-more { position: relative; }
 .ce-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; gap: 2px; padding: 6px; min-width: 200px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
