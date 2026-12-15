@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { STUDIOS, liveStudios, nextStudio, showStudiosMenu, studioById, type StudioInfo } from './studios'
+import { STUDIOS, isListingOnly, liveStudios, nextStudio, projectStudios, showStudiosMenu, studioById, type StudioInfo } from './studios'
 import { persistable, storesData } from './storeData'
 import { filterByType, listAllProjects, typesIn, type LibraryEntry, type Lister } from './library'
 import type { StudioId } from './studios'
 
 describe('studio registry', () => {
-  it('has unique ids and app paths under /studio, and says "Studios" never "Premium"', () => {
+  it('has unique ids and app paths under /studio (listing-only studios excepted), and says "Studios" never "Premium"', () => {
     expect(new Set(STUDIOS.map((s) => s.id)).size).toBe(STUDIOS.length)
     for (const s of STUDIOS) {
-      expect(s.app.startsWith('/studio')).toBe(true)
+      if (s.projects !== false) expect(s.app.startsWith('/studio')).toBe(true)
       expect(`${s.name} ${s.tagline}`).not.toMatch(/premium/i)
     }
   })
@@ -16,15 +16,22 @@ describe('studio registry', () => {
     expect(STUDIOS.filter((s) => s.status === 'next').length).toBeLessThanOrEqual(1)
   })
   it('keeps the single Diagram Studio button until a second studio is live', () => {
-    const one: StudioInfo[] = STUDIOS.map((s) => (s.id === 'it-calendar' ? { ...s, status: 'next' } : s))
+    const one: StudioInfo[] = STUDIOS.map((s) => (s.id === 'it-calendar' ? { ...s, status: 'next' } : s.id === 'patch-tuesday' ? { ...s, status: 'planned' } : s))
     expect(liveStudios(one).map((s) => s.id)).toEqual(['diagram'])
     expect(showStudiosMenu(one)).toBe(false)
-    expect(liveStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar'])
+    expect(liveStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar', 'patch-tuesday'])
     expect(showStudiosMenu()).toBe(true)
     expect(nextStudio()).toBeUndefined()
   })
   it('keeps existing URLs: Diagram Studio at /studio and /diagram-studio', () => {
     expect(studioById('diagram')).toMatchObject({ app: '/studio', landing: '/diagram-studio' })
+  })
+  it('lists Patch Tuesday at its existing URL, with no projects and nothing stored', () => {
+    const pt = studioById('patch-tuesday')!
+    expect(pt).toMatchObject({ app: '/patch-tuesday', landing: '/patch-tuesday', status: 'live', projects: false })
+    expect(isListingOnly(pt)).toBe(true)
+    expect(projectStudios().map((s) => s.id)).not.toContain('patch-tuesday')
+    expect(storesData('patch-tuesday', { storeData: true })).toBe(false)
   })
 })
 

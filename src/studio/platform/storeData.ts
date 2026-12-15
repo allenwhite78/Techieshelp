@@ -13,6 +13,8 @@ export type StoreDataChoice = { storeData?: boolean }
 
 /** Whether this project keeps its data in the browser. */
 export function storesData(studio: StudioId, project: StoreDataChoice, list: StudioInfo[] = STUDIOS): boolean {
+  // A studio that keeps no projects never stores anything.
+  if (studioById(studio, list)?.projects === false) return false
   if (typeof project.storeData === 'boolean') return project.storeData
   return studioById(studio, list)?.storeDataByDefault ?? false
 }
