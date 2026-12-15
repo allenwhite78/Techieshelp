@@ -7,7 +7,7 @@ import PptxGenJS from 'pptxgenjs'
 import * as PdfLib from 'pdf-lib'
 import sharp from 'sharp'
 import { buildImageDeck, packPptx } from '../../apps/kit/export/pptx'
-import { TEMPLATES, projectFromTemplate } from '../templates'
+import { SAMPLES as SAMPLE_PROJECTS, TEMPLATES, projectFromTemplate } from '../templates'
 import type { StudioProject } from '../model'
 import { exportStem, exportSvg, inlineIcons, selectView, SOURCE_LINE } from './svg'
 import { buildReport, type ViewImage } from './report'
@@ -18,6 +18,8 @@ const loadIcon = (href: string) => readFile(path.join(process.cwd(), 'public', h
 const tpl = (id: string) => projectFromTemplate(TEMPLATES.find((t) => t.id === id)!, new Date('2026-12-11T12:00:00Z'))
 /** One template per notation, as the decision doc asks. */
 const SAMPLES = ['aws-three-tier', 'azure-aks-baseline', 'c4-context-online-shop', 'am-layered-view'].map(tpl)
+/** Plus the governance sample project: ArchiMate 4 with six views, so every multi-view export is exercised. */
+SAMPLES.push(projectFromTemplate(SAMPLE_PROJECTS.find((t) => t.id === 'sample-governance-contoso-retail')!, new Date('2026-12-11T12:00:00Z')))
 
 /** Draws the export with librsvg (via sharp): proves the SVG is well formed and stands alone. */
 async function rasterise(p: StudioProject): Promise<ViewImage[]> {
