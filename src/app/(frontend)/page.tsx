@@ -6,7 +6,7 @@ import HeroCanvas from '@/components/HeroCanvas'
 import AdSlot from '@/components/AdSlot'
 import { ArticleCard } from '@/components/Cards'
 import { TagCloud, TopicGrid } from '@/components/Taxonomy'
-import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getSettings, getSupporters, getTemplates, getWalkthroughs } from '@/lib/data'
+import { getArticles, getCheatSheets, getPatchReleaseList, getSettings, getSupporters, getTemplates, getWalkthroughs } from '@/lib/data'
 import HomeWalkthrough from '@/components/home/HomeWalkthrough'
 import { getScene } from '@/walkthroughs/scenes'
 import { FORMAT_LABELS, TEMPLATES, getTemplatePage } from '@/templates'
@@ -33,9 +33,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, allApps, articles, supporters, topics, tags, walks, sheets, templates, patchList, picks, recent] = await Promise.all([
+  const [settings, articles, supporters, topics, tags, walks, sheets, templates, patchList, picks, recent] = await Promise.all([
     getSettings(),
-    getApps({ includePlanned: true, limit: 500 }),
     getArticles({ limit: 3 }),
     getSupporters(),
     getTopicsWithCounts(),
@@ -47,9 +46,6 @@ export default async function HomePage() {
     getEditorsPicks(),
     getRecentlyAdded(12),
   ])
-  // Counts come from the whole catalogue (not the 6 featured cards), so they update with every release.
-  const live = allApps.filter((a) => a.status === 'live' || a.status === 'beta')
-  const roadmapCount = allApps.length - live.length
 
   // Popular jobs under the hero search: the first Editor's picks that are tools, by their short tagline-free names.
   const jobs = picks.filter((p) => p.type === 'app').slice(0, 5).map((p) => ({ label: p.title, href: p.href }))
@@ -104,6 +100,7 @@ export default async function HomePage() {
               <input id="hero-q" name="q" type="search" autoComplete="off" placeholder="Search tools and walkthroughs" />
               <button type="submit" className="btn primary sm">Search</button>
             </form>
+            <p className="hero-note">No sign-up, and your data stays in your browser.</p>
             {jobs.length > 0 && (
               <nav className="hero-jobs" aria-label="Popular jobs">
                 <span className="muted">Popular:</span>
@@ -229,14 +226,8 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* The numbers and the advertising slots close the page rather than open it (Chalks, 12 Dec 2026). */}
+      {/* The advertising slots close the page (Chalks, 12 Dec 2026). The stats strip above them was removed in the brand pass (14 Dec): counts read as mass-produced. */}
       <div className="wrap home-footer-band">
-        <div className="stats reveal">
-          <div><b className="grad-text">Free</b><span>no sign-up, and your data stays in your browser</span></div>
-          <div><b>{live.length}</b><span>tools live{roadmapCount > 0 ? `, ${roadmapCount} more on the roadmap` : ''}</span></div>
-          <div><b>{builtWalks.length}</b><span>animated walkthroughs</span></div>
-          <div><b>{tplItems.length + sheetItems.length}</b><span>templates &amp; cheat sheets</span></div>
-        </div>
         <AdSlot pageType="home" position="top" />
         <AdSlot pageType="home" position="inline" />
       </div>
