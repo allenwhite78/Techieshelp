@@ -1163,6 +1163,24 @@ table.result.mb-table td { white-space: normal; }
 .ha-row > select:first-child { flex: 0 1 230px; }
 .ha-for { display: flex; gap: 4px; align-items: center; font-size: 13px; color: var(--muted); white-space: nowrap; }
 .ha-for input[type="number"] { width: 70px; padding: 5px 6px; }
+.ha-nest { margin: 2px 0 10px 18px; padding: 8px 0 2px 12px; border-left: 2px solid rgb(var(--tint) / 0.12); }
+.ha-block > .ha-row > select:first-child { font-weight: 600; }
+.ha-label { margin: 6px 0 4px; font-size: 13px; color: var(--muted); }
+.ha-option { margin-bottom: 8px; }
+.tool .ha-area { flex: 1 1 240px; min-width: 0; padding: 6px 9px; font-size: 13px; min-height: 0; height: auto; max-height: 160px; resize: vertical; }
+.ha-more { position: relative; }
+.ha-more > summary { list-style: none; cursor: pointer; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+.ha-more > summary::-webkit-details-marker { display: none; }
+.ha-more[open] { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex-basis: 100%; }
+.ha-flow { margin: 6px 0 12px; overflow-x: auto; }
+.ha-flow svg { width: 100%; max-width: 760px; min-width: 560px; height: auto; display: block; }
+.ha-flow-h { font-size: 13px; font-weight: 700; fill: var(--text); }
+.ha-flow-box { fill: rgb(var(--tint) / 0.04); stroke: var(--line); }
+.ha-flow-box.c0 { stroke: var(--brand); }
+.ha-flow-box.c2 { stroke: var(--violet); }
+.ha-flow-t { font-size: 12px; fill: var(--text); }
+.ha-flow-arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.ha-flow-head { fill: var(--muted); }
 .ot-matrix th, .ot-matrix td { font-size: 12px; white-space: nowrap; }
 
 /* Data product canvas */
