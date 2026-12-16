@@ -4,9 +4,12 @@ import { join } from 'node:path'
 import { COLLECTION_OF, type ItemType } from './engage'
 import { getClient } from './data'
 import { getManifest } from '../templates/files'
+import { hubCards } from '../reference/engine/registry'
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,100}$/
-const REFERENCE = new Set(['archimate', 'c4', 'togaf'])
+
+/** The hand-built reference pages and every published data reference. */
+const REFERENCE = new Set(hubCards().map((c) => c.id))
 
 /** True when the item exists and the public can see it (published, not planned). */
 export async function itemIsPublic(type: ItemType, slug: string): Promise<boolean> {

@@ -9,6 +9,8 @@ export function HashOpen() {
       if (!id) return
       const el = document.getElementById(id)
       if (el instanceof HTMLDetailsElement) el.open = true
+      // A nested node (framework references): open every level above it too.
+      for (let p = el?.parentElement?.closest('details'); p; p = p.parentElement?.closest('details')) p.open = true
       el?.scrollIntoView({ block: 'start' })
     }
     open()
