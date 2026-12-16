@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { BOARDS, COMPONENTS, EMPTY, LAST_CHECKED, SAMPLE, checks, chipOf, comp, randomKey, secrets, yaml, type Comp, type CompKind, type Spec } from './Esphome.logic'
+import { BOARDS, COMPONENTS, EMPTY, LAST_CHECKED, SAMPLE, SOURCES, checks, chipOf, comp, randomKey, secrets, yaml, type Comp, type CompKind, type Spec } from './Esphome.logic'
 
 const TOOL = 'esphome-builder'
 
@@ -61,7 +61,7 @@ export default function Esphome(_: ToolProps) {
         <OutputBox tool={TOOL} label="secrets.yaml" value={secrets(s, key || undefined)} filename="secrets.yaml" mime="text/yaml" minRows={7} />
         <p className="muted" style={{ fontSize: 14 }}>The key is generated in your browser and isn’t saved. Fill in your Wi-Fi details here, not in the device file.</p>
       </>}
-      <p className="note">Uses current ESPHome syntax (OTA as a platform list, dallas_temp on one_wire, bme280_i2c); last checked {LAST_CHECKED}. Pin rules come from Espressif’s datasheets; check your board’s pinout, as some boards wire pins to LEDs or buttons. Saved in this browser only, apart from generated keys. To use the sensors in automations, see the <Link href="/apps/home-assistant-yaml">Home Assistant YAML generator</Link>.</p>
+      <p className="note">Uses current ESPHome syntax (OTA as a platform list, dallas_temp on one_wire, bme280_i2c); last checked {LAST_CHECKED}. Pin rules come from Espressif’s datasheets; check your board’s pinout, as some boards wire pins to LEDs or buttons. Saved in this browser only, apart from generated keys. To use the sensors in automations, see the <Link href="/apps/home-assistant-yaml">Home Assistant YAML generator</Link>.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

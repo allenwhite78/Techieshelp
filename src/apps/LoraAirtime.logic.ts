@@ -1,8 +1,19 @@
+import type { Source } from './kit/sources'
 /**
  * LoRa time on air (Semtech AN1200.13 formula) and the limits that follow from it:
  * regional duty cycles, US dwell time, maximum payloads and The Things Network fair use.
  */
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'SX1276 datasheet and LoRa Calculator, time-on-air formula (Semtech)', url: 'https://www.semtech.com/products/wireless-rf/lora-connect/sx1276' },
+  { label: 'RP002 LoRaWAN Regional Parameters (LoRa Alliance)', url: 'https://resources.lora-alliance.org/document/rp002-1-0-4-regional-parameters' },
+  { label: 'ETSI EN 300 220-2 V3.3.1, short range devices 25–1,000 MHz (ETSI)', url: 'https://www.etsi.org/deliver/etsi_en/300200_300299/30022002/03.03.01_30/en_30022002v030301va.pdf' },
+  { label: 'The Things Network Fair Use Policy', url: 'https://www.thethingsnetwork.org/forum/t/the-things-network-fair-use-policy/47689' },
+  { label: 'Duty cycle (The Things Network docs)', url: 'https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/' },
+]
+
 export const LORAWAN_OVERHEAD = 13 // MHDR 1 + DevAddr 4 + FCtrl 1 + FCnt 2 + FPort 1 + MIC 4
 
 export type Region = { key: string; label: string; dutyCycle: number | null; dwellMs: number | null; rates: { dr: number; sf: number; bw: number; maxPayload: number }[]; note: string }
