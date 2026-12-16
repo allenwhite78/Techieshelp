@@ -4,7 +4,7 @@ import Link from '../components/Link'
 import { Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
 import {
-  ACTION_LABEL, CHECKED_RELEASE, EMPTY, EXAMPLES, LAST_CHECKED, SENSOR_SAMPLES, SOURCES, ac, automationYaml, checks, co, flow, normalise, summary, tr,
+  ACTION_LABEL, CHECKED_RELEASE, CONDITION_OPTIONS, TRIGGER_OPTIONS, EMPTY, EXAMPLES, LAST_CHECKED, SENSOR_SAMPLES, SOURCES, ac, automationYaml, checks, co, flow, normalise, summary, tr,
   type Action, type ActionKind, type Automation, type ChooseOption, type Condition, type Helper, type Sensor, type Trigger,
 } from './HomeAssistant.logic'
 import {
@@ -13,6 +13,8 @@ import {
 } from './HomeAssistant.scripts.logic'
 import { HELPER_EXAMPLES, HELPER_GROUPS, helperChecks, helperId, helperYamlX, normaliseHelper, type HelperX } from './HomeAssistant.helpers.logic'
 import { ConfigTab, type ConfigState } from './HomeAssistant.config'
+import { ProjectsPanel } from './kit/ProjectsPanel'
+import type { WorkspaceSpec } from './kit/workspace'
 import { DashboardTab } from './HomeAssistant.dashboard'
 import { KIND_LABEL, checkPaste, parseEntityList, unknownIn } from './HomeAssistant.paste.logic'
 import type { View } from './HomeAssistant.dashboard.logic'
@@ -21,6 +23,10 @@ import { SNIPPETS, TEMPLATE_EXAMPLES, TPL_LABEL, normaliseTpl, templateChecks, t
 const TOOL = 'home-assistant-yaml'
 type St = { a: Automation; sensor: Sensor; helper: Helper | HelperX; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta }; tpl?: TemplateEntity; dash?: View; config?: ConfigState }
 const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' }, script: SCRIPT_EXAMPLES[0]!.s, bp: { inputs: [], meta: EMPTY_META }, tpl: TEMPLATE_EXAMPLES[0]!.t }
+/** Workspace files and share links (#ha=…) for this tool. */
+const WORKSPACE: WorkspaceSpec = { kind: 'techieshelp-home-assistant-workspace', hash: 'ha', toolName: 'Home Assistant YAML Generator', fileTag: 'ha' }
+/** The state keys a workspace file or share link may set. */
+const ST_KEYS = ['a', 'sensor', 'helper', 'script', 'bp', 'tpl', 'dash', 'config'] as const
 type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper' | 'dash' | 'config' | 'check'
 /** How deep the form nests blocks (choose, if, repeat, parallel). Deeper nesting is for YAML mode. */
 const MAX_DEPTH = 2
@@ -40,11 +46,6 @@ const Del = ({ on, what }: { on: () => void; what: string }) => <button type="bu
 
 // ---------- Triggers ----------
 
-const TRIGGER_OPTIONS: [Trigger['kind'], string][] = [
-  ['state', 'Entity changes state'], ['numeric', 'Number crosses a threshold'], ['time', 'At a time'], ['sun', 'Sunrise or sunset'], ['elevation', 'Sun elevation'],
-  ['zone', 'Person enters or leaves a zone'], ['pattern', 'Every N minutes'], ['template', 'Template becomes true'], ['calendar', 'Calendar event starts or ends'],
-  ['event', 'Event fires'], ['mqtt', 'MQTT message'], ['webhook', 'Webhook is called'], ['tag', 'NFC tag scanned'], ['conversation', 'Sentence said to Assist'], ['ha', 'Home Assistant starts or stops'],
-]
 function TriggerRow({ t, on, onDel, showId = true }: { t: Trigger; on: (p: Partial<Trigger>) => void; onDel?: () => void; showId?: boolean }) {
   return (
     <div className="ha-row">
@@ -75,10 +76,6 @@ function TriggerRow({ t, on, onDel, showId = true }: { t: Trigger; on: (p: Parti
 
 // ---------- Conditions ----------
 
-const CONDITION_OPTIONS: [Condition['kind'], string][] = [
-  ['state', 'Entity is in a state'], ['numeric', 'Number is above/below'], ['time', 'Time of day and weekdays'], ['sun', 'Sun is up or down'], ['zone', 'Person is in a zone'],
-  ['template', 'Template is true'], ['trigger', 'Triggered by (trigger ID)'], ['and', 'All of (and)'], ['or', 'Any of (or)'], ['not', 'None of (not)'],
-]
 function ConditionList({ list, on, depth, add = '+ Condition' }: { list: Condition[]; on: (l: Condition[]) => void; depth: number; add?: string }) {
   const up = (i: number, p: Partial<Condition>) => on(list.map((x, k) => (k === i ? { ...x, ...p } : x)))
   return (
@@ -350,6 +347,7 @@ export default function HomeAssistant(_: ToolProps) {
           {groups.map((g) => <optgroup key={g} label={g}>{EXAMPLES.filter((x) => x.group === g).map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</optgroup>)}
         </select>
       </ToolBar>
+      <ProjectsPanel<St> tool={TOOL} spec={WORKSPACE} state={st} keys={ST_KEYS} onOpen={(s) => setSt({ ...INIT, ...s })} secretsNote="The workspace file includes any passwords or tokens you typed on the Configuration tab, so keep it private. Share links leave those out, and your zone locations too." />
       <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template' }, { value: 'helper', label: 'Helper' }, { value: 'dash', label: 'Dashboard' }, { value: 'config', label: 'Configuration' }, { value: 'check', label: 'Check or upgrade' }]} />
 
       {tab === 'auto' && (
