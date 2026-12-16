@@ -31,6 +31,7 @@ export type EquivalentRow = {
   equivalents: Record<ProviderId, Cell | null>
   note?: string
   /** What in `note` still needs a source (our wording, written from knowledge, not yet matched to a page). */
+  noteSrc?: (keyof typeof SOURCES)[]
   noteCheck?: string
   links?: { tools?: string[]; guides?: string[]; templates?: string[] }
 }
@@ -81,6 +82,31 @@ export const SOURCES = {
   gIotCore: { title: 'Cloud IoT API client library: IoT Core retired 16 Aug 2023 (Google Cloud)', url: 'https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Iot.V1/latest' },
   gFlowLogs: { title: 'VPC Flow Logs (Google Cloud)', url: 'https://docs.cloud.google.com/vpc/docs/flow-logs' },
   gRecommender: { title: 'Recommender key concepts: cost, performance, security and manageability (Google Cloud)', url: 'https://docs.cloud.google.com/recommender/docs/key-concepts' },
+  oBastion: { title: 'Bastion overview (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/Bastion/Concepts/bastionoverview.htm' },
+  oNat: { title: 'NAT gateway (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/Network/Tasks/NATgateway.htm' },
+  oSecurityRules: { title: 'Security rules: security lists and network security groups compared (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/Network/Concepts/securityrules.htm' },
+  oCertificates: { title: 'Overview of Certificates (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/certificates/overview.htm' },
+  oApiGateway: { title: 'API Gateway overview (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/APIGateway/Concepts/apigatewayoverview.htm' },
+  oDevOps: { title: 'DevOps overview: code repositories, build and deployment pipelines (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/en-us/iaas/Content/devops/using/devops_overview.htm' },
+  gFirewalls: { title: 'VPC firewall rules (Google Cloud)', url: 'https://docs.cloud.google.com/vpc/docs/firewalls' },
+  oPolicies: { title: 'IAM policies overview: policy statement syntax (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/Identity/policieshow/Policy_Basics.htm' },
+  oCompartments: { title: 'Understanding compartments (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/GSG/Concepts/compartments.htm' },
+  oSecrets: { title: 'Overview of the Secret Management service (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/en-us/iaas/Content/secret-management/overview.htm' },
+  oOcvs: { title: 'Overview of Oracle Cloud VMware Solution (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/VMware/Concepts/ocvsoverview.htm' },
+  oDedicatedRegion: { title: 'Dedicated Region overview (Oracle Cloud Infrastructure docs)', url: 'https://docs.oracle.com/iaas/Content/dedicated/dedicated-region/dedicated-region-overview.htm' },
+  awsDedicatedHosts: { title: 'Amazon EC2 Dedicated Hosts (AWS docs)', url: 'https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html' },
+  awsQuickSight: { title: 'AWS Quick Sight developer guide overview (AWS docs)', url: 'https://docs.aws.amazon.com/quicksight/latest/developerguide/welcome.html' },
+  awsCloud9: { title: 'AWS Cloud9 document history: no longer available to new customers (AWS docs)', url: 'https://docs.aws.amazon.com/cloud9/latest/user-guide/history.html' },
+  azEmail: { title: 'Overview of Azure Communication Services email (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/communication-services/concepts/email/email-overview' },
+  gGke: { title: 'GKE overview (Google Cloud)', url: 'https://docs.cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview' },
+  gSpanner: { title: 'Spanner: TrueTime and external consistency (Google Cloud)', url: 'https://docs.cloud.google.com/spanner/docs/true-time-external-consistency' },
+  azCosmosConsistency: { title: 'Consistency levels in Azure Cosmos DB (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/cosmos-db/consistency-levels' },
+  azFrontDoor: { title: 'Accelerate and secure your web application with Azure Front Door (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/frontdoor/scenarios' },
+  awsGlobalAccelerator: { title: 'How AWS Global Accelerator works (AWS docs)', url: 'https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html' },
+  awsIdentitySource: { title: 'Manage your identity source: IAM Identity Center (AWS docs)', url: 'https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-identity-source.html' },
+  msCloudPki: { title: 'Overview of Microsoft Cloud PKI for Microsoft Intune (Microsoft Learn)', url: 'https://learn.microsoft.com/intune/cloud-pki/' },
+  awsSecurityLake: { title: 'What is Amazon Security Lake? (AWS docs)', url: 'https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html' },
+  gBillingReports: { title: 'Analyse billing data and cost trends with Reports (Google Cloud)', url: 'https://docs.cloud.google.com/billing/docs/how-to/reports' },
 } as const
 
 const c = (name: string, ...src: (keyof typeof SOURCES)[]): Cell => ({ name, src })
@@ -103,8 +129,9 @@ export const ROWS: EquivalentRow[] = [
   {
     id: 'dedicated-hosts', name: 'Dedicated (single-tenant) hosts', category: 'compute',
     summary: 'Run your VMs on physical servers that aren’t shared with other customers, usually for licensing or compliance.',
+    note: 'AWS offers two kinds: a Dedicated Host gives you the whole server and control over placement, which suits bring-your-own licences; Dedicated Instances only guarantee the hardware isn’t shared with other accounts (AWS).',
     equivalents: {
-      aws: chk('Amazon EC2 Dedicated Hosts', 'Oracle maps EC2 Dedicated Instances; confirm which AWS option to show on the AWS product page', 'oAws'),
+      aws: c('Amazon EC2 Dedicated Hosts (or Dedicated Instances)', 'oAws', 'awsDedicatedHosts'),
       azure: c('Azure Dedicated Host', 'oAzure'),
       gcp: null,
       oci: c('OCI dedicated virtual machine hosts', 'oAws', 'oAzure'),
@@ -157,7 +184,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('Amazon Elastic VMware Service (Amazon EVS)', 'awsEvs'),
       azure: c('Azure VMware Solution', 'msServices', 'gTable'),
       gcp: c('Google Cloud VMware Engine', 'gTable'),
-      oci: chk('Oracle Cloud VMware Solution', 'not in Oracle’s mapping tables; cite the OCVS product page'),
+      oci: c('Oracle Cloud VMware Solution', 'oOcvs'),
     },
     note: 'Google’s table still lists VMware Cloud on AWS, which Broadcom runs; Amazon EVS is AWS’s own service, generally available since August 2025.',
     links: { tools: ['vmware-exit-calculator'], guides: ['vmware-to-proxmox-migration'] },
@@ -167,7 +194,7 @@ export const ROWS: EquivalentRow[] = [
     summary: 'A low-cost bundled server with storage and networking at a fixed monthly price.',
     equivalents: {
       aws: c('Amazon Lightsail', 'msCompute', 'msServices'),
-      azure: { name: 'Azure App Service or B-series virtual machines', src: ['msCompute'], check: 'Microsoft says there’s no dedicated equivalent; show as nearest options' },
+      azure: { name: 'Nearest: Azure App Service or B-series virtual machines', src: ['msCompute'], none: true },
       gcp: null,
       oci: null,
     },
@@ -180,7 +207,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Systems Manager Session Manager or EC2 Instance Connect Endpoint', 'msNetworking', 'gTable'),
       azure: c('Azure Bastion', 'msNetworking', 'gTable'),
       gcp: c('Identity-Aware Proxy (IAP) TCP forwarding', 'gTable'),
-      oci: chk('OCI Bastion', 'not in Oracle’s mapping tables; cite the Bastion product page'),
+      oci: c('OCI Bastion', 'oBastion'),
     },
     links: { guides: ['aws-ec2-session-manager', 'oci-bastion-private-vm', 'gcp-vpc-private-subnets-nat'] },
   },
@@ -192,7 +219,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('Amazon Elastic Kubernetes Service (EKS)', 'msCompute', 'oAws'),
       azure: c('Azure Kubernetes Service (AKS)', 'msCompute', 'oAzure'),
-      gcp: chk('Google Kubernetes Engine (GKE)', 'GKE’s own row wasn’t in the part of Google’s table read; GKE Autopilot row is', 'gTable'),
+      gcp: c('Google Kubernetes Engine (GKE)', 'gTable', 'gGke'),
       oci: c('OCI Kubernetes Engine', 'oAws', 'oAzure'),
     },
     links: { tools: ['kubernetes-yaml-generator', 'k8s-cost-estimator'], guides: ['aks-baseline-cluster', 'k3s-cluster-ubuntu'] },
@@ -465,8 +492,8 @@ export const ROWS: EquivalentRow[] = [
       gcp: c('Spanner', 'gTable'),
       oci: null,
     },
-    note: 'Spanner is relational with strong consistency; Cosmos DB is multi-model with tunable consistency. Close, not the same.',
-    noteCheck: 'cite Spanner overview and Cosmos DB consistency levels page',
+    note: 'Spanner is relational and gives external consistency, stronger than plain strong consistency, by default; Cosmos DB lets you pick one of five consistency levels, from strong to eventual. Close, not the same.',
+    noteSrc: ['gSpanner', 'azCosmosConsistency'],
   },
   {
     id: 'key-value-document', name: 'Key-value and document databases (NoSQL)', category: 'databases',
@@ -565,7 +592,7 @@ export const ROWS: EquivalentRow[] = [
       oci: c('Virtual Cloud Network (VCN)', 'oAws', 'oAzure'),
     },
     note: 'AWS subnets live in one Availability Zone; Azure subnets span the region’s zones (Microsoft). Google VPC networks are global, with regional subnets.',
-    // note sources: msNetworking, gVpc
+    noteSrc: ['msNetworking', 'gVpc'],
     links: { tools: ['cidr-subnet-planner'], guides: ['aws-vpc-public-private-subnets-nat', 'gcp-vpc-private-subnets-nat'] },
   },
   {
@@ -575,7 +602,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS NAT gateway', 'msNetworking', 'gTable'),
       azure: c('Azure NAT Gateway', 'msNetworking', 'gTable'),
       gcp: c('Cloud NAT', 'gTable'),
-      oci: chk('OCI NAT gateway', 'cite OCI networking docs'),
+      oci: c('NAT gateway', 'oNat'),
     },
     note: 'An AWS NAT gateway has one public IP; an Azure NAT Gateway can have several (Microsoft).',
   },
@@ -632,7 +659,7 @@ export const ROWS: EquivalentRow[] = [
       oci: null,
     },
     note: 'Azure Front Door bundles CDN, global layer 7 load balancing and an optional WAF. On AWS that’s CloudFront plus AWS WAF, with Global Accelerator for non-HTTP traffic.',
-    noteCheck: 'cite Azure Front Door overview and AWS Global Accelerator overview',
+    noteSrc: ['azFrontDoor', 'awsGlobalAccelerator'],
     links: { guides: ['aws-s3-cloudfront-static-site-oac'] },
   },
   {
@@ -704,10 +731,10 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('Security groups', 'msNetworking'),
       azure: c('Network security groups (and application security groups)', 'msNetworking'),
-      gcp: chk('VPC firewall rules', 'cite Google’s VPC firewall rules page'),
-      oci: chk('Network security groups and security lists', 'cite OCI networking docs'),
+      gcp: c('VPC firewall rules (and Cloud NGFW firewall policies)', 'gFirewalls'),
+      oci: c('Network security groups (and security lists)', 'oSecurityRules'),
     },
-    note: 'AWS security groups attach to network interfaces; Azure NSGs attach to subnets or NICs. Azure application security groups are the closest match to AWS rules that reference other security groups (Microsoft).',
+    note: 'AWS security groups attach to network interfaces; Azure NSGs attach to subnets or NICs. Azure application security groups are the closest match to AWS rules that reference other security groups (Microsoft). Google’s VPC firewall rules belong to one network and are enforced at each VM; firewall policies group rules across networks or a whole organisation (Google). OCI offers both subnet-wide security lists and per-interface network security groups, and recommends NSGs (Oracle).',
     links: { tools: ['firewall-rule-translator'] },
   },
 
@@ -721,8 +748,8 @@ export const ROWS: EquivalentRow[] = [
       gcp: c('Cloud Identity', 'gTable'),
       oci: c('OCI Identity and Access Management (identity domains)', 'oAws', 'oAzure'),
     },
-    note: 'Entra ID is a full directory used by Microsoft 365 too; IAM Identity Center usually federates to an external directory such as Entra ID or Okta.',
-    noteCheck: 'cite IAM Identity Center identity source page',
+    note: 'Entra ID is a full directory used by Microsoft 365 too. IAM Identity Center can hold its own users, but is often pointed at an external identity provider such as Entra ID or Okta, or at Active Directory (AWS).',
+    noteSrc: ['awsIdentitySource'],
     links: { guides: ['aws-iam-identity-center-entra-id', 'gcp-organization-folders-projects'], tools: ['entra-role-finder'] },
   },
   {
@@ -734,8 +761,8 @@ export const ROWS: EquivalentRow[] = [
       gcp: c('Identity and Access Management (IAM)', 'gTable'),
       oci: c('OCI IAM policies', 'oAws'),
     },
-    note: 'Azure has two role systems: Azure RBAC for resources and Microsoft Entra roles for the directory (Microsoft). OCI policies are written in plain-language statements per compartment.',
-    noteCheck: 'cite OCI policy basics page for the OCI sentence',
+    note: 'Azure has two role systems: Azure RBAC for resources and Microsoft Entra roles for the directory (Microsoft). OCI policies are readable statements of the form “Allow <subject> to <verb> <resource> in <location>” (Oracle).',
+    noteSrc: ['msSecurity', 'oPolicies'],
     links: { guides: ['gcp-iam-least-privilege', 'oci-compartments-iam-policies'], tools: ['entra-role-finder'] },
   },
   {
@@ -745,7 +772,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Organizations', 'msServices', 'msSecurity', 'gTable'),
       azure: c('Azure management groups', 'msServices', 'msSecurity'),
       gcp: c('Resource Manager (organisation, folders and projects)', 'gTable'),
-      oci: chk('OCI compartments and Organization Management', 'Oracle’s AWS guide maps Organizations to Organization Management; cite the compartments page too'),
+      oci: c('OCI compartments and Organization Management', 'oAws', 'oCompartments'),
     },
     links: { guides: ['gcp-organization-folders-projects', 'oci-compartments-iam-policies'] },
   },
@@ -799,7 +826,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Secrets Manager (or Systems Manager Parameter Store)', 'gTable'),
       azure: c('Azure Key Vault', 'gTable'),
       gcp: c('Secret Manager', 'gTable'),
-      oci: chk('OCI Vault (secrets)', 'Oracle’s mapping covers keys only; cite the OCI Vault secrets page'),
+      oci: c('OCI Secret Management (in OCI Vault)', 'oSecrets'),
     },
     links: { guides: ['oci-vault-secrets'] },
   },
@@ -810,7 +837,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Certificate Manager', 'msServices', 'gTable'),
       azure: c('Azure Key Vault certificates', 'msServices', 'gTable'),
       gcp: c('Certificate Manager', 'gTable'),
-      oci: chk('OCI Certificates', 'cite its product page'),
+      oci: c('OCI Certificates', 'oCertificates'),
     },
     links: { guides: ['automate-certificate-renewal'], tools: ['ssl-certificate-csr-toolkit'] },
   },
@@ -823,8 +850,8 @@ export const ROWS: EquivalentRow[] = [
       gcp: c('Certificate Authority Service', 'gTable'),
       oci: null,
     },
-    note: 'Microsoft Cloud PKI is part of Intune and aimed at device certificates; it isn’t a general-purpose private CA for servers.',
-    noteCheck: 'cite Microsoft Cloud PKI overview for its Intune scope',
+    note: 'Microsoft Cloud PKI is run from Intune and issues certificates to Intune-enrolled devices; it isn’t a general-purpose private CA for servers.',
+    noteSrc: ['msCloudPki'],
   },
   {
     id: 'posture-threat-detection', name: 'Security posture and threat detection', category: 'security',
@@ -840,12 +867,13 @@ export const ROWS: EquivalentRow[] = [
     id: 'siem', name: 'SIEM and SOAR', category: 'security',
     summary: 'Collect security logs, correlate them into incidents and automate the response.',
     equivalents: {
-      aws: { name: 'Amazon Security Lake', src: ['gTable'], check: 'Security Lake is a security data lake, not a full SIEM; decide whether to show "no direct equivalent" with this as nearest option' },
+      aws: c('Amazon Security Lake', 'gTable', 'awsSecurityLake'),
       azure: c('Microsoft Sentinel', 'msServices', 'gTable', 'oAzure'),
       gcp: c('Google Security Operations', 'gTable'),
       oci: null,
     },
     links: { tools: ['alert-rule-builder', 'log-query-translator'] },
+    note: 'Security Lake is a security data lake: it gathers logs into your account in a standard schema (OCSF) for other tools to analyse. It doesn’t correlate incidents or automate responses itself, as Sentinel and Google Security Operations do (AWS).',
   },
   {
     id: 'sensitive-data-discovery', name: 'Sensitive data discovery', category: 'security',
@@ -942,7 +970,7 @@ export const ROWS: EquivalentRow[] = [
     },
     note: 'Terraform works on all four and is often the practical common choice; OCI Resource Manager and Google’s Infrastructure Manager both run Terraform.',
     links: { tools: ['iac-snippet-generator'], guides: ['terraform-s3-remote-state'] },
-    // note sources: gInfraManager, oResourceManager
+    noteSrc: ['gInfraManager', 'oResourceManager'],
   },
   {
     id: 'cost-management', name: 'Cost management', category: 'management',
@@ -950,7 +978,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('AWS Billing and Cost Management (Cost Explorer, Cost and Usage Reports)', 'msServices'),
       azure: c('Microsoft Cost Management', 'msServices'),
-      gcp: chk('Cloud Billing', 'cite Google’s Cloud Billing reports page'),
+      gcp: c('Cloud Billing (reports, budgets and billing export)', 'gBillingReports'),
       oci: null,
     },
     links: { tools: ['cloud-cost-explorer'] },
@@ -1079,7 +1107,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('Amazon API Gateway', 'msServices', 'gTable'),
       azure: c('Azure API Management', 'msServices', 'gTable'),
       gcp: c('API Gateway or Apigee', 'gTable'),
-      oci: chk('OCI API Gateway', 'cite its product page'),
+      oci: c('OCI API Gateway', 'oApiGateway'),
     },
   },
   {
@@ -1097,7 +1125,7 @@ export const ROWS: EquivalentRow[] = [
     summary: 'Send app email such as receipts and password resets at volume.',
     equivalents: {
       aws: c('Amazon Simple Email Service (SES)', 'oAws'),
-      azure: chk('Azure Communication Services Email', 'cite its product page; Microsoft’s messaging page points to a communications provider'),
+      azure: c('Azure Communication Services Email', 'azEmail'),
       gcp: null,
       oci: c('OCI Email Delivery', 'oAws'),
     },
@@ -1149,8 +1177,9 @@ export const ROWS: EquivalentRow[] = [
   {
     id: 'business-intelligence', name: 'Business intelligence', category: 'analytics',
     summary: 'Dashboards and reports for business users.',
+    note: 'Amazon QuickSight is now AWS Quick Sight, the BI part of AWS Quick; Microsoft’s and Oracle’s comparison pages still use the old name.',
     equivalents: {
-      aws: chk('AWS Quick Sight (formerly Amazon QuickSight)', 'renamed to Amazon Quick Suite (Oct 2025), then Amazon Quick, then AWS Quick (Nov 2026); confirm on an AWS page before publishing', 'msAnalytics', 'oAws'),
+      aws: c('AWS Quick Sight (formerly Amazon QuickSight)', 'msAnalytics', 'oAws', 'awsQuickSight'),
       azure: c('Power BI', 'msAnalytics', 'gTable', 'oAzure'),
       gcp: c('Looker', 'gTable'),
       oci: c('Oracle Analytics Cloud', 'oAws', 'oAzure'),
@@ -1300,7 +1329,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS CodeCommit', 'msServices', 'gTable', 'awsCodeCommit'),
       azure: c('Azure Repos (Azure DevOps) or GitHub', 'msServices', 'gTable'),
       gcp: c('Secure Source Manager', 'gTable'),
-      oci: chk('OCI DevOps code repositories', 'cite its product page'),
+      oci: c('OCI DevOps code repositories', 'oDevOps'),
     },
     note: 'AWS closed CodeCommit to new customers in July 2024 and reopened it on 25 November 2025, so older articles describing it as deprecated are out of date. Microsoft’s comparison still marks it deprecated.',
     links: { tools: ['cicd-pipeline-generator'], guides: ['gitlab-runner-docker-ubuntu'] },
@@ -1312,7 +1341,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS CodePipeline, AWS CodeBuild and AWS CodeDeploy', 'msServices', 'gTable'),
       azure: c('Azure Pipelines (Azure DevOps) or GitHub Actions', 'msServices', 'gTable'),
       gcp: c('Cloud Build and Cloud Deploy', 'gTable'),
-      oci: chk('OCI DevOps', 'cite its product page'),
+      oci: c('OCI DevOps build and deployment pipelines', 'oDevOps'),
     },
     links: { tools: ['cicd-pipeline-generator'], guides: ['gitlab-runner-docker-ubuntu'] },
   },
@@ -1331,7 +1360,7 @@ export const ROWS: EquivalentRow[] = [
     id: 'cloud-dev-environment', name: 'Cloud development environments', category: 'devtools',
     summary: 'A ready-made development machine reached from the browser or IDE.',
     equivalents: {
-      aws: { name: 'AWS Cloud9', src: ['gTable'], status: 'closed-to-new', statusNote: 'Closed to new customers since 25 July 2024 (AWS).', check: 'cite AWS’s Cloud9 notice directly' },
+      aws: { name: 'AWS Cloud9', src: ['gTable', 'awsCloud9'], status: 'closed-to-new', statusNote: 'Closed to new customers since 25 July 2024; existing customers can keep using it (AWS).' },
       azure: c('GitHub Codespaces', 'gTable'),
       gcp: c('Cloud Workstations', 'gTable'),
       oci: null,
@@ -1346,8 +1375,9 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Outposts', 'msServices', 'gTable'),
       azure: c('Azure Local and Azure Arc', 'msServices'),
       gcp: c('Google Distributed Cloud', 'gTable'),
-      oci: chk('OCI Dedicated Region and Oracle Cloud@Customer', 'cite their product pages'),
+      oci: c('OCI Dedicated Region', 'oDedicatedRegion'),
     },
+    note: 'OCI Dedicated Region is a full OCI region that Oracle runs inside a data centre you choose (Oracle).',
   },
   {
     id: 'iot-hub', name: 'IoT device connectivity', category: 'iot',
@@ -1359,7 +1389,7 @@ export const ROWS: EquivalentRow[] = [
       oci: null,
     },
     note: 'Google retired Cloud IoT Core on 16 August 2023.',
-    // note source: gIotCore
+    noteSrc: ['gIotCore'],
   },
   {
     id: 'iot-edge', name: 'IoT edge runtime', category: 'iot',
