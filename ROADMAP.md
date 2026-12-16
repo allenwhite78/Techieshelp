@@ -889,7 +889,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-105 of 130 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+106 of 131 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1020,9 +1020,10 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 125 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
 | 126 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
 | 127 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
-| 128 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 129 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 130 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 128 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
+| 129 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 130 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 131 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
