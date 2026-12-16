@@ -17,7 +17,7 @@ export type HealthIssue = {
   url: string
 }
 
-export function parseHealth(html: string, pageUrl: string): { version: string; issues: HealthIssue[]; tableFound: boolean } {
+export function parseHealth(html: string, pageUrl: string): { version: string; issues: HealthIssue[]; tableFound: boolean; noneActive: boolean } {
   const root = load(html)
   const version = text(root.querySelector('h1')).replace(/ known issues and notifications$/i, '')
   const table = root
@@ -45,10 +45,13 @@ export function parseHealth(html: string, pageUrl: string): { version: string; i
       url: anchor.startsWith('#') ? `${pageUrl}${anchor}` : pageUrl,
     })
   }
-  return { version, issues, tableFound: Boolean(table) }
+  // With nothing open, Microsoft drops the table and says so in a sentence (Windows 10 22H2, 15 Dec 2026).
+  const noneActive = !table && /there are no (active )?known issues/i.test(text(root.querySelector('main') ?? root))
+  return { version, issues, tableFound: Boolean(table), noneActive }
 }
 
-export function healthLooksRight(r: { issues: HealthIssue[]; tableFound: boolean }, previousCount?: number): string | null {
+export function healthLooksRight(r: { issues: HealthIssue[]; tableFound: boolean; noneActive?: boolean }, previousCount?: number): string | null {
+  if (r.noneActive) return null // Microsoft says outright that nothing is open
   if (!r.tableFound) return 'The known-issues table is missing.'
   if (r.issues.some((i) => !i.title)) return 'Some known-issue rows have no title.'
   if (previousCount && previousCount >= 3 && r.issues.length === 0) return `No known issues found where the last run found ${previousCount}.`
