@@ -228,6 +228,20 @@ describe('scrapers against saved pages', () => {
   })
 })
 
+describe('release health with nothing open', () => {
+  it('reads Microsoft’s “no active known issues” page as zero issues, not a broken layout', () => {
+    // Windows 10 22H2 since 15 Dec 2026: the table is gone and a sentence says so.
+    const page = html('health-status-windows-10-22h2.html').replace(/<table[\s\S]*?<\/table>/g, '<p>There are no active known issues at this time.</p>')
+    const h = parseHealth(page, urlOf('health-status-windows-10-22h2.html'))
+    expect(h).toMatchObject({ tableFound: false, noneActive: true, issues: [] })
+    expect(healthLooksRight(h, 5)).toBe(null)
+  })
+  it('still fails when the table is gone and nothing says why', () => {
+    const page = html('health-status-windows-10-22h2.html').replace(/<table[\s\S]*?<\/table>/g, '')
+    expect(healthLooksRight(parseHealth(page, urlOf('health-status-windows-10-22h2.html')))).toMatch(/table is missing/)
+  })
+})
+
 describe('layout changed: the run must not fail silently', () => {
   it('each scraper reports the changed layout', () => {
     const k = parseKb(html('kb-1.html', 'layout-changed'), urlOf('kb-1.html'))
