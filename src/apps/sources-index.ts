@@ -23,6 +23,7 @@ import { LAST_CHECKED as EmailAuthChecked, SOURCES as EmailAuthSources } from '.
 import { LAST_CHECKED as EsphomeChecked } from './Esphome.logic'
 import { LAST_CHECKED as FileFormatChecked, SOURCES as FileFormatSources } from './FileFormat.logic'
 import { LAST_CHECKED as HomeAssistantChecked } from './HomeAssistant.logic'
+import { LAST_CHECKED as HomebridgeChecked, SOURCES as HomebridgeSources } from './Homebridge.logic'
 import { LAST_CHECKED as IotBatteryChecked } from './IotBattery.logic'
 import { LAST_CHECKED as IotCostChecked } from './IotCost.logic'
 import { LAST_CHECKED as IotProtocolChecked } from './IotProtocol.data'
@@ -68,6 +69,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'esphome-builder': { lastChecked: EsphomeChecked, sources: [] },
   'file-format-comparer': { lastChecked: FileFormatChecked, sources: FileFormatSources },
   'home-assistant-yaml': { lastChecked: HomeAssistantChecked, sources: [] },
+  'homebridge-config': { lastChecked: HomebridgeChecked, sources: HomebridgeSources },
   'iot-battery-calculator': { lastChecked: IotBatteryChecked, sources: [] },
   'iot-platform-cost': { lastChecked: IotCostChecked, sources: [] },
   'iot-protocol-selector': { lastChecked: IotProtocolChecked, sources: [] },

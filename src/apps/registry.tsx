@@ -173,6 +173,7 @@ export const appRegistry: Record<string, ComponentType<ToolProps>> = {
   'rf-link-budget': dynamic(() => import('./RfLink')),
   'iot-platform-cost': dynamic(() => import('./IotCost')),
   'home-assistant-yaml': dynamic(() => import('./HomeAssistant')),
+  'homebridge-config': dynamic(() => import('./Homebridge')),
   'esphome-builder': dynamic(() => import('./Esphome')),
   'iot-provisioning-helper': dynamic(() => import('./IotProvision')),
   'ot-segmentation-planner': dynamic(() => import('./OtSeg')),

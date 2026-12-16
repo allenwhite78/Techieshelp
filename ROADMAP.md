@@ -2,7 +2,7 @@
 
 > Generated from `src/seed/roadmap.ts` (run `npm run roadmap`). The live version is at `/roadmap` on the site.
 
-**209 tools in 14 categories.** 199 live · 0 in development · 10 planned.
+**210 tools in 14 categories.** 200 live · 0 in development · 10 planned.
 
 Rules: one job per tool · runs in the browser unless stated · every tool page gets a guide, how-to and FAQs · planned tools are listed on /roadmap but not indexed until they ship.
 
@@ -212,6 +212,7 @@ _The rest of the new categories: decision tools, generators and planners._
 - ✅ Live **IoT Hub & IoT Core Cost Estimator** (IoT & Edge)
 - ✅ Live **Home Assistant YAML Generator** (IoT & Edge)
 - ✅ Live **ESPHome Config Builder** (IoT & Edge)
+- ✅ Live **Homebridge Config Builder** (IoT & Edge)
 - ✅ Live **IoT Device Provisioning Helper** (IoT & Edge)
 - ✅ Live **OT Network Segmentation Planner** (IoT & Edge)
 - ✅ Live **Data Lake Partitioning Planner** (Data & Integration)
@@ -507,6 +508,7 @@ Battery, radio and data calculators, device config builders and security checks 
 | **MQTT Topic & ACL Designer** <br>`/apps/mqtt-topic-designer` | Designs an MQTT topic tree with roles, QoS and retain settings, and checks names for leading slashes, wildcards, mixed case and AWS limits. It generates a least-privilege Mosquitto ACL and AWS IoT Core policy, and shows which roles receive a given topic. | 7 | ✅ Live |  | mqtt, iot |
 | **Home Assistant YAML Generator** <br>`/apps/home-assistant-yaml` | Builds Home Assistant automations, template sensors and helpers from a form and gives you valid YAML in the current syntax. It catches invalid entity IDs, self-triggering loops, numeric triggers without limits and the wrong mode for motion lights. | 8 | ✅ Live |  | home-assistant, json-yaml |
 | **ESPHome Config Builder** <br>`/apps/esphome-builder` | Builds a ready-to-flash ESPHome YAML config for ESP32 and ESP8266 boards, with Wi-Fi, encrypted API, OTA and common sensors, relays and LEDs. It checks every pin against the chip’s flash, strapping and input-only pins, and keeps passwords and keys as !secret references. Runs in your browser; nothing is uploaded. | 8 | ✅ Live |  | home-assistant, json-yaml |
+| **Homebridge Config Builder** <br>`/apps/homebridge-config-builder` | Builds a Homebridge config.json: the main bridge with a generated username and setup code, plugin blocks, and child bridges with their own usernames and ports. It checks it with the rules Homebridge itself applies at start-up, explains JSON mistakes in a config you paste, and gives you a Docker Compose file and a backup script. Runs in your browser; nothing is uploaded. | 8 | ✅ Live |  | homebridge, homekit, json-yaml |
 | **IoT Device Provisioning Helper** <br>`/apps/iot-provisioning-helper` | Generates the OpenSSL commands for a root CA and per-device certificates, and the Azure CLI or AWS CLI commands to register devices with least-privilege policies. IoT Hub SAS tokens and DPS device keys are made in your browser with Web Crypto, so keys never leave the page. | 8 | ✅ Live | Security & Compliance | certificates, azure, aws |
 | **Modbus Register Decoder** <br>`/apps/modbus-decoder` | Decodes Modbus registers as int16 to float64 in every byte and word order side by side, so the right one is obvious, and encodes values back into registers. It also builds and decodes Modbus RTU frames with CRC-16 and Modbus TCP frames with the MBAP header. | 7 | ✅ Live | Data & Developer Utilities | ot, encoding |
 | **OT Network Segmentation Planner** <br>`/apps/ot-segmentation-planner` | Plans OT network zones on the Purdue model with IEC 62443 target security levels, and defines the conduits between them. It flags risky flows such as direct IT-to-OT traffic, and gives a level diagram, an allowed-flow matrix and a default-deny firewall rule outline. | 8 | ✅ Live | Security & Compliance | ot, firewall, networking |
@@ -889,7 +891,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-104 of 129 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+106 of 131 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1019,9 +1021,11 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 124 | **Move a Node.js app to Node.js 26 LTS** <br>`/guides/nodejs-to-26-lts` | G7 | migrate | ✅ Live |
 | 125 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
 | 126 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
-| 127 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 128 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 129 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 127 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
+| 128 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
+| 129 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 130 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 131 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 

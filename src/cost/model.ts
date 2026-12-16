@@ -5,12 +5,13 @@
  */
 export const COSTS_TABLE = 'costs'
 
-export type CostFormat = 'focus' | 'aws-cur2' | 'azure-actual' | 'azure-amortized'
+export type CostFormat = 'focus' | 'aws-cur2' | 'azure-actual' | 'azure-amortized' | 'gcp-billing'
 export const FORMAT_LABEL: Record<CostFormat, string> = {
   focus: 'FOCUS export',
   'aws-cur2': 'AWS Cost and Usage Report 2.0',
   'azure-actual': 'Azure cost details (actual cost)',
   'azure-amortized': 'Azure cost details (amortized cost)',
+  'gcp-billing': 'Google Cloud billing export (BigQuery)',
 }
 
 /** The columns of `costs`, in order, with their SQL types. */

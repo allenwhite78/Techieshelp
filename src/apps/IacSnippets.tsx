@@ -1,13 +1,9 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { DEFAULT_SIZE, REGIONS, RESOURCE_LABELS, filename, generate, validate, type Resource, type Spec, type Target } from './IacSnippets.logic'
+import { DEFAULT_SIZE, SAMPLE, REGIONS, RESOURCE_LABELS, filename, generate, validate, type Resource, type Spec, type Target } from './IacSnippets.logic'
 
 const TOOL = 'iac-snippet-generator'
-const SAMPLE: Spec = {
-  target: 'azurerm', workload: 'payments', env: 'prod', region: 'uksouth', addressSpace: '10.20.0.0/16', subnetPrefix: 24, subnets: 3,
-  resources: ['network', 'storage', 'keys', 'logs'], owner: 'platform-team', costCentre: 'CC1234', logRetentionDays: 90, vmSize: 'Standard_B2s',
-}
 const ORDER: Resource[] = ['network', 'storage', 'keys', 'logs', 'vm']
 
 export default function IacSnippets(_: ToolProps) {
