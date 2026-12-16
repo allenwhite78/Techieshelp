@@ -1,3 +1,4 @@
+import type { Source } from './kit/sources'
 /**
  * Domain Health Check (build-handoff-network-tools.md A.1 no. 8, with competitive improvements §3).
  *
@@ -25,6 +26,17 @@ import { checkDomain, orgDomain, parseTags, type Finding as MailFinding, type Lo
 import { localCommand, type Os } from './kit/local-compare/parse'
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'RFC 2182: selection and operation of secondary DNS servers', url: 'https://www.rfc-editor.org/rfc/rfc2182' },
+  { label: 'RFC 8659: DNS Certification Authority Authorization (CAA)', url: 'https://www.rfc-editor.org/rfc/rfc8659' },
+  { label: 'RFC 6811: BGP prefix origin validation (RPKI)', url: 'https://www.rfc-editor.org/rfc/rfc6811' },
+  { label: 'RFC 9116: security.txt', url: 'https://www.rfc-editor.org/rfc/rfc9116' },
+  { label: 'RIPEstat Data API (RIPE NCC)', url: 'https://stat.ripe.net/docs/data_api' },
+  { label: 'Email security and anti-spoofing (NCSC)', url: 'https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing' },
+]
+
 
 // ---------- query function ----------
 
