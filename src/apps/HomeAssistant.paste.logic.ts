@@ -228,6 +228,15 @@ function lint(doc: Document, kind: string, known: Set<string>): Check[] {
   if (/states\(\s*'[^']+'\s*\)\s*\|\s*(float|int)(?!\s*\()/.test(strs)) w('A state is turned into a number without a default. Use | float(0) or | int(0), or an availability template.')
   if (/states\.[a-z_]+\.[a-z0-9_]+\.state\b/.test(strs)) w('Use states(\'sensor.x\') rather than states.sensor.x.state: the second errors if the entity doesn’t exist yet.')
   if (/[-+*/]\s*\d+(\.\d+)?\s*\|\s*(round|int|float)/.test(strs)) w('A filter is applied to a number in a sum, such as / 2 | round(1). Filters bind tighter than maths: wrap the sum in brackets first.')
+  // YAML 1.1: Home Assistant reads an unquoted on/off/yes/no as true or false.
+  const bare = new Set<string>()
+  const walkBare = (n: unknown, key = '') => {
+    if (isScalar(n)) { if (n.type === 'PLAIN' && typeof n.value === 'string' && /^(on|off|yes|no)$/i.test(n.value)) bare.add(`${key}: ${n.value}`) }
+    else if (isMap(n)) for (const p of n.items) walkBare((p as Pair).value, keyOf(p as Pair))
+    else if (isSeq(n)) for (const x of n.items) walkBare(x, key)
+  }
+  walkBare(root)
+  if (bare.size) w(`Home Assistant reads an unquoted ${[...bare].slice(0, 3).join(', ')} as true or false, not the text. Put it in quotes: "on".`)
   // Legacy template platform.
   if (isMap(root)) for (const d of ['sensor', 'binary_sensor', 'switch', 'light', 'cover', 'fan', 'lock', 'vacuum', 'weather', 'alarm_control_panel']) {
     const l = root.get(d)

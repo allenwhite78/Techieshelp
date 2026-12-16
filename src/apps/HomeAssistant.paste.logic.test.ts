@@ -81,6 +81,7 @@ describe('paste-in lint', () => {
     expect(warn(base('- delay: 5'), ['light.b'])).toMatch(/Not in your entity list: light.a/)
     expect(checkPaste(base('- wait_template: "{{ true }}"')).checks.map((c) => c.text).join()).toMatch(/no timeout/)
     expect(warn(base('- delay: 5', '- trigger: sun.sunset'))).toBe('')
+    expect(warn(base('- delay: 5', '- trigger: state\n    entity_id: light.a\n    to: on'))).toMatch(/unquoted to: on/)
   })
 })
 

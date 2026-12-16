@@ -35,6 +35,13 @@ export const SOURCES: Source[] = [
   { label: 'Gauge card (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/gauge/' },
   { label: 'Statistics graph card (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/statistics-graph/' },
   { label: 'Energy cards (home-assistant.io)', url: 'https://www.home-assistant.io/dashboards/energy/' },
+  { label: 'Packages (home-assistant.io)', url: 'https://www.home-assistant.io/docs/configuration/packages/' },
+  { label: 'Recorder (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/recorder/' },
+  { label: 'HTTP: now set in the UI (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/http/' },
+  { label: 'MQTT sensor (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/sensor.mqtt/' },
+  { label: 'RESTful sensor (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/sensor.rest/' },
+  { label: 'Command line and shell commands (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/command_line/' },
+  { label: 'HomeKit Bridge (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/homekit/' },
 ]
 
 // ---------- Model ----------

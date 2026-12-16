@@ -12,15 +12,16 @@ import {
   type BpInput, type BpMeta, type Script, type ScriptField, type Selector,
 } from './HomeAssistant.scripts.logic'
 import { HELPER_EXAMPLES, HELPER_GROUPS, helperChecks, helperId, helperYamlX, normaliseHelper, type HelperX } from './HomeAssistant.helpers.logic'
+import { ConfigTab, type ConfigState } from './HomeAssistant.config'
 import { DashboardTab } from './HomeAssistant.dashboard'
 import { KIND_LABEL, checkPaste, parseEntityList, unknownIn } from './HomeAssistant.paste.logic'
 import type { View } from './HomeAssistant.dashboard.logic'
 import { SNIPPETS, TEMPLATE_EXAMPLES, TPL_LABEL, normaliseTpl, templateChecks, templateEntityYaml, tplId, type TemplateEntity } from './HomeAssistant.templates.logic'
 
 const TOOL = 'home-assistant-yaml'
-type St = { a: Automation; sensor: Sensor; helper: Helper | HelperX; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta }; tpl?: TemplateEntity; dash?: View }
+type St = { a: Automation; sensor: Sensor; helper: Helper | HelperX; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta }; tpl?: TemplateEntity; dash?: View; config?: ConfigState }
 const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' }, script: SCRIPT_EXAMPLES[0]!.s, bp: { inputs: [], meta: EMPTY_META }, tpl: TEMPLATE_EXAMPLES[0]!.t }
-type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper' | 'dash' | 'check'
+type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper' | 'dash' | 'config' | 'check'
 /** How deep the form nests blocks (choose, if, repeat, parallel). Deeper nesting is for YAML mode. */
 const MAX_DEPTH = 2
 
@@ -349,7 +350,7 @@ export default function HomeAssistant(_: ToolProps) {
           {groups.map((g) => <optgroup key={g} label={g}>{EXAMPLES.filter((x) => x.group === g).map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</optgroup>)}
         </select>
       </ToolBar>
-      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template' }, { value: 'helper', label: 'Helper' }, { value: 'dash', label: 'Dashboard' }, { value: 'check', label: 'Check or upgrade' }]} />
+      <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template' }, { value: 'helper', label: 'Helper' }, { value: 'dash', label: 'Dashboard' }, { value: 'config', label: 'Configuration' }, { value: 'check', label: 'Check or upgrade' }]} />
 
       {tab === 'auto' && (
         <>
@@ -484,6 +485,8 @@ export default function HomeAssistant(_: ToolProps) {
       )}
 
       {tab === 'dash' && <DashboardTab value={st.dash} onChange={(d) => setSt({ ...st, dash: d })} known={known} />}
+
+      {tab === 'config' && <ConfigTab value={st.config} onChange={(c) => setSt({ ...st, config: c })} outputs={{ automation: automationYaml(a), script: scriptYaml(sc), template: templateEntityYaml(tp), helper: helperYamlX(hp) }} />}
 
       {tab === 'check' && (
         <>
