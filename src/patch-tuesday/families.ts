@@ -61,7 +61,8 @@ export const RULES: Rule[] = [
     version: (n) => clean(n),
   },
   // Known products with no install playbook of their own. Listed so they don't raise "unknown product" issues.
-  { family: 'other', re: /^Microsoft Configuration Manager|^System Center|^(Microsoft )?Surface\b|^Microsoft PC Manager|Definitive Edition|^Xbox|^Minecraft|^Microsoft Malware Protection|^Microsoft GDK|^Microsoft HPC Pack|^Microsoft Dynamics|^Dynamics 365|^Skype for Business|^Power BI Report Server|^Microsoft PowerToys|^Microsoft Authenticator|^OneDrive|^Linux 3P|^Windows App for Mac|^Sysinternals|^Windows Admin Center|^Microsoft Bing|^Nuance|^PowerScribe|^Linux kernel|^azl\d |^Windows Sandbox|^Windows Narrator|^Windows Sysinternals|^Linux$|^RD Core Linux SDK|^Microsoft Identity Manager|^Microsoft AutoUpdate\b|^kernel-mshv/i },
+  // winhttp.dll: MSRC listed December 2026's WinHTTP fix under a product named after the DLL, with no Windows version.
+  { family: 'other', re: /^Microsoft Configuration Manager|^System Center|^(Microsoft )?Surface\b|^Microsoft PC Manager|Definitive Edition|^Xbox|^Minecraft|^Microsoft Malware Protection|^Microsoft GDK|^Microsoft HPC Pack|^Microsoft Dynamics|^Dynamics 365|^Skype for Business|^Power BI Report Server|^Microsoft PowerToys|^Microsoft Authenticator|^OneDrive|^Linux 3P|^Windows App for Mac|^Sysinternals|^Windows Admin Center|^Microsoft Bing|^Nuance|^PowerScribe|^Linux kernel|^azl\d |^Windows Sandbox|^Windows Narrator|^Windows Sysinternals|^Linux$|^RD Core Linux SDK|^Microsoft Identity Manager|^Microsoft AutoUpdate\b|^kernel-mshv|^winhttp\.dll\b/i },
 ]
 
 export type Classified = { family: FamilyId; version: string; known: boolean }

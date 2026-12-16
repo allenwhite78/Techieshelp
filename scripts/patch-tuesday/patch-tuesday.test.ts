@@ -107,7 +107,7 @@ describe('CVRF normaliser on real documents', () => {
     // Names from the December 2026 run's unknown-products warning.
     for (const n of ['dotnet-dump', 'dotnet-debugger-extensions', 'Microsoft.PowerShell.PlatyPS 1.0', 'msquic.openssl on Linux']) expect(classify(n)).toMatchObject({ family: 'dotnet-dev', known: true })
     expect(classify('Microsoft Tunnel VPN Gateway')).toMatchObject({ family: 'cloud', known: true })
-    for (const n of ['Linux', 'RD Core Linux SDK on Linux', 'Microsoft Identity Manager on Windows Server 2022', 'Microsoft AutoUpdate for Mac', 'kernel-mshv-6.6.137.mshv2-2.azl3.x86_64 on Azure Linux 3.0']) expect(classify(n)).toMatchObject({ family: 'other', known: true })
+    for (const n of ['Linux', 'RD Core Linux SDK on Linux', 'Microsoft Identity Manager on Windows Server 2022', 'Microsoft AutoUpdate for Mac', 'kernel-mshv-6.6.137.mshv2-2.azl3.x86_64 on Azure Linux 3.0', 'winhttp.dll is a system dll it implements windows HTTP services API']) expect(classify(n)).toMatchObject({ family: 'other', known: true })
   })
 })
 
