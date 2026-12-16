@@ -1,7 +1,20 @@
+import type { Source } from './kit/sources'
 // ESPHome config builder: board, Wi-Fi, API, OTA and common components, with secrets kept as
 // !secret references and pin checks for each chip.
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'Over-the-air updates (ESPHome docs)', url: 'https://esphome.io/components/ota/' },
+  { label: 'Dallas temperature sensor on the 1-Wire bus (ESPHome docs)', url: 'https://esphome.io/components/sensor/dallas_temp/' },
+  { label: 'BME280 sensor (ESPHome docs)', url: 'https://esphome.io/components/sensor/bme280/' },
+  { label: 'ESP32 Series datasheet (Espressif)', url: 'https://www.espressif.com/documentation/esp32_datasheet_en.pdf' },
+  { label: 'ESP32-C3 Series datasheet (Espressif)', url: 'https://www.espressif.com/documentation/esp32-c3_datasheet_en.pdf' },
+  { label: 'ESP32-S3 Series datasheet (Espressif)', url: 'https://documentation.espressif.com/esp32-s3_datasheet_en.html' },
+  { label: 'ESP8266EX datasheet (Espressif)', url: 'https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf' },
+]
+
 
 export type Chip = 'esp32' | 'esp32c3' | 'esp32s3' | 'esp8266'
 export const BOARDS: { key: string; label: string; chip: Chip; board: string }[] = [

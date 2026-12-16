@@ -1,6 +1,6 @@
 'use client'
-import { Check, Field, ToolBar, useUrlState, type ToolProps } from './kit'
-import { LAST_CHECKED, LORAWAN_OVERHEAD, REGIONS, TTN, advice, airtime, bestRate, table } from './LoraAirtime.logic'
+import { Check, Field, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { LAST_CHECKED, LORAWAN_OVERHEAD, REGIONS, SOURCES, TTN, advice, airtime, bestRate, table } from './LoraAirtime.logic'
 
 const TOOL = 'lorawan-airtime'
 const DEFAULTS = { region: 'eu868', payload: 12, fopts: 0, interval: 15, confirmed: false, ttn: true, cr: 1, preamble: 8, sf: 7, bw: 125 }
@@ -69,7 +69,7 @@ export default function LoraAirtime({ query }: ToolProps) {
       <p className="muted" style={{ fontSize: 14 }}>
         T<sub>sym</sub> = 2<sup>SF</sup> ÷ BW. Preamble = (preamble + 4.25) × T<sub>sym</sub>. Payload symbols = 8 + max(⌈(8 × {phy} − 4 × SF + 28 + 16 − 20 × IH) ÷ (4 × (SF − 2 × DE))⌉ × (CR + 4), 0), with explicit header (IH = 0), CRC on{one.ldro ? ', and low data rate optimisation on (DE = 1, needed when a symbol lasts 16 ms or more)' : ''}.
       </p>
-      <p className="note">Time on air from the Semtech LoRa modem formula (AN1200.13). Data rates and payload limits from the LoRaWAN Regional Parameters; duty cycles from ETSI EN 300 220 for EU868. Check your network’s own rules; last checked {LAST_CHECKED}.</p>
+      <p className="note">Time on air from the Semtech LoRa modem formula (AN1200.13). Data rates and payload limits from the LoRaWAN Regional Parameters; duty cycles from ETSI EN 300 220 for EU868. Check your network’s own rules; last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

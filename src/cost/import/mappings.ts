@@ -4,7 +4,7 @@
  * provider documentation each rule comes from and the date it was checked, is in ./MAPPINGS.md; keep the two
  * in step (mappings.test.ts checks every rule there names a column used here).
  */
-import { lit } from '../../engines/sql/engine'
+import { ident, lit } from '../../engines/sql/engine'
 import type { CostFormat } from '../model'
 import { is, money, picker, ts } from './sqlutil'
 
@@ -27,6 +27,7 @@ export function mapping(m: MappingInput): Mapping {
     case 'azure-actual':
     case 'azure-amortized': return azure(m)
     case 'gcp-billing': return google(m)
+    case 'oci-cost': return oci(m)
   }
 }
 
@@ -202,4 +203,44 @@ function google({ headers, source, sourceName, format }: MappingInput): Mapping 
     ${lit(sourceName)} AS x_SourceFile, ${lit(format)} AS x_SourceFormat
   FROM ${source}`
   return { select, rawCost: amount, reconcileWith: 'BilledCost' }
+}
+
+/**
+ * OCI cost report (the CSV.gz files on OCI's Cost and Usage Reports page; not the FOCUS report, which reads as
+ * FOCUS). Corrections are their own rows (lineItem/isCorrection), so summing cost/myCost over every row gives the
+ * corrected total. Tags are one column each (tags/<namespace>.<key>), gathered into one JSON object.
+ */
+function oci({ headers, source, sourceName, format }: MappingInput): Mapping {
+  const { col } = picker(headers)
+  const cost = money(col('cost/myCost'))
+  const start = ts(col('lineItem/intervalUsageStart'))
+  const correction = is(col('lineItem/isCorrection'), 'true', 'y', 'yes', '1')
+  // JSON text built by hand: the engine is locked and has no JSON extension.
+  const jsonStr = (x: string) => `'"' || replace(replace(replace(replace(replace(${x}, '\\', '\\\\'), '"', '\\"'), chr(10), '\\n'), chr(13), '\\r'), chr(9), '\\t') || '"'`
+  const tagCols = headers.filter((h) => /^tags\//i.test(h))
+  const tags = tagCols.length
+    ? `NULLIF('{' || array_to_string(list_filter([${tagCols.map((h) => `CASE WHEN NULLIF(TRIM(${ident(h)}), '') IS NOT NULL THEN ${jsonStr(lit(h.replace(/^tags\//i, '')))} || ':' || ${jsonStr(`TRIM(${ident(h)})`)} END`).join(', ')}], x -> x IS NOT NULL), ',') || '}', '{}')`
+    : 'NULL::VARCHAR'
+  const select = `SELECT
+    'Oracle Cloud Infrastructure' AS ProviderName,
+    ${col('lineItem/tenantId')} AS BillingAccountId, NULL::VARCHAR AS BillingAccountName,
+    ${col('product/compartmentId')} AS SubAccountId, ${col('product/compartmentName')} AS SubAccountName,
+    ${col('cost/currencyCode')} AS BillingCurrency,
+    date_trunc('month', ${start}) AS BillingPeriodStart,
+    ${start} AS ChargePeriodStart, ${ts(col('lineItem/intervalUsageEnd'))} AS ChargePeriodEnd,
+    'Usage' AS ChargeCategory,
+    CASE WHEN ${correction} THEN 'Correction' END AS ChargeClass,
+    ${col('product/description')} AS ChargeDescription,
+    ${col('product/service')} AS ServiceName,
+    ${col('product/region')} AS RegionId,
+    ${col('product/resourceId')} AS ResourceId, NULL::VARCHAR AS ResourceName,
+    ${tags} AS Tags,
+    NULL::VARCHAR AS CommitmentDiscountId, NULL::VARCHAR AS CommitmentDiscountName, NULL::VARCHAR AS CommitmentDiscountType, NULL::VARCHAR AS CommitmentDiscountStatus,
+    ${money(col('usage/billedQuantity'))} AS ConsumedQuantity, ${col('cost/skuUnitDescription', 'cost/billingUnitReadable')} AS ConsumedUnit,
+    ${cost} AS BilledCost, ${cost} AS EffectiveCost, NULL::DECIMAL(38,10) AS ListCost,
+    NULL::VARCHAR AS InvoiceId, NULL::TIMESTAMP AS x_CommitmentEndDate,
+    CASE WHEN ${correction} THEN 'refund' ELSE 'usage' END AS x_ChargeKind,
+    ${lit(sourceName)} AS x_SourceFile, ${lit(format)} AS x_SourceFormat
+  FROM ${source}`
+  return { select, rawCost: cost, reconcileWith: 'BilledCost' }
 }
