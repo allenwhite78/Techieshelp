@@ -6,6 +6,7 @@ import { getTopicsWithCounts, objs } from './taxonomy'
 import { AUDIENCES } from './audiences'
 import type { IndexItem, SearchType } from './fuzzy'
 import { FRAMEWORKS } from '../reference/pages'
+import { publishedReferences, terms } from '../reference/engine/registry'
 import { getSheet } from '../cheatsheets'
 import { getPublicTemplates } from '../templates/public'
 import { CATEGORY_LABELS as TEMPLATE_CATEGORY_LABELS, FORMAT_LABELS } from '../templates/types'
@@ -75,6 +76,7 @@ export const getSearchIndex = cachedQuery('search-index', async (): Promise<Inde
     out.push(item('template', doc.title, `/templates/${doc.slug}`, doc.summary || entry.summary, kw(TEMPLATE_CATEGORY_LABELS[entry.category], FORMAT_LABELS[entry.format], audienceWords(doc.audiences)), doc.editorsPick))
   for (const c of sheets.filter((x) => getSheet(x.slug))) out.push(item('cheat-sheet', c.title, `/cheat-sheets/${c.slug}`, c.summary, kw('cheat sheet', audienceWords(c.audiences)), c.editorsPick))
   for (const f of FRAMEWORKS) out.push(item('reference', f.title, `/reference/${f.id}`, f.tagline, kw(f.id, 'reference')))
+  for (const r of publishedReferences()) out.push(item('reference', r.title, `/reference/${r.id}`, r.tagline, kw(r.id, r.shortName, 'reference', ...terms(r).slice(0, 40).map((t) => t.name))))
   for (const a of articles.docs)
     out.push(item('article', a.title, `/articles/${a.slug}`, a.excerpt, kw(names(a.categories), names((a as { tags?: unknown[] }).tags), audienceWords(a.audiences)), a.editorsPick))
   for (const r of patches) out.push(item('patch', `Patch Tuesday ${monthLabel(r.slug)}`, `/patch-tuesday/${r.slug}`, r.inShort, kw('patch tuesday microsoft updates cve')))
