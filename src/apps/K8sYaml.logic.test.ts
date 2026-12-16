@@ -25,6 +25,11 @@ describe('Kubernetes YAML generator', () => {
     expect(d[0].spec.replicas).toBe(3)
     expect(d[0].spec.template.spec.containers[0].env).toEqual([{ name: 'A', value: '1' }])
   })
+  it('writes labels out in full rather than as YAML anchors and aliases', () => {
+    const y = generate(DEFAULTS, '')
+    expect(y).not.toMatch(/[&*]a\d/)
+    expect(y.match(/app\.kubernetes\.io\/name:/g)!.length).toBeGreaterThan(2)
+  })
   it('validates names, resources and combinations', () => {
     const msgs = (i: Partial<typeof DEFAULTS>, env = '') => check({ ...DEFAULTS, ...i }, env).map((x) => `${x.level}:${x.field}`)
     expect(msgs({ name: 'Web_App' })).toContain('error:name')

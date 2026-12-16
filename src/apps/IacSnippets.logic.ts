@@ -18,6 +18,12 @@ export type Spec = {
   vmSize: string
 }
 
+/** The example spec the tool opens with (also the MCP tool's defaults). */
+export const SAMPLE: Spec = {
+  target: 'azurerm', workload: 'payments', env: 'prod', region: 'uksouth', addressSpace: '10.20.0.0/16', subnetPrefix: 24, subnets: 3,
+  resources: ['network', 'storage', 'keys', 'logs'], owner: 'platform-team', costCentre: 'CC1234', logRetentionDays: 90, vmSize: 'Standard_B2s',
+}
+
 export const RESOURCE_LABELS: Record<Target, Record<Resource, string>> = {
   azurerm: { network: 'Virtual network + subnets + NSG', storage: 'Storage account', keys: 'Key vault', logs: 'Log Analytics workspace', vm: 'Linux VM (no public IP)' },
   bicep: { network: 'Virtual network + subnets + NSG', storage: 'Storage account', keys: 'Key vault', logs: 'Log Analytics workspace', vm: 'Linux VM (no public IP)' },
