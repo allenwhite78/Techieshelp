@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import SubnetReference from '@/apps/CidrPlanner.reference'
 import StudioHero from '@/itcal/landing/StudioHero'
 import ItCalendarFeeds from '@/itcal/landing/Feeds'
+import HomebridgeReference from '@/apps/Homebridge.reference'
 import Link from '../../../../components/Link'
 import { notFound } from 'next/navigation'
 import AdSlot from '@/components/AdSlot'
@@ -54,7 +55,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 }
 
 /** Server-rendered reference sections for tools that have one (SEO quick wins), shown after "How to use it". */
-const TOOL_REFERENCE: Record<string, () => React.ReactElement> = { 'cidr-subnet-planner': SubnetReference, 'it-deadline-calendar': ItCalendarFeeds }
+const TOOL_REFERENCE: Record<string, () => React.ReactElement> = { 'cidr-subnet-planner': SubnetReference, 'it-deadline-calendar': ItCalendarFeeds, 'homebridge-config-builder': HomebridgeReference }
 
 export default async function AppPage({ params, searchParams }: P) {
   const app = await getApp((await params).slug)

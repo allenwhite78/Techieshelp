@@ -288,7 +288,8 @@ function pinChecks(pin: string, where: string): Check[] {
 }
 const portOf = (s: string): number | null => (/^\d+$/.test(s.trim()) ? Number(s.trim()) : null)
 
-export function checks(s: HbState): Check[] {
+/** `more` adds checks that need more data (the plugin schemas, in Homebridge.plugins.ts) before the summary line. */
+export function checks(s: HbState, more?: (blocks: Block[]) => Check[]): Check[] {
   const out: Check[] = []
   const w = (text: string) => out.push({ level: 'warn', text })
   const i = (text: string) => out.push({ level: 'info', text })
@@ -369,6 +370,7 @@ export function checks(s: HbState): Check[] {
   if (uiBlocks > 1) w('There’s more than one Homebridge UI block (platform "config"). Keep one.')
   const te = objText(s.extra)
   if (te.error) w(`Other top-level settings: ${te.error}.`)
+  if (more) out.push(...more(s.blocks))
   const total = s.blocks.length
   if (!out.some((x) => x.level === 'warn')) out.push({ level: 'ok', text: `Valid config.json: one main bridge, ${s.blocks.filter((x) => x.child.enabled).length} child bridge${s.blocks.filter((x) => x.child.enabled).length === 1 ? '' : 's'} and ${total} block${total === 1 ? '' : 's'}. Save it as config.json in the storage folder, then restart Homebridge.` })
   return out
