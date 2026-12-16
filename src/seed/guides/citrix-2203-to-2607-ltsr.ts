@@ -33,15 +33,15 @@ import type { GuideSeed } from '.'
 
 const S = {
   ltsr: { title: 'Lifecycle milestones and servicing options for Citrix Virtual Apps and Desktops (Citrix)', url: 'https://www.citrix.com/support/LTSR' },
-  matrix: { title: 'Product Matrix: Citrix Virtual Apps and Desktops (Citrix)', url: 'https://www.citrix.com/support/product-lifecycle/product-matrix.html' },
+  matrix: { title: 'Product Matrix: Citrix Virtual Apps and Desktops (Citrix)', url: 'https://www.citrix.com/support/product-lifecycle/product-matrix' },
   upgrade: { title: 'Upgrade a deployment, 2607 LTSR (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2607-ltsr/upgrade-migrate/upgrade.html' },
   upgrade2507: { title: 'Upgrade a deployment, 2507 LTSR: versions, sequence and limitations (Citrix)', url: 'https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/2507-ltsr/upgrade-migrate/upgrade.html' },
-  prep: { title: 'Preparation, 2607 LTSR (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2607-ltsr/upgrade-migrate/preparation' },
+  prep: { title: 'Preparation, 2607 LTSR (Citrix)', url: 'https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/2607-ltsr/upgrade-migrate/upgrade/preparation.html' },
   db: { title: 'Upgrade the database and site, 2607 LTSR (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2607-ltsr/upgrade-migrate/upgrade-database-and-site' },
   whatsNew: { title: 'Citrix Virtual Apps and Desktops 7 2607 LTSR, about the release (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2607-ltsr/whats-new/whats-new-node' },
-  versions: { title: 'Upgrade and migrate: versions you can upgrade (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/upgrade-migrate' },
-  intersect: { title: 'Upgrade and migrate, 2203 LTSR: the “version intersect” warning (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2203-ltsr/upgrade-migrate.html' },
-  getController: { title: 'Get-BrokerController (Citrix Virtual Apps and Desktops SDK)', url: 'https://developer-docs.citrix.com/en-us/citrix-virtual-apps-desktops-sdk/2305/broker/get-brokercontroller' },
+  versions: { title: 'Upgrade and migrate: versions you can upgrade (Citrix)', url: 'https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/current-release/upgrade-migrate.html' },
+  intersect: { title: 'Upgrade and migrate, 2203 LTSR: the “version intersect” warning (Citrix)', url: 'https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/2203-ltsr/upgrade-migrate.html' },
+  getController: { title: 'Get-BrokerController (Citrix Virtual Apps and Desktops SDK)', url: 'https://developer-docs.citrix.com/en-us/citrix-virtual-apps-desktops-sdk/2603/Broker/Get-BrokerController.html' },
 }
 
 export const citrix2203To2607Ltsr: GuideSeed = {
