@@ -3,6 +3,10 @@ import { useEffect, useState } from 'react'
 import Link from '../components/Link'
 import { Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
+import { ProjectsPanel } from './kit/ProjectsPanel'
+import type { WorkspaceSpec } from './kit/workspace'
+import { Fields } from './Homebridge.form'
+import { PLUGINS, PLUGINS_CHECKED, RECIPES, defaultsFor, installCommand, pluginByAlias, pluginChecks, repoUrl, type PluginInfo } from './Homebridge.plugins'
 import {
   ADVERTISERS, ADVERTISER_NOTE, APT_STEPS, CHECKED_RELEASE, DEFAULT_BRIDGE_PORT, EXAMPLES, LAST_CHECKED, MAX_BRIDGED, RUN_DEFAULTS, SOURCES, STORAGE, UI_PLATFORM,
   backupScript, blankState, blk, checks, child, configJson, dockerCompose, newChildPort, newPin, newUsername, objText, parseConfig,
@@ -12,6 +16,17 @@ import {
 const TOOL = 'homebridge-config'
 type Tab = 'bridge' | 'plugins' | 'check' | 'run'
 type St = { hb: HbState; run: RunOpts }
+/** Workspace files and share links (#hb=…) for this tool. */
+const WORKSPACE: WorkspaceSpec = { kind: 'techieshelp-homebridge-workspace', hash: 'hb', toolName: 'Homebridge Config Builder', fileTag: 'homebridge' }
+const ST_KEYS = ['hb', 'run'] as const
+
+/** A new block for a plugin: its kind and name, and the smallest settings its schema needs. */
+function pluginBlock(p: PluginInfo, settings?: Record<string, unknown>, name?: string): Block {
+  const d = (settings ?? defaultsFor(p.schema)) as Record<string, unknown>
+  const { name: schemaName, ...rest } = d
+  const nm = name ?? (typeof schemaName === 'string' && schemaName ? schemaName : typeof p.schema.properties?.name?.default === 'string' ? (p.schema.properties.name.default as string) : p.label)
+  return blk({ kind: p.pluginType, type: p.alias, name: nm, json: JSON.stringify(rest, null, 2) })
+}
 
 function Checks({ list }: { list: ReturnType<typeof checks> }) {
   return <ul className="itb-checks">{list.map((c, i) => <li key={i} className={c.level}>{c.text}</li>)}</ul>
@@ -27,9 +42,20 @@ function JsonBox({ value, onChange, label, rows = 6 }: { value: string; onChange
   )
 }
 
+function PluginHead({ p }: { p: PluginInfo }) {
+  return (
+    <p className="hbf-plugin muted small">
+      <strong>{p.label}</strong>: <a href={repoUrl(p)} rel="noopener" target="_blank">{p.name}</a> {p.version} ({p.license}) · needs Homebridge {p.engines.homebridge || 'any'}, Node.js {p.engines.node || 'any'} · install with <code>{installCommand(p)}</code> or the Homebridge UI’s Plugins page
+    </p>
+  )
+}
+
 function BlockCard({ b, i, on, onDel, usedPorts, pool }: { b: Block; i: number; on: (p: Partial<Block>) => void; onDel: () => void; usedPorts: number[]; pool?: { start: number; end: number } }) {
   const c = b.child
   const setC = (p: Partial<typeof c>) => on({ child: { ...c, ...p } })
+  const plugin = pluginByAlias(b.type)
+  const [view, setView] = useState<'form' | 'json'>('form')
+  const parsed = objText(b.json)
   return (
     <fieldset className="hb-block">
       <legend>{b.kind === 'platform' ? 'Platform' : 'Accessory'} {i + 1}{b.name ? `: ${b.name}` : ''}</legend>
@@ -40,8 +66,21 @@ function BlockCard({ b, i, on, onDel, usedPorts, pool }: { b: Block; i: number; 
         <Field label={b.kind === 'platform' ? 'Platform name' : 'Accessory name'} hint="What the plugin registers, e.g. Camera-ffmpeg">{(id) => <input id={id} className="mono" value={b.type} onChange={(e) => on({ type: e.target.value })} />}</Field>
         <Field label="Name" hint={b.kind === 'accessory' ? 'Required for accessories' : 'Optional; shown in logs'}>{(id) => <input id={id} value={b.name} onChange={(e) => on({ name: e.target.value })} />}</Field>
       </div>
-      <p className="ha-label">Other settings for this block (JSON object; see the plugin’s README)</p>
-      <JsonBox label={`Settings for ${b.name || b.type || `block ${i + 1}`}`} value={b.json} onChange={(v) => on({ json: v })} />
+      {plugin && <PluginHead p={plugin} />}
+      {plugin && !parsed.error && (
+        <p className="hbf-switch">
+          <button type="button" className="btn ghost sm" aria-pressed={view === 'form'} onClick={() => setView('form')}>Form</button>
+          <button type="button" className="btn ghost sm" aria-pressed={view === 'json'} onClick={() => setView('json')}>JSON</button>
+        </p>
+      )}
+      {plugin && !parsed.error && view === 'form' ? (
+        <Fields s={plugin.schema} value={parsed.obj} skip={['name']} onChange={(v) => on({ json: JSON.stringify(v, null, 2) })} />
+      ) : (
+        <>
+          <p className="ha-label">{plugin ? 'Settings (JSON). Fix any JSON error to get the form back.' : 'Other settings for this block (JSON object; see the plugin’s README)'}</p>
+          <JsonBox label={`Settings for ${b.name || b.type || `block ${i + 1}`}`} value={b.json} onChange={(v) => on({ json: v })} />
+        </>
+      )}
       <label className="ha-check"><input type="checkbox" checked={c.enabled} onChange={(e) => setC(e.target.checked ? { enabled: true, username: c.username || newUsername(), port: c.port || String(newChildPort(usedPorts, pool)) } : { enabled: false })} /> Run it on its own child bridge</label>
       {c.enabled && (
         <div className="hb-child">
@@ -70,6 +109,7 @@ export default function Homebridge(_: ToolProps) {
   const [paste, setPaste] = useState('')
   const [pasteMsg, setPasteMsg] = useState<{ level: 'ok' | 'warn'; text: string; hint?: string; warnings?: string[] } | null>(null)
   const [platform, setPlatform] = useState<Platform>('docker')
+  const [recipeNote, setRecipeNote] = useState('')
   const hb = { ...blankState(), ...st.hb, bridge: { ...blankState().bridge, ...st.hb.bridge }, blocks: (st.hb.blocks ?? []).map((x) => ({ ...x, child: child(x.child) })) }
   const run = { ...RUN_DEFAULTS, ...st.run }
   const set = (p: Partial<HbState>) => setSt({ ...st, hb: { ...hb, ...p } })
@@ -84,7 +124,7 @@ export default function Homebridge(_: ToolProps) {
     // Functional update: a saved draft loaded in the same tick keeps its own username and pin.
     if (fresh) setSt((p) => (p.hb.bridge.username || p.hb.bridge.pin ? p : { ...p, hb: { ...p.hb, bridge: { ...p.hb.bridge, username: newUsername(), pin: newPin() } } }))
   }, [fresh, setSt])
-  const list = checks(hb)
+  const list = checks(hb, pluginChecks)
   const out = configJson(hb)
   const warnCount = list.filter((x) => x.level === 'warn').length
 
@@ -103,6 +143,7 @@ export default function Homebridge(_: ToolProps) {
           {EXAMPLES.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
         </select>
       </ToolBar>
+      <ProjectsPanel<St> tool={TOOL} spec={WORKSPACE} state={{ hb, run }} keys={ST_KEYS} onOpen={(s) => setSt({ hb: { ...blankState(), ...(s.hb as HbState) }, run: { ...RUN_DEFAULTS, ...(s.run as RunOpts) } })} secretsNote="The workspace file includes any passwords and tokens in your plugin settings, so keep it private. Share links leave out passwords, tokens and keys, but keep usernames and addresses." />
       <Segmented label="Section" value={tab} onChange={setTab} options={[{ value: 'bridge', label: 'Bridge' }, { value: 'plugins', label: `Plugins (${hb.blocks.length})` }, { value: 'check', label: `Paste and check${warnCount ? ` (${warnCount})` : ''}` }, { value: 'run', label: 'Run it' }]} />
 
       {tab === 'bridge' && (
@@ -143,12 +184,35 @@ export default function Homebridge(_: ToolProps) {
           <p>
             Each plugin you install adds a <strong>platform</strong> or an <strong>accessory</strong> block. Its name and settings come from the plugin’s README (or its config.schema.json). Put a plugin on its own <strong>child bridge</strong> if it crashes or is slow, or to stay under {MAX_BRIDGED} accessories per bridge: it then runs in its own process and is paired separately.
           </p>
+          <div className="tool-grid">
+            <Field label="Add a plugin" hint={`${PLUGINS.length} Verified plugins, with a form from each one’s own settings schema`}>{(id) => (
+              <select id={id} value="" onChange={(e) => { const p = PLUGINS.find((x) => x.alias === e.target.value); if (p) set({ blocks: [...hb.blocks, pluginBlock(p)] }) }}>
+                <option value="">Choose a plugin…</option>
+                {[...PLUGINS].sort((a, b) => a.label.localeCompare(b.label)).map((p) => <option key={p.alias} value={p.alias}>{p.label}</option>)}
+              </select>
+            )}</Field>
+            <Field label="Add a recipe" hint="A filled-in block to adapt">{(id) => (
+              <select id={id} value="" onChange={(e) => {
+                const r = RECIPES.find((x) => x.key === e.target.value)
+                const p = r && pluginByAlias(r.plugin)
+                if (!r || !p) return
+                const nb = pluginBlock(p, r.settings, r.name)
+                if (r.child) nb.child = { ...nb.child, enabled: true, username: newUsername(), port: String(newChildPort(usedPorts, pool)) }
+                set({ blocks: [...hb.blocks, nb] })
+                setRecipeNote(`${r.label}: ${r.note}`)
+              }}>
+                <option value="">Choose a recipe…</option>
+                {[...new Set(RECIPES.map((r) => r.group))].map((g) => <optgroup key={g} label={g}>{RECIPES.filter((r) => r.group === g).map((r) => <option key={r.key} value={r.key}>{r.label}</option>)}</optgroup>)}
+              </select>
+            )}</Field>
+          </div>
+          {recipeNote && <p className="hb-msg ok" role="status">{recipeNote} Replace every REPLACE_ME with your own value.</p>}
           <div className="hb-blocks">
             {hb.blocks.map((b, i) => <BlockCard key={i} b={b} i={i} on={(p) => upBlock(i, p)} onDel={() => set({ blocks: hb.blocks.filter((_, k) => k !== i) })} usedPorts={usedPorts} pool={pool} />)}
           </div>
           <p className="hb-actions">
-            <button type="button" className="btn ghost sm" onClick={() => set({ blocks: [...hb.blocks, blk({ kind: 'platform', type: '' })] })}>+ Platform</button>
-            <button type="button" className="btn ghost sm" onClick={() => set({ blocks: [...hb.blocks, blk({ kind: 'accessory', type: '' })] })}>+ Accessory</button>
+            <button type="button" className="btn ghost sm" onClick={() => set({ blocks: [...hb.blocks, blk({ kind: 'platform', type: '' })] })}>+ Other platform</button>
+            <button type="button" className="btn ghost sm" onClick={() => set({ blocks: [...hb.blocks, blk({ kind: 'accessory', type: '' })] })}>+ Other accessory</button>
             {!hb.blocks.some((b) => b.type === UI_PLATFORM) && <button type="button" className="btn ghost sm" onClick={() => set({ blocks: [blk({ kind: 'platform', type: UI_PLATFORM, name: 'Config', json: '{\n  "port": 8581\n}' }), ...hb.blocks] })}>+ Homebridge UI block</button>}
           </p>
           <h3>Checks</h3>
@@ -215,7 +279,18 @@ export default function Homebridge(_: ToolProps) {
         </>
       )}
 
+      <details className="hb-compare">
+        <summary>Homebridge, Home Assistant’s HomeKit Bridge or Matter?</summary>
+        <div className="hb-compare-grid">
+          <div><h3>Homebridge</h3><p>A program with plugins that bring devices without HomeKit support into Apple Home. Each bridge holds up to {MAX_BRIDGED} accessories; child bridges run plugins in their own process.</p></div>
+          <div><h3>HomeKit Bridge (Home Assistant)</h3><p>An integration that puts Home Assistant’s own entities in Apple Home. Bridge mode by default; accessory mode is needed for cameras, locks, TVs and activity-based remotes. Configurable in YAML (<code>homekit:</code>) or the UI. <Link href="/apps/home-assistant-yaml">Build its YAML</Link>.</p></div>
+          <div><h3>Matter</h3><p>A standard that works with Apple Home, Google Home, Amazon Alexa, SmartThings and others. Homebridge 2 can share accessories over Matter too, off by default, for plugins that support it; turn it on in the Homebridge UI.</p></div>
+        </div>
+        <p className="muted small">If you already run Home Assistant, its HomeKit Bridge usually avoids a second system; Homebridge suits a setup without Home Assistant, or a device only a Homebridge plugin supports. Sources: <a href="https://www.home-assistant.io/integrations/homekit/" rel="noopener" target="_blank">Home Assistant: HomeKit Bridge</a>, <a href="https://github.com/homebridge/homebridge/wiki/Connecting-Homebridge-To-HomeKit" rel="noopener" target="_blank">Homebridge wiki: Connecting Homebridge to HomeKit</a>.</p>
+      </details>
+
       <p className="muted small">
+        Plugin forms come from each plugin’s own config.schema.json, pinned versions checked {PLUGINS_CHECKED}.
         Checked against {CHECKED_RELEASE}’s own config checks, the Homebridge wiki and the official Docker image’s README. Last checked {LAST_CHECKED}. Your config is kept in this browser only.
         For Home Assistant’s own HomeKit Bridge, use the <Link href="/apps/home-assistant-yaml">Home Assistant YAML Generator</Link> (Configuration tab).
         <SourceLinks sources={SOURCES} />
