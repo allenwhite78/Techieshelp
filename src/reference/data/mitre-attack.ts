@@ -101,7 +101,7 @@ function techniqueNode(t: AttackTechnique, tactic: string): FrameworkNode {
             id: anchor(id),
             code: id,
             name,
-            summary: `One way of carrying out ${t.name}. MITRE’s page covers how it works, how to detect it and how to mitigate it.`,
+            summary: `A form of ${t.name}; MITRE’s page has the detail.`,
             ownerUrl: techUrl(id),
           })),
         }
