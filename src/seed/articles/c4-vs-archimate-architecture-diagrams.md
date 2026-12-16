@@ -25,7 +25,7 @@ faqs:
 
 Most architecture diagrams fail for the same reason: every box means something different. One rectangle is a server, the next is a team, a third is a business process, and an arrow might mean "calls", "sends data to" or "depends on". C4 and ArchiMate both fix this by giving boxes and lines agreed meanings. They just do it for different audiences.
 
-> **Draw yours:** The free [C4 & ArchiMate Diagram Generator](https://techieshelp.com/apps/architecture-diagram-generator) turns a simple text description (or a Chalkimate Excel file) into an ArchiMate 3.2 view with real notation and routed lines, plus C4 diagrams and exports for Archi and draw.io.
+> **Draw yours:** The free [C4 & ArchiMate Diagram Generator](https://techieshelp.com/apps/architecture-diagram-generator) turns a simple text description (or an Excel workbook) into an ArchiMate 3.2 view with real notation and routed lines, plus C4 diagrams and exports for Archi and draw.io.
 
 ## C4: four zoom levels for software teams
 
@@ -82,4 +82,4 @@ A few habits make the biggest difference, whichever notation you use:
 
 ## From picture to model
 
-If your current diagrams are in Visio, PowerPoint or draw.io, start by listing what's on them: the groups, the systems, the functions inside each system and the labelled lines between them. If you use Chalkimate, the offline tool that converts diagrams into ArchiMate Visio files, its landscape workbook is the same format this generator imports, so the two can share one file. From there you can export to Archi for a proper repository, to draw.io for quick edits, or to Mermaid for documentation that lives next to the code.
+If your current diagrams are in Visio, PowerPoint or draw.io, start by listing what's on them: the groups, the systems, the functions inside each system and the labelled lines between them. From there you can export to Archi for a proper repository, to draw.io for quick edits, or to Mermaid for documentation that lives next to the code.
