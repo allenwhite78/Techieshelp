@@ -62,7 +62,7 @@ function pick<S>(o: Record<string, unknown>, keys: readonly (keyof S)[]): S {
 const b64url = (s: string) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
 const unb64url = (s: string) => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/'))))
 
-const SECRET_KEY = /pass(word)?|token|api[_-]?key|secret|authori[sz]ation|bearer|client_secret/i
+const SECRET_KEY = /pass(word)?|token|api[_-]?key|secret|authori[sz]ation|bearer|client_secret|cookie|credential|^pin$/i
 const CRED_URL = /(\w+:\/\/)[^/@\s:]+:[^/@\s]+@/g
 
 /** What scrub() took out: credential values, and zones whose coordinates were removed. */
@@ -70,13 +70,21 @@ export type Scrubbed = { credentials: number; coordinates: number }
 
 /**
  * Takes credentials and home coordinates out of a workspace before it goes into a link:
- * header lines and fields named like a password or token, user:password@ in URLs, and zone latitude/longitude.
+ * header lines and fields named like a password, token, cookie or setup code (pin), user:password@ in URLs, and
+ * latitude/longitude, including inside settings kept as JSON text.
  */
 export function scrub<S>(state: S): { state: S; removed: Scrubbed } {
   const removed: Scrubbed = { credentials: 0, coordinates: 0 }
   const walk = (o: unknown, key = ''): unknown => {
     if (typeof o === 'string') {
       if (!o) return o
+      // Settings kept as JSON text (a Homebridge block's settings): scrub inside it too.
+      if (/^\s*[{[]/.test(o) && !SECRET_KEY.test(key)) {
+        try {
+          const inner = JSON.parse(o) as unknown
+          if (inner && typeof inner === 'object') return JSON.stringify(walk(inner), null, 2)
+        } catch { /* not JSON: treat as text */ }
+      }
       if (key === 'latitude' || key === 'longitude') { if (key === 'latitude') removed.coordinates++; return '' }
       if (SECRET_KEY.test(key)) { removed.credentials++; return '' }
       let out = o

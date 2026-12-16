@@ -38,6 +38,16 @@ describe('workspace file', () => {
 })
 
 describe('share link', () => {
+  it('scrubs inside settings kept as JSON text (Homebridge blocks), and setup codes', () => {
+    const hb = { hb: { bridge: { pin: '204-51-937', username: '0E:4A:2B:9C:11:7D' }, blocks: [{ json: JSON.stringify({ refreshToken: 'abc', cookie: 'SIDCC=x', host: '192.168.1.5', accounts: [{ password: 'p' }] }) }] } }
+    const { state: safe, removed } = scrub(hb)
+    const t = JSON.stringify(safe)
+    expect(t).not.toMatch(/abc|SIDCC|"p"|204-51-937/)
+    expect(t).toContain('192.168.1.5')
+    expect(t).toContain('0E:4A:2B:9C:11:7D')
+    expect(removed.credentials).toBe(4)
+  })
+
   it('leaves out credentials and zone coordinates, and says so', () => {
     const { state: safe, removed } = scrub(state)
     const json = JSON.stringify(safe)
