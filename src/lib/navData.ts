@@ -3,7 +3,7 @@ import { cachedQuery } from './contentCache'
 import { getClient } from './data'
 import { getTopicsWithCounts } from './taxonomy'
 import { mergeNav, type NavConfig, type NavData, type NavSource } from './nav'
-import { FRAMEWORKS } from '../reference/pages'
+import { hubCards } from '../reference/engine/registry'
 import { CATEGORY_LABELS, type WalkthroughCategory } from '../walkthroughs/types'
 import { categoryShown } from './newCategories'
 import { monthLabel } from '../patch-tuesday/types'
@@ -46,7 +46,7 @@ export const getNavData = cachedQuery('nav-data', async (): Promise<NavData> => 
   const counts: Record<NavSource, number> = {
     apps: liveTools.length,
     walkthroughs: walks.docs.length,
-    reference: FRAMEWORKS.length,
+    reference: hubCards().length,
     cheatSheets: sheets,
     articles,
     topics: topics.length,

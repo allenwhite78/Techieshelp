@@ -284,7 +284,7 @@ export default function CostExplorerApp() {
             <button type="button" className="btn ghost sm" onClick={() => void wipe()}>Clear all data</button>
           </div>
         </details>
-        <input ref={fileInput} type="file" multiple accept=".csv,.gz,.parquet,text/csv,application/gzip" hidden onChange={(e) => { const fs = [...(e.target.files ?? [])]; e.target.value = ''; if (fs.length) void addFiles(fs) }} />
+        <input ref={fileInput} type="file" multiple accept=".csv,.gz,.parquet,.json,.jsonl,text/csv,application/gzip,application/json" hidden onChange={(e) => { const fs = [...(e.target.files ?? [])]; e.target.value = ''; if (fs.length) void addFiles(fs) }} />
       </header>
       <p className="ce-privacy">Your bills are read by this browser tab and never uploaded. Totals are checked against each file to the penny.</p>
 
@@ -302,7 +302,7 @@ export default function CostExplorerApp() {
         {(!project || project.files.length === 0) && (
           <section className="ce-welcome" aria-labelledby="ce-welcome-h">
             <h2 id="ce-welcome-h">{project ? `Add bills to “${project.name}”` : 'See what your cloud bill is made of'}</h2>
-            <p>Drop in a cost export, or several months of them. Supported: <b>FOCUS</b> exports (any version, from AWS, Azure, Google Cloud, Oracle or others), <b>AWS Cost and Usage Report 2.0</b>, and <b>Azure cost details</b> (actual or amortized). CSV, CSV.gz or Parquet.</p>
+            <p>Drop in a cost export, or several months of them. Supported: <b>FOCUS</b> exports (any version, from AWS, Azure, Google Cloud, Oracle or others), <b>AWS Cost and Usage Report 2.0</b>, <b>Azure cost details</b> (actual or amortized), and Google Cloud’s <b>BigQuery billing export</b> (exported as JSON or Parquet). CSV, CSV.gz, JSON or Parquet.</p>
             <div className="ce-drop" onClick={() => fileInput.current?.click()} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.current?.click() } }} role="button" tabIndex={0}>
               <b>Drop bill files here</b> or choose files
             </div>
