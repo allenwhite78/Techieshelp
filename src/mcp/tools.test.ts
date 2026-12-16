@@ -43,6 +43,7 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   scan_for_secrets: [{ text: Secrets.sample() }, ['Found:', 'Line ']],
   sanitize_log: [{ text: '2026-11-30 02:14:07 INFO Connecting to sql01.corp.contoso.com (10.20.4.15:1433) as CONTOSO\\svc-backup user jane.doe@contoso.com' }, ['Replaced:', 'Check the result']],
   build_ldap_filter: [{ objectType: 'user', conditions: [{ key: 'enabled' }, { key: 'pwdNeverExpires' }] }, ['Filter: (&', 'Get-ADUser']],
+  check_homebridge_config: [{ config: '{"bridge":{"name":"Contoso Home","username":"0E:4A:2B:9C:11:7D","port":51826,"pin":"111-11-111"},"platforms":[{"platform":"config","port":51826}]}', generate: true }, ['HomeKit refuses', 'both use port 51826', /New username: [0-9A-F:]{17}/, /New setup code \(pin\): \d{3}-\d{2}-\d{3}/]],
   format_sql: [{ sql: 'select a,b from t where a=1 and b=2', dialect: 'postgres' }, ['SELECT', 'FROM t', 'WHERE']],
   diff_text: [{ left: '{"a":1,"b":{"c":2}}', right: 'a: 1\nb:\n  c: 3\nd: true', mode: 'structure' }, ['2 difference(s)', 'b.c: changed 2 → 3', 'd: added true']],
   generate_gitignore: [{ templates: ['node', 'python'], extra: '*.secret' }, ['node_modules/', '__pycache__/', '# Project-specific', '*.secret']],
