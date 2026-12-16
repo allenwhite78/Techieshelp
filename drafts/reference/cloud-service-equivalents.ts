@@ -38,7 +38,7 @@ export type EquivalentRow = {
 export type Category =
   | 'compute' | 'containers' | 'serverless' | 'storage' | 'databases' | 'networking' | 'identity' | 'security'
   | 'monitoring' | 'management' | 'integration' | 'analytics' | 'ai' | 'devtools' | 'hybrid' | 'iot' | 'migration'
-  | 'end-user'
+  | 'end-user' | 'media'
 
 export const CHECKED = '2026-12-16'
 
@@ -107,6 +107,18 @@ export const SOURCES = {
   msCloudPki: { title: 'Overview of Microsoft Cloud PKI for Microsoft Intune (Microsoft Learn)', url: 'https://learn.microsoft.com/intune/cloud-pki/' },
   awsSecurityLake: { title: 'What is Amazon Security Lake? (AWS docs)', url: 'https://docs.aws.amazon.com/security-lake/latest/userguide/what-is-security-lake.html' },
   gBillingReports: { title: 'Analyse billing data and cost trends with Reports (Google Cloud)', url: 'https://docs.cloud.google.com/billing/docs/how-to/reports' },
+  awsVerifiedAccess: { title: 'AWS Verified Access general availability (AWS)', url: 'https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-aws-verified-access-general-availability/' },
+  msAppProxy: { title: 'Microsoft Entra application proxy (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/app-proxy/overview-what-is-app-proxy' },
+  awsMediaConvert: { title: 'What is AWS Elemental MediaConvert? (AWS docs)', url: 'https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html' },
+  awsMediaFaq: { title: 'AWS Elemental MediaConvert FAQs: live video goes to MediaLive (AWS)', url: 'https://aws.amazon.com/mediaconvert/faqs/' },
+  awsMgn: { title: 'AWS Application Migration Service documentation (AWS docs)', url: 'https://docs.aws.amazon.com/mgn/' },
+  awsApp2Container: { title: 'AWS App2Container documentation (AWS docs)', url: 'https://docs.aws.amazon.com/app2container/' },
+  azServiceOperator: { title: 'Azure Service Operator v2 (Microsoft, GitHub Pages)', url: 'https://azure.github.io/azure-service-operator/' },
+  msDefenderContainers: { title: 'Introduction to Microsoft Defender for Containers (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/defender-for-cloud/defender-for-containers-introduction' },
+  msDefenderRegistriesDeprecated: { title: 'Microsoft Defender for container registries (deprecated) (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/defender-for-cloud/defender-for-container-registries-introduction' },
+  azFirewallProxy: { title: 'Azure Firewall explicit proxy (preview) (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/firewall/explicit-proxy' },
+  azOracleDb: { title: 'Overview: Oracle AI Database@Azure (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/oracle/oracle-db/database-overview' },
+  gOracleDb: { title: 'Oracle Database@Google Cloud overview (Google Cloud)', url: 'https://docs.cloud.google.com/oracle/database/docs/overview' },
 } as const
 
 const c = (name: string, ...src: (keyof typeof SOURCES)[]): Cell => ({ name, src })
@@ -1440,6 +1452,372 @@ export const ROWS: EquivalentRow[] = [
       aws: c('Amazon Braket', 'msServices'),
       azure: c('Azure Quantum', 'msServices'),
       gcp: null,
+      oci: null,
+    },
+  },
+  // ── Added 16 Dec 2026 from Google's comparison table and owners' pages ─────
+  {
+    id: 'zero-trust-app-access', name: 'Zero-trust access to internal apps', category: 'security',
+    summary: 'Let staff reach private web apps without a VPN, checking who they are (and often their device) on every request.',
+    equivalents: {
+      aws: c('AWS Verified Access', 'gTable', 'awsVerifiedAccess'),
+      azure: c('Microsoft Entra application proxy', 'gTable', 'msAppProxy'),
+      gcp: c('Identity-Aware Proxy (IAP)', 'gTable'),
+      oci: null,
+    },
+    note: 'Entra application proxy is built for publishing on-premises web apps, through a connector you install on your network (Microsoft).',
+    noteSrc: ['msAppProxy'],
+  },
+  {
+    id: 'resource-inventory', name: 'Resource inventory and search', category: 'management',
+    summary: 'Find and query every resource you own across accounts, subscriptions or projects.',
+    equivalents: {
+      aws: c('AWS Config', 'gTable'),
+      azure: c('Azure Resource Graph', 'gTable'),
+      gcp: c('Cloud Asset Inventory', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'push-notifications', name: 'Mobile push notifications', category: 'serverless',
+    summary: 'Send push messages to phones and apps at scale.',
+    equivalents: {
+      aws: c('Amazon Simple Notification Service (SNS) mobile push', 'gTable'),
+      azure: c('Azure Notification Hubs', 'gTable'),
+      gcp: c('Firebase Cloud Messaging', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'job-scheduler', name: 'Scheduled jobs (cron)', category: 'serverless',
+    summary: 'Run a task, call an endpoint or start a workflow on a schedule.',
+    equivalents: {
+      aws: c('Amazon EventBridge', 'gTable'),
+      azure: c('Azure Logic Apps', 'gTable'),
+      gcp: c('Cloud Scheduler', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'low-code-apps', name: 'Low-code app builders', category: 'devtools',
+    summary: 'Build simple business apps and automations without writing much code.',
+    equivalents: {
+      aws: null,
+      azure: c('Microsoft Power Platform', 'gTable'),
+      gcp: c('AppSheet', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'service-discovery', name: 'Service discovery', category: 'networking',
+    summary: 'A registry where services publish where they run, so other services can find them.',
+    equivalents: {
+      aws: c('AWS Cloud Map', 'gTable'),
+      azure: null,
+      gcp: c('Service Directory', 'gTable'),
+      oci: null,
+    },
+    note: 'Google’s table points Azure users to a HashiCorp Consul offering rather than a Microsoft service.',
+    noteSrc: ['gTable'],
+  },
+  {
+    id: 'network-monitoring', name: 'Network monitoring and diagnostics', category: 'monitoring',
+    summary: 'See network topology, test connectivity and troubleshoot routing problems.',
+    equivalents: {
+      aws: c('AWS Network Manager', 'gTable'),
+      azure: c('Azure Network Watcher', 'gTable'),
+      gcp: c('Network Intelligence Center', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'gpu-accelerators', name: 'GPU and AI accelerator VMs', category: 'compute',
+    summary: 'Virtual machines with GPUs or custom AI chips for training and running models.',
+    equivalents: {
+      aws: c('Amazon EC2 accelerated instances (P5, Trn1, Inf1 and others)', 'gTable'),
+      azure: c('Azure ND-series virtual machines', 'gTable'),
+      gcp: c('Cloud GPUs and Cloud TPU', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'high-memory-vms', name: 'Very large memory VMs', category: 'compute',
+    summary: 'VMs with terabytes of memory, mainly for SAP HANA and other in-memory databases.',
+    equivalents: {
+      aws: c('Amazon EC2 High Memory U7i instances', 'gTable'),
+      azure: c('Azure M-series (Mv3) virtual machines', 'gTable'),
+      gcp: c('Compute Engine memory-optimised machine family', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'sap', name: 'Running SAP', category: 'compute',
+    summary: 'Certified infrastructure, guides and tools for running SAP workloads.',
+    equivalents: {
+      aws: c('SAP on AWS', 'gTable'),
+      azure: c('SAP on Azure', 'gTable'),
+      gcp: c('SAP on Google Cloud', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'container-os', name: 'Container-optimised operating system', category: 'containers',
+    summary: 'A minimal, locked-down Linux built only to run containers.',
+    equivalents: {
+      aws: c('Bottlerocket', 'gTable'),
+      azure: null,
+      gcp: c('Container-Optimized OS', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'k8s-cloud-operators', name: 'Manage cloud resources from Kubernetes', category: 'containers',
+    summary: 'Create databases, buckets and other cloud resources by applying Kubernetes manifests.',
+    equivalents: {
+      aws: c('AWS Controllers for Kubernetes (ACK)', 'gTable'),
+      azure: c('Azure Service Operator', 'gTable', 'azServiceOperator'),
+      gcp: c('Config Connector', 'gTable'),
+      oci: null,
+    },
+    links: { tools: ['iac-snippet-generator'] },
+  },
+  {
+    id: 'kubernetes-fleets', name: 'Managing many Kubernetes clusters', category: 'containers',
+    summary: 'Group clusters into a fleet to roll out updates and policies across them.',
+    equivalents: {
+      aws: null,
+      azure: c('Azure Kubernetes Fleet Manager', 'gTable'),
+      gcp: c('GKE fleets', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'container-image-scanning', name: 'Container image vulnerability scanning', category: 'security',
+    summary: 'Scan images in your registry for known vulnerabilities before and after you deploy them.',
+    equivalents: {
+      aws: c('Amazon ECR image scanning', 'gTable'),
+      azure: c('Microsoft Defender for Containers', 'msDefenderContainers'),
+      gcp: c('Artifact Analysis', 'gTable'),
+      oci: null,
+    },
+    note: 'Google’s table still names Microsoft Defender for container registries, which Microsoft lists as deprecated; registry scanning is now part of Defender for Containers.',
+    noteSrc: ['msDefenderRegistriesDeprecated', 'msDefenderContainers'],
+  },
+  {
+    id: 'government-cloud', name: 'Government cloud regions', category: 'security',
+    summary: 'Isolated regions or controls for public-sector and regulated workloads.',
+    equivalents: {
+      aws: c('AWS GovCloud (US)', 'gTable'),
+      azure: c('Azure Government', 'gTable'),
+      gcp: c('Assured Workloads', 'gTable'),
+      oci: null,
+    },
+    note: 'AWS GovCloud and Azure Government are separate US regions; Assured Workloads applies controls inside Google Cloud’s ordinary regions. Different models for similar goals.',
+    noteSrc: ['gTable'],
+  },
+  {
+    id: 'sovereign-cloud', name: 'Sovereign cloud', category: 'security',
+    summary: 'Options that keep data, operations and staff access within one country or region.',
+    equivalents: {
+      aws: c('AWS European Sovereign Cloud', 'gTable'),
+      azure: c('Microsoft Cloud for Sovereignty', 'gTable'),
+      gcp: c('Sovereign Controls by Partners and Google Cloud Dedicated', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'service-catalog', name: 'Approved product catalogue', category: 'management',
+    summary: 'Publish pre-approved templates that teams can deploy themselves.',
+    equivalents: {
+      aws: c('AWS Service Catalog', 'gTable'),
+      azure: c('Azure Managed Applications', 'gTable'),
+      gcp: c('Service Catalog', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'bot-protection', name: 'Bot and CAPTCHA protection', category: 'security',
+    summary: 'Tell people from bots on sign-up, login and checkout pages.',
+    equivalents: {
+      aws: c('AWS WAF CAPTCHA', 'gTable'),
+      azure: null,
+      gcp: c('reCAPTCHA Enterprise', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'video-transcoding', name: 'Video transcoding', category: 'media',
+    summary: 'Convert video files into the formats and bitrates players need.',
+    equivalents: {
+      aws: c('AWS Elemental MediaConvert', 'gTable', 'awsMediaConvert'),
+      azure: null,
+      gcp: c('Transcoder API', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'live-video', name: 'Live video encoding', category: 'media',
+    summary: 'Encode live video for streaming to any device.',
+    equivalents: {
+      aws: c('AWS Elemental MediaLive', 'gTable', 'awsMediaFaq'),
+      azure: null,
+      gcp: c('Live Stream API', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'server-migration', name: 'Server migration (lift and shift)', category: 'migration',
+    summary: 'Replicate existing servers into the cloud and cut over with little change.',
+    equivalents: {
+      aws: c('AWS Application Migration Service', 'awsMgn'),
+      azure: c('Azure Migrate', 'gTable'),
+      gcp: c('Migrate to Virtual Machines', 'gTable'),
+      oci: null,
+    },
+    note: 'Google’s table still lists AWS Server Migration Service; AWS’s own docs name Application Migration Service as its lift-and-shift service.',
+    noteSrc: ['gTable', 'awsMgn'],
+    links: { tools: ['vmware-exit-calculator'] },
+  },
+  {
+    id: 'container-migration', name: 'Containerise existing apps', category: 'migration',
+    summary: 'Turn apps running on servers into container images without rewriting them.',
+    equivalents: {
+      aws: c('AWS App2Container', 'gTable', 'awsApp2Container'),
+      azure: c('Azure Migrate: App Containerization', 'gTable'),
+      gcp: c('Migrate to Containers', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'warehouse-migration', name: 'Data warehouse migration', category: 'migration',
+    summary: 'Translate schemas and SQL from another warehouse and move the data across.',
+    equivalents: {
+      aws: c('AWS Schema Conversion Tool', 'gTable'),
+      azure: null,
+      gcp: c('BigQuery Migration Service', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'saas-data-transfer', name: 'Scheduled data loads from SaaS apps', category: 'integration',
+    summary: 'Pull data from SaaS apps and other sources into your analytics on a schedule.',
+    equivalents: {
+      aws: c('Amazon AppFlow', 'gTable'),
+      azure: c('Azure Data Factory', 'gTable'),
+      gcp: c('BigQuery Data Transfer Service', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'change-data-capture', name: 'Change data capture and replication', category: 'analytics',
+    summary: 'Stream database changes into a warehouse or another database as they happen.',
+    equivalents: {
+      aws: c('AWS Database Migration Service', 'gTable'),
+      azure: c('Azure Data Factory', 'gTable'),
+      gcp: c('Datastream', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'ai-content-safety', name: 'AI guardrails and content safety', category: 'ai',
+    summary: 'Filter harmful prompts and responses and block prompt-injection attempts in AI apps.',
+    equivalents: {
+      aws: c('Amazon Bedrock Guardrails', 'gTable'),
+      azure: c('Azure AI Content Safety', 'gTable'),
+      gcp: c('Model Armor', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'provider-access-approval', name: 'Approve provider staff access', category: 'security',
+    summary: 'See, and approve, when the cloud provider’s engineers need to access your data.',
+    equivalents: {
+      aws: null,
+      azure: c('Customer Lockbox for Microsoft Azure', 'gTable'),
+      gcp: c('Access Transparency and Access Approval', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'attack-surface-management', name: 'External attack surface management', category: 'security',
+    summary: 'Discover your internet-facing assets and the weaknesses an attacker would see.',
+    equivalents: {
+      aws: null,
+      azure: c('Microsoft Defender External Attack Surface Management', 'gTable'),
+      gcp: c('Mandiant Attack Surface Management', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'managed-threat-hunting', name: 'Managed threat hunting', category: 'security',
+    summary: 'The provider’s own analysts hunt for threats in your environment.',
+    equivalents: {
+      aws: null,
+      azure: c('Microsoft Defender Experts for Hunting', 'gTable'),
+      gcp: c('Mandiant Threat Defense', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'conditional-access', name: 'Context-aware access rules', category: 'identity',
+    summary: 'Allow or block sign-ins based on device, location and risk, not just the password.',
+    equivalents: {
+      aws: null,
+      azure: c('Microsoft Entra Conditional Access', 'gTable'),
+      gcp: c('Access Context Manager', 'gTable'),
+      oci: null,
+    },
+    links: { tools: ['entra-role-finder'] },
+  },
+  {
+    id: 'secure-web-proxy', name: 'Outbound web proxy', category: 'networking',
+    summary: 'A managed forward proxy that filters the web traffic your workloads send out.',
+    equivalents: {
+      aws: null,
+      azure: { name: 'Azure Firewall explicit proxy', src: ['gTable', 'azFirewallProxy'], status: 'preview', statusNote: 'In preview (Microsoft).' },
+      gcp: c('Secure Web Proxy', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'vector-database', name: 'Vector search in a relational database', category: 'databases',
+    summary: 'Store embeddings beside your data and run similarity search for AI apps.',
+    equivalents: {
+      aws: c('Amazon Aurora PostgreSQL with pgvector', 'gTable'),
+      azure: c('Azure Database for PostgreSQL with pgvector', 'gTable'),
+      gcp: c('AlloyDB AI', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'oracle-database', name: 'Oracle Database as a managed service', category: 'databases',
+    summary: 'Run Oracle Database without managing the servers, including Exadata inside other clouds.',
+    equivalents: {
+      aws: c('Amazon RDS for Oracle and Oracle AI Database@AWS', 'gTable', 'oAws'),
+      azure: c('Oracle AI Database@Azure', 'azOracleDb'),
+      gcp: c('Oracle Database@Google Cloud', 'gOracleDb'),
+      oci: c('Oracle Autonomous AI Transaction Processing', 'oAws'),
+    },
+    note: 'Oracle AI Database@Azure and Oracle Database@Google Cloud are OCI database services running on Exadata in Microsoft’s and Google’s data centres; you need an OCI tenancy as well.',
+    noteSrc: ['azOracleDb', 'gOracleDb'],
+  },
+  {
+    id: 'contact-centre', name: 'Cloud contact centre', category: 'end-user',
+    summary: 'Phone and chat contact centre software run as a cloud service.',
+    equivalents: {
+      aws: c('Amazon Connect', 'gTable'),
+      azure: c('Microsoft Dynamics 365 Contact Center', 'gTable'),
+      gcp: c('Google Cloud Contact Center as a Service', 'gTable'),
+      oci: null,
+    },
+  },
+  {
+    id: 'mobile-console-app', name: 'Console mobile app', category: 'management',
+    summary: 'Check resources, alarms and costs from your phone.',
+    equivalents: {
+      aws: c('AWS Console Mobile Application', 'gTable'),
+      azure: c('Azure mobile app', 'gTable'),
+      gcp: c('Google Cloud app', 'gTable'),
       oci: null,
     },
   },
