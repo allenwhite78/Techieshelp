@@ -2,6 +2,7 @@ import { getApps, getArticles, getCheatSheets, getIntegrations, getPatchReleaseL
 import { getSheet } from '@/cheatsheets'
 import { getPublicTemplates } from '@/templates/public'
 import { FRAMEWORKS } from '@/reference/pages'
+import { publishedReferences } from '@/reference/engine/registry'
 import { getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 import { guideLlmsLines } from '@/guides/sitemap'
@@ -41,6 +42,7 @@ export async function GET() {
     '## Reference',
     `- [Architecture frameworks explained](${absoluteUrl('/reference')}): ArchiMate, C4 and TOGAF in plain English`,
     ...FRAMEWORKS.map((f) => `- [${f.title}](${absoluteUrl(`/reference/${f.id}.md`)}): ${f.tagline}`),
+    ...publishedReferences().map((r) => `- [${r.title}](${absoluteUrl(`/reference/${r.id}.md`)}): ${r.tagline}`),
     '',
     ...(templates.length ? ['## Templates', ...templates.map(({ entry, inShort }) => `- [${entry.title} template](${absoluteUrl(`/templates/${entry.slug}.md`)}): ${inShort.split('. ')[0]}.`), ''] : []),
     ...(patches.length

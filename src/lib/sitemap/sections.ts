@@ -7,6 +7,7 @@ import { getApps, getArticles, getCheatSheets, getPatchReleaseList, getWalkthrou
 import { getSheet } from '@/cheatsheets'
 import { getPublicTemplates } from '@/templates/public'
 import { FRAMEWORKS } from '@/reference/pages'
+import { publishedReferences } from '@/reference/engine/registry'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import { absoluteUrl } from '@/lib/site'
 import { MCP_RELEASED } from '@/mcp/meta'
@@ -71,6 +72,7 @@ export const SITEMAP_SECTIONS: Record<string, () => Promise<Entries>> = {
   reference: async () => [
     { url: absoluteUrl('/reference'), changeFrequency: 'monthly', priority: 0.7 },
     ...FRAMEWORKS.map((f) => ({ url: absoluteUrl(`/reference/${f.id}`), lastModified: new Date(f.updated), changeFrequency: 'monthly' as const, priority: 0.8 })),
+    ...publishedReferences().map((r) => ({ url: absoluteUrl(`/reference/${r.id}`), lastModified: new Date(r.updated), changeFrequency: 'monthly' as const, priority: 0.8 })),
   ],
   'patch-tuesday': async () => {
     const patches = await getPatchReleaseList()

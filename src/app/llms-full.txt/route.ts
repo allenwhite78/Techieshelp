@@ -6,6 +6,8 @@ import { contentDate } from '@/lib/contentDate'
 import { articleMarkdown, toolMarkdown, walkthroughMarkdown } from '@/lib/twins'
 import { absoluteUrl } from '@/lib/site'
 import { FRAMEWORKS } from '@/reference/pages'
+import { publishedReferences } from '@/reference/engine/registry'
+import { dataMarkdown } from '@/reference/engine/markdown'
 import { referenceMarkdown } from '@/reference/markdown'
 
 export const dynamic = 'force-dynamic'
@@ -22,7 +24,7 @@ export async function GET() {
   const latest = patches[0] ? await getPatchRelease(patches[0].slug) : null
   const sheetDocs = await getCheatSheets()
   const sections: { label: string; docs: string[] }[] = [
-    { label: 'Reference', docs: FRAMEWORKS.map((f) => referenceMarkdown(f, absoluteUrl(`/reference/${f.id}`))) },
+    { label: 'Reference', docs: [...FRAMEWORKS.map((f) => referenceMarkdown(f, absoluteUrl(`/reference/${f.id}`))), ...publishedReferences().map(dataMarkdown)] },
     { label: 'Cheat sheets', docs: sheetDocs.map((c) => [c, getSheet(c.slug)] as const).filter(([, x]) => x).map(([c, x]) => sheetMarkdown(x!, absoluteUrl(`/cheat-sheets/${c.slug}`), contentDate(c))) },
     { label: 'Patch Tuesday (latest month)', docs: latest ? [releaseMarkdown(latest.data, absoluteUrl(`/patch-tuesday/${latest.slug}`), latest.contentUpdatedAt ?? latest.updatedAt)] : [] },
     { label: 'Walkthroughs', docs: walks.filter((w) => w.status !== 'planned').map(walkthroughMarkdown).filter((m): m is string => !!m) },
