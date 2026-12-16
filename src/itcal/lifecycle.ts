@@ -39,6 +39,7 @@ export const LIFECYCLE_PAGES: LifecyclePage[] = [
   { slug: 'nodejs', product: 'nodejs', name: 'Node.js', guides: ['nodejs-to-26-lts'], tools: [{ label: 'Dockerfile generator', href: '/apps/dockerfile-generator' }] },
   { slug: 'python', product: 'python', name: 'Python', guides: ['python-310-to-313-upgrade'], tools: [{ label: 'systemd unit file generator', href: '/apps/systemd-unit-generator' }] },
   { slug: 'oracle-jdk', product: 'oracle-jdk', name: 'Oracle JDK', guides: ['java-17-to-25-lts'], tools: [{ label: 'Dockerfile generator', href: '/apps/dockerfile-generator' }] },
+  { slug: 'citrix-virtual-apps-and-desktops', product: 'citrix-vad', name: 'Citrix Virtual Apps and Desktops', guides: ['citrix-2203-to-2607-ltsr'], tools: [{ label: 'Change risk assessment', href: '/apps/change-risk-assessment' }], note: 'Long Term Service Releases (LTSR) get three years of support from release (2203 LTSR had five), with optional extended support; Current Releases reach End of Life 18 months after release.' },
   { slug: 'rhel', product: 'rhel', name: 'Red Hat Enterprise Linux', guides: ['rhel-8-to-9-leapp-upgrade'] },
   { slug: 'postgresql', product: 'postgresql', name: 'PostgreSQL', guides: ['postgresql-ubuntu-automated-backups'] },
   { slug: 'docker-engine', product: 'docker-engine', name: 'Docker Engine', guides: ['docker-compose-ubuntu', 'uptime-kuma-docker', 'prometheus-grafana-docker'] },
