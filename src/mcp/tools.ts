@@ -47,6 +47,23 @@ import * as Secrets from '../apps/SecretsScanner.logic'
 import * as Diff from '../apps/Diff.logic'
 import * as Sql from '../apps/SqlFormat.logic'
 import * as Ldap from '../apps/Ldap.logic'
+import * as Compose from '../apps/DockerCompose.logic'
+import * as DockerfileGen from '../apps/Dockerfile.logic'
+import * as K8s from '../apps/K8sYaml.logic'
+import * as SystemdGen from '../apps/Systemd.logic'
+import * as Ssh from '../apps/SshConfig.logic'
+import * as SudoersGen from '../apps/Sudoers.logic'
+import * as FstabGen from '../apps/Fstab.logic'
+import * as LogrotateGen from '../apps/Logrotate.logic'
+import * as Proxy from '../apps/ReverseProxy.logic'
+import * as Tls from '../apps/TlsConfig.logic'
+import * as Cicd from '../apps/Cicd.logic'
+import * as AnsibleGen from '../apps/Ansible.logic'
+import * as Iac from '../apps/IacSnippets.logic'
+import * as Esphome from '../apps/Esphome.logic'
+import * as HaPaste from '../apps/HomeAssistant.paste.logic'
+import * as PsBash from '../apps/PsBash.data'
+import * as Jq from '../apps/Jq.logic'
 import { calendarData } from '../itcal/data'
 import importedCalendar from '../itcal/data/endoflife.json'
 import * as ItCal from '../itcal/mcp'
@@ -81,6 +98,31 @@ const fail = (msg: string) => `Error: ${msg}`
 function tool<S extends z.ZodRawShape>(t: { name: string; slug: string; title: string; description: string; input: S; run: (a: z.infer<z.ZodObject<S>>) => string | Promise<string> }): McpTool {
   return t as unknown as McpTool
 }
+
+/**
+ * An input shape built from a tool's own defaults (the generator batches): every field optional and typed like its
+ * default, choice fields limited to their values. Unset fields keep the web tool's example values.
+ */
+function optionsFrom(defaults: Record<string, unknown>, choices: Record<string, readonly string[]> = {}, notes: Record<string, string> = {}): Record<string, z.ZodTypeAny> {
+  const shape: Record<string, z.ZodTypeAny> = {}
+  for (const [k, v] of Object.entries(defaults)) {
+    let f: z.ZodTypeAny
+    if (choices[k]) f = z.enum(choices[k] as [string, ...string[]])
+    else if (typeof v === 'number') f = z.number()
+    else if (typeof v === 'boolean') f = z.boolean()
+    else if (typeof v === 'string') f = z.string().max(10_000)
+    else continue
+    shape[k] = (notes[k] ? f.describe(notes[k]) : f).optional()
+  }
+  return shape
+}
+const merged = <T,>(defaults: T, args: Record<string, unknown>): T => ({ ...defaults, ...Object.fromEntries(Object.entries(args).filter(([, v]) => v !== undefined)) }) as T
+/** Issues from any of the tools' check functions, as plain lines (blocking ones first). */
+function issueLines(list: { level?: string; msg?: string; text?: string; field?: unknown }[]): string[] {
+  if (!list.length) return []
+  return ['Checks:', ...[...list].sort((a, b) => Number(b.level === 'error') - Number(a.level === 'error')).map((x) => `- ${(x.level ?? 'warn').toUpperCase()}: ${x.msg ?? x.text ?? ''}${x.field ? ` (${String(x.field)})` : ''}`)]
+}
+const hasErrors = (list: { level?: string }[]) => list.some((x) => x.level === 'error')
 
 export const MCP_TOOLS: McpTool[] = [
   /* ---------------------------------------------------------------- Networking */
@@ -750,6 +792,251 @@ export const MCP_TOOLS: McpTool[] = [
       const filter = Ldap.buildFilter(objectType, conditions, mode)
       if (!Ldap.balanced(filter)) return fail('the filter has unbalanced brackets; check any custom clause')
       return lines(`Filter: ${filter}`, '', '# PowerShell (RSAT ActiveDirectory module)', Ldap.powershell(objectType, filter, searchBase, conditions))
+    },
+  }),
+  /* ---------------------------------------------------------------- Config and code generators (MCP batch 1) */
+  tool({
+    name: 'build_docker_compose',
+    slug: 'docker-compose-builder',
+    title: 'Docker Compose builder',
+    description: 'Writes a compose.yaml from a list of services (image or build context, ports, environment, volumes, depends_on, restart, healthcheck, command, networks, memory limit), with checks for port clashes, missing images, unknown dependencies and secrets in plain environment variables.',
+    input: {
+      project: z.string().max(100).default('app'),
+      services: z.array(z.object({
+        name: z.string().max(100), image: z.string().max(300).default(''), build: z.string().max(300).default('').describe('Build context; used instead of image'),
+        ports: z.string().max(2000).default('').describe('"8080:80" per line'), env: z.string().max(10_000).default('').describe('KEY=value per line'), envFile: z.string().max(300).default(''),
+        volumes: z.string().max(4000).default('').describe('"data:/var/lib/x" or "./site:/srv:ro" per line'), dependsOn: z.string().max(500).default('').describe('Service names, comma separated'),
+        restart: z.enum(['', 'no', 'always', 'unless-stopped', 'on-failure']).default('unless-stopped'), healthcheck: z.string().max(500).default(''), command: z.string().max(1000).default(''),
+        networks: z.string().max(500).default(''), memLimit: z.string().max(20).default('').describe('e.g. 512M'),
+      })).min(1).max(30),
+    },
+    run: ({ project, services }) => {
+      const sv = services as Compose.Service[]
+      const issues = Compose.check(sv)
+      return lines(Compose.generate(sv, project), '', ...issueLines(issues))
+    },
+  }),
+  tool({
+    name: 'generate_dockerfile',
+    slug: 'dockerfile-generator',
+    title: 'Dockerfile generator and linter',
+    description: `Writes a multi-stage, non-root Dockerfile with a healthcheck for ${Object.keys(DockerfileGen.VERSIONS).join(', ')} (and a .dockerignore), or lints an existing Dockerfile (latest tags, root user, secrets in ENV, ADD vs COPY, apt caches and more).`,
+    input: {
+      lint: z.string().max(100_000).optional().describe('An existing Dockerfile to lint instead of generating one'),
+      ...optionsFrom(DockerfileGen.DEFAULTS, { stack: Object.keys(DockerfileGen.VERSIONS) }, { version: 'Runtime version; defaults per stack', entry: 'Entry point, e.g. dist/server.js or app:app' }),
+    },
+    run: (args) => {
+      const a = args as Record<string, unknown>
+      if (typeof a.lint === 'string' && a.lint.trim()) {
+        const f = DockerfileGen.lint(a.lint)
+        return f.length ? lines(`${f.length} finding(s):`, ...f.map((x) => `- line ${x.line} ${x.level.toUpperCase()} [${x.rule}]: ${x.msg}`)) : 'No findings.'
+      }
+      const stack = (a.stack as DockerfileGen.Stack | undefined) ?? DockerfileGen.DEFAULTS.stack
+      const i = merged({ ...DockerfileGen.DEFAULTS, stack, version: DockerfileGen.VERSIONS[stack], entry: DockerfileGen.ENTRIES[stack] }, a)
+      return lines(DockerfileGen.generate(i), '', '# .dockerignore', DockerfileGen.DOCKERIGNORE)
+    },
+  }),
+  tool({
+    name: 'generate_kubernetes_yaml',
+    slug: 'kubernetes-yaml-generator',
+    title: 'Kubernetes manifest generator',
+    description: 'Writes Kubernetes YAML for one app: Deployment (probes, requests and limits, hardened security context), Service, Ingress with TLS and cert-manager, HorizontalPodAutoscaler, PodDisruptionBudget, ConfigMap and Namespace, with checks and kubectl commands. Unset fields use the web tool’s example values.',
+    input: {
+      env: z.string().max(10_000).default('').describe('KEY=value per line, for the ConfigMap'),
+      ...optionsFrom(K8s.DEFAULTS, { probe: ['http', 'tcp', 'none'], service: ['none', 'ClusterIP', 'NodePort', 'LoadBalancer'] }),
+    },
+    run: ({ env, ...a }) => {
+      const i = merged(K8s.DEFAULTS, a)
+      const issues = K8s.check(i, env)
+      if (hasErrors(issues)) return lines(...issueLines(issues))
+      return lines(K8s.generate(i, env), '', ...issueLines(issues), '', '# Apply', K8s.commands(i))
+    },
+  }),
+  tool({
+    name: 'generate_systemd_unit',
+    slug: 'systemd-unit-generator',
+    title: 'systemd service and timer generator',
+    description: 'Writes a systemd .service (and optional .timer) with restart policy, environment, user and basic or strict hardening, plus the commands to install and enable it.',
+    input: optionsFrom(SystemdGen.DEFAULTS, { type: ['simple', 'exec', 'oneshot', 'notify', 'forking'], restart: ['no', 'on-failure', 'always', 'on-abnormal'], hardening: ['none', 'basic', 'strict'] }, { environment: 'KEY=value per line', readWritePaths: 'One per line', onCalendar: 'systemd calendar, e.g. *-*-* 02:30:00' }),
+    run: (a) => {
+      const o = merged(SystemdGen.DEFAULTS, a)
+      const bad = Object.entries(SystemdGen.validate(o))
+      if (bad.length) return fail(bad.map(([k, v]) => `${k}: ${v}`).join('; '))
+      return lines(`# /etc/systemd/system/${SystemdGen.unitName(o.name)}.service`, SystemdGen.service(o), ...(o.timer ? ['', `# /etc/systemd/system/${SystemdGen.unitName(o.name)}.timer`, SystemdGen.timer(o)] : []), '', '# Install', SystemdGen.install(o))
+    },
+  }),
+  tool({
+    name: 'build_ssh_config',
+    slug: 'ssh-config-builder',
+    title: 'SSH config builder',
+    description: 'Writes ~/.ssh/config host entries (jump hosts, identities, local forwards, keep-alive), the ssh-keygen command and a restricted authorized_keys line, with checks.',
+    input: {
+      hosts: z.array(z.object({ alias: z.string().max(100), hostname: z.string().max(255), user: z.string().max(100).default(''), port: z.number().int().min(1).max(65535).default(22), identity: z.string().max(300).default(''), jump: z.string().max(100).default('').describe('Alias of a jump host'), forwardAgent: z.boolean().default(false), localForward: z.string().max(100).default('').describe('e.g. 5432:localhost:5432') })).min(1).max(50),
+      ...optionsFrom(Object.fromEntries(Object.entries(Ssh.DEFAULTS).filter(([k]) => k !== 'hosts')), { keyType: ['ed25519', 'ed25519-sk', 'rsa', 'ecdsa'] }, { akFrom: 'authorized_keys from= (addresses or CIDRs)', akExpiry: 'YYYYMMDD' }),
+    },
+    run: (a) => {
+      const i = merged(Ssh.DEFAULTS, a)
+      return lines(Ssh.config(i), '', '# Make a key', Ssh.keygen(i), '', '# authorized_keys on the server', Ssh.authorizedKey(i), '', ...issueLines(Ssh.check(i).map((x) => ({ level: 'warn', msg: x.msg, field: x.field }))))
+    },
+  }),
+  tool({
+    name: 'build_sudoers',
+    slug: 'sudoers-builder',
+    title: 'sudoers rule builder',
+    description: 'Writes a sudoers.d drop-in from rules (who, hosts, run-as, commands, NOPASSWD) with I/O logging and timeout options, and warns about rules that give a shell away (editors, pagers, interpreters, wildcards, ALL).',
+    input: {
+      file: z.string().max(100).default(SudoersGen.DEFAULTS.file).describe('File name under /etc/sudoers.d'),
+      rules: z.array(z.object({ who: z.string().max(200).describe('user, %group or +netgroup'), hosts: z.string().max(200).default('ALL'), runas: z.string().max(200).default('root'), commands: z.string().max(4000).describe('Full command paths, one per line'), nopasswd: z.boolean().default(false) })).min(1).max(50),
+      logInput: z.boolean().default(SudoersGen.DEFAULTS.logInput).describe('Record what is typed in sudo sessions'), timeout: z.number().int().min(0).max(1440).default(SudoersGen.DEFAULTS.timeout).describe('Minutes before sudo asks for the password again'),
+    },
+    run: (a) => {
+      const i = a as SudoersGen.Inputs
+      return lines(SudoersGen.generate(i), '', ...issueLines(SudoersGen.check(i)), '', '# Install', SudoersGen.commands(i))
+    },
+  }),
+  tool({
+    name: 'build_fstab_mount',
+    slug: 'fstab-mount-builder',
+    title: 'fstab and mount builder',
+    description: 'Writes an /etc/fstab line and the setup commands for a local disk (by UUID), an NFS export, an SMB/CIFS share or an Azure Files share, with safe options (nofail, automount, credentials file) and an explanation of each option.',
+    input: optionsFrom(FstabGen.DEFAULTS, { kind: ['local', 'nfs', 'cifs', 'azurefiles'], fs: ['ext4', 'xfs', 'btrfs', 'vfat'], nfsVersion: ['4.2', '4.1', '3'], smbVersion: ['3.1.1', '3.0', '2.1'] }),
+    run: (a) => {
+      const i = merged(FstabGen.DEFAULTS, a)
+      const issues = FstabGen.check(i)
+      if (issues.length) return fail(issues.map((x) => `${x.field}: ${x.msg}`).join('; '))
+      return lines('# /etc/fstab', FstabGen.fstabLine(i), '', '# Set up', FstabGen.setup(i), '', '# Options', ...FstabGen.explain(i).map((x) => `- ${x}`))
+    },
+  }),
+  tool({
+    name: 'generate_logrotate',
+    slug: 'logrotate-generator',
+    title: 'logrotate config generator',
+    description: 'Writes an /etc/logrotate.d file (frequency or size, rotations, compression, create or copytruncate, dateext, maxage, su, postrotate), with checks and the commands to test it.',
+    input: optionsFrom(LogrotateGen.DEFAULTS, { frequency: ['daily', 'weekly', 'monthly', 'size'], mode: ['create', 'copytruncate'] }, { paths: 'One per line; globs allowed', size: 'e.g. 100M', su: '"user group" when the log directory is writable by non-root' }),
+    run: (a) => {
+      const i = merged(LogrotateGen.DEFAULTS, a)
+      const issues = LogrotateGen.check(i)
+      if (hasErrors(issues)) return lines(...issueLines(issues))
+      return lines(LogrotateGen.generate(i, false), '', ...issueLines(issues), '', '# Install and test', LogrotateGen.commands(i))
+    },
+  }),
+  tool({
+    name: 'generate_reverse_proxy',
+    slug: 'reverse-proxy-generator',
+    title: 'Reverse proxy config generator',
+    description: 'Writes a reverse proxy config for nginx, Apache, Caddy, Traefik, HAProxy or IIS: TLS, WebSockets, upload size, timeouts, security headers, HSTS and compression, with checks and the commands to test and reload.',
+    input: optionsFrom(Proxy.DEFAULTS as unknown as Record<string, unknown>, { server: ['nginx', 'apache', 'caddy', 'traefik', 'haproxy', 'iis'] }, { upstream: 'e.g. http://127.0.0.1:3000' }),
+    run: (a) => {
+      const i = merged(Proxy.DEFAULTS, a)
+      const issues = Proxy.check(i)
+      if (issues.length) return fail(issues.map((x) => `${x.field}: ${x.msg}`).join('; '))
+      return lines(Proxy.generate(i), '', '# Test and reload', Proxy.commands(i))
+    },
+  }),
+  tool({
+    name: 'generate_tls_config',
+    slug: 'tls-config-generator',
+    title: 'TLS configuration generator',
+    description: 'Writes the TLS protocol and cipher settings for nginx, Apache, HAProxy, Caddy, IIS or Traefik at the modern, intermediate or old compatibility level, with HSTS and OCSP stapling options and commands to test the result.',
+    input: optionsFrom(Tls.DEFAULTS, { level: ['modern', 'intermediate', 'old'], server: ['nginx', 'apache', 'haproxy', 'caddy', 'iis', 'traefik'] }),
+    run: (a) => {
+      const i = merged(Tls.DEFAULTS, a)
+      const t = Tls.testCommands(i) as unknown
+      return lines(Tls.generate(i), '', '# Test', ...(Array.isArray(t) ? t.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))) : [typeof t === 'string' ? t : JSON.stringify(t)]))
+    },
+  }),
+  tool({
+    name: 'generate_cicd_pipeline',
+    slug: 'cicd-pipeline-generator',
+    title: 'CI/CD pipeline generator',
+    description: 'Writes a GitHub Actions workflow or an Azure Pipelines YAML for Node.js, .NET, Python, Go, Docker or Terraform (lint, test, cache, build, deploy with approvals), plus a Dependabot config for GitHub.',
+    input: optionsFrom(Cicd.DEFAULTS, { platform: ['github', 'azure'], stack: ['node', 'dotnet', 'python', 'go', 'docker', 'terraform'] }),
+    run: (a) => {
+      const i = merged(Cicd.DEFAULTS, a)
+      const issues = Cicd.check(i)
+      if (issues.length) return fail(issues.map((x) => `${x.field}: ${x.msg}`).join('; '))
+      return i.platform === 'github' ? lines('# .github/workflows/ci.yml', Cicd.github(i), '', '# .github/dependabot.yml', Cicd.dependabot(i)) : lines('# azure-pipelines.yml', Cicd.azure(i))
+    },
+  }),
+  tool({
+    name: 'generate_ansible_playbook',
+    slug: 'ansible-snippet-generator',
+    title: 'Ansible playbook generator',
+    description: 'Writes an Ansible playbook for a Debian or Red Hat server baseline (updates, packages, users and SSH keys, services, firewall ports, time zone, sysctl, cron, a templated file, reboot if needed), with an inventory and the commands to run it.',
+    input: optionsFrom(AnsibleGen.DEFAULTS, { family: ['debian', 'redhat'] }, { users: '"alice:wheel,docker" per line', ports: 'e.g. "80/tcp 443/tcp"', sysctl: 'key=value per line', cron: 'One cron line per line' }),
+    run: (a) => {
+      const i = merged(AnsibleGen.DEFAULTS, a)
+      const issues = AnsibleGen.check(i)
+      if (issues.length) return fail(issues.map((x) => `${x.field}: ${x.msg}`).join('; '))
+      return lines('# site.yml', AnsibleGen.playbook(i), '', '# inventory.ini', AnsibleGen.inventory(i), '', '# Run', AnsibleGen.runCommands(i))
+    },
+  }),
+  tool({
+    name: 'generate_iac_snippet',
+    slug: 'iac-snippet-generator',
+    title: 'Terraform and Bicep starter generator',
+    description: 'Writes a Terraform (azurerm or AWS) or Bicep starter for a workload: network with subnets, storage, keys, logs and a VM, with consistent names and tags (owner, cost centre, environment).',
+    input: {
+      ...optionsFrom(Object.fromEntries(Object.entries(Iac.SAMPLE as unknown as Record<string, unknown>).filter(([k]) => k !== 'resources')), { target: ['azurerm', 'bicep', 'aws'] }, { addressSpace: 'CIDR, e.g. 10.20.0.0/16', region: 'e.g. uksouth or eu-west-2' }),
+      resources: z.array(z.enum(['network', 'storage', 'keys', 'logs', 'vm'])).optional(),
+    },
+    run: (a) => {
+      const s = merged(Iac.SAMPLE, a)
+      const bad = Iac.validate(s)
+      if (bad.length) return fail(bad.join('; '))
+      return Iac.generate(s)
+    },
+  }),
+  tool({
+    name: 'check_home_assistant_yaml',
+    slug: 'home-assistant-yaml',
+    title: 'Home Assistant YAML checker and upgrader',
+    description: 'Checks pasted Home Assistant YAML (automations, scripts, templates): parse errors with line numbers, unknown trigger and condition types, actions without an action, template mistakes and unknown entities (if you pass the entity list), and upgrades the pre-2024.10 syntax (trigger/condition/action lists, platform:, service:, data_template:) to the current one.',
+    input: { yaml: z.string().max(200_000), entities: z.string().max(200_000).default('').describe('Optional: entity IDs, one per line, to flag unknown ones') },
+    run: ({ yaml, entities }) => {
+      const r = HaPaste.checkPaste(yaml, entities.split(/\s+/).filter(Boolean))
+      if (r.errors.length) return lines(`Not valid YAML (${r.kind}):`, ...r.errors.map((e) => `- ${e.line ? `line ${e.line}: ` : ''}${e.text}`))
+      return lines(`Read as: ${r.kind}`, ...(r.changes.length ? ['', 'Upgraded:', ...r.changes.map((c) => `- ${c.path}: ${c.from} → ${c.to}`), '', r.upgraded] : []), '', ...issueLines(r.checks.map((c) => ({ level: c.level === 'warn' ? 'warn' : 'info', msg: c.text }))))
+    },
+  }),
+  tool({
+    name: 'build_esphome_config',
+    slug: 'esphome-builder',
+    title: 'ESPHome config builder with pin checks',
+    description: `Writes ESPHome YAML for an ESP32 or ESP8266 board (Wi-Fi, encrypted API, OTA, fallback hotspot) with sensors, relays and LEDs, secrets as !secret references and a secrets.yaml template, and checks every pin against the chip's flash, strapping, input-only and ADC2 pins. Boards: ${Esphome.BOARDS.map((b) => b.key).join(', ')}.`,
+    input: {
+      ...optionsFrom(Object.fromEntries(Object.entries(Esphome.SAMPLE as unknown as Record<string, unknown>).filter(([k]) => k !== 'components')), { board: Esphome.BOARDS.map((b) => b.key), framework: ['arduino', 'esp-idf'] }),
+      components: z.array(z.object({ kind: z.enum(['dht', 'bme280', 'ds18b20', 'pir', 'contact', 'button', 'relay', 'led', 'adc', 'wifi', 'uptime']), name: z.string().max(100), pins: z.array(z.number().int().min(0).max(48)).max(4).default([]), interval: z.number().int().min(0).max(86_400).default(60), extra: z.string().max(100).default('') })).max(40).optional(),
+    },
+    run: (a) => {
+      const s = merged(Esphome.SAMPLE, a)
+      return lines(Esphome.yaml(s), '', Esphome.secrets(s), '', ...issueLines(Esphome.checks(s).map((c) => ({ level: c.level === 'warn' ? 'warn' : 'info', msg: c.text }))))
+    },
+  }),
+  tool({
+    name: 'translate_powershell_bash',
+    slug: 'powershell-bash-translator',
+    title: 'PowerShell and Bash equivalents',
+    description: `Finds the PowerShell and Bash commands for a common admin task (files, processes, services, networking, users, text and more), side by side, with notes. Categories: ${PsBash.CATS.join(', ')}.`,
+    input: { query: z.string().max(200).describe('A task or command, e.g. "find large files" or "Get-ChildItem"'), category: z.string().max(100).default('all').describe('A category name, or all') },
+    run: ({ query, category }) => {
+      const hits = PsBash.search(query, category).slice(0, 8)
+      if (!hits.length) return fail('no match; try fewer or different words')
+      return lines(...hits.flatMap((e) => [`## ${e.task} (${e.cat})`, `PowerShell: ${e.ps}`, `Bash: ${e.bash}`, ...(e.note ? [`Note: ${e.note}`] : []), '']))
+    },
+  }),
+  tool({
+    name: 'run_jq',
+    slug: 'jq-playground',
+    title: 'jq and JSONPath runner',
+    description: 'Runs a jq filter (or a JSONPath expression) against JSON and returns the results, using the site’s own jq implementation (common filters, pipes, select, map, keys, length, object construction and more).',
+    input: { json: z.string().max(1_000_000), query: z.string().max(2000), mode: z.enum(['jq', 'jsonpath']).default('jq') },
+    run: ({ json, query, mode }) => {
+      let input: unknown
+      try { input = JSON.parse(json) } catch (e) { return fail(`the JSON doesn't parse: ${(e as Error).message}`) }
+      const r = mode === 'jq' ? Jq.jq(query, input as never) : Jq.jsonpath(query, input as never)
+      if (!r.ok) return fail(r.error)
+      return r.outputs.map((o) => JSON.stringify(o, null, 2)).join('\n') || '(no output)'
     },
   }),
   tool({
