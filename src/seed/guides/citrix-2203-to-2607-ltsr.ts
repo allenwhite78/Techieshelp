@@ -41,7 +41,6 @@ const S = {
   whatsNew: { title: 'Citrix Virtual Apps and Desktops 7 2607 LTSR, about the release (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2607-ltsr/whats-new/whats-new-node' },
   versions: { title: 'Upgrade and migrate: versions you can upgrade (Citrix)', url: 'https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/current-release/upgrade-migrate.html' },
   intersect: { title: 'Upgrade and migrate, 2203 LTSR: the “version intersect” warning (Citrix)', url: 'https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/2203-ltsr/upgrade-migrate.html' },
-  getController: { title: 'Get-BrokerController (Citrix Virtual Apps and Desktops SDK)', url: 'https://developer-docs.citrix.com/en-us/citrix-virtual-apps-desktops-sdk/2603/Broker/Get-BrokerController.html' },
 }
 
 export const citrix2203To2607Ltsr: GuideSeed = {
@@ -90,7 +89,7 @@ export const citrix2203To2607Ltsr: GuideSeed = {
       watchOut: 'Citrix warns about the “version intersect”: if your current CU was released after the target LTSR or its latest CU, wait for the next CU of the new LTSR so you don’t overwrite newer fixes. Preview and Early Release versions can’t be upgraded.',
       verify: { expected: 'Every Controller reports the same 2203 version, and your CU is on the target’s “Versions you can upgrade” list.' },
       rollback: 'Nothing has changed yet.',
-      sources: [S.getController, S.versions, S.intersect, S.upgrade2507, S.matrix],
+      sources: [S.versions, S.intersect, S.upgrade2507, S.matrix],
     },
     {
       key: 'prepare',
@@ -192,5 +191,5 @@ export const citrix2203To2607Ltsr: GuideSeed = {
   ],
   status: 'published',
   reviewIntervalDays: 90,
-  reviewNotes: 'Written 16 Dec 2026 by build chat 2 (roadmap item 2.8) under the label-to-source check, from Citrix’s 2607 LTSR Preparation and Upgrade the database and site pages, the 2507 LTSR Upgrade a deployment page (sequence, Controller halves, limitations, VDA and catalog steps; the 2607 version of that page couldn’t be read past its navigation from here), the Upgrade and migrate overview, the LTSR lifecycle page and the product matrix (dates match our endoflife.date import: 2203 EOL 23 Mar 2027, 2607 EOL 17 Aug 2029). Citrix’s pages disagree on which 2203 CUs each target accepts (CU6 on one, CU7 on another, and the 2607 page shows the 2507 list), so the guide says to check the list rather than naming a CU. Site Manager is the 2607 name for the database upgrade (the 2507 pages say Studio). Not run here (no Citrix site). Ours, not Citrix’s: VM snapshots of the Citrix servers, the Get-BrokerController version check, restoring snapshots of upgraded servers as the rollback before the database upgrade, and rolling an MCS catalog back to the previous image.',
+  reviewNotes: 'Written 16 Dec 2026 by build chat 2 (roadmap item 2.8) under the label-to-source check, from Citrix’s 2607 LTSR Preparation and Upgrade the database and site pages, the 2507 LTSR Upgrade a deployment page (sequence, Controller halves, limitations, VDA and catalog steps; the 2607 version of that page couldn’t be read past its navigation from here), the Upgrade and migrate overview, the LTSR lifecycle page and the product matrix (dates match our endoflife.date import: 2203 EOL 23 Mar 2027, 2607 EOL 17 Aug 2029). Citrix’s pages disagree on which 2203 CUs each target accepts (CU6 on one, CU7 on another, and the 2607 page shows the 2507 list), so the guide says to check the list rather than naming a CU. Site Manager is the 2607 name for the database upgrade (the 2507 pages say Studio). Not run here (no Citrix site). Ours, not Citrix’s: VM snapshots of the Citrix servers, the Get-BrokerController version check, restoring snapshots of upgraded servers as the rollback before the database upgrade, and rolling an MCS catalog back to the previous image. Get-BrokerController and its DNSName, ControllerVersion and State properties were checked against Citrix’s SDK reference (2603) on 16 Dec; Citrix moved its developer docs the same evening and every old SDK URL now redirects to the docs home, so the step cites the upgrade pages only until the new SDK page can be linked.',
 }
