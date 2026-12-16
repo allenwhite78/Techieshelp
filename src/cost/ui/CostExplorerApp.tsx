@@ -302,7 +302,7 @@ export default function CostExplorerApp() {
         {(!project || project.files.length === 0) && (
           <section className="ce-welcome" aria-labelledby="ce-welcome-h">
             <h2 id="ce-welcome-h">{project ? `Add bills to “${project.name}”` : 'See what your cloud bill is made of'}</h2>
-            <p>Drop in a cost export, or several months of them. Supported: <b>FOCUS</b> exports (any version, from AWS, Azure, Google Cloud, Oracle or others), <b>AWS Cost and Usage Report 2.0</b>, <b>Azure cost details</b> (actual or amortized), and Google Cloud’s <b>BigQuery billing export</b> (exported as JSON or Parquet). CSV, CSV.gz, JSON or Parquet.</p>
+            <p>Drop in a cost export, or several months of them. Supported: <b>FOCUS</b> exports (any version, from AWS, Azure, Google Cloud, Oracle or others), <b>AWS Cost and Usage Report 2.0</b>, <b>Azure cost details</b> (actual or amortized), Google Cloud’s <b>BigQuery billing export</b> (exported as JSON or Parquet), and <b>OCI cost reports</b>. CSV, CSV.gz, JSON or Parquet.</p>
             <div className="ce-drop" onClick={() => fileInput.current?.click()} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.current?.click() } }} role="button" tabIndex={0}>
               <b>Drop bill files here</b> or choose files
             </div>
