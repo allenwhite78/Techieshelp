@@ -1156,6 +1156,20 @@ table.result.mb-table td { white-space: normal; }
 .pl-list li button.on, .pl-list li button:hover { border-color: var(--line); background: rgb(var(--tint) / 0.04); }
 @media (max-width: 800px) { .pl-layout { grid-template-columns: 1fr; } .pl-list ul { max-height: 280px; } }
 /* Home Assistant, ESPHome, OT segmentation rows */
+.hb-block { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px 10px; margin: 0 0 10px; min-width: 0; }
+.hb-block > legend { font-weight: 600; font-size: 14.5px; padding: 0 4px; }
+.tool .hb-json { width: 100%; min-height: 0; font-size: 13px; resize: vertical; }
+.hb-err { color: var(--amber); font-size: 13px; margin: 2px 0 6px; }
+.hb-gen { display: flex; gap: 6px; align-items: center; }
+.hb-gen > input { flex: 1 1 auto; min-width: 0; }
+.hb-child { border-left: 3px solid var(--brand); padding: 6px 0 2px 12px; margin: 6px 0 8px; }
+.hb-more { margin: 10px 0; }
+.hb-more > summary { cursor: pointer; font-size: 14px; }
+.hb-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.hb-msg { font-size: 14px; margin: 6px 0; } .hb-msg p { margin: 2px 0; } .hb-msg.ok { color: var(--lime); } .hb-msg.warn { color: var(--amber); }
+.hb-paths { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; margin: 10px 0; }
+.hb-paths dt { color: var(--muted); }
+.hb-paths dd { margin: 0; overflow-wrap: anywhere; }
 /* Save and share panel (src/apps/kit/ProjectsPanel.tsx) */
 .ws-projects { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
 .ws-projects > summary { cursor: pointer; font-weight: 600; font-size: 15px; }

@@ -164,6 +164,7 @@ export const appComponentOptions = [
   { label: 'RF Link Budget', value: 'rf-link-budget' },
   { label: 'IoT Platform Cost', value: 'iot-platform-cost' },
   { label: 'Home Assistant YAML', value: 'home-assistant-yaml' },
+  { label: 'Homebridge Config Builder', value: 'homebridge-config' },
   { label: 'ESPHome Builder', value: 'esphome-builder' },
   { label: 'IoT Provisioning', value: 'iot-provisioning-helper' },
   { label: 'OT Segmentation', value: 'ot-segmentation-planner' },

@@ -3299,6 +3299,31 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { question: 'Is a share link safe to send?', answer: 'The project is in the part of the link after the #, which browsers never send to a server. Passwords, tokens, credentials in URLs and zone coordinates are left out of the link, and the tool tells you what it left out. It still holds your entity names, so share it with people you’d show your setup to.' },
     ],
   },
+  'homebridge-config-builder': {
+    component: 'homebridge-config',
+    features: [
+      { title: 'Bridge and setup code', description: 'A random, locally administered username and a setup code HomeKit accepts, generated in your browser; never the public sample code.' },
+      { title: 'Child bridges', description: 'Put any plugin on its own bridge with a unique username and a port outside the accessory port range, so one slow or crashing plugin can’t take the rest down.' },
+      { title: 'Homebridge’s own rules', description: 'The checks match what Homebridge 2.5 does at start-up: usernames, refused setup codes, shared child bridges, port clashes, the 149-accessory limit and duplicate names.' },
+      { title: 'Paste and fix', description: 'Paste your config.json: comments and trailing commas are found by line, every block opens in the form, and settings the form doesn’t know are kept.' },
+      { title: 'Run it', description: 'Docker Compose for the official image, the apt steps for a Raspberry Pi, Debian or Ubuntu, where config.json lives, and a backup script.' },
+    ],
+    howTo: [
+      { step: 'Start from an example or paste your config.json', detail: 'Pasted configs are read in the page; nothing is uploaded.' },
+      { step: 'Set the bridge', detail: 'Keep the username and setup code once it’s paired, or you’ll pair it again.' },
+      { step: 'Add a block per plugin', detail: 'Its platform or accessory name and settings come from the plugin’s README.' },
+      { step: 'Fix what the checks say', detail: 'Then copy or download config.json.' },
+      { step: 'Save it in the storage folder and restart Homebridge', detail: 'Back up the old one first.' },
+    ],
+    faqs: [
+      { question: 'Why won’t Homebridge start after I edited config.json?', answer: 'Usually the file isn’t valid JSON: a comment, a comma after the last item in a list, or a missing quote. Paste it on the Paste and check tab to find the line. A username that isn’t six pairs of hex digits also stops it starting.' },
+      { question: 'Which setup codes does HomeKit refuse?', answer: 'Codes made of one digit (111-11-111 and so on), 123-45-678 and 876-54-321. Homebridge also warns about 031-45-154, the sample code: it’s public, so anyone on your network could pair an unpaired bridge with it.' },
+      { question: 'When should a plugin have its own child bridge?', answer: 'When it crashes or is slow (the Home app waits for the slowest accessory on a bridge), when you need two copies of one platform plugin, or to stay under 149 accessories per bridge. A child bridge runs in its own process and is paired separately.' },
+      { question: 'Can two plugins share a child bridge?', answer: 'Only accessories of the same type can share one. Every platform needs its own child bridge username, and none may reuse the main bridge’s.' },
+      { question: 'Why does Docker need host networking for Homebridge?', answer: 'The Home app finds Homebridge with mDNS (Bonjour), which doesn’t cross Docker’s default bridge network. The official image’s README lists network_mode: host as required.' },
+      { question: 'Is my config uploaded?', answer: 'No. It’s built and checked in your browser and kept in this browser only. config.json holds plugin passwords and tokens as plain text, so protect the file and its backups.' },
+    ],
+  },
   'esphome-builder': {
     component: 'esphome-builder',
     features: [

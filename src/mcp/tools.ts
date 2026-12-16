@@ -64,6 +64,7 @@ import * as Esphome from '../apps/Esphome.logic'
 import * as HaPaste from '../apps/HomeAssistant.paste.logic'
 import * as PsBash from '../apps/PsBash.data'
 import * as Jq from '../apps/Jq.logic'
+import * as Homebridge from '../apps/Homebridge.logic'
 import { calendarData } from '../itcal/data'
 import importedCalendar from '../itcal/data/endoflife.json'
 import * as ItCal from '../itcal/mcp'
@@ -1037,6 +1038,29 @@ export const MCP_TOOLS: McpTool[] = [
       const r = mode === 'jq' ? Jq.jq(query, input as never) : Jq.jsonpath(query, input as never)
       if (!r.ok) return fail(r.error)
       return r.outputs.map((o) => JSON.stringify(o, null, 2)).join('\n') || '(no output)'
+    },
+  }),
+  tool({
+    name: 'check_homebridge_config',
+    slug: 'homebridge-config-builder',
+    title: 'Homebridge config.json checker',
+    description: 'Checks a Homebridge config.json with the rules Homebridge 2.5 applies at start-up: valid JSON (finds comments and trailing commas by line), bridge and child bridge usernames, setup codes HomeKit refuses, child bridges shared by platforms, port clashes with each other, the Homebridge UI and the accessory port range, duplicate names and the 149-accessory bridge limit. Can also return a fresh username and setup code.',
+    input: {
+      config: z.string().max(200_000).optional().describe('The config.json text to check'),
+      generate: z.boolean().default(false).describe('Also return a new random bridge username and setup code'),
+    },
+    run: ({ config, generate }) => {
+      const gen = generate ? ['', `New username: ${Homebridge.newUsername()}`, `New setup code (pin): ${Homebridge.newPin()}`] : []
+      if (!config?.trim()) return generate ? lines(...gen.slice(1)) : fail('pass config (the config.json text) or generate: true')
+      const r = Homebridge.parseConfig(config)
+      if ('error' in r) return lines(`Not valid: ${r.error.message}${r.error.line ? ` (line ${r.error.line}, column ${r.error.col})` : ''}`, r.error.hint, ...gen)
+      const c = Homebridge.checks(r.state)
+      return lines(
+        `${r.state.blocks.length} block(s), ${r.state.blocks.filter((b) => b.child.enabled).length} on child bridges.`,
+        ...r.warnings.map((w) => `NOTE: ${w}`),
+        ...c.map((x) => `${x.level === 'warn' ? 'WARN' : x.level === 'info' ? 'INFO' : 'OK'}: ${x.text}`),
+        ...gen,
+      )
     },
   }),
   tool({
