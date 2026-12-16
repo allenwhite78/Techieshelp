@@ -41,7 +41,7 @@ const S = {
   whatsNew: { title: 'Citrix Virtual Apps and Desktops 7 2607 LTSR, about the release (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2607-ltsr/whats-new/whats-new-node' },
   versions: { title: 'Upgrade and migrate: versions you can upgrade (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/upgrade-migrate' },
   intersect: { title: 'Upgrade and migrate, 2203 LTSR: the “version intersect” warning (Citrix)', url: 'https://docs.citrix.com/en-us/citrix-virtual-apps-desktops/2203-ltsr/upgrade-migrate.html' },
-  getController: { title: 'Get-BrokerController (Citrix PowerShell SDK)', url: 'https://citrix-landing-page.readthedocs-hosted.com/projects/citrix-virtual-apps-desktops-sdk/en/latest/Broker/Get-BrokerController/' },
+  getController: { title: 'Get-BrokerController (Citrix Virtual Apps and Desktops SDK)', url: 'https://developer-docs.citrix.com/en-us/citrix-virtual-apps-desktops-sdk/2305/broker/get-brokercontroller' },
 }
 
 export const citrix2203To2607Ltsr: GuideSeed = {
