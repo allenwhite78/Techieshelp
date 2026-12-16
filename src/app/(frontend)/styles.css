@@ -1156,6 +1156,22 @@ table.result.mb-table td { white-space: normal; }
 .pl-list li button.on, .pl-list li button:hover { border-color: var(--line); background: rgb(var(--tint) / 0.04); }
 @media (max-width: 800px) { .pl-layout { grid-template-columns: 1fr; } .pl-list ul { max-height: 280px; } }
 /* Home Assistant, ESPHome, OT segmentation rows */
+.ha-projects { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
+.ha-projects > summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.ha-projects[open] > summary { margin-bottom: 6px; }
+.ha-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ha-msg { font-size: 14px; margin: 6px 0; } .ha-msg.ok { color: var(--lime); } .ha-msg.warn { color: var(--amber); }
+.ha-proj-table { width: 100%; font-size: 14px; border-collapse: collapse; }
+.ha-proj-table td, .ha-proj-table th { padding: 4px 6px; border-top: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
+.ha-proj-acts { white-space: nowrap; text-align: right !important; }
+.ha-shared { margin: 0 0 12px; } .ha-shared p { margin: 4px 0; }
+.ha-ref h3 { margin-top: 18px; }
+.ha-ref-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.ha-ref-table th, .ha-ref-table td { text-align: left; padding: 7px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+.ha-ref-table thead th { border-top: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
+.ha-ref-table tbody th { font-weight: 500; width: 42%; }
+.ha-ref-table code { font-size: 13px; white-space: nowrap; }
+@media (max-width: 600px) { .ha-ref-table code { white-space: normal; overflow-wrap: anywhere; } .ha-ref-table tbody th { width: 45%; } }
 .ha-summary { border-left: 3px solid var(--violet); padding: 6px 12px; font-size: 14px; background: rgb(var(--tint) / 0.03); border-radius: 0 8px 8px 0; }
 .ha-list { display: grid; gap: 6px; margin: 6px 0 10px; }
 .ha-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 6px; }

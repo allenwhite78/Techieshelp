@@ -1,0 +1,83 @@
+import { describe, expect, it } from 'vitest'
+import { MAX_PROJECTS, fileNameFor, parseProjects, parseWorkspaceFile, readShareHash, removeProject, scrub, shareHash, upsertProject, workspaceFile } from './HomeAssistant.workspace.logic'
+
+type S = { a?: { alias: string }; config?: { blocks: Record<string, unknown>[] } }
+const KEYS = ['a', 'config'] as const
+const state: S = {
+  a: { alias: 'Hall light' },
+  config: {
+    blocks: [
+      { kind: 'rest', resource: 'https://ops:hunter2@nas.contoso.example/api', headers: 'Authorization: Bearer abc123\nAccept: application/json' },
+      { kind: 'zone', name: 'Home', latitude: '51.5', longitude: '-0.12' },
+      { kind: 'mqtt_sensor', password: 's3cret', stateTopic: 'home/hall/temp' },
+    ],
+  },
+}
+
+describe('workspace file', () => {
+  it('round-trips and keeps only the tool’s keys', () => {
+    const text = workspaceFile('Holiday home', { ...state, evil: { x: 1 } } as S, new Date('2026-12-16T12:00:00Z'))
+    const r = parseWorkspaceFile<S>(text, KEYS)
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.ws.name).toBe('Holiday home')
+    expect(r.ws.state).toEqual(state)
+    expect('evil' in r.ws.state).toBe(false)
+  })
+  it('refuses other files with a plain reason', () => {
+    expect(parseWorkspaceFile<S>('not json', KEYS)).toMatchObject({ ok: false, error: expect.stringMatching(/valid JSON/) })
+    expect(parseWorkspaceFile<S>('{"kind":"other"}', KEYS)).toMatchObject({ ok: false, error: expect.stringMatching(/isn’t a Home Assistant/) })
+    expect(parseWorkspaceFile<S>(JSON.stringify({ kind: 'techieshelp-home-assistant-workspace', version: 99, state: {} }), KEYS)).toMatchObject({ ok: false, error: expect.stringMatching(/newer version/) })
+    expect(parseWorkspaceFile<S>('x'.repeat(600 * 1024), KEYS)).toMatchObject({ ok: false, error: expect.stringMatching(/too big/) })
+  })
+  it('makes a safe file name', () => {
+    expect(fileNameFor('Holiday home / 2027!')).toBe('holiday-home-2027.ha-workspace.json')
+    expect(fileNameFor('')).toBe('untitled-project.ha-workspace.json')
+  })
+})
+
+describe('share link', () => {
+  it('leaves out credentials and zone coordinates, and says so', () => {
+    const { state: safe, removed } = scrub(state)
+    const json = JSON.stringify(safe)
+    expect(json).not.toMatch(/hunter2|abc123|s3cret|51\.5|-0\.12/)
+    expect(json).toContain('https://nas.contoso.example/api')
+    expect(json).toContain('Accept: application/json')
+    expect(removed).toEqual({ credentials: 3, coordinates: 1 })
+    const r = shareHash('Holiday home', state)
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.note).toMatch(/3 password, token or credential values and 1 zone location/)
+  })
+  it('round-trips through the fragment', () => {
+    const r = shareHash('Hall', { a: { alias: 'Hall light' } })
+    if (!r.ok) throw new Error(r.error)
+    expect(readShareHash<S>(r.hash, KEYS)).toEqual({ name: 'Hall', savedAt: '', state: { a: { alias: 'Hall light' } } })
+  })
+  it('ignores other fragments and bad data', () => {
+    expect(readShareHash<S>('#triggers', KEYS)).toBeNull()
+    expect(readShareHash<S>('#ha=!!!', KEYS)).toBeNull()
+    expect(readShareHash<S>(`#ha=${btoa('[1,2]')}`, KEYS)).toBeNull()
+  })
+  it('refuses a workspace too big for a link', () => {
+    const big = { a: { alias: 'x'.repeat(20000) } }
+    expect(shareHash('Big', big)).toMatchObject({ ok: false })
+  })
+})
+
+describe('projects in this browser', () => {
+  it('saves newest first, replaces by name and deletes', () => {
+    let l = upsertProject<S>([], 'One', { a: { alias: '1' } })
+    l = upsertProject(l, 'Two', { a: { alias: '2' } })
+    l = upsertProject(l, 'one', { a: { alias: '1b' } })
+    expect(l.map((p) => p.name)).toEqual(['one', 'Two'])
+    expect(removeProject(l, 'Two').map((p) => p.name)).toEqual(['one'])
+  })
+  it('caps the list and survives bad storage', () => {
+    let l: ReturnType<typeof parseProjects<S>> = []
+    for (let i = 0; i < MAX_PROJECTS + 5; i++) l = upsertProject(l, `P${i}`, {})
+    expect(l).toHaveLength(MAX_PROJECTS)
+    expect(parseProjects<S>('{oops', KEYS)).toEqual([])
+    expect(parseProjects<S>(JSON.stringify([{ name: 'ok', state: { a: { alias: 'x' } } }, 'junk', { name: 'nostate' }]), KEYS)).toHaveLength(1)
+  })
+})

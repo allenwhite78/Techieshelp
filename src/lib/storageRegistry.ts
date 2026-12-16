@@ -83,9 +83,9 @@ export const STORAGE_REGISTRY: StorageEntry[] = [
     kind: 'localStorage',
     category: 'functional',
     setBy: 'Techies Help',
-    purpose: 'What you typed into a tool, or your values and progress in a setup guide, so it’s still there when you come back. Kept only in your browser and never sent to us. Each tool has a Clear or Forget button.',
+    purpose: 'What you typed into a tool, or your values and progress in a setup guide, so it’s still there when you come back; for some tools (such as the Home Assistant YAML Generator), the named projects you save. Kept only in your browser and never sent to us. Each tool has a Clear or Forget button, or a Delete button per project.',
     duration: 'Until you clear it in the tool or clear your browser data',
-    files: ['src/apps/kit/local.ts'],
+    files: ['src/apps/kit/local.ts', 'src/apps/HomeAssistant.workspace.tsx'],
   },
   {
     key: '__th_probe',
