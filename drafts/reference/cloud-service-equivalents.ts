@@ -61,6 +61,26 @@ export const SOURCES = {
   gAirflow: { title: 'Managed Service for Apache Airflow, formerly Cloud Composer (Google Cloud)', url: 'https://docs.cloud.google.com/composer/docs' },
   gAgentPlatform: { title: 'Gemini Enterprise Agent Platform release notes: Vertex AI naming changes (Google Cloud)', url: 'https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes' },
   gKnowledgeCatalog: { title: 'Knowledge Catalog, formerly Dataplex Universal Catalog (Google Cloud)', url: 'https://docs.cloud.google.com/dataplex/docs/faq' },
+  gArtifactRegistry: { title: 'Artifact Registry overview (Google Cloud)', url: 'https://docs.cloud.google.com/artifact-registry/docs/overview' },
+  gStorageClasses: { title: 'Storage classes: Archive storage, 365-day minimum (Google Cloud)', url: 'https://docs.cloud.google.com/storage/docs/storage-classes' },
+  gBackupDr: { title: 'Backup and DR Service overview (Google Cloud)', url: 'https://docs.cloud.google.com/backup-disaster-recovery/docs/concepts/backup-dr' },
+  gInfraManager: { title: 'Infrastructure Manager overview: deploys Terraform (Google Cloud)', url: 'https://docs.cloud.google.com/infrastructure-manager/docs/overview' },
+  gKafka: { title: 'Managed Service for Apache Kafka overview (Google Cloud)', url: 'https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/overview' },
+  oResourceManager: { title: 'Resource Manager and Terraform (Oracle docs)', url: 'https://docs.oracle.com/iaas/Content/ResourceManager/Concepts/resource-manager-and-terraform.htm' },
+  oContainerInstances: { title: 'Overview of Container Instances (Oracle docs)', url: 'https://docs.oracle.com/en-us/iaas/Content/container-instances/overview-of-container-instances.htm' },
+  oNetworkFirewall: { title: 'Overview of Network Firewall (Oracle docs)', url: 'https://docs.oracle.com/iaas/Content/network-firewall/overview.htm' },
+  oDrg: { title: 'Dynamic Routing Gateways (Oracle docs)', url: 'https://docs.oracle.com/iaas/Content/Network/Tasks/managingDRGs.htm' },
+  oGenAi: { title: 'OCI Generative AI overview (Oracle docs)', url: 'https://docs.oracle.com/iaas/Content/generative-ai/overview.htm' },
+  awsEvs: { title: 'Amazon Elastic VMware Service general availability, 5 Aug 2025 (AWS)', url: 'https://aws.amazon.com/about-aws/whats-new/2025/08/aws-general-availability-amazon-elastic-evs' },
+  awsSageMakerAi: { title: 'What is Amazon SageMaker AI? (renamed 3 Dec 2024, AWS docs)', url: 'https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html' },
+  awsSnowball: { title: 'AWS Snowball Edge availability change (AWS docs)', url: 'https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html' },
+  awsMigrationHub: { title: 'AWS Migration Hub availability change (AWS docs)', url: 'https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html' },
+  awsQDeveloper: { title: 'Amazon Q Developer IDE plugins end of support (AWS docs)', url: 'https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html' },
+  gVpc: { title: 'VPC networks: global networks, regional subnets (Google Cloud)', url: 'https://docs.cloud.google.com/vpc/docs/vpc' },
+  gDms: { title: 'Database Migration Service overview (Google Cloud)', url: 'https://docs.cloud.google.com/database-migration/docs/overview' },
+  gIotCore: { title: 'Cloud IoT API client library: IoT Core retired 16 Aug 2023 (Google Cloud)', url: 'https://docs.cloud.google.com/dotnet/docs/reference/Google.Cloud.Iot.V1/latest' },
+  gFlowLogs: { title: 'VPC Flow Logs (Google Cloud)', url: 'https://docs.cloud.google.com/vpc/docs/flow-logs' },
+  gRecommender: { title: 'Recommender key concepts: cost, performance, security and manageability (Google Cloud)', url: 'https://docs.cloud.google.com/recommender/docs/key-concepts' },
 } as const
 
 const c = (name: string, ...src: (keyof typeof SOURCES)[]): Cell => ({ name, src })
@@ -134,11 +154,12 @@ export const ROWS: EquivalentRow[] = [
     id: 'vmware', name: 'VMware in the cloud', category: 'compute',
     summary: 'Run a VMware vSphere environment on the provider’s hardware, managed with the usual VMware tools.',
     equivalents: {
-      aws: chk('Amazon Elastic VMware Service', 'Google’s table still says VMware Cloud on AWS; confirm the current AWS offering on its product page', 'gTable'),
+      aws: c('Amazon Elastic VMware Service (Amazon EVS)', 'awsEvs'),
       azure: c('Azure VMware Solution', 'msServices', 'gTable'),
       gcp: c('Google Cloud VMware Engine', 'gTable'),
       oci: chk('Oracle Cloud VMware Solution', 'not in Oracle’s mapping tables; cite the OCVS product page'),
     },
+    note: 'Google’s table still lists VMware Cloud on AWS, which Broadcom runs; Amazon EVS is AWS’s own service, generally available since August 2025.',
     links: { tools: ['vmware-exit-calculator'], guides: ['vmware-to-proxmox-migration'] },
   },
   {
@@ -192,7 +213,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('Amazon Elastic Container Registry (ECR)', 'msCompute', 'oAws'),
       azure: c('Azure Container Registry', 'msCompute', 'oAzure'),
-      gcp: chk('Artifact Registry', 'not in the part of Google’s table read; cite its product page'),
+      gcp: c('Artifact Registry', 'gArtifactRegistry'),
       oci: c('OCI Registry', 'oAws', 'oAzure'),
     },
   },
@@ -203,7 +224,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Fargate or AWS App Runner', 'msCompute', 'gTable'),
       azure: c('Azure Container Apps or Azure Container Instances', 'msCompute', 'gTable'),
       gcp: c('Cloud Run', 'gTable'),
-      oci: chk('OCI Container Instances', 'not in Oracle’s mapping tables; cite its product page'),
+      oci: c('OCI Container Instances', 'oContainerInstances'),
     },
     note: 'Azure Container Instances runs single containers on demand; Container Apps adds scaling, revisions and traffic splitting, which is closer to Cloud Run and App Runner.',
     links: { guides: ['gcp-cloud-run-deploy'], tools: ['dockerfile-generator'] },
@@ -314,10 +335,10 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('Amazon S3 Glacier Flexible Retrieval and S3 Glacier Deep Archive', 'msStorage', 'oAws'),
       azure: c('Azure Blob Storage archive tier', 'msStorage', 'oAzure'),
-      gcp: chk('Cloud Storage Archive storage class', 'cite Google’s storage classes page'),
+      gcp: c('Cloud Storage Archive storage class', 'gStorageClasses'),
       oci: c('OCI Archive Storage', 'oAws', 'oAzure'),
     },
-    note: 'Minimum storage periods and retrieval times differ: check them before moving backups.',
+    note: 'Minimum storage periods and retrieval differ: Google’s Archive class has a 365-day minimum but reads in milliseconds, while S3 Glacier Flexible Retrieval and Deep Archive and Azure’s archive tier need hours to restore (Google, Microsoft).',
   },
   {
     id: 'block-storage', name: 'Block storage (VM disks)', category: 'storage',
@@ -376,7 +397,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('AWS Backup', 'msStorage'),
       azure: c('Azure Backup', 'msStorage'),
-      gcp: chk('Backup and DR Service', 'cite Google’s Backup and DR product page'),
+      gcp: c('Backup and DR Service', 'gBackupDr'),
       oci: null,
     },
     links: { guides: ['aws-backup-plan-vault-lock'] },
@@ -385,7 +406,7 @@ export const ROWS: EquivalentRow[] = [
     id: 'bulk-data-transfer', name: 'Offline bulk data transfer', category: 'storage',
     summary: 'Ship a rugged storage device to move large amounts of data into the cloud.',
     equivalents: {
-      aws: { name: 'AWS Snowball Edge', src: ['msStorage'], status: 'closed-to-new', statusNote: 'Closed to new customers (Microsoft’s comparison notes this); check AWS’s current offering.', check: 'confirm on AWS’s Snowball page' },
+      aws: { name: 'AWS Snowball Edge (existing customers only)', src: ['msStorage', 'awsSnowball'], status: 'closed-to-new', statusNote: 'Closed to new customers since 7 November 2025; AWS points new customers to AWS DataSync, AWS Data Transfer Terminal or partners.' },
       azure: c('Azure Data Box', 'msStorage', 'gTable'),
       gcp: c('Transfer Appliance', 'gTable'),
       oci: c('OCI Roving Edge Infrastructure', 'oAws', 'oAzure'),
@@ -518,7 +539,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('AWS Database Migration Service', 'msDatabases', 'msAnalytics'),
       azure: c('Azure Database Migration Service', 'msDatabases', 'msAnalytics'),
-      gcp: chk('Database Migration Service', 'cite Google’s DMS product page'),
+      gcp: c('Database Migration Service', 'gDms'),
       oci: null,
     },
   },
@@ -544,7 +565,7 @@ export const ROWS: EquivalentRow[] = [
       oci: c('Virtual Cloud Network (VCN)', 'oAws', 'oAzure'),
     },
     note: 'AWS subnets live in one Availability Zone; Azure subnets span the region’s zones (Microsoft). Google VPC networks are global, with regional subnets.',
-    noteCheck: 'cite Google’s VPC overview for global networks and regional subnets',
+    // note sources: msNetworking, gVpc
     links: { tools: ['cidr-subnet-planner'], guides: ['aws-vpc-public-private-subnets-nat', 'gcp-vpc-private-subnets-nat'] },
   },
   {
@@ -631,7 +652,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Transit Gateway', 'msNetworking', 'gTable'),
       azure: c('Azure Virtual WAN', 'msNetworking', 'gTable'),
       gcp: c('Network Connectivity Center', 'gTable'),
-      oci: chk('OCI Dynamic Routing Gateway (DRG)', 'cite OCI networking docs'),
+      oci: c('OCI Dynamic Routing Gateway (DRG)', 'oDrg'),
     },
     note: 'Neither VPC peering nor VNet peering is transitive; Azure can also build a hub with a firewall or gateway in a hub VNet (Microsoft).',
   },
@@ -642,7 +663,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('AWS Network Firewall', 'msNetworking', 'msServices', 'gTable'),
       azure: c('Azure Firewall', 'msNetworking', 'msServices', 'gTable'),
       gcp: c('Cloud Next Generation Firewall (Cloud NGFW)', 'gTable'),
-      oci: chk('OCI Network Firewall', 'cite its product page'),
+      oci: c('OCI Network Firewall', 'oNetworkFirewall'),
     },
     links: { tools: ['firewall-rule-translator'] },
   },
@@ -673,7 +694,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('VPC Flow Logs', 'msNetworking'),
       azure: c('Virtual network flow logs', 'msNetworking'),
-      gcp: chk('VPC Flow Logs', 'cite Google’s VPC Flow Logs page'),
+      gcp: c('VPC Flow Logs', 'gFlowLogs'),
       oci: null,
     },
   },
@@ -916,12 +937,12 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('AWS CloudFormation and AWS Cloud Development Kit (CDK)', 'msServices', 'oAws'),
       azure: c('Azure Resource Manager templates and Bicep', 'msServices', 'oAzure'),
-      gcp: chk('Infrastructure Manager', 'not in the part of Google’s table read; cite its product page'),
+      gcp: c('Infrastructure Manager', 'gInfraManager'),
       oci: c('OCI Resource Manager', 'oAws', 'oAzure'),
     },
     note: 'Terraform works on all four and is often the practical common choice; OCI Resource Manager and Google’s Infrastructure Manager both run Terraform.',
-    noteCheck: 'cite OCI Resource Manager and Infrastructure Manager overviews (both Terraform-based)',
     links: { tools: ['iac-snippet-generator'], guides: ['terraform-s3-remote-state'] },
+    // note sources: gInfraManager, oResourceManager
   },
   {
     id: 'cost-management', name: 'Cost management', category: 'management',
@@ -940,7 +961,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('AWS Trusted Advisor', 'msServices'),
       azure: c('Azure Advisor', 'msServices'),
-      gcp: chk('Recommender', 'Google’s table maps Recommender to cost optimisation; confirm the wider scope on its page', 'gTable'),
+      gcp: c('Recommender', 'gTable', 'gRecommender'),
       oci: null,
     },
   },
@@ -1035,7 +1056,7 @@ export const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('Amazon Managed Streaming for Apache Kafka (MSK)', 'msAnalytics'),
       azure: c('Azure Event Hubs (Kafka endpoint)', 'msAnalytics'),
-      gcp: chk('Google Cloud Managed Service for Apache Kafka', 'cite its product page'),
+      gcp: c('Google Cloud Managed Service for Apache Kafka', 'gKafka'),
       oci: null,
     },
     note: 'Event Hubs speaks the Kafka protocol but isn’t a Kafka cluster, so some broker features are missing (Microsoft).',
@@ -1174,7 +1195,7 @@ export const ROWS: EquivalentRow[] = [
       aws: c('Amazon Bedrock', 'msAi'),
       azure: c('Microsoft Foundry', 'msAi'),
       gcp: c('Gemini Enterprise Agent Platform (formerly Vertex AI)', 'gAgentPlatform'),
-      oci: chk('OCI Generative AI', 'cite its product page'),
+      oci: c('OCI Generative AI', 'oGenAi'),
     },
     links: { tools: ['llm-cost-estimator', 'token-counter', 'tool-schema-builder'] },
   },
@@ -1182,7 +1203,7 @@ export const ROWS: EquivalentRow[] = [
     id: 'ml-platform', name: 'Machine learning platform', category: 'ai',
     summary: 'Build, train, tune and deploy your own machine learning models.',
     equivalents: {
-      aws: chk('Amazon SageMaker AI', 'Microsoft and Oracle still say Amazon SageMaker; confirm the current name on AWS’s page', 'msAi', 'oAws'),
+      aws: c('Amazon SageMaker AI', 'msAi', 'oAws', 'awsSageMakerAi'),
       azure: c('Azure Machine Learning', 'msAi', 'oAzure'),
       gcp: c('Gemini Enterprise Agent Platform (formerly Vertex AI)', 'gAgentPlatform'),
       oci: c('OCI Data Science', 'oAws', 'oAzure'),
@@ -1262,8 +1283,9 @@ export const ROWS: EquivalentRow[] = [
   {
     id: 'ai-coding-assistant', name: 'AI coding assistant', category: 'ai',
     summary: 'Code suggestions, chat and agents inside the editor.',
+    note: 'Amazon Q Developer’s IDE plugins reach end of support on 30 April 2027 and AWS directs users to Kiro; Q Developer stays in the AWS console. Google’s table still lists Q Developer.',
     equivalents: {
-      aws: chk('Amazon Q Developer', 'confirm current naming on AWS’s page (Kiro is a separate IDE)', 'gTable'),
+      aws: c('Kiro', 'awsQDeveloper'),
       azure: c('GitHub Copilot', 'gTable'),
       gcp: c('Gemini Code Assist', 'gTable'),
       oci: null,
@@ -1336,8 +1358,8 @@ export const ROWS: EquivalentRow[] = [
       gcp: null,
       oci: null,
     },
-    note: 'Google retired Cloud IoT Core in 2023 and has no direct replacement.',
-    noteCheck: 'cite Google’s IoT Core retirement notice',
+    note: 'Google retired Cloud IoT Core on 16 August 2023.',
+    // note source: gIotCore
   },
   {
     id: 'iot-edge', name: 'IoT edge runtime', category: 'iot',
@@ -1363,11 +1385,12 @@ export const ROWS: EquivalentRow[] = [
     id: 'migration-planning', name: 'Migration discovery and planning', category: 'migration',
     summary: 'Discover servers and apps, assess them and plan and track a move to the cloud.',
     equivalents: {
-      aws: chk('AWS Migration Hub and AWS Application Migration Service', 'Google maps Migration Hub; Microsoft maps Application Discovery Service to Azure Catalyst; confirm current AWS tooling', 'gTable'),
+      aws: c('AWS Transform', 'awsMigrationHub'),
       azure: c('Azure Migrate', 'gTable'),
       gcp: c('Migration Center', 'gTable'),
       oci: null,
     },
+    note: 'AWS Migration Hub closed to new customers on 7 November 2025; AWS points to AWS Transform instead. Google’s table still lists Migration Hub.',
     links: { tools: ['vmware-exit-calculator'] },
   },
   {
