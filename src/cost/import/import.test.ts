@@ -115,4 +115,18 @@ describe('commitment end dates', () => {
     expect(r).toMatchObject({ ok: false, error: expect.stringMatching(/isn’t a Google Cloud billing export/) })
   }, 60_000)
 
+  it('OCI cost report (CSV.gz): corrections are their own rows, tags gathered, to the penny', async () => {
+    const e = await nodeEngine()
+    const r = await importFile(e, 'oci-nov', new Uint8Array(gzipSync(fixture('oci-cost-report.csv'))))
+    if (!r.ok) throw new Error(r.error)
+    expect(r.format).toBe('oci-cost')
+    expect(r.reconciliation).toMatchObject({ fileTotal: '0.2817000000', importedTotal: '0.2817000000', currency: 'GBP', rows: 5, undatedRows: 0 })
+    expect(r.periods).toEqual(['2026-11'])
+    const corr = await e.query("SELECT COUNT(*)::INTEGER n, SUM(BilledCost)::VARCHAR c FROM costs WHERE ChargeClass = 'Correction'")
+    expect(corr).toEqual([{ n: 2, c: '-0.0250000000' }])
+    const vm = await e.query("SELECT ProviderName p, SubAccountName a, ServiceName s, RegionId r, Tags t, ChargePeriodStart::VARCHAR d FROM costs WHERE ChargeClass IS NULL AND ServiceName = 'COMPUTE'")
+    expect(vm).toEqual([{ p: 'Oracle Cloud Infrastructure', a: 'web-prod', s: 'COMPUTE', r: 'uk-london-1', t: '{"Oracle-Tags.CreatedBy":"alex@contoso.example","Contoso.Team":"web"}', d: '2026-11-01 00:00:00' }])
+    expect((await e.query("SELECT Tags t FROM costs WHERE ServiceName = 'OBJECT_STORAGE'"))[0]).toEqual({ t: null })
+  }, 60_000)
+
 })

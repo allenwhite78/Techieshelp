@@ -2,7 +2,7 @@
 
 How each supported export becomes the studio's `costs` table (FOCUS column names). Code: `mappings.ts`. **Every source column used in the code is named here** (`mappings.test.ts` checks), with the provider's documentation and the date it was last checked. Change both together, bump the version, and re-check the links.
 
-Version 3, 16 Dec 2026 (adds the Google Cloud billing export). Version 2, 14 Dec 2026 (adds x_CommitmentEndDate). Version 1, 14 Dec 2026. Checked by build chat 1 on 14 Dec 2026.
+Version 4, 16 Dec 2026 (adds OCI cost reports). Version 3, 16 Dec 2026 (adds the Google Cloud billing export). Version 2, 14 Dec 2026 (adds x_CommitmentEndDate). Version 1, 14 Dec 2026. Checked by build chat 1 on 14 Dec 2026.
 
 ## Rules for every format
 
@@ -144,3 +144,28 @@ Sources (checked 16 Dec 2026):
 | InvoiceId, x_CommitmentEndDate | not in the export |
 
 Known limits: commitment fees appear as ordinary usage lines (SKUs named "Commitment …"), so the commitments view shows committed use discount credits, not the fees; and committed use discount end dates aren't in the export, so the reader enters them. Google's own FOCUS export to BigQuery (`gcp_billing_export_focus_…`, https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export) is read as a FOCUS file instead; export it as Parquet so its nested fields survive.
+
+## OCI cost report
+
+Source: https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costusagereportsoverview.htm (checked 16 Dec 2026). The files are `.csv.gz`, one per six hours (split at a million records), on OCI's Cost and Usage Reports page. OCI's **FOCUS reports** from the same page are read as FOCUS files.
+
+| FOCUS column | OCI source |
+|---|---|
+| ProviderName | "Oracle Cloud Infrastructure" |
+| BillingAccountId | lineItem/tenantId (the report has no account name) |
+| SubAccountId, SubAccountName | product/compartmentId, product/compartmentName |
+| BillingCurrency | cost/currencyCode |
+| BillingPeriodStart | the first day of the month of lineItem/intervalUsageStart (the report has no billing period column) |
+| ChargePeriodStart, ChargePeriodEnd | lineItem/intervalUsageStart, lineItem/intervalUsageEnd |
+| ChargeCategory | Usage (the report lists usage only) |
+| ChargeClass | "Correction" where lineItem/isCorrection is true. Corrections are new rows; lineItem/backReferenceNo points at the line they amend, so summing every row gives the corrected total |
+| ChargeDescription | product/description |
+| ServiceName | product/service |
+| RegionId | product/region |
+| ResourceId | product/resourceId (an OCID; no separate name) |
+| Tags | every `tags/` column with a value, as one JSON object keyed by `<namespace>.<key>` |
+| ConsumedQuantity, ConsumedUnit | usage/billedQuantity, cost/skuUnitDescription (else cost/billingUnitReadable) |
+| **BilledCost** (reconciles), **EffectiveCost** | cost/myCost (OCI: billed quantity × unit price, overage included; cost/myCostOverage is part of it, not added) |
+| ListCost, InvoiceId, commitments | not in the report |
+
+x_ChargeKind: corrections → refund, as for FOCUS corrections; everything else → usage. Known limits: the report has no list price, invoice or commitment columns, and no taxes; credits and taxes are on the invoice.

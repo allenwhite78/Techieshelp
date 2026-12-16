@@ -26,7 +26,7 @@ export async function GET() {
     ...apps.filter((a) => a.status === 'live' || a.status === 'beta').map((a) => `- [${a.name}](${absoluteUrl(`/apps/${a.slug}.md`)}): ${a.tagline.replace(/\s+/g, ' ')}`),
     `- [Diagram Studio](${absoluteUrl('/diagram-studio.md')}): a free architecture diagram editor that runs in the browser, with ready-made templates`,
     `- [IT Calendar](${absoluteUrl('/apps/it-deadline-calendar.md')}): a free studio for end-of-support, release and compliance dates for the products you run, with a zoomable lifecycle timeline and calendar feeds`,
-    `- [Cloud Cost Explorer](${absoluteUrl('/apps/cloud-cost-explorer.md')}): a free studio (Beta) for AWS, Azure and Google Cloud cost exports (FOCUS, CUR 2.0, Azure cost details, the Google Cloud billing export), month after month, analysed in the browser without uploading the bill`,
+    `- [Cloud Cost Explorer](${absoluteUrl('/apps/cloud-cost-explorer.md')}): a free studio (Beta) for AWS, Azure and Google Cloud cost exports (FOCUS, CUR 2.0, Azure cost details, the Google Cloud billing export, OCI cost reports), month after month, analysed in the browser without uploading the bill`,
     `- [All studios](${absoluteUrl('/studios')}): Diagram Studio, the IT Calendar, Cloud Cost Explorer and Patch Tuesday, free and in the browser`,
     `- [This month in IT](${absoluteUrl('/this-month-in-it')}): this month's IT end-of-support dates, major releases, regulation deadlines and Patch Tuesday, with sources`,
     `- [End of support by product](${absoluteUrl('/end-of-support')}): version-by-version support dates for Windows Server, SQL Server, VMware ESXi, Ubuntu, Kubernetes and more`,
