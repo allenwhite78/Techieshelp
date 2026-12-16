@@ -1156,15 +1156,16 @@ table.result.mb-table td { white-space: normal; }
 .pl-list li button.on, .pl-list li button:hover { border-color: var(--line); background: rgb(var(--tint) / 0.04); }
 @media (max-width: 800px) { .pl-layout { grid-template-columns: 1fr; } .pl-list ul { max-height: 280px; } }
 /* Home Assistant, ESPHome, OT segmentation rows */
-.ha-projects { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
-.ha-projects > summary { cursor: pointer; font-weight: 600; font-size: 15px; }
-.ha-projects[open] > summary { margin-bottom: 6px; }
-.ha-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-.ha-msg { font-size: 14px; margin: 6px 0; } .ha-msg.ok { color: var(--lime); } .ha-msg.warn { color: var(--amber); }
-.ha-proj-table { width: 100%; font-size: 14px; border-collapse: collapse; }
-.ha-proj-table td, .ha-proj-table th { padding: 4px 6px; border-top: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
-.ha-proj-acts { white-space: nowrap; text-align: right !important; }
-.ha-shared { margin: 0 0 12px; } .ha-shared p { margin: 4px 0; }
+/* Save and share panel (src/apps/kit/ProjectsPanel.tsx) */
+.ws-projects { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin: 0 0 12px; }
+.ws-projects > summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.ws-projects[open] > summary { margin-bottom: 6px; }
+.ws-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-msg { font-size: 14px; margin: 6px 0; } .ws-msg.ok { color: var(--lime); } .ws-msg.warn { color: var(--amber); }
+.ws-table { width: 100%; font-size: 14px; border-collapse: collapse; }
+.ws-table td, .ws-table th { padding: 4px 6px; border-top: 1px solid var(--line); text-align: left; overflow-wrap: anywhere; }
+.ws-acts { white-space: nowrap; text-align: right !important; }
+.ws-shared { margin: 0 0 12px; } .ws-shared p { margin: 4px 0; }
 .ha-ref h3 { margin-top: 18px; }
 .ha-ref-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 .ha-ref-table th, .ha-ref-table td { text-align: left; padding: 7px 12px; border-top: 1px solid var(--line); vertical-align: top; }

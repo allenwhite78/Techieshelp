@@ -13,7 +13,8 @@ import {
 } from './HomeAssistant.scripts.logic'
 import { HELPER_EXAMPLES, HELPER_GROUPS, helperChecks, helperId, helperYamlX, normaliseHelper, type HelperX } from './HomeAssistant.helpers.logic'
 import { ConfigTab, type ConfigState } from './HomeAssistant.config'
-import { ProjectsPanel } from './HomeAssistant.workspace'
+import { ProjectsPanel } from './kit/ProjectsPanel'
+import type { WorkspaceSpec } from './kit/workspace'
 import { DashboardTab } from './HomeAssistant.dashboard'
 import { KIND_LABEL, checkPaste, parseEntityList, unknownIn } from './HomeAssistant.paste.logic'
 import type { View } from './HomeAssistant.dashboard.logic'
@@ -22,6 +23,8 @@ import { SNIPPETS, TEMPLATE_EXAMPLES, TPL_LABEL, normaliseTpl, templateChecks, t
 const TOOL = 'home-assistant-yaml'
 type St = { a: Automation; sensor: Sensor; helper: Helper | HelperX; script?: Script; bp?: { inputs: BpInput[]; meta: BpMeta }; tpl?: TemplateEntity; dash?: View; config?: ConfigState }
 const INIT: St = { a: EMPTY, sensor: SENSOR_SAMPLES[0].s, helper: { kind: 'input_boolean', name: 'Guest mode', min: '0', max: '100', step: '1', duration: '00:05:00', options: 'Home, Away, Night' }, script: SCRIPT_EXAMPLES[0]!.s, bp: { inputs: [], meta: EMPTY_META }, tpl: TEMPLATE_EXAMPLES[0]!.t }
+/** Workspace files and share links (#ha=…) for this tool. */
+const WORKSPACE: WorkspaceSpec = { kind: 'techieshelp-home-assistant-workspace', hash: 'ha', toolName: 'Home Assistant YAML Generator', fileTag: 'ha' }
 /** The state keys a workspace file or share link may set. */
 const ST_KEYS = ['a', 'sensor', 'helper', 'script', 'bp', 'tpl', 'dash', 'config'] as const
 type Tab = 'auto' | 'script' | 'blueprint' | 'sensor' | 'helper' | 'dash' | 'config' | 'check'
@@ -344,7 +347,7 @@ export default function HomeAssistant(_: ToolProps) {
           {groups.map((g) => <optgroup key={g} label={g}>{EXAMPLES.filter((x) => x.group === g).map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}</optgroup>)}
         </select>
       </ToolBar>
-      <ProjectsPanel<St> state={st} keys={ST_KEYS} onOpen={(s) => setSt({ ...INIT, ...s })} />
+      <ProjectsPanel<St> tool={TOOL} spec={WORKSPACE} state={st} keys={ST_KEYS} onOpen={(s) => setSt({ ...INIT, ...s })} secretsNote="The workspace file includes any passwords or tokens you typed on the Configuration tab, so keep it private. Share links leave those out, and your zone locations too." />
       <Segmented label="What to build" value={tab} onChange={setTab} options={[{ value: 'auto', label: 'Automation' }, { value: 'script', label: 'Script' }, { value: 'blueprint', label: 'Blueprint' }, { value: 'sensor', label: 'Template' }, { value: 'helper', label: 'Helper' }, { value: 'dash', label: 'Dashboard' }, { value: 'config', label: 'Configuration' }, { value: 'check', label: 'Check or upgrade' }]} />
 
       {tab === 'auto' && (

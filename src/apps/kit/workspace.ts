@@ -1,12 +1,23 @@
 /**
- * Home Assistant YAML Generator: save and share (smart home handoff §1.9).
+ * Save and share for builder tools (smart home handoff §1.9 and §2.8), shared by every tool that uses it:
  * - Named projects are kept in this browser only.
  * - A workspace file (.json) holds everything, for backup or moving to another browser.
- * - A share link puts the workspace in the URL fragment (#ha=…), which browsers never send to a server.
- *   Before it goes into a link, credentials and zone coordinates are taken out, and the reader is told what was.
+ * - A share link puts the workspace in the URL fragment (#<hash>=…), which browsers never send to a server.
+ *   Before it goes into a link, credentials and home coordinates are taken out, and the reader is told what was.
  */
 
-export const WORKSPACE_KIND = 'techieshelp-home-assistant-workspace'
+/** What makes one tool's workspaces its own: the file's kind, the link's fragment key and the names used. */
+export type WorkspaceSpec = {
+  /** Written into workspace files and checked on open, e.g. "techieshelp-home-assistant-workspace". */
+  kind: string
+  /** The fragment key for share links: #<hash>=… Lower case letters only. */
+  hash: string
+  /** The tool's name, for messages ("That isn’t a … workspace file"). */
+  toolName: string
+  /** File name ending: <name>.<fileTag>-workspace.json */
+  fileTag: string
+}
+
 export const WORKSPACE_VERSION = 1
 /** Workspace files and share links bigger than this are refused (a sensible ceiling for one person's YAML). */
 export const MAX_WORKSPACE_BYTES = 512 * 1024
@@ -16,24 +27,24 @@ export const MAX_SHARE_LENGTH = 16000
 export const MAX_PROJECTS = 50
 
 export type Workspace<S> = { name: string; savedAt: string; state: S }
-export type WorkspaceFile<S> = { kind: typeof WORKSPACE_KIND; version: number; name: string; savedAt: string; state: S }
+export type WorkspaceFile<S> = { kind: string; version: number; name: string; savedAt: string; state: S }
 
 const isObj = (x: unknown): x is Record<string, unknown> => !!x && typeof x === 'object' && !Array.isArray(x)
 const cleanName = (s: unknown, fallback = 'Untitled project') => (typeof s === 'string' && s.trim() ? s.trim().replace(/[\u0000-\u001f]/g, '').slice(0, 80) : fallback)
 
-export function workspaceFile<S>(name: string, state: S, now = new Date()): string {
-  const f: WorkspaceFile<S> = { kind: WORKSPACE_KIND, version: WORKSPACE_VERSION, name: cleanName(name), savedAt: now.toISOString(), state }
+export function workspaceFile<S>(spec: WorkspaceSpec, name: string, state: S, now = new Date()): string {
+  const f: WorkspaceFile<S> = { kind: spec.kind, version: WORKSPACE_VERSION, name: cleanName(name), savedAt: now.toISOString(), state }
   return `${JSON.stringify(f, null, 2)}\n`
 }
 
 export type ParseResult<S> = { ok: true; ws: Workspace<S> } | { ok: false; error: string }
 
 /** Reads a workspace file. Only the tool's own state keys are kept; anything else in the file is ignored. */
-export function parseWorkspaceFile<S extends Record<string, unknown>>(text: string, keys: readonly (keyof S)[]): ParseResult<S> {
+export function parseWorkspaceFile<S extends Record<string, unknown>>(spec: WorkspaceSpec, text: string, keys: readonly (keyof S)[]): ParseResult<S> {
   if (new Blob([text]).size > MAX_WORKSPACE_BYTES) return { ok: false, error: 'That file is too big to be a workspace from this tool (over 512 KB).' }
   let raw: unknown
   try { raw = JSON.parse(text) } catch { return { ok: false, error: 'That file isn’t valid JSON.' } }
-  if (!isObj(raw) || raw.kind !== WORKSPACE_KIND) return { ok: false, error: 'That isn’t a Home Assistant YAML Generator workspace file.' }
+  if (!isObj(raw) || raw.kind !== spec.kind) return { ok: false, error: `That isn’t a ${spec.toolName} workspace file.` }
   if (typeof raw.version !== 'number' || raw.version > WORKSPACE_VERSION) return { ok: false, error: 'That workspace was saved by a newer version of this tool. Reload the page and try again.' }
   if (!isObj(raw.state)) return { ok: false, error: 'That workspace file has no saved state.' }
   const state = pick<S>(raw.state, keys)
@@ -97,17 +108,17 @@ export function scrubNote(r: Scrubbed): string {
 
 export type ShareLink = { ok: true; hash: string; note: string } | { ok: false; error: string }
 
-/** #ha=… for the current workspace, or why it can't be a link. */
-export function shareHash<S>(name: string, state: S): ShareLink {
+/** #<hash>=… for the current workspace, or why it can't be a link. */
+export function shareHash<S>(spec: WorkspaceSpec, name: string, state: S): ShareLink {
   const { state: safe, removed } = scrub(state)
-  const hash = `#ha=${b64url(JSON.stringify({ n: cleanName(name, ''), s: safe }))}`
+  const hash = `#${spec.hash}=${b64url(JSON.stringify({ n: cleanName(name, ''), s: safe }))}`
   if (hash.length > MAX_SHARE_LENGTH) return { ok: false, error: 'This workspace is too big for a link. Download the workspace file and send that instead.' }
   return { ok: true, hash, note: scrubNote(removed) }
 }
 
-/** Reads #ha=… (or returns null for any other fragment, such as a plain #anchor). */
-export function readShareHash<S extends Record<string, unknown>>(hash: string, keys: readonly (keyof S)[]): Workspace<S> | null {
-  const m = /^#ha=([A-Za-z0-9_-]{1,20000})$/.exec(hash)
+/** Reads #<hash>=… (or returns null for any other fragment, such as a plain #anchor). */
+export function readShareHash<S extends Record<string, unknown>>(spec: WorkspaceSpec, hash: string, keys: readonly (keyof S)[]): Workspace<S> | null {
+  const m = new RegExp(`^#${spec.hash}=([A-Za-z0-9_-]{1,20000})$`).exec(hash)
   if (!m) return null
   try {
     const raw = JSON.parse(unb64url(m[1]!)) as unknown
@@ -142,4 +153,4 @@ export function upsertProject<S>(list: ProjectList<S>, name: string, state: S, n
 
 export const removeProject = <S>(list: ProjectList<S>, name: string): ProjectList<S> => list.filter((p) => p.name !== name)
 
-export const fileNameFor = (name: string) => `${(cleanName(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'home-assistant')}.ha-workspace.json`
+export const fileNameFor = (spec: WorkspaceSpec, name: string) => `${cleanName(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'untitled-project'}.${spec.fileTag}-workspace.json`
