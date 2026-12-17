@@ -74,6 +74,20 @@ import * as GraphPerms from '../apps/GraphPerms.data'
 import * as Acl from '../apps/LinuxAcl.logic'
 import * as PsAdmin from '../apps/PowerShellBuilder.logic'
 import * as Copy from '../apps/CopyCommandBuilder.logic'
+import * as Rightsize from '../apps/Rightsize.logic'
+import * as Reservation from '../apps/Reservation.logic'
+import * as VmwareExit from '../apps/VmwareExit.logic'
+import * as Tco from '../apps/TcoCalc.logic'
+import * as Shutdown from '../apps/ShutdownSavings.logic'
+import * as Tiering from '../apps/StorageTiering.logic'
+import * as BackupCalc from '../apps/Backup.logic'
+import * as EgressCalc from '../apps/Egress.logic'
+import * as LlmCost from '../apps/LlmCost.logic'
+import * as LlmVram from '../apps/LlmVram.logic'
+import * as Tokens from '../apps/TokenCounter.logic'
+import * as VmSizes from '../apps/VmSizes.logic'
+import * as VmSizeData from '../apps/VmSizes.data'
+import * as Ups from '../apps/Ups.logic'
 import { pluginChecks as homebridgePluginChecks } from '../apps/Homebridge.plugins'
 import { calendarData } from '../itcal/data'
 import importedCalendar from '../itcal/data/endoflife.json'
@@ -134,6 +148,10 @@ function issueLines(list: { level?: string; msg?: string; text?: string; field?:
   return ['Checks:', ...[...list].sort((a, b) => Number(b.level === 'error') - Number(a.level === 'error')).map((x) => `- ${(x.level ?? 'warn').toUpperCase()}: ${x.msg ?? x.text ?? ''}${x.field ? ` (${String(x.field)})` : ''}`)]
 }
 const hasErrors = (list: { level?: string }[]) => list.some((x) => x.level === 'error')
+
+/** Money and number formats for the sizing and cost tools (batch 3). */
+const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`
+const num = (n: number, dp = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: dp, minimumFractionDigits: 0 })
 
 const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'for', 'and', 'or', 'in', 'on', 'my', 'all', 'how', 'do', 'i', 'can', 'with'])
 /**
@@ -1278,6 +1296,209 @@ export const MCP_TOOLS: McpTool[] = [
         ? Copy.buildRsync(merged<Copy.RsyncOpts>({ src: S.sSrc, dst: S.sDst, contents: S.sContents, archive: S.sArchive, verbose: S.sVerbose, human: S.sHuman, compress: S.sCompress, progress: S.sProgress, del: S.sDel, dryRun: S.sDry, checksum: S.sChecksum, perms: S.sPerms, sshPort: S.sPort, sshKey: S.sKey, bwlimit: S.sBw, excludes: S.sEx, backupDir: S.sBackup }, rsync as Record<string, unknown>))
         : Copy.buildRobocopy(merged<Copy.RoboOpts>({ src: S.rSrc, dst: S.rDst, files: S.rFiles, mode: S.rMode as Copy.RoboOpts['mode'], emptyDirs: S.rEmpty, restart: S.rRestart as Copy.RoboOpts['restart'], threads: S.rThreads, retries: S.rRetries, wait: S.rWait, copyAll: S.rCopyAll, dirTimestamps: S.rDirTs, excludeDirs: S.rXd, excludeFiles: S.rXf, skipJunctions: S.rXj, skipOlder: S.rXo, fft: S.rFft, dryRun: S.rDry, log: S.rLog, appendLog: S.rAppend, tee: S.rTee }, robocopy as Record<string, unknown>))
       return lines(b.command, '', 'Flags:', ...b.flags.map((f) => `- ${f.flag}: ${f.meaning}`), ...(b.warnings.length ? ['', 'Warnings:', ...b.warnings.map((w) => `- ${w}`)] : []))
+    },
+  }),
+  /* ---------------------------------------------------------------- Cost and sizing (MCP batch 3) */
+  tool({
+    name: 'size_virtualisation_hosts',
+    slug: 'vm-rightsizing-calculator',
+    title: 'Virtualisation host sizing',
+    description: 'Works out how many hypervisor hosts a set of VMs needs (by CPU, RAM and storage, with right-sizing from real utilisation, overcommit ratios, headroom and N+x spares), and the physical cores to license for Windows Server and VMware. Unset fields keep the web tool’s example estate.',
+    input: optionsFrom(Rightsize.DEFAULTS, {}, { cpuUtil: 'Average peak CPU % across VMs', ramUtil: '% of allocated RAM in use', ratio: 'vCPU per physical core', headroom: '% kept free', spares: 'Spare hosts (N+x)', hostStorageTB: 'Usable storage per host for HCI; 0 = external storage' }),
+    run: (a) => {
+      const r = Rightsize.size(merged(Rightsize.DEFAULTS, a))
+      return lines(
+        `Hosts: ${r.total} (${r.hosts} for the load + spares), limited by ${r.bound}`,
+        `Needed after right-sizing: ${num(r.vcpus)} vCPU, ${num(r.ramGB)} GB RAM`,
+        `Hosts by CPU ${r.byCpu}, by RAM ${r.byRam}${r.byStorage ? `, by storage ${r.byStorage}` : ''}`,
+        `Use per host at that size: CPU ${num(r.cpuUsePct)}%, RAM ${num(r.ramUsePct)}%; about ${num(r.vmsPerHost)} VMs per host`,
+        `Physical cores: ${num(r.physCores)}; to license: Windows Server ${num(r.windowsCores)} cores, VMware ${num(r.vmwareCores)} cores`,
+      )
+    },
+  }),
+  tool({
+    name: 'compare_reservations',
+    slug: 'reservation-breakeven',
+    title: 'Reserved instance and savings plan break-even',
+    description: 'Compares on-demand, 1-year and 3-year commitments (reserved instances or savings plans) for an hourly price: cost over the term, effective hourly rate, saving, and the minimum usage at which each commitment pays off. Discounts are what you enter; check your provider’s price for the instance.',
+    input: optionsFrom(Reservation.DEFAULTS, {}, { hourly: 'On-demand price per instance hour', discount1: '% off for 1 year', discount3: '% off for 3 years', upfrontPct: '% paid up front', expectedUse: '% of hours it will actually run' }),
+    run: (a) => {
+      const opts = Reservation.compare(merged(Reservation.DEFAULTS, a))
+      return lines('Compared over 3 years:', ...opts.map((o) => `${o.name}: ${usd(o.costOverTerm)}${o.upfront ? ` (${usd(o.upfront)} up front)` : ''}, effective ${'$'}${o.effectiveHourly.toFixed(4)}/h${o.key !== 'od' ? `, saves ${usd(o.savingVsOd)}, pays off above ${num(o.breakEvenUse)}% use` : ''}`))
+    },
+  }),
+  tool({
+    name: 'compare_vmware_exit',
+    slug: 'vmware-exit-calculator',
+    title: 'VMware exit cost comparison',
+    description: `Compares the cost of staying on VMware (VCF or VVF per-core subscriptions, 72-core minimum) with moving to Hyper-V, Proxmox VE or the cloud over a number of years: licences, hardware refresh, migration effort and training. List prices last checked ${VmwareExit.LAST_CHECKED}; enter your own quotes where you have them.`,
+    input: optionsFrom(VmwareExit.DEFAULTS, { bundle: ['vcf', 'vvf'], proxmoxTier: Object.keys(VmwareExit.PROXMOX_EUR) }, { vmwarePrice: 'USD per core per year; 0 = list price', cloudVcpuMonth: 'USD per vCPU per month after reservations' }),
+    run: (a) => {
+      const i = merged(VmwareExit.DEFAULTS, a)
+      const opts = VmwareExit.calculate(i)
+      const best = VmwareExit.cheapest(opts)
+      const c = VmwareExit.vmwareCores(i)
+      return lines(
+        `Over ${i.years} years (prices last checked ${VmwareExit.LAST_CHECKED}). VMware cores billed: ${c.billable}${c.reason ? ` (${c.reason})` : ''}.`, '',
+        ...opts.flatMap((o) => [`## ${o.name}: ${usd(o.total)}${o.key === best.key ? ' (cheapest)' : ''}`, `${usd(o.perYear)} a year plus ${usd(o.oneOff)} one-off`, ...o.lines.map((l) => `- ${l.label}: ${usd(l.amount)}`), ...o.notes.map((n) => `Note: ${n}`), '']),
+      )
+    },
+  }),
+  tool({
+    name: 'compare_cloud_onprem_tco',
+    slug: 'cloud-vs-onprem-tco',
+    title: 'Cloud vs on-premises TCO',
+    description: 'Projects the year-by-year and cumulative total cost of running workloads on-premises (servers and refresh, power with PUE, space, support, licences, network, staff) against the cloud (compute with commitment discounts, storage, egress, support, licences, migration, staff), and the year one becomes cheaper. Unset fields keep the web tool’s example.',
+    input: optionsFrom(Tco.DEFAULTS),
+    run: (a) => {
+      const ys = Tco.project(merged(Tco.DEFAULTS, a))
+      const x = Tco.crossover(ys)
+      const last = ys[ys.length - 1]!
+      return lines(
+        ...ys.map((y) => `Year ${y.year}: on-premises ${usd(y.onPrem)} (total ${usd(y.onPremCum)}), cloud ${usd(y.cloud)} (total ${usd(y.cloudCum)})`), '',
+        `After ${last.year} years: ${last.cloudCum < last.onPremCum ? `cloud is cheaper by ${usd(last.onPremCum - last.cloudCum)}` : `on-premises is cheaper by ${usd(last.cloudCum - last.onPremCum)}`}.`,
+        x ? `The cumulative totals cross in year ${x.year}; ${x.cheaper === 'cloud' ? 'cloud' : 'on-premises'} is cheaper from then.` : 'The cumulative totals don’t cross in this period.',
+      )
+    },
+  }),
+  tool({
+    name: 'estimate_shutdown_savings',
+    slug: 'dev-test-shutdown-savings',
+    title: 'Dev/test shutdown schedule savings',
+    description: 'Works out what switching dev and test VMs off outside working hours saves, and writes the Azure auto-shutdown/automation and AWS Instance Scheduler set-up for the schedule.',
+    input: optionsFrom(Shutdown.DEFAULTS, {}, { hourly: 'Compute price per VM hour', storageMonthly: 'Disk cost per VM per month (still paid when off)', start: 'HH:MM', end: 'HH:MM', days: '1-5 = Monday to Friday, 1-6, or 0-6', tz: 'IANA time zone', currency: 'Symbol for the output' }),
+    run: (a) => {
+      const i = merged(Shutdown.DEFAULTS, a)
+      const bad = Shutdown.check(i)
+      if (bad.length) return fail(bad.map((x) => `${x.field}: ${x.msg}`).join('; '))
+      const r = Shutdown.calc(i)
+      const m = (n: number) => `${i.currency}${Math.round(n).toLocaleString('en-GB')}`
+      const st = Shutdown.setup(i) as unknown
+      return lines(`On ${num(r.onHoursWeek)} hours a week, off ${num(r.offHoursWeek)}.`, `Monthly: ${m(r.before)} always on → ${m(r.after)} on the schedule; saves ${m(r.monthlySaving)} a month, ${m(r.annualSaving)} a year (${num(r.savingPct)}%).`, '', typeof st === 'string' ? st : Object.entries(st as Record<string, string>).map(([k, v]) => `## ${k === 'aws' ? 'AWS' : k === 'azure' ? 'Azure' : k}\n${v}`).join('\n\n'))
+    },
+  }),
+  tool({
+    name: 'plan_storage_tiering',
+    slug: 'storage-lifecycle-savings',
+    title: 'Storage lifecycle tiering savings',
+    description: 'Estimates what moving ageing object storage to cool, cold and archive tiers saves on Azure Blob or Amazon S3 (with retrieval costs), and writes the lifecycle policy JSON and the command to apply it.',
+    input: optionsFrom(Tiering.DEFAULTS, { cloud: ['azure', 'aws'] }, { pct0_30: '% of data 0–30 days old', pct30_90: '% 30–90 days', pct90_180: '% 90–180 days', pct180: '% older than 180 days', readPctCold: '% of tiered data read back each month', deleteAfter: 'Days; 0 = keep' }),
+    run: (a) => {
+      const i = merged(Tiering.DEFAULTS, a)
+      const bad = Tiering.check(i)
+      if (bad.length) return fail(bad.map((x) => `${x.field}: ${x.msg}`).join('; '))
+      const r = Tiering.calc(i)
+      const m = (n: number) => `${'$'}${Math.round(n).toLocaleString('en-US')}`
+      return lines(`Monthly: ${m(r.before)} all hot → ${m(r.after)} tiered (${m(r.storage)} storage + ${m(r.retrieval)} retrieval); saves ${m(r.monthlySaving)} a month, ${m(r.annualSaving)} a year (${num(r.pct)}%).`, `Data by tier (GB): ${Object.entries(r.byTier).map(([k, v]) => `${k} ${num(v)}`).join(', ')}`, '', '# Lifecycle policy', Tiering.policy(i), '', '# Apply', Tiering.applyCommand(i))
+    },
+  }),
+  tool({
+    name: 'estimate_backup_storage',
+    slug: 'backup-retention-calculator',
+    title: 'Backup storage and retention calculator',
+    description: 'Estimates backup repository size for a retention scheme (simple days or GFS daily/weekly/monthly/yearly, full copies or block clone), with data reduction, growth, an offsite copy, and how long full and incremental backups take over a link.',
+    input: optionsFrom(BackupCalc.DEFAULTS, { scheme: ['simple', 'gfs'], storage: ['full-copies', 'block-clone'] }, { changePct: 'Daily change, % of data', reduction: 'Compression and dedupe ratio, e.g. 2 halves it', mbps: 'Link speed in Mbit/s', linkEfficiency: '% of the link usable' }),
+    run: (a) => {
+      const r = BackupCalc.estimate(merged(BackupCalc.DEFAULTS, a))
+      return lines(`Repository: ${num(r.totalTB, 1)} TB for ${r.points} restore points (full ${num(r.fullTB, 1)} TB, each incremental ${num(r.incTB, 2)} TB); plus ${num(r.growthTB, 1)} TB a year from growth.`, ...r.breakdown.map((b) => `- ${b.label}: ${num(b.tb, 1)} TB`), `Transfer: a full takes ${BackupCalc.fmtHours(r.fullHours)}, an incremental ${BackupCalc.fmtHours(r.incHours)}.`)
+    },
+  }),
+  tool({
+    name: 'estimate_egress_cost',
+    slug: 'egress-cost-estimator',
+    title: 'Cloud data transfer (egress) cost',
+    description: `Estimates monthly data transfer charges on AWS and Azure: internet egress (tiered), cross-zone, inter-region and NAT gateway processing. Prices last checked ${EgressCalc.LAST_CHECKED}.`,
+    input: { internetTB: z.number().min(0).max(100_000).default(20), crossZoneTB: z.number().min(0).max(100_000).default(10), interRegionTB: z.number().min(0).max(100_000).default(2), otherContinent: z.boolean().default(false), natTB: z.number().min(0).max(100_000).default(5) },
+    run: (f) => lines(`Monthly, prices last checked ${EgressCalc.LAST_CHECKED}:`, ...(['aws', 'azure'] as const).map((p) => { const r = EgressCalc.monthly(p, f as EgressCalc.Flows); return `${p === 'aws' ? 'AWS' : 'Azure'}: ${usd(r.total)} (internet ${usd(r.internet)}, cross-zone ${usd(r.crossZone)}, inter-region ${usd(r.interRegion)}, NAT ${usd(r.nat)})` })),
+  }),
+  tool({
+    name: 'estimate_llm_cost',
+    slug: 'llm-cost-estimator',
+    title: 'LLM API cost estimator',
+    description: `Estimates monthly LLM API cost per model (Anthropic, OpenAI, Google) from tokens per request, cached share, requests per day and batch use, cheapest first. List prices last checked ${LlmCost.LAST_CHECKED}.`,
+    input: { inputTokens: z.number().int().min(0).max(10_000_000).default(3000), outputTokens: z.number().int().min(0).max(1_000_000).default(400), cachedPct: z.number().min(0).max(100).default(60), requestsPerDay: z.number().min(0).max(100_000_000).default(2000), daysPerMonth: z.number().min(1).max(31).default(30), batch: z.boolean().default(false), providers: z.array(z.enum(['Anthropic', 'OpenAI', 'Google'])).optional() },
+    run: ({ providers, ...u }) => {
+      const want = (providers as string[] | undefined) ?? ['Anthropic', 'OpenAI', 'Google']
+      const rows = LlmCost.compareAll(LlmCost.MODELS.filter((m) => want.includes(m.provider)), u as LlmCost.Usage).sort((x, y) => x.monthly - y.monthly)
+      return lines(`Per month, list prices last checked ${LlmCost.LAST_CHECKED}:`, ...rows.map((e) => `- ${e.model.provider} ${e.model.name}: ${LlmCost.formatUsd(e.monthly)} a month (${LlmCost.formatUsd(e.perRequest)} per request)${e.longContext ? ', long-context pricing' : ''}`))
+    },
+  }),
+  tool({
+    name: 'estimate_llm_vram',
+    slug: 'llm-vram-calculator',
+    title: 'Local LLM VRAM calculator',
+    description: `Works out the GPU memory a local LLM needs (weights at a quantisation, KV cache for the context and batch, overhead), whether it fits a GPU and roughly how fast it runs. Models: ${LlmVram.MODELS.map((m) => m.key).join(', ')}. GPUs: ${LlmVram.GPUS.map((g) => g.key).join(', ')}.`,
+    input: { model: z.enum(LlmVram.MODELS.map((m) => m.key) as [string, ...string[]]).default(LlmVram.DEFAULTS.model), quant: z.enum(LlmVram.QUANTS.map((q) => q.key) as [string, ...string[]]).default(LlmVram.DEFAULTS.quant), kv: z.enum(Object.keys(LlmVram.KV_BYTES) as [string, ...string[]]).default(LlmVram.DEFAULTS.kv), ctx: z.number().int().min(256).max(10_000_000).default(LlmVram.DEFAULTS.ctx), batch: z.number().int().min(1).max(256).default(1), gpu: z.enum(LlmVram.GPUS.map((g) => g.key) as [string, ...string[]]).default(LlmVram.DEFAULTS.gpu), gpus: z.number().int().min(1).max(16).default(1) },
+    run: (a) => {
+      const m = LlmVram.MODELS.find((x) => x.key === a.model)!
+      const i: LlmVram.Inputs = { ...LlmVram.DEFAULTS, model: m.key, params: m.params, layers: m.kvLayers ?? m.layers, kvHeads: m.kvHeads, headDim: m.headDim, quant: String(a.quant), kv: String(a.kv), ctx: Math.min(Number(a.ctx), m.ctx), batch: Number(a.batch), gpu: String(a.gpu), gpus: Number(a.gpus) }
+      const g = LlmVram.GPUS.find((x) => x.key === i.gpu)!
+      const e = LlmVram.memory(i)
+      const f = LlmVram.fit(e, i, m.active, g, i.gpus)
+      const need = LlmVram.gpusNeeded(e, g)
+      return lines(
+        `${m.name} at ${i.quant}, ${num(i.ctx)} tokens of context${i.batch > 1 ? `, batch ${i.batch}` : ''}:`,
+        `Memory: ${num(e.total, 1)} GB (weights ${num(e.weights, 1)}, KV cache ${num(e.kv, 1)}, overhead ${num(e.overhead, 1)})`,
+        `${i.gpus} × ${g.name} (${g.vram} GB): ${f.fits ? `fits with ${num(f.headroom, 1)} GB spare` : `doesn’t fit${need ? `; needs ${need} of them` : ''}`}${f.tps ? `, about ${num(f.tps)} tokens/s (${LlmVram.speedLabel(f.tps)})` : ''}`,
+        `Longest context that fits: ${num(LlmVram.maxContext(i, g, i.gpus))} tokens`,
+        ...LlmVram.warnings(i, m, e, g).map((w) => `- ${w}`), `Licence: ${m.licence}`,
+      )
+    },
+  }),
+  tool({
+    name: 'count_tokens',
+    slug: 'token-counter',
+    title: 'Token counter and context window check',
+    description: `Estimates how many tokens a text is for a model family (an estimate within about ±15%; the answer says how to count exactly), whether it fits a context window with an output reserve, and the cost per call and per batch. Families: ${Tokens.FAMILIES.map((f) => f.key).join(', ')}.`,
+    input: { text: z.string().max(2_000_000), family: z.enum(Tokens.FAMILIES.map((f) => f.key) as [string, ...string[]]).default('openai'), window: z.number().int().min(1000).max(10_000_000).default(200_000), output: z.number().int().min(0).max(1_000_000).default(4000), inPrice: z.number().min(0).default(3).describe('USD per million input tokens'), outPrice: z.number().min(0).default(15).describe('USD per million output tokens'), calls: z.number().int().min(0).default(1000) },
+    run: ({ text, ...a }) => {
+      const s = { ...Tokens.DEFAULTS, ...a } as Tokens.Inputs
+      const b = Tokens.budget([{ name: 'Text', text }], s)
+      const fam = Tokens.FAMILIES.find((f) => f.key === s.family)!
+      const st = Tokens.stats(text)
+      return lines(`About ${Tokens.fmt(b.input)} tokens for ${fam.label} (range ${Tokens.fmt(b.low)}–${Tokens.fmt(b.high)}); ${num(st.words)} words, ${num(st.chars)} characters.`, `With ${Tokens.fmt(s.output)} reserved for output: ${Tokens.fmt(b.used)} of a ${Tokens.fmt(s.window)} window (${num(b.pct * 100)}%).`, `Cost: ${Tokens.money(b.perCall)} per call, ${Tokens.money(b.perBatch)} for ${num(s.calls)} calls.`, ...Tokens.advice(b, s).map((x) => `- ${x}`), `Exact count: ${fam.exact}.`)
+    },
+  }),
+  tool({
+    name: 'convert_vm_size',
+    slug: 'vm-size-converter',
+    title: 'VM size converter (AWS, Azure, Google Cloud)',
+    description: `Finds the closest equivalent VM sizes across AWS, Azure and Google Cloud from a size name (e.g. m6i.xlarge, Standard_D4s_v5, n2-standard-4) or from vCPU and memory. Sizes from each provider’s docs, last checked ${VmSizeData.LAST_CHECKED}; the newest generations aren’t listed yet.`,
+    input: { name: z.string().max(100).optional().describe('A size name to convert'), vcpu: z.number().int().min(1).max(1000).optional(), mem: z.number().min(0.5).max(30_000).optional().describe('GiB'), family: z.enum(['any', 'general', 'compute', 'memory', 'burstable']).default('any'), arch: z.enum(['any', 'x86', 'arm']).default('any') },
+    run: ({ name, vcpu, mem, family, arch }) => {
+      let q: VmSizes.Query
+      let from = ''
+      if (name) {
+        const p = VmSizes.parseName(String(name))
+        if (!p) return fail(`couldn’t read “${name}” as an AWS, Azure or Google Cloud size`)
+        q = { vcpu: p.vcpu, mem: p.mem, family: p.family, arch: p.arch, burstable: p.family === 'burstable' }
+        from = `${p.name}: ${p.vcpu} vCPU, ${p.mem} GiB, ${VmSizeData.FAMILY_LABEL[p.family]}, ${p.arch}${p.exact ? '' : ' (read from the name)'}`
+      } else {
+        if (!vcpu || !mem) return fail('give a size name, or vcpu and mem')
+        const fam = family === 'any' ? VmSizes.familyFor(Number(vcpu), Number(mem)) : family
+        q = { vcpu: Number(vcpu), mem: Number(mem), family: fam as VmSizes.Query['family'], arch: arch as VmSizes.Query['arch'], burstable: fam === 'burstable' }
+        from = `${vcpu} vCPU, ${mem} GiB`
+      }
+      return lines(from, '', ...(['aws', 'azure', 'gcp'] as const).flatMap((c) => [`## ${VmSizeData.CLOUD_LABEL[c]}`, ...VmSizes.matches(q, c).map((m) => `- ${m.name}: ${m.vcpu} vCPU, ${m.mem} GiB, ${m.arch}${m.fits ? '' : ', smaller than asked'}${m.delta ? ` (${m.delta.toLowerCase()})` : ''}`), '']))
+    },
+  }),
+  tool({
+    name: 'size_ups',
+    slug: 'ups-runtime-estimator',
+    title: 'UPS sizing and runtime',
+    description: 'Sizes a UPS (watts with headroom, VA at the power factor, the next standard size) for a list of devices, and estimates battery runtime with inverter losses, usable depth, battery age and high-load (Peukert) effects.',
+    input: {
+      devices: z.array(z.object({ name: z.string().max(100), watts: z.number().min(0).max(100_000), qty: z.number().int().min(1).max(1000).default(1) })).min(1).max(100),
+      pf: z.number().min(0.5).max(1).default(0.9).describe('UPS power factor'), headroomPct: z.number().min(0).max(200).default(25),
+      volts: z.number().min(0).max(1000).default(12).describe('Battery voltage'), ah: z.number().min(0).max(10_000).default(9).describe('Battery amp-hours'), batteries: z.number().int().min(0).max(1000).default(2),
+      ageFactor: z.number().min(0.3).max(1).default(1).describe('1 = new; 0.8 = about 3 years old'),
+    },
+    run: ({ devices, pf, headroomPct, volts, ah, batteries, ageFactor }) => {
+      const load = Ups.totalWatts(devices as Ups.Device[])
+      const s = Ups.sizeUps(load, Number(pf), Number(headroomPct))
+      const wh = Ups.batteryWh(Number(volts), Number(ah), Number(batteries))
+      const mins = Ups.runtimeMinutes(load, wh, { ageFactor: Number(ageFactor) })
+      return lines(`Load: ${num(load)} W`, `UPS: at least ${num(s.minW)} W / ${num(s.minVA)} VA with ${headroomPct}% headroom; ${s.suggestedVA ? `next standard size ${num(s.suggestedVA)} VA` : 'larger than the standard sizes listed; split the load or use a modular UPS'}`, wh ? `Runtime on ${batteries} × ${volts} V ${ah} Ah (${num(wh)} Wh): about ${num(mins)} minutes` : 'Add battery details for a runtime estimate.')
     },
   }),
   tool({
