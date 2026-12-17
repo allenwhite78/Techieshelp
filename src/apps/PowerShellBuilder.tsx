@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
-import { Check, Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
-import { GROUP_ORDER, LAST_CHECKED, MODULE_NAMES, TASKS, buildScript, modulesOf, searchTasks, taskByKey, validate, type Values } from './PowerShellBuilder.logic'
+import { Check, Field, OutputBox, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { GROUP_ORDER, LAST_CHECKED, MODULE_NAMES, SOURCES, TASKS, buildScript, modulesOf, searchTasks, taskByKey, validate, type Values } from './PowerShellBuilder.logic'
 
 const TOOL = 'powershell-admin-builder'
 const GROUPS = [...new Set([...GROUP_ORDER, ...TASKS.map((t) => t.group)])]
@@ -89,7 +89,7 @@ export default function PowerShellBuilder({ query }: ToolProps) {
 
       <p className="note">
         Uses the official modules: Microsoft.Graph, ExchangeOnlineManagement (also for Security &amp; Compliance), MicrosoftTeams and the SharePoint Online Management Shell. PowerShell 7 recommended. Sign in with an account that has the right admin role; Graph asks you to consent to the listed scopes the first time.
-        Addresses you type stay in your browser and aren’t added to the share link. Cmdlets checked against Microsoft Learn, {LAST_CHECKED}. Always run with -WhatIf, or on a test account, first.
+        Addresses you type stay in your browser and aren’t added to the share link. Cmdlets checked against Microsoft Learn, {LAST_CHECKED}. Always run with -WhatIf, or on a test account, first.<SourceLinks sources={SOURCES} />
       </p>
     </div>
   )

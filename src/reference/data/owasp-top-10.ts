@@ -144,6 +144,7 @@ export const owaspTop10: FrameworkRef = {
   published: true,
   related: {
     tools: ['security-header-builder', 'tls-config-generator', 'secrets-scanner', 'jwt-decoder', 'prompt-injection-tests'],
+    references: ['nist-csf'],
   },
   levels: ['Risk'],
   nodes: NODES,

@@ -2,7 +2,7 @@
 
 How each supported export becomes the studio's `costs` table (FOCUS column names). Code: `mappings.ts`. **Every source column used in the code is named here** (`mappings.test.ts` checks), with the provider's documentation and the date it was last checked. Change both together, bump the version, and re-check the links.
 
-Version 2, 14 Dec 2026 (adds x_CommitmentEndDate). Version 1, 14 Dec 2026. Checked by build chat 1 on 14 Dec 2026.
+Version 4, 16 Dec 2026 (adds OCI cost reports). Version 3, 16 Dec 2026 (adds the Google Cloud billing export). Version 2, 14 Dec 2026 (adds x_CommitmentEndDate). Version 1, 14 Dec 2026. Checked by build chat 1 on 14 Dec 2026.
 
 ## Rules for every format
 
@@ -93,3 +93,79 @@ Sources (checked 14 Dec 2026):
 **Actual or amortized:** the reader can say which; otherwise we guess. Only the amortized dataset has UnusedReservation or UnusedSavingsPlan rows, or a cost on reservation-covered usage. With no reservations or savings plans the two datasets are the same, so "actual" is right either way. An actual file reconciles on BilledCost; an amortized file reconciles on EffectiveCost.
 
 **Both datasets for the same billing account and period:** keep every amortized row, and from the actual rows keep only reservation and savings plan purchases and refunds (Microsoft's rule). Together, BilledCost equals the actual invoice and EffectiveCost equals the amortized total (tested). Rows set aside come back if the amortized file is removed.
+
+## Google Cloud billing export (BigQuery standard or detailed usage cost table)
+
+Sources (checked 16 Dec 2026):
+- Fields: https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage (the detailed table adds `resource.name`: https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/detailed-usage)
+- Getting the table into a file: https://docs.cloud.google.com/bigquery/docs/exporting-data. BigQuery "cannot export nested and repeated data in CSV format", so the reader exports the table as **newline-delimited JSON or Parquet** (gzipped JSON works too). The Cloud Billing cost table CSV and flattened CSVs are refused with this advice: the cost table's invoice header and totals rows aren't documented closely enough to read safely, and a flattened CSV usually loses the credits.
+
+`src/cost/import/google.ts` reads each export row in the browser and writes one **cost line** (the row's `cost`) and one **credit line** per entry in its `credits` list (the credit's `amount`), so the file's total is Google's own total: summed `cost` plus summed `credits.amount`. These lines use our own column names:
+
+| Our column | Export field |
+|---|---|
+| gcp_line | "cost" or "credit" |
+| gcp_amount | cost (cost line), credits.amount (credit line) |
+| gcp_billing_account_id | billing_account_id |
+| gcp_invoice_month | invoice.month (YYYYMM) |
+| gcp_cost_type | cost_type: regular, tax, adjustment, rounding error |
+| gcp_currency | currency |
+| gcp_service_id, gcp_service_description | service.id, service.description |
+| gcp_sku_id, gcp_sku_description | sku.id, sku.description |
+| gcp_usage_start_time, gcp_usage_end_time | usage_start_time, usage_end_time ("YYYY-MM-DD HH:MM:SS UTC" in JSON, timestamps in Parquet) |
+| gcp_project_id, gcp_project_name | project.id, project.name |
+| gcp_region, gcp_location | location.region, location.location |
+| gcp_resource_name | resource.name (detailed table only) |
+| gcp_labels | labels (key and value pairs), written as a JSON object |
+| gcp_usage_amount_in_pricing_units, gcp_pricing_unit | usage.amount_in_pricing_units, usage.pricing_unit |
+| gcp_cost_at_list | cost_at_list |
+| gcp_credit_type, gcp_credit_name, gcp_credit_id | credits.type, credits.full_name (else credits.name), credits.id |
+| gcp_adjustment_description | adjustment_info.description |
+
+| FOCUS column | From |
+|---|---|
+| ProviderName | "Google Cloud" |
+| BillingAccountId | gcp_billing_account_id (the export has no account name) |
+| SubAccountId, SubAccountName | gcp_project_id, gcp_project_name |
+| BillingCurrency | gcp_currency |
+| BillingPeriodStart | the first day of gcp_invoice_month |
+| ChargePeriodStart, ChargePeriodEnd | gcp_usage_start_time, gcp_usage_end_time |
+| ChargeCategory | credit line → Credit; cost_type tax → Tax; adjustment and rounding error → Adjustment; regular → Usage |
+| ChargeClass | "Correction" for cost_type adjustment |
+| ChargeDescription | credit: gcp_credit_name (else gcp_credit_type); adjustment: gcp_adjustment_description (else SKU); otherwise gcp_sku_description |
+| ServiceName | gcp_service_description |
+| RegionId | gcp_region, else gcp_location |
+| ResourceId, ResourceName | gcp_resource_name, and its last path segment |
+| Tags | gcp_labels |
+| CommitmentDiscountId, Name, Type | credit lines whose gcp_credit_type is COMMITTED_USAGE_DISCOUNT or COMMITTED_USAGE_DISCOUNT_DOLLAR_BASE: gcp_credit_id, gcp_credit_name, "Committed use discount" |
+| ConsumedQuantity, ConsumedUnit | gcp_usage_amount_in_pricing_units on regular cost lines, gcp_pricing_unit |
+| **BilledCost** (reconciles), **EffectiveCost** | gcp_amount (credits are their own negative lines) |
+| ListCost | gcp_cost_at_list on cost lines |
+| InvoiceId, x_CommitmentEndDate | not in the export |
+
+Known limits: commitment fees appear as ordinary usage lines (SKUs named "Commitment …"), so the commitments view shows committed use discount credits, not the fees; and committed use discount end dates aren't in the export, so the reader enters them. Google's own FOCUS export to BigQuery (`gcp_billing_export_focus_…`, https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/focus-export) is read as a FOCUS file instead; export it as Parquet so its nested fields survive.
+
+## OCI cost report
+
+Source: https://docs.oracle.com/en-us/iaas/Content/Billing/Concepts/costusagereportsoverview.htm (checked 16 Dec 2026). The files are `.csv.gz`, one per six hours (split at a million records), on OCI's Cost and Usage Reports page. OCI's **FOCUS reports** from the same page are read as FOCUS files.
+
+| FOCUS column | OCI source |
+|---|---|
+| ProviderName | "Oracle Cloud Infrastructure" |
+| BillingAccountId | lineItem/tenantId (the report has no account name) |
+| SubAccountId, SubAccountName | product/compartmentId, product/compartmentName |
+| BillingCurrency | cost/currencyCode |
+| BillingPeriodStart | the first day of the month of lineItem/intervalUsageStart (the report has no billing period column) |
+| ChargePeriodStart, ChargePeriodEnd | lineItem/intervalUsageStart, lineItem/intervalUsageEnd |
+| ChargeCategory | Usage (the report lists usage only) |
+| ChargeClass | "Correction" where lineItem/isCorrection is true. Corrections are new rows; lineItem/backReferenceNo points at the line they amend, so summing every row gives the corrected total |
+| ChargeDescription | product/description |
+| ServiceName | product/service |
+| RegionId | product/region |
+| ResourceId | product/resourceId (an OCID; no separate name) |
+| Tags | every `tags/` column with a value, as one JSON object keyed by `<namespace>.<key>` |
+| ConsumedQuantity, ConsumedUnit | usage/billedQuantity, cost/skuUnitDescription (else cost/billingUnitReadable) |
+| **BilledCost** (reconciles), **EffectiveCost** | cost/myCost (OCI: billed quantity × unit price, overage included; cost/myCostOverage is part of it, not added) |
+| ListCost, InvoiceId, commitments | not in the report |
+
+x_ChargeKind: corrections → refund, as for FOCUS corrections; everything else → usage. Known limits: the report has no list price, invoice or commitment columns, and no taxes; credits and taxes are on the invoice.
