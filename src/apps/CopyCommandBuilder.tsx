@@ -1,19 +1,10 @@
 'use client'
 import { track } from '@/lib/track'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { buildRobocopy, buildRsync, type RoboOpts, type RsyncOpts } from './CopyCommandBuilder.logic'
+import { buildRobocopy, buildRsync, type RoboOpts, type RsyncOpts, SAMPLE } from './CopyCommandBuilder.logic'
 
 const TOOL = 'copy-command-builder'
 
-const SAMPLE = {
-  tool: 'robocopy',
-  // robocopy
-  rSrc: 'D:\\Shares\\Finance', rDst: '\\\\nas01\\Backups\\Finance', rFiles: '*.*', rMode: 'mirror', rEmpty: true, rRestart: 'none', rThreads: 16, rRetries: 3, rWait: 10,
-  rCopyAll: true, rDirTs: true, rXd: '$RECYCLE.BIN, System Volume Information', rXf: '*.tmp, ~$*', rXj: true, rXo: false, rFft: false, rDry: true, rLog: 'C:\\Logs\\finance-backup.log', rAppend: true, rTee: true,
-  // rsync
-  sSrc: '/var/www', sDst: 'deploy@backup01:/srv/backups/www/', sContents: true, sArchive: true, sVerbose: true, sHuman: true, sCompress: true, sProgress: true,
-  sDel: false, sDry: true, sChecksum: false, sPerms: false, sPort: 22, sKey: '', sBw: 0, sEx: '*.log, cache/', sBackup: '',
-}
 const CLEAR = { ...SAMPLE, rSrc: '', rDst: '', rXd: '', rXf: '', rLog: '', sSrc: '', sDst: '', sEx: '', rMode: 'copy', rDry: false, sDry: false }
 
 export default function CopyCommandBuilder({ query }: ToolProps) {

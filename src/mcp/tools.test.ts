@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
+import { SAMPLE_HEADERS } from '../apps/HeaderAnalyzer.logic'
+import { SAMPLE_CERT, SAMPLE_CSR } from '../apps/CertToolkit.samples'
 import { MCP_TOOLS } from './tools'
 import * as Secrets from '../apps/SecretsScanner.logic'
 
@@ -44,6 +46,16 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   sanitize_log: [{ text: '2026-11-30 02:14:07 INFO Connecting to sql01.corp.contoso.com (10.20.4.15:1433) as CONTOSO\\svc-backup user jane.doe@contoso.com' }, ['Replaced:', 'Check the result']],
   build_ldap_filter: [{ objectType: 'user', conditions: [{ key: 'enabled' }, { key: 'pwdNeverExpires' }] }, ['Filter: (&', 'Get-ADUser']],
   check_homebridge_config: [{ config: '{"bridge":{"name":"Contoso Home","username":"0E:4A:2B:9C:11:7D","port":51826,"pin":"111-11-111"},"platforms":[{"platform":"config","port":51826}]}', generate: true }, ['HomeKit refuses', 'both use port 51826', /New username: [0-9A-F:]{17}/, /New setup code \(pin\): \d{3}-\d{2}-\d{3}/]],
+  analyze_email_headers: [{ headers: SAMPLE_HEADERS }, ['Hops (oldest first)', 'mta-17.mailer.example.net', /Replies go to a different domain/, 'SCL']],
+  decode_certificate: [{ pem: `${SAMPLE_CERT}\n${SAMPLE_CSR}` }, ['## 1. Certificate: CN=mail.contoso.com', '(self-signed)', 'DNS:autodiscover.contoso.com', 'SHA-256 fingerprint: ', '## 2. CSR']],
+  build_csr: [{ cn: 'www.contoso.com', sans: 'contoso.com' }, ['Names: www.contoso.com, contoso.com', 'subjectAltName', 'openssl req', 'certreq -new']],
+  build_security_headers: [{ server: 'caddy' }, ['# Caddyfile', 'Strict-Transport-Security', 'Content-Security-Policy-Report-Only', 'Report-only mode']],
+  translate_firewall_rule: [{ targets: ['ufw', 'nsg'], ports: '22', src: '192.0.2.0/24', name: 'ssh-from-office' }, ['## ufw', 'ufw allow proto tcp from 192.0.2.0/24 to 10.0.1.10 port 22', '## Azure NSG', '--destination-port-ranges 22']],
+  find_entra_role: [{ task: 'reset passwords', pimFor: 'alice@contoso.com' }, ['Least privilege: Password Administrator', 'Privileged Authentication Administrator', 'New-MgRoleManagementDirectoryRoleEligibilityScheduleRequest']],
+  find_graph_permission: [{ query: 'list users', type: 'application' }, ['GET /users', 'Application: User.Read.All (needs admin consent)', 'Connect-MgGraph']],
+  build_linux_acl: [{ path: '/srv/finance', entries: 'group:finance:rwX,user:bob:rX:d' }, ['setfacl -R -m g:finance:rwX', '/srv/finance', '# getfacl afterwards', 'group:finance:rwx']],
+  build_m365_powershell: [{ task: 'full-access', values: { mailbox: 'shared@contoso.com', user: 'bob@contoso.com', automap: 'true' } }, ['Connect-ExchangeOnline', "Add-MailboxPermission -Identity 'shared@contoso.com' -User 'bob@contoso.com' -AccessRights FullAccess", '-WhatIf']],
+  build_copy_command: [{ tool: 'rsync', rsync: { del: true } }, ['rsync -a', '--delete', 'Dry run', 'removes destination files']],
   format_sql: [{ sql: 'select a,b from t where a=1 and b=2', dialect: 'postgres' }, ['SELECT', 'FROM t', 'WHERE']],
   diff_text: [{ left: '{"a":1,"b":{"c":2}}', right: 'a: 1\nb:\n  c: 3\nd: true', mode: 'structure' }, ['2 difference(s)', 'b.c: changed 2 → 3', 'd: added true']],
   build_docker_compose: [{ project: 'shop', services: [{ name: 'web', image: 'nginx:1.27', ports: '8080:80', dependsOn: 'db' }, { name: 'db', image: 'postgres:17', env: 'POSTGRES_PASSWORD=changeme', volumes: 'pg:/var/lib/postgresql/data' }] }, ['services:', 'nginx:1.27', 'postgres:17', 'depends_on']],

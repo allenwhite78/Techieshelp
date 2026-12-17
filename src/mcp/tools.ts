@@ -65,6 +65,15 @@ import * as HaPaste from '../apps/HomeAssistant.paste.logic'
 import * as PsBash from '../apps/PsBash.data'
 import * as Jq from '../apps/Jq.logic'
 import * as Homebridge from '../apps/Homebridge.logic'
+import * as Headers from '../apps/HeaderAnalyzer.logic'
+import * as Cert from '../apps/CertToolkit.logic'
+import * as SecHeaders from '../apps/SecurityHeaders.logic'
+import * as Fw from '../apps/Firewall.logic'
+import * as EntraRoles from '../apps/EntraRoles.data'
+import * as GraphPerms from '../apps/GraphPerms.data'
+import * as Acl from '../apps/LinuxAcl.logic'
+import * as PsAdmin from '../apps/PowerShellBuilder.logic'
+import * as Copy from '../apps/CopyCommandBuilder.logic'
 import { pluginChecks as homebridgePluginChecks } from '../apps/Homebridge.plugins'
 import { calendarData } from '../itcal/data'
 import importedCalendar from '../itcal/data/endoflife.json'
@@ -125,6 +134,21 @@ function issueLines(list: { level?: string; msg?: string; text?: string; field?:
   return ['Checks:', ...[...list].sort((a, b) => Number(b.level === 'error') - Number(a.level === 'error')).map((x) => `- ${(x.level ?? 'warn').toUpperCase()}: ${x.msg ?? x.text ?? ''}${x.field ? ` (${String(x.field)})` : ''}`)]
 }
 const hasErrors = (list: { level?: string }[]) => list.some((x) => x.level === 'error')
+
+const STOP = new Set(['a', 'an', 'the', 'to', 'of', 'for', 'and', 'or', 'in', 'on', 'my', 'all', 'how', 'do', 'i', 'can', 'with'])
+/**
+ * The site's own search first; if an agent's phrasing finds nothing ("reset passwords"), retry word by word with
+ * plurals trimmed and keep the items that match the most words.
+ */
+function searchLoose<T>(q: string, exact: (q: string) => T[], text: (t: T) => string, all: T[]): T[] {
+  const hits = exact(q)
+  if (hits.length) return hits
+  const words = q.toLowerCase().split(/[^a-z0-9.\/-]+/).filter((w) => w && !STOP.has(w)).map((w) => (w.length > 4 ? w.replace(/(es|s)$/, '') : w))
+  if (!words.length) return []
+  const scored = all.map((t) => { const x = text(t).toLowerCase(); return { t, n: words.filter((w) => x.includes(w)).length } }).filter((x) => x.n > 0)
+  const best = Math.max(0, ...scored.map((x) => x.n))
+  return scored.filter((x) => x.n === best).map((x) => x.t)
+}
 
 export const MCP_TOOLS: McpTool[] = [
   /* ---------------------------------------------------------------- Networking */
@@ -1022,7 +1046,7 @@ export const MCP_TOOLS: McpTool[] = [
     description: `Finds the PowerShell and Bash commands for a common admin task (files, processes, services, networking, users, text and more), side by side, with notes. Categories: ${PsBash.CATS.join(', ')}.`,
     input: { query: z.string().max(200).describe('A task or command, e.g. "find large files" or "Get-ChildItem"'), category: z.string().max(100).default('all').describe('A category name, or all') },
     run: ({ query, category }) => {
-      const hits = PsBash.search(query, category).slice(0, 8)
+      const hits = searchLoose(query, (q) => PsBash.search(q, category), (e) => `${e.task} ${e.ps} ${e.bash} ${e.note ?? ''}`, PsBash.ENTRIES.filter((e) => category === 'all' || e.cat === category)).slice(0, 8)
       if (!hits.length) return fail('no match; try fewer or different words')
       return lines(...hits.flatMap((e) => [`## ${e.task} (${e.cat})`, `PowerShell: ${e.ps}`, `Bash: ${e.bash}`, ...(e.note ? [`Note: ${e.note}`] : []), '']))
     },
@@ -1062,6 +1086,198 @@ export const MCP_TOOLS: McpTool[] = [
         ...c.map((x) => `${x.level === 'warn' ? 'WARN' : x.level === 'info' ? 'INFO' : 'OK'}: ${x.text}`),
         ...gen,
       )
+    },
+  }),
+  /* ---------------------------------------------------------------- Security and admin (MCP batch 2) */
+  tool({
+    name: 'analyze_email_headers',
+    slug: 'email-header-analyzer',
+    title: 'Email header analyser',
+    description: 'Reads pasted email headers: every Received hop with the delay between them, SPF, DKIM and DMARC results from Authentication-Results, the sender, reply-to and return-path, spam verdicts, and findings that point at spoofing or delivery problems.',
+    input: { headers: z.string().max(Headers.MAX_INPUT).describe('The raw message headers (the body is ignored)') },
+    run: ({ headers }) => {
+      const a = Headers.analyze(headers)
+      if (!a.headers.length) return fail('no headers found; paste the full header block')
+      const hop = (h: Headers.Hop, i: number) => `${i + 1}. ${h.from ?? '?'}${h.fromIp && !(h.from ?? '').includes(h.fromIp) ? ` [${h.fromIp}]` : ''} → ${h.by ?? '?'}${h.with ? ` (${h.with})` : ''}${h.delay !== undefined ? `, +${Math.round(h.delay)}s` : ''}`
+      return lines(
+        ...a.summary.map((x) => `${x.label}: ${x.value}`),
+        '', `Hops (oldest first)${a.totalSeconds !== undefined ? `, ${Math.round(a.totalSeconds)}s in all` : ''}:`, ...a.hops.map(hop),
+        ...(a.auth.length ? ['', 'Authentication:', ...a.auth.map((x) => `- ${x.method}: ${x.result}${Object.keys(x.props).length ? ` (${Object.entries(x.props).map(([k, v]) => `${k}=${v}`).join(', ')})` : ''}`)] : []),
+        '', 'Findings:', ...a.findings.map((f) => `- ${f.level.toUpperCase()}: ${f.text}`),
+      )
+    },
+  }),
+  tool({
+    name: 'decode_certificate',
+    slug: 'ssl-certificate-csr-toolkit',
+    title: 'Certificate and CSR decoder',
+    description: 'Decodes PEM certificates and certificate signing requests (one or a chain): subject, issuer, validity and days left, key type and size, signature algorithm, SANs, key usage, basic constraints, SHA-256 fingerprint, and warnings (expired, weak key, SHA-1, missing SANs). Private keys are refused, never read.',
+    input: { pem: z.string().max(200_000).describe('One or more -----BEGIN CERTIFICATE----- or CERTIFICATE REQUEST----- blocks') },
+    run: async ({ pem }) => {
+      const r = Cert.decodeAll(pem)
+      if (r.privateKey) return fail('that includes a private key; remove it and never share it')
+      if (!r.items.length) return fail(r.errors.join('; ') || 'no PEM blocks found')
+      const day = (d?: Date) => (d ? d.toISOString().slice(0, 10) : '?')
+      const out: string[] = []
+      for (const [i, d] of r.items.entries()) {
+        const left = d.notAfter ? Math.floor((d.notAfter.getTime() - Date.now()) / 86_400_000) : undefined
+        out.push(
+          `## ${i + 1}. ${d.kind === 'csr' ? 'CSR' : 'Certificate'}: ${d.subject}`,
+          ...(d.issuer ? [`Issuer: ${d.issuer}${d.selfSigned ? ' (self-signed)' : ''}`] : []),
+          ...(d.notAfter ? [`Valid: ${day(d.notBefore)} to ${day(d.notAfter)}${left !== undefined ? ` (${left} days left)` : ''}`] : []),
+          `Key: ${d.key.detail || `${d.key.algorithm}${d.key.bits ? ` ${d.key.bits}-bit` : ''}`}; signature ${d.signature}`,
+          ...(d.serial ? [`Serial: ${d.serial}`] : []),
+          ...(d.ext.san.length ? [`SANs: ${d.ext.san.join(', ')}`] : []),
+          ...(d.ext.keyUsage.length ? [`Key usage: ${d.ext.keyUsage.join(', ')}`] : []),
+          ...(d.ext.eku.length ? [`Extended key usage: ${d.ext.eku.join(', ')}`] : []),
+          ...(d.ext.isCA !== undefined ? [`CA: ${d.ext.isCA ? 'yes' : 'no'}${d.ext.pathLen !== undefined ? `, path length ${d.ext.pathLen}` : ''}`] : []),
+          `SHA-256 fingerprint: ${await Cert.fingerprint(d.der)}`,
+          ...d.findings.map((f) => `- ${f.level.toUpperCase()}: ${f.text}`), '',
+        )
+      }
+      return lines(...out, ...(r.errors.length ? ['Not read:', ...r.errors.map((e) => `- ${e}`)] : []))
+    },
+  }),
+  tool({
+    name: 'build_csr',
+    slug: 'ssl-certificate-csr-toolkit',
+    title: 'CSR request builder',
+    description: 'Writes the OpenSSL config and command, and a Windows certreq INF, to create a private key and certificate signing request with SANs (key made on your machine; nothing secret passes through here), with warnings for common mistakes.',
+    input: {
+      cn: z.string().min(1).max(253).describe('Common name, e.g. www.contoso.com'), sans: z.string().max(4000).default('').describe('Extra names, comma or space separated'),
+      o: z.string().max(200).default(''), l: z.string().max(200).default(''), st: z.string().max(200).default(''), c: z.string().max(2).default('').describe('Two-letter country code'),
+      key: z.enum(['rsa2048', 'rsa3072', 'rsa4096', 'p256', 'p384']).default('rsa2048'), file: z.string().max(100).default('').describe('File name stem; defaults from the common name'),
+    },
+    run: (a) => {
+      const i = { ...a, file: (a.file as string) || String(a.cn).replace(/[^a-z0-9.-]/gi, '_') } as Cert.CsrInput
+      const w = Cert.csrWarnings(i)
+      return lines(`Names: ${Cert.sanList(i).join(', ')}`, ...(w.length ? ['', 'Warnings:', ...w.map((x) => `- ${x}`)] : []), '', `# ${i.file}.cnf`, Cert.opensslConfig(i), '', '# OpenSSL', Cert.opensslCommand(i), '', `# ${i.file}.inf (Windows: certreq -new ${i.file}.inf ${i.file}.csr)`, Cert.certreqInf(i))
+    },
+  }),
+  tool({
+    name: 'build_security_headers',
+    slug: 'security-header-builder',
+    title: 'HTTP security header builder',
+    description: `Writes HTTP security headers (HSTS, Content-Security-Policy or report-only, frame-ancestors / X-Frame-Options, Referrer-Policy, Permissions-Policy, COOP, CORP, COEP) as config for ${SecHeaders.SERVERS.map((x) => x.label).join(', ')}, with warnings. Unset fields keep the web tool's example values.`,
+    input: {
+      server: z.enum(SecHeaders.SERVERS.map((x) => x.key) as [string, ...string[]]).default('nginx'),
+      ...optionsFrom(Object.fromEntries(Object.entries(SecHeaders.SAMPLE).filter(([k]) => k !== 'server')), { frameAncestors: ['none', 'self', 'custom'], referrer: SecHeaders.REFERRER, xfo: ['DENY', 'SAMEORIGIN', 'off'], corp: ['off', 'same-origin', 'same-site'] }, { permissions: `Features to disable, comma separated: ${SecHeaders.PERMISSION_FEATURES.join(', ')}`, scriptSrc: 'Extra script sources, space separated' }),
+    },
+    run: ({ server, ...a }) => {
+      const o = merged(SecHeaders.SAMPLE as unknown as SecHeaders.HeaderOpts, a)
+      const { headers, warnings } = SecHeaders.buildHeaders(o)
+      const file = SecHeaders.SERVERS.find((x) => x.key === server)!.file
+      return lines(`# ${file}`, SecHeaders.render(server as SecHeaders.Server, headers), ...(warnings.length ? ['', 'Warnings:', ...warnings.map((x) => `- ${x}`)] : []))
+    },
+  }),
+  tool({
+    name: 'translate_firewall_rule',
+    slug: 'firewall-rule-translator',
+    title: 'Firewall rule translator',
+    description: `Writes one firewall rule (allow or deny, direction, protocol, sources, destinations, ports, logging, optional port-forward NAT) for ${Fw.TARGETS.map((t) => t.label).join(', ')}. Unset fields keep the web tool's example rule.`,
+    input: {
+      targets: z.array(z.enum(Fw.TARGETS.map((t) => t.key) as [string, ...string[]])).optional().describe('Leave out for all'),
+      ...optionsFrom(Fw.DEFAULTS, { action: ['allow', 'deny'], direction: ['in', 'out'], scope: ['host', 'gateway'], proto: ['tcp', 'udp', 'icmp', 'any'] }, { src: 'IPv4 addresses or CIDRs, comma separated, or any', ports: 'e.g. "443, 8000-8100"', scope: 'host = the machine’s own firewall; gateway = traffic passing through' }),
+    },
+    run: ({ targets, ...a }) => {
+      const r = merged(Fw.DEFAULTS, a)
+      const bad = Object.entries(Fw.validate(r))
+      if (bad.length) return fail(bad.map(([k, v]) => `${k}: ${v}`).join('; '))
+      const want = (targets as string[] | undefined) ?? Fw.TARGETS.map((t) => t.key)
+      return lines(...Fw.TARGETS.filter((t) => want.includes(t.key)).flatMap((t) => [`## ${t.label}`, t.fn(r), '']))
+    },
+  }),
+  tool({
+    name: 'find_entra_role',
+    slug: 'entra-role-finder',
+    title: 'Least-privilege Entra ID role finder',
+    description: `Finds the least-privileged Microsoft Entra ID admin role for a task (reset passwords, manage Conditional Access, read sign-in logs, manage apps and more), with alternatives, whether the role is privileged, and optionally the PowerShell to make a user eligible for it in PIM. Areas: ${EntraRoles.AREAS.join(', ')}.`,
+    input: { task: z.string().max(200).describe('What the admin needs to do, e.g. "reset passwords"'), area: z.string().max(100).default('all'), pimFor: z.string().max(200).default('').describe('Optional UPN to write a PIM eligibility command for the first match') },
+    run: ({ task, area, pimFor }) => {
+      const hits = searchLoose(task, (q) => EntraRoles.search(q, area), (t) => `${t.area} ${t.task} ${t.least} ${t.alternatives.join(' ')} ${t.note ?? ''}`, EntraRoles.TASKS.filter((t) => area === 'all' || t.area === area)).slice(0, 6)
+      if (!hits.length) return fail('no matching task; try other words')
+      const role = (n: string) => { const r = EntraRoles.ROLES[n]; return r ? `${n}${r.privileged ? ' (privileged)' : ''}: ${r.scope}` : n }
+      return lines(
+        ...hits.flatMap((t) => [`## ${t.task} (${t.area})`, `Least privilege: ${role(t.least)}`, ...(t.alternatives.length ? [`Also works: ${t.alternatives.join(', ')}`] : []), ...(t.note ? [`Note: ${t.note}`] : []), '']),
+        ...(pimFor ? [`# Make ${pimFor} eligible for ${hits[0]!.least} in PIM`, EntraRoles.pimCommand(hits[0]!.least, pimFor)] : []),
+      )
+    },
+  }),
+  tool({
+    name: 'find_graph_permission',
+    slug: 'graph-permission-finder',
+    title: 'Microsoft Graph permission finder',
+    description: `Finds the least-privileged Microsoft Graph permission for an API call (delegated and application), whether it needs admin consent, the Graph PowerShell cmdlet, and the Connect-MgGraph line for the calls found. Areas: ${GraphPerms.AREAS.join(', ')}.`,
+    input: { query: z.string().max(200).describe('What you want to do or the endpoint, e.g. "list users" or "/groups"'), area: z.string().max(100).default('all'), type: z.enum(['delegated', 'application']).default('delegated') },
+    run: ({ query, area, type }) => {
+      const hits = searchLoose(query, (q) => GraphPerms.search(q, area), (c) => `${c.area} ${c.what} ${c.path} ${c.cmdlet}`, GraphPerms.CALLS.filter((c) => area === 'all' || c.area === area)).slice(0, 8)
+      if (!hits.length) return fail('no matching call; try other words')
+      const t = type as 'delegated' | 'application'
+      return lines(
+        ...hits.flatMap((c) => {
+          const perm = c[t]
+          return [`## ${c.what} (${c.area})`, `${c.method} ${c.path}`, `${t === 'delegated' ? 'Delegated' : 'Application'}: ${perm ?? 'not available'}${perm && GraphPerms.needsAdminConsent(perm, t) ? ' (needs admin consent)' : ''}`, `Other type: ${c[t === 'delegated' ? 'application' : 'delegated'] ?? 'not available'}`, `PowerShell: ${c.cmdlet}`, ...(c.note ? [`Note: ${c.note}`] : []), '']
+        }),
+        '# Connect', GraphPerms.connect(hits, t),
+      )
+    },
+  }),
+  tool({
+    name: 'build_linux_acl',
+    slug: 'linux-acl-builder',
+    title: 'Linux ACL (setfacl) builder',
+    description: 'Writes setfacl and getfacl commands for POSIX ACLs on a file or folder (add, remove or replace entries, recursive, default ACLs for new files, capital X), shows the resulting getfacl view, and explains a pasted getfacl output.',
+    input: {
+      path: z.string().max(1000).default('/srv/projects'),
+      entries: z.string().max(4000).default('user:alice:rwX,group:auditors:rX').describe('kind:name:perm, comma separated; kinds user, group, mask, other, owner, owning-group; perm from r w x X; add :d for a default entry'),
+      action: z.enum(['modify', 'remove', 'set']).default('modify'), recursive: z.boolean().default(true), withDefaults: z.boolean().default(true), dirs: z.boolean().default(true).describe('The path is a directory'),
+      owner: z.string().max(100).default('root'), group: z.string().max(100).default('staff'), mode: z.string().regex(/^[0-7]{3,4}$/).default('750'),
+      explain: z.string().max(20_000).optional().describe('A getfacl output to explain instead'),
+    },
+    run: (a) => {
+      if (typeof a.explain === 'string' && a.explain.trim()) return lines(...Acl.explainGetfacl(a.explain).map((x) => `${x.line}  →  ${x.meaning}`))
+      const entries = Acl.decode(String(a.entries))
+      const o = { path: String(a.path), recursive: !!a.recursive, action: a.action as Acl.Opts['action'], withDefaults: !!a.withDefaults, dirs: !!a.dirs }
+      const issues = Acl.check(entries, o)
+      if (hasErrors(issues)) return lines(...issueLines(issues))
+      return lines('# Commands', Acl.commands(entries, o), '', '# getfacl afterwards', Acl.preview(entries, { owner: String(a.owner), group: String(a.group), mode: String(a.mode) }, o), '', ...issueLines(issues))
+    },
+  }),
+  tool({
+    name: 'build_m365_powershell',
+    slug: 'powershell-admin-builder',
+    title: 'Microsoft 365 PowerShell script builder',
+    description: `Writes a ready-to-run PowerShell script for a Microsoft 365 admin task (Exchange Online, Microsoft Graph, Teams, SharePoint Online, Security & Compliance): connect with the right module and scopes, the cmdlets with your values, -WhatIf where it applies. Call with only "task" set to an unknown value to list tasks. Tasks: ${PsAdmin.TASKS.map((t) => t.key).join(', ')}.`,
+    input: {
+      task: z.string().max(100).describe('Task key'),
+      values: z.record(z.string(), z.string().max(4000)).default({}).describe('Field values by key; the error lists the fields a task needs'),
+      remove: z.boolean().default(false).describe('Remove instead of add, where the task supports it'), whatIf: z.boolean().default(true),
+    },
+    run: ({ task, values, remove, whatIf }) => {
+      const t = PsAdmin.TASKS.find((x) => x.key === task)
+      if (!t) { const m = PsAdmin.searchTasks(String(task)).slice(0, 10); return fail(`unknown task. ${m.length ? `Closest: ${m.map((x) => `${x.key} (${x.label})`).join('; ')}` : `Tasks: ${PsAdmin.TASKS.map((x) => x.key).join(', ')}`}`) }
+      const v = values as Record<string, string>
+      const bad = Object.entries(PsAdmin.validate(t, v))
+      if (bad.length) return fail(`${bad.map(([k, m]) => `${k}: ${m}`).join('; ')}. Fields: ${t.fields.map((f) => `${f.key}${f.optional ? ' (optional)' : ''} = ${f.label}${f.options ? ` [${f.options.map((o) => o.value).join('|')}]` : ''}`).join('; ')}`)
+      return PsAdmin.buildScript(t, v, { remove: !!remove && !!t.removable, whatIf: !!whatIf })
+    },
+  }),
+  tool({
+    name: 'build_copy_command',
+    slug: 'robocopy-rsync-builder',
+    title: 'Robocopy and rsync command builder',
+    description: 'Writes a robocopy (Windows) or rsync (Linux, macOS) command for copying, mirroring or moving folders, with retries, threads, exclusions, logging, SSH options and a dry run, explains every flag, and warns about mirrors that delete. Unset fields keep the web tool’s example values.',
+    input: {
+      tool: z.enum(['robocopy', 'rsync']).default('robocopy'),
+      robocopy: z.object({ src: z.string().max(1000), dst: z.string().max(1000), files: z.string().max(500), mode: z.enum(['copy', 'mirror', 'move', 'top']), emptyDirs: z.boolean(), restart: z.enum(['none', 'Z', 'B', 'ZB']), threads: z.number().int().min(0).max(128), retries: z.number().int().min(0).max(1000), wait: z.number().int().min(0).max(3600), copyAll: z.boolean(), dirTimestamps: z.boolean(), excludeDirs: z.string().max(2000), excludeFiles: z.string().max(2000), skipJunctions: z.boolean(), skipOlder: z.boolean(), fft: z.boolean(), dryRun: z.boolean(), log: z.string().max(1000), appendLog: z.boolean(), tee: z.boolean() }).partial().default({}),
+      rsync: z.object({ src: z.string().max(1000), dst: z.string().max(1000), contents: z.boolean(), archive: z.boolean(), verbose: z.boolean(), human: z.boolean(), compress: z.boolean(), progress: z.boolean(), del: z.boolean(), dryRun: z.boolean(), checksum: z.boolean(), perms: z.boolean(), sshPort: z.number().int().min(1).max(65535), sshKey: z.string().max(1000), bwlimit: z.number().int().min(0), excludes: z.string().max(2000), backupDir: z.string().max(1000) }).partial().default({}),
+    },
+    run: ({ tool: which, robocopy, rsync }) => {
+      const S = Copy.SAMPLE
+      const b = which === 'rsync'
+        ? Copy.buildRsync(merged<Copy.RsyncOpts>({ src: S.sSrc, dst: S.sDst, contents: S.sContents, archive: S.sArchive, verbose: S.sVerbose, human: S.sHuman, compress: S.sCompress, progress: S.sProgress, del: S.sDel, dryRun: S.sDry, checksum: S.sChecksum, perms: S.sPerms, sshPort: S.sPort, sshKey: S.sKey, bwlimit: S.sBw, excludes: S.sEx, backupDir: S.sBackup }, rsync as Record<string, unknown>))
+        : Copy.buildRobocopy(merged<Copy.RoboOpts>({ src: S.rSrc, dst: S.rDst, files: S.rFiles, mode: S.rMode as Copy.RoboOpts['mode'], emptyDirs: S.rEmpty, restart: S.rRestart as Copy.RoboOpts['restart'], threads: S.rThreads, retries: S.rRetries, wait: S.rWait, copyAll: S.rCopyAll, dirTimestamps: S.rDirTs, excludeDirs: S.rXd, excludeFiles: S.rXf, skipJunctions: S.rXj, skipOlder: S.rXo, fft: S.rFft, dryRun: S.rDry, log: S.rLog, appendLog: S.rAppend, tee: S.rTee }, robocopy as Record<string, unknown>))
+      return lines(b.command, '', 'Flags:', ...b.flags.map((f) => `- ${f.flag}: ${f.meaning}`), ...(b.warnings.length ? ['', 'Warnings:', ...b.warnings.map((w) => `- ${w}`)] : []))
     },
   }),
   tool({
