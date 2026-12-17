@@ -10,10 +10,10 @@ import { absoluteUrl, formatDate } from '@/lib/site'
 import { HashOpen } from '../RefTools'
 import CatalogueView, { type CatRow } from './CatalogueView'
 import FrameworkSearch from './FrameworkSearch'
-import { dataMarkdownBody } from './markdown'
-import { itemSourceKeys, terms, usedSourceKeys } from './registry'
+import { frameworkHtml } from './frameworkHtml'
+import { itemSourceKeys, ldSummary, usedSourceKeys } from './registry'
 import { linkKindLabel, resolveLinks } from './links'
-import type { CatalogueRef, FrameworkNode, FrameworkRef, ReferenceData } from './types'
+import type { CatalogueRef, ReferenceData } from './types'
 
 const GROUP_CRUMB: Record<ReferenceData['group'], string> = { architecture: 'Architecture', cloud: 'Cloud', microsoft: 'Microsoft', security: 'Security' }
 
@@ -32,48 +32,15 @@ function catalogueRows(r: CatalogueRef): CatRow[] {
   })
 }
 
-const nodeText = (n: FrameworkNode) => [n.code ?? '', n.name, n.summary, n.good ?? '', ...(n.details ?? []).map((d) => d.text)].join(' ').toLowerCase()
-
-function Node({ r, n, depth }: { r: FrameworkRef; n: FrameworkNode; depth: number }) {
-  const links = resolveLinks(n.links)
-  const src = (n.src ?? []).map((k) => r.sources[k]).filter(Boolean)
-  const Heading = depth === 0 ? 'h2' : depth === 1 ? 'h3' : 'h4'
-  return (
-    <details id={n.id} className={`fw-node depth-${depth}`} data-fw="" data-text={nodeText(n)} open={depth === 0}>
-      <summary>
-        <Heading className="fw-title">
-          {n.code && <span className="fw-code mono">{n.code}</span>}
-          <span>{n.name}</span>
-          <span className="fw-level">{r.levels[depth]}</span>
-        </Heading>
-        <span className="fw-sum">{n.summary}</span>
-      </summary>
-      <div className="fw-body">
-        {n.good && <p><b>What good looks like:</b> {n.good}</p>}
-        {n.details?.map((d) => <p key={d.label}><b>{d.label}:</b> {d.text}</p>)}
-        {links.length > 0 && <p className="fw-links">On Techies Help: {links.map((l, k) => <span key={l.href}>{k > 0 && ', '}<Link href={l.href}>{l.title}</Link></span>)}</p>}
-        {(src.length > 0 || n.ownerUrl) && (
-          <p className="fw-src muted small">
-            {n.ownerUrl && <a href={n.ownerUrl} rel="noopener" target="_blank">Read it on the owner’s site</a>}
-            {n.ownerUrl && src.length > 0 && ' · '}
-            {src.map((s, k) => <span key={s!.url}>{k > 0 && ' · '}<a href={s!.url} rel="noopener" target="_blank">{s!.title}</a></span>)}
-          </p>
-        )}
-        <p className="fw-anchor small"><a href={`#${n.id}`}>Link to this {r.levels[depth]?.toLowerCase() ?? 'item'}</a></p>
-        {n.children?.length ? <div className="fw-children">{n.children.map((c) => <Node key={c.id} r={r} n={c} depth={depth + 1} />)}</div> : null}
-      </div>
-    </details>
-  )
-}
-
 /** /reference/<id> for any data reference: header, In short, the catalogue or framework, then the shared furniture. */
 export default function DataReferencePage({ r }: { r: ReferenceData }) {
   const path = `/reference/${r.id}`
   const url = absoluteUrl(path)
+  const lds = ldSummary(r)
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      ...referenceLd({ path, title: r.title, description: r.description, dateModified: r.updated, setName: r.termSetName, terms: terms(r).map((t) => ({ name: t.name, description: t.summary, anchor: t.id })), body: dataMarkdownBody(r) }),
+      ...referenceLd({ path, title: r.title, description: r.description, dateModified: r.updated, setName: r.termSetName, terms: lds.terms.map((t) => ({ name: t.name, description: t.summary, anchor: t.id })), body: lds.body }),
       faqLd(r.faqs, url),
     ].filter(Boolean),
   }
@@ -102,7 +69,7 @@ export default function DataReferencePage({ r }: { r: ReferenceData }) {
         ) : (
           <>
             <FrameworkSearch rootId="fw-tree" placeholder={`Search ${r.shortName}…`} />
-            <div id="fw-tree" className="fw-tree">{r.nodes.map((n) => <Node key={n.id} r={r} n={n} depth={0} />)}</div>
+            <div id="fw-tree" className="fw-tree" dangerouslySetInnerHTML={{ __html: frameworkHtml(r) }} />
           </>
         )}
       </section>

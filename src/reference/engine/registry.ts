@@ -1,3 +1,4 @@
+import { dataMarkdownBody } from './markdown'
 import { FRAMEWORKS } from '../pages'
 import { REFERENCES } from '../data'
 import { brokenLinks, registerReferenceTitle } from './links'
@@ -116,4 +117,24 @@ export function problems(r: ReferenceData): string[] {
     }
   }
   return out
+}
+
+/** Caps for the structured data on very large references (R5 MITRE ATT&CK has 721 nodes and a 380 KB body). */
+export const LD_MAX_TERMS = 300
+export const LD_MAX_BODY = 20_000
+
+/**
+ * The terms and article body for a reference page's JSON-LD. Large frameworks keep their top two levels as terms,
+ * and the body is cut at a line break: the visible page and the Markdown twin carry everything.
+ */
+export function ldSummary(r: ReferenceData): { terms: { id: string; name: string; summary: string }[]; body: string } {
+  const all = terms(r)
+  const top = r.kind === 'framework' && all.length > LD_MAX_TERMS ? new Set(flatNodes(r.nodes).filter((x) => x.depth <= 1).map((x) => x.node.id)) : null
+  const kept = (top ? all.filter((t) => top.has(t.id)) : all).slice(0, LD_MAX_TERMS)
+  let body = dataMarkdownBody(r)
+  if (body.length > LD_MAX_BODY) {
+    const cut = body.lastIndexOf('\n', LD_MAX_BODY)
+    body = body.slice(0, cut > 0 ? cut : LD_MAX_BODY).trimEnd() + '\n\n(The full list is on the page and in its Markdown version.)'
+  }
+  return { terms: kept, body }
 }

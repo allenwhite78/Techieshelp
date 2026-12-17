@@ -1,6 +1,18 @@
 'use client'
 import { useEffect, useState } from 'react'
 
+/** A node's own words (code, name, summary, details), read from the page once, so the HTML needn't carry a copy. */
+const ownText = new WeakMap<HTMLElement, string>()
+function textOf(n: HTMLDetailsElement): string {
+  let t = ownText.get(n)
+  if (t === undefined) {
+    const parts = [...n.querySelectorAll(':scope > summary .fw-code, :scope > summary .fw-title > span:not(.fw-level), :scope > summary .fw-sum, :scope > .fw-body > p:not(.fw-anchor):not(.fw-src):not(.fw-links)')]
+    t = parts.map((e) => e.textContent ?? '').join(' ').toLowerCase()
+    ownText.set(n, t)
+  }
+  return t
+}
+
 /**
  * Filters a framework tree as you type: a node stays visible if it or anything under it matches, and matching
  * branches open. Clearing the box puts back what was open before. Without JavaScript the whole tree shows.
@@ -25,7 +37,7 @@ export default function FrameworkSearch({ placeholder, rootId }: { placeholder: 
     // Deepest first, so a parent knows whether any child is visible.
     for (const n of nodes.reverse()) {
       if (n.dataset.wasOpen === undefined) n.dataset.wasOpen = n.open ? '1' : '0'
-      const self = (n.dataset.text ?? '').includes(needle)
+      const self = textOf(n).includes(needle)
       const child = [...n.querySelectorAll<HTMLDetailsElement>(':scope > .fw-children > details[data-fw]')].some((c) => !c.hidden)
       n.hidden = !self && !child
       n.open = child

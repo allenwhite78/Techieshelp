@@ -99,3 +99,26 @@ describe('the engine, on the fixtures', () => {
     expect(hubCards(all).find((c) => c.id === 'sample-framework')!.group).toBe('security')
   })
 })
+
+describe('framework page weight (raised by C2 for R5)', () => {
+  it('renders the tree as escaped HTML with every node anchored once', async () => {
+    const { frameworkHtml } = await import('./frameworkHtml')
+    const { flatNodes } = await import('./registry')
+    const evil = { ...SAMPLE_FRAMEWORK, nodes: [{ ...SAMPLE_FRAMEWORK.nodes[0]!, name: 'A <b>"bold"</b> & co' }, ...SAMPLE_FRAMEWORK.nodes.slice(1)] }
+    const html = frameworkHtml(evil)
+    expect(html).toContain('A &lt;b&gt;&quot;bold&quot;&lt;/b&gt; &amp; co')
+    expect(html).not.toContain('<b>"bold"</b>')
+    for (const { node } of flatNodes(evil.nodes)) expect(html.split(`id='${node.id}'`).length - 1, node.id).toBe(1)
+    expect(html).not.toContain('data-text')
+  })
+  it('keeps the structured data small on large frameworks', async () => {
+    const { ldSummary, LD_MAX_BODY, LD_MAX_TERMS } = await import('./registry')
+    const many = Array.from({ length: 40 }, (_, i) => ({ id: `t${i}`, name: `Tactic ${i}`, summary: 'x'.repeat(200), children: Array.from({ length: 20 }, (_, j) => ({ id: `t${i}-${j}`, name: `Technique ${j}`, summary: 'y'.repeat(200), children: [{ id: `t${i}-${j}-s`, name: 'Sub', summary: 'z' }] })) }))
+    const big = { ...SAMPLE_FRAMEWORK, nodes: many }
+    const s = ldSummary(big)
+    expect(s.terms.length).toBeLessThanOrEqual(LD_MAX_TERMS)
+    expect(s.terms.every((t) => !t.id.endsWith('-s'))).toBe(true)
+    expect(s.body.length).toBeLessThan(LD_MAX_BODY + 200)
+    expect(ldSummary(SAMPLE_FRAMEWORK).terms.length).toBe(terms(SAMPLE_FRAMEWORK).length)
+  })
+})
