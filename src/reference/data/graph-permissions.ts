@@ -212,6 +212,8 @@ export const graphPermissions: CatalogueRef = {
   related: {
     tools: ['graph-permission-finder', 'entra-role-finder', 'conditional-access-planner'],
     guides: ['entra-app-secret-certificate-rotation', 'entra-saml-sso-enterprise-app'],
+
+    references: ['entra-id'],
   },
   providers: [],
   categories: [

@@ -138,6 +138,8 @@ export const m365LicenceFeatures: CatalogueRef = {
   related: {
     tools: ['m365-license-matrix', 'conditional-access-planner', 'purview-label-planner'],
     guides: ['defender-office-365-preset-policies', 'defender-endpoint-onboarding-intune'],
+
+    references: ['entra-id'],
   },
   providers: [
     { id: 'bp', name: 'Microsoft 365 Business Premium' },
