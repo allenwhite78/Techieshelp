@@ -531,6 +531,18 @@ export function conditionText(x: Condition): string {
     case 'not': return `not (${x.children.map(conditionText).join(', ')})`
   }
 }
+/** Trigger kinds in the order the form offers them, with their labels (also the page's reference list). */
+export const TRIGGER_OPTIONS: [TriggerKind, string][] = [
+  ['state', 'Entity changes state'], ['numeric', 'Number crosses a threshold'], ['time', 'At a time'], ['sun', 'Sunrise or sunset'], ['elevation', 'Sun elevation'],
+  ['zone', 'Person enters or leaves a zone'], ['pattern', 'Every N minutes'], ['template', 'Template becomes true'], ['calendar', 'Calendar event starts or ends'],
+  ['event', 'Event fires'], ['mqtt', 'MQTT message'], ['webhook', 'Webhook is called'], ['tag', 'NFC tag scanned'], ['conversation', 'Sentence said to Assist'], ['ha', 'Home Assistant starts or stops'],
+]
+/** Condition kinds in the order the form offers them, with their labels. */
+export const CONDITION_OPTIONS: [ConditionKind, string][] = [
+  ['state', 'Entity is in a state'], ['numeric', 'Number is above/below'], ['time', 'Time of day and weekdays'], ['sun', 'Sun is up or down'], ['zone', 'Person is in a zone'],
+  ['template', 'Template is true'], ['trigger', 'Triggered by (trigger ID)'], ['and', 'All of (and)'], ['or', 'Any of (or)'], ['not', 'None of (not)'],
+]
+
 export const ACTION_LABEL: Record<ActionKind, string> = {
   on: 'Turn on', off: 'Turn off', toggle: 'Toggle', notify: 'Send a notification', actionable: 'Ask on a phone (actionable notification)', climate: 'Set temperature', scene: 'Activate a scene', delay: 'Wait for time to pass', custom: 'Other action',
   cover_open: 'Open a cover', cover_close: 'Close a cover', cover_position: 'Set cover position', lock: 'Lock', unlock: 'Unlock',

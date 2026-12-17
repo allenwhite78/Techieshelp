@@ -1,9 +1,20 @@
+import type { Source } from './kit/sources'
 /**
  * Builds Exchange Online and Microsoft Graph PowerShell for common Microsoft 365 admin tasks.
  * Pure functions: the component only collects values.
  */
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Official sources for the dated facts (APP_PRINCIPLES 4.3), shown with the "last checked" note. */
+export const SOURCES: Source[] = [
+  { label: 'About the Exchange Online PowerShell module (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/powershell/exchange/exchange-online-powershell-v2' },
+  { label: 'Exchange and Security & Compliance PowerShell documentation (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/powershell/exchange' },
+  { label: 'Microsoft Graph PowerShell overview (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview' },
+  { label: 'Microsoft Teams PowerShell overview (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/microsoftteams/teams-powershell-overview' },
+  { label: 'Connect-SPOService, SharePoint Online Management Shell (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/powershell/module/microsoft.online.sharepoint.powershell/connect-sposervice' },
+]
+
 
 import { MODULE_NAMES, UPN_RE, URL_RE, mailbox, modulesOf, q, user, wi, type Module, type Task, type Values, type BuildOptions } from './PowerShellBuilder.core'
 import { EXCHANGE_TASKS } from './PowerShellBuilder.exchange'

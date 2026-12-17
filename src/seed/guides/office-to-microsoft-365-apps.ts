@@ -23,7 +23,7 @@ import type { GuideSeed } from '.'
 const L = 'https://learn.microsoft.com/microsoft-365-apps/deploy'
 const S = {
   eos: { title: 'End of support resources for Office (Microsoft Learn)', url: 'https://learn.microsoft.com/microsoft-365-apps/end-of-support/resources' },
-  eos1619: { title: 'Office 2016/2019 support ends today (Microsoft 365 blog)', url: 'https://techcommunity.microsoft.com/blog/officeeos/office-20162019-support-ends-today-prepare-for-office-ltsc-2021-end-of-support/4461272' },
+  eos1619: { title: 'Office 2016/2019 support ends today (Microsoft 365 blog)', url: 'https://techcommunity.microsoft.com/blog/officeeos/office-20162019-support-ends-today-%E2%80%94-prepare-for-office-ltsc-2021-end-of-support/4461272' },
   eos21: { title: 'End of support for Office 2021 (Microsoft Support)', url: 'https://support.microsoft.com/en-us/office/system-requirements/end-of-support-for-office-2021' },
   plan: { title: 'Plan an upgrade from older versions of Office to Microsoft 365 Apps (Microsoft Learn)', url: 'https://learn.microsoft.com/microsoft-365-apps/end-of-support/plan-upgrade-older-versions-office' },
   removemsi: { title: 'Remove existing MSI versions of Office when upgrading to Microsoft 365 Apps (Microsoft Learn)', url: `${L}/upgrade-from-msi-version` },

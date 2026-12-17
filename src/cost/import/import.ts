@@ -7,7 +7,8 @@ import { ident, lit, type SqlEngine } from '../../engines/sql/engine'
 import { COSTS_TABLE, COST_COLUMNS, type CostFormat } from '../model'
 import { detectFormat } from './detect'
 import { mapping } from './mappings'
-import { isParquet, parquetToCsv } from './parquet'
+import { isParquet, parquetObjects, parquetToCsv } from './parquet'
+import { googleJsonToCsv, googleRowsToCsv, looksLikeGoogle, looksLikeJson } from './google'
 
 export type Reconciliation = {
   /** The file's own total of the column the provider invoices on (amortized total for Azure's amortized file). */
@@ -48,7 +49,18 @@ const csvSource = (path: string) => `read_csv(${lit(path)}, all_varchar = true, 
 export async function importFile(e: SqlEngine, fileId: string, bytes: Uint8Array, opts: { azureDataset?: 'actual' | 'amortized' } = {}): Promise<ImportResult> {
   let data = bytes
   if (isParquet(bytes)) {
-    try { data = await parquetToCsv(bytes) } catch { return { ok: false, error: 'This Parquet file couldn’t be read. Check it opens in another tool, or export CSV instead.' } }
+    try {
+      const rows = await parquetObjects(bytes)
+      data = rows.length && looksLikeGoogle(rows[0]) ? googleRowsToCsv(rows) : await parquetToCsv(bytes, rows)
+    } catch { return { ok: false, error: 'This Parquet file couldn’t be read. Check it opens in another tool, or export CSV instead.' } }
+  } else {
+    // Newline-delimited JSON (gzipped or not): Google Cloud's billing export from BigQuery.
+    const plain = isGzip(bytes) ? await gunzip(bytes).catch(() => null) : bytes
+    if (plain && looksLikeJson(plain)) {
+      const csv = googleJsonToCsv(new TextDecoder().decode(plain))
+      if (!csv) return { ok: false, error: 'This JSON file isn’t a Google Cloud billing export. Supported JSON is BigQuery’s newline-delimited export of the billing export table.' }
+      data = csv
+    }
   }
   const path = await e.register(`${fileId}.csv${isGzip(data) ? '.gz' : ''}`, data)
   try {
@@ -98,6 +110,12 @@ export async function importFile(e: SqlEngine, fileId: string, bytes: Uint8Array
 const rawText = (moneyExpr: string) => moneyExpr.replace(/^TRY_CAST\((.*) AS DECIMAL\(38,10\)\)$/s, '$1')
 
 const isGzip = (b: Uint8Array) => b.length > 2 && b[0] === 0x1f && b[1] === 0x8b
+
+/** Gzip with the browser's (and Node's) own DecompressionStream. */
+async function gunzip(b: Uint8Array): Promise<Uint8Array> {
+  const stream = new Blob([b as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'))
+  return new Uint8Array(await new Response(stream).arrayBuffer())
+}
 
 export async function removeFile(e: SqlEngine, fileId: string) {
   await ensureCostsTable(e)
