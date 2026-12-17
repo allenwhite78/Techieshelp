@@ -167,6 +167,7 @@ export const mitreAttack: FrameworkRef = {
   related: {
     tools: ['ioc-extractor', 'log-query-translator', 'alert-rule-builder', 'incident-response-playbooks'],
     guides: ['defender-endpoint-onboarding-intune', 'defender-antivirus-asr-baseline'],
+    references: ['nist-csf', 'owasp-top-10'],
   },
   levels: ['Tactic', 'Technique', 'Sub-technique'],
   nodes: NODES,
