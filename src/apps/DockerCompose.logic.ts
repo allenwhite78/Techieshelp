@@ -124,7 +124,7 @@ export function generate(services: Service[], project: string): string {
   }
   if (named.size) doc.volumes = Object.fromEntries([...named].map((v) => [v, {}]))
   if (nets.size) doc.networks = Object.fromEntries([...nets].map((n) => [n, {}]))
-  return stringify(doc, { lineWidth: 0 })
+  return stringify(doc, { lineWidth: 0, aliasDuplicateObjects: false })
 }
 
 /** Variables referenced as ${NAME} that belong in a .env file. */

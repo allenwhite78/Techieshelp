@@ -7,7 +7,7 @@ export function readme(): string {
   return [
     '# Techies Help MCP server',
     '',
-    `Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/mcp). ${MCP_TOOLS.length} tools: subnets, DNS and email records, CVSS, cron, regex, JWTs, timestamps, IT end-of-support dates and more.`,
+    `Free IT tools for AI assistants, from [techieshelp.com](https://techieshelp.com/mcp). ${MCP_TOOLS.length} tools: subnets, DNS and email records, CVSS, cron, regex, JWTs, timestamps, IT end-of-support dates, and config generators for Docker, Kubernetes, systemd, reverse proxies, CI/CD, Ansible, Terraform and Home Assistant.`,
     '',
     '- **Runs locally** over stdio. **No network calls, no telemetry, nothing stored.**',
     '- **Same answers as the website:** it uses the same code, checked by the same tests.',

@@ -1,5 +1,19 @@
 [
  {
+  "id": "eclipse-temurin/27/end-of-support",
+  "from": "2027-03-23",
+  "to": "2027-03-09",
+  "accepted": "2026-12-16",
+  "note": "Adoptium support roadmap: Temurin 27 end of availability March 2027; the day is JDK 28's GA on openjdk.org, 2027-03-09 (checked 16 Dec 2026)"
+ },
+ {
+  "id": "openjdk-builds-from-oracle/27/end-of-support",
+  "from": "2027-03-23",
+  "to": "2027-03-09",
+  "accepted": "2026-12-16",
+  "note": "openjdk.org/projects/jdk/28: JDK 28 GA 2027-03-09, when Oracle's OpenJDK 27 builds stop (checked 16 Dec 2026)"
+ },
+ {
   "id": "omnissa-horizon/8.2312/end-of-support",
   "from": "2027-01-23",
   "to": "2027-04-23",

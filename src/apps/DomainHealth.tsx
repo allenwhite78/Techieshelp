@@ -1,12 +1,12 @@
 'use client'
 import Link from '../components/Link'
 import { useCallback, useMemo, useRef, useState } from 'react'
-import { Check, Field, Segmented, ToolBar, downloadText, useRunShortcut, useUrlState, type ToolProps } from './kit'
+import { Check, Field, Segmented, SourceLinks, ToolBar, downloadText, useRunShortcut, useUrlState, type ToolProps } from './kit'
 import { PROVIDERS, cleanName, fmtTtl, isInternalIp, query, txtValue as txtValueOf, type Provider } from './kit/doh'
 import { BlockedPanel, ResolverChoice, SwitchedNote, useNetwork } from './kit/doh-ui'
 import { MAX_PASTE, OS_LABELS, parseLocal, type Os } from './kit/local-compare/parse'
 import { compare } from './kit/local-compare/compare'
-import {
+import { LAST_CHECKED, SOURCES,
   CATEGORIES, CAT_ORDER, GRADE_COLOUR, MAX_SECURITY_TXT, NCSC, NCSC_CATS, RPKI_LABEL, SAMPLE_DOMAIN, badgeSnippets, badgeSvg, combinedScript, fmtDate, reportMarkdown,
   ripestatUi, runCheck, sampleFetcher, sampleQ, splitCombined, withSecurityTxt, type Cat, type CatScore, type Finding, type Level, type Q, type Report,
 } from './DomainHealth.logic'
@@ -150,6 +150,7 @@ export default function DomainHealth({ query: q }: ToolProps) {
       </div>
 
       <HowGraded />
+      <p className="note">Checks follow the DNS, CAA, RPKI and security.txt standards and the NCSC’s guidance; last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
       <p className="note">
         Related: <Link href="/domain-health/hall-of-fame">Domain Health Hall of Fame</Link> · <Link href="/apps/email-auth-record-generator">SPF, DKIM &amp; DMARC Record Generator</Link> · <Link href="/apps/mail-flow-troubleshooter">Email Delivery Troubleshooter</Link> · <Link href="/apps/dns-lookup">DNS Lookup</Link> · <Link href="/apps/dns-record-generator">DNS Record &amp; Zone File Generator</Link> · <Link href="/apps/rdap-lookup">RDAP Domain &amp; IP Lookup</Link>
       </p>

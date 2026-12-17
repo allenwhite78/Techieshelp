@@ -617,6 +617,7 @@ export interface App {
         | 'rf-link-budget'
         | 'iot-platform-cost'
         | 'home-assistant-yaml'
+        | 'homebridge-config'
         | 'esphome-builder'
         | 'iot-provisioning-helper'
         | 'ot-segmentation-planner'

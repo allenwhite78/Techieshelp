@@ -159,7 +159,7 @@ export function generate(i: Inputs, envText: string): string {
   })
   if (i.pdb) docs.push({ apiVersion: 'policy/v1', kind: 'PodDisruptionBudget', metadata: meta(i.name), spec: { minAvailable: 1, selector: { matchLabels: labels } } })
 
-  return docs.map((d) => stringify(d, { lineWidth: 0 }).trimEnd()).join('\n---\n') + '\n'
+  return docs.map((d) => stringify(d, { lineWidth: 0, aliasDuplicateObjects: false }).trimEnd()).join('\n---\n') + '\n'
 }
 
 export const commands = (i: Inputs) => [
