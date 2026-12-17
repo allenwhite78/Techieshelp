@@ -17,23 +17,24 @@ import { LAST_CHECKED as DataProductChecked } from './DataProduct.logic'
 import { LAST_CHECKED as DataQualityChecked } from './DataQuality.logic'
 import { LAST_CHECKED as DeadlineChecked, SOURCES as DeadlineSources } from './DeadlineCalendar.logic'
 import { LAST_CHECKED as DayRateChecked, SOURCES as DayRateSources } from './DayRate.logic'
-import { LAST_CHECKED as DomainHealthChecked } from './DomainHealth.logic'
+import { LAST_CHECKED as DomainHealthChecked, SOURCES as DomainHealthSources } from './DomainHealth.logic'
 import { LAST_CHECKED as EgressChecked, SOURCES as EgressSources } from './Egress.logic'
 import { LAST_CHECKED as EmailAuthChecked, SOURCES as EmailAuthSources } from './EmailAuth.logic'
-import { LAST_CHECKED as EsphomeChecked } from './Esphome.logic'
+import { LAST_CHECKED as EsphomeChecked, SOURCES as EsphomeSources } from './Esphome.logic'
 import { LAST_CHECKED as FileFormatChecked, SOURCES as FileFormatSources } from './FileFormat.logic'
 import { LAST_CHECKED as HomeAssistantChecked } from './HomeAssistant.logic'
+import { LAST_CHECKED as HomebridgeChecked, SOURCES as HomebridgeSources } from './Homebridge.logic'
 import { LAST_CHECKED as IotBatteryChecked } from './IotBattery.logic'
 import { LAST_CHECKED as IotCostChecked } from './IotCost.logic'
 import { LAST_CHECKED as IotProtocolChecked } from './IotProtocol.data'
 import { LAST_CHECKED as LlmCostChecked, SOURCES as LlmCostSources } from './LlmCost.logic'
 import { LAST_CHECKED as LlmVramChecked, SOURCES as LlmVramSources } from './LlmVram.logic'
-import { LAST_CHECKED as LoraAirtimeChecked } from './LoraAirtime.logic'
+import { LAST_CHECKED as LoraAirtimeChecked, SOURCES as LoraAirtimeSources } from './LoraAirtime.logic'
 import { LAST_CHECKED as M365LicencesChecked, SOURCES as M365LicencesSources } from './M365Licences.logic'
 import { LAST_CHECKED as MailFlowChecked } from './MailFlow.logic'
 import { LAST_CHECKED as McpConfigChecked, SOURCES as McpConfigSources } from './McpConfig.logic'
 import { LAST_CHECKED as ObsCostChecked } from './ObsCost.logic'
-import { LAST_CHECKED as PowerShellBuilderChecked } from './PowerShellBuilder.logic'
+import { LAST_CHECKED as PowerShellBuilderChecked, SOURCES as PowerShellBuilderSources } from './PowerShellBuilder.logic'
 import { LAST_CHECKED as PstiChecked, SOURCES as PstiSources } from './Psti.logic'
 import { LAST_CHECKED as QueryCostChecked } from './QueryCost.logic'
 import { LAST_CHECKED as RagPlannerChecked } from './RagPlanner.logic'
@@ -62,23 +63,24 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'data-product-canvas': { lastChecked: DataProductChecked, sources: [] },
   'data-quality-rules': { lastChecked: DataQualityChecked, sources: [] },
   'day-rate-salary-converter': { lastChecked: DayRateChecked, sources: DayRateSources },
-  'domain-health-check': { lastChecked: DomainHealthChecked, sources: [] },
+  'domain-health-check': { lastChecked: DomainHealthChecked, sources: DomainHealthSources },
   'egress-estimator': { lastChecked: EgressChecked, sources: EgressSources },
   'email-auth-records': { lastChecked: EmailAuthChecked, sources: EmailAuthSources },
-  'esphome-builder': { lastChecked: EsphomeChecked, sources: [] },
+  'esphome-builder': { lastChecked: EsphomeChecked, sources: EsphomeSources },
   'file-format-comparer': { lastChecked: FileFormatChecked, sources: FileFormatSources },
   'home-assistant-yaml': { lastChecked: HomeAssistantChecked, sources: [] },
+  'homebridge-config': { lastChecked: HomebridgeChecked, sources: HomebridgeSources },
   'iot-battery-calculator': { lastChecked: IotBatteryChecked, sources: [] },
   'iot-platform-cost': { lastChecked: IotCostChecked, sources: [] },
   'iot-protocol-selector': { lastChecked: IotProtocolChecked, sources: [] },
   'llm-cost': { lastChecked: LlmCostChecked, sources: LlmCostSources },
   'llm-vram-calculator': { lastChecked: LlmVramChecked, sources: LlmVramSources },
-  'lorawan-airtime': { lastChecked: LoraAirtimeChecked, sources: [] },
+  'lorawan-airtime': { lastChecked: LoraAirtimeChecked, sources: LoraAirtimeSources },
   'm365-licences': { lastChecked: M365LicencesChecked, sources: M365LicencesSources },
   'mail-flow-troubleshooter': { lastChecked: MailFlowChecked, sources: [] },
   'mcp-config-builder': { lastChecked: McpConfigChecked, sources: McpConfigSources },
   'observability-cost': { lastChecked: ObsCostChecked, sources: [] },
-  'powershell-builder': { lastChecked: PowerShellBuilderChecked, sources: [] },
+  'powershell-builder': { lastChecked: PowerShellBuilderChecked, sources: PowerShellBuilderSources },
   'psti-readiness': { lastChecked: PstiChecked, sources: PstiSources },
   'query-cost-estimator': { lastChecked: QueryCostChecked, sources: [] },
   'rag-planner': { lastChecked: RagPlannerChecked, sources: [] },
