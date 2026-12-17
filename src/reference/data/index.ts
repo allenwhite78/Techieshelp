@@ -4,6 +4,8 @@ import { cyberEssentials } from './cyber-essentials'
 import { entraId } from './entra-id'
 import { nistCsf } from './nist-csf'
 import { owaspTop10 } from './owasp-top-10'
+import { graphPermissions } from './graph-permissions'
+import { m365LicenceFeatures } from './m365-licence-features'
 
 /**
  * Every data-driven reference (reference guides handoff §R0). To add one: write a data file in this folder
@@ -11,4 +13,4 @@ import { owaspTop10 } from './owasp-top-10'
  * /reference/<id>, a hub card, a Markdown twin, llms.txt and sitemap entries once its `published` is true.
  * `src/reference/engine/engine.test.ts` checks every entry: sources, anchors and internal links.
  */
-export const REFERENCES: ReferenceData[] = [cloudServiceEquivalents, entraId, nistCsf, cyberEssentials, owaspTop10]
+export const REFERENCES: ReferenceData[] = [cloudServiceEquivalents, entraId, nistCsf, cyberEssentials, owaspTop10, graphPermissions, m365LicenceFeatures]
