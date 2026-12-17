@@ -1,19 +1,8 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { PERMISSION_FEATURES, REFERRER, SERVERS, buildHeaders, render, type HeaderOpts, type Server } from './SecurityHeaders.logic'
+import { PERMISSION_FEATURES, REFERRER, SAMPLE, SERVERS, buildHeaders, render, type HeaderOpts, type Server } from './SecurityHeaders.logic'
 
 const TOOL = 'security-headers'
-const SAMPLE = {
-  server: 'nginx',
-  hsts: true, hstsAge: 31536000, hstsSub: true, hstsPreload: false,
-  csp: true, cspReportOnly: true,
-  scriptSrc: 'https://www.googletagmanager.com', styleSrc: 'https://fonts.googleapis.com', imgSrc: 'data: https:', fontSrc: 'https://fonts.gstatic.com',
-  connectSrc: 'https://*.google-analytics.com https://*.analytics.google.com', frameSrc: '',
-  unsafeInlineScripts: false, unsafeInlineStyles: true, unsafeEval: false,
-  frameAncestors: 'none', frameAncestorsList: '', upgrade: true, reportUri: '',
-  referrer: 'strict-origin-when-cross-origin', permissions: 'camera,microphone,geolocation,payment,usb,browsing-topics',
-  xfo: 'DENY', coop: true, corp: 'off', coep: false,
-}
 const STRICT = { ...SAMPLE, scriptSrc: '', styleSrc: '', imgSrc: 'data:', fontSrc: '', connectSrc: '', unsafeInlineStyles: false, cspReportOnly: false }
 
 export default function SecurityHeaders({ query }: ToolProps) {

@@ -1,17 +1,10 @@
 'use client'
 import { useState } from 'react'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { check, commands, explainGetfacl, permStr, preview, type Entry, type Perm } from './LinuxAcl.logic'
+import { check, commands, decode, explainGetfacl, permStr, preview, type Entry, type Perm } from './LinuxAcl.logic'
 
 const TOOL = 'linux-acl-builder'
 const DEFAULTS = { path: '/srv/projects', recursive: true, action: 'modify', withDefaults: true, dirs: true, owner: 'root', group: 'staff', mode: '750', e: 'user:alice:rwX,group:auditors:rX' }
-const KINDS: Entry['kind'][] = ['user', 'group', 'mask', 'other', 'owner', 'owning-group']
-
-/** Entries are stored compactly in the URL as kind:name:perm[:d]. */
-const decode = (s: string): Entry[] => s.split(',').filter(Boolean).map((x) => {
-  const [kind, name = '', perm = '', d] = x.split(':')
-  return { kind: (KINDS.includes(kind as Entry['kind']) ? kind : 'user') as Entry['kind'], name, perm: { r: perm.includes('r'), w: perm.includes('w'), x: perm.includes('x'), X: perm.includes('X') }, isDefault: d === 'd' }
-})
 const encode = (es: Entry[]) => es.map((e) => `${e.kind}:${e.name}:${e.perm.r ? 'r' : ''}${e.perm.w ? 'w' : ''}${e.perm.X ? 'X' : e.perm.x ? 'x' : ''}${e.isDefault ? ':d' : ''}`).join(',')
 
 export default function LinuxAcl({ query }: ToolProps) {

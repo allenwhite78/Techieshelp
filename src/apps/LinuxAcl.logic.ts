@@ -7,6 +7,14 @@ export type Perm = { r: boolean; w: boolean; x: boolean; X?: boolean }
 export type Entry = { kind: 'user' | 'group' | 'mask' | 'other' | 'owner' | 'owning-group'; name: string; perm: Perm; isDefault: boolean }
 export type Opts = { path: string; recursive: boolean; action: 'modify' | 'remove' | 'set'; withDefaults: boolean; dirs: boolean }
 
+export const KINDS: Entry['kind'][] = ['user', 'group', 'mask', 'other', 'owner', 'owning-group']
+
+/** Entries are stored compactly in the URL as kind:name:perm[:d]. */
+export const decode = (s: string): Entry[] => s.split(',').filter(Boolean).map((x) => {
+  const [kind, name = '', perm = '', d] = x.split(':')
+  return { kind: (KINDS.includes(kind as Entry['kind']) ? kind : 'user') as Entry['kind'], name, perm: { r: perm.includes('r'), w: perm.includes('w'), x: perm.includes('x'), X: perm.includes('X') }, isDefault: d === 'd' }
+})
+
 const NAME = /^[a-z_][a-z0-9_.-]*\$?$/i
 export const permStr = (p: Perm) => `${p.r ? 'r' : '-'}${p.w ? 'w' : '-'}${p.X ? 'X' : p.x ? 'x' : '-'}`
 const and = (a: string, b: string) => [0, 1, 2].map((i) => (a[i] !== '-' && b[i] !== '-' ? a[i] : '-')).join('')

@@ -139,3 +139,14 @@ export function buildRsync(o: RsyncOpts): Built {
   const command = `rsync ${short ? `-${short} ` : ''}${long.map((f) => f.flag).join(' ')}${long.length ? ' ' : ''}${shq(src)} ${shq(dst)}`.replace(/\s+/g, ' ').trim()
   return { command, flags, warnings }
 }
+
+/** The example the tool opens with (also the MCP tool's defaults). */
+export const SAMPLE = {
+  tool: 'robocopy',
+  // robocopy
+  rSrc: 'D:\\Shares\\Finance', rDst: '\\\\nas01\\Backups\\Finance', rFiles: '*.*', rMode: 'mirror', rEmpty: true, rRestart: 'none', rThreads: 16, rRetries: 3, rWait: 10,
+  rCopyAll: true, rDirTs: true, rXd: '$RECYCLE.BIN, System Volume Information', rXf: '*.tmp, ~$*', rXj: true, rXo: false, rFft: false, rDry: true, rLog: 'C:\\Logs\\finance-backup.log', rAppend: true, rTee: true,
+  // rsync
+  sSrc: '/var/www', sDst: 'deploy@backup01:/srv/backups/www/', sContents: true, sArchive: true, sVerbose: true, sHuman: true, sCompress: true, sProgress: true,
+  sDel: false, sDry: true, sChecksum: false, sPerms: false, sPort: 22, sKey: '', sBw: 0, sEx: '*.log, cache/', sBackup: '',
+}

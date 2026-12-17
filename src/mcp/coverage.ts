@@ -8,6 +8,7 @@
  */
 
 export const MCP_EXCLUDED: Record<string, string> = {
+  'password-key-generator': 'Makes passwords and API keys: through an AI assistant they would pass through the model provider and the chat history, so they are made only in the browser.',
   'dns-lookup': 'Queries public DNS over the network; the MCP server promises no network calls (an opt-in lookup pack may follow).',
   'dns-propagation-checker': 'Queries public DNS over the network.',
   'reverse-dns-checker': 'Queries public DNS over the network.',
@@ -27,16 +28,16 @@ export const MCP_EXCLUDED: Record<string, string> = {
 /** Suitable for MCP and not added yet: added in batches. Never add new tools here. */
 export const MCP_BACKLOG: string[] = [
   'cloud-service-selector', 'ha-dr-planner', 'database-storage-selector', 'integration-pattern-advisor', 'iam-blueprint-generator', 'adr-generator',
-  'cloud-naming-generator', 'well-architected-checklist', 'email-header-analyzer', 'ssl-certificate-csr-toolkit', 'security-header-builder',
-  'incident-response-playbooks', 'compliance-readiness-mapper', 'firewall-rule-translator', 'robocopy-rsync-builder', 'powershell-admin-builder', 'backup-retention-calculator', 'ups-runtime-estimator',
-  'vm-rightsizing-calculator', 'json-yaml-formatter', 'password-key-generator', 'm365-license-matrix', 'conditional-access-planner',
+  'cloud-naming-generator', 'well-architected-checklist',
+  'incident-response-playbooks', 'compliance-readiness-mapper', 'backup-retention-calculator', 'ups-runtime-estimator',
+  'vm-rightsizing-calculator', 'json-yaml-formatter', 'm365-license-matrix', 'conditional-access-planner',
   'vmware-exit-calculator', 'cloud-vs-onprem-tco', 'llm-cost-estimator', 'reservation-breakeven', 'egress-cost-estimator', 'raci-matrix-builder',
-  'capacity-planner', 'migration-wave-planner', 'raid-log-generator', 'phishing-triage-checklist', 'security-policy-generator', 'wifi-planner', 'gpo-intune-mapper', 'linux-acl-builder', 'vm-size-converter', 'teams-policy-comparer', 'sharepoint-permission-planner',
+  'capacity-planner', 'migration-wave-planner', 'raid-log-generator', 'phishing-triage-checklist', 'security-policy-generator', 'wifi-planner', 'gpo-intune-mapper', 'vm-size-converter', 'teams-policy-comparer', 'sharepoint-permission-planner',
   'mail-flow-troubleshooter', 'intune-compliance-baseline', 'copilot-readiness-checklist', 'm365-governance-generator', 'tag-strategy-builder',
   'idle-resource-finder', 'k8s-cost-estimator', 'budget-alert-generator', 'saas-spend-tracker', 'decision-matrix', 'nfr-builder',
   'tech-debt-register', 'architecture-principles', 'hld-generator', 'vendor-security-questionnaire',
   'dpia-screening', 'jml-access-checklist', 'vpn-tunnel-builder', 'packet-capture-filter-builder', 'rack-elevation-planner', 'link-budget-calculator', 'load-balancer-health-check-planner',
-  'entra-role-finder', 'graph-permission-finder', 'purview-label-planner', 'mailbox-type-chooser', 'windows11-readiness', 'dev-test-shutdown-savings',
+  'purview-label-planner', 'mailbox-type-chooser', 'windows11-readiness', 'dev-test-shutdown-savings',
   'hybrid-benefit-calculator', 'storage-lifecycle-savings', 'spot-savings-estimator', 'unit-economics-calculator', 'llm-vram-calculator',
   'rag-planner', 'token-counter', 'ai-model-selector', 'ai-roi-calculator', 'agent-instructions-builder', 'mcp-config-builder', 'it-prompt-library',
   'tool-schema-builder', 'ai-acceptable-use-policy', 'eu-ai-act-classifier', 'ai-vendor-questionnaire', 'prompt-injection-tests', 'ai-paste-redactor',
@@ -51,4 +52,4 @@ export const MCP_BACKLOG: string[] = [
 ]
 
 /** The backlog size when the MCP server launched; the test fails if the list grows. */
-export const MCP_BACKLOG_MAX = 130
+export const MCP_BACKLOG_MAX = 120
