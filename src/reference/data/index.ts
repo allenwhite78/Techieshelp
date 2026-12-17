@@ -1,5 +1,7 @@
 import type { ReferenceData } from '../engine/types'
+import { cloudServiceEquivalents } from './cloud-service-equivalents'
 import { cyberEssentials } from './cyber-essentials'
+import { entraId } from './entra-id'
 import { nistCsf } from './nist-csf'
 
 /**
@@ -8,4 +10,4 @@ import { nistCsf } from './nist-csf'
  * /reference/<id>, a hub card, a Markdown twin, llms.txt and sitemap entries once its `published` is true.
  * `src/reference/engine/engine.test.ts` checks every entry: sources, anchors and internal links.
  */
-export const REFERENCES: ReferenceData[] = [nistCsf, cyberEssentials]
+export const REFERENCES: ReferenceData[] = [cloudServiceEquivalents, entraId, nistCsf, cyberEssentials]

@@ -16,9 +16,13 @@ const cell = (v: unknown): string => {
 }
 const quote = (s: string) => (/[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s)
 
-export async function parquetToCsv(bytes: Uint8Array): Promise<Uint8Array> {
+export async function parquetObjects(bytes: Uint8Array): Promise<Record<string, unknown>[]> {
   const file = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer
-  const rows = (await parquetReadObjects({ file, compressors })) as Record<string, unknown>[]
+  return (await parquetReadObjects({ file, compressors })) as Record<string, unknown>[]
+}
+
+export async function parquetToCsv(bytes: Uint8Array, rows?: Record<string, unknown>[]): Promise<Uint8Array> {
+  rows ??= await parquetObjects(bytes)
   const cols = rows.length ? Object.keys(rows[0]!) : []
   const lines = [cols.map(quote).join(',')]
   for (const r of rows) lines.push(cols.map((c) => quote(cell(r[c]))).join(','))

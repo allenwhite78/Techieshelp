@@ -3,6 +3,7 @@
  * built from the same data as the HTML page. No navigation, ads, scripts, analytics or user input.
  */
 import type { App, Article, Category, Walkthrough } from '@/payload-types'
+import { TOOL_REFERENCE_MD } from '@/apps/referenceMarkdown'
 import { absoluteUrl } from './site'
 import { trustFor } from './trust'
 import { contentDate } from './contentDate'
@@ -34,6 +35,7 @@ export function toolMarkdown(app: App, reading: { slug?: string | null; title: s
     app.processing === 'browser' || !app.processing ? 'Runs entirely in your browser. Nothing you enter is uploaded.' : app.processing === 'local-ai' ? 'The AI model runs on your device. Nothing you enter is uploaded.' : app.processing === 'lookup' ? trustFor('lookup', app.slug).text : app.processing === 'echo' ? 'Our server reads only your own IP address from the connection and logs nothing.' : 'Uses a server-side service for one optional feature, which is labelled on the page.',
     app.features?.length && ['## What it does', ...app.features.map((f) => `- **${f.title}:** ${f.description ?? ''}`.trim())].join('\n'),
     app.howTo?.length && ['## How to use it', ...app.howTo.map((s, i) => `${i + 1}. **${s.step.replace(/[.:]?$/, ".")}**${s.detail ? ` ${s.detail}` : ''}`)].join('\n'),
+    TOOL_REFERENCE_MD[app.slug ?? '']?.(),
     app.body && `## The guide\n\n${lexicalToMarkdown(app.body).replace(/^## /gm, '### ')}`,
     faqsMd(app.faqs),
     related.length && ['## Related tools', ...related.map((r) => `- [${r.name}](${absoluteUrl(`/apps/${r.slug}`)}): ${r.tagline}`)].join('\n'),
