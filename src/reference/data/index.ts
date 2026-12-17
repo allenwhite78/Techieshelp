@@ -1,4 +1,5 @@
 import type { ReferenceData } from '../engine/types'
+import { bpmn } from './bpmn'
 import { cloudServiceEquivalents } from './cloud-service-equivalents'
 import { cyberEssentials } from './cyber-essentials'
 import { entraId } from './entra-id'
@@ -13,4 +14,4 @@ import { m365LicenceFeatures } from './m365-licence-features'
  * /reference/<id>, a hub card, a Markdown twin, llms.txt and sitemap entries once its `published` is true.
  * `src/reference/engine/engine.test.ts` checks every entry: sources, anchors and internal links.
  */
-export const REFERENCES: ReferenceData[] = [cloudServiceEquivalents, entraId, nistCsf, cyberEssentials, owaspTop10, graphPermissions, m365LicenceFeatures]
+export const REFERENCES: ReferenceData[] = [cloudServiceEquivalents, entraId, nistCsf, cyberEssentials, owaspTop10, graphPermissions, m365LicenceFeatures, bpmn]
