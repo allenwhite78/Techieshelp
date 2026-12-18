@@ -10,7 +10,7 @@
  * The header keeps its single "Diagram Studio" button until a second studio is live; then it becomes "Studios ▾".
  */
 
-export type StudioId = 'diagram' | 'it-calendar' | 'patch-tuesday' | 'cloud-costs'
+export type StudioId = 'diagram' | 'it-calendar' | 'patch-tuesday' | 'cloud-costs' | 'documents'
 export type StudioStatus = 'live' | 'next' | 'planned'
 
 export type StudioInfo = {
@@ -81,6 +81,18 @@ export const STUDIOS: StudioInfo[] = [
     // Launched as Beta on Chalks' visual review (15 Dec 2026, 15:31 UK: "they look great"). Beta until a real bill of
     // each supported format has reconciled (premium studios handoff, amendment C).
     status: 'live',
+    storeDataByDefault: false,
+  },
+  {
+    // Premium studio 3 (Document Studio handoff, Chalks 18 Dec). Planned until DS5 launches it: the app works at its
+    // URL (noindex) but nothing links to it yet.
+    id: 'documents',
+    name: 'Document Studio',
+    tagline: 'Redact and clean documents in your browser: nothing is uploaded, and there’s no AI',
+    icon: '▤',
+    app: '/studio/documents',
+    landing: '/document-studio',
+    status: 'planned',
     storeDataByDefault: false,
   },
 ]

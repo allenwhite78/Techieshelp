@@ -7,8 +7,8 @@
   "scripts": {
     "itcal:import": "tsx scripts/itcal/import-endoflife.ts",
     "itcal:accept": "tsx scripts/itcal/accept.ts",
-    "build": "node scripts/duckdb-assets.mjs && cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=4096\" next build",
-    "dev": "node scripts/duckdb-assets.mjs && cross-env NODE_OPTIONS=--no-deprecation next dev",
+    "build": "node scripts/duckdb-assets.mjs && node scripts/pdfjs-assets.mjs && cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=4096\" next build",
+    "dev": "node scripts/duckdb-assets.mjs && node scripts/pdfjs-assets.mjs && cross-env NODE_OPTIONS=--no-deprecation next dev",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "generate:types": "cross-env NODE_OPTIONS=--no-deprecation payload generate:types",
@@ -63,6 +63,7 @@
     "next": "16.4.6",
     "payload": "3.94.2",
     "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "6.5.438",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "sharp": "0.35.4",

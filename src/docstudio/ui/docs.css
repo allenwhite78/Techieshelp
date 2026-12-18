@@ -1,0 +1,77 @@
+/* Document Studio (DS1). Same family as the other studios: the site's theme variables and the studio bar. */
+.ds-app { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+.ds-pad { padding: 40px; }
+.ds-bar { flex-wrap: wrap; gap: 8px; }
+.ds-bar select { max-width: 240px; }
+.ds-privacy { margin: 0; padding: 6px 16px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--line-2); }
+.ds-status { margin: 8px 16px 0; padding: 8px 12px; border-radius: 8px; background: color-mix(in oklab, var(--brand) 10%, transparent); }
+.ds-app .sd-banner { margin: 8px 16px 0; }
+.ds-app .sd-banner ul { margin: 6px 0; padding-left: 20px; }
+.ds-main { flex: 1; display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 16px; padding: 12px 16px 24px; max-width: 1400px; width: 100%; margin: 0 auto; align-items: start; }
+.ds-main.dragging { outline: 2px dashed var(--brand); outline-offset: -6px; }
+.ds-side, .ds-work { display: grid; gap: 16px; min-width: 0; }
+.ds-card { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); min-width: 0; }
+.ds-card h2 { margin: 0 0 10px; font-size: 16px; }
+.ds-drop { margin: 10px 0; padding: 28px 12px; border: 2px dashed var(--line-2); border-radius: 12px; text-align: center; cursor: pointer; }
+.ds-drop:hover, .ds-drop:focus-visible { border-color: var(--brand); outline: none; }
+.ds-tray { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.ds-tray li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: start; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 10px; }
+.ds-tray li.on { border-color: var(--brand); background: color-mix(in oklab, var(--brand) 8%, transparent); }
+.ds-tray-open { all: unset; cursor: pointer; display: grid; gap: 2px; min-width: 0; }
+.ds-tray-open:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+.ds-tray-name { font-weight: 600; overflow-wrap: anywhere; }
+.ds-tray-meta, .ds-tray-steps { font-size: 12px; color: var(--muted); }
+.ds-tray li.on .ds-tray-meta, .ds-tray li.on .ds-tray-steps { color: var(--text); }
+.ds-tray-steps { grid-column: 1 / -1; }
+.ds-missing { font-size: 13px; padding: 8px 10px; border: 1px dashed var(--line-2); border-radius: 8px; }
+.ds-field { display: grid; gap: 4px; margin: 0 0 12px; font-size: 14px; }
+.ds-modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.ds-module { padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--bg-2); }
+.ds-module.suggested { border-color: var(--brand); }
+.ds-module h3 { margin: 0 0 6px; font-size: 16px; }
+.ds-module p { margin: 0 0 6px; font-size: 14px; }
+.ds-module-foot { margin: 0; }
+.ds-view-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.ds-view-head h2 { margin: 0; overflow-wrap: anywhere; }
+.ds-notes { margin: 8px 0 0; padding-left: 20px; font-size: 14px; }
+.ds-welcome h2 { font-size: 20px; }
+.ds-more { position: relative; }
+.ds-menu { position: absolute; right: 0; top: calc(100% + 4px); z-index: 20; display: grid; gap: 2px; padding: 6px; min-width: 200px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 10px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); }
+.ds-menu .btn { justify-content: flex-start; }
+.linkish { background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Viewer */
+.dv-viewer { margin-top: 12px; }
+.dv-note { color: var(--muted); font-size: 14px; }
+.dv-pages { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 900px; }
+.dv-page { position: relative; width: 100%; background: #fff; border: 1px solid var(--line-2); border-radius: 4px; overflow: hidden; }
+.dv-page canvas { display: block; width: 100%; height: 100%; }
+.dv-page-no { position: absolute; right: 6px; bottom: 6px; font-size: 12px; padding: 1px 6px; border-radius: 999px; background: rgb(0 0 0 / 0.65); color: #fff; }
+.dv-image { display: block; max-width: 100%; height: auto; border: 1px solid var(--line-2); border-radius: 6px; background: repeating-conic-gradient(#8882 0 25%, transparent 0 50%) 0 0 / 16px 16px; }
+.dv-doc { max-width: 760px; font-size: 15px; line-height: 1.55; }
+.dv-doc p { margin: 0 0 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.dv-doc .dv-doc-heading { font-weight: 700; font-size: 17px; margin-top: 12px; }
+.dv-doc-part + .dv-doc-part { border-top: 1px solid var(--line-2); margin-top: 12px; padding-top: 8px; }
+.dv-doc-part-label { font-size: 12px !important; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.dv-sheet-tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid var(--line-2); margin-bottom: 8px; }
+.dv-sheet-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 12px; color: var(--muted); font: inherit; cursor: pointer; white-space: nowrap; }
+.dv-sheet-tabs button.on { color: var(--text); border-bottom-color: var(--brand); font-weight: 600; }
+.dv-tag { margin-left: 6px; font-size: 11px; padding: 0 6px; border: 1px solid var(--line-2); border-radius: 4px; }
+.dv-table-wrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line-2); border-radius: 6px; }
+.dv-table-wrap:focus-visible { outline: 2px solid var(--brand); }
+.dv-table { border-collapse: collapse; font-size: 13px; }
+.dv-table th, .dv-table td { padding: 4px 8px; border: 1px solid var(--line-2); white-space: pre; text-align: left; max-width: 360px; overflow: hidden; text-overflow: ellipsis; }
+.dv-table thead th, .dv-table tbody th { background: var(--bg); color: var(--muted); font-weight: 600; position: sticky; }
+.dv-table thead th { top: 0; }
+.dv-table tbody th { left: 0; }
+.dv-text { margin: 0; padding: 12px; max-height: 70vh; overflow: auto; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg); }
+.dv-text:focus-visible { outline: 2px solid var(--brand); }
+.dv-headers { margin: 0 0 10px; display: grid; gap: 2px; font-size: 14px; }
+.dv-headers div { display: grid; grid-template-columns: 120px 1fr; gap: 8px; }
+.dv-headers dt { color: var(--muted); }
+.dv-headers dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .ds-main { grid-template-columns: 1fr; padding: 10px; }
+  .dv-headers div { grid-template-columns: 1fr; }
+}

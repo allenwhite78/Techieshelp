@@ -153,6 +153,15 @@ export const STORAGE_REGISTRY: StorageEntry[] = [
     duration: 'Until you clear it',
     files: ['src/cost/ui/store.ts', 'src/cost/ui/lister.ts'],
   },
+  {
+    key: 'th-docs',
+    kind: 'indexedDB',
+    category: 'functional',
+    setBy: 'Techies Help',
+    purpose: 'Document Studio keeps your projects (their names, settings, and the list of files with what was done to each) in this browser. The files themselves are kept only if you turn on “Store data in this browser” for a project; otherwise they’re read in the tab and forgotten when you close it. Nothing is sent to our server; delete it with “Clear everything” in Document Studio, or by clearing your site data.',
+    duration: 'Until you clear it',
+    files: ['src/docstudio/ui/store.ts', 'src/docstudio/ui/lister.ts'],
+  },
 ]
 
 /** Keys that look like storage keys but are only browser event names or DOM ids: never written to storage. */
