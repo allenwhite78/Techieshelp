@@ -165,6 +165,7 @@ const SOURCES = {
   oShapes: { title: 'Compute Shapes: GPU shapes (Oracle)', url: 'https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm' },
   oSdks: { title: 'SDK Quick Starts with Cloud Shell: OCI CLI and SDKs (Oracle)', url: 'https://docs.oracle.com/en-us/iaas/Content/API/Concepts/developerquickstarts.htm' },
   azCatalyst: { title: 'Azure Catalyst, the new name for Azure Migrate (Microsoft Azure)', url: 'https://azure.microsoft.com/en-gb/products/catalyst' },
+  azDirectory: { title: 'Azure products directory: AI + machine learning (Microsoft Azure, checked 18 Dec 2026)', url: 'https://azure.microsoft.com/en-gb/products/#ai-machine-learning' },
   azPurviewDg: { title: 'Microsoft Purview data governance billing FAQ: retirement notice (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/purview/data-governance-billing-faq' },
 } as const
 
@@ -1302,7 +1303,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Turn audio into text.',
     equivalents: {
       aws: c('Amazon Transcribe', 'msAi', 'gTable'),
-      azure: c('Azure Speech (speech to text)', 'msAi', 'gTable'),
+      azure: c('Azure Speech in Foundry Tools (speech to text)', 'msAi', 'gTable', 'azDirectory'),
       gcp: c('Speech-to-Text', 'gTable'),
       oci: c('OCI Speech', 'oCliSpeech'),
     },
@@ -1312,7 +1313,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Turn text into natural-sounding speech.',
     equivalents: {
       aws: c('Amazon Polly', 'msAi'),
-      azure: c('Azure Speech (text to speech)', 'msAi'),
+      azure: c('Azure Speech in Foundry Tools (text to speech)', 'msAi', 'azDirectory'),
       gcp: null,
       oci: null,
     },
@@ -1322,7 +1323,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Translate text between languages through an API.',
     equivalents: {
       aws: c('Amazon Translate', 'msAi'),
-      azure: c('Azure Translator', 'msAi'),
+      azure: c('Azure Translator in Foundry Tools', 'msAi', 'azDirectory'),
       gcp: null,
       oci: null,
     },
@@ -1332,7 +1333,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Pull text, tables and fields out of scanned documents and forms.',
     equivalents: {
       aws: c('Amazon Textract', 'msAi', 'gTable'),
-      azure: c('Azure Document Intelligence', 'msAi', 'gTable'),
+      azure: c('Azure Document Intelligence in Foundry Tools', 'msAi', 'gTable', 'azDirectory'),
       gcp: c('Document AI', 'gTable'),
       oci: c('OCI Document Understanding', 'oCliDocument'),
     },
@@ -1352,7 +1353,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Find entities, key phrases, sentiment and personal data in text.',
     equivalents: {
       aws: c('Amazon Comprehend', 'msAi'),
-      azure: c('Azure Language', 'msAi'),
+      azure: c('Azure Language in Foundry Tools', 'msAi', 'azDirectory'),
       gcp: null,
       oci: c('OCI Language', 'oCliLanguage'),
     },
@@ -1475,7 +1476,7 @@ const ROWS: EquivalentRow[] = [
     equivalents: {
       aws: c('AWS Transform', 'awsMigrationHub'),
       azure: c('Azure Catalyst (formerly Azure Migrate)', 'gTable', 'azCatalyst'),
-      gcp: c('Migration Center', 'gTable'),
+      gcp: c('Google Cloud Migration Center', 'gTable'),
       oci: c('Oracle Cloud Migrations', 'oCliMigrations'),
     },
     note: 'AWS Migration Hub closed to new customers on 7 November 2025; AWS points to AWS Transform instead. Google’s table still lists Migration Hub.',
@@ -1769,7 +1770,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Filter harmful prompts and responses and block prompt-injection attempts in AI apps.',
     equivalents: {
       aws: c('Amazon Bedrock Guardrails', 'gTable'),
-      azure: c('Azure AI Content Safety', 'gTable'),
+      azure: c('Content Safety in Foundry Control Plane', 'gTable', 'azDirectory'),
       gcp: c('Model Armor', 'gTable'),
       oci: null,
     },

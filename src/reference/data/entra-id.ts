@@ -331,7 +331,7 @@ const LICENCES: CatalogueItem[] = [
   lic('app-proxy', 'Application Proxy', 'Publishes on-premises web apps through Entra ID.', 'P1 and P2.'),
   lic('admin-units', 'Administrative units', 'Scope admin roles to part of the directory.', 'Creating them is free; each administrative unit administrator needs P1, and dynamic membership needs P1 for each member.'),
   lic('id-protection', 'ID Protection (risk-based Conditional Access)', 'User risk and sign-in risk detections and the policies that act on them.', 'P2, the Entra Suite and Microsoft 365 E7 (not P1).',
-    undefined, ['licensing', 'serviceDesc']),
+    'Coming change: Microsoft says ID Protection for AI agents (through Entra Agent ID) will need a Microsoft Agent 365 licence. It hasn’t given a date yet.', ['licensing', 'serviceDesc']),
   lic('pim', 'Privileged Identity Management', 'Just-in-time, time-limited and approved admin role assignments.', 'P2, ID Governance, the Entra Suite and Microsoft 365 E7.',
     undefined, ['licensing', 'serviceDesc'], { tools: ['m365-license-matrix', 'entra-role-finder'] }),
   lic('access-reviews', 'Access reviews', 'Regular recertification of group, app and role access.', 'Basic: P2, ID Governance, the Entra Suite and E7. Advanced features: ID Governance, the Entra Suite and E7.',
