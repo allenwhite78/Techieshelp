@@ -48,8 +48,8 @@ describe('scene validator', () => {
   })
 
   it('lists every walkthrough in the catalogue once, with the built ones registered', () => {
-    expect(WALKTHROUGHS).toHaveLength(206)
-    expect(new Set(WALKTHROUGHS.map((w) => w.slug)).size).toBe(206)
+    expect(WALKTHROUGHS).toHaveLength(212)
+    expect(new Set(WALKTHROUGHS.map((w) => w.slug)).size).toBe(212)
     for (const w of WALKTHROUGHS.filter((x) => x.status !== 'planned')) {
       expect(SCENES[w.slug], w.slug).toBeDefined()
       expect(w.intro, w.slug).toBeTruthy()

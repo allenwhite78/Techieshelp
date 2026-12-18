@@ -100,6 +100,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'Moving between access points is where Wi-Fi calls drop. This walkthrough follows a laptop as its signal fades: 802.11k telling it where the neighbours are, 802.11v suggesting a better AP, and 802.11r letting it reconnect without redoing the full sign-in.',
   },
   {
+    ...W('ipv6-slaac-dhcpv6', 'IPv6 address assignment: SLAAC vs DHCPv6', 'networking', 'sequence', 'live'),
+    intro: 'IPv6 devices can build their own addresses or get them from a server, and the router decides which. This sequence diagram follows a laptop from its link-local address through the Router Advertisement and its A, O and M flags to SLAAC, stateless DHCPv6 and stateful DHCPv6, and where the gateway and DNS come from.',
+  },
+  {
+    ...W('wireguard-handshake', 'WireGuard: the handshake and the tunnel', 'networking', 'sequence', 'live'),
+    intro: 'WireGuard sets up a tunnel with public keys and a single round trip. This sequence diagram follows the handshake initiation and response, cryptokey routing with AllowedIPs, roaming between networks, keepalives behind NAT and the two-minute rekey, then shows how to read wg show when it doesn’t connect.',
+  },
+  {
+    ...W('nat-traversal-cgnat', 'NAT traversal and why VPNs fail behind CGNAT', 'networking', 'network', 'live'),
+    intro: 'More ISPs now share public IPv4 addresses with carrier-grade NAT, and port forwarding quietly stops working. This walkthrough shows why inbound connections are dropped, how outbound connections and hole punching get through, when traffic falls back to a relay, and the fixes that work.',
+  },
+  {
+    ...W('dnssec-validation', 'DNSSEC: how a resolver validates an answer', 'networking', 'sequence', 'live'),
+    intro: 'DNSSEC lets a resolver prove a DNS answer is genuine. This sequence diagram follows a validating resolver from the root trust anchor through DS and DNSKEY records at the root, .com and the domain, checks the RRSIG signatures, and shows why a broken chain makes a whole domain return SERVFAIL.',
+  },
+  {
+    ...W('quic-http3', 'QUIC and HTTP/3 compared with TCP and TLS', 'networking', 'sequence', 'live'),
+    intro: 'HTTP/3 replaces TCP with QUIC over UDP. This sequence diagram compares the two-round-trip TCP and TLS set-up with QUIC’s single round trip, then shows independent streams, 0-RTT on return visits, moving between networks, and what blocking UDP 443 does.',
+  },
+  {
+    ...W('traceroute-mtu', 'Traceroute and MTU problems explained', 'networking', 'network', 'live'),
+    intro: 'Traceroute maps the path to a server one hop at a time, and MTU problems make big packets vanish while small ones work. This walkthrough shows how TTL and ICMP Time Exceeded reveal each hop, how Path MTU Discovery works, why blocking ICMP creates black holes, and how to test and fix it.',
+  },
+  {
     ...W('vpn-vs-ztna', 'Site-to-site VPN vs ZTNA', 'networking', 'network', 'live'),
     intro: 'A site-to-site VPN and zero trust network access both encrypt traffic, but one joins whole networks and the other gives one person one application. This walkthrough puts them side by side: an IPsec tunnel between offices with network-wide reach, and a ZTNA broker with an outbound-only connector granting a single app.',
   },
