@@ -288,6 +288,14 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'Trunk-based development and GitFlow are the two branching strategies most teams choose between. This walkthrough draws both as branch lanes: short-lived branches merged to main with feature flags, then GitFlow’s develop, feature, release and hotfix branches, and explains which kind of team each suits.',
   },
   {
+    ...W('git-merge-rebase-squash', 'Git: merge vs rebase vs squash, visually', 'developer', 'c4', 'live'),
+    intro: 'The same feature branch can reach main in three ways. This walkthrough shows a merge commit, a rebase that replays the commits on top of main, and a squash into a single commit side by side, with what each does to history, the one rule for rebasing, and how to undo mistakes.',
+  },
+  {
+    ...W('http-caching-etag', 'HTTP caching with ETags and Cache-Control', 'developer', 'sequence', 'live'),
+    intro: 'Good caching makes sites fast without serving stale pages. This sequence diagram follows requests through the browser cache, a CDN and the origin: Cache-Control freshness, conditional requests with ETags and 304 Not Modified, long-lived fingerprinted files, private data and debugging.',
+  },
+  {
     ...W('cicd-pipeline-stages', 'CI/CD pipeline stages', 'developer', 'c4', 'live'),
     intro: 'A CI/CD pipeline is a series of checks that a change must pass on its way to production, fastest first. This walkthrough, in C4 notation, follows one pull request through build, tests, security scans, a versioned artifact, staging, a release gate and a progressive production deploy, closing with the DORA metrics.',
   },
@@ -607,6 +615,22 @@ export const WALKTHROUGHS: CatalogueItem[] = [
   {
     ...W('windows-laps', 'Windows LAPS', 'windows', 'archimate', 'live'),
     intro: 'Shared local admin passwords are one of the easiest ways for attackers to spread. This walkthrough turns on Windows LAPS: unique passwords per device, backup to Entra ID or AD, rotation, controlled read access and reset after use.',
+  },
+  {
+    ...W('secure-boot-2023-certificates', 'Windows boot with Secure Boot and the 2023 certificates', 'windows', 'sequence', 'live'),
+    intro: 'Secure Boot decides what may run before Windows starts. This sequence diagram follows the firmware checking Boot Manager against its trusted certificates, explains what changed when Microsoft’s 2011 Secure Boot certificates expired in 2026, and shows how devices move to the 2023 ones safely.',
+  },
+  {
+    ...W('group-policy-processing', 'How Group Policy is processed (LSDOU, loopback, WMI filters)', 'windows', 'network', 'live'),
+    intro: 'Group Policy results can be hard to predict. This walkthrough follows a PC from start-up and sign-in through finding and downloading its policies, the Local, Site, Domain, OU order, Enforced links and Block Inheritance, security and WMI filters and loopback processing, then shows how to troubleshoot with gpresult.',
+  },
+  {
+    ...W('windows-update-wsus-wufb-autopatch', 'Windows Update flow: WSUS vs Windows Update for Business vs Autopatch', 'windows', 'network', 'live'),
+    intro: 'There are three main ways to manage Windows updates. This walkthrough compares approving updates on your own WSUS server, setting rules for Windows Update with Windows Update for Business and rings, and letting Windows Autopatch run them, explains what WSUS deprecation means, and covers servers.',
+  },
+  {
+    ...W('bitlocker-recovery-key', 'BitLocker recovery: where the key lives and how it’s retrieved', 'windows', 'network', 'live'),
+    intro: 'When a PC stops at the BitLocker recovery screen, someone needs the right 48-digit key fast. This walkthrough shows why recovery happens, how the key ID finds the right key, where keys are stored in Entra ID and Active Directory, self-service and helpdesk retrieval, and rotating the key afterwards.',
   },
   {
     ...W('edr-detect-contain-remediate', 'EDR: detect, contain, remediate', 'identity-security', 'archimate', 'live'),
