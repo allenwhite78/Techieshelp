@@ -177,29 +177,33 @@ export type TextStyle = 'bar' | 'tag' | 'placeholder'
 const PREFIX: Record<string, string> = { email: 'EMAIL', 'uk-phone': 'PHONE', 'intl-phone': 'PHONE', 'uk-postcode': 'POSTCODE', ipv4: 'IP', ipv6: 'IP', mac: 'MAC', 'card-number': 'CARD', iban: 'IBAN', 'ni-number': 'NI', 'nhs-number': 'NHS', 'date-of-birth': 'DOB', hostname: 'HOST', url: 'URL', 'credential-url': 'URL', list: 'PERSON', guid: 'ID', 'windows-sid': 'SID', 'windows-account': 'ACCOUNT' }
 export const placeholderPrefix = (ruleId: string) => PREFIX[ruleId] ?? (ruleId.startsWith('secret-') ? 'SECRET' : 'REDACTED')
 
+export type Span = { start: number; end: number; value: string; ruleId: string; label?: string }
+
+/** The text that replaces one span in the chosen style; placeholders are numbered through `numbering`. */
+export function spanReplacement(s: Span, style: TextStyle, numbering = new Map<string, string>()): string {
+  if (style === 'bar') return '█'.repeat(Math.max(3, Math.min(s.end - s.start, 12)))
+  if (style === 'tag') return s.label ? `[${s.label}]` : '[REDACTED]'
+  const prefix = placeholderPrefix(s.ruleId)
+  const key = `${prefix}|${s.value.trim().toLowerCase()}`
+  let ph = numbering.get(key)
+  if (!ph) {
+    const n = [...numbering.values()].filter((v) => v.startsWith(`[${prefix}-`)).length + 1
+    ph = `[${prefix}-${n}]`
+    numbering.set(key, ph)
+  }
+  return ph
+}
+
 /**
  * Replace accepted spans in one unit's text. `numbering` is shared across units so a value keeps its placeholder
  * everywhere in a file (and across a batch, if the caller shares it).
  */
-export function replaceSpans(text: string, spans: { start: number; end: number; value: string; ruleId: string; label?: string }[], style: TextStyle, numbering = new Map<string, string>()): string {
+export function replaceSpans(text: string, spans: Span[], style: TextStyle, numbering = new Map<string, string>()): string {
   let out = ''
   let at = 0
   for (const s of [...spans].sort((a, b) => a.start - b.start)) {
     if (s.start < at) continue
-    out += text.slice(at, s.start)
-    if (style === 'bar') out += '█'.repeat(Math.max(3, Math.min(s.end - s.start, 12)))
-    else if (style === 'tag') out += s.label ? `[${s.label}]` : '[REDACTED]'
-    else {
-      const key = `${placeholderPrefix(s.ruleId)}|${s.value.trim().toLowerCase()}`
-      let ph = numbering.get(key)
-      if (!ph) {
-        const prefix = placeholderPrefix(s.ruleId)
-        const n = [...numbering.values()].filter((v) => v.startsWith(`[${prefix}-`)).length + 1
-        ph = `[${prefix}-${n}]`
-        numbering.set(key, ph)
-      }
-      out += ph
-    }
+    out += text.slice(at, s.start) + spanReplacement(s, style, numbering)
     at = s.end
   }
   return out + text.slice(at)

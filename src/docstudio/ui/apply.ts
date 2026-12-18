@@ -6,6 +6,7 @@
 import { buildPdf, findSurvivors, normalise, pad, pageRuns, redactUnitText, valuesToVerify, verifiedSummary, type Survivor } from '../apply'
 import type { Candidate } from '../detect'
 import { inspectImage, inspectPdf } from '../inspect'
+import { redactDocx, redactXlsx, type OfficeOptions } from '../office/redact'
 import { decodeText } from '../intake'
 import { outputName } from '../project'
 import { labelFor, type ManualBox, type RedactSettings } from '../redact'
@@ -23,6 +24,8 @@ export type ApplyInput = {
   boxes: ManualBox[]
   settings: RedactSettings
   dpi: number
+  /** Word and Excel: remove comments (on by default) and which pictures to remove. */
+  office?: OfficeOptions
   onProgress?: (done: number, total: number) => void
 }
 
@@ -36,6 +39,8 @@ export type ApplyResult = {
   /** Parts of the output that should have gone and didn't (blocks the download, like a survivor). */
   leftovers: string[]
   removed: string[]
+  /** Things the reader should know about the output, such as formulas replaced by values. */
+  warnings?: string[]
   count: number
 }
 
@@ -44,6 +49,7 @@ const TEXT_MIME: Record<string, string> = { text: 'text/plain', csv: 'text/csv',
 export async function applyRedaction(i: ApplyInput): Promise<ApplyResult> {
   if (i.file.type === 'pdf') return applyPdf(i)
   if (i.file.type === 'png' || i.file.type === 'jpeg' || i.file.type === 'webp') return applyImage(i)
+  if (i.file.type === 'docx' || i.file.type === 'xlsx') return applyOffice(i)
   return applyText(i)
 }
 
@@ -64,6 +70,16 @@ async function applyText(i: ApplyInput): Promise<ApplyResult> {
   const survivors = findSurvivors([{ where: 'the output', text: decodeText(bytes) }], check)
   const count = accepted(i.matches).length
   return { ok: !survivors.length, name: outputName(i.file.name, 'redacted'), mime: TEXT_MIME[i.file.type] ?? 'text/plain', bytes, survivors, leftovers: [], removed: [], count, summary: verifiedSummary(count, undefined, [], keptElsewhere.length) }
+}
+
+/* ---------- Word and Excel ---------- */
+
+const OFFICE_MIME: Record<string, string> = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }
+
+async function applyOffice(i: ApplyInput): Promise<ApplyResult> {
+  const o = i.office ?? { removeComments: true, removeImages: [] }
+  const r = await (i.file.type === 'docx' ? redactDocx : redactXlsx)(i.file.bytes, i.units, i.matches, i.settings, o)
+  return { ok: !r.survivors.length && !r.leftovers.length, name: outputName(i.file.name, 'redacted'), mime: OFFICE_MIME[i.file.type], bytes: r.bytes, survivors: r.survivors, leftovers: r.leftovers, removed: r.removed, warnings: r.warnings, count: r.count, summary: verifiedSummary(r.count, undefined, r.removed, r.keptElsewhere) }
 }
 
 /* ---------- drawing boxes ---------- */
