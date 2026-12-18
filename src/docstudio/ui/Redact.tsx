@@ -5,13 +5,16 @@
  * Apply, which arrives with true removal and automatic checking in DS3.
  */
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Link from '@/components/Link'
 import { track } from '@/lib/track'
 import { detect, findRe, groupByType, replaceSpans, setOne, setSameValue, setType, type Candidate, type FindQuery } from '../detect'
 import { VIEW_KIND } from '../intake'
-import { boxFrom, carryDecisions, clampBox, labelFor, parseLines, summary, type LabelMode, type ManualBox, type RedactLists, type RedactSettings } from '../redact'
+import { boxFrom, carryDecisions, clampBox, itemsBand, labelFor, parseLines, summary, type LabelMode, type ManualBox, type RedactLists, type RedactSettings } from '../redact'
 import { CATEGORIES, checkPattern, RULES, type CustomPattern } from '../rules'
 import type { TrayFile } from '../types'
-import { describeLocation, pdfRects, unitsFor, type TextUnit } from '../units'
+import { describeLocation, pdfRects, unitPage, unitsFor, type Rect, type TextUnit } from '../units'
+import { logCsv, type LogRow } from '../apply'
+import { applyRedaction, download, type ApplyResult } from './apply'
 import { measureText, openPdf, pdfUnits, type PageGeometry, type PdfDoc } from './pdfjs'
 import { PdfPage, useImageUrl } from './Viewer'
 
@@ -24,12 +27,15 @@ type Match = Candidate & { label?: string }
 type Item = { id: string; kind: 'match' | 'box'; type: string; category: string; value: string; reason: string; location: string; accepted: boolean; label?: string; page?: number }
 type Decisions = Map<string, { accepted: boolean; label?: string }>
 
-export default function Redact({ file, settings, lists, onSettings, onLists, onClose }: {
+export default function Redact({ file, settings, lists, dpi, onSettings, onLists, onOutput, onClose }: {
   file: TrayFile
   settings: RedactSettings
   lists: RedactLists
+  dpi: number
   onSettings: (s: Partial<RedactSettings>) => void
   onLists: (l: Partial<RedactLists>) => void
+  /** Put an output in the file tray, to send it on to the next module. */
+  onOutput: (f: File, steps: string[]) => void
   onClose: () => void
 }) {
   const kind = VIEW_KIND[file.type]
@@ -44,6 +50,9 @@ export default function Redact({ file, settings, lists, onSettings, onLists, onC
   const [focused, setFocused] = useState<string | null>(null)
   const [panel, setPanel] = useState<'rules' | 'lists' | 'find'>('rules')
   const [preview, setPreview] = useState(false)
+  const [stage, setStage] = useState<'review' | 'applying' | 'done'>('review')
+  const [progress, setProgress] = useState('')
+  const [result, setResult] = useState<ApplyResult | null>(null)
 
   useEffect(() => { track('docstudio_file_loaded', { module: 'redact', type: file.type }) }, [file.type])
 
@@ -78,7 +87,7 @@ export default function Redact({ file, settings, lists, onSettings, onLists, onC
   const unitById = useMemo(() => new Map((units ?? []).map((u) => [u.id, u])), [units])
 
   const items: Item[] = useMemo(() => [
-    ...matches.map((m): Item => ({ id: m.id, kind: 'match', type: m.type, category: m.category, value: m.value, reason: m.reason, location: unitById.get(m.unitId) ? describeLocation(unitById.get(m.unitId)!, m.start) : '', accepted: m.accepted, label: m.label, page: unitById.get(m.unitId)?.location.kind === 'page' ? Number(m.unitId.slice(1)) : undefined })),
+    ...matches.map((m): Item => ({ id: m.id, kind: 'match', type: m.type, category: m.category, value: m.value, reason: m.reason, location: unitById.get(m.unitId) ? describeLocation(unitById.get(m.unitId)!, m.start) : '', accepted: m.accepted, label: m.label, page: unitById.get(m.unitId) ? unitPage(unitById.get(m.unitId)!) : undefined })),
     ...boxes.map((b): Item => ({ id: b.id, kind: 'box', type: 'Boxes you drew', category: 'manual', value: isImage ? 'Area of the image' : `Area on page ${b.page}`, reason: 'You drew this box', location: isImage ? 'Image' : `Page ${b.page}`, accepted: b.accepted, label: b.label, page: b.page })),
   ], [matches, boxes, unitById, isImage])
 
@@ -135,6 +144,42 @@ export default function Redact({ file, settings, lists, onSettings, onLists, onC
 
   const total = items.length
   const isText = TEXT_TYPES.has(file.type)
+  const canApply = APPLY_TYPES.has(file.type)
+  const toApply = items.filter((i) => i.accepted).length
+
+  const logRows = (): LogRow[] => items.filter((i) => i.accepted).map((i) => ({
+    type: i.type, rule: i.kind === 'box' ? 'drawn by hand' : matches.find((m) => m.id === i.id)?.ruleId ?? '', location: i.location,
+    label: labelFor(settings.labelMode, settings.codes, i.label), source: i.kind === 'box' ? 'you' : ({ rule: 'rule', list: 'your list', find: 'your search', manual: 'you' } as const)[matches.find((m) => m.id === i.id)?.source ?? 'rule'], value: i.kind === 'box' ? '' : i.value,
+  }))
+
+  const apply = async () => {
+    if (!units) return
+    setStage('applying'); setProgress('Starting…'); setResult(null)
+    try {
+      const r = await applyRedaction({ file, units, pages, matches, boxes, settings, dpi, onProgress: (d, t) => setProgress(`Page ${d} of ${t}`) })
+      setResult(r)
+      track(r.ok ? 'docstudio_redaction_applied' : 'docstudio_verify_failed', r.ok ? { items_band: itemsBand(r.count), file_type: file.type } : { file_type: file.type })
+    } catch {
+      setResult({ ok: false, name: '', mime: '', survivors: [], leftovers: ['the output couldn’t be made, so nothing was saved'], removed: [], count: 0, summary: '' })
+    }
+    setStage('done')
+  }
+
+  if (stage !== 'review') {
+    return (
+      <section className="dr" aria-labelledby="dr-h">
+        <div className="dr-head">
+          <h2 id="dr-h">Redact: {file.name}</h2>
+          <span className="sd-spacer" />
+          <button type="button" className="btn ghost sm" onClick={onClose}>Back to the studio</button>
+        </div>
+        <div className="ds-card dr-result" aria-live="polite">
+          {stage === 'applying' && <p role="status">Applying and checking… {progress}</p>}
+          {stage === 'done' && result && <ApplyPanel file={file} result={result} log={logRows} onOutput={onOutput} onBack={() => { setStage('review'); setResult(null) }} />}
+        </div>
+      </section>
+    )
+  }
 
   return (
     <section className="dr" aria-labelledby="dr-h">
@@ -241,8 +286,14 @@ export default function Redact({ file, settings, lists, onSettings, onLists, onC
             </dl>
           </details>
           <div className="dr-apply">
-            <button type="button" className="btn primary" disabled aria-describedby="dr-apply-note">Apply</button>
-            <p id="dr-apply-note" className="muted small">Removing the text for good and checking the output arrive in the next update. Nothing in your file has changed.</p>
+            <button type="button" className="btn primary" disabled={!canApply || !units || !toApply} aria-describedby="dr-apply-note" onClick={() => void apply()}>Apply and check</button>
+            <p id="dr-apply-note" className="muted small">
+              {!canApply ? 'Applying to Word and Excel files arrives in the next update. Nothing in your file has changed.'
+                : file.type === 'pdf' ? `Makes a new PDF: each page becomes an image at ${dpi} dpi with the boxes burnt in, and the text you didn’t redact stays searchable. Then the new file is read back and searched for everything you redacted.`
+                : isImage ? 'Makes a new PNG with solid boxes. Camera details and photo location aren’t carried over.'
+                : 'Rewrites the text in the style you chose, then searches the result for everything you redacted.'}
+              {' '}Your original isn’t changed.
+            </p>
           </div>
         </div>
       </div>
@@ -313,7 +364,7 @@ function XlsxReview({ units, byUnit, focused, onPick }: { units: TextUnit[]; byU
 type BoxProps = { boxes: ManualBox[]; setBoxes: React.Dispatch<React.SetStateAction<ManualBox[]>>; drawing: boolean; focused: string | null; onPick: (id: string) => void }
 
 function PdfReview({ doc, pages, units, byUnit, ...box }: { doc: PdfDoc; pages: PageGeometry[]; units: TextUnit[]; byUnit: Map<string, Match[]> } & BoxProps) {
-  const scanned = units.filter((u) => !u.text.trim()).map((u) => Number(u.id.slice(1)))
+  const scanned = units.filter((u) => u.location.kind === 'page' && !u.text.trim()).map((u) => Number(u.id.slice(1)))
   const goTo = (n: number) => document.getElementById(`dr-page-${n}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   return (
     <div className="dr-pdf">
@@ -322,7 +373,7 @@ function PdfReview({ doc, pages, units, byUnit, ...box }: { doc: PdfDoc; pages: 
           <ol className="dr-thumbs">
             {pages.map((p, i) => {
               const n = i + 1
-              const count = (byUnit.get(`p${n}`)?.length ?? 0) + box.boxes.filter((b) => b.page === n).length
+              const count = units.filter((u) => unitPage(u) === n).reduce((c, u) => c + (byUnit.get(u.id)?.length ?? 0), 0) + box.boxes.filter((b) => b.page === n).length
               return (
                 <PdfPage key={n} doc={doc} n={n} ratio={p.height / p.width} className="dr-thumb">
                   <button type="button" className="dr-thumb-btn" onClick={() => goTo(n)} aria-label={`Page ${n}${count ? `, ${count} to review` : ''}`}>
@@ -338,8 +389,12 @@ function PdfReview({ doc, pages, units, byUnit, ...box }: { doc: PdfDoc; pages: 
       <ol className="dv-pages">
         {pages.map((p, i) => {
           const n = i + 1
-          const unit = units[i]
-          const hl = (byUnit.get(`p${n}`) ?? []).flatMap((m) => pdfRects(unit, m.start, m.end, measureText).map((r, k) => ({ m, k, r: p.toView(r) })))
+          const unit = units.find((u) => u.id === `p${n}`)!
+          const hl = [
+            ...(byUnit.get(`p${n}`) ?? []).flatMap((m) => pdfRects(unit, m.start, m.end, measureText).map((r, k) => ({ m, k, r: p.toView(r) }))),
+            // Annotations and form fields: the whole box.
+            ...units.filter((u) => u.location.kind === 'annotation' && u.location.page === n).flatMap((u) => (byUnit.get(u.id) ?? []).map((m, k) => ({ m, k, r: (u.location as { rect: Rect }).rect }))),
+          ]
           return (
             <PdfPage key={n} id={`dr-page-${n}`} doc={doc} n={n} ratio={p.height / p.width}>
               <BoxLayer page={n} {...box}>
@@ -560,6 +615,47 @@ function FindPanel({ lists, units, onLists }: { lists: RedactLists; units: TextU
           ))}
         </ul>
       )}
+    </div>
+  )
+}
+
+const APPLY_TYPES = new Set(['pdf', 'png', 'jpeg', 'webp', 'text', 'csv', 'eml', 'json', 'markdown'])
+
+function ApplyPanel({ file, result: r, log, onOutput, onBack }: { file: TrayFile; result: ApplyResult; log: () => LogRow[]; onOutput: (f: File, steps: string[]) => void; onBack: () => void }) {
+  const [sent, setSent] = useState(false)
+  const [keyOk, setKeyOk] = useState(false)
+  const base = r.name.replace(/\.[^.]+$/, '') || 'redacted'
+  if (!r.ok) {
+    return (
+      <div className="dr-blocked" role="alert">
+        <h3>Download blocked: the check found something that should have gone</h3>
+        {r.survivors.length > 0 && <>
+          <p>These redacted values are still in the output:</p>
+          <ul>{r.survivors.map((s, k) => <li key={k}><code>{s.value}</code> in {s.where}</li>)}</ul>
+        </>}
+        {r.leftovers.length > 0 && <p>Still in the output: {r.leftovers.join(', ')}.</p>}
+        <p>Nothing was saved. This is a bug in Document Studio, not something you did: please tell us through the <Link href="/about#about-contact">About page</Link> (describe the file; don’t send it). You can go back and draw a box over the place instead.</p>
+        <button type="button" className="btn ghost" onClick={onBack}>Back to review</button>
+      </div>
+    )
+  }
+  return (
+    <div className="dr-done">
+      <h3>Verified</h3>
+      <p>{r.summary}</p>
+      <div className="dr-done-actions">
+        <button type="button" className="btn primary" onClick={() => { download(r.name, r.bytes!, r.mime); track('docstudio_output_downloaded', { module: 'redact' }) }}>Download {r.name}</button>
+        <button type="button" className="btn ghost" onClick={() => download(`${base}-log.csv`, logCsv(file.name, log()), 'text/csv')}>Download the log (CSV)</button>
+        <button type="button" className="btn ghost" disabled={sent} onClick={() => { onOutput(new File([r.bytes!.slice()], r.name, { type: r.mime }), [...file.steps, 'Redacted']); setSent(true) }}>{sent ? 'Added to your files' : 'Add to your files for the next step'}</button>
+      </div>
+      <p className="muted small">The log lists each redaction’s type, location, label and rule, without the values.</p>
+      <details className="dr-key">
+        <summary>Key file (with the values)</summary>
+        <p className="small">The key file lists every redacted value next to its log entry. It’s as sensitive as your original: keep it with the original, not with what you share. It only exists if you download it.</p>
+        <label className="dr-inline small"><input type="checkbox" checked={keyOk} onChange={(e) => setKeyOk(e.target.checked)} /> I understand the key file holds the values I redacted</label>
+        <button type="button" className="btn ghost sm" disabled={!keyOk} onClick={() => download(`${base}-key.csv`, logCsv(file.name, log(), true), 'text/csv')}>Download the key file</button>
+      </details>
+      <p><button type="button" className="linkish" onClick={onBack}>Back to review</button></p>
     </div>
   )
 }

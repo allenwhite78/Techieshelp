@@ -4,7 +4,7 @@
  * (`/engines/pdfjs/<version>/`, copied by scripts/pdfjs-assets.mjs). No CDN, no scripting, no eval.
  */
 import { PDFJS_BASE, PDFJS_OPTIONS } from '../pdfjs-config'
-import { pdfPageUnit, type Measure, type PdfTextItem, type TextUnit } from '../units'
+import { pdfPageData, type Measure, type PageGeometry, type PdfAnnotation, type PdfTextItem, type TextUnit } from '../units'
 
 type PdfJs = typeof import('pdfjs-dist')
 let lib: Promise<PdfJs> | null = null
@@ -42,14 +42,15 @@ export async function scannedPages(doc: PdfDoc): Promise<number[]> {
   return out
 }
 
-export type PageGeometry = { width: number; height: number; toView: (r: { x: number; y: number; w: number; h: number }) => { x: number; y: number; w: number; h: number } }
+export type { PageGeometry }
 
 /**
- * Every page's text as a text unit (with the map back to text items) and its geometry at scale 1, for detection and
- * for drawing matches on the page. `toView` turns a box in PDF space into fractions of the page as displayed.
+ * Every page's text as a text unit (with the map back to text items), then the text of every annotation and form
+ * field, and each page's geometry at scale 1, for detection and for drawing matches on the page.
  */
 export async function pdfUnits(doc: PdfDoc): Promise<{ units: TextUnit[]; pages: PageGeometry[] }> {
   const units: TextUnit[] = []
+  const annots: TextUnit[] = []
   const pages: PageGeometry[] = []
   for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i)
@@ -57,18 +58,11 @@ export async function pdfUnits(doc: PdfDoc): Promise<{ units: TextUnit[]; pages:
     const tc = await page.getTextContent()
     const items = tc.items.filter((it) => 'str' in it) as PdfTextItem[]
     const fonts = Object.fromEntries(Object.entries(tc.styles ?? {}).map(([k, v]) => [k, (v as { fontFamily?: string }).fontFamily ?? 'sans-serif']))
-    units.push(pdfPageUnit(i, items, fonts))
-    pages.push({
-      width: vp.width, height: vp.height,
-      toView: (r) => {
-        const [x1, y1] = vp.convertToViewportPoint(r.x, r.y) as number[]
-        const [x2, y2] = vp.convertToViewportPoint(r.x + r.w, r.y + r.h) as number[]
-        return { x: Math.min(x1, x2) / vp.width, y: Math.min(y1, y2) / vp.height, w: Math.abs(x2 - x1) / vp.width, h: Math.abs(y2 - y1) / vp.height }
-      },
-    })
+    const d = pdfPageData(i, vp as unknown as Parameters<typeof pdfPageData>[1], items, fonts, (await page.getAnnotations()) as PdfAnnotation[])
+    units.push(d.unit); annots.push(...d.annots); pages.push(d.geometry)
     page.cleanup()
   }
-  return { units, pages }
+  return { units: [...units, ...annots], pages }
 }
 
 let ctx2d: CanvasRenderingContext2D | null | undefined

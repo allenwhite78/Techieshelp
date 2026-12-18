@@ -69,7 +69,7 @@ export default function DocumentStudioApp() {
 
   const ensureProject = useCallback(async (): Promise<DocProject> => projectRef.current ?? persist(newProject(uid(), now())), [persist])
 
-  const addFiles = useCallback(async (files: File[]) => {
+  const addFiles = useCallback(async (files: File[], opts: { steps?: string[]; select?: boolean } = {}) => {
     setBusy(true); setProblems([]); setStatus('')
     const p = await ensureProject()
     const added: TrayFile[] = []
@@ -83,7 +83,7 @@ export default function DocumentStudioApp() {
       if (!r.ok) { bad.push(`${f.name}: ${r.reason}`); continue }
       // A project that doesn't store files lists them as "drop these in again": the same file takes its old place.
       const back = p.files.find((ref) => !inTray.has(ref.id) && !restored.has(ref.id) && ref.name === f.name && ref.size === bytes.length)
-      const tf: TrayFile = back ? { ...back, bytes, info: r.info } : { id: uid(), name: f.name || `file-${stamp()}`, type: r.type, size: bytes.length, bytes, info: r.info, steps: [], addedAt: now() }
+      const tf: TrayFile = back ? { ...back, bytes, info: r.info } : { id: uid(), name: f.name || `file-${stamp()}`, type: r.type, size: bytes.length, bytes, info: r.info, steps: opts.steps ?? [], addedAt: now() }
       if (back) restored.add(back.id)
       added.push(tf)
       track('docstudio_file_loaded', { module: 'tray', type: r.type })
@@ -91,7 +91,7 @@ export default function DocumentStudioApp() {
     }
     if (added.length) {
       setTray((t) => [...t, ...added])
-      setSelected(added[0].id)
+      if (opts.select !== false) setSelected(added[0].id)
       await persist({ ...p, files: [...p.files.filter((ref) => !restored.has(ref.id)), ...added.map(toRef)] })
       void requestPersistence()
       setStatus(`Added ${added.length} file${added.length === 1 ? '' : 's'}.`)
@@ -257,7 +257,7 @@ export default function DocumentStudioApp() {
 
         <div className="ds-work">
           {redacting && current ? (
-            <Redact key={current.id} file={current} settings={redactSettings} lists={redactLists} onSettings={(s) => void setRedact(s)} onLists={(l) => void setRedactLists(l)} onClose={() => setModule(null)} />
+            <Redact key={current.id} file={current} settings={redactSettings} lists={redactLists} onSettings={(s) => void setRedact(s)} onLists={(l) => void setRedactLists(l)} dpi={project?.settings.quality ?? 200} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setModule(null)} />
           ) : <>
           <section aria-labelledby="ds-modules-h" className="ds-modules">
             <h2 id="ds-modules-h" className="sr-only">Modules</h2>
