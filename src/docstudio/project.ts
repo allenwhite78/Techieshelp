@@ -4,6 +4,7 @@
  * documents); otherwise a project remembers what to do, not the files.
  */
 import { TYPE_LABEL } from './intake'
+import type { Policy } from './policy'
 import type { RedactLists, RedactSettings } from './redact'
 import type { DocType, FileRef, ModuleId, TrayFile } from './types'
 
@@ -26,6 +27,8 @@ export type DocProject = {
   redact?: RedactSettings
   /** Redact's lists, searches and patterns. Content, so kept only when the project stores data (see forStorage). */
   redactLists?: RedactLists
+  /** Redact policies the reader saved on purpose (they can hold names from the lists, so the page says where they're kept). */
+  policies?: Policy[]
 }
 
 /** What's written to this browser: everything, or without the reader's lists when the project doesn't store data. */

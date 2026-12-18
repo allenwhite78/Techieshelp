@@ -13,9 +13,11 @@ import { requestPersistence } from '@/studio/platform/safeguards'
 import { storesData } from '@/studio/platform/storeData'
 import { ACCEPT, intake, LIMITS, TYPE_LABEL } from '../intake'
 import { describeFile, forStorage, MODULES, modulesFor, newProject, toRef, type DocProject, type DocSettings } from '../project'
+import type { Policy } from '../policy'
 import { DEFAULT_REDACT, EMPTY_LISTS, type RedactLists, type RedactSettings } from '../redact'
 import type { ModuleId, TrayFile } from '../types'
 import { clearAll, deleteFile, deleteProject, deleteProjectFiles, listProjects, loadFile, saveFile, saveProject } from './store'
+import Batch, { BATCH_TYPES } from './Batch'
 import Clean from './Clean'
 import Redact from './Redact'
 import Viewer from './Viewer'
@@ -36,6 +38,7 @@ export default function DocumentStudioApp() {
   const [busy, setBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
   const [module, setModule] = useState<ModuleId | null>(null)
+  const [batch, setBatch] = useState(false)
   const fileInput = useRef<HTMLInputElement>(null)
   const projectRef = useRef<DocProject | null>(null)
   useEffect(() => { projectRef.current = project }, [project])
@@ -133,6 +136,9 @@ export default function DocumentStudioApp() {
   const setSettings = async (s: Partial<DocSettings>) => { const p = await ensureProject(); await persist({ ...p, settings: { ...p.settings, ...s } }) }
   const setRedact = async (s: Partial<RedactSettings>) => { const p = await ensureProject(); await persist({ ...p, redact: { ...DEFAULT_REDACT, ...p.redact, ...s } }) }
   const setRedactLists = async (l: Partial<RedactLists>) => { const p = await ensureProject(); await persist({ ...p, redactLists: { ...EMPTY_LISTS, ...p.redactLists, ...l } }) }
+  const applyPolicy = async (pol: Policy) => { const p = await ensureProject(); await persist({ ...p, redact: pol.settings, redactLists: pol.lists }) }
+  const savePolicy = async (pol: Policy) => { const p = await ensureProject(); await persist({ ...p, policies: [...(p.policies ?? []).filter((x) => x.name !== pol.name), pol] }) }
+  const deletePolicy = async (name: string) => { const p = await ensureProject(); await persist({ ...p, policies: (p.policies ?? []).filter((x) => x.name !== name) }) }
 
   const newOne = async () => { await persist(newProject(uid(), now())); setTray([]); setSelected(null) }
   const rename = async () => { const p = projectRef.current; if (!p) return; const name = window.prompt('Project name', p.name)?.trim(); if (name) await persist({ ...p, name }) }
@@ -153,7 +159,8 @@ export default function DocumentStudioApp() {
   const current = tray.find((f) => f.id === selected) ?? null
   const redactSettings = useMemo(() => ({ ...DEFAULT_REDACT, ...project?.redact }), [project?.redact])
   const redactLists = useMemo(() => ({ ...EMPTY_LISTS, ...project?.redactLists }), [project?.redactLists])
-  const redacting = !!module && !!current && modulesFor(current.type).some((m) => m.id === module)
+  const redacting = batch || (!!module && !!current && modulesFor(current.type).some((m) => m.id === module))
+  const batchable = tray.filter((f) => BATCH_TYPES.has(f.type))
   const missing = useMemo(() => (project?.files ?? []).filter((r) => !tray.some((f) => f.id === r.id)), [project, tray])
   const onScanned = useCallback((pages: number[]) => {
     if (!pages.length || !selected) return
@@ -257,10 +264,12 @@ export default function DocumentStudioApp() {
         </aside>
 
         <div className="ds-work">
-          {redacting && current && module === 'clean' ? (
+          {batch ? (
+            <Batch files={tray} settings={redactSettings} lists={redactLists} dpi={project?.settings.quality ?? 200} onReview={(id) => { setBatch(false); setSelected(id); setModule('redact') }} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setBatch(false)} />
+          ) : redacting && current && module === 'clean' ? (
             <Clean key={current.id} file={current} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setModule(null)} />
           ) : redacting && current ? (
-            <Redact key={current.id} file={current} settings={redactSettings} lists={redactLists} onSettings={(s) => void setRedact(s)} onLists={(l) => void setRedactLists(l)} dpi={project?.settings.quality ?? 200} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setModule(null)} />
+            <Redact key={current.id} file={current} settings={redactSettings} lists={redactLists} onSettings={(s) => void setRedact(s)} onLists={(l) => void setRedactLists(l)} policies={project?.policies ?? []} onUsePolicy={(pol) => void applyPolicy(pol)} onSavePolicy={(pol) => void savePolicy(pol)} onDeletePolicy={(n) => void deletePolicy(n)} dpi={project?.settings.quality ?? 200} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setModule(null)} />
           ) : <>
           <section aria-labelledby="ds-modules-h" className="ds-modules">
             <h2 id="ds-modules-h" className="sr-only">Modules</h2>
@@ -272,7 +281,10 @@ export default function DocumentStudioApp() {
                   <p>{m.summary}</p>
                   <p className="ds-module-foot">
                     {current && !fits ? <span className="muted small">Doesn’t open {TYPE_LABEL[current.type]} files.</span>
-                      : m.id === 'redact' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('redact')}>Redact {current.name.length > 28 ? 'this file' : current.name}</button> : <span className="muted small">Add a file to start.</span>)
+                      : m.id === 'redact' ? (current ? <>
+                        <button type="button" className="btn primary sm" onClick={() => setModule('redact')}>Redact {current.name.length > 28 ? 'this file' : current.name}</button>
+                        {batchable.length > 1 && <button type="button" className="btn ghost sm" onClick={() => setBatch(true)}>Redact {batchable.length} files at once</button>}
+                      </> : <span className="muted small">Add a file to start.</span>)
                       : m.id === 'clean' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('clean')}>Clean {current.name.length > 28 ? 'this file' : current.name}</button> : <span className="muted small">Add a file to start.</span>)
                       : <span className="muted small">Coming in a later update.</span>}
                   </p>

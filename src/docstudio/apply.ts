@@ -174,3 +174,63 @@ export function verifiedSummary(n: number, pages: number | undefined, removed: s
   if (keptElsewhere) parts.push(`${keptElsewhere} value${keptElsewhere === 1 ? '' : 's'} you kept elsewhere in the file weren’t searched for`)
   return `${parts.join('; ')}.`
 }
+
+/** One log for several files (a batch): the same columns, the rows of each file in turn. */
+export function batchLogCsv(files: { file: string; rows: LogRow[] }[], withValues = false): string {
+  const parts = files.map((f, i) => logCsv(f.file, f.rows, withValues).split('\r\n').slice(i === 0 ? 0 : 1).filter(Boolean).join('\r\n'))
+  return parts.filter(Boolean).join('\r\n') + '\r\n'
+}
+
+/**
+ * The log as a printable PDF (handoff §2.6): the summary, then a table of every redaction with its type, rule,
+ * location, label and how it was found. No values. Landscape A4, built with pdf-lib.
+ */
+export async function logPdf(file: string, rows: LogRow[], summary: string, when = new Date()): Promise<Uint8Array> {
+  const doc = await PDFDocument.create({ updateMetadata: false })
+  const font = await doc.embedFont(StandardFonts.Helvetica)
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold)
+  const chars = new Set(font.getCharacterSet())
+  const clean = (s: string) => [...s].map((c) => (chars.has(c.codePointAt(0)!) ? c : c === '’' ? "'" : c === '“' || c === '”' ? '"' : '?')).join('')
+  const W = 842, H = 595, M = 40
+  const cols: [string, number][] = [['#', 30], ['Type', 170], ['Rule', 150], ['Location', 190], ['Label', 90], ['Found by', 120]]
+  const fit = (s: string, w: number, f = font, size = 9) => { let t = clean(s); if (f.widthOfTextAtSize(t, size) <= w - 6) return t; while (t && f.widthOfTextAtSize(`${t}...`, size) > w - 6) t = t.slice(0, -1); return `${t}...` }
+  let page = doc.addPage([W, H])
+  let y = H - M
+  const header = () => {
+    let x = M
+    for (const [h, w] of cols) { page.drawText(h, { x, y, size: 9, font: bold }); x += w }
+    y -= 6
+    page.drawLine({ start: { x: M, y }, end: { x: W - M, y }, thickness: 0.5 })
+    y -= 12
+  }
+  page.drawText('Redaction log', { x: M, y, size: 16, font: bold }); y -= 20
+  page.drawText(fit(`File: ${file}`, W - 2 * M, font, 10), { x: M, y, size: 10, font }); y -= 14
+  page.drawText(`Made: ${when.toISOString().slice(0, 16).replace('T', ' ')} UTC, with Techies Help Document Studio in the browser`, { x: M, y, size: 10, font }); y -= 14
+  for (const line of wrap(clean(summary), font, 10, W - 2 * M)) { page.drawText(line, { x: M, y, size: 10, font }); y -= 14 }
+  page.drawText('Values are not included. Rules can miss unusual formats and can over-match: check the redacted file before sharing it.', { x: M, y, size: 8, font }); y -= 22
+  header()
+  rows.forEach((r, i) => {
+    if (y < M + 10) { page = doc.addPage([W, H]); y = H - M; header() }
+    let x = M
+    for (const [k, w] of cols) {
+      const v = k === '#' ? String(i + 1) : k === 'Type' ? r.type : k === 'Rule' ? r.rule : k === 'Location' ? r.location : k === 'Label' ? r.label ?? '' : r.source
+      page.drawText(fit(v, w), { x, y, size: 9, font })
+      x += w
+    }
+    y -= 13
+  })
+  const pages = doc.getPages()
+  pages.forEach((p, i) => p.drawText(`Page ${i + 1} of ${pages.length}`, { x: W - M - 60, y: 20, size: 8, font }))
+  return doc.save()
+}
+
+function wrap(text: string, font: { widthOfTextAtSize: (t: string, s: number) => number }, size: number, width: number): string[] {
+  const out: string[] = []
+  let line = ''
+  for (const word of text.split(/\s+/)) {
+    const next = line ? `${line} ${word}` : word
+    if (font.widthOfTextAtSize(next, size) > width && line) { out.push(line); line = word } else line = next
+  }
+  if (line) out.push(line)
+  return out
+}
