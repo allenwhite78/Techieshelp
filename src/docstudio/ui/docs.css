@@ -160,3 +160,12 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .dr-key .btn { margin-top: 6px; }
 .dr-blocked { border-left: 4px solid #b4232a; padding-left: 12px; }
 .dr-blocked code { overflow-wrap: anywhere; }
+.dr-images { border: 0; padding: 0; margin: 8px 0 0; }
+.dr-images ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; }
+.dr-images img { object-fit: contain; border: 1px solid var(--line-2); border-radius: 4px; background: #fff; }
+.dr-warn { border-left: 4px solid #b7791f; padding: 4px 10px; }
+.dc-list { border: 0; padding: 0; margin: 10px 0; display: grid; gap: 8px; }
+.dc-item { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; }
+.dc-info { margin: 6px 0 10px; padding-left: 18px; }
+.dc-info li { margin: 4px 0; }
+.dr-warn-inline { font-weight: 600; }

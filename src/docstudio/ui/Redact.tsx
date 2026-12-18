@@ -15,6 +15,7 @@ import type { TrayFile } from '../types'
 import { describeLocation, pdfRects, unitPage, unitsFor, type Rect, type TextUnit } from '../units'
 import { logCsv, type LogRow } from '../apply'
 import { applyRedaction, download, type ApplyResult } from './apply'
+import { inspectDocx } from '../office/docx'
 import { measureText, openPdf, pdfUnits, type PageGeometry, type PdfDoc } from './pdfjs'
 import { PdfPage, useImageUrl } from './Viewer'
 
@@ -53,6 +54,10 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
   const [stage, setStage] = useState<'review' | 'applying' | 'done'>('review')
   const [progress, setProgress] = useState('')
   const [result, setResult] = useState<ApplyResult | null>(null)
+  const isOffice = file.type === 'docx' || file.type === 'xlsx'
+  const [keepComments, setKeepComments] = useState(false)
+  const [images, setImages] = useState<{ path: string; name: string; size: number; url: string }[]>([])
+  const [removeImages, setRemoveImages] = useState<Set<string>>(() => new Set())
 
   useEffect(() => { track('docstudio_file_loaded', { module: 'redact', type: file.type }) }, [file.type])
 
@@ -73,6 +78,18 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
     }
     return () => { on = false; void close?.() }
   }, [file.bytes, file.type, isImage])
+
+  // Pictures in a Word file: their text can't be read, so the reader chooses which to keep (handoff §2.4).
+  useEffect(() => {
+    if (file.type !== 'docx') return
+    let on = true
+    const urls: string[] = []
+    inspectDocx(file.bytes).then((f) => {
+      if (!on) return
+      setImages(f.images.map((im) => { const url = URL.createObjectURL(new Blob([im.bytes.slice()])); urls.push(url); return { path: im.path, name: im.name, size: im.size, url } }))
+    }).catch(() => {})
+    return () => { on = false; urls.forEach((u) => URL.revokeObjectURL(u)) }
+  }, [file.bytes, file.type])
 
   const options = useMemo(() => ({
     rules: settings.rules,
@@ -145,7 +162,7 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
   const total = items.length
   const isText = TEXT_TYPES.has(file.type)
   const canApply = APPLY_TYPES.has(file.type)
-  const toApply = items.filter((i) => i.accepted).length
+  const toApply = items.filter((i) => i.accepted).length + (isOffice ? removeImages.size : 0)
 
   const logRows = (): LogRow[] => items.filter((i) => i.accepted).map((i) => ({
     type: i.type, rule: i.kind === 'box' ? 'drawn by hand' : matches.find((m) => m.id === i.id)?.ruleId ?? '', location: i.location,
@@ -156,7 +173,7 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
     if (!units) return
     setStage('applying'); setProgress('Starting…'); setResult(null)
     try {
-      const r = await applyRedaction({ file, units, pages, matches, boxes, settings, dpi, onProgress: (d, t) => setProgress(`Page ${d} of ${t}`) })
+      const r = await applyRedaction({ file, units, pages, matches, boxes, settings, dpi, office: { removeComments: !keepComments, removeImages: [...removeImages] }, onProgress: (d, t) => setProgress(`Page ${d} of ${t}`) })
       setResult(r)
       track(r.ok ? 'docstudio_redaction_applied' : 'docstudio_verify_failed', r.ok ? { items_band: itemsBand(r.count), file_type: file.type } : { file_type: file.type })
     } catch {
@@ -235,7 +252,30 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
         {/* ---------- review ---------- */}
         <div className="dr-review ds-card">
           <h3>Review</h3>
-          <OutputOptions settings={settings} onSettings={onSettings} isText={isText} />
+          <OutputOptions settings={settings} onSettings={onSettings} isText={isText || isOffice} />
+          {isOffice && (
+            <details className="dr-output" open={images.length > 0}>
+              <summary>{file.type === 'docx' ? 'Comments, tracked changes and pictures' : 'Comments, notes and formulas'}</summary>
+              <label className="dr-inline small"><input type="checkbox" checked={!keepComments} onChange={(e) => setKeepComments(!e.target.checked)} /> Remove {file.type === 'docx' ? 'comments' : 'comments and notes'} (otherwise they’re redacted like the rest)</label>
+              <p className="muted small">{file.type === 'docx'
+                ? 'Tracked changes are accepted and hidden text is removed before redacting: deleted text never reaches the output. Document properties, revision IDs, the template path and embedded objects are removed too.'
+                : 'A formula that would carry a redacted value is replaced by its value, and the result says how many. Hidden sheets, rows and columns are searched like the rest. Document properties are removed.'}</p>
+              {images.length > 0 && (
+                <fieldset className="dr-images">
+                  <legend className="small"><b>{images.length === 1 ? 'A picture' : `${images.length} pictures`}</b>: text inside pictures can’t be read or checked. Tick any to remove.</legend>
+                  <ul>{images.map((im) => (
+                    <li key={im.path}>
+                      <label className="dr-inline small">
+                        <input type="checkbox" checked={removeImages.has(im.path)} onChange={(e) => setRemoveImages((s) => { const n = new Set(s); if (e.target.checked) n.add(im.path); else n.delete(im.path); return n })} />
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={im.url} alt="" width={48} height={48} /> Remove {im.name}
+                      </label>
+                    </li>
+                  ))}</ul>
+                </fieldset>
+              )}
+            </details>
+          )}
           {total === 0 && units && <p className="muted small">Nothing found with these rules. {isImage || file.type === 'pdf' ? 'Draw boxes over anything you want hidden.' : 'Add words to your lists or search for them.'}</p>}
           <div className="dr-list" onKeyDown={onListKey}>
             {groups.map((g) => {
@@ -288,7 +328,8 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
           <div className="dr-apply">
             <button type="button" className="btn primary" disabled={!canApply || !units || !toApply} aria-describedby="dr-apply-note" onClick={() => void apply()}>Apply and check</button>
             <p id="dr-apply-note" className="muted small">
-              {!canApply ? 'Applying to Word and Excel files arrives in the next update. Nothing in your file has changed.'
+              {file.type === 'docx' ? 'Redacts the text in place, keeping the formatting, then reads every part of the new file back and searches it for everything you redacted.'
+                : file.type === 'xlsx' ? 'Rewrites each redacted cell, sheet name, comment, header and footer, then reads every part of the new file back and searches it for everything you redacted.'
                 : file.type === 'pdf' ? `Makes a new PDF: each page becomes an image at ${dpi} dpi with the boxes burnt in, and the text you didn’t redact stays searchable. Then the new file is read back and searched for everything you redacted.`
                 : isImage ? 'Makes a new PNG with solid boxes. Camera details and photo location aren’t carried over.'
                 : 'Rewrites the text in the style you chose, then searches the result for everything you redacted.'}
@@ -619,7 +660,7 @@ function FindPanel({ lists, units, onLists }: { lists: RedactLists; units: TextU
   )
 }
 
-const APPLY_TYPES = new Set(['pdf', 'png', 'jpeg', 'webp', 'text', 'csv', 'eml', 'json', 'markdown'])
+const APPLY_TYPES = new Set(['pdf', 'png', 'jpeg', 'webp', 'text', 'csv', 'eml', 'json', 'markdown', 'docx', 'xlsx'])
 
 function ApplyPanel({ file, result: r, log, onOutput, onBack }: { file: TrayFile; result: ApplyResult; log: () => LogRow[]; onOutput: (f: File, steps: string[]) => void; onBack: () => void }) {
   const [sent, setSent] = useState(false)
@@ -643,6 +684,7 @@ function ApplyPanel({ file, result: r, log, onOutput, onBack }: { file: TrayFile
     <div className="dr-done">
       <h3>Verified</h3>
       <p>{r.summary}</p>
+      {r.warnings?.map((w, k) => <p key={k} className="dr-warn" role="note">{w}</p>)}
       <div className="dr-done-actions">
         <button type="button" className="btn primary" onClick={() => { download(r.name, r.bytes!, r.mime); track('docstudio_output_downloaded', { module: 'redact' }) }}>Download {r.name}</button>
         <button type="button" className="btn ghost" onClick={() => download(`${base}-log.csv`, logCsv(file.name, log()), 'text/csv')}>Download the log (CSV)</button>

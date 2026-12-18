@@ -4,13 +4,16 @@
  * to PDF.js's text items, so a match can be drawn as a box on the page (handoff §2.3) and, in DS3, removed.
  */
 import { decodeText } from './intake'
-import { docxParagraphs, xlsxSheets, type DocxParagraph } from './preview'
+import { docxReadable, type DocxPart } from './office/docx'
+import { xlsxReadable } from './office/xlsx'
 import type { DocType } from './types'
 
 export type UnitLocation =
   | { kind: 'text' }
-  | { kind: 'paragraph'; part: DocxParagraph['part']; index: number }
-  | { kind: 'cell'; sheet: string; ref: string; hidden: boolean }
+  | { kind: 'paragraph'; part: DocxPart; index: number; file?: string; at?: number }
+  | { kind: 'cell'; sheet: string; ref: string; hidden: boolean; hiddenRow?: boolean; hiddenCol?: boolean }
+  /** An Excel comment, header or footer. */
+  | { kind: 'sheet-note'; sheet: string; what: 'comment' | 'header' | 'footer'; ref: string; hidden: boolean }
   | { kind: 'sheet-name'; sheet: string; hidden: boolean }
   | { kind: 'page'; page: number }
   /** A PDF annotation or form field: its text is found by rules, and the whole box is covered. */
@@ -124,25 +127,21 @@ export const unitPage = (u: TextUnit) => (u.location.kind === 'page' || u.locati
 
 /* ---------- everything else ---------- */
 
+/**
+ * A Word file's paragraphs as Redact reviews them: tracked changes accepted and hidden text removed first (both
+ * are removed from the output, and the review says so), text boxes as paragraphs of their own.
+ */
 export async function docxUnits(bytes: Uint8Array): Promise<TextUnit[]> {
-  const ps = await docxParagraphs(bytes)
-  const seen = new Map<string, number>()
-  return ps.map((p) => {
-    const index = seen.get(p.part) ?? 0
-    seen.set(p.part, index + 1)
-    return { id: `${p.part}-${index}`, text: p.text, location: { kind: 'paragraph', part: p.part, index } }
-  })
+  return (await docxReadable(bytes)).map((p) => ({ id: `${p.part}-${p.index}`, text: p.text, location: { kind: 'paragraph', part: p.part, index: p.index, file: p.file, at: p.at } }))
 }
 
+/** A workbook's sheet names, cells, comments, headers and footers; hidden sheets, rows and columns flagged. */
 export async function xlsxUnits(bytes: Uint8Array): Promise<TextUnit[]> {
   const out: TextUnit[] = []
-  for (const s of await xlsxSheets(bytes, Infinity)) {
-    out.push({ id: `name:${s.name}`, text: s.name, location: { kind: 'sheet-name', sheet: s.name, hidden: s.hidden } })
-    s.rows.forEach((row, r) => row.forEach((v, c) => {
-      if (!v) return
-      const ref = `${colLetters(c)}${r + 1}`
-      out.push({ id: `${s.name}!${ref}`, text: v, location: { kind: 'cell', sheet: s.name, ref, hidden: s.hidden } })
-    }))
+  for (const s of await xlsxReadable(bytes)) {
+    out.push({ id: `name:${s.sheet}`, text: s.sheet, location: { kind: 'sheet-name', sheet: s.sheet, hidden: s.hidden } })
+    for (const c of s.cells) out.push({ id: `${s.sheet}!${c.ref}`, text: c.text, location: { kind: 'cell', sheet: s.sheet, ref: c.ref, hidden: s.hidden, hiddenRow: c.hiddenRow, hiddenCol: c.hiddenCol } })
+    s.notes.forEach((n, i) => out.push({ id: `${s.sheet}#${n.what}${i}`, text: n.text, location: { kind: 'sheet-note', sheet: s.sheet, what: n.what, ref: n.ref, hidden: s.hidden } }))
   }
   return out
 }
@@ -160,7 +159,8 @@ export function describeLocation(u: TextUnit, offset = 0): string {
   const l = u.location
   if (l.kind === 'page') return `Page ${l.page}`
   if (l.kind === 'annotation') return `Page ${l.page}, ${l.subtype === 'Widget' ? 'form field' : 'comment or annotation'}`
-  if (l.kind === 'cell') return `${l.sheet}, ${l.ref}${l.hidden ? ' (hidden sheet)' : ''}`
+  if (l.kind === 'cell') return `${l.sheet}, ${l.ref}${l.hidden ? ' (hidden sheet)' : l.hiddenRow ? ' (hidden row)' : l.hiddenCol ? ' (hidden column)' : ''}`
+  if (l.kind === 'sheet-note') return `${l.sheet}, ${l.what === 'comment' ? `comment on ${l.ref}` : l.what}${l.hidden ? ' (hidden sheet)' : ''}`
   if (l.kind === 'sheet-name') return `Sheet name${l.hidden ? ' (hidden sheet)' : ''}`
   if (l.kind === 'paragraph') return l.part === 'body' ? `Paragraph ${l.index + 1}` : { header: 'Header', footer: 'Footer', footnote: 'Footnote', endnote: 'Endnote', comment: 'Comment' }[l.part]
   let line = 1
