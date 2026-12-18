@@ -1,5 +1,19 @@
 [
  {
+  "id": "mageia/10/ga",
+  "from": "2026-06-29",
+  "to": "2026-06-30",
+  "accepted": "2026-12-18",
+  "note": "Mageia blog 'End of Support for Mageia 9' (Sep 2026): Mageia 10 released 30 June 2026"
+ },
+ {
+  "id": "mageia/9/end-of-support",
+  "from": "2026-09-29",
+  "to": "2026-09-30",
+  "accepted": "2026-12-18",
+  "note": "Mageia blog 'The power of 10' (30 Jun 2026): Mageia 9 supported until 30 September 2026"
+ },
+ {
   "id": "eclipse-temurin/27/end-of-support",
   "from": "2027-03-23",
   "to": "2027-03-09",
