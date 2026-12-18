@@ -164,6 +164,8 @@ const SOURCES = {
   oMongoApi: { title: 'Using Oracle AI Database API for MongoDB: Autonomous AI Database (Oracle)', url: 'https://docs.oracle.com/en/cloud/paas/autonomous-database/serverless/adbsb/mongo-using-oracle-database-api-mongodb.html' },
   oShapes: { title: 'Compute Shapes: GPU shapes (Oracle)', url: 'https://docs.oracle.com/en-us/iaas/Content/Compute/References/computeshapes.htm' },
   oSdks: { title: 'SDK Quick Starts with Cloud Shell: OCI CLI and SDKs (Oracle)', url: 'https://docs.oracle.com/en-us/iaas/Content/API/Concepts/developerquickstarts.htm' },
+  azCatalyst: { title: 'Azure Catalyst, the new name for Azure Migrate (Microsoft Azure)', url: 'https://azure.microsoft.com/en-gb/products/catalyst' },
+  azPurviewDg: { title: 'Microsoft Purview data governance billing FAQ: retirement notice (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/purview/data-governance-billing-faq' },
 } as const
 
 const c = (name: string, ...src: (keyof typeof SOURCES)[]): Cell => ({ name, src })
@@ -1246,7 +1248,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Find, describe and govern data assets across stores, with lineage.',
     equivalents: {
       aws: c('AWS Glue Data Catalog and Amazon DataZone', 'msAi', 'gTable', 'oAws'),
-      azure: c('Microsoft Purview', 'msAi', 'gTable'),
+      azure: { name: 'Microsoft Purview', src: ['msAi', 'gTable', 'azPurviewDg'], status: 'retiring', statusNote: 'Microsoft is retiring Purview’s data governance side (Unified Catalog, the Data Map and classic Azure Purview): no new accounts, and support ends on 12 November 2027 as governance moves into Microsoft Fabric. Purview’s data security and compliance tools carry on.' },
       gcp: c('Knowledge Catalog (formerly Dataplex Universal Catalog)', 'gTable', 'gKnowledgeCatalog'),
       oci: c('OCI Data Catalog', 'oAws', 'oAzure'),
     },
@@ -1472,7 +1474,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Discover servers and apps, assess them and plan and track a move to the cloud.',
     equivalents: {
       aws: c('AWS Transform', 'awsMigrationHub'),
-      azure: c('Azure Migrate', 'gTable'),
+      azure: c('Azure Catalyst (formerly Azure Migrate)', 'gTable', 'azCatalyst'),
       gcp: c('Migration Center', 'gTable'),
       oci: c('Oracle Cloud Migrations', 'oCliMigrations'),
     },
@@ -1714,7 +1716,7 @@ const ROWS: EquivalentRow[] = [
     summary: 'Replicate existing servers into the cloud and cut over with little change.',
     equivalents: {
       aws: c('AWS Transform MGN (formerly AWS Application Migration Service)', 'awsMgn', 'awsMgnRename'),
-      azure: c('Azure Migrate', 'gTable'),
+      azure: c('Azure Catalyst (formerly Azure Migrate)', 'gTable', 'azCatalyst'),
       gcp: c('Migrate to Virtual Machines', 'gTable'),
       oci: c('Oracle Cloud Migrations', 'oCliMigrations'),
     },

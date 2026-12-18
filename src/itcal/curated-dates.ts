@@ -114,6 +114,62 @@ const awsProducts = (): ProductInfo[] => Object.entries(AWS_PRODUCT_NAMES).map((
   cycles: [...new Set(AWS_ENDS.filter((e) => e[0] === id && e[1]).map((e) => e[1]!))].map((c) => ({ id: c, label: AWS_CYCLE_LABELS[c] ?? c })),
 }))
 
+/**
+ * Azure retirements (R4b, 18 Dec 2026): every whole-service retirement in /reference/azure-services that hasn't happened
+ * yet, plus two whole-feature ones (CDN classic, Purview data governance, Image Analysis), from Microsoft's own pages.
+ * Front Door (classic) and Automanage are already in the deadline calendar, so they aren't repeated here.
+ */
+const AZURE_CHECKED = '2026-12-18'
+type AzureEnd = [product: string, cycle: string | undefined, date: string, refRow: string, notes: string, source: string]
+const AZURE_ENDS: AzureEnd[] = [
+  ['azure-blueprints', undefined, '2027-01-31', 'azure-blueprints', 'Azure Blueprints (a preview service) is fully retired after a phased shutdown that began on 31 July 2026. Microsoft points to deployment stacks and template specs.', 'https://learn.microsoft.com/en-us/azure/governance/blueprints/blueprint-retirement-faq'],
+  ['azure-fluid-relay', undefined, '2027-02-02', 'azure-fluid-relay', 'Azure Fluid Relay retires; Microsoft points to running the open-source Fluid service yourself.', 'https://azure.microsoft.com/en-us/updates?id=570498'],
+  ['azure-deployment-environments', undefined, '2027-02-22', 'azure-deployment-environments', 'Azure Deployment Environments retires; its closing-down period began on 14 September 2026 and Microsoft names no direct replacement.', 'https://learn.microsoft.com/en-us/azure/deployment-environments/maintenance-mode'],
+  ['azure-cloud-services', 'extended-support', '2027-03-31', 'cloud-services', 'Cloud Services (extended support) retires; Microsoft points to Service Fabric managed clusters.', 'https://learn.microsoft.com/en-us/azure/cloud-services-extended-support/overview'],
+  ['azure-lab-services', undefined, '2027-06-28', 'azure-lab-services', 'Azure Lab Services retires and labs become unavailable; Microsoft points to Azure DevTest Labs, Azure Virtual Desktop, Windows 365 or partner lab services.', 'https://learn.microsoft.com/en-us/azure/lab-services/retirement-guide'],
+  ['azure-cdn', 'standard-microsoft-classic', '2027-09-30', 'azure-content-delivery-network', 'Azure CDN Standard from Microsoft (classic) retires; migrate profiles to Azure Front Door Standard or Premium.', 'https://learn.microsoft.com/en-us/azure/cdn/classic-cdn-retirement-faq'],
+  ['microsoft-purview', 'data-governance', '2027-11-12', 'microsoft-purview', 'Support ends for Purview data governance (Unified Catalog, the Data Map and classic Azure Purview) as governance moves into Microsoft Fabric. Purview’s data security and compliance tools are not affected.', 'https://learn.microsoft.com/en-us/purview/data-governance-billing-faq'],
+  ['azure-spring-apps', undefined, '2028-03-31', 'azure-spring-apps', 'Azure Spring Apps retires; Microsoft points to Azure Container Apps.', 'https://learn.microsoft.com/en-us/azure/spring-apps/basic-standard/retirement-announcement'],
+  ['microsoft-dev-box', undefined, '2028-09-18', 'microsoft-dev-box', 'Microsoft Dev Box retires (at 17:00 UTC); Microsoft points to Windows 365.', 'https://learn.microsoft.com/en-us/azure/dev-box/dev-box-retirement-guide'],
+  ['azure-custom-vision', undefined, '2028-09-25', 'azure-ai-custom-vision', 'Azure AI Custom Vision retires; Microsoft points to models in Microsoft Foundry or Content Understanding.', 'https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/migration-options'],
+  ['azure-vision', 'image-analysis', '2028-09-25', 'azure-vision-in-foundry-tools', 'The Image Analysis API in Azure Vision retires, in the cloud and in containers.', 'https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/migration-options'],
+  ['azure-cache-for-redis', undefined, '2028-09-30', 'azure-cache-for-redis', 'Azure Cache for Redis (Basic, Standard and Premium) retires; caches left are disabled from 1 October 2028. Move to Azure Managed Redis.', 'https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq'],
+  ['azure-iot-central', undefined, '2029-09-20', 'azure-iot-central', 'Azure IoT Central applications stop being available. Microsoft points to Azure IoT Hub with Device Provisioning Service, and Microsoft Fabric for dashboards.', 'https://techcommunity.microsoft.com/blog/iotblog/azure-iot-central-is-evolving-what-you-need-to-know/4554570'],
+  ['azure-data-share', undefined, '2029-11-12', 'azure-data-share', 'Azure Data Share retires; Microsoft points to Microsoft Fabric’s sharing features or Data Factory pipelines.', 'https://learn.microsoft.com/en-us/azure/data-share/retirement'],
+  ['azure-sphere', undefined, '2031-07-31', 'azure-sphere', 'Azure Sphere retires: devices stop getting OS and security updates, and device authentication ends.', 'https://techcommunity.microsoft.com/blog/iotblog/azure-sphere-is-retiring-in-2031---what-you-need-to-know/4504225'],
+]
+const azureEnd = ([product, cycle, date, refRow, notes, source]: AzureEnd): ItEvent => ({
+  id: `${product}/${cycle ?? 'service'}/retirement`,
+  product,
+  ...(cycle ? { cycle } : {}),
+  vendor: 'Microsoft',
+  category: 'azure',
+  kind: 'ends',
+  milestone: 'retirement',
+  date,
+  precision: 'day',
+  certainty: 'confirmed',
+  source,
+  lastChecked: AZURE_CHECKED,
+  origin: BY,
+  help: [{ label: 'Azure services reference', href: `/reference/azure-services#${refRow}` }],
+  notes,
+})
+const AZURE_PRODUCT_NAMES: Record<string, string> = {
+  'azure-blueprints': 'Azure Blueprints', 'azure-fluid-relay': 'Azure Fluid Relay', 'azure-deployment-environments': 'Azure Deployment Environments',
+  'azure-cloud-services': 'Azure Cloud Services', 'azure-lab-services': 'Azure Lab Services', 'azure-cdn': 'Azure Content Delivery Network',
+  'microsoft-purview': 'Microsoft Purview', 'azure-spring-apps': 'Azure Spring Apps', 'microsoft-dev-box': 'Microsoft Dev Box',
+  'azure-custom-vision': 'Azure AI Custom Vision', 'azure-vision': 'Azure Vision', 'azure-cache-for-redis': 'Azure Cache for Redis',
+  'azure-iot-central': 'Azure IoT Central', 'azure-data-share': 'Azure Data Share', 'azure-sphere': 'Azure Sphere',
+}
+const AZURE_CYCLE_LABELS: Record<string, string> = {
+  'extended-support': 'Extended support', 'standard-microsoft-classic': 'Standard from Microsoft (classic)', 'data-governance': 'Data governance', 'image-analysis': 'Image Analysis API',
+}
+const azureProducts = (): ProductInfo[] => Object.entries(AZURE_PRODUCT_NAMES).map(([id, name]) => ({
+  id, name, vendor: 'Microsoft', category: 'azure' as const,
+  cycles: [...new Set(AZURE_ENDS.filter((e) => e[0] === id && e[1]).map((e) => e[1]!))].map((c) => ({ id: c, label: AZURE_CYCLE_LABELS[c] ?? c })),
+}))
+
 export const CURATED_DATES: ItEvent[] = [
   sc('2022', 'mainstream-end', '2027-04-13', 'The System Center 2022 products (Operations Manager, Data Protection Manager, Virtual Machine Manager, Orchestrator and Service Manager) move to extended support, which carries security updates only.'),
   sc('2019', 'end-of-support', '2029-04-09', 'The whole System Center 2019 suite reaches end of extended support. Plan the move to System Center 2025 or a cloud replacement well before.'),
@@ -125,9 +181,11 @@ export const CURATED_DATES: ItEvent[] = [
   gkeExtended('1.36', '2028-06-09'),
   gkeExtended('1.37', '2028-10-22'),
   ...AWS_ENDS.map(awsEnd),
+  ...AZURE_ENDS.map(azureEnd),
 ]
 
 export const CURATED_DATE_PRODUCTS: ProductInfo[] = [
   { id: 'system-center', name: 'Microsoft System Center', vendor: 'Microsoft', category: 'windows-server', cycles: [{ id: '2025', label: '2025' }, { id: '2022', label: '2022' }, { id: '2019', label: '2019' }] },
   ...awsProducts(),
+  ...azureProducts(),
 ]
