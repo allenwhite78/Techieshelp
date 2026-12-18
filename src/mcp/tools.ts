@@ -44,6 +44,9 @@ import * as GitIgnore from '../apps/Gitignore.logic'
 import { TEMPLATES as GITIGNORE_TEMPLATES } from '../apps/Gitignore.data'
 import * as Sanitizer from '../apps/LogSanitizer.logic'
 import * as Secrets from '../apps/SecretsScanner.logic'
+import * as DocText from '../docstudio/text'
+import { RULES } from '../docstudio/rules'
+import { studioById } from '../studio/platform/studios'
 import * as Diff from '../apps/Diff.logic'
 import * as Sql from '../apps/SqlFormat.logic'
 import * as Ldap from '../apps/Ldap.logic'
@@ -815,6 +818,32 @@ export const MCP_TOOLS: McpTool[] = [
       return lines(counts.length ? `Replaced: ${counts.join(', ')}` : 'Nothing needed replacing.', 'Check the result before sharing it.', '', r.output)
     },
   }),
+
+  // Document Studio's text redaction (handoff §14): listed once the studio is live, so the link it gives works.
+  ...(studioById('documents')?.status === 'live' ? [tool({
+    name: 'redact_text',
+    slug: 'redact-documents',
+    title: 'Redact text (Document Studio)',
+    description: `Redacts personal data and secrets in plain text with Document Studio's rules: emails, UK and international phone numbers, postcodes, NI, NHS (check digit), driving licence, VAT and passport numbers, card numbers (Luhn), IBANs, sort codes, dates of birth, IP and MAC addresses and secrets. Add names to always redact and values to keep. Returns the redacted text, counts by type, and whether a check of the output found any redacted value. Rules: ${RULES.map((r) => r.id).filter((id) => !id.startsWith('secret-')).join(', ')}, secret-*.`,
+    input: {
+      text: z.string().max(DocText.REDACT_TEXT_MAX),
+      always: z.array(z.string().max(200)).max(2000).default([]).describe('Names or terms to always redact (other name orders, possessives and plurals are found too)'),
+      never: z.array(z.string().max(200)).max(2000).default([]).describe('Exact values to leave alone, such as a public helpdesk address'),
+      rules: z.array(z.string()).default([]).describe('Rule ids to use; empty means the default set'),
+      style: z.enum(['placeholder', 'tag', 'bar']).default('placeholder').describe('placeholder: [EMAIL-1], the same value always the same; tag: [REDACTED] or the label; bar: █████'),
+      label: z.string().max(20).optional().describe('With style "tag": a code such as s.40'),
+    },
+    run: ({ text, always, never, rules, style, label }) => {
+      const r = DocText.redactText(text, { always, never, rules, style, label })
+      return lines(
+        r.found ? `Redacted ${r.found} item(s): ${r.counts.join(', ')}${r.truncated ? ' (input truncated)' : ''}.` : 'Nothing matched.',
+        r.verified ? 'Checked: no redacted value is left in the output.' : 'Warning: a redacted value is still in the output; do not share it.',
+        'Rules can miss unusual formats and over-match: check the result before sharing it.',
+        '',
+        r.output,
+      )
+    },
+  })] : []),
 
   /* ---------------------------------------------------------------- Sysadmin and developer (batch 2) */
   tool({
