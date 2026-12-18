@@ -5,6 +5,7 @@ import type { Category } from './model'
 import { eventProblems } from './model'
 import { CURATED_DATES, CURATED_DATE_PRODUCTS } from './curated-dates'
 import { calendarData } from './data'
+import { awsServices } from '../reference/data/aws-services'
 
 /**
  * C2 curation (IT Calendar handoff §4 and §11): products we have guides or tools for sit in the category a reader
@@ -56,5 +57,12 @@ describe('IT Calendar curated dates (C2)', () => {
     const ids = new Set(data.events.map((e) => e.id))
     for (const e of CURATED_DATES) expect(ids.has(e.id), e.id).toBe(true)
     expect(data.conflicts).toEqual([])
+  })
+
+  it('link every AWS retirement to a row of the AWS services reference (R4a)', () => {
+    const rows = new Set(awsServices.items.map((i) => i.id))
+    const links = CURATED_DATES.flatMap((e) => (e.help ?? []).map((h) => h.href)).filter((h) => h.startsWith('/reference/aws-services#'))
+    expect(links.length).toBeGreaterThan(10)
+    expect(links.filter((h) => !rows.has(h.split('#')[1]!))).toEqual([])
   })
 })

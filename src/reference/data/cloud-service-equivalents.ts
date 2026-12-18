@@ -71,6 +71,7 @@ const SOURCES = {
   awsEvs: { title: 'Amazon Elastic VMware Service general availability, 5 Aug 2025 (AWS)', url: 'https://aws.amazon.com/about-aws/whats-new/2025/08/aws-general-availability-amazon-elastic-evs' },
   awsSageMakerAi: { title: 'What is Amazon SageMaker AI? (renamed 3 Dec 2024, AWS docs)', url: 'https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html' },
   awsSnowball: { title: 'AWS Snowball Edge availability change (AWS docs)', url: 'https://docs.aws.amazon.com/snowball/latest/developer-guide/snowball-edge-availability-change.html' },
+  awsSnowEnd: { title: 'AWS Snowball: end of support notice, 31 Dec 2026 (AWS)', url: 'https://aws.amazon.com/snow/' },
   awsMigrationHub: { title: 'AWS Migration Hub availability change (AWS docs)', url: 'https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html' },
   awsQDeveloper: { title: 'Amazon Q Developer IDE plugins end of support (AWS docs)', url: 'https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-developer-ide-end-of-support.html' },
   gVpc: { title: 'VPC networks: global networks, regional subnets (Google Cloud)', url: 'https://docs.cloud.google.com/vpc/docs/vpc' },
@@ -440,7 +441,7 @@ const ROWS: EquivalentRow[] = [
     id: 'bulk-data-transfer', name: 'Offline bulk data transfer', category: 'storage',
     summary: 'Ship a rugged storage device to move large amounts of data into the cloud.',
     equivalents: {
-      aws: { name: 'AWS Snowball Edge (existing customers only)', src: ['msStorage', 'awsSnowball'], status: 'closed-to-new', statusNote: 'Closed to new customers since 7 November 2025; AWS points new customers to AWS DataSync, AWS Data Transfer Terminal or partners.' },
+      aws: { name: 'AWS Snowball Edge (existing customers only)', src: ['msStorage', 'awsSnowball', 'awsSnowEnd'], status: 'retiring', statusNote: 'Closed to new customers since 7 November 2025, and AWS ends support for Snowball devices in all commercial Regions on 31 December 2026; AWS points to AWS DataSync, AWS Data Transfer Terminal or partners.' },
       azure: c('Azure Data Box', 'msStorage', 'gTable'),
       gcp: c('Transfer Appliance', 'gTable'),
       oci: c('OCI Roving Edge Infrastructure', 'oAws', 'oAzure'),
