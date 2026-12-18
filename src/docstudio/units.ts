@@ -13,6 +13,11 @@ export type UnitLocation =
   | { kind: 'cell'; sheet: string; ref: string; hidden: boolean }
   | { kind: 'sheet-name'; sheet: string; hidden: boolean }
   | { kind: 'page'; page: number }
+  /** A PDF annotation or form field: its text is found by rules, and the whole box is covered. */
+  | { kind: 'annotation'; page: number; subtype: string; rect: Rect }
+
+/** A box as fractions of the page as displayed, origin top-left. */
+export type Rect = { x: number; y: number; w: number; h: number }
 
 export type TextUnit = { id: string; text: string; location: UnitLocation; pdf?: PdfPageMap }
 
@@ -73,6 +78,50 @@ export function pdfRects(unit: TextUnit, start: number, end: number, measure?: M
   return out
 }
 
+/** What PDF.js reports for an annotation, as much as Document Studio needs. */
+export type PdfAnnotation = { subtype?: string; rect?: number[]; fieldValue?: unknown; contentsObj?: { str?: string }; titleObj?: { str?: string }; alternativeText?: string; textContent?: string[]; buttonValue?: unknown; options?: { displayValue?: string }[] }
+
+/**
+ * Text units for a page's annotations and form fields (comments, form values, free text). They're found by rules
+ * like page text; an accepted match covers the annotation's whole box, since its text has no positions.
+ */
+export function pdfAnnotationUnits(page: number, annots: PdfAnnotation[], toView: (r: Rect) => Rect): TextUnit[] {
+  const out: TextUnit[] = []
+  annots.forEach((a, i) => {
+    if (a.subtype === 'Link' || a.subtype === 'Popup' || !a.rect) return
+    const parts = [a.titleObj?.str, a.contentsObj?.str, typeof a.fieldValue === 'string' ? a.fieldValue : Array.isArray(a.fieldValue) ? a.fieldValue.join(', ') : undefined, a.alternativeText, ...(a.textContent ?? [])]
+    const text = [...new Set(parts.filter((p): p is string => !!p && !!p.trim()))].join('\n')
+    if (!text) return
+    const [x1, y1, x2, y2] = a.rect
+    out.push({ id: `p${page}a${i}`, text, location: { kind: 'annotation', page, subtype: a.subtype ?? 'Annotation', rect: toView({ x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1) }) } })
+  })
+  return out
+}
+
+export type PageGeometry = { width: number; height: number; toView: (r: Rect) => Rect }
+type Viewport = { width: number; height: number; convertToViewportPoint: (x: number, y: number) => number[] }
+
+/** A page's size at scale 1 (PDF points) and a function from PDF-space boxes to fractions of the page as shown. */
+export function viewGeometry(vp: Viewport): PageGeometry {
+  return {
+    width: vp.width, height: vp.height,
+    toView: (r) => {
+      const [x1, y1] = vp.convertToViewportPoint(r.x, r.y)
+      const [x2, y2] = vp.convertToViewportPoint(r.x + r.w, r.y + r.h)
+      return { x: Math.min(x1, x2) / vp.width, y: Math.min(y1, y2) / vp.height, w: Math.abs(x2 - x1) / vp.width, h: Math.abs(y2 - y1) / vp.height }
+    },
+  }
+}
+
+/** Everything Document Studio reads from one PDF page: its text, its annotations' text and its geometry. */
+export function pdfPageData(n: number, vp: Viewport, items: PdfTextItem[], fonts: Record<string, string>, annots: PdfAnnotation[]): { unit: TextUnit; annots: TextUnit[]; geometry: PageGeometry } {
+  const geometry = viewGeometry(vp)
+  return { unit: pdfPageUnit(n, items, fonts), annots: pdfAnnotationUnits(n, annots, geometry.toView), geometry }
+}
+
+/** The page a unit is on, for PDF page text and annotations. */
+export const unitPage = (u: TextUnit) => (u.location.kind === 'page' || u.location.kind === 'annotation' ? u.location.page : undefined)
+
 /* ---------- everything else ---------- */
 
 export async function docxUnits(bytes: Uint8Array): Promise<TextUnit[]> {
@@ -110,6 +159,7 @@ export async function unitsFor(type: DocType, bytes: Uint8Array): Promise<TextUn
 export function describeLocation(u: TextUnit, offset = 0): string {
   const l = u.location
   if (l.kind === 'page') return `Page ${l.page}`
+  if (l.kind === 'annotation') return `Page ${l.page}, ${l.subtype === 'Widget' ? 'form field' : 'comment or annotation'}`
   if (l.kind === 'cell') return `${l.sheet}, ${l.ref}${l.hidden ? ' (hidden sheet)' : ''}`
   if (l.kind === 'sheet-name') return `Sheet name${l.hidden ? ' (hidden sheet)' : ''}`
   if (l.kind === 'paragraph') return l.part === 'body' ? `Paragraph ${l.index + 1}` : { header: 'Header', footer: 'Footer', footnote: 'Footnote', endnote: 'Endnote', comment: 'Comment' }[l.part]

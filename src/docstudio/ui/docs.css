@@ -152,3 +152,11 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .ds-app .muted { color: var(--muted); }
 .ds-side[hidden] { display: none; }
 .dr-apply .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.dr-result { max-width: 860px; }
+.dr-done h3, .dr-blocked h3 { margin: 0 0 8px; font-size: 18px; }
+.dr-done-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+.dr-key { margin: 12px 0; padding: 10px 12px; border: 1px dashed var(--line-2); border-radius: 8px; }
+.dr-key summary { cursor: pointer; font-weight: 600; }
+.dr-key .btn { margin-top: 6px; }
+.dr-blocked { border-left: 4px solid #b4232a; padding-left: 12px; }
+.dr-blocked code { overflow-wrap: anywhere; }
