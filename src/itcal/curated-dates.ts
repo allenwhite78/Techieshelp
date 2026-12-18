@@ -51,6 +51,69 @@ const gkeExtended = (cycle: string, date: string): ItEvent => ({
   notes: `End of extended support for GKE ${cycle}, from Google's release schedule (Google calls its dates best-effort predictions). Plan the minor-version upgrade before the end of standard support.`,
 })
 
+/**
+ * AWS retirements (R4a, 18 Dec 2026): every service or feature on AWS's sunset list, plus Snowball's end of support,
+ * copied from AWS's own pages. Each links to its row in /reference/aws-services.
+ */
+const AWS_SUNSET = 'https://docs.aws.amazon.com/general/latest/gr/sunset_services.html'
+const AWS_CHECKED = '2026-12-18'
+type AwsEnd = [product: string, cycle: string | undefined, date: string, refRow: string, notes: string, source?: string]
+const AWS_ENDS: AwsEnd[] = [
+  ['aws-infrastructure-composer', undefined, '2026-12-07', 'aws-infrastructure-composer', 'AWS Infrastructure Composer in the console ends; its visual authoring carries on in the AWS Toolkit for VS Code.'],
+  ['aws-snowball', 'devices', '2026-12-31', 'aws-snowball-edge', 'AWS ends support for Snowball Edge devices in all commercial Regions and closes the Snow console. Finish jobs and return devices first; AWS points to AWS DataSync, AWS Data Transfer Terminal or AWS Outposts.', 'https://aws.amazon.com/snow/'],
+  ['amazon-rds-custom', 'oracle', '2027-03-31', 'amazon-relational-database-service', 'RDS Custom for Oracle ends; AWS suggests running Oracle yourself on EC2. Standard RDS for Oracle is not affected.'],
+  ['aws-service-management-connector', undefined, '2027-03-31', 'aws-service-management-connector', 'The connector for ServiceNow and Jira Service Management ends; AWS suggests partner integrations, the AWS SDKs, or Security Hub’s own Jira and ServiceNow integrations.'],
+  ['amazon-workmail', undefined, '2027-03-31', 'amazon-workmail', 'Amazon WorkMail ends; move mailboxes to another email provider before then.'],
+  ['amazon-workspaces-thin-client', undefined, '2027-03-31', 'amazon-workspaces-thin-client', 'AWS’s own thin client device and service end; AWS suggests partner thin clients that support WorkSpaces.'],
+  ['amazon-q-developer', 'ide-plugins', '2027-04-30', 'amazon-q-developer', 'The Amazon Q Developer IDE plugins end; AWS suggests Kiro.'],
+  ['aws-managed-services', 'advanced', '2027-06-30', 'aws-managed-services', 'AMS Advanced ends; AWS suggests AMS Accelerate, a support plan, a partner, or running it yourself.'],
+  ['aws-repost-private', undefined, '2027-06-30', 'aws-re-post-private', 'AWS re:Post Private ends; plan a move to another private Q&A tool.'],
+  ['amazon-sagemaker-ai', 'profiler', '2027-06-30', 'amazon-sagemaker-ai', 'SageMaker AI Profiler ends; AWS suggests the PyTorch or TensorFlow profiler with TensorBoard, plus CloudWatch.'],
+  ['amazon-devops-guru', undefined, '2027-09-29', 'amazon-devops-guru', 'Amazon DevOps Guru ends; AWS suggests CloudWatch anomaly detection and AWS Ops Agent for investigations.'],
+  ['amazon-managed-blockchain', undefined, '2027-09-29', 'amazon-managed-blockchain', 'Amazon Managed Blockchain ends; run nodes yourself or use a third-party provider.'],
+  ['aws-backint-agent', 'sap-ase', '2027-09-29', 'aws-backint-agent', 'AWS Backint Agent for SAP ASE ends; AWS recommends SAP ASE’s own backup to Amazon S3.'],
+  ['amazon-workspaces', 'pcoip', '2027-10-31', 'amazon-workspaces', 'The PCoIP streaming protocol for WorkSpaces ends; move WorkSpaces to Amazon DCV first.'],
+  ['amazon-data-firehose', 'snowflake-destination', '2027-12-15', 'amazon-data-firehose', 'Snowflake as an Amazon Data Firehose destination ends; Firehose itself carries on. AWS suggests Snowflake’s Snowpipe Streaming instead.'],
+  ['aws-transform-mgn', 'agentless-replication', '2027-12-15', 'aws-transform-mgn', 'Agentless replication in AWS Transform MGN ends; switch to agent-based replication.'],
+  ['amazon-workspaces', 'pools', '2027-12-31', 'amazon-workspaces', 'WorkSpaces Pools end; AWS suggests Amazon WorkSpaces Applications.'],
+  ['amazon-chime-sdk', 'voice-connector-cnam', '2028-01-15', 'amazon-chime-sdk', 'Calling name (CNAM) on Chime SDK Voice Connector ends; AWS points to branded calling from third-party providers.'],
+  ['aws-data-exchange', undefined, '2028-02-28', 'aws-data-exchange', 'AWS Data Exchange ends; AWS suggests Data as a Service on AWS Marketplace.'],
+]
+const awsEnd = ([product, cycle, date, refRow, notes, source]: AwsEnd): ItEvent => ({
+  id: `${product}/${cycle ?? 'service'}/retirement`,
+  product,
+  ...(cycle ? { cycle } : {}),
+  vendor: 'AWS',
+  category: 'aws',
+  kind: 'ends',
+  milestone: 'retirement',
+  date,
+  precision: 'day',
+  certainty: 'confirmed',
+  source: source ?? AWS_SUNSET,
+  lastChecked: AWS_CHECKED,
+  origin: BY,
+  help: [{ label: 'AWS services reference', href: `/reference/aws-services#${refRow}` }],
+  notes,
+})
+/** Products for the AWS retirements, with a cycle per retiring feature. */
+const AWS_PRODUCT_NAMES: Record<string, string> = {
+  'aws-infrastructure-composer': 'AWS Infrastructure Composer', 'aws-snowball': 'AWS Snowball Edge', 'amazon-rds-custom': 'Amazon RDS Custom',
+  'aws-service-management-connector': 'AWS Service Management Connector', 'amazon-workmail': 'Amazon WorkMail', 'amazon-workspaces-thin-client': 'Amazon WorkSpaces Thin Client',
+  'amazon-q-developer': 'Amazon Q Developer', 'aws-managed-services': 'AWS Managed Services (AMS)', 'aws-repost-private': 'AWS re:Post Private',
+  'amazon-sagemaker-ai': 'Amazon SageMaker AI', 'amazon-devops-guru': 'Amazon DevOps Guru', 'amazon-managed-blockchain': 'Amazon Managed Blockchain',
+  'aws-backint-agent': 'AWS Backint Agent', 'amazon-workspaces': 'Amazon WorkSpaces', 'amazon-data-firehose': 'Amazon Data Firehose',
+  'aws-transform-mgn': 'AWS Transform MGN', 'amazon-chime-sdk': 'Amazon Chime SDK', 'aws-data-exchange': 'AWS Data Exchange',
+}
+const AWS_CYCLE_LABELS: Record<string, string> = {
+  devices: 'Snowball Edge devices', oracle: 'for Oracle', 'ide-plugins': 'IDE plugins', advanced: 'AMS Advanced', profiler: 'Profiler', 'sap-ase': 'for SAP ASE',
+  pcoip: 'PCoIP protocol', 'snowflake-destination': 'Snowflake destination', 'agentless-replication': 'Agentless replication', pools: 'Pools', 'voice-connector-cnam': 'Voice Connector calling name (CNAM)',
+}
+const awsProducts = (): ProductInfo[] => Object.entries(AWS_PRODUCT_NAMES).map(([id, name]) => ({
+  id, name, vendor: 'AWS', category: 'aws' as const,
+  cycles: [...new Set(AWS_ENDS.filter((e) => e[0] === id && e[1]).map((e) => e[1]!))].map((c) => ({ id: c, label: AWS_CYCLE_LABELS[c] ?? c })),
+}))
+
 export const CURATED_DATES: ItEvent[] = [
   sc('2022', 'mainstream-end', '2027-04-13', 'The System Center 2022 products (Operations Manager, Data Protection Manager, Virtual Machine Manager, Orchestrator and Service Manager) move to extended support, which carries security updates only.'),
   sc('2019', 'end-of-support', '2029-04-09', 'The whole System Center 2019 suite reaches end of extended support. Plan the move to System Center 2025 or a cloud replacement well before.'),
@@ -61,8 +124,10 @@ export const CURATED_DATES: ItEvent[] = [
   gkeExtended('1.35', '2028-02-11'),
   gkeExtended('1.36', '2028-06-09'),
   gkeExtended('1.37', '2028-10-22'),
+  ...AWS_ENDS.map(awsEnd),
 ]
 
 export const CURATED_DATE_PRODUCTS: ProductInfo[] = [
   { id: 'system-center', name: 'Microsoft System Center', vendor: 'Microsoft', category: 'windows-server', cycles: [{ id: '2025', label: '2025' }, { id: '2022', label: '2022' }, { id: '2019', label: '2019' }] },
+  ...awsProducts(),
 ]
