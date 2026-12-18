@@ -4,6 +4,7 @@
  * documents); otherwise a project remembers what to do, not the files.
  */
 import { TYPE_LABEL } from './intake'
+import type { RedactLists, RedactSettings } from './redact'
 import type { DocType, FileRef, ModuleId, TrayFile } from './types'
 
 export type DocSettings = {
@@ -21,6 +22,17 @@ export type DocProject = {
   storeData?: boolean
   settings: DocSettings
   files: FileRef[]
+  /** Redact's settings: which rules are on, output style, label codes. No content. */
+  redact?: RedactSettings
+  /** Redact's lists, searches and patterns. Content, so kept only when the project stores data (see forStorage). */
+  redactLists?: RedactLists
+}
+
+/** What's written to this browser: everything, or without the reader's lists when the project doesn't store data. */
+export function forStorage(p: DocProject): DocProject {
+  if (p.storeData) return p
+  const { redactLists: _lists, ...rest } = p
+  return rest
 }
 
 export const DEFAULT_SETTINGS: DocSettings = { quality: 200, pageSize: 'A4' }

@@ -33,6 +33,9 @@ export const RULES: Rule[] = [
 const PLACEHOLDER = /^(?:x+|\*+|\.+|<[^>]*>|\$\{[^}]*\}|\{\{[^}]*\}\}|%[A-Z_]+%|\$\([^)]*\)|\$[A-Z_][A-Z0-9_]*|changeme|change_me|password|secret|example|redacted|your[-_]?\w*|dummy\w*|test\w*|placeholder|null|none|undefined|todo)$/i
 const EXAMPLE = /EXAMPLE|example|xxxx|0000000000|1234567890/
 
+/** A value that's a placeholder or an example rather than a real secret (shared with Document Studio's rules). */
+export const isPlaceholder = (v: string) => PLACEHOLDER.test(v) || EXAMPLE.test(v)
+
 export function mask(s: string): string {
   if (s.length <= 8) return '*'.repeat(s.length)
   return `${s.slice(0, 4)}${'*'.repeat(Math.min(16, s.length - 6))}${s.slice(-2)}`
@@ -66,7 +69,7 @@ export function scan(text: string): { findings: Finding[]; truncated: boolean } 
       if ([...seen].some((k) => { const [s, l] = k.split(':').map(Number); return start < s + l && s < start + secret.length })) continue
       seen.add(key)
       const line = lineOf(start)
-      out.push({ rule, line: line + 1, col: start - lineStarts[line] + 1, match: m[0], secret, masked: mask(secret), placeholder: PLACEHOLDER.test(secret) || EXAMPLE.test(secret) })
+      out.push({ rule, line: line + 1, col: start - lineStarts[line] + 1, match: m[0], secret, masked: mask(secret), placeholder: isPlaceholder(secret) })
     }
   }
   return { findings: out.sort((a, b) => a.line - b.line || a.col - b.col), truncated }

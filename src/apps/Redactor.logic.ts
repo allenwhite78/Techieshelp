@@ -23,11 +23,11 @@ export const CATS: { key: Cat; label: string; tag: string; on: boolean; hint?: s
 /** Well-known public domains left alone; tenant subdomains of cloud services are redacted down to the service suffix. */
 export const KEEP_DOMAINS = ['microsoft.com', 'microsoftonline.com', 'office.com', 'azure.com', 'github.com', 'githubusercontent.com', 'google.com', 'googleapis.com', 'amazon.com', 'aws.amazon.com', 'cloudflare.com', 'apple.com', 'mozilla.org', 'w3.org', 'ietf.org', 'example.com', 'example.org', 'example.net', 'npmjs.com', 'pypi.org', 'docker.io', 'docker.com', 'ubuntu.com', 'debian.org', 'kernel.org', 'python.org', 'nodejs.org', 'stackoverflow.com', 'wikipedia.org', 'letsencrypt.org', 'digicert.com']
 export const TENANT_SUFFIXES = ['onmicrosoft.com', 'sharepoint.com', 'blob.core.windows.net', 'file.core.windows.net', 'queue.core.windows.net', 'table.core.windows.net', 'dfs.core.windows.net', 'vault.azure.net', 'database.windows.net', 'azurewebsites.net', 'azurecr.io', 'servicebus.windows.net', 'cloudapp.azure.com', 'amazonaws.com', 'cloudfront.net', 'appspot.com', 'run.app', 'herokuapp.com', 'vercel.app', 'netlify.app', 'atlassian.net', 'slack.com', 'zendesk.com', 'my.salesforce.com', 'service-now.com', 'okta.com', 'auth0.com']
-const TLDS = 'com|net|org|io|co|uk|gov|nhs|ac|edu|local|lan|corp|internal|intra|intranet|home|ad|private|cloud|app|dev|biz|info|eu|de|fr|nl|ie|us|ca|au|in|jp|cn|ru|es|it|se|no|dk|fi|ch|at|be|pl|cz|nz|za|sg|hk|ai|tech|online|site|me|tv|ltd|plc|scot|wales|london|azure|windows'
+export const TLDS = 'com|net|org|io|co|uk|gov|nhs|ac|edu|local|lan|corp|internal|intra|intranet|home|ad|private|cloud|app|dev|biz|info|eu|de|fr|nl|ie|us|ca|au|in|jp|cn|ru|es|it|se|no|dk|fi|ch|at|be|pl|cz|nz|za|sg|hk|ai|tech|online|site|me|tv|ltd|plc|scot|wales|london|azure|windows'
 
 type Rule = { cat: Cat; re: RegExp; group?: number; test?: (m: RegExpExecArray) => boolean }
 
-const luhn = (d: string) => {
+export const luhn = (d: string) => {
   const s = d.replace(/\D/g, '')
   if (s.length < 13 || s.length > 19 || /^(\d)\1+$/.test(s)) return false
   let sum = 0
@@ -40,7 +40,7 @@ const luhn = (d: string) => {
 }
 
 const NOT_DOMAIN = /^(?:HKLM|HKCU|HKCR|HKU|HKCC|HKEY_[A-Z_]+|AUTHORITY|BUILTIN|NT|SYSTEM32|WINDOWS|SOFTWARE|SYSTEM)$/i
-const IPV4 = String.raw`(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}`
+export const IPV4 = String.raw`(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(?:\.(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}`
 
 export const RULES: Rule[] = [
   { cat: 'privkey', re: /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----/g },
