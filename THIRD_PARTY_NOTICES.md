@@ -32,6 +32,22 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 
 Cloud Cost Explorer's SQL engine is DuckDB compiled to WebAssembly (`@duckdb/duckdb-wasm`, https://github.com/duckdb/duckdb-wasm). The engine files are served from our own site (`/engines/duckdb/<version>/`) and run in the reader's browser. Licence: MIT, as declared in the package. DuckDB itself is MIT-licensed by the DuckDB Foundation (https://github.com/duckdb/duckdb/blob/main/LICENSE).
 
+## PDF.js (pdfjs-dist)
+
+Document Studio renders PDF pages and reads their text in the browser with Mozilla's PDF.js (`pdfjs-dist`,
+https://github.com/mozilla/pdf.js). Licence: Apache 2.0. The worker and the data files it loads are copied by
+`scripts/pdfjs-assets.mjs` and served from our own site (`/engines/pdfjs/<version>/`), each folder with its own
+licence file:
+
+- Adobe CMap resources (`cmaps/`): BSD 3-clause, Copyright 1990-2009 Adobe Systems Incorporated.
+- Foxit standard fonts from PDFium (`standard_fonts/Foxit*`): BSD 3-clause, Copyright 2014 PDFium Authors.
+- OpenJPEG decoder (`wasm/openjpeg.wasm`): BSD 2-clause.
+- JBIG2 decoder (`wasm/jbig2.wasm`): BSD 3-clause (PDFium Authors) and Apache 2.0 (Mozilla Foundation).
+- qcms colour management (`wasm/qcms_bg.wasm`): MIT, Copyright Mozilla Corporation and Marti Maria.
+
+Not copied: the Liberation fonts (GPL 2 with a font exception), the QuickJS engine (only used to run JavaScript
+inside PDFs, which Document Studio never does) and the CC0 colour profile.
+
 ## hyparquet and hyparquet-compressors
 
 Cloud Cost Explorer reads Parquet bill files in the browser with hyparquet and hyparquet-compressors (https://github.com/hyparam/hyparquet). Licence: MIT.

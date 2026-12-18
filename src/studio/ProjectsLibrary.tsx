@@ -10,6 +10,7 @@ import { deleteProject, getProject, isPersistent, listProjects, saveProject, sav
 import { listAllProjects, type LibraryEntry } from './platform/library'
 import '@/itcal/ui/lister'
 import '@/cost/ui/lister'
+import '@/docstudio/ui/lister'
 import { STUDIOS, projectStudios, type StudioId } from './platform/studios'
 import { NOT_PERSISTED_NOTE, persistState, requestPersistence, type PersistState } from './platform/safeguards'
 

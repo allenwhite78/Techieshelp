@@ -108,6 +108,12 @@
     "url": "https://pdf-lib.js.org"
   },
   {
+    "name": "pdfjs-dist",
+    "version": "6.5.438",
+    "license": "Apache-2.0",
+    "url": "https://mozilla.github.io/pdf.js/"
+  },
+  {
     "name": "react",
     "version": "19.2.9",
     "license": "MIT",

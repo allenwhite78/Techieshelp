@@ -1,0 +1,80 @@
+/**
+ * Document Studio projects (handoff §1). A project remembers its settings and the files it worked on. The files'
+ * bytes are kept only when "Store data in this browser" is on (off by default: they're the reader's own
+ * documents); otherwise a project remembers what to do, not the files.
+ */
+import { TYPE_LABEL } from './intake'
+import type { DocType, FileRef, ModuleId, TrayFile } from './types'
+
+export type DocSettings = {
+  /** Flatten-and-rebuild quality for PDFs, in dots per inch (handoff §2.4: 200 by default; 150 or 300). */
+  quality: 150 | 200 | 300
+  pageSize: 'A4' | 'Letter'
+}
+
+export type DocProject = {
+  id: string
+  name: string
+  createdAt: string
+  updatedAt: string
+  /** The per-project switch (studio default: off). */
+  storeData?: boolean
+  settings: DocSettings
+  files: FileRef[]
+}
+
+export const DEFAULT_SETTINGS: DocSettings = { quality: 200, pageSize: 'A4' }
+
+export function newProject(id: string, now: string, name = 'Untitled documents'): DocProject {
+  return { id, name, createdAt: now, updatedAt: now, settings: { ...DEFAULT_SETTINGS }, files: [] }
+}
+
+/** A tray file without its bytes, as the project keeps it. */
+export const toRef = ({ bytes: _bytes, ...ref }: TrayFile): FileRef => ref
+
+/** "3 files: 2 PDF, 1 Word" for the project library. */
+export function libraryDetail(p: Pick<DocProject, 'files'>): string {
+  if (!p.files.length) return 'No files yet'
+  const counts = new Map<string, number>()
+  for (const f of p.files) counts.set(TYPE_LABEL[f.type], (counts.get(TYPE_LABEL[f.type]) ?? 0) + 1)
+  return `${p.files.length} file${p.files.length === 1 ? '' : 's'}: ${[...counts].map(([t, n]) => `${n} ${t}`).join(', ')}`
+}
+
+/** One line for a file's card: type, size and what it holds. */
+export function describeFile(f: Pick<FileRef, 'type' | 'size' | 'info'>): string {
+  const size = f.size < 1024 ? `${f.size} bytes` : f.size < 1048576 ? `${Math.round(f.size / 1024)} KB` : `${(f.size / 1048576).toFixed(1)} MB`
+  const i = f.info
+  const what = i.pages !== undefined ? `${i.pages} page${i.pages === 1 ? '' : 's'}`
+    : i.sheets !== undefined ? `${i.sheets} sheet${i.sheets === 1 ? '' : 's'}`
+    : i.slides !== undefined ? `${i.slides} slide${i.slides === 1 ? '' : 's'}`
+    : i.width && i.height ? `${i.width} × ${i.height}`
+    : i.rows !== undefined ? `${i.rows} row${i.rows === 1 ? '' : 's'}`
+    : i.paragraphs !== undefined ? `${i.paragraphs} paragraph${i.paragraphs === 1 ? '' : 's'}`
+    : i.lines !== undefined ? `${i.lines} line${i.lines === 1 ? '' : 's'}` : ''
+  return [TYPE_LABEL[f.type], size, what].filter(Boolean).join(' · ')
+}
+
+export type ModuleInfo = { id: ModuleId; name: string; summary: string; types: DocType[]; release: string }
+
+/** The studio's modules (handoff §2–3). Release 1's two open in later PRs (DS2–DS4); the cards show what's coming. */
+export const MODULES: ModuleInfo[] = [
+  {
+    id: 'redact', name: 'Redact', release: 'Release 1',
+    summary: 'Find and remove names, contact details, ID numbers, card numbers, IP addresses and secrets, then check the output for anything left behind.',
+    types: ['pdf', 'docx', 'xlsx', 'csv', 'png', 'jpeg', 'webp', 'text', 'eml', 'json', 'markdown'],
+  },
+  {
+    id: 'clean', name: 'Clean before sharing', release: 'Release 1',
+    summary: 'See what’s hidden in a file (author, comments, tracked changes, hidden sheets, photo location) and remove it.',
+    types: ['pdf', 'docx', 'xlsx', 'pptx', 'png', 'jpeg', 'webp'],
+  },
+]
+
+/** The modules that can open a file of this type (the studio suggests them when a file is dropped, handoff §1). */
+export const modulesFor = (type: DocType): ModuleInfo[] => MODULES.filter((m) => m.types.includes(type))
+
+/** "report.pdf" + "redacted" → "report-redacted.pdf" (handoff §1: original name plus a suffix). */
+export function outputName(name: string, suffix: string, newExt?: string): string {
+  const m = /^(.*?)(\.[^.]+)?$/.exec(name)!
+  return `${m[1] || 'document'}-${suffix}${newExt ?? m[2] ?? ''}`
+}
