@@ -37,17 +37,17 @@ export const dot1xRadius: Scene = {
     {
       id: 'identity', title: 'Who are you?',
       caption: 'The laptop sends EAPOL-Start (or the switch notices the link come up) and the switch asks for an identity. The laptop answers with a name, here its computer account. This is just a label; nothing is trusted yet.',
-      actions: [{ do: 'packet', edge: 'start', label: 'EAPOL' }, { do: 'packet', edge: 'id-req', label: 'Identity?', colour: 'violet', at: 900 }, { do: 'packet', edge: 'id-resp', label: 'host/LT042', at: 1800 }],
+      actions: [{ do: 'draw', edge: 'start' }, { do: 'packet', edge: 'start', label: 'EAPOL' }, { do: 'draw', edge: 'id-req', at: 900 }, { do: 'packet', edge: 'id-req', label: 'Identity?', colour: 'violet', at: 900 }, { do: 'draw', edge: 'id-resp', at: 1800 }, { do: 'packet', edge: 'id-resp', label: 'host/LT042', at: 1800 }],
     },
     {
       id: 'relay', title: 'The switch relays to RADIUS',
       caption: 'The switch doesn’t decide. It wraps the EAP message in a RADIUS Access-Request to the server on UDP 1812, protected by a shared secret, and passes messages back and forth without understanding the method inside.',
-      actions: [{ do: 'packet', edge: 'access-req', label: 'Access-Request', colour: 'violet' }, { do: 'packet', edge: 'challenge', label: 'Challenge', colour: 'violet', at: 1100 }],
+      actions: [{ do: 'draw', edge: 'access-req' }, { do: 'packet', edge: 'access-req', label: 'Access-Request', colour: 'violet' }, { do: 'draw', edge: 'challenge', at: 1100 }, { do: 'packet', edge: 'challenge', label: 'Challenge', colour: 'violet', at: 1100 }],
     },
     {
       id: 'tls', title: 'EAP-TLS: certificates both ways',
       caption: 'With EAP-TLS the laptop and the RADIUS server run a TLS handshake through the switch. The server proves itself with its certificate, and the laptop presents a client certificate from your internal CA. No password is sent.',
-      actions: [{ do: 'packet', edge: 'tls', label: 'TLS', locked: true, count: 2 }, { do: 'badge', target: 'radius', text: 'cert valid, not revoked', tone: 'ok', at: 1600 }],
+      actions: [{ do: 'draw', edge: 'tls' }, { do: 'packet', edge: 'tls', label: 'TLS', locked: true, count: 2 }, { do: 'badge', target: 'radius', text: 'cert valid, not revoked', tone: 'ok', at: 1600 }],
     },
     {
       id: 'policy', title: 'The server applies policy',
@@ -57,7 +57,7 @@ export const dot1xRadius: Scene = {
     {
       id: 'accept', title: 'Access-Accept with a VLAN',
       caption: 'The server sends Access-Accept, often with three attributes that put the port in a VLAN: Tunnel-Type VLAN (13), Tunnel-Medium-Type 802 (6) and Tunnel-Private-Group-ID 10. Failing devices can be sent to a remediation VLAN instead.',
-      actions: [{ do: 'packet', edge: 'accept', label: 'Accept + VLAN 10', colour: 'lime' }, { do: 'packet', edge: 'success', label: 'EAP-Success', colour: 'lime', at: 1200 }],
+      actions: [{ do: 'draw', edge: 'accept' }, { do: 'packet', edge: 'accept', label: 'Accept + VLAN 10', colour: 'lime' }, { do: 'draw', edge: 'success', at: 1200 }, { do: 'packet', edge: 'success', label: 'EAP-Success', colour: 'lime', at: 1200 }],
     },
     {
       id: 'open', title: 'The port opens',

@@ -32,27 +32,27 @@ export const ospfNeighboursSpf: Scene = {
     {
       id: 'hello', title: 'Hellos: is anyone there?',
       caption: 'R1 sends a Hello every 10 seconds to 224.0.0.5 on its 10.0.12.0/30 link. It carries the area, subnet mask, timers and the neighbours R1 has heard. R2 records R1 and moves it to Init.',
-      actions: [{ do: 'packet', edge: 'hello1', label: 'Hello' }, { do: 'badge', target: 'r2', text: 'R1: Init', tone: 'warn' }],
+      actions: [{ do: 'draw', edge: 'hello1' }, { do: 'packet', edge: 'hello1', label: 'Hello' }, { do: 'badge', target: 'r2', text: 'R1: Init', tone: 'warn' }],
     },
     {
       id: 'two-way', title: '2-Way: each sees itself in the other’s Hello',
       caption: 'R2’s Hello lists R1 as a neighbour it has seen. When each router finds itself in the other’s Hello, they’re 2-Way. The area, mask, timers and authentication must match, or they never get this far.',
-      actions: [{ do: 'packet', edge: 'hello2', label: 'Hello', colour: 'lime' }, { do: 'badge', target: 'r1', text: 'R2: 2-Way', tone: 'ok' }],
+      actions: [{ do: 'draw', edge: 'hello2' }, { do: 'packet', edge: 'hello2', label: 'Hello', colour: 'lime' }, { do: 'badge', target: 'r1', text: 'R2: 2-Way', tone: 'ok' }],
     },
     {
       id: 'exstart', title: 'ExStart: who leads the exchange',
       caption: 'Neighbours that will become adjacent pick a master for the database exchange: the higher router ID, here R2. The master sets the sequence numbers for the Database Description packets that follow.',
-      actions: [{ do: 'packet', edge: 'dbd-ex', label: 'DBD', colour: 'violet' }, { do: 'badge', target: 'r2', text: 'master', tone: 'ok' }],
+      actions: [{ do: 'draw', edge: 'dbd-ex' }, { do: 'packet', edge: 'dbd-ex', label: 'DBD', colour: 'violet' }, { do: 'badge', target: 'r2', text: 'master', tone: 'ok' }],
     },
     {
       id: 'exchange', title: 'Exchange: comparing contents pages',
       caption: 'Each router sends Database Description packets listing the headers of every LSA in its link-state database, like a table of contents. Each compares the list with what it holds and notes anything newer or missing.',
-      actions: [{ do: 'packet', edge: 'dbd1', label: 'headers' }, { do: 'packet', edge: 'dbd2', label: 'headers', colour: 'violet', at: 1000 }],
+      actions: [{ do: 'draw', edge: 'dbd1' }, { do: 'packet', edge: 'dbd1', label: 'headers' }, { do: 'draw', edge: 'dbd2', at: 1000 }, { do: 'packet', edge: 'dbd2', label: 'headers', colour: 'violet', at: 1000 }],
     },
     {
       id: 'loading', title: 'Loading: fetch what’s missing',
       caption: 'R1 sends a Link State Request for the LSAs it lacks, and R2 answers with Link State Updates carrying them in full. Every update is acknowledged, so nothing is silently lost.',
-      actions: [{ do: 'packet', edge: 'lsr', label: 'LSR' }, { do: 'packet', edge: 'lsu', label: 'LSU', colour: 'lime', at: 1000 }, { do: 'packet', edge: 'ack', label: 'LSAck', at: 2000 }],
+      actions: [{ do: 'draw', edge: 'lsr' }, { do: 'packet', edge: 'lsr', label: 'LSR' }, { do: 'draw', edge: 'lsu', at: 1000 }, { do: 'packet', edge: 'lsu', label: 'LSU', colour: 'lime', at: 1000 }, { do: 'draw', edge: 'ack', at: 2000 }, { do: 'packet', edge: 'ack', label: 'LSAck', at: 2000 }],
     },
     {
       id: 'full', title: 'Full: identical maps',
