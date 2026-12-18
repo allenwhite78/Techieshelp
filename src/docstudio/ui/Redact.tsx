@@ -13,7 +13,8 @@ import { boxFrom, carryDecisions, clampBox, itemsBand, labelFor, parseLines, sum
 import { CATEGORIES, checkPattern, RULES, type CustomPattern } from '../rules'
 import type { TrayFile } from '../types'
 import { describeLocation, pdfRects, unitPage, unitsFor, type Rect, type TextUnit } from '../units'
-import { logCsv, type LogRow } from '../apply'
+import { logCsv, logPdf, type LogRow } from '../apply'
+import { BUILT_IN, policyFileName, policyJson, readPolicy, toPolicy, type Policy } from '../policy'
 import { applyRedaction, download, type ApplyResult } from './apply'
 import { inspectDocx } from '../office/docx'
 import { measureText, openPdf, pdfUnits, type PageGeometry, type PdfDoc } from './pdfjs'
@@ -28,7 +29,7 @@ type Match = Candidate & { label?: string }
 type Item = { id: string; kind: 'match' | 'box'; type: string; category: string; value: string; reason: string; location: string; accepted: boolean; label?: string; page?: number }
 type Decisions = Map<string, { accepted: boolean; label?: string }>
 
-export default function Redact({ file, settings, lists, dpi, onSettings, onLists, onOutput, onClose }: {
+export default function Redact({ file, settings, lists, dpi, onSettings, onLists, onOutput, onClose, policies = [], onUsePolicy, onSavePolicy, onDeletePolicy }: {
   file: TrayFile
   settings: RedactSettings
   lists: RedactLists
@@ -38,6 +39,10 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
   /** Put an output in the file tray, to send it on to the next module. */
   onOutput: (f: File, steps: string[]) => void
   onClose: () => void
+  policies?: Policy[]
+  onUsePolicy?: (p: Policy) => void
+  onSavePolicy?: (p: Policy) => void
+  onDeletePolicy?: (name: string) => void
 }) {
   const kind = VIEW_KIND[file.type]
   const isImage = kind === 'image'
@@ -49,7 +54,9 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
   const [boxes, setBoxes] = useState<ManualBox[]>([])
   const [drawing, setDrawing] = useState(false)
   const [focused, setFocused] = useState<string | null>(null)
-  const [panel, setPanel] = useState<'rules' | 'lists' | 'find'>('rules')
+  const [panel, setPanel] = useState<'policy' | 'rules' | 'lists' | 'find'>('rules')
+  // Bumped when a policy replaces the lists, so the list boxes show the new text.
+  const [listsKey, setListsKey] = useState(0)
   const [preview, setPreview] = useState(false)
   const [stage, setStage] = useState<'review' | 'applying' | 'done'>('review')
   const [progress, setProgress] = useState('')
@@ -211,14 +218,15 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
         {/* ---------- what to look for ---------- */}
         <div className="dr-controls ds-card">
           <div className="dr-tabs" role="tablist" aria-label="What to look for">
-            {(['rules', 'lists', 'find'] as const).map((p) => (
+            {(['policy', 'rules', 'lists', 'find'] as const).map((p) => (
               <button key={p} type="button" role="tab" id={`dr-tab-${p}`} aria-controls={`dr-panel-${p}`} aria-selected={panel === p} className={panel === p ? 'on' : ''} onClick={() => setPanel(p)}>
-                {p === 'rules' ? 'Rules' : p === 'lists' ? 'Your lists' : 'Find'}
+                {p === 'policy' ? 'Policies' : p === 'rules' ? 'Rules' : p === 'lists' ? 'Your lists' : 'Find'}
               </button>
             ))}
           </div>
           {panel === 'rules' && <RulesPanel settings={settings} lists={lists} units={units ?? []} onSettings={onSettings} onLists={onLists} />}
-          {panel === 'lists' && <ListsPanel lists={lists} onLists={onLists} />}
+          {panel === 'policy' && <PolicyPanel settings={settings} lists={lists} policies={policies} onUse={(p) => { onUsePolicy?.(p); setListsKey((k) => k + 1) }} onSave={(p) => onSavePolicy?.(p)} onDelete={(n) => onDeletePolicy?.(n)} />}
+          {panel === 'lists' && <ListsPanel key={listsKey} lists={lists} onLists={onLists} />}
           {panel === 'find' && <FindPanel lists={lists} units={units ?? []} onLists={onLists} />}
         </div>
 
@@ -252,7 +260,7 @@ export default function Redact({ file, settings, lists, dpi, onSettings, onLists
         {/* ---------- review ---------- */}
         <div className="dr-review ds-card">
           <h3>Review</h3>
-          <OutputOptions settings={settings} onSettings={onSettings} isText={isText || isOffice} />
+          <OutputOptions key={listsKey} settings={settings} onSettings={onSettings} isText={isText || isOffice} />
           {isOffice && (
             <details className="dr-output" open={images.length > 0}>
               <summary>{file.type === 'docx' ? 'Comments, tracked changes and pictures' : 'Comments, notes and formulas'}</summary>
@@ -688,6 +696,7 @@ function ApplyPanel({ file, result: r, log, onOutput, onBack }: { file: TrayFile
       <div className="dr-done-actions">
         <button type="button" className="btn primary" onClick={() => { download(r.name, r.bytes!, r.mime); track('docstudio_output_downloaded', { module: 'redact' }) }}>Download {r.name}</button>
         <button type="button" className="btn ghost" onClick={() => download(`${base}-log.csv`, logCsv(file.name, log()), 'text/csv')}>Download the log (CSV)</button>
+        <button type="button" className="btn ghost" onClick={() => void logPdf(file.name, log(), r.summary).then((b) => download(`${base}-log.pdf`, b, 'application/pdf'))}>Log as PDF</button>
         <button type="button" className="btn ghost" disabled={sent} onClick={() => { onOutput(new File([r.bytes!.slice()], r.name, { type: r.mime }), [...file.steps, 'Redacted']); setSent(true) }}>{sent ? 'Added to your files' : 'Add to your files for the next step'}</button>
       </div>
       <p className="muted small">The log lists each redaction’s type, location, label and rule, without the values.</p>
@@ -698,6 +707,49 @@ function ApplyPanel({ file, result: r, log, onOutput, onBack }: { file: TrayFile
         <button type="button" className="btn ghost sm" disabled={!keyOk} onClick={() => download(`${base}-key.csv`, logCsv(file.name, log(), true), 'text/csv')}>Download the key file</button>
       </details>
       <p><button type="button" className="linkish" onClick={onBack}>Back to review</button></p>
+    </div>
+  )
+}
+
+function PolicyPanel({ settings, lists, policies, onUse, onSave, onDelete }: { settings: RedactSettings; lists: RedactLists; policies: Policy[]; onUse: (p: Policy) => void; onSave: (p: Policy) => void; onDelete: (name: string) => void }) {
+  const [name, setName] = useState('')
+  const [note, setNote] = useState('')
+  // The policy in use: its name is the export's name unless one is typed.
+  const [inUse, setInUse] = useState('')
+  const all = [...BUILT_IN.map((p) => ({ p, builtIn: true })), ...policies.map((p) => ({ p, builtIn: false }))]
+  const choose = (p: Policy) => { onUse(p); setInUse(p.name); setNote(`Using “${p.name}”. Check the rules and lists before you apply.`) }
+  const importFile = async (f: File | undefined) => {
+    if (!f) return
+    if (f.size > 2_000_000) { setNote('That file is too big to be a policy.'); return }
+    const r = readPolicy(await f.text())
+    if (!r.ok) { setNote(r.reason); return }
+    onSave(r.policy); choose(r.policy)
+    if (r.warnings.length) setNote(`Imported “${r.policy.name}”. ${r.warnings.join(' ')}`)
+  }
+  return (
+    <div id="dr-panel-policy" role="tabpanel" aria-labelledby="dr-tab-policy" className="dr-panel">
+      <p className="muted small">A policy is a named set of rules, lists, labels and output style. Share one with your team as a file; nothing goes to a server.</p>
+      <ul className="dr-policies">
+        {all.map(({ p, builtIn }) => (
+          <li key={`${builtIn}-${p.name}`} className="dr-chip">
+            <span>{p.name}{builtIn && <span className="muted small"> (ready-made)</span>}</span>
+            <button type="button" className="linkish small" onClick={() => choose(p)} aria-label={`Use policy ${p.name}`}>Use</button>
+            {!builtIn && <button type="button" className="linkish small" onClick={() => onDelete(p.name)} aria-label={`Delete policy ${p.name}`}>Delete</button>}
+          </li>
+        ))}
+      </ul>
+      <form onSubmit={(e) => { e.preventDefault(); const p = toPolicy(name, settings, lists); onSave(p); setInUse(p.name); setNote(`Saved “${p.name}” in this browser.`); setName('') }}>
+        <label className="ds-field small">Save the current settings as
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="DSAR for HR" maxLength={80} />
+        </label>
+        <button type="submit" className="btn ghost sm" disabled={!name.trim()}>Save policy</button>
+      </form>
+      <p className="muted small">Saved policies stay in this browser and include your lists, so anyone using this browser can see them.</p>
+      <div className="dr-done-actions">
+        <button type="button" className="btn ghost sm" onClick={() => { const p = toPolicy(name || inUse || 'My policy', settings, lists); download(policyFileName(p), policyJson(p), 'application/json'); track('docstudio_policy_exported', {}) }}>Export as a file</button>
+        <label className="btn ghost sm dr-file">Import a file<input type="file" accept=".json,application/json" onChange={(e) => { void importFile(e.target.files?.[0]); e.target.value = '' }} /></label>
+      </div>
+      {note && <p className="small" role="status">{note}</p>}
     </div>
   )
 }
