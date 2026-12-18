@@ -493,8 +493,8 @@ export const awsServices: CatalogueRef = {
   shortName: 'AWS services',
   tagline: 'Every AWS service in AWS’s own groups, in one line each, with its Azure, Google Cloud and OCI equivalents and lifecycle status.',
   description: 'All AWS services by category, each in one plain line, with Azure, Google Cloud and OCI equivalents and which are retiring or closed to new customers.',
-  inShort: `Every service in AWS’s own overview, grouped as AWS groups them, plus the services AWS has launched since, with one plain line on what each does. Where AWS has put a service into maintenance (closed to new customers), sunset (a published end date) or full shutdown, the row says so with the date, from AWS’s lifecycle pages. Equivalents on other clouds come from our cloud service equivalents reference, so the two always agree. Checked against AWS’s pages on ${CHECKED}.`,
-  version: `AWS services overview (June 2026) and lifecycle pages, checked ${CHECKED}`,
+  inShort: `Every service in AWS’s own overview, grouped as AWS groups them, plus the services AWS has launched since, with one plain line on what each does. Where AWS has put a service into maintenance (closed to new customers), sunset (a published end date) or full shutdown, the row says so with the date, from AWS’s lifecycle pages. Equivalents on other clouds come from our cloud service equivalents reference, so the two always agree. Checked against AWS’s pages on 18 December 2026.`,
+  version: 'AWS’s services overview (June 2026) and lifecycle pages',
   updated: CHECKED,
   faqs: [
     { question: 'How many services does AWS have?', answer: `This page lists ${ROWS.length} services and service families: those in AWS’s own “Overview of Amazon Web Services” plus services launched or renamed since. AWS counts differently in different places (it often quotes “over 200”), because some products are features of others and some families, such as FSx, have several members.` },
