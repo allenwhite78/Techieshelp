@@ -1,8 +1,15 @@
 // Data contract generator: one form → an Open Data Contract Standard (ODCS v3) style YAML contract,
 // a readable Markdown version, SQL quality checks and dbt tests.
+import type { Source } from './kit/sources'
 import { infer, toSnake, type Field as InfField } from './SchemaConvert.logic'
 
 export const LAST_CHECKED = 'December 2026'
+
+/** The standard the YAML follows (checked December 2026: output validates against the v3.0.2 JSON Schema). */
+export const SOURCES: Source[] = [
+  { label: 'Open Data Contract Standard (Bitol, LF AI & Data)', url: 'https://bitol-io.github.io/open-data-contract-standard/latest/home' },
+  { label: 'ODCS v3.0.2 JSON Schema', url: 'https://github.com/bitol-io/open-data-contract-standard/blob/main/schema/odcs-json-schema-v3.0.2.json' },
+]
 
 export const TYPES = ['string', 'integer', 'decimal', 'number', 'boolean', 'date', 'timestamp', 'uuid', 'object', 'array'] as const
 export type ColType = (typeof TYPES)[number]
@@ -124,7 +131,7 @@ export function checks(s: Spec): { level: 'warn' | 'info' | 'ok'; text: string }
   return out
 }
 
-const q = (v: string) => (v === '' || /^[\w.@/-]+$/.test(v) && !/^(true|false|null|yes|no|on|off|~|-?\d[\d.e+-]*)$/i.test(v) ? v : JSON.stringify(v))
+const q = (v: string) => (v !== '' && /^[\w.@/-]+$/.test(v) && !/^(true|false|null|yes|no|on|off|~|-?\d[\d.e+-]*)$/i.test(v) ? v : JSON.stringify(v))
 const logical = (t: ColType) => (t === 'timestamp' ? 'date' : t === 'decimal' ? 'number' : t === 'uuid' ? 'string' : t)
 const PHYSICAL: Record<Spec['server'], Record<ColType, string>> = {
   postgres: { string: 'text', integer: 'bigint', decimal: 'numeric(18,2)', number: 'double precision', boolean: 'boolean', date: 'date', timestamp: 'timestamptz', uuid: 'uuid', object: 'jsonb', array: 'jsonb' },
@@ -165,6 +172,37 @@ export function ruleSql(s: Spec, r: Rule): { sql: string; mustBe: string; dimens
 
 const ruleLabel = (r: Rule) => r.description || ({ rowcount: `At least ${r.value || 1} new rows a day`, nulls: `${r.column} has no more than ${r.value || 0} nulls`, unique: `${r.column} is unique`, allowed: `${r.column} only holds allowed values`, range: `${r.column} is within ${r.value}`, fresh: `Newest ${r.column} is no more than ${r.value || 0} hours old`, sql: 'Custom check' } as const)[r.kind]
 
+/** Placeholder connection details, all on reserved example domains, for the user to replace. */
+const PLACEHOLDER = { host: 'db.example.com', account: 'example-account', project: 'example-project', catalog: 'main' }
+const PORTS: Partial<Record<Spec['server'], number>> = { postgres: 5432, sqlserver: 1433 }
+
+/**
+ * The server block's fields, with every field ODCS v3.0.2 requires for that server type.
+ * The location box holds "database.schema" (or "project.dataset" for BigQuery, a path for S3).
+ */
+export function serverLines(s: Spec): string[] {
+  const loc = s.location.trim()
+  if (s.server === 's3') return [`    location: ${q(loc || 's3://example-bucket/path/')}`]
+  const dot = loc.indexOf('.')
+  const first = dot > 0 ? loc.slice(0, dot) : ''
+  const second = dot > 0 ? loc.slice(dot + 1) : loc
+  const L: string[] = []
+  const add = (k: string, v: string | number) => L.push(`    ${k}: ${typeof v === 'number' ? v : q(v)}`)
+  switch (s.server) {
+    case 'bigquery':
+      add('project', first || PLACEHOLDER.project); add('dataset', second || 'example_dataset'); break
+    case 'databricks':
+      add('catalog', first || PLACEHOLDER.catalog); add('schema', second || 'default'); break
+    case 'snowflake':
+      add('account', PLACEHOLDER.account); add('database', first || 'EXAMPLE_DB'); add('schema', second || 'PUBLIC'); break
+    case 'redshift':
+      add('database', first || 'example_db'); add('schema', second || 'public'); break
+    default: // postgres, sqlserver
+      add('host', PLACEHOLDER.host); add('port', PORTS[s.server] ?? 5432); add('database', first || 'example_db'); add('schema', second || (s.server === 'sqlserver' ? 'dbo' : 'public'))
+  }
+  return L
+}
+
 export function yaml(s: Spec, created: string = new Date().toISOString().replace(/\.\d+Z$/, 'Z')): string {
   const L: string[] = []
   const id = s.id || toSnake(s.name || 'dataset').replace(/_/g, '-')
@@ -175,11 +213,10 @@ export function yaml(s: Spec, created: string = new Date().toISOString().replace
   L.push(`  purpose: ${q(s.purpose || '')}`)
   if (s.usage) L.push(`  usage: ${q(s.usage)}`)
   if (s.limitations) L.push(`  limitations: ${q(s.limitations)}`)
-  L.push('servers:', '  - server: production', `    type: ${s.server}`)
-  if (s.location) L.push(`    ${s.server === 's3' ? 'location' : s.server === 'bigquery' ? 'dataset' : 'schema'}: ${q(s.location)}`)
+  L.push('servers:', '  - server: production', `    type: ${s.server}`, ...serverLines(s))
   L.push('schema:', `  - name: ${q(toSnake(s.table || s.name || 'dataset'))}`, `    physicalName: ${q(s.table || toSnake(s.name || 'dataset'))}`, '    logicalType: object', `    physicalType: ${s.server === 's3' ? 'file' : 'table'}`)
   if (s.purpose) L.push(`    description: ${q(s.purpose)}`)
-  L.push('    properties:')
+  L.push(s.columns.length ? '    properties:' : '    properties: []')
   s.columns.forEach((c) => {
     L.push(`      - name: ${q(c.name)}`, `        logicalType: ${logical(c.type)}`, `        physicalType: ${q(PHYSICAL[s.server][c.type])}`)
     if (c.description) L.push(`        description: ${q(c.description)}`)

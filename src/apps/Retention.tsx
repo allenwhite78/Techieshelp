@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { CAT, CATEGORIES, DIALECTS, EMPTY, LAST_CHECKED, SAMPLE, azureLifecycle, blankDataset, checks, csv, human, markdown, s3Lifecycle, schedule, sql, type Action, type Dataset, type Dialect, type Plan } from './Retention.logic'
+import { CAT, CATEGORIES, DIALECTS, EMPTY, LAST_CHECKED, SAMPLE, SOURCES, azureLifecycle, blankDataset, checks, csv, human, markdown, s3Lifecycle, schedule, sql, type Action, type Dataset, type Dialect, type Plan } from './Retention.logic'
 
 const TOOL = 'data-retention-planner'
 const AREAS = [...new Set(CATEGORIES.map((c) => c.area))]
@@ -89,7 +89,7 @@ export default function Retention(_: ToolProps) {
         </div>
       )}
       <OutputBox tool={TOOL} label={{ md: 'Markdown', csv: 'CSV', sql: 'SQL', s3: 'S3 lifecycle configuration', azure: 'Azure Storage lifecycle policy' }[out]} value={value} filename={{ md: 'retention-schedule.md', csv: 'retention-schedule.csv', sql: 'retention-jobs.sql', s3: 'lifecycle.json', azure: 'policy.json' }[out]} mime={{ md: 'text/markdown', csv: 'text/csv', sql: 'application/sql', s3: 'application/json', azure: 'application/json' }[out]} minRows={12} />
-      <p className="note">Periods are UK statutory minimums or common practice, last checked {LAST_CHECKED}. They’re a starting point, not legal advice: your sector, contracts or a regulator may need longer. A lifecycle file holding several buckets or accounts lists each one with its command; save each JSON separately. Runs in your browser.</p>
+      <p className="note">Periods are UK statutory minimums or common practice, last checked {LAST_CHECKED}. They’re a starting point, not legal advice: your sector, contracts or a regulator may need longer. A lifecycle file holding several buckets or accounts lists each one with its command; save each JSON separately. Runs in your browser.<SourceLinks sources={SOURCES} /></p>
       <p className="note">Related: describe each dataset in a <Link href="/apps/data-contract-generator">data contract</Link> or a <Link href="/apps/data-product-canvas">data product canvas</Link>.</p>
     </div>
   )

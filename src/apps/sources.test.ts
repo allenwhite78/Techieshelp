@@ -8,10 +8,10 @@ import { describe, expect, it } from 'vitest'
  * SOURCES_BACKLOG lists the tools that had a date but no links then. It may only shrink: never add a tool to it.
  */
 const SOURCES_BACKLOG = [
-  'AiModel', 'AiPolicy', 'AiRoi', 'CertPath', 'Compliance', 'DataContract', 'DataProduct',
+  'AiModel', 'AiPolicy', 'AiRoi', 'CertPath', 'Compliance', 'DataProduct',
   'DataQuality', 'IotBattery', 'IotCost',
   'IotProtocol', 'ObsCost',
-  'RagPlanner', 'Retention', 'Synthetic',
+  'RagPlanner', 'Synthetic',
 ]
 
 const DIR = join(__dirname)
@@ -38,7 +38,7 @@ describe('official sources next to "last checked" (APP_PRINCIPLES 4.3)', () => {
     const unknown = SOURCES_BACKLOG.filter((t) => !dated.includes(t))
     expect(done, 'These now have SOURCES: remove them from SOURCES_BACKLOG').toEqual([])
     expect(unknown, 'Not a dated tool: remove from SOURCES_BACKLOG').toEqual([])
-    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(15)
+    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(13)
   })
 })
 
