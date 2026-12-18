@@ -59,6 +59,7 @@ import * as migration_20261212_170726_it_deadline_calendar from './20261212_1707
 import * as migration_20261216_205247_homebridge_config_builder from './20261216_205247_homebridge_config_builder';
 import * as migration_20261217_235846_walkthroughs_networking_1 from './20261217_235846_walkthroughs_networking_1';
 import * as migration_20261218_002324_walkthroughs_networking_2 from './20261218_002324_walkthroughs_networking_2';
+import * as migration_20261218_093525_walkthroughs_email_1 from './20261218_093525_walkthroughs_email_1';
 
 export const migrations = [
   {
@@ -364,6 +365,11 @@ export const migrations = [
   {
     up: migration_20261218_002324_walkthroughs_networking_2.up,
     down: migration_20261218_002324_walkthroughs_networking_2.down,
-    name: '20261218_002324_walkthroughs_networking_2'
+    name: '20261218_002324_walkthroughs_networking_2',
+  },
+  {
+    up: migration_20261218_093525_walkthroughs_email_1.up,
+    down: migration_20261218_093525_walkthroughs_email_1.down,
+    name: '20261218_093525_walkthroughs_email_1'
   },
 ];

@@ -144,6 +144,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'During a migration to Exchange Online, some mailboxes live in the cloud and some on an Exchange server, all under one domain. This walkthrough follows inbound internet mail through Exchange Online Protection to both kinds of mailbox, then a reply from on-premises, showing the connectors, TLS certificates and target addresses that make it work. It is drawn in ArchiMate notation.',
   },
   {
+    ...W('forwarding-spf-arc', 'Why forwarding breaks SPF, and how ARC helps', 'email', 'network', 'live'),
+    intro: 'Forwarded mail and mailing lists are where SPF, DKIM and DMARC go wrong. This walkthrough follows a newsletter through a forwarding rule, shows why SPF always fails on the second hop, why DKIM usually survives until someone edits the message, why SRS doesn’t fix DMARC, and how ARC lets a trusted forwarder vouch for the original checks.',
+  },
+  {
+    ...W('mta-sts-tls-rpt', 'MTA-STS and TLS-RPT: enforcing TLS between mail servers', 'email', 'sequence', 'live'),
+    intro: 'Mail servers encrypt with each other only when it’s easy, and an attacker can quietly turn it off. This sequence diagram shows how MTA-STS makes senders insist on verified TLS to your domain, from the DNS record and HTTPS policy to the MX check, and how TLS-RPT reports tell you when delivery fails.',
+  },
+  {
+    ...W('m365-smtp-relay-options', 'Microsoft 365 mail from devices: SMTP AUTH vs Direct Send vs connector relay', 'email', 'network', 'live'),
+    intro: 'Printers, scanners and apps can send through Microsoft 365 in three ways. This walkthrough compares SMTP AUTH, Direct Send and connector relay: who each can reach, how basic auth being switched off and Reject Direct Send affect them, and how to find and move what still uses the old methods.',
+  },
+  {
+    ...W('bounce-ndr-dsn', 'A bounce, step by step: reading NDRs and DSN codes', 'email', 'sequence', 'live'),
+    intro: 'A bounce message tells you exactly what went wrong, if you know where to look. This sequence diagram follows an email through a temporary failure, a retry and a permanent rejection, explains SMTP and enhanced status codes, and shows how to read the bounce to see which server refused the mail and why.',
+  },
+  {
+    ...W('workspace-m365-coexistence', 'Google Workspace and Microsoft 365 coexistence mail flow', 'email', 'network', 'live'),
+    intro: 'While users move between Google Workspace and Microsoft 365, one email domain lives in both. This walkthrough shows how mail still reaches the right mailbox: one MX, forwarding objects with a routing subdomain, split delivery in the other direction, and SPF and DKIM set up for both systems.',
+  },
+  {
+    ...W('bulk-sender-requirements', 'Bulk-sender requirements: what Gmail, Yahoo and Outlook.com check', 'email', 'network', 'live'),
+    intro: 'Large mailbox providers now refuse bulk mail that doesn’t meet their rules. This walkthrough covers who counts as a bulk sender, SPF, DKIM and aligned DMARC, one-click unsubscribe, spam complaint rates and DNS basics, and the rejection codes you see when something is missing.',
+  },
+  {
     ...W('azure-hub-spoke-packet-path', 'Azure hub-and-spoke packet path', 'cloud-infrastructure', 'azure', 'live'),
     intro: 'Hub-and-spoke is the most common Azure network design, and its routing surprises people. This walkthrough follows a packet from one spoke to another through Azure Firewall in the hub, showing why peering alone isn’t enough, what the user-defined routes do, why return traffic must be symmetric, and how internet and on-premises traffic take the same path.',
   },
