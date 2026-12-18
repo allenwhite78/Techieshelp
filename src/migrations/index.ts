@@ -57,6 +57,7 @@ import * as migration_20261212_133615_new_categories from './20261212_133615_new
 import * as migration_20261212_143943_archimate_4_converter from './20261212_143943_archimate_4_converter';
 import * as migration_20261212_170726_it_deadline_calendar from './20261212_170726_it_deadline_calendar';
 import * as migration_20261216_205247_homebridge_config_builder from './20261216_205247_homebridge_config_builder';
+import * as migration_20261217_235846_walkthroughs_networking_1 from './20261217_235846_walkthroughs_networking_1';
 
 export const migrations = [
   {
@@ -352,6 +353,11 @@ export const migrations = [
   {
     up: migration_20261216_205247_homebridge_config_builder.up,
     down: migration_20261216_205247_homebridge_config_builder.down,
-    name: '20261216_205247_homebridge_config_builder'
+    name: '20261216_205247_homebridge_config_builder',
+  },
+  {
+    up: migration_20261217_235846_walkthroughs_networking_1.up,
+    down: migration_20261217_235846_walkthroughs_networking_1.down,
+    name: '20261217_235846_walkthroughs_networking_1'
   },
 ];

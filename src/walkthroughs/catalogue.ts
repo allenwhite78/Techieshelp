@@ -76,6 +76,30 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'BGP is how the internet’s networks tell each other where addresses live. This walkthrough follows one prefix as it is announced from its owner through two transit providers, shows how business relationships decide which routes are passed on and preferred, then replays a classic route leak and the controls that prevent it.',
   },
   {
+    ...W('vlan-8021q-trunking', 'VLANs and 802.1Q trunking', 'networking', 'network', 'live'),
+    intro: 'VLANs split one physical network into separate ones, and 802.1Q trunks carry them between switches on a single cable. This walkthrough follows a frame from an access port, through a tagged trunk to another switch, shows broadcasts staying inside their VLAN, then covers routing between VLANs and the native VLAN.',
+  },
+  {
+    ...W('arp-mac-learning', 'ARP and how a switch learns MAC addresses', 'networking', 'network', 'live'),
+    intro: 'Before a PC can send anything on Ethernet it needs the MAC address behind an IP address, and the switch needs to know which port that MAC is on. This walkthrough follows an ARP request and reply, shows the switch filling its MAC address table and flooding unknown frames, then covers traffic to another subnet.',
+  },
+  {
+    ...W('spanning-tree-loops', 'Spanning Tree: why loops happen and how STP blocks them', 'networking', 'network', 'live'),
+    intro: 'Redundant links between switches make a loop, and a loop turns one broadcast into a storm. This walkthrough shows the storm, then Spanning Tree electing a root bridge, choosing root ports and blocking one port, and finally re-opening it when a link fails, with the protections to set on edge ports.',
+  },
+  {
+    ...W('ospf-neighbours-spf', 'OSPF neighbours and route calculation', 'networking', 'sequence', 'live'),
+    intro: 'OSPF routers share a map of the network and each works out its own best routes. This sequence diagram follows two routers from their first Hello through the Init, 2-Way, ExStart, Exchange and Loading states to a full adjacency, then explains shortest path first and why neighbours get stuck.',
+  },
+  {
+    ...W('dot1x-radius', '802.1X with RADIUS: a laptop joins a secure network', 'networking', 'sequence', 'live'),
+    intro: '802.1X keeps a switch port or Wi-Fi network closed until a device proves who it is. This sequence diagram follows a laptop through EAP to the switch, RADIUS to the server and an EAP-TLS certificate check, then shows the server assigning a VLAN and the port opening.',
+  },
+  {
+    ...W('wifi-roaming-80211rkv', 'Wi-Fi roaming between access points (802.11r/k/v)', 'networking', 'network', 'live'),
+    intro: 'Moving between access points is where Wi-Fi calls drop. This walkthrough follows a laptop as its signal fades: 802.11k telling it where the neighbours are, 802.11v suggesting a better AP, and 802.11r letting it reconnect without redoing the full sign-in.',
+  },
+  {
     ...W('vpn-vs-ztna', 'Site-to-site VPN vs ZTNA', 'networking', 'network', 'live'),
     intro: 'A site-to-site VPN and zero trust network access both encrypt traffic, but one joins whole networks and the other gives one person one application. This walkthrough puts them side by side: an IPsec tunnel between offices with network-wide reach, and a ZTNA broker with an outbound-only connector granting a single app.',
   },
