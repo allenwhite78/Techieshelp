@@ -4,6 +4,7 @@
  * (`/engines/pdfjs/<version>/`, copied by scripts/pdfjs-assets.mjs). No CDN, no scripting, no eval.
  */
 import { PDFJS_BASE, PDFJS_OPTIONS } from '../pdfjs-config'
+import { pdfPageUnit, type Measure, type PdfTextItem, type TextUnit } from '../units'
 
 type PdfJs = typeof import('pdfjs-dist')
 let lib: Promise<PdfJs> | null = null
@@ -39,4 +40,42 @@ export async function scannedPages(doc: PdfDoc): Promise<number[]> {
     page.cleanup()
   }
   return out
+}
+
+export type PageGeometry = { width: number; height: number; toView: (r: { x: number; y: number; w: number; h: number }) => { x: number; y: number; w: number; h: number } }
+
+/**
+ * Every page's text as a text unit (with the map back to text items) and its geometry at scale 1, for detection and
+ * for drawing matches on the page. `toView` turns a box in PDF space into fractions of the page as displayed.
+ */
+export async function pdfUnits(doc: PdfDoc): Promise<{ units: TextUnit[]; pages: PageGeometry[] }> {
+  const units: TextUnit[] = []
+  const pages: PageGeometry[] = []
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i)
+    const vp = page.getViewport({ scale: 1 })
+    const tc = await page.getTextContent()
+    const items = tc.items.filter((it) => 'str' in it) as PdfTextItem[]
+    const fonts = Object.fromEntries(Object.entries(tc.styles ?? {}).map(([k, v]) => [k, (v as { fontFamily?: string }).fontFamily ?? 'sans-serif']))
+    units.push(pdfPageUnit(i, items, fonts))
+    pages.push({
+      width: vp.width, height: vp.height,
+      toView: (r) => {
+        const [x1, y1] = vp.convertToViewportPoint(r.x, r.y) as number[]
+        const [x2, y2] = vp.convertToViewportPoint(r.x + r.w, r.y + r.h) as number[]
+        return { x: Math.min(x1, x2) / vp.width, y: Math.min(y1, y2) / vp.height, w: Math.abs(x2 - x1) / vp.width, h: Math.abs(y2 - y1) / vp.height }
+      },
+    })
+    page.cleanup()
+  }
+  return { units, pages }
+}
+
+let ctx2d: CanvasRenderingContext2D | null | undefined
+/** Text width in a browser font of the PDF font's family, for placing highlights within a text item. */
+export const measureText: Measure = (text, font = 'sans-serif') => {
+  if (ctx2d === undefined) ctx2d = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
+  if (!ctx2d) return 0
+  ctx2d.font = `100px ${font}`
+  return ctx2d.measureText(text).width
 }

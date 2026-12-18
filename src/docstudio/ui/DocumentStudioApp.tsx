@@ -12,9 +12,11 @@ import StoreDataSwitch from '@/studio/platform/StoreDataSwitch'
 import { requestPersistence } from '@/studio/platform/safeguards'
 import { storesData } from '@/studio/platform/storeData'
 import { ACCEPT, intake, LIMITS, TYPE_LABEL } from '../intake'
-import { describeFile, MODULES, modulesFor, newProject, toRef, type DocProject, type DocSettings } from '../project'
-import type { TrayFile } from '../types'
+import { describeFile, forStorage, MODULES, modulesFor, newProject, toRef, type DocProject, type DocSettings } from '../project'
+import { DEFAULT_REDACT, EMPTY_LISTS, type RedactLists, type RedactSettings } from '../redact'
+import type { ModuleId, TrayFile } from '../types'
 import { clearAll, deleteFile, deleteProject, deleteProjectFiles, listProjects, loadFile, saveFile, saveProject } from './store'
+import Redact from './Redact'
 import Viewer from './Viewer'
 import './docs.css'
 
@@ -32,6 +34,7 @@ export default function DocumentStudioApp() {
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [dragging, setDragging] = useState(false)
+  const [module, setModule] = useState<ModuleId | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const projectRef = useRef<DocProject | null>(null)
   useEffect(() => { projectRef.current = project }, [project])
@@ -41,7 +44,7 @@ export default function DocumentStudioApp() {
     projectRef.current = next
     setProject(next)
     setProjects((list) => [next, ...(list ?? []).filter((x) => x.id !== next.id)])
-    await saveProject(next)
+    await saveProject(forStorage(next))
     return next
   }, [])
 
@@ -127,6 +130,8 @@ export default function DocumentStudioApp() {
   }
 
   const setSettings = async (s: Partial<DocSettings>) => { const p = await ensureProject(); await persist({ ...p, settings: { ...p.settings, ...s } }) }
+  const setRedact = async (s: Partial<RedactSettings>) => { const p = await ensureProject(); await persist({ ...p, redact: { ...DEFAULT_REDACT, ...p.redact, ...s } }) }
+  const setRedactLists = async (l: Partial<RedactLists>) => { const p = await ensureProject(); await persist({ ...p, redactLists: { ...EMPTY_LISTS, ...p.redactLists, ...l } }) }
 
   const newOne = async () => { await persist(newProject(uid(), now())); setTray([]); setSelected(null) }
   const rename = async () => { const p = projectRef.current; if (!p) return; const name = window.prompt('Project name', p.name)?.trim(); if (name) await persist({ ...p, name }) }
@@ -145,6 +150,9 @@ export default function DocumentStudioApp() {
   }
 
   const current = tray.find((f) => f.id === selected) ?? null
+  const redactSettings = useMemo(() => ({ ...DEFAULT_REDACT, ...project?.redact }), [project?.redact])
+  const redactLists = useMemo(() => ({ ...EMPTY_LISTS, ...project?.redactLists }), [project?.redactLists])
+  const redacting = module === 'redact' && !!current && modulesFor(current.type).some((m) => m.id === 'redact')
   const missing = useMemo(() => (project?.files ?? []).filter((r) => !tray.some((f) => f.id === r.id)), [project, tray])
   const onScanned = useCallback((pages: number[]) => {
     if (!pages.length || !selected) return
@@ -200,8 +208,8 @@ export default function DocumentStudioApp() {
         </div>
       )}
 
-      <div className={`ds-main${dragging ? ' dragging' : ''}`}>
-        <aside className="ds-side" aria-label="Files and settings">
+      <div className={`ds-main${dragging ? ' dragging' : ''}${redacting ? ' ds-main-module' : ''}`}>
+        <aside className="ds-side" aria-label="Files and settings" hidden={redacting}>
           <section aria-labelledby="ds-tray-h" className="ds-card">
             <h2 id="ds-tray-h">Files</h2>
             {missing.length > 0 && (
@@ -215,7 +223,7 @@ export default function DocumentStudioApp() {
               <ul className="ds-tray">
                 {tray.map((f) => (
                   <li key={f.id} className={f.id === selected ? 'on' : undefined}>
-                    <button type="button" className="ds-tray-open" aria-current={f.id === selected ? 'true' : undefined} onClick={() => setSelected(f.id)}>
+                    <button type="button" className="ds-tray-open" aria-current={f.id === selected ? 'true' : undefined} onClick={() => { setSelected(f.id); if (module && !modulesFor(f.type).some((m) => m.id === module)) setModule(null) }}>
                       <span className="ds-tray-name">{f.name}</span>
                       <span className="ds-tray-meta">{describeFile(f)}</span>
                     </button>
@@ -248,6 +256,9 @@ export default function DocumentStudioApp() {
         </aside>
 
         <div className="ds-work">
+          {redacting && current ? (
+            <Redact key={current.id} file={current} settings={redactSettings} lists={redactLists} onSettings={(s) => void setRedact(s)} onLists={(l) => void setRedactLists(l)} onClose={() => setModule(null)} />
+          ) : <>
           <section aria-labelledby="ds-modules-h" className="ds-modules">
             <h2 id="ds-modules-h" className="sr-only">Modules</h2>
             {MODULES.map((m) => {
@@ -257,7 +268,9 @@ export default function DocumentStudioApp() {
                   <h3>{m.name}</h3>
                   <p>{m.summary}</p>
                   <p className="ds-module-foot">
-                    {current && !fits ? <span className="muted small">Doesn’t open {TYPE_LABEL[current.type]} files.</span> : <span className="muted small">Coming in the next update.</span>}
+                    {current && !fits ? <span className="muted small">Doesn’t open {TYPE_LABEL[current.type]} files.</span>
+                      : m.id === 'redact' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('redact')}>Redact {current.name.length > 28 ? 'this file' : current.name}</button> : <span className="muted small">Add a file to start.</span>)
+                      : <span className="muted small">Coming in a later update.</span>}
                   </p>
                 </article>
               )
@@ -283,6 +296,7 @@ export default function DocumentStudioApp() {
               <p className="muted small">You can also paste a screenshot (Ctrl+V or ⌘V) anywhere on this page.</p>
             </section>
           )}
+          </>}
         </div>
       </div>
     </div>

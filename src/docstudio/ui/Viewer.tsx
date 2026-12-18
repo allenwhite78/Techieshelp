@@ -57,7 +57,8 @@ function PdfView({ file, onScanned }: { file: TrayFile; onScanned?: (pages: numb
   )
 }
 
-function PdfPage({ doc, n, ratio }: { doc: PdfDoc; n: number; ratio: number }) {
+/** One PDF page, rendered when it scrolls near view. `children` are drawn over it (highlights, boxes). */
+export function PdfPage({ doc, n, ratio, children, className, id }: { doc: PdfDoc; n: number; ratio: number; children?: React.ReactNode; className?: string; id?: string }) {
   const box = useRef<HTMLLIElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [visible, setVisible] = useState(() => typeof IntersectionObserver === 'undefined')
@@ -85,18 +86,24 @@ function PdfPage({ doc, n, ratio }: { doc: PdfDoc; n: number; ratio: number }) {
     return () => { stop = true; task?.cancel() }
   }, [visible, doc, n])
   return (
-    <li ref={box} className="dv-page" style={{ aspectRatio: `1 / ${ratio}` }}>
+    <li ref={box} id={id} className={`dv-page${className ? ` ${className}` : ''}`} style={{ aspectRatio: `1 / ${ratio}` }}>
       <canvas ref={canvas} role="img" aria-label={`Page ${n}`} />
       <span className="dv-page-no" aria-hidden="true">{n}</span>
+      {children}
     </li>
   )
 }
 
 /* ---------- Images ---------- */
 
-function ImageView({ file }: { file: TrayFile }) {
+export function useImageUrl(file: TrayFile) {
   const url = useMemo(() => URL.createObjectURL(new Blob([file.bytes.slice()], { type: `image/${file.type}` })), [file.bytes, file.type])
   useEffect(() => () => URL.revokeObjectURL(url), [url])
+  return url
+}
+
+function ImageView({ file }: { file: TrayFile }) {
+  const url = useImageUrl(file)
   // eslint-disable-next-line @next/next/no-img-element
   return <img className="dv-image" src={url} alt={`Preview of ${file.name}`} />
 }
