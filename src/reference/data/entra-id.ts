@@ -7,12 +7,17 @@ import type { CatalogueItem, CatalogueRef, RefLinks } from '../engine/types'
  * written from what those pages say (nothing copied, nothing from memory). Checked 16 Dec 2026.
  */
 
-const CHECKED = '2026-12-16'
+const CHECKED = '2026-12-18'
 
 const SOURCES = {
   roles: { title: 'Microsoft Entra built-in roles (Microsoft Learn, updated 2026-11-12)', url: 'https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference' },
   privileged: { title: 'Privileged roles and permissions in Microsoft Entra ID (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/role-based-access-control/privileged-roles-permissions' },
   caBuild: { title: 'Build a Conditional Access policy (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-policies' },
+  caGrant: { title: 'Conditional Access: Grant (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-grant' },
+  caMigrateApproved: { title: 'Migrate approved client app to application protection policy in Conditional Access (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/migrate-approved-client-app' },
+  caAppProtection: { title: 'Require approved client apps or app protection policy (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/policy-all-users-approved-app-or-app-protection' },
+  caRiskRemediation: { title: 'Require remediation for risky users (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/policy-risk-based-user' },
+  caIdVerify: { title: 'Require identity verification with Conditional Access (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/policy-require-identity-verification' },
   caConditions: { title: 'Conditional Access: conditions (Microsoft Learn, updated 2026-06-03)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-conditions' },
   caSession: { title: 'Conditional Access: session controls (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-session' },
   caUsers: { title: 'Conditional Access: users, groups, agents and workload identities (Microsoft Learn)', url: 'https://learn.microsoft.com/entra/identity/conditional-access/concept-conditional-access-users-groups' },
@@ -162,12 +167,16 @@ const CA: CatalogueItem[] = [
   ca('compliant', 'Require device to be marked as compliant', 'Grant control', 'The device must be compliant in Intune.', undefined, ['caBuild'],
     { tools: ['conditional-access-planner'] }),
   ca('hybrid-joined', 'Require Microsoft Entra hybrid joined device', 'Grant control', 'The device must be joined to both on-premises AD and Entra ID.', undefined, ['caBuild']),
-  ca('approved-app', 'Require approved client app', 'Grant control', 'Only approved apps (such as Outlook mobile) can be used.',
-    'Not supported on macOS or Linux when it’s the only grant control. Safari can’t satisfy it.', ['caBuild', 'caConditions']),
-  ca('app-protection', 'Require app protection policy', 'Grant control', 'The app must have an Intune app protection policy.',
-    'Same platform limits as approved client app.', ['caBuild', 'caConditions']),
+  ca('approved-app', 'Require approved client app (retired)', 'Grant control', 'Retired: only approved apps (such as Outlook mobile) could be used. Use Require app protection policy instead.',
+    'Microsoft’s grant controls page says this grant was retiring in early March 2026; its migration page moved the date to 30 June 2026. Either way it’s past: policies that use only this grant must become “Require approved client app or Require app protection policy”, and new policies should use Require app protection policy alone. It needs a broker app to register the device (Microsoft Authenticator on iOS; Authenticator or Company Portal on Android).', ['caGrant', 'caMigrateApproved']),
+  ca('app-protection', 'Require app protection policy', 'Grant control', 'The app must have an Intune app protection policy. This is the replacement for Require approved client app.',
+    'Generally available on iOS and Android; in preview on Windows for the Microsoft Edge browser and the Windows App desktop client only.', ['caGrant', 'caAppProtection']),
   ca('password-change', 'Require password change', 'Grant control', 'The user must change their password, usually for high user risk.', undefined, ['caBuild']),
   ca('terms-of-use', 'Require terms of use', 'Grant control', 'The user must accept your terms of use.', undefined, ['caBuild']),
+  ca('risk-remediation', 'Require risk remediation', 'Grant control', 'For risky users: ID Protection runs the right self-remediation flow for the user’s sign-in method, password-based or passwordless.',
+    'Selecting it also selects Require authentication strength automatically. Needs Entra ID P2. Not the same as Require identity verification.', ['caRiskRemediation', 'licensing']),
+  ca('identity-verification', 'Require identity verification (preview)', 'Grant control', 'The user must verify their identity with an accepted Verified ID credential before access, onboarding or account recovery.',
+    'In preview. It needs an eligible identity verification profile first, and Microsoft says not to swap it for Require risk remediation, which behaves differently.', ['caIdVerify', 'caGrant']),
   ca('require-all-one', 'Require all or one of the selected controls', 'Grant control', 'With several grant controls ticked, all must be met by default; you can switch to “one of”.',
     'Several policies that match one user must all be satisfied, whatever each says.', ['caBuild']),
   ca('app-enforced', 'Use app enforced restrictions', 'Session control', 'Passes device state to Exchange Online and SharePoint Online so they show a limited experience on unmanaged devices.', undefined, ['caBuild', 'caSession']),
