@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { TOOLS } from '../seed/roadmap'
 import { MCP_BACKLOG, MCP_BACKLOG_MAX, MCP_EXCLUDED } from './coverage'
 import { MCP_SLUGS, MCP_TOOLS } from './tools'
+import { DOCS_LANDINGS } from '../docstudio/landing'
 
 describe('MCP coverage', () => {
   const live = TOOLS.filter((t) => t.status === 'live' || t.status === 'beta').map((t) => t.slug)
@@ -12,7 +13,8 @@ describe('MCP coverage', () => {
     }
   })
   it('only names real tools', () => {
-    const all = new Set(TOOLS.map((t) => t.slug))
+    // Tool pages, plus Document Studio's module pages under /apps/.
+    const all = new Set([...TOOLS.map((t) => t.slug), ...DOCS_LANDINGS.flatMap((l) => (l.slug ? [l.slug] : []))])
     for (const s of [...MCP_SLUGS, ...Object.keys(MCP_EXCLUDED), ...MCP_BACKLOG]) expect(all.has(s), s).toBe(true)
   })
   it('never grows the backlog', () => {
