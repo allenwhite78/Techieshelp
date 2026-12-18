@@ -173,3 +173,4 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .dr-file { position: relative; overflow: hidden; cursor: pointer; }
 .dr-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .dr-file:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.dr-result .dv-table td, .dr-result .dv-table th { white-space: normal; overflow: visible; text-overflow: clip; max-width: none; }
