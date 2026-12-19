@@ -4,7 +4,23 @@
  * anonymisation SQL, and S3 / Azure Blob lifecycle rules.
  * Periods last checked December 2026. Not legal advice.
  */
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+
+/** Where the statutory periods come from (checked December 2026). */
+export const SOURCES: Source[] = [
+  { label: 'PAYE records: Income Tax (PAYE) Regulations 2003, reg 97 (3 years after the tax year)', url: 'https://www.legislation.gov.uk/uksi/2003/2682/regulation/97' },
+  { label: 'National Minimum Wage records: 6 years (HMRC NMWM12040)', url: 'https://www.gov.uk/hmrc-internal-manuals/national-minimum-wage-manual/nmwm12040' },
+  { label: 'Annual leave and holiday pay records: 6 years from 6 April 2026 (Acas)', url: 'https://www.acas.org.uk/checking-holiday-entitlement/keeping-records' },
+  { label: 'Working time records: Working Time Regulations 1998, reg 9 (2 years)', url: 'https://www.legislation.gov.uk/uksi/1998/1833/regulation/9' },
+  { label: 'Employment tribunal time limits: 6 months from 1 October 2026 (Acas)', url: 'https://www.acas.org.uk/employment-rights-act-2025' },
+  { label: 'Company accounting records: 6 years for HMRC (GOV.UK)', url: 'https://www.gov.uk/running-a-limited-company/company-and-accounting-records' },
+  { label: 'Companies Act 2006, s.388 (3 years private, 6 years public)', url: 'https://www.legislation.gov.uk/ukpga/2006/46/section/388' },
+  { label: 'Customer due diligence: Money Laundering Regulations 2017, reg 40 (5 years)', url: 'https://www.legislation.gov.uk/uksi/2017/692/regulation/40' },
+  { label: 'RIDDOR records: RIDDOR 2013, reg 12 (3 years)', url: 'https://www.legislation.gov.uk/uksi/2013/1471/regulation/12' },
+  { label: 'COSHH health records: 40 years (HSE)', url: 'https://www.hse.gov.uk/health-surveillance/record-keeping.htm' },
+]
 
 export type Basis = 'statutory' | 'practice' | 'guidance'
 export type Trigger = 'created' | 'event' | 'taxyear'
@@ -19,12 +35,12 @@ export const CATEGORIES: Category[] = [
   // HR
   { id: 'payroll', area: 'HR and payroll', label: 'PAYE and payroll records', months: 36, trigger: 'taxyear', triggerText: 'from the end of the tax year', basis: 'statutory', source: 'Income Tax (PAYE) Regulations 2003, reg 97', note: 'Many organisations keep 6 years to match the limitation period and other tax records.', personal: true, action: 'delete' },
   { id: 'nmw', area: 'HR and payroll', label: 'National Minimum Wage records', months: 72, trigger: 'created', triggerText: 'after the pay reference period', basis: 'statutory', source: 'National Minimum Wage Regulations 2015, reg 59 (6 years since April 2021)', personal: true, action: 'delete' },
-  { id: 'holiday', area: 'HR and payroll', label: 'Annual leave and holiday pay records', months: 72, trigger: 'created', triggerText: 'from the date made', basis: 'statutory', source: 'Working Time Regulations 1998 as amended by the Employment Rights Act 2025, s.35 (from 6 April 2026)', note: 'New duty: records must show leave was offered, taken and paid correctly.', personal: true, action: 'delete' },
+  { id: 'holiday', area: 'HR and payroll', label: 'Annual leave and holiday pay records', months: 72, trigger: 'created', triggerText: 'from the date made', basis: 'statutory', source: 'Working Time Regulations 1998, reg 16B, added by the Employment Rights Act 2025, s.35 (from 6 April 2026)', note: 'New duty: records must show leave was offered, taken and paid correctly.', personal: true, action: 'delete' },
   { id: 'working-time', area: 'HR and payroll', label: 'Working time records (hours, opt-outs)', months: 24, trigger: 'created', triggerText: 'from the date made', basis: 'statutory', source: 'Working Time Regulations 1998, reg 9', note: 'Many keep 6 years after employment ends because of claims.', personal: true, action: 'delete' },
   { id: 'pension', area: 'HR and payroll', label: 'Auto-enrolment pension records', months: 72, trigger: 'created', triggerText: 'from the date made (opt-out notices 4 years)', basis: 'statutory', source: 'Employers’ Duties (Registration and Compliance) Regulations 2010', personal: true, action: 'delete' },
   { id: 'right-to-work', area: 'HR and payroll', label: 'Right to work check copies', months: 24, trigger: 'event', triggerText: 'after employment ends', basis: 'guidance', source: 'Home Office employer’s guide to right to work checks', personal: true, action: 'delete' },
   { id: 'personnel', area: 'HR and payroll', label: 'Personnel files, contracts and training', months: 72, trigger: 'event', triggerText: 'after employment ends', basis: 'practice', source: 'Limitation Act 1980 (6 years for contract claims; 5 in Scotland)', personal: true, action: 'delete' },
-  { id: 'candidates', area: 'HR and payroll', label: 'Unsuccessful job applicants', months: 12, trigger: 'event', triggerText: 'after the hiring decision', basis: 'practice', source: 'Equality Act 2010 claim time limits; ICO employment practices guidance', note: 'The tribunal time limit is moving from 3 to 6 months under the Employment Rights Act 2025, so 6 months is no longer enough margin.', personal: true, action: 'delete' },
+  { id: 'candidates', area: 'HR and payroll', label: 'Unsuccessful job applicants', months: 12, trigger: 'event', triggerText: 'after the hiring decision', basis: 'practice', source: 'Equality Act 2010 claim time limits; ICO employment practices guidance', note: 'The tribunal time limit rose from 3 to 6 months on 1 October 2026 (Employment Rights Act 2025), so 6 months is no longer enough margin.', personal: true, action: 'delete' },
   { id: 'dbs', area: 'HR and payroll', label: 'DBS certificate information', months: 6, trigger: 'event', triggerText: 'after the recruitment decision', basis: 'guidance', source: 'DBS code of practice', note: 'Keep the outcome and reference number, not the certificate.', personal: true, action: 'delete' },
   { id: 'references', area: 'HR and payroll', label: 'References given', months: 12, trigger: 'created', triggerText: 'after the reference is given', basis: 'practice', source: 'Defamation claim time limit (1 year)', personal: true, action: 'delete' },
   // Finance

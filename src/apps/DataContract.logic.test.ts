@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
-import { EMPTY, SAMPLE, checks, dbt, guessPii, importColumns, markdown, ruleSql, sqlChecks, yaml } from './DataContract.logic'
+import { EMPTY, SAMPLE, checks, dbt, guessPii, importColumns, markdown, ruleSql, sqlChecks, yaml, type Spec } from './DataContract.logic'
 
 describe('data contract', () => {
   it('writes ODCS v3 style YAML that parses', () => {
@@ -8,7 +8,7 @@ describe('data contract', () => {
     expect(doc.apiVersion).toBe('v3.0.2')
     expect(doc.kind).toBe('DataContract')
     expect(doc.id).toBe('contoso-retail-store-orders')
-    expect(doc.servers[0]).toMatchObject({ type: 'snowflake', schema: 'ANALYTICS.SALES' })
+    expect(doc.servers[0]).toMatchObject({ type: 'snowflake', account: 'example-account', database: 'ANALYTICS', schema: 'SALES' })
     const props = doc.schema[0].properties
     expect(props).toHaveLength(8)
     expect(props[0]).toMatchObject({ name: 'order_id', logicalType: 'string', physicalType: 'VARCHAR(36)', primaryKey: true, required: true })
@@ -65,5 +65,26 @@ describe('data contract', () => {
   it('writes Markdown and SQL', () => {
     expect(markdown(SAMPLE)).toMatch(/\| customer_id \| string \| Yes \|  \| confidential \(personal data\)/)
     expect(sqlChecks(SAMPLE)).toMatch(/GROUP BY order_id HAVING COUNT\(\*\) > 1/)
+  })
+})
+
+describe('server block', () => {
+  // Required fields per server type in the ODCS v3.0.2 JSON Schema (checked December 2026).
+  const REQUIRED: Record<Spec['server'], string[]> = {
+    postgres: ['host', 'port', 'database', 'schema'], snowflake: ['account', 'database', 'schema'], bigquery: ['project', 'dataset'],
+    databricks: ['catalog', 'schema'], s3: ['location'], sqlserver: ['host', 'database', 'schema'], redshift: ['database', 'schema'],
+  }
+  for (const server of Object.keys(REQUIRED) as Spec['server'][]) {
+    it(`${server} carries every required field, with or without a location`, () => {
+      for (const location of ['', 'ANALYTICS.SALES']) {
+        const doc = parse(yaml({ ...SAMPLE, server, location }, '2026-12-18T00:00:00Z')) as { servers: Record<string, unknown>[] }
+        for (const k of REQUIRED[server]) expect(doc.servers[0][k], `${server} ${k}`).toBeDefined()
+      }
+    })
+  }
+  it('an empty contract still writes a string purpose and a properties list', () => {
+    const doc = parse(yaml({ ...EMPTY, name: 'x' }, '2026-12-18T00:00:00Z')) as { description: { purpose: unknown }; schema: { properties: unknown }[] }
+    expect(doc.description.purpose).toBe('')
+    expect(doc.schema[0].properties).toEqual([])
   })
 })

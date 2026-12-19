@@ -1,9 +1,9 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from '../components/Link'
-import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Field, OutputBox, Segmented, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { CLASSES, EMPTY, LAST_CHECKED, SAMPLE, TYPES, checks, dbt, guessPii, importColumns, markdown, sqlChecks, yaml, type Column, type Rule, type Spec } from './DataContract.logic'
+import { CLASSES, EMPTY, LAST_CHECKED, SAMPLE, SOURCES, TYPES, checks, dbt, guessPii, importColumns, markdown, sqlChecks, yaml, type Column, type Rule, type Spec } from './DataContract.logic'
 
 const TOOL = 'data-contract-generator'
 type Out = 'yaml' | 'md' | 'sql' | 'dbt'
@@ -114,7 +114,7 @@ export default function DataContract(_: ToolProps) {
       {out === 'md' && <OutputBox tool={TOOL} label="Contract (Markdown)" value={markdown(s)} filename="data-contract.md" mime="text/markdown" minRows={18} wrap />}
       {out === 'sql' && <OutputBox tool={TOOL} label="Quality checks (SQL)" value={sqlChecks(s)} filename="quality-checks.sql" minRows={14} />}
       {out === 'dbt' && <OutputBox tool={TOOL} label="schema.yml (dbt)" value={dbt(s)} filename="schema.yml" mime="text/yaml" minRows={16} />}
-      <p className="note">The YAML follows the Open Data Contract Standard (ODCS) v3 structure: validate it with the ODCS JSON Schema or the Data Contract CLI before publishing. Physical types are typical for the platform; adjust lengths and precision to match your tables. Last checked {LAST_CHECKED}. Saved in this browser only. To infer types from sample data in other formats, use the <Link href="/apps/schema-converter">Schema Converter</Link>.</p>
+      <p className="note">The YAML follows the Open Data Contract Standard (ODCS) v3 structure: validate it with the ODCS JSON Schema or the Data Contract CLI before publishing. Physical types are typical for the platform; adjust lengths and precision to match your tables. Last checked {LAST_CHECKED}. Saved in this browser only. To infer types from sample data in other formats, use the <Link href="/apps/schema-converter">Schema Converter</Link>.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }
