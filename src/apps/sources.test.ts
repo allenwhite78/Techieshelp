@@ -10,7 +10,7 @@ import { describe, expect, it } from 'vitest'
 const SOURCES_BACKLOG = [
   'AiModel', 'AiPolicy', 'AiRoi', 'CertPath', 'Compliance', 'DataProduct',
   'DataQuality', 'IotBattery', 'IotCost',
-  'IotProtocol', 'ObsCost',
+  'ObsCost',
   'RagPlanner', 'Synthetic',
 ]
 
@@ -38,7 +38,7 @@ describe('official sources next to "last checked" (APP_PRINCIPLES 4.3)', () => {
     const unknown = SOURCES_BACKLOG.filter((t) => !dated.includes(t))
     expect(done, 'These now have SOURCES: remove them from SOURCES_BACKLOG').toEqual([])
     expect(unknown, 'Not a dated tool: remove from SOURCES_BACKLOG').toEqual([])
-    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(13)
+    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(12)
   })
 })
 

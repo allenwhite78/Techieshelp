@@ -1,6 +1,17 @@
 import type { Candidate, Question } from './kit/advisor'
+import type { Source } from './kit/sources'
 
 export const LAST_CHECKED = 'December 2026'
+
+/** Where the figures in the comparison come from (checked December 2026). */
+export const SOURCES: Source[] = [
+  { label: 'LoRaWAN EU863-870: data rates, payload sizes and duty cycle (The Things Network, from LoRa Alliance RP002)', url: 'https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/eu868/' },
+  { label: 'Wi-Fi CERTIFIED HaLow: sub-1 GHz, about 1 km (Wi-Fi Alliance)', url: 'https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-halow' },
+  { label: 'Z-Wave frequencies by country (Silicon Labs)', url: 'https://www.silabs.com/wireless/z-wave/global-regions' },
+  { label: 'Bluetooth LE 2M and Coded PHY: 125 kbps to 2 Mbps (Silicon Labs)', url: 'https://docs.silabs.com/bluetooth/latest/general/connections/using-2m-and-le-coded-phy-bt5' },
+  { label: 'Thread on IEEE 802.15.4: 250 kbps at 2.4 GHz, border routers (Silicon Labs)', url: 'https://docs.silabs.com/openthread/2.7.3/thread-fundamentals/02-thread-technology-overview' },
+  { label: 'LTE-M and NB-IoT networks by country (GSMA Mobile IoT deployment map)', url: 'https://www.gsma.com/iot/deployment-map' },
+]
 const NO = -Infinity
 
 export const CANDIDATES: Candidate[] = [
@@ -9,7 +20,7 @@ export const CANDIDATES: Candidate[] = [
   { id: 'ble', name: 'Bluetooth Low Energy', summary: 'Very low power, in every phone, ideal for short-range devices that talk to an app or a nearby gateway.', examples: { Chips: 'Nordic nRF52/nRF54, TI CC26xx, ESP32-C3', Good: 'Wearables, beacons, phone-configured gadgets, medical devices' }, watch: ['Short range: one room, more with Coded PHY', 'Needs a phone or gateway to reach the internet'] },
   { id: 'zigbee', name: 'Zigbee', summary: 'Mature low-power mesh for building and home automation, with lots of cheap certified devices.', examples: { Chips: 'Silicon Labs EFR32, TI CC2652', Good: 'Lighting, switches, door and motion sensors' }, watch: ['Needs a hub or coordinator', 'Not IP-native; joins Matter only through a bridge'] },
   { id: 'thread', name: 'Thread (with Matter)', summary: 'IPv6 low-power mesh behind the Matter smart home standard, so devices work across Apple, Google, Amazon and SmartThings.', examples: { Chips: 'Nordic nRF52840/nRF54, Silicon Labs EFR32', Good: 'Smart home sensors, locks, blinds, plugs' }, watch: ['Needs a Thread border router (many smart speakers and hubs include one)', 'Matter certification adds cost and time'] },
-  { id: 'zwave', name: 'Z-Wave', summary: 'Sub-GHz smart home and security mesh with strict interoperability certification.', examples: { Chips: 'Silicon Labs ZG23', Good: 'Alarm sensors, locks, heating controls' }, watch: ['Single chip vendor', 'Uses 868.42 MHz in the UK and EU: buy regional devices'] },
+  { id: 'zwave', name: 'Z-Wave', summary: 'Sub-GHz smart home and security mesh with strict interoperability certification.', examples: { Chips: 'Silicon Labs ZG23, Trident IoT Taurus', Good: 'Alarm sensors, locks, heating controls' }, watch: ['Few chip vendors: Silicon Labs, and Trident IoT since 2024', 'Uses 868.4 MHz in the UK and EU: buy regional devices'] },
   { id: 'lorawan', name: 'LoRaWAN', summary: 'Kilometres of range on a coin cell, for small, infrequent messages. Run your own gateways or use a public or operator network.', examples: { Chips: 'Semtech SX126x, STM32WL', Networks: 'The Things Network, operator LoRaWAN, private ChirpStack', Good: 'Meters, agriculture, environmental and asset sensors' }, watch: ['Tiny payloads (51 bytes at the slowest rates in EU868) and a 1% duty cycle', 'Downlink is limited and slow (Class A waits for an uplink)', 'Firmware updates over the air are slow'] },
   { id: 'nbiot', name: 'NB-IoT', summary: 'Mobile network technology for static, low-data devices with deep indoor coverage and years of battery life using PSM.', examples: { Chips: 'Nordic nRF9151, Quectel BC66', Good: 'Smart meters, parking sensors, static monitors' }, watch: ['Check operator coverage and roaming: not every network supports it', 'Poor for moving devices', 'Latency of seconds'] },
   { id: 'ltem', name: 'LTE-M (Cat-M1)', summary: 'Low-power cellular with handover between cells, around 1 Mbps and voice support: the default for trackers and mobile low-power devices.', examples: { Chips: 'Nordic nRF9151, Quectel BG95', Good: 'Asset trackers, alarms, wearables with their own SIM' }, watch: ['A monthly SIM fee per device', 'Check operator support and roaming agreements for each country'] },
@@ -65,8 +76,8 @@ export const SPECS = [
   { id: 'ble', range: '10–50 m (more with Coded PHY)', rate: '125 kbps – 2 Mbps', power: 'Very low', topology: 'Point-to-point, mesh', band: '2.4 GHz', ip: 'Via gateway' },
   { id: 'zigbee', range: '10–30 m per hop, mesh', rate: '250 kbps', power: 'Very low', topology: 'Mesh', band: '2.4 GHz', ip: 'Via hub' },
   { id: 'thread', range: '10–30 m per hop, mesh', rate: '250 kbps', power: 'Very low', topology: 'Mesh', band: '2.4 GHz', ip: 'Yes (IPv6)' },
-  { id: 'zwave', range: '30–40 m per hop, mesh', rate: 'Up to 100 kbps', power: 'Very low', topology: 'Mesh', band: '868.42 MHz (UK/EU)', ip: 'Via hub' },
-  { id: 'lorawan', range: '2–5 km urban, 15 km+ rural', rate: '0.3–11 kbps (EU868)', power: 'Very low', topology: 'Star of stars', band: '863–870 MHz (EU)', ip: 'Via network server' },
+  { id: 'zwave', range: '30–40 m per hop, mesh', rate: 'Up to 100 kbps', power: 'Very low', topology: 'Mesh', band: '868.4 MHz (UK/EU)', ip: 'Via hub' },
+  { id: 'lorawan', range: '2–5 km urban, 15 km+ rural', rate: '0.25–11 kbps (EU868)', power: 'Very low', topology: 'Star of stars', band: '863–870 MHz (EU)', ip: 'Via network server' },
   { id: 'nbiot', range: 'Mobile coverage, deep indoor', rate: 'Tens of kbps', power: 'Very low (PSM)', topology: 'Cellular', band: 'Licensed LTE bands', ip: 'Yes' },
   { id: 'ltem', range: 'Mobile coverage', rate: 'About 1 Mbps', power: 'Low (PSM, eDRX)', topology: 'Cellular', band: 'Licensed LTE bands', ip: 'Yes' },
   { id: 'cat1', range: 'Mobile coverage', rate: 'About 10 / 5 Mbps', power: 'Medium', topology: 'Cellular', band: 'Licensed LTE bands', ip: 'Yes' },
