@@ -139,7 +139,7 @@ const NODES: FrameworkNode[] = [
     ]),
     cat('PR.DS', 'Data Security', 'Manage data in line with your risk strategy, protecting its confidentiality, integrity and availability.', [
       sub('PR.DS-01', 'Data at rest is protected.', { guides: ['intune-bitlocker', 'purview-sensitivity-labels', 'azure-key-vault-managed-identity'] }),
-      sub('PR.DS-02', 'Data in transit is protected.', { tools: ['tls-config-generator', 'ssl-certificate-csr-toolkit'], guides: ['automate-certificate-renewal'] }),
+      sub('PR.DS-02', 'Data in transit is protected.', { tools: ['tls-config-generator', 'ssl-certificate-csr-toolkit', 'redact-documents', 'remove-document-metadata'], guides: ['automate-certificate-renewal'] }),
       sub('PR.DS-10', 'Data in use is protected.', { guides: ['purview-data-loss-prevention'] }),
       sub('PR.DS-11', 'Backups of data are made, protected, kept and tested.', { tools: ['backup-retention-calculator'], guides: BACKUP_GUIDES }),
     ]),
