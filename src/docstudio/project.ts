@@ -83,6 +83,11 @@ export const MODULES: ModuleInfo[] = [
     summary: 'See what’s hidden in a file (author, comments, tracked changes, hidden sheets, photo location) and remove it.',
     types: ['pdf', 'docx', 'xlsx', 'pptx', 'png', 'jpeg', 'webp'],
   },
+  {
+    id: 'pdf', name: 'PDF workbench', release: 'Release 2',
+    summary: 'Reorder, turn, delete and extract pages; merge and split; add page numbers, headers and watermarks; compress; convert to and from pictures.',
+    types: ['pdf', 'png', 'jpeg', 'webp'],
+  },
 ]
 
 /** The modules that can open a file of this type (the studio suggests them when a file is dropped, handoff §1). */
