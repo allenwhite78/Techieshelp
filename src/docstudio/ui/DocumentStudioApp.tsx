@@ -22,6 +22,7 @@ import Clean from './Clean'
 import Redact from './Redact'
 import Viewer from './Viewer'
 import Workbench from './Workbench'
+import Bundle from './Bundle'
 import './docs.css'
 
 const uid = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`)
@@ -267,6 +268,8 @@ export default function DocumentStudioApp() {
         <div className="ds-work">
           {batch ? (
             <Batch files={tray} settings={redactSettings} lists={redactLists} dpi={project?.settings.quality ?? 200} onReview={(id) => { setBatch(false); setSelected(id); setModule('redact') }} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setBatch(false)} />
+          ) : redacting && current && module === 'bundle' ? (
+            <Bundle key={current.id} file={current} tray={tray} pageSize={project?.settings.pageSize ?? 'A4'} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={() => setModule(null)} />
           ) : redacting && current && module === 'pdf' ? (
             <Workbench key={current.id} file={current} tray={tray} pageSize={project?.settings.pageSize ?? 'A4'} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={() => setModule(null)} />
           ) : redacting && current && module === 'clean' ? (
@@ -289,6 +292,7 @@ export default function DocumentStudioApp() {
                         {batchable.length > 1 && <button type="button" className="btn ghost sm" onClick={() => setBatch(true)}>Redact {batchable.length} files at once</button>}
                       </> : <span className="muted small">Add a file to start.</span>)
                       : m.id === 'clean' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('clean')}>Clean {current.name.length > 28 ? 'this file' : current.name}</button> : <span className="muted small">Add a file to start.</span>)
+                      : m.id === 'bundle' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('bundle')}>Start a bundle</button> : <span className="muted small">Add documents to start.</span>)
                       : m.id === 'pdf' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('pdf')}>{current.type === 'pdf' ? `Open ${current.name.length > 28 ? 'this PDF' : current.name}` : 'Make a PDF from pictures'}</button> : <span className="muted small">Add a PDF or pictures to start.</span>)
                       : <span className="muted small">Coming in a later update.</span>}
                   </p>
