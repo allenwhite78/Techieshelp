@@ -80,6 +80,8 @@ If a secret has ever been pasted somewhere it shouldn't be, rotate it. Redaction
 
 Tools can reliably find structured data: IPs, emails, keys and GUIDs. They can't know that "Falcon" is your secret project or that LT-0458 is a laptop in your estate. Add your own terms, read the result, and remove anything that still identifies people or systems.
 
+Redacting a whole log file, PDF or Word document rather than a paste? [Redact documents](https://techieshelp.com/apps/redact-documents) works the same way, with rules plus your own list of terms, and checks the new file before you download it. Nothing is uploaded.
+
 ## Check your policy
 
 Your organisation's AI acceptable use policy should say which tools are approved and what data each may hold. Redaction reduces risk in an approved tool; it doesn't make an unapproved tool safe for company data.

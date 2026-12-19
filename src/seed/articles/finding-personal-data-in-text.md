@@ -60,6 +60,8 @@ Models split words into pieces ("Okafor" might become "Ok", "##af", "##or"), so 
 5. **Replace consistently.** The same person should always become the same placeholder, so the text still makes sense.
 6. **Read it.** Automated detection reduces risk; it doesn't remove it.
 
+Those steps are for text. For a whole file, such as a PDF, a Word or Excel document or a screenshot, [Redact documents](https://techieshelp.com/apps/redact-documents) in Document Studio finds identifiers with rules and your own lists, shows every match for you to review, removes the text for good and then checks the new file. It doesn't use an AI model, so add the names you need to hide to your list.
+
 ## Redaction isn't anonymisation
 
 Under UK GDPR, data is anonymous only if nobody can reasonably re-identify the person. Replacing "Megan Okafor" with "[PERSON_1]" in an email about the Leeds office move, sent by her manager, usually doesn't meet that bar. Treat redacted text as pseudonymised personal data: still covered by data protection law, but lower risk to share. If you're planning regular processing of personal data, check whether you need a DPIA with the [DPIA screening wizard](https://techieshelp.com/apps/dpia-screening).

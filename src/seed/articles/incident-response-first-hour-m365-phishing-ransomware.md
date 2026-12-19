@@ -85,6 +85,8 @@ Every incident needs a **timeline**: what was noticed, what was done, by whom, a
 
 Trying to reconstruct the timeline from memory two days later never works well.
 
+Before you send the timeline, screenshots or reports outside the team, check what else the files carry. [Remove document metadata](https://techieshelp.com/apps/remove-document-metadata) shows and removes authors, comments, tracked changes and photo locations, and [Redact documents](https://techieshelp.com/apps/redact-documents) hides personal data the recipient doesn't need. Both run in your browser.
+
 ## How the Incident Response Triage Playbooks help
 
 The [Incident Response Triage Playbooks](https://techieshelp.com/apps/incident-response-playbooks) give you structure when it matters most:
