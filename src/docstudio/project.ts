@@ -88,6 +88,11 @@ export const MODULES: ModuleInfo[] = [
     summary: 'Reorder, turn, delete and extract pages; merge and split; add page numbers, headers and watermarks; compress; convert to and from pictures.',
     types: ['pdf', 'png', 'jpeg', 'webp'],
   },
+  {
+    id: 'bundle', name: 'Bundle builder', release: 'Release 2',
+    summary: 'Documents in sections become one PDF with a cover, an index, page or Bates numbers, bookmarks and an evidence manifest of SHA-256 hashes.',
+    types: ['pdf', 'png', 'jpeg', 'webp', 'docx'],
+  },
 ]
 
 /** The modules that can open a file of this type (the studio suggests them when a file is dropped, handoff §1). */

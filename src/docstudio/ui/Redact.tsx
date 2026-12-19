@@ -17,6 +17,7 @@ import { logCsv, logPdf, type LogRow } from '../apply'
 import { BUILT_IN, policyFileName, policyJson, readPolicy, toPolicy, type Policy } from '../policy'
 import { applyRedaction, download, type ApplyResult } from './apply'
 import { inspectDocx } from '../office/docx'
+import { redactedStep } from '../bundle'
 import { measureText, openPdf, pdfUnits, type PageGeometry, type PdfDoc } from './pdfjs'
 import { PdfPage, useImageUrl } from './Viewer'
 
@@ -697,7 +698,7 @@ function ApplyPanel({ file, result: r, log, onOutput, onBack }: { file: TrayFile
         <button type="button" className="btn primary" onClick={() => { download(r.name, r.bytes!, r.mime); track('docstudio_output_downloaded', { module: 'redact' }) }}>Download {r.name}</button>
         <button type="button" className="btn ghost" onClick={() => download(`${base}-log.csv`, logCsv(file.name, log()), 'text/csv')}>Download the log (CSV)</button>
         <button type="button" className="btn ghost" onClick={() => void logPdf(file.name, log(), r.summary).then((b) => download(`${base}-log.pdf`, b, 'application/pdf'))}>Log as PDF</button>
-        <button type="button" className="btn ghost" disabled={sent} onClick={() => { onOutput(new File([r.bytes!.slice()], r.name, { type: r.mime }), [...file.steps, 'Redacted']); setSent(true) }}>{sent ? 'Added to your files' : 'Add to your files for the next step'}</button>
+        <button type="button" className="btn ghost" disabled={sent} onClick={() => { onOutput(new File([r.bytes!.slice()], r.name, { type: r.mime }), [...file.steps, redactedStep(r.count)]); setSent(true) }}>{sent ? 'Added to your files' : 'Add to your files for the next step'}</button>
       </div>
       <p className="muted small">The log lists each redaction’s type, location, label and rule, without the values.</p>
       <details className="dr-key">

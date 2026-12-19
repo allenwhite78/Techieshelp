@@ -13,6 +13,7 @@ import { TYPE_LABEL } from '../intake'
 import { itemsBand, labelFor, type RedactLists, type RedactSettings } from '../redact'
 import type { TrayFile } from '../types'
 import { describeLocation, unitsFor, type PageGeometry, type TextUnit } from '../units'
+import { redactedStep } from '../bundle'
 import { applyRedaction, download, type ApplyResult } from './apply'
 import { openPdf, pdfUnits } from './pdfjs'
 
@@ -113,7 +114,7 @@ export default function Batch({ files, settings, lists, dpi, onReview, onOutput,
                 <tr key={r.file.id}>
                   <th scope="row">{r.file.name}</th>
                   <td>{r.error ? `Not done: the file ${r.error}.` : r.result!.ok ? r.result!.summary : `Blocked: ${[...r.result!.survivors.map((s) => `“${s.value}” in ${s.where}`), ...r.result!.leftovers].join('; ')}. Not in the download; review it on its own.`}</td>
-                  <td>{r.result?.ok && <button type="button" className="linkish small" onClick={() => onOutput(new File([r.result!.bytes!.slice()], r.result!.name, { type: r.result!.mime }), [...r.file.steps, 'Redacted'])}>Add to your files</button>}</td>
+                  <td>{r.result?.ok && <button type="button" className="linkish small" onClick={() => onOutput(new File([r.result!.bytes!.slice()], r.result!.name, { type: r.result!.mime }), [...r.file.steps, redactedStep(r.result!.count)])}>Add to your files</button>}</td>
                 </tr>
               ))}
             </tbody>

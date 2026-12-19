@@ -199,9 +199,9 @@ export type ImagePageOptions = {
 }
 export const IMAGE_PAGE_DEFAULT: ImagePageOptions = { pageSize: 'A4', marginMm: 10, autoOrient: true }
 
-const MM = 72 / 25.4
+export const MM = 72 / 25.4
 
-async function addImagePage(doc: PDFDocument, img: ImageInput, o: ImagePageOptions): Promise<PDFPage> {
+export async function addImagePage(doc: PDFDocument, img: ImageInput, o: ImagePageOptions): Promise<PDFPage> {
   const embedded: PDFImage = img.kind === 'png' ? await doc.embedPng(img.bytes) : await doc.embedJpg(img.bytes)
   if (o.pageSize === 'image') {
     const w = embedded.width * 0.75, h = embedded.height * 0.75
@@ -360,7 +360,7 @@ export function fillStamp(text: string, v: { page: number; pages: number; file: 
 }
 
 /** Text in a standard font: characters it can't draw become "?" rather than failing the whole file. */
-function safeText(font: PDFFont, text: string): string {
+export function safeText(font: PDFFont, text: string): string {
   const chars = new Set(font.getCharacterSet())
   return [...text].map((ch) => (chars.has(ch.codePointAt(0)!) ? ch : '?')).join('')
 }
@@ -382,7 +382,7 @@ export function visualFrame(page: PDFPage) {
 }
 
 /** Draw text with its visual baseline-left at (vx, vy) on the page as seen, turned by `angle` degrees as seen. */
-function drawVisual(page: PDFPage, text: string, vx: number, vy: number, o: { font: PDFFont; size: number; angle?: number; opacity?: number; color?: ReturnType<typeof rgb> }) {
+export function drawVisual(page: PDFPage, text: string, vx: number, vy: number, o: { font: PDFFont; size: number; angle?: number; opacity?: number; color?: ReturnType<typeof rgb> }) {
   const f = visualFrame(page)
   const [x, y] = f.toUser(vx, vy)
   page.drawText(text, { x, y, font: o.font, size: o.size, rotate: degrees((o.angle ?? 0) + f.rotate), opacity: o.opacity, color: o.color ?? rgb(0, 0, 0) })

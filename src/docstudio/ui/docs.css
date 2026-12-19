@@ -201,3 +201,8 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .dw-compare { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 0; }
 .dw-compare figure { margin: 0; text-align: center; }
 .dw-compare img { max-width: min(360px, 100%); box-shadow: 0 1px 4px rgb(0 0 0 / .25); }
+
+/* ---------- Bundle builder (release 2) ---------- */
+.db-section { border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px 4px; margin: 0 0 12px; }
+.db-hash { font-family: var(--font-mono, monospace); font-size: 11px; overflow-wrap: anywhere; }
+.ds-card h3 { margin: 12px 0 6px; font-size: 16px; }
