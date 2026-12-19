@@ -4,7 +4,7 @@ import { TEMPLATES as DOC_TEMPLATES } from '../../templates/catalogue'
 import { TEMPLATES as STUDIO_TEMPLATES } from '../../studio/templates'
 import { WALKTHROUGHS } from '../../walkthroughs/catalogue'
 import { CHEATSHEETS } from '../../cheatsheets/catalogue'
-import { STUDIOS } from '../../studio/platform/studios'
+import { studioPages } from '../../studio/platform/pages'
 import type { RefLinks } from './types'
 
 /** A resolved link into our own content. */
@@ -24,10 +24,11 @@ function build() {
   const m = <T,>(list: T[], key: (x: T) => string, href: (x: T) => string, title: (x: T) => string) => new Map(list.map((x) => [key(x), { href: href(x), title: title(x) }]))
   return {
     // Only what readers can open: live tools, live guides, shipped walkthroughs and live cheat sheets.
-    // Tools, plus the studios whose landing page is a tool page (/apps/cloud-cost-explorer).
+    // Tools, plus live studios' landing pages and Document Studio's module pages (studio/platform/pages.ts):
+    // 'cloud-cost-explorer', 'document-studio', 'redact-documents', 'remove-document-metadata'…
     tools: new Map([
       ...m(TOOLS.filter((t) => t.status === 'live' || t.status === 'beta'), (t) => t.slug, (t) => `/apps/${t.slug}`, (t) => t.name),
-      ...m(STUDIOS.filter((x) => x.status === 'live' && x.landing.startsWith('/apps/')), (x) => x.landing.slice(6), (x) => x.landing, (x) => x.name),
+      ...m(studioPages(), (p) => p.slug, (p) => p.href, (p) => p.title),
     ]),
     guides: m(GUIDE_PLAN.filter((g) => g.status === 'live'), (g) => g.slug, (g) => `/guides/${g.slug}`, (g) => g.title),
     templates: m(DOC_TEMPLATES.filter((t) => t.status === 'live'), (t) => t.slug, (t) => `/templates/${t.slug}`, (t) => t.title),

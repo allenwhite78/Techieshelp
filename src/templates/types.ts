@@ -28,6 +28,8 @@ export type TemplatePage = {
   about: string[]
   faqs: { question: string; answer: string }[]
   tools?: string[]
+  /** Studio pages that help with this template, by slug (`document-studio`, `redact-documents`…; see studio/platform/pages.ts). */
+  studios?: string[]
   walkthroughs?: string[]
   cheatsheets?: string[]
   articles?: string[]

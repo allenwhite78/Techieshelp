@@ -12,6 +12,7 @@ import { AppCard, ArticleCard } from '@/components/Cards'
 import { Faq, InShort } from '@/components/Blocks'
 import { EndAd } from '@/components/ads/PageAds'
 import { getTemplate, getTemplates, isPublicTemplate } from '@/lib/data'
+import { studioPage } from '@/studio/platform/pages'
 import { contentDate } from '@/lib/contentDate'
 import { objs } from '@/lib/taxonomy'
 import { faqLd, pageMeta, templateLd } from '@/lib/seo'
@@ -94,6 +95,7 @@ export default async function TemplatePageView({ params }: P) {
   }
 
   const tools = objs<App>(doc.relatedApps).filter((a) => a.status === 'live' || a.status === 'beta')
+  const studios = (page.studios ?? []).map(studioPage).filter((x) => !!x)
   const articles = objs<Article>(doc.relatedArticles)
   const walks = objs<Walkthrough>(doc.relatedWalkthroughs).filter((w) => w.status !== 'planned')
   const sheets = objs<CheatSheet>(doc.relatedCheatSheets).filter((c) => c.status === 'live')
@@ -239,6 +241,12 @@ export default async function TemplatePageView({ params }: P) {
         <section aria-labelledby="tools">
           <h2 className="sub" id="tools">Tools that help you fill it in</h2>
           <div className="grid">{tools.map((a) => <AppCard key={a.id} app={a} />)}</div>
+        </section>
+      )}
+      {studios.length > 0 && (
+        <section aria-labelledby="studios">
+          <h2 className="sub" id="studios">Studios that help</h2>
+          <ul className="cs-more">{studios.map((st) => <li key={st.slug}><Link href={st.href}>{st.title}</Link>: {st.summary}</li>)}</ul>
         </section>
       )}
       {walks.length > 0 && (
