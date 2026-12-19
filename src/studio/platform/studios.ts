@@ -84,15 +84,15 @@ export const STUDIOS: StudioInfo[] = [
     storeDataByDefault: false,
   },
   {
-    // Premium studio 3 (Document Studio handoff, Chalks 18 Dec). Planned until DS5 launches it: the app works at its
-    // URL (noindex) but nothing links to it yet.
+    // Studio 3 (Document Studio handoff, Chalks 18 Dec). Launched in DS5c after Chalks reviewed the screenshots
+    // (19 Dec 2026, 10:20 UK: "The launch document studio is done").
     id: 'documents',
     name: 'Document Studio',
     tagline: 'Redact and clean documents in your browser: nothing is uploaded, and there’s no AI',
     icon: '▤',
     app: '/studio/documents',
     landing: '/document-studio',
-    status: 'planned',
+    status: 'live',
     storeDataByDefault: false,
   },
 ]

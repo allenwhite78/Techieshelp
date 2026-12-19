@@ -25,6 +25,7 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   raid_capacity: [{ level: 'raid6', drives: 8, driveTB: 10 }, ['Usable: 60 TB']],
   it_upcoming_deadlines: [{ product: 'Windows Server', within_days: 3660 }, ['Windows Server', 'Dates as of']],
   it_product_lifecycle: [{ product: 'PostgreSQL' }, ['PostgreSQL', 'Dates as of']],
+  redact_text: [{ text: 'Jo Bloggs (jo.bloggs@contoso.com) asked about NI QQ 12 34 56 C.', always: ['Jo Bloggs'] }, ['[PERSON-1]', '[EMAIL-1]', 'Checked: no redacted value']],
   explain_cron: [{ expression: '0 9 * * 1-5' }, ['Next runs', 'OnCalendar']],
   chmod: [{ mode: '755' }, ['rwxr-xr-x']],
   test_regex: [{ pattern: '(\\d+)-(\\d+)', flags: 'g', text: 'a 10-20 b 30-40' }, ['2 match', '"10-20"']],

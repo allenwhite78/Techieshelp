@@ -1,5 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
+import Link from '../components/Link'
 import { Check, Field, OutputBox, ToolBar, useDebounced, type ToolProps } from './kit'
 import { MAX_CHARS, redact, sample, scan, summary } from './SecretsScanner.logic'
 
@@ -65,7 +66,7 @@ export default function SecretsScanner(_: ToolProps) {
       )}
       <Check label="Show placeholders and example values" checked={showPlaceholders} onChange={setShowPlaceholders} />
       <OutputBox tool={TOOL} label="Redacted copy (safe to share)" value={sum.high + sum.medium ? redacted : ''} placeholder="A redacted copy appears here when secrets are found" filename="redacted.txt" minRows={6} />
-      <p className="note">Removing a secret from the latest version of a file doesn’t remove it from Git history. Rotate it, then use git filter-repo or BFG if it must be purged. To stop it happening again, add a pre-commit hook such as gitleaks and turn on push protection in GitHub or GitLab.</p>
+      <p className="note">Removing a secret from the latest version of a file doesn’t remove it from Git history. Rotate it, then use git filter-repo or BFG if it must be purged. To stop it happening again, add a pre-commit hook such as gitleaks and turn on push protection in GitHub or GitLab. To redact or clean whole PDF, Word or Excel files in your browser, use <Link href="/document-studio">Document Studio</Link>.</p>
     </div>
   )
 }

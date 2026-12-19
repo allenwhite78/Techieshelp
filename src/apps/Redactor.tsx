@@ -98,7 +98,7 @@ export default function Redactor(_: ToolProps) {
         </>
       )}
       <button type="button" className="btn ghost sm" onClick={clearSettings}>Forget my terms and domains</button>
-      <p className="note">Everything happens in your browser. The text, the cleaned version and the mapping are held in this page only and vanish when you close it; only your terms, domains and settings are remembered, in this browser. Redaction reduces risk but isn’t a guarantee, so check your organisation’s <Link href="/apps/ai-acceptable-use-policy">AI acceptable use policy</Link> for what may be pasted where. Secrets that were ever exposed should be rotated, redacted or not.</p>
+      <p className="note">Everything happens in your browser. The text, the cleaned version and the mapping are held in this page only and vanish when you close it; only your terms, domains and settings are remembered, in this browser. Redaction reduces risk but isn’t a guarantee, so check your organisation’s <Link href="/apps/ai-acceptable-use-policy">AI acceptable use policy</Link> for what may be pasted where. Secrets that were ever exposed should be rotated, redacted or not. To redact or clean whole PDF, Word or Excel files in your browser, use <Link href="/document-studio">Document Studio</Link>.</p>
     </div>
   )
 }

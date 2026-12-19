@@ -19,7 +19,7 @@ describe('studio registry', () => {
     const one: StudioInfo[] = STUDIOS.map((s) => (s.id === 'it-calendar' ? { ...s, status: 'next' } : s.id === 'diagram' ? s : { ...s, status: 'planned' }))
     expect(liveStudios(one).map((s) => s.id)).toEqual(['diagram'])
     expect(showStudiosMenu(one)).toBe(false)
-    expect(liveStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar', 'patch-tuesday', 'cloud-costs'])
+    expect(liveStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar', 'patch-tuesday', 'cloud-costs', 'documents'])
     expect(showStudiosMenu()).toBe(true)
     expect(nextStudio()).toBeUndefined()
   })
