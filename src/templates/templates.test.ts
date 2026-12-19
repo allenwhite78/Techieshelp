@@ -7,6 +7,7 @@ import { templateLd } from '../lib/seo'
 import { TEMPLATES, TEMPLATE_PAGES, CATEGORY_LABELS, MIME, LICENCE } from '.'
 import { templateMarkdown } from './markdown'
 import type { TemplateManifest } from './types'
+import { studioPage, studioPages } from '../studio/platform/pages'
 
 describe('template catalogue', () => {
   it('has unique slugs and known categories', () => {
@@ -22,6 +23,15 @@ describe('template catalogue', () => {
       const t = parse(readFileSync(file, 'utf8')) as { format: string }
       expect(t.format).toBe(TEMPLATES.find((x) => x.slug === slug)!.format)
     }
+  })
+  it('every studio a template names is a live studio page', () => {
+    for (const p of TEMPLATE_PAGES) for (const st of p.studios ?? []) expect(studioPage(st), `${p.slug} → ${st}`).toBeTruthy()
+  })
+  it('studio pages include Document Studio and its two module pages', () => {
+    expect(studioPages().map((x) => [x.slug, x.href])).toEqual(expect.arrayContaining([
+      ['document-studio', '/document-studio'], ['redact-documents', '/apps/redact-documents'], ['remove-document-metadata', '/apps/remove-document-metadata'], ['cloud-cost-explorer', '/apps/cloud-cost-explorer'],
+    ]))
+    expect(new Set(studioPages().map((x) => x.slug)).size).toBe(studioPages().length)
   })
   it('page copy has an In short of 2–3 sentences and at least 3 FAQs', () => {
     for (const p of TEMPLATE_PAGES) {

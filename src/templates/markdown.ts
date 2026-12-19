@@ -1,3 +1,4 @@
+import { studioPage } from '../studio/platform/pages'
 import { FORMAT_LABELS, licenceOf, type CatalogueEntry, type TemplateManifest, type TemplatePage } from './types'
 
 /** Markdown twin of a template page (standard §5.5): the same content as the HTML page, no scripts or navigation. */
@@ -37,10 +38,17 @@ export function templateMarkdown(entry: CatalogueEntry, page: TemplatePage, m: T
     '## Questions people ask',
     '',
     ...page.faqs.flatMap((f) => [`### ${f.question}`, '', f.answer, '']),
+    ...studiosMd(page, origin),
     `Updated: ${updated.slice(0, 10)}`,
     '',
     `Canonical: ${url}`,
     '',
   ]
   return lines.join('\n')
+}
+
+/** "Studios that help", when the template names any (only live studio pages). */
+function studiosMd(page: TemplatePage, origin: string): string[] {
+  const list = (page.studios ?? []).map(studioPage).filter((x) => !!x)
+  return list.length ? ['## Studios that help', '', ...list.map((x) => `- [${x.title}](${origin}${x.href}): ${x.summary}`), ''] : []
 }
