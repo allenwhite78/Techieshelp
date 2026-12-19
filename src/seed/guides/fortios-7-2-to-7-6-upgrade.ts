@@ -43,7 +43,7 @@ const S = {
   downgrade: { title: 'Downgrading to previous firmware versions (FortiOS 7.6.7 Release Notes)', url: `${FD}/7.6.7/fortios-release-notes/687629` },
   backup: { title: 'Configuration backups (FortiOS 7.2.3 Administration Guide)', url: `${FD}/7.2.3/administration-guide/702257` },
   nextReboot: { title: 'execute set-next-reboot (FortiOS 7.6.7 CLI Reference)', url: `${FD}/7.6.7/cli-reference/252970500` },
-  flash: { title: 'Selecting an alternate firmware for the next reboot (Fortinet community)', url: 'https://community.fortinet.com/fortigate-3/technical-tip-selecting-an-alternate-firmware-for-the-next-reboot-93923' },
+  flash: { title: 'Selecting an alternate firmware for the next FortiGate reboot (Fortinet community)', url: 'https://community.fortinet.com/fortigate-3/selecting-an-alternate-firmware-for-the-next-fortigate-reboot-93923' },
   bestPractice: { title: 'Firmware upgrade best practices (Fortinet community)', url: 'https://community.fortinet.com/fortigate-3/firmware-upgrade-best-practices-92480' },
 }
 

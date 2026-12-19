@@ -21,7 +21,7 @@ import type { GuideSeed } from '.'
 const S = {
   policy: { title: '.NET and .NET Core support policy (Microsoft)', url: 'https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core' },
   upgrade: { title: 'Upgrade to a new .NET version (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/dotnet/core/install/upgrade' },
-  asp9: { title: 'Migrate from ASP.NET Core in .NET 8 to ASP.NET Core in .NET 9 (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/aspnet/core/migration/80-to-90' },
+  asp9: { title: 'Migrate from ASP.NET Core in .NET 8 to ASP.NET Core in .NET 9 (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/previous-versions/aspnet/core/migration/80-to-90?view=aspnetcore-9.0' },
   asp10: { title: 'Migrate from ASP.NET Core in .NET 9 to ASP.NET Core in .NET 10 (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/aspnet/core/migration/90-to-100' },
   breaking: { title: 'Breaking changes in .NET (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/dotnet/core/compatibility/breaking-changes' },
   pkglist: { title: 'dotnet package list (Microsoft Learn)', url: 'https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-package-list' },
