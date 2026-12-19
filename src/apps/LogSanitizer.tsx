@@ -1,5 +1,6 @@
 'use client'
 import { useCallback, useMemo, useRef, useState } from 'react'
+import Link from '../components/Link'
 import { track } from '@/lib/track'
 import { Check, Field, OutputBox, Segmented, ToolBar, useDebounced, useRunShortcut, type ToolProps } from './kit'
 import { DEFAULT_KEEP, KINDS, MAX_INPUT, SAMPLE_LOG, sanitize, type Kind, type Options, type Result } from './LogSanitizer.logic'
@@ -125,7 +126,7 @@ export default function LogSanitizer(_: ToolProps) {
           </div>
         </details>
       )}
-      <p className="note">Always review the output before sharing. Pattern matching catches the common cases, but can’t know every name that matters to your organisation. Add those as custom terms.</p>
+      <p className="note">Always review the output before sharing. Pattern matching catches the common cases, but can’t know every name that matters to your organisation. Add those as custom terms. To redact or clean whole PDF, Word or Excel files in your browser, use <Link href="/document-studio">Document Studio</Link>.</p>
     </div>
   )
 }

@@ -138,7 +138,7 @@ export default function PiiDetector(_: ToolProps) {
         </>
       )}
       <button type="button" className="btn ghost sm" onClick={clearSettings}>Forget my lists and settings</button>
-      <p className="note">The model is BERT base NER, trained on news text in English. It’s good at full names, companies and places, weaker on lowercase text, unusual names and other languages, so read the result before you rely on it. Structured identifiers (emails, phone numbers, IPs, postcodes, keys) use the same patterns as the <Link href="/apps/ai-paste-redactor">AI paste redactor</Link>. For what counts as personal data and when you need a DPIA, see the <Link href="/apps/dpia-screening">DPIA screening wizard</Link>.</p>
+      <p className="note">The model is BERT base NER, trained on news text in English. It’s good at full names, companies and places, weaker on lowercase text, unusual names and other languages, so read the result before you rely on it. Structured identifiers (emails, phone numbers, IPs, postcodes, keys) use the same patterns as the <Link href="/apps/ai-paste-redactor">AI paste redactor</Link>. For what counts as personal data and when you need a DPIA, see the <Link href="/apps/dpia-screening">DPIA screening wizard</Link>. To redact or clean whole PDF, Word or Excel files in your browser, use <Link href="/document-studio">Document Studio</Link>.</p>
     </div>
   )
 }
