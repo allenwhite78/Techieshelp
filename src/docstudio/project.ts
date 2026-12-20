@@ -4,6 +4,7 @@
  * documents); otherwise a project remembers what to do, not the files.
  */
 import { TYPE_LABEL } from './intake'
+import type { Workflow } from './workflows'
 import type { Policy } from './policy'
 import type { RedactLists, RedactSettings } from './redact'
 import type { DocType, FileRef, ModuleId, TrayFile } from './types'
@@ -29,6 +30,8 @@ export type DocProject = {
   redactLists?: RedactLists
   /** Redact policies the reader saved on purpose (they can hold names from the lists, so the page says where they're kept). */
   policies?: Policy[]
+  /** Workflows the reader saved: steps only, no content. */
+  workflows?: Workflow[]
 }
 
 /** What's written to this browser: everything, or without the reader's lists when the project doesn't store data. */

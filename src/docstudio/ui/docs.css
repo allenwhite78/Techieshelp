@@ -206,3 +206,18 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .db-section { border: 1px solid var(--line-2); border-radius: 10px; padding: 10px 12px 4px; margin: 0 0 12px; }
 .db-hash { font-family: var(--font-mono, monospace); font-size: 11px; overflow-wrap: anywhere; }
 .ds-card h3 { margin: 12px 0 6px; font-size: 16px; }
+
+/* ---------- Workflows (release 2) ---------- */
+.ds-workflows h2 { margin: 0 0 4px; font-size: 18px; }
+.ds-wf-list { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; }
+.ds-wf-list li { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; }
+.ds-wf-list li p { margin: 2px 0 0; }
+.ds-wf-list li.ds-wf-coming { border-style: dashed; }
+.ds-wf-build { margin-top: 10px; }
+.ds-stepbar { border: 1px solid var(--brand); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; background: var(--bg-2); }
+.ds-stepbar p { margin: 6px 0; }
+.ds-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; counter-reset: st; }
+.ds-steps li { counter-increment: st; font-size: 13px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line-2); }
+.ds-steps li::before { content: counter(st) ". "; }
+.ds-steps li.on { border-color: var(--brand); font-weight: 600; }
+.ds-steps li.done::after { content: " ✓"; }

@@ -1,6 +1,6 @@
 /**
- * Words for Document Studio's landing pages (handoff §14): the studio (/document-studio) and one page per release 1
- * module (/apps/redact-documents, /apps/remove-document-metadata). Only what's built is described. Honest limits on
+ * Words for Document Studio's landing pages (handoff §14): the studio (/document-studio) and one page per module
+ * (/apps/redact-documents, /apps/remove-document-metadata, /apps/pdf-workbench, /apps/document-bundle-builder). Only what's built is described. Honest limits on
  * every page; never a claim of legal compliance. The pages stay noindex until the studio is live.
  */
 
@@ -8,7 +8,7 @@ export const DOCS_APP_PATH = '/studio/documents'
 
 export type LandingSource = { label: string; url: string }
 export type DocsLanding = {
-  id: 'studio' | 'redact' | 'clean'
+  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle'
   path: string
   /** For links from the MCP and tool pages: the slug under /apps/, when the page is there. */
   slug?: string
@@ -38,7 +38,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     h1: 'Document Studio: redact, clean and prepare documents in your browser',
     description: 'Redact PDFs, Word and Excel files, images and logs, and remove hidden data before sharing. Free, nothing uploaded, no AI. Every output is checked.',
     lede: 'Hide names, numbers and secrets for good, and strip out the comments, tracked changes and properties people forget are there. Your files never leave this device.',
-    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
+    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
     shots: [
       { id: 'review', alt: 'Document Studio’s Redact review screen: a PDF page with highlighted matches, the rules on the left and a list of matches grouped by type on the right.', caption: 'Review every match before anything changes.' },
       { id: 'verified', alt: 'A “Verified” result after redacting: items removed, none found in the output, and the document properties that were removed.', caption: 'Every output is read back and checked.' },
@@ -48,6 +48,8 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { title: 'Redact', points: ['PDF, Word, Excel, CSV, images and screenshots, text, logs, emails, JSON and Markdown', 'Rules for contact details, UK identifiers with check digits, card and bank numbers, dates of birth, IP and MAC addresses and secrets', 'Your own lists of names and terms, with other name orders, possessives and plurals', 'Boxes you draw on pages and pictures', 'Removal for good, then a check of the new file that blocks the download if anything is left'] },
       { title: 'Clean before sharing', points: ['Document properties, comments, tracked changes and hidden text in Word', 'Comments, notes, hidden sheets and hidden rows in Excel', 'Speaker notes and comments in PowerPoint', 'Attachments, form data and JavaScript in PDFs', 'Camera details and location in photos, without changing the picture'] },
       { title: 'For teams and bundles', points: ['Policies: a named set of rules, lists, labels and output style, shared as a file', 'Several files at once, with one zip and one log', 'A log of every redaction (CSV or PDF) without the values', 'FOI and DSAR labels such as s.40 drawn in the box'] },
+      { title: 'PDF workbench', points: ['Reorder, turn, delete, duplicate and extract pages', 'Merge PDFs and pictures, with a bookmark per file; split by ranges, every N pages, bookmarks or size', 'Page numbers, headers, footers and watermarks', 'Lossless or re-rendered compression, pages to pictures and pictures to PDF'] },
+      { title: 'Bundle builder and workflows', points: ['Sections of documents become one PDF with a cover, an index, page or Bates numbers and bookmarks', 'An evidence manifest with each file’s SHA-256 hash', 'Workflows that carry a file from one module to the next: a DSAR or FOI pack, logs for a vendor, a board pack, or your own'] },
     ],
     limits: [
       'Text inside pictures and scanned pages isn’t found automatically (there’s no OCR): draw boxes over it.',
@@ -66,6 +68,8 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     related: [
       { label: 'Redact documents', href: '/apps/redact-documents' },
       { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+      { label: 'PDF workbench', href: '/apps/pdf-workbench' },
+      { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
       { label: 'AI paste redactor', href: '/apps/ai-paste-redactor' },
       { label: 'Log sanitiser', href: '/apps/log-sanitizer' },
       { label: 'Secrets scanner', href: '/apps/secrets-scanner' },
@@ -161,6 +165,98 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     related: [
       { label: 'Document Studio', href: '/document-studio' },
       { label: 'Redact documents', href: '/apps/redact-documents' },
+    ],
+  },
+  {
+    id: 'workbench',
+    path: '/apps/pdf-workbench',
+    slug: 'pdf-workbench',
+    kicker: 'PDF workbench',
+    title: 'Merge, split, reorder and number PDFs in your browser',
+    h1: 'Merge, split, reorder and number PDFs in your browser',
+    description: 'Merge and split PDFs, reorder and turn pages, add page numbers and watermarks, compress, and convert to and from pictures. Free, nothing uploaded.',
+    lede: 'The everyday PDF jobs, done on your own device: nothing is uploaded, and the original is never changed.',
+    inShort: 'The PDF workbench is Document Studio’s module for everyday PDF jobs. It reorders, turns, deletes and extracts pages; merges PDFs and pictures with a bookmark per file; splits by page ranges, every N pages, bookmarks or file size; adds page numbers, headers, footers and watermarks; compresses losslessly or by redrawing pages; and converts pages to pictures and pictures to PDF. It runs in your browser and nothing is uploaded.',
+    shots: [
+      { id: 'workbench', alt: 'The PDF workbench’s Organise pages tab: a grid of page thumbnails with tick boxes, arrows and buttons to turn, duplicate, delete or extract pages.', caption: 'Pages as thumbnails: select, turn, move or extract.' },
+      { id: 'workbench-compress', alt: 'The Compress tab with two options side by side: lossless, and re-rendering pages at a chosen resolution and quality.', caption: 'Two honest ways to make a file smaller.' },
+    ],
+    features: [
+      { title: 'Pages', points: ['Reorder by dragging or with arrow buttons, turn, duplicate and delete pages', 'Insert blank pages; extract selected pages to a new PDF', 'Edit or clear the title, author, subject and keywords'] },
+      { title: 'Merge and split', points: ['Merge PDFs and pictures in the order you choose, with a bookmark per file', 'Split by page ranges (1-3, 5, 8-), every N pages, at each bookmark, or into files of about N MB', 'Download the parts one by one or as a zip'] },
+      { title: 'Numbers, headers and watermarks', points: ['Up to three lines in six positions, with page number, page count, file name and date', 'Start at any number and leave a cover page out', 'A text or picture watermark with opacity, angle and a choice of pages'] },
+      { title: 'Compress and convert', points: ['Lossless: unused objects removed, nothing on the page changes', 'Re-render: pages redrawn at 96–150 dpi with the text kept searchable, with a before-and-after view', 'Pages to PNG or JPEG (zipped); pictures to a PDF in A4, Letter or their own size'] },
+    ],
+    steps: [
+      { title: 'Add your PDF', text: 'Drop a PDF (or pictures) into Document Studio and open the PDF workbench.' },
+      { title: 'Choose a tool', text: 'Organise pages, merge, split, page numbers, watermark, compress, convert or properties.' },
+      { title: 'Download or carry on', text: 'Each result is a new file. Download it, or add it to your files and take it to the next tool or module.' },
+    ],
+    limits: [
+      'Password-protected PDFs can’t be opened, and the workbench doesn’t add or remove passwords.',
+      'Page numbers and headers use Helvetica: characters outside Western European alphabets show as “?”.',
+      'Re-rendering drops links, bookmarks, form fields and comments, and turns vector drawings into pictures. Use lossless compression when those matter.',
+      'A watermark labels a document; it doesn’t protect it. Anyone with a PDF editor can remove it.',
+      'Very large files depend on your device’s memory.',
+    ],
+    faqs: [
+      { question: 'Is it safe to merge confidential PDFs here?', answer: 'Yes, in the sense that they never leave your device: the workbench runs in your browser and nothing from your files is sent to our server or to analytics.' },
+      { question: 'Why didn’t compressing make my PDF smaller?', answer: 'A PDF that’s mostly text is often already compact. Lossless compression can only remove unused data; re-rendering helps scans and photos but can make text-only pages bigger. The workbench says so rather than giving you a bigger file.' },
+      { question: 'Can I split a PDF at its bookmarks?', answer: 'Yes. Each top-level bookmark starts a new file, named after the bookmark; pages before the first bookmark get a file of their own.' },
+      { question: 'Will the page numbers be the right way up on landscape pages?', answer: 'Yes. Numbers, headers and footers are placed on the page as you see it, including pages that are turned.' },
+    ],
+    related: [
+      { label: 'Document Studio', href: '/document-studio' },
+      { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
+      { label: 'Redact documents', href: '/apps/redact-documents' },
+      { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+    ],
+  },
+  {
+    id: 'bundle',
+    path: '/apps/document-bundle-builder',
+    slug: 'document-bundle-builder',
+    kicker: 'Bundle builder',
+    title: 'Build a document bundle with an index and Bates numbers',
+    h1: 'Build a document bundle with an index, page numbers or Bates numbers',
+    description: 'Turn PDFs and pictures into one bundle with a cover, an index, page or Bates numbers, bookmarks and a SHA-256 evidence manifest. Free, in your browser.',
+    lede: 'For DSAR and FOI responses, HR and legal bundles, board packs and incident evidence. Nothing is uploaded.',
+    inShort: 'The Bundle builder is Document Studio’s module for putting documents together into one PDF. You put PDFs, pictures and Word files into titled sections; it adds a cover page, an index with each document’s page range, continuous page numbers or Bates-style numbers on every document page, bookmarks and an optional watermark. An evidence manifest lists every source file with its SHA-256 hash, as a page and a CSV. It runs in your browser and nothing is uploaded.',
+    shots: [
+      { id: 'bundle', alt: 'The Bundle builder: two titled sections of documents, each with a title for the index, and options for the cover, index and numbering.', caption: 'Documents in sections, each with its title in the index.' },
+      { id: 'bundle-pages', alt: 'Pages of a finished bundle: a cover, an index with Bates number ranges, a numbered document page, a Word file as text, and the evidence manifest with SHA-256 hashes.', caption: 'Cover, index, numbered pages and the manifest.' },
+    ],
+    features: [
+      { title: 'Putting it together', points: ['PDFs, pictures and Word files (as plain text) in titled sections', 'A title for each document in the index; reorder and move documents between sections', 'Files redacted in Document Studio are listed in an appendix with how many items were removed (never the values)'] },
+      { title: 'What it adds', points: ['A cover page with title, reference, date and prepared by', 'An index with section and document titles and page ranges', 'Continuous page numbers, or Bates-style numbers such as DSAR-0001, on every document page', 'Bookmarks for each section and document, and an optional watermark'] },
+      { title: 'Evidence manifest', points: ['Each source file’s name, size, page range and SHA-256 hash as it was added', 'As the bundle’s last page and as a CSV', 'Anyone with the original files can recompute the hashes to check they’re the same files'] },
+    ],
+    steps: [
+      { title: 'Add your documents', text: 'Drop PDFs, pictures and Word files into Document Studio, or redact and clean them first.' },
+      { title: 'Arrange them', text: 'Open the Bundle builder, add sections, and put each document where it belongs with the title you want in the index.' },
+      { title: 'Choose the extras', text: 'Cover details, page numbers or Bates numbers, a watermark and the manifest page.' },
+      { title: 'Build and check', text: 'Download the bundle and its manifest CSV, and check the bundle before you send it.' },
+    ],
+    limits: [
+      'Word files go in as plain text pages: formatting, tables and pictures aren’t kept. For an exact copy, save the Word file as PDF first.',
+      'Numbers go on the documents’ pages only, not on the cover, index, appendix or manifest.',
+      'The cover, index and numbers use Helvetica: characters outside Western European alphabets show as “?”.',
+      'A bundle is your responsibility: the builder makes the mechanics reliable, but it isn’t legal advice.',
+    ],
+    faqs: [
+      { question: 'What are Bates numbers?', answer: 'A prefix and a running number stamped on every page, such as DSAR-0001, DSAR-0002, so each page of a bundle can be referred to exactly. The builder lets you choose the prefix, the first number and how many digits.' },
+      { question: 'What is the SHA-256 hash for?', answer: 'It’s a fingerprint of each file as you added it. If the recipient has the same original file, they can work out its hash and compare: any change to the file, however small, gives a different hash.' },
+      { question: 'Can I build a DSAR bundle from redacted files?', answer: 'Yes. Use the “DSAR or FOI pack” workflow: it redacts with the DSAR policy, removes hidden data, then opens the Bundle builder with the result. The appendix lists how many items were redacted in each document.' },
+      { question: 'Does it change my original files?', answer: 'No. The bundle is a new PDF; the originals are left as they were, and the manifest records their hashes as added.' },
+    ],
+    sources: [
+      { label: 'NIST FIPS 180-4: Secure Hash Standard (defines SHA-256)', url: 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final' },
+    ],
+    related: [
+      { label: 'Document Studio', href: '/document-studio' },
+      { label: 'PDF workbench', href: '/apps/pdf-workbench' },
+      { label: 'Redact documents', href: '/apps/redact-documents' },
+      { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
     ],
   },
 ]

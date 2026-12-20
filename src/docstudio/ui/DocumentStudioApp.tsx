@@ -23,6 +23,9 @@ import Redact from './Redact'
 import Viewer from './Viewer'
 import Workbench from './Workbench'
 import Bundle from './Bundle'
+import { StepBar, WorkflowsPanel, type WorkflowRun } from './Workflows'
+import { STEPS, toWorkflow, type PdfTool, type Workflow } from '../workflows'
+import { BUILT_IN } from '../policy'
 import './docs.css'
 
 const uid = () => (typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`)
@@ -75,7 +78,7 @@ export default function DocumentStudioApp() {
 
   const ensureProject = useCallback(async (): Promise<DocProject> => projectRef.current ?? persist(newProject(uid(), now())), [persist])
 
-  const addFiles = useCallback(async (files: File[], opts: { steps?: string[]; select?: boolean } = {}) => {
+  const addFiles = useCallback(async (files: File[], opts: { steps?: string[]; select?: boolean } = {}): Promise<TrayFile[]> => {
     setBusy(true); setProblems([]); setStatus('')
     const p = await ensureProject()
     const added: TrayFile[] = []
@@ -104,6 +107,7 @@ export default function DocumentStudioApp() {
     }
     setProblems(bad)
     setBusy(false)
+    return added
   }, [ensureProject, persist, tray])
 
   // Paste screenshots straight from the clipboard (handoff §2.1).
@@ -138,6 +142,32 @@ export default function DocumentStudioApp() {
   const setSettings = async (s: Partial<DocSettings>) => { const p = await ensureProject(); await persist({ ...p, settings: { ...p.settings, ...s } }) }
   const setRedact = async (s: Partial<RedactSettings>) => { const p = await ensureProject(); await persist({ ...p, redact: { ...DEFAULT_REDACT, ...p.redact, ...s } }) }
   const setRedactLists = async (l: Partial<RedactLists>) => { const p = await ensureProject(); await persist({ ...p, redactLists: { ...EMPTY_LISTS, ...p.redactLists, ...l } }) }
+  const [run, setRun] = useState<WorkflowRun | null>(null)
+  const [tool, setTool] = useState<PdfTool | undefined>(undefined)
+  /** A module's result: added to the tray, and remembered by a running workflow. */
+  const onOutput = async (f: File, steps: string[]) => {
+    const added = await addFiles([f], { steps, select: false })
+    if (added.length) setRun((r) => (r ? { ...r, made: [...r.made, ...added.map((a) => a.id)] } : r))
+  }
+  const openStep = async (wf: Workflow, i: number, fileId: string, made: string[]) => {
+    const st = wf.steps[i]
+    const def = STEPS[st.step]
+    if (st.policy) {
+      const pol = [...BUILT_IN, ...(projectRef.current?.policies ?? [])].find((x) => x.name === st.policy)
+      if (pol) await applyPolicy(pol)
+    }
+    setBatch(false)
+    setSelected(fileId)
+    setTool(def.tool)
+    setModule(def.module)
+    setRun({ wf, step: i, made, file: fileId, from: made.length })
+    track('docstudio_workflow_step', { workflow: wf.builtIn ? wf.id : 'own', step: i + 1, of: wf.steps.length })
+  }
+  const madeNow = run ? tray.find((f) => f.id === run.made.slice(run.from).at(-1)) ?? null : null
+  const nextStep = () => { if (run) void openStep(run.wf, run.step + 1, madeNow?.id ?? run.file, run.made) }
+  const stopRun = () => { setRun(null); setTool(undefined); setModule(null) }
+  const saveWorkflow = async (w: Workflow) => { const ok = toWorkflow(w); if (!ok) return; const p = await ensureProject(); await persist({ ...p, workflows: [...(p.workflows ?? []).filter((x) => x.id !== ok.id), ok] }) }
+  const deleteWorkflow = async (id: string) => { const p = await ensureProject(); await persist({ ...p, workflows: (p.workflows ?? []).filter((x) => x.id !== id) }) }
   const applyPolicy = async (pol: Policy) => { const p = await ensureProject(); await persist({ ...p, redact: pol.settings, redactLists: pol.lists }) }
   const savePolicy = async (pol: Policy) => { const p = await ensureProject(); await persist({ ...p, policies: [...(p.policies ?? []).filter((x) => x.name !== pol.name), pol] }) }
   const deletePolicy = async (name: string) => { const p = await ensureProject(); await persist({ ...p, policies: (p.policies ?? []).filter((x) => x.name !== name) }) }
@@ -266,16 +296,17 @@ export default function DocumentStudioApp() {
         </aside>
 
         <div className="ds-work">
+          {run && redacting && !batch && <StepBar run={run} made={madeNow} onNext={nextStep} onStop={stopRun} />}
           {batch ? (
             <Batch files={tray} settings={redactSettings} lists={redactLists} dpi={project?.settings.quality ?? 200} onReview={(id) => { setBatch(false); setSelected(id); setModule('redact') }} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setBatch(false)} />
           ) : redacting && current && module === 'bundle' ? (
-            <Bundle key={current.id} file={current} tray={tray} pageSize={project?.settings.pageSize ?? 'A4'} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={() => setModule(null)} />
+            <Bundle key={current.id} file={current} tray={tray} only={!!run} pageSize={project?.settings.pageSize ?? 'A4'} onOutput={(f, steps) => void onOutput(f, steps)} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={stopRun} />
           ) : redacting && current && module === 'pdf' ? (
-            <Workbench key={current.id} file={current} tray={tray} pageSize={project?.settings.pageSize ?? 'A4'} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={() => setModule(null)} />
+            <Workbench key={`${current.id}-${tool ?? ''}-${run?.step ?? ''}`} initialTool={tool} file={current} tray={tray} pageSize={project?.settings.pageSize ?? 'A4'} onOutput={(f, steps) => void onOutput(f, steps)} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={stopRun} />
           ) : redacting && current && module === 'clean' ? (
-            <Clean key={current.id} file={current} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setModule(null)} />
+            <Clean key={current.id} file={current} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : redacting && current ? (
-            <Redact key={current.id} file={current} settings={redactSettings} lists={redactLists} onSettings={(s) => void setRedact(s)} onLists={(l) => void setRedactLists(l)} policies={project?.policies ?? []} onUsePolicy={(pol) => void applyPolicy(pol)} onSavePolicy={(pol) => void savePolicy(pol)} onDeletePolicy={(n) => void deletePolicy(n)} dpi={project?.settings.quality ?? 200} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setModule(null)} />
+            <Redact key={current.id} file={current} settings={redactSettings} lists={redactLists} onSettings={(s) => void setRedact(s)} onLists={(l) => void setRedactLists(l)} policies={project?.policies ?? []} onUsePolicy={(pol) => void applyPolicy(pol)} onSavePolicy={(pol) => void savePolicy(pol)} onDeletePolicy={(n) => void deletePolicy(n)} dpi={project?.settings.quality ?? 200} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : <>
           <section aria-labelledby="ds-modules-h" className="ds-modules">
             <h2 id="ds-modules-h" className="sr-only">Modules</h2>
@@ -300,6 +331,8 @@ export default function DocumentStudioApp() {
               )
             })}
           </section>
+
+          <WorkflowsPanel current={current} saved={project?.workflows ?? []} onStart={(w) => current && void openStep(w, 0, current.id, [])} onSave={(w) => void saveWorkflow(w)} onDelete={(id) => void deleteWorkflow(id)} />
 
           {current ? (
             <section aria-labelledby="ds-view-h" className="ds-card ds-view">
