@@ -125,7 +125,7 @@ export const appComponentOptions = [
   { label: 'Email Delivery Troubleshooter', value: 'mail-flow-troubleshooter' },
   { label: 'C4 & ArchiMate Diagram Generator', value: 'architecture-diagram-generator' },
   { label: 'ArchiMate 4 Converter', value: 'archimate-4-converter' },
-  { label: 'IT Deadline Calendar', value: 'it-deadline-calendar' },
+  { label: 'IT Calendar', value: 'it-deadline-calendar' },
   { label: 'LLM VRAM & GPU Calculator', value: 'llm-vram-calculator' },
   { label: 'LoRaWAN Airtime & Duty-Cycle Calculator', value: 'lorawan-airtime' },
   { label: 'Schema Converter', value: 'schema-converter' },

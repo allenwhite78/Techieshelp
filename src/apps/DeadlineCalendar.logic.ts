@@ -47,7 +47,7 @@ export function deadlinesIcs(list: Deadline[], reminderDays: number[], now?: Dat
     uid: `${d.id}@techieshelp.com`,
     title: `${d.product}: ${KIND_LABEL[d.kind].toLowerCase()}${d.precision === 'month' ? ' (during this month)' : ''}`,
     date: d.date,
-    description: [d.note, d.extension ? `Extension: ${d.extension}` : '', `Source: ${d.source.url}`, ...(d.help ?? []).map((h) => `${h.label}: ${SITE}${h.href}`), `From the IT deadline calendar: ${SITE}/apps/it-deadline-calendar`].filter(Boolean).join('\n'),
+    description: [d.note, d.extension ? `Extension: ${d.extension}` : '', `Source: ${d.source.url}`, ...(d.help ?? []).map((h) => `${h.label}: ${SITE}${h.href}`), `From the IT Calendar: ${SITE}/apps/it-deadline-calendar`].filter(Boolean).join('\n'),
     url: d.source.url,
     reminders: [...reminderDays.map((n) => ({ daysBefore: n })), { daysBefore: 0 }],
   }))

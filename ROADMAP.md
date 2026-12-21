@@ -81,7 +81,7 @@ _The next 38 tools across every category, from the December 2026 backlog review.
 
 - ✅ Live **C4 & ArchiMate Diagram Generator** (Architecture & Design)
 - ✅ Live **ArchiMate 4 Converter** (Architecture & Design)
-- ✅ Live **IT Deadline Calendar** (Sysadmin & Command Builders)
+- ✅ Live **IT Calendar** (Sysadmin & Command Builders)
 - ✅ Live **RACI Matrix Builder** (Architecture & Design)
 - ✅ Live **Application Capacity Planner** (Architecture & Design)
 - ✅ Live **Migration Wave Planner** (Architecture & Design)
@@ -368,7 +368,7 @@ Checkbox-driven generators for the CLI flags and syntax nobody memorises.
 | **LDAP & AD Filter Builder** <br>`/apps/ldap-filter-builder` | Builds Active Directory LDAP filters by ticking conditions such as disabled, stale or nested group membership, with the bitwise and in-chain rules done correctly. You get the raw filter, a Get-ADUser or Get-ADComputer command that exports CSV, and ldapsearch, plus audit presets. | 4 | ✅ Live | Microsoft 365 & Endpoint | active-directory, powershell, identity |
 | **M365 & Exchange PowerShell Builder** <br>`/apps/powershell-admin-builder` | Builds ready-to-run PowerShell for over 120 Microsoft 365 admin tasks across Exchange Online, Entra ID, Intune, Teams, SharePoint and Purview. Each script connects with least-privilege scopes, makes the change, checks the result and disconnects, with -WhatIf and undo options. | 2 | ✅ Live | Microsoft 365 & Endpoint | powershell, exchange, microsoft-365, identity |
 | **systemd Unit File Generator** <br>`/apps/systemd-unit-generator` | Generates systemd service and timer unit files, for a long-running service or a oneshot job that replaces cron, with restart policies, an unprivileged user and network dependencies. Optional sandboxing options are explained, and you get the commands to install, enable and check it. | 4 | ✅ Live |  | linux, automation |
-| **IT Deadline Calendar** <br>`/apps/it-deadline-calendar` | Every IT deadline for 2027 in one list: Windows Server 2016, System Center 2016, SQL Server 2017, vSphere 8, the UK PSTN switch-off, 100-day TLS certificates, the EU Cyber Resilience Act and more, each checked against the vendor’s own page. Filter by vendor and type, mark the products you run, and download them as an .ics calendar with reminders. Runs in your browser. | 5 | ✅ Live |  | windows, governance |
+| **IT Calendar** <br>`/apps/it-deadline-calendar` | Every IT deadline for 2027 in one list: Windows Server 2016, System Center 2016, SQL Server 2017, vSphere 8, the UK PSTN switch-off, 100-day TLS certificates, the EU Cyber Resilience Act and more, each checked against the vendor’s own page. Filter by vendor and type, mark the products you run, and download them as an .ics calendar with reminders. Runs in your browser. | 5 | ✅ Live |  | windows, governance |
 | **Group Policy to Intune Mapper** <br>`/apps/gpo-intune-mapper` | Maps Group Policy settings to where they belong in Intune: the Settings catalog, Endpoint security, a script or a cloud replacement, with the Policy CSP path where one exists. Paste a Get-GPOReport XML to get a migration plan with notes on behaviour changes, settings to drop and conflicts. Runs in your browser; nothing is uploaded. | 5 | ✅ Live | Microsoft 365 & Endpoint | intune, active-directory, windows |
 | **Windows Event ID Lookup** <br>`/apps/windows-event-id-lookup` | Explains important Windows security, system and application event IDs such as 4625, 4740 and 7045, with the patterns that suggest an attack or a fault. Logon types and failure codes are decoded, and you get PowerShell, an Event Viewer XML filter or KQL to query them. | 5 | ✅ Live | Security & Compliance | windows, troubleshooting, active-directory |
 | **logrotate Config Generator** <br>`/apps/logrotate-generator` | Generates logrotate configs for Nginx, Apache, apps, Docker json-file logs and custom files, with rotation schedule, retention, compression and postrotate scripts. Optional comments explain each directive on its own line, and you get the commands to install, dry-run and force a rotation. | 5 | ✅ Live |  | linux, automation |
@@ -915,7 +915,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-109 of 134 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+114 of 140 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1042,17 +1042,23 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 121 | **Upgrade Ubuntu Server 22.04 LTS to 24.04 LTS in place** <br>`/guides/ubuntu-2204-to-2404-upgrade` | G7 | migrate | ✅ Live |
 | 122 | **Upgrade PostgreSQL to a new major version on Ubuntu with pg_upgradecluster** <br>`/guides/postgresql-major-upgrade-ubuntu` | G7 | migrate | ✅ Live |
 | 123 | **Upgrade Veeam Backup & Replication 12.3 to 13 on Windows** <br>`/guides/veeam-backup-replication-12-to-13-upgrade` | G7 | migrate | ✅ Live |
-| 124 | **Move Office 2016, 2019 and 2021 to Microsoft 365 Apps with the Office Deployment Tool** <br>`/guides/office-to-microsoft-365-apps` | D | migrate | ✅ Live |
-| 125 | **Upgrade MySQL 8.0 to MySQL 8.4 LTS in place** <br>`/guides/mysql-80-to-84-upgrade` | G7 | migrate | ✅ Live |
-| 126 | **Move a PHP site from PHP 8.2 to PHP 8.4 on Debian** <br>`/guides/php-82-to-84-debian` | G7 | migrate | ✅ Live |
-| 127 | **Move a Node.js app to Node.js 26 LTS** <br>`/guides/nodejs-to-26-lts` | G7 | migrate | ✅ Live |
-| 128 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
-| 129 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
-| 130 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
-| 131 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
-| 132 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 133 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 134 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 124 | **Move a web app from Tomcat 9 to Tomcat 10.1 (javax to jakarta)** <br>`/guides/tomcat-9-to-10-1-upgrade` | G7 | migrate | ✅ Live |
+| 125 | **Move a .NET 8 app to .NET 10 LTS** <br>`/guides/dotnet-8-to-10-lts` | G7 | migrate | ✅ Live |
+| 126 | **Upgrade a FortiGate from FortiOS 7.2 to 7.6 along the upgrade path** 🔒 <br>`/guides/fortios-7-2-to-7-6-upgrade` | G7 | migrate | 🛠 In development |
+| 127 | **Move scripts from MSOnline and AzureAD PowerShell to Microsoft Graph PowerShell** <br>`/guides/msonline-azuread-to-graph-powershell` | G7 | migrate | ✅ Live |
+| 128 | **Upgrade Exchange Server 2016 or 2019 to Subscription Edition (SE)** <br>`/guides/exchange-server-2016-2019-to-subscription-edition` | G7 | migrate | ✅ Live |
+| 129 | **Upgrade a kubeadm Kubernetes cluster to the next minor version** <br>`/guides/kubeadm-minor-version-upgrade` | G7 | migrate | ✅ Live |
+| 130 | **Move Office 2016, 2019 and 2021 to Microsoft 365 Apps with the Office Deployment Tool** <br>`/guides/office-to-microsoft-365-apps` | D | migrate | ✅ Live |
+| 131 | **Upgrade MySQL 8.0 to MySQL 8.4 LTS in place** <br>`/guides/mysql-80-to-84-upgrade` | G7 | migrate | ✅ Live |
+| 132 | **Move a PHP site from PHP 8.2 to PHP 8.4 on Debian** <br>`/guides/php-82-to-84-debian` | G7 | migrate | ✅ Live |
+| 133 | **Move a Node.js app to Node.js 26 LTS** <br>`/guides/nodejs-to-26-lts` | G7 | migrate | ✅ Live |
+| 134 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
+| 135 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
+| 136 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
+| 137 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
+| 138 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 139 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 140 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
@@ -1071,7 +1077,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | **Techies Help MCP server (AI assistants)** | ✅ Live | `npx -y @techieshelp.com/mcp`: 39 tools for Claude, Copilot, Cursor and other AI assistants, running locally with no network calls, from the same code and tests as the site. A /mcp page with set-up for each app, a line on every supported tool page, and a menu and footer link. Every new tool is added or listed with the reason it can’t be (CI checks). Live on npm since 12 Dec 2026. Each release is also listed in the official MCP Registry as com.techieshelp/tools. |
 | **Frost theme** | ✅ Live | A third, optional theme: a pale background with soft colour fields and frosted-glass header, menus, search, cards and tool panels. The theme button in the header cycles Dark, Light and Frost, and your choice is remembered in this browser only. Diagram canvases stay white and code stays dark; Diagram Studio shows Light for now. |
 | **Document Studio** | ✅ Live | A free studio at /studio/documents that redacts and cleans documents in your browser: files are never uploaded, and there’s no AI or model to download. Redact finds names, emails, phone numbers, NHS and National Insurance numbers, bank details, card numbers, secrets and your own lists in PDFs, Word and Excel files, images and text files, then removes them for real and checks every output for anything left behind before you can download it. Clean before sharing strips hidden metadata, comments, tracked changes and photo location from PDF, Word, Excel, PowerPoint and image files. Ready-made and saved policies, several files at once, and a redaction log as CSV or PDF. |
-| **Cloud Cost Explorer studio (Beta)** | ✅ Live | A free studio at /studio/cloud-costs for AWS and Azure cost exports (FOCUS, AWS Cost and Usage Report 2.0 and Azure cost details), read in your browser and never uploaded. Each file’s total is checked to the penny. See what changed since last month and why, a zoomable spend map, a daily heat calendar, teams and shared-cost rules, tag health, commitments, budgets and unit costs, then share a review board as PowerPoint, Excel, per-team PDFs or an offline HTML dashboard. Beta until real bills of each kind have matched. |
+| **Cloud Cost Explorer studio (Beta)** | ✅ Live | A free studio at /studio/cloud-costs for AWS, Azure, Google Cloud and Oracle (OCI) bills and any FOCUS export (FOCUS, AWS Cost and Usage Report 2.0, Azure cost details, Google Cloud’s BigQuery billing export and OCI cost reports), read in your browser and never uploaded. Each file’s total is checked to the penny. See what changed since last month and why, a zoomable spend map, a daily heat calendar, teams and shared-cost rules, tag health, commitments, budgets and unit costs, then share a review board as PowerPoint, Excel, per-team PDFs or an offline HTML dashboard. Beta until real bills of each kind have matched. |
 | **IT Calendar studio** | ✅ Live | A free studio at /studio/it-calendar for end-of-support, release, regulation and Patch Tuesday dates: over 400 products, each date with its source. Build stacks of the products you run, then see them as a list, a month calendar or a lifecycle timeline that zooms from a week to ten years, with a summary of what’s out of support or ending soon. Download your stack as a calendar file, or subscribe to a public feed per category. Your stacks stay in your browser. Studios now have their own menu and a hub at /studios. |
 
 ### Diagram Studio

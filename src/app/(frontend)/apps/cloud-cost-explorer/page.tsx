@@ -69,8 +69,8 @@ export default function CloudCostExplorerLanding() {
         <header className="page-head">
           <Breadcrumbs items={[{ name: 'Studios', href: '/studios' }, { name: 'Cloud Cost Explorer', href: COST_LANDING_PATH }]} />
           <span className="eyebrow">Free, in your browser · Beta</span>
-          <h1>Explore your AWS and Azure bills, month after month</h1>
-          <p className="lede">Drop in a cost export and see what you spent, what changed since last month and why, and which team it belongs to. Your bills are read in your browser and never uploaded.</p>
+          <h1>Explore your cloud bills, month after month</h1>
+          <p className="lede">Drop in a bill from AWS, Azure, Google Cloud or Oracle (OCI), or any FOCUS export, and see what you spent, what changed since last month and why, and which team it belongs to. Your bills are read in your browser and never uploaded.</p>
           <p className="ds-cta">
             <StudioLaunch href={`${COST_APP_PATH}#sample`} source="landing" className="btn primary">Try it with sample data →</StudioLaunch>
             <StudioLaunch href={COST_APP_PATH} source="landing" className="ds-newtab">Or open it with your own bill</StudioLaunch>

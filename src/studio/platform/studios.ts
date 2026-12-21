@@ -74,7 +74,7 @@ export const STUDIOS: StudioInfo[] = [
   {
     id: 'cloud-costs',
     name: 'Cloud Cost Explorer',
-    tagline: 'Beta: explore AWS and Azure bills in your browser, month after month, without uploading them',
+    tagline: 'Beta: explore AWS, Azure, Google Cloud and Oracle bills in your browser, month after month, without uploading them',
     icon: '£',
     app: '/studio/cloud-costs',
     landing: '/apps/cloud-cost-explorer',
