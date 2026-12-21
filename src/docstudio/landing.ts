@@ -1,6 +1,7 @@
 /**
  * Words for Document Studio's landing pages (handoff §14): the studio (/document-studio) and one page per module
- * (/apps/redact-documents, /apps/remove-document-metadata, /apps/pdf-workbench, /apps/document-bundle-builder). Only what's built is described. Honest limits on
+ * (/apps/redact-documents, /apps/remove-document-metadata, /apps/pdf-workbench, /apps/document-bundle-builder,
+ * /apps/compare-documents). Only what's built is described. Honest limits on
  * every page; never a claim of legal compliance. The pages stay noindex until the studio is live.
  */
 
@@ -8,7 +9,7 @@ export const DOCS_APP_PATH = '/studio/documents'
 
 export type LandingSource = { label: string; url: string }
 export type DocsLanding = {
-  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle'
+  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle' | 'compare'
   path: string
   /** For links from the MCP and tool pages: the slug under /apps/, when the page is there. */
   slug?: string
@@ -38,7 +39,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     h1: 'Document Studio: redact, clean and prepare documents in your browser',
     description: 'Redact PDFs, Word and Excel files, images and logs, and remove hidden data before sharing. Free, nothing uploaded, no AI. Every output is checked.',
     lede: 'Hide names, numbers and secrets for good, and strip out the comments, tracked changes and properties people forget are there. Your files never leave this device.',
-    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
+    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs, and Compare versions shows what changed between two drafts and exports a redline with tracked changes. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
     shots: [
       { id: 'review', alt: 'Document Studio’s Redact review screen: a PDF page with highlighted matches, the rules on the left and a list of matches grouped by type on the right.', caption: 'Review every match before anything changes.' },
       { id: 'verified', alt: 'A “Verified” result after redacting: items removed, none found in the output, and the document properties that were removed.', caption: 'Every output is read back and checked.' },
@@ -49,7 +50,8 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { title: 'Clean before sharing', points: ['Document properties, comments, tracked changes and hidden text in Word', 'Comments, notes, hidden sheets and hidden rows in Excel', 'Speaker notes and comments in PowerPoint', 'Attachments, form data and JavaScript in PDFs', 'Camera details and location in photos, without changing the picture'] },
       { title: 'For teams and bundles', points: ['Policies: a named set of rules, lists, labels and output style, shared as a file', 'Several files at once, with one zip and one log', 'A log of every redaction (CSV or PDF) without the values', 'FOI and DSAR labels such as s.40 drawn in the box'] },
       { title: 'PDF workbench', points: ['Reorder, turn, delete, duplicate and extract pages', 'Merge PDFs and pictures, with a bookmark per file; split by ranges, every N pages, bookmarks or size', 'Page numbers, headers, footers and watermarks', 'Lossless or re-rendered compression, pages to pictures and pictures to PDF'] },
-      { title: 'Bundle builder and workflows', points: ['Sections of documents become one PDF with a cover, an index, page or Bates numbers and bookmarks', 'An evidence manifest with each file’s SHA-256 hash', 'Workflows that carry a file from one module to the next: a DSAR or FOI pack, logs for a vendor, a board pack, or your own'] },
+      { title: 'Bundle builder and workflows', points: ['Sections of documents become one PDF with a cover, an index, page or Bates numbers and bookmarks', 'An evidence manifest with each file’s SHA-256 hash', 'Workflows that carry a file from one module to the next: a DSAR or FOI pack, logs for a vendor, a board pack, a contract review, or your own'] },
+      { title: 'Compare versions', points: ['Two Word files, two PDFs, a Word file against a PDF, or text, compared word by word', 'Moved paragraphs, and changed numbers and dates, picked out', 'Side by side, or one redline; export Word with real tracked changes, a marked-up PDF or a report'] },
     ],
     limits: [
       'Text inside pictures and scanned pages isn’t found automatically (there’s no OCR): draw boxes over it.',
@@ -70,6 +72,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
       { label: 'PDF workbench', href: '/apps/pdf-workbench' },
       { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
+      { label: 'Compare documents', href: '/apps/compare-documents' },
       { label: 'AI paste redactor', href: '/apps/ai-paste-redactor' },
       { label: 'Log sanitiser', href: '/apps/log-sanitizer' },
       { label: 'Secrets scanner', href: '/apps/secrets-scanner' },
@@ -208,6 +211,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     related: [
       { label: 'Document Studio', href: '/document-studio' },
       { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
+      { label: 'Compare documents', href: '/apps/compare-documents' },
       { label: 'Redact documents', href: '/apps/redact-documents' },
       { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
     ],
@@ -257,6 +261,58 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'PDF workbench', href: '/apps/pdf-workbench' },
       { label: 'Redact documents', href: '/apps/redact-documents' },
       { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+    ],
+  },
+  {
+    id: 'compare',
+    path: '/apps/compare-documents',
+    slug: 'compare-documents',
+    kicker: 'Compare versions',
+    title: 'Compare two documents: Word, PDF or text, in your browser',
+    h1: 'Compare two versions of a document and export a redline',
+    description: 'Compare two Word files, two PDFs or a Word file against a PDF. See moved paragraphs and changed numbers, then export tracked changes. Free, nothing uploaded.',
+    lede: 'See exactly what changed between two drafts, including the numbers and dates people miss, and send back a Word file with real tracked changes. Your files never leave this device.',
+    inShort: 'Compare versions is Document Studio’s module for checking what changed between two drafts. It compares two Word files, two PDFs, a Word file against a PDF, or text files, word by word, ignoring layout. It picks out moved paragraphs and changed numbers and dates, shows the two side by side or as one redline, and exports a Word file with real tracked changes, a marked-up PDF or an HTML report. It runs in your browser and nothing is uploaded.',
+    shots: [
+      { id: 'compare', alt: 'Compare versions showing two versions of a contract side by side, with a summary of insertions, deletions and changed numbers, and a list of changes with filters.', caption: 'Side by side, with every change listed.' },
+      { id: 'compare-redline', alt: 'The redline view: deleted words struck through, inserted words underlined, changed numbers boxed, and buttons to export Word with tracked changes, a marked-up PDF or a report.', caption: 'One redline, ready to export.' },
+    ],
+    features: [
+      { title: 'What it compares', points: ['Two Word files, two PDFs, a Word file against a PDF, or two text or Markdown files', 'Word by word, with layout, spacing and line breaks ignored', 'Typed list numbering (“1.”, “(a)”) and capital letters can be ignored too'] },
+      { title: 'What it picks out', points: ['Insertions, deletions and replacements, with a summary count', 'Moved paragraphs, shown as moved rather than deleted and added again', 'Changed numbers and dates, boxed and listed on their own, since those are what people miss'] },
+      { title: 'Views', points: ['Side by side with synchronised scrolling', 'One redline with deletions in place', 'A change list with filters and jump-to'] },
+      { title: 'Exports', points: ['Word with real tracked changes: accept or reject each one in Word', 'A marked-up PDF with a summary and a colour key', 'A self-contained HTML report with every change listed', 'The marked-up PDF can go into your files for the next module'] },
+    ],
+    steps: [
+      { title: 'Add both versions', text: 'Drop the original and the revised version into Document Studio: Word, PDF or text, in any mix.' },
+      { title: 'Compare', text: 'Open Compare versions, check which is the original and which the revised version, and choose what to ignore.' },
+      { title: 'Check the changes', text: 'Go through the list, starting with the numbers and dates, side by side or as a redline.' },
+      { title: 'Export the redline', text: 'Download Word with tracked changes to send back, a marked-up PDF to circulate, or the HTML report.' },
+    ],
+    limits: [
+      'Text only: formatting and pictures aren’t compared, table cells are compared as paragraphs, and the exports carry the text without the original formatting.',
+      'In Word files only the body is compared, not headers, footers, footnotes or comments.',
+      'Scanned PDFs have no text to compare (there’s no OCR).',
+      'PDF paragraphs are rebuilt from lines, so a paragraph split differently in the two files can show as a small change.',
+      'Tracked changes already in a Word file are treated as accepted before comparing.',
+      'Very long documents (over 300,000 words each) need comparing in sections.',
+      'A comparison helps you review; it isn’t legal advice, and checking the result is up to you.',
+    ],
+    faqs: [
+      { question: 'Can I compare a Word file with a PDF?', answer: 'Yes. Both are turned into paragraphs of text and compared word by word, so layout differences don’t count. It’s useful when one side sends a PDF of their changes to your Word draft.' },
+      { question: 'Are the tracked changes in the Word export real?', answer: 'Yes. Insertions and deletions are written as Word revisions (w:ins and w:del in the Office Open XML format), so Word shows them in Track Changes and lets you accept or reject each one. Accept them all and you get the revised text; reject them all and you get the original.' },
+      { question: 'Why is a number change shown separately?', answer: 'A changed amount, percentage or date is easy to miss in a long redline and usually matters most. Compare boxes them in the redline and lists them under their own filter.' },
+      { question: 'Are my documents uploaded?', answer: 'No. Both files are read and compared in your browser, and the exports are made there too. Nothing from them is sent to our server or to analytics.' },
+    ],
+    sources: [
+      { label: 'Ecma International: ECMA-376, Office Open XML file formats', url: 'https://ecma-international.org/publications-and-standards/standards/ecma-376/' },
+      { label: 'Microsoft Learn: InsertedRun (w:ins, inserted run content)', url: 'https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.insertedrun' },
+    ],
+    related: [
+      { label: 'Document Studio', href: '/document-studio' },
+      { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+      { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
+      { label: 'PDF workbench', href: '/apps/pdf-workbench' },
     ],
   },
 ]

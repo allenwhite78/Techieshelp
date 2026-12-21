@@ -65,7 +65,11 @@ export function numberKind(before: string, after: string): 'date' | 'number' | n
 
 export type Seg = { kind: 'same' | 'ins' | 'del'; text: string; change?: number }
 /** One paragraph of a view. `side` says which document it comes from (the redline mixes both). */
-export type ViewPara = { side: 'a' | 'b'; para: number; segs: Seg[]; deleted?: boolean; inserted?: boolean }
+export type ViewPara = {
+  side: 'a' | 'b'; para: number; segs: Seg[]; deleted?: boolean; inserted?: boolean
+  /** Redline rows only: the first and last paragraph of each document whose words the row shows (for exports). */
+  aSpan?: [number, number]; bSpan?: [number, number]
+}
 
 export type ChangeKind = 'insertion' | 'deletion' | 'replacement' | 'number' | 'date' | 'moved'
 export type Change = {
@@ -102,7 +106,7 @@ const MOVE_MIN_WORDS = 6
 
 export function compareDocs(a: CompareDoc, b: CompareDoc, options: CompareOptions = COMPARE_DEFAULTS): Comparison {
   const wa = words(a, options), wb = words(b, options)
-  const runs = slideToParagraphs(diffSeq(wa, wb, (w) => wordKey(w.text, options)), wa, wb, options)
+  const runs = slideToParagraphs(dropChaff(diffSeq(wa, wb, (w) => wordKey(w.text, options)), wa, wb), wa, wb, options)
 
   // Per-word status, and change groups: consecutive del/ins runs between two equal runs.
   const sa = new Int32Array(wa.length).fill(-1), sb = new Int32Array(wb.length).fill(-1) // change id or -1
@@ -156,6 +160,122 @@ export function compareDocs(a: CompareDoc, b: CompareDoc, options: CompareOption
     same: runs.filter((r) => r.op === 'eq').reduce((n, r) => n + r.n, 0),
   }
   return { a, b, options, changes, left, right, redline, align, summary }
+}
+
+type Runs = ReturnType<typeof diffSeq>
+const HAS_WORD = /[\p{L}\p{N}]/u
+
+/**
+ * Chaff: a short unchanged stretch between two bigger changes ("[old clause] at [old figure]" against "[new
+ * clause] at [new figure]") that only splits one change into two that make no sense. As in diff-match-patch's
+ * semantic clean-up, an unchanged stretch of one or two words, at most half as long (in characters) as the
+ * larger side of the change on each side of it, becomes part of the change. Punctuation that's all two
+ * paragraphs share is unmatched too.
+ */
+function dropChaff(runs: Runs, wa: Word[], wb: Word[]): Runs {
+  const len = (ws: Word[], i0: number, n: number) => { let t = 0; for (let i = i0; i < i0 + n; i++) t += ws[i].text.length; return t }
+  let rs = normalise(runs)
+  for (let changed = true; changed;) {
+    changed = false
+    for (let i = 1; i < rs.length - 1; i++) {
+      const r = rs[i]
+      if (r.op !== 'eq' || rs[i - 1].op === 'eq' || rs[i + 1].op === 'eq') continue
+      const side = (k: number, dir: number) => { let d = 0, n = 0; for (let j = k; j >= 0 && j < rs.length && rs[j].op !== 'eq'; j += dir) { if (rs[j].op === 'del') d += len(wa, rs[j].a, rs[j].n); else n += len(wb, rs[j].b, rs[j].n) } return Math.max(d, n) }
+      const size = len(wa, r.a, r.n)
+      let words = 0
+      for (let k = r.a; k < r.a + r.n; k++) if (HAS_WORD.test(wa[k].text)) words++
+      if (words <= 2 && 2 * size <= side(i - 1, -1) && 2 * size <= side(i + 1, 1)) {
+        rs.splice(i, 1, { op: 'del', a: r.a, b: r.b, n: r.n }, { op: 'ins', a: r.a + r.n, b: r.b, n: r.n })
+        rs = normalise(rs); changed = true; break
+      }
+    }
+  }
+  // A full stop or comma is all that two otherwise rewritten paragraphs have in common: unmatch it, so one
+  // reads as deleted and the other as inserted, each whole.
+  const keptA = new Set<number>(), keptB = new Set<number>()
+  for (const r of rs) if (r.op === 'eq') for (let k = 0; k < r.n; k++) if (HAS_WORD.test(wa[r.a + k].text)) { keptA.add(wa[r.a + k].para); keptB.add(wb[r.b + k].para) }
+  const out: Runs = []
+  for (const r of rs) {
+    if (r.op !== 'eq') { out.push(r); continue }
+    for (let k = 0; k < r.n; k++) {
+      const i = r.a + k, j = r.b + k
+      if (!keptA.has(wa[i].para) && !keptB.has(wb[j].para)) out.push({ op: 'del', a: i, b: j, n: 1 }, { op: 'ins', a: i + 1, b: j, n: 1 })
+      else out.push({ op: 'eq', a: i, b: j, n: 1 })
+    }
+  }
+  return rematchPunctuation(normalise(out), wa, wb)
+}
+
+/**
+ * A full stop or comma matched across paragraphs that don't line up ("£250,000[.]" in one clause against the
+ * full stop ending a new clause) next to a change is unmatched, then matched again inside the change only
+ * between paragraphs that line up, so "£250,000." against "£500,000." is a change of the number alone.
+ */
+function rematchPunctuation(rs: Runs, wa: Word[], wb: Word[]): Runs {
+  const pairs = new Set<string>()
+  for (const r of rs) if (r.op === 'eq') for (let k = 0; k < r.n; k++) if (HAS_WORD.test(wa[r.a + k].text)) pairs.add(`${wa[r.a + k].para}|${wb[r.b + k].para}`)
+  const paired = (i: number, j: number) => pairs.has(`${wa[i].para}|${wb[j].para}`)
+  const bOfA = new Map<number, number>() // each original paragraph's last lined-up revised paragraph
+  for (const k of pairs) { const [x, y] = k.split('|').map(Number); bOfA.set(x, Math.max(bOfA.get(x) ?? -1, y)) }
+  // Token by token.
+  type Step = { op: Runs[number]['op']; i: number; j: number }
+  const steps: Step[] = []
+  for (const r of rs) for (let k = 0; k < r.n; k++) steps.push(r.op === 'eq' ? { op: 'eq', i: r.a + k, j: r.b + k } : r.op === 'del' ? { op: 'del', i: r.a + k, j: -1 } : { op: 'ins', i: -1, j: r.b + k })
+  let touched = false
+  for (let s = 0; s < steps.length; s++) {
+    const st = steps[s]
+    if (st.op !== 'eq' || HAS_WORD.test(wa[st.i].text) || paired(st.i, st.j)) continue
+    const nextToChange = (steps[s - 1] && steps[s - 1].op !== 'eq') || (steps[s + 1] && steps[s + 1].op !== 'eq')
+    if (!nextToChange) continue
+    steps.splice(s, 1, { op: 'del', i: st.i, j: -1 }, { op: 'ins', i: -1, j: st.j }); s++; touched = true
+  }
+  if (!touched) return rs
+  // Inside each stretch of changes, match punctuation again where the paragraphs line up.
+  const out: Runs = []
+  const push = (op: Runs[number]['op'], a: number, b: number) => out.push({ op, a, b, n: 1 })
+  for (let s = 0; s < steps.length;) {
+    if (steps[s].op === 'eq') { push('eq', steps[s].i, steps[s].j); s++; continue }
+    const D: number[] = [], I: number[] = []
+    for (; s < steps.length && steps[s].op !== 'eq'; s++) (steps[s].op === 'del' ? D : I).push(steps[s].op === 'del' ? steps[s].i : steps[s].j)
+    D.sort((x, y) => x - y); I.sort((x, y) => x - y)
+    // Words never match here (each gets its own key); only punctuation can.
+    const sub = diffSeq(D.map((i) => (HAS_WORD.test(wa[i].text) ? `a${i}` : `${wa[i].text}@${bOfA.get(wa[i].para) ?? 'a'}`)), I.map((j) => (HAS_WORD.test(wb[j].text) ? `b${j}` : `${wb[j].text}@${wb[j].para}`)))
+    let atA = D[0] ?? -1, atB = I[0] ?? -1
+    for (const r of sub) for (let k = 0; k < r.n; k++) {
+      if (r.op === 'eq') {
+        const i = D[r.a + k], j = I[r.b + k]
+        if (!HAS_WORD.test(wa[i].text) && paired(i, j)) push('eq', i, j)
+        else { push('del', i, atB); push('ins', i + 1, j) }
+      } else if (r.op === 'del') push('del', D[r.a + k], atB)
+      else push('ins', atA, I[r.b + k])
+      atA = D[r.a + k] ?? atA; atB = I[r.b + k] ?? atB
+    }
+  }
+  return normalise(out)
+}
+
+/** Joins runs back up: each stretch of changes becomes one deletion then one insertion, and unchanged runs merge. */
+function normalise(runs: Runs): Runs {
+  const out: Runs = []
+  for (let i = 0; i < runs.length;) {
+    if (runs[i].op === 'eq') {
+      const r = runs[i++], last = out[out.length - 1]
+      if (last?.op === 'eq' && last.a + last.n === r.a && last.b + last.n === r.b) last.n += r.n
+      else if (r.n > 0) out.push({ ...r })
+      continue
+    }
+    let a0 = Infinity, a1 = -1, b0 = Infinity, b1 = -1
+    for (; i < runs.length && runs[i].op !== 'eq'; i++) {
+      const r = runs[i]
+      if (!r.n) continue
+      if (r.op === 'del') { a0 = Math.min(a0, r.a); a1 = Math.max(a1, r.a + r.n) } else { b0 = Math.min(b0, r.b); b1 = Math.max(b1, r.b + r.n) }
+    }
+    // Positions on the other side are where the change sits there (the code that groups changes reads them).
+    const last = out[out.length - 1], atA = last ? (last.op === 'ins' ? last.a : last.a + last.n) : 0, atB = last ? (last.op === 'del' ? last.b : last.b + last.n) : 0
+    if (a1 > a0) out.push({ op: 'del', a: a0, b: atB, n: a1 - a0 })
+    if (b1 > b0) out.push({ op: 'ins', a: a1 > a0 ? a1 : atA, b: b0, n: b1 - b0 })
+  }
+  return out
 }
 
 /**
@@ -255,6 +375,9 @@ function viewOf(doc: CompareDoc, ws: Word[], status: Int32Array, side: 'a' | 'b'
  * deleted whole appears on its own (struck through), in its old place. Deleted words that start a new paragraph
  * of the original begin a new row, which the next revised paragraph then continues.
  */
+/** Marks that close up to the word before them; anything else (words, £, opening brackets) gets a space. */
+const CLOSING = /^[.,;:!?)\]}%’”'"]/
+
 function redlineOf(a: CompareDoc, b: CompareDoc, wa: Word[], wb: Word[], sa: Int32Array, sb: Int32Array, runs: ReturnType<typeof diffSeq>): ViewPara[] {
   const aWhole = new Set(viewOf(a, wa, sa, 'a', 'del').filter((v) => v.deleted).map((v) => v.para))
   const bWhole = new Set(viewOf(b, wb, sb, 'b', 'ins').filter((v) => v.inserted).map((v) => v.para))
@@ -265,6 +388,7 @@ function redlineOf(a: CompareDoc, b: CompareDoc, wa: Word[], wb: Word[], sa: Int
   let bEnd = 0 // where the last b word ended in its paragraph
   let lastA = -1 // index of the last deleted a word placed
   const start = (r: ViewPara) => { row = r; rows.push(r) }
+  const span = (r: ViewPara, k: 'aSpan' | 'bSpan', p: number) => { const s = r[k]; if (!s) r[k] = [p, p]; else s[1] = p }
   const add = (k: Seg['kind'], t: string, change?: number) => {
     if (!t) return
     if (!row) start({ side: 'b', para: 0, segs: [] })
@@ -275,42 +399,99 @@ function redlineOf(a: CompareDoc, b: CompareDoc, wa: Word[], wb: Word[], sa: Int
   const endsInSpace = () => { const segs = row?.segs ?? []; const t = segs[segs.length - 1]?.text ?? ''; return !t || /\s$/.test(t) }
   const finishB = () => { if (bPara >= 0) add('same', b.paragraphs[bPara].slice(bEnd)) }
 
+  const bLastWord: number[] = []
+  wb.forEach((w, j) => { bLastWord[w.para] = j })
+  let lastB = -1 // index of the last b word placed
+  let held: { para: number; end: number } | null = null // a revised paragraph interrupted by a deleted one
   const placeB = (j: number, ai?: number) => {
     const w = wb[j]
+    lastB = j
+    // An unchanged word that starts a new original paragraph inside the same revised one: the original has a
+    // paragraph break the revised version doesn't, so carry on in a new row.
+    if (w.para === bPara && ai !== undefined && aPara >= 0 && wa[ai].para !== aPara && row?.segs.length) start({ side: 'b', para: bPara, segs: [] })
     if (w.para !== bPara) {
       finishB()
       if (bPara === -2 && row) { row.side = 'b'; row.para = w.para; if (bWhole.has(w.para)) row.inserted = true }
       else start({ side: 'b', para: w.para, segs: [], ...(bWhole.has(w.para) ? { inserted: true } : {}) })
       bPara = w.para; bEnd = 0
+      if (held?.para === w.para) { bEnd = held.end; held = null }
     }
     const p = b.paragraphs[w.para], c = sb[j]
     const joined = c >= 0 && j > 0 && sb[j - 1] === c && wb[j - 1].para === w.para
     const gap = p.slice(bEnd, w.start)
-    if (gap) add(joined ? 'ins' : 'same', gap, joined ? c : undefined)
-    else if (!endsInSpace() && /^[\p{L}\p{N}]/u.test(w.text) && row!.segs.at(-1)?.kind === 'del') add('same', ' ')
+    // Whether the original had a space after the deleted word just placed ("£[-250,000-]" has none).
+    const spaceAfterDel = () => {
+      const wa0 = wa[lastA], nextA = wa[lastA + 1]
+      return /^\s/.test(a.paragraphs[wa0.para].slice(wa0.end, nextA && nextA.para === wa0.para ? nextA.start : undefined))
+    }
+    const afterDel = row?.segs.at(-1)?.kind === 'del' && lastA >= 0
+    if (gap && !joined && afterDel && /^\s+$/.test(gap)) {
+      // A space in the revised text right after a deletion. If the row already has a space before the deleted
+      // words, that's the shared one: this one then belongs to the original only, or to neither.
+      const segs = row!.segs
+      let k = segs.length - 1
+      while (k >= 0 && segs[k].kind === 'del') k--
+      const shared = k < 0 || /\s$/.test(segs[k].text)
+      // When an inserted word follows (a replacement), the original's space after the deletion comes later anyway.
+      const both = c < 0 && spaceAfterDel()
+      if (shared && both) add('del', gap, sa[lastA])
+      else if (!shared) add(both ? 'same' : 'ins', gap, both ? undefined : sa[lastA])
+    } else if (gap) add(joined ? 'ins' : 'same', gap, joined ? c : undefined)
+    // The revised text runs straight on ("£" + "500,000"); a space that followed the deleted word in the
+    // original belongs to the original only.
+    else if (!endsInSpace() && afterDel && c < 0 && spaceAfterDel()) add('del', ' ', sa[lastA])
     add(c >= 0 ? 'ins' : 'same', w.text, c >= 0 ? c : undefined)
     bEnd = w.end
-    if (ai !== undefined) aPara = wa[ai].para
+    span(row!, 'bSpan', w.para)
+    if (ai !== undefined) { aPara = wa[ai].para; span(row!, 'aSpan', aPara) }
   }
   const placeA = (i: number) => {
     const w = wa[i]
     if (aWhole.has(w.para)) {
-      if (!(row?.side === 'a' && row.para === w.para && row.deleted)) { finishB(); start({ side: 'a', para: w.para, segs: [], deleted: true }); bPara = -1 }
+      if (!(row?.side === 'a' && row.para === w.para && row.deleted)) {
+        // A deleted paragraph inside a revised paragraph that still has words to come: hold its place.
+        if (bPara >= 0 && lastB < bLastWord[bPara]) held = { para: bPara, end: bEnd }
+        else finishB()
+        start({ side: 'a', para: w.para, segs: [], deleted: true }); bPara = -1
+      }
     } else if (w.para !== aPara) {
-      // The first words of an original paragraph that otherwise survives: start its row now.
-      finishB(); start({ side: 'a', para: w.para, segs: [] }); bPara = -2
+      // The first words of an original paragraph that otherwise survives: start its row now. If the revised
+      // paragraph on show still has words to come, the original had a paragraph break here that the revised
+      // version doesn't: carry on with the same revised paragraph in the new row.
+      if (bPara >= 0 && lastB < bLastWord[bPara]) start({ side: 'b', para: bPara, segs: [] })
+      else { finishB(); start({ side: 'a', para: w.para, segs: [] }); bPara = -2 }
     }
     const sameRun = lastA === i - 1 && i > 0 && wa[i - 1].para === w.para
     if (sameRun) add('del', a.paragraphs[w.para].slice(wa[i - 1].end, w.start), sa[i])
-    else if (!endsInSpace() && /^[\p{L}\p{N}]/u.test(w.text)) add('same', ' ')
+    else {
+      // The original's own spacing before this word, when the word before it is in the same paragraph.
+      const gap = i > 0 && wa[i - 1].para === w.para ? a.paragraphs[w.para].slice(wa[i - 1].end, w.start) : null
+      if (gap !== '' && !endsInSpace() && !CLOSING.test(w.text)) add('same', ' ')
+    }
     add('del', w.text, sa[i])
+    span(row!, 'aSpan', w.para)
     lastA = i; aPara = w.para
   }
-  for (const r of runs) {
-    if (r.op === 'del') for (let i = r.a; i < r.a + r.n; i++) placeA(i)
-    else if (r.op === 'ins') for (let j = r.b; j < r.b + r.n; j++) placeB(j)
-    else for (let k = 0; k < r.n; k++) placeB(r.b + k, r.a + k)
+  // A stretch of changes can run across paragraphs. Place it in reading order: first what continues the current
+  // rows, then whole deleted and whole inserted paragraphs, then the start of the next paragraphs, so a revised
+  // paragraph is never left and picked up again.
+  let dels: number[] = [], inss: number[] = []
+  const flush = () => {
+    const curA = aPara, curB = bPara
+    const take = <T,>(xs: T[], f: (x: T) => boolean) => { const yes = xs.filter(f); const no = xs.filter((x) => !f(x)); return [yes, no] as const }
+    const [dCur, d1] = take(dels, (i) => wa[i].para === curA && !aWhole.has(wa[i].para))
+    const [iCur, i1] = take(inss, (j) => wb[j].para === curB)
+    const [dWhole, dRest] = take(d1, (i) => aWhole.has(wa[i].para))
+    const [iWhole, iRest] = take(i1, (j) => bWhole.has(wb[j].para))
+    dCur.forEach(placeA); iCur.forEach((j) => placeB(j)); dWhole.forEach(placeA); iWhole.forEach((j) => placeB(j)); dRest.forEach(placeA); iRest.forEach((j) => placeB(j))
+    dels = []; inss = []
   }
+  for (const r of runs) {
+    if (r.op === 'del') for (let i = r.a; i < r.a + r.n; i++) dels.push(i)
+    else if (r.op === 'ins') for (let j = r.b; j < r.b + r.n; j++) inss.push(j)
+    else { flush(); for (let k = 0; k < r.n; k++) placeB(r.b + k, r.a + k) }
+  }
+  flush()
   finishB()
   // A gap placed before deleted words can leave a trailing space on the "same" side; that's harmless.
   return rows.filter((rw) => rw.segs.some((s) => s.text.trim()))

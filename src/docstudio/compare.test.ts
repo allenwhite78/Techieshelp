@@ -111,7 +111,7 @@ describe('compareDocs', () => {
   })
   it('builds a redline with deletions in place and whole deleted paragraphs on their own', () => {
     const c = compareDocs(doc('a', 'Intro.', 'Old clause to remove entirely now.', 'The quick brown fox jumps.'), doc('b', 'Intro.', 'The quick fox leaps.'))
-    expect(marked(c.redline)).toBe('Intro.\n[-Old clause to remove entirely now.-]\nThe quick [-brown-] fox [-jumps-] {+leaps+}.')
+    expect(marked(c.redline)).toBe('Intro.\n[-Old clause to remove entirely now.-]\nThe quick [-brown -]fox [-jumps-]{+leaps+}.')
     expect(c.redline[1]).toMatchObject({ side: 'a', deleted: true })
   })
   it('marks a wholly new paragraph as inserted', () => {
@@ -194,5 +194,38 @@ describe('changes that span paragraphs', () => {
   it('starts a PDF paragraph at a numbered line', () => {
     const r = pdfParagraphs([[{ text: 'Services agreement between Contoso and Fabrikam', y: 800, height: 11 }, { text: '1. Contoso shall deliver the services.', y: 786, height: 11 }, { text: '2. Fabrikam will pay.', y: 772, height: 11 }]])
     expect(r.paragraphs).toEqual(['Services agreement between Contoso and Fabrikam', '1. Contoso shall deliver the services.', '2. Fabrikam will pay.'])
+  })
+})
+
+describe('clean-up of chance matches', () => {
+  it('folds a lone shared word between two bigger changes into one change', () => {
+    const c = compareDocs(doc('a', 'Late payments carry interest at 4% a year.'), doc('b', 'Insurance cover is required at least £1,000,000 a year.'))
+    expect(c.changes.some((x) => x.before === '4%' || x.after === 'least')).toBe(false)
+  })
+  it('keeps a short unchanged word between small changes', () => {
+    const c = compareDocs(doc('a', 'The quick brown fox jumps.'), doc('b', 'The quick fox leaps.'))
+    expect(c.changes.map((x) => x.before)).toEqual(['brown', 'jumps'])
+  })
+  it('shows two rewritten paragraphs that share only a full stop as one deleted and one inserted', () => {
+    const c = compareDocs(doc('a', 'Intro here.', 'This clause will be removed entirely.', 'End.'), doc('b', 'Intro here.', 'Fabrikam will keep insurance cover.', 'End.'))
+    expect(c.redline.map((r) => (r.deleted ? 'del' : r.inserted ? 'ins' : 'same'))).toEqual(['same', 'del', 'ins', 'same'])
+  })
+  it('keeps the original’s spacing around a changed amount', () => {
+    const c = compareDocs(doc('a', 'Limited to £250,000 a year.'), doc('b', 'Limited to £500,000 a year.'))
+    expect(marked(c.redline)).toBe('Limited to £[-250,000-]{+500,000+} a year.')
+  })
+})
+
+describe('a contract with renumbered clauses', () => {
+  const v1 = ['1. Services. Fabrikam must deliver the services from 1 March 2027.', '2. Payment. Contoso will pay within 30 days. Late payments carry interest at 4% a year.', '3. Liability. Liability is limited to £250,000.', '4. Confidentiality. Each party will keep the other’s information secret for three years.', '5. Term. This agreement continues for 24 months unless ended under clause 6.', '6. Law. English law applies.']
+  const v2 = ['1. Services. Fabrikam shall deliver the services from 1 April 2027.', '2. Payment. Contoso will pay within 45 days.', '3. Liability. Liability is limited to £500,000.', '4. Insurance. Fabrikam will keep insurance of at least £1,000,000.', '5. Term. This agreement continues for 36 months unless ended under clause 7.', '6. Confidentiality. Each party will keep the other’s information secret for three years.', '7. Law. English law applies.']
+  const c = compareDocs(doc('a', ...v1), doc('b', ...v2))
+  it('keeps full stops out of number and date changes', () => {
+    const nums = c.changes.filter((x) => x.kind === 'number' || x.kind === 'date').map((x) => `${x.before}>${x.after}`)
+    expect(nums).toEqual(expect.arrayContaining(['March>April', '30>45', '250,000>500,000', '24>36', '6>7']))
+    for (const n of nums) expect(n, n).not.toMatch(/\.$|\.>/)
+  })
+  it('finds the moved clause', () => {
+    expect(c.summary.moved).toBe(1)
   })
 })

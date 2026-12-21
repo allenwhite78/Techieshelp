@@ -2,13 +2,15 @@
 /**
  * Compare versions (handoff §6): two versions of a Word file, PDF or text, compared word by word, in the
  * browser. Side by side with synchronised scrolling, or one inline redline; a summary and a change list with
- * jump-to; changed numbers and dates picked out. Nothing is uploaded.
+ * jump-to; changed numbers and dates picked out; exports as Word with tracked changes, a marked-up PDF or an HTML
+ * report. Nothing is uploaded.
  */
 import { useMemo, useRef, useState } from 'react'
 import { track } from '@/lib/track'
 import { COMPARE_DEFAULTS, COMPARE_MAX_WORDS, compareDocs, pdfParagraphs, summaryLine, type Change, type CompareDoc, type CompareOptions, type Comparison, type ViewPara } from '../compare'
 import { COMPARE_TYPES, docxCompareDoc, textCompareDoc } from '../compare-input'
 import type { TrayFile } from '../types'
+import CompareExports from './CompareExports'
 import { openPdf, pdfLines } from './pdfjs'
 
 const TYPES = new Set<string>(COMPARE_TYPES)
@@ -47,9 +49,9 @@ function Para({ p, numbers }: { p: ViewPara; numbers: Set<number> }) {
   )
 }
 
-type Props = { file: TrayFile; tray: TrayFile[]; onAdd: (files: File[]) => void; onClose: () => void; /** DS10: exports. */ exports?: (c: Comparison) => React.ReactNode }
+type Props = { file: TrayFile; tray: TrayFile[]; onAdd: (files: File[]) => void; onClose: () => void }
 
-export default function Compare({ file, tray, onAdd, onClose, exports }: Props) {
+export default function Compare({ file, tray, onAdd, onClose }: Props) {
   const usable = useMemo(() => tray.filter((f) => TYPES.has(f.type)), [tray])
   const [aId, setAId] = useState(file.id)
   const [bId, setBId] = useState(() => usable.find((f) => f.id !== file.id)?.id ?? '')
@@ -166,7 +168,7 @@ export default function Compare({ file, tray, onAdd, onClose, exports }: Props) 
             {(result.a.notes?.length || result.b.notes?.length) ? (
               <ul className="ds-notes">{[...new Set([...(result.a.notes ?? []), ...(result.b.notes ?? [])])].map((n) => <li key={n}>{n}</li>)}</ul>
             ) : null}
-            {exports?.(result)}
+            <CompareExports result={result} onAdd={onAdd} />
           </div>
 
           {result.changes.length > 0 && (

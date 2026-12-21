@@ -33,6 +33,7 @@ export async function GET() {
     `- [Remove document metadata](${absoluteUrl('/apps/remove-document-metadata.md')}): Document Studio's Clean before sharing module: strip authors, comments, tracked changes, speaker notes and photo locations from PDF, Office and image files in the browser`,
     `- [PDF workbench](${absoluteUrl('/apps/pdf-workbench.md')}): Document Studio's PDF module: reorder, merge, split, number, watermark, compress and convert PDFs in the browser`,
     `- [Bundle builder](${absoluteUrl('/apps/document-bundle-builder.md')}): Document Studio's bundle module: sections of documents into one PDF with a cover, index, page or Bates numbers, bookmarks and a SHA-256 evidence manifest`,
+    `- [Compare documents](${absoluteUrl('/apps/compare-documents.md')}): Document Studio's Compare versions module: compare two Word files, PDFs or a Word file against a PDF word by word, with moved paragraphs and changed numbers picked out, and export Word with real tracked changes, a marked-up PDF or a report`,
     `- [All studios](${absoluteUrl('/studios')}): Diagram Studio, the IT Calendar, Cloud Cost Explorer, Document Studio and Patch Tuesday, free and in the browser`,
     `- [This month in IT](${absoluteUrl('/this-month-in-it')}): this month's IT end-of-support dates, major releases, regulation deadlines and Patch Tuesday, with sources`,
     `- [End of support by product](${absoluteUrl('/end-of-support')}): version-by-version support dates for Windows Server, SQL Server, VMware ESXi, Ubuntu, Kubernetes and more`,

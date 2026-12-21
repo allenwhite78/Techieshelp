@@ -98,7 +98,7 @@ export const MODULES: ModuleInfo[] = [
   },
   {
     id: 'compare', name: 'Compare versions', release: 'Release 3',
-    summary: 'Two versions of a Word file, PDF or text, side by side or as one redline: insertions, deletions, moved paragraphs, and changed numbers and dates picked out.',
+    summary: 'Two versions of a Word file, PDF or text, side by side or as one redline: insertions, deletions, moved paragraphs, and changed numbers and dates picked out. Export Word with tracked changes, a marked-up PDF or a report.',
     types: ['docx', 'pdf', 'text', 'markdown'],
   },
 ]
