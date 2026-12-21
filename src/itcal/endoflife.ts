@@ -23,6 +23,9 @@ export type EolRelease = {
   eol?: string | Date | boolean
   eoes?: string | Date | boolean
   link?: string | null
+  /** Newest patch release of the cycle, used in some links. */
+  latest?: string | number
+  codename?: string
 }
 export type EolProduct = {
   /** File name without .md, e.g. windows-server. */
@@ -213,17 +216,35 @@ const asDate = (v: unknown): string | undefined => {
   return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined
 }
 
-/** The label endoflife.date shows for a cycle, without its __TOKENS__ (codenames, LTS markers). */
+/** endoflife.date's files hold Liquid templates: `{%if …%}…{%endif%}` blocks, then any other `{%…%}` or `{{…}}` tag. */
+const stripLiquid = (s: string) => s.replace(/\{%-?\s*if\b[\s\S]*?\{%-?\s*endif\s*-?%\}/g, '').replace(/\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}/g, '')
+
+/** The label endoflife.date shows for a cycle, without its __TOKENS__ or template code (codenames, LTS markers). */
 export function cycleLabel(p: EolProduct, r: EolRelease): string {
   const cycle = String(r.releaseCycle)
   const tpl = r.releaseLabel ?? p.releaseLabel ?? '__RELEASE_CYCLE__'
-  const label = tpl.replace(/__RELEASE_CYCLE__/g, cycle).replace(/'?__[A-Z_]+__'?/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+  const label = stripLiquid(tpl).replace(/__RELEASE_CYCLE__/g, cycle).replace(/'?__[A-Z_]+__'?/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
   if (!label) return cycle
   // Drop leading words the product name already says: "Windows Server 2025" under "Microsoft Windows Server" → "2025".
   const titleWords = new Set(p.title.toLowerCase().split(/\s+/))
   const words = label.split(' ')
   while (words.length > 1 && titleWords.has(words[0]!.toLowerCase())) words.shift()
   return words.join(' ')
+}
+
+/**
+ * A cycle's vendor link with endoflife.date's placeholders filled in: `__LATEST__`, `__RELEASE_CYCLE__`, `__CODENAME__`,
+ * and the two Liquid filters its links use (`replace` and `split … last`). Undefined if anything is left unfilled, so a
+ * broken link is never published.
+ */
+export function releaseLink(r: EolRelease): string | undefined {
+  if (!r.link || !/^https:\/\//.test(r.link)) return undefined
+  const values: Record<string, string | undefined> = { LATEST: r.latest === undefined ? undefined : String(r.latest), RELEASE_CYCLE: String(r.releaseCycle), CODENAME: r.codename?.toLowerCase() }
+  const url = r.link
+    .replace(/__([A-Z_]+?)__/g, (all, k: string) => values[k] ?? all)
+    .replace(/\{\{\s*'([^']*)'\s*\|\s*replace:\s*'([^']*)'\s*,\s*'([^']*)'\s*\}\}/g, (_, v: string, a: string, b: string) => v.split(a).join(b))
+    .replace(/\{\{\s*'([^']*)'\s*\|\s*split:\s*'([^']*)'\s*\|\s*last\s*\}\}/g, (_, v: string, a: string) => v.split(a).at(-1)!)
+  return /__[A-Z_]+__|\{\{|\{%|\s/.test(url) ? undefined : url
 }
 
 export type ImportOptions = {
@@ -257,7 +278,7 @@ export function importProduct(p: EolProduct, o: ImportOptions): { product: Produ
   for (const r of p.releases) {
     const cycle = slug(String(r.releaseCycle))
     const label = cycleLabel(p, r)
-    const vendorSource = r.link && /^https:\/\//.test(r.link) ? r.link : p.releasePolicyLink && /^https:\/\//.test(p.releasePolicyLink) ? p.releasePolicyLink : undefined
+    const vendorSource = releaseLink(r) ?? (p.releasePolicyLink && /^https:\/\//.test(p.releasePolicyLink) ? p.releasePolicyLink : undefined)
     const base = { product: p.name, cycle, vendor, category, precision: 'day' as const, source: page, vendorSource, lastChecked: o.checkedOn, origin: { type: 'imported' as const, feed: 'endoflife.date' as const, revision: o.revision } }
     // Vendors' own policy pages make a date confirmed; without one it's still the vendor's date, but unlinked.
     const certainty = vendorSource ? ('confirmed' as const) : ('announced' as const)

@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { categoryOf, cycleLabel, importProduct, isMajor, parseProductFile } from './endoflife'
+import { categoryOf, cycleLabel, importProduct, isMajor, parseProductFile, releaseLink } from './endoflife'
 import { acceptPending, mergeImport, prSummary, type ImportedFile } from './review'
 
 /** Pins the endoflife.date front-matter shape we rely on (a trimmed copy of products/windows-server.md). */
@@ -77,6 +78,22 @@ describe('endoflife.date import', () => {
   it('cleans cycle labels', () => {
     expect(cycleLabel({ ...p, releaseLabel: "__RELEASE_CYCLE__ '__CODENAME__'" }, { releaseCycle: '15.0' })).toBe('15.0')
     expect(cycleLabel(p, { releaseCycle: '2022', releaseLabel: 'Microsoft Windows Server 2022' })).toBe('2022')
+    expect(cycleLabel({ ...p, releaseLabel: '__RELEASE_CYCLE__{%if r.codename %} ({{r.codename}}){%endif%}' }, { releaseCycle: '7.0' })).toBe('7.0')
+  })
+  it('fills in the placeholders in vendor links, and drops a link it can’t fill', () => {
+    const link = (l: string, latest?: string) => releaseLink({ releaseCycle: '9.6', latest, link: l })
+    expect(link('https://example.com/v__LATEST__', '9.6.0')).toBe('https://example.com/v9.6.0')
+    expect(link("https://example.com/x-{{'__LATEST__'|replace:'.','-'}}.html", '9.6.0')).toBe('https://example.com/x-9-6-0.html')
+    expect(link("https://example.com/x-0{{'__LATEST__'|split:'.'|last}}", '9.6.4')).toBe('https://example.com/x-04')
+    expect(link('https://example.com/__LATEST__')).toBeUndefined()
+    expect(link('https://example.com/__CODENAME__/x', '1')).toBeUndefined()
+  })
+  it('publishes no template code or unfilled placeholders', () => {
+    const file = readFileSync('src/itcal/data/endoflife.json', 'utf8')
+    const data = JSON.parse(file) as ImportedFile
+    const bad = /\{\{|\{%|__[A-Z_]+__/
+    expect(data.products.flatMap((x) => x.cycles.map((c) => c.label)).filter((l) => bad.test(l))).toEqual([])
+    expect(data.events.map((e) => e.vendorSource ?? '').filter((l) => bad.test(l))).toEqual([])
   })
 })
 
