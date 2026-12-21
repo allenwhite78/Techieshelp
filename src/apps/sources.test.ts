@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
  */
 const SOURCES_BACKLOG = [
   'AiModel', 'AiPolicy', 'AiRoi', 'CertPath', 'Compliance', 'DataProduct',
-  'DataQuality', 'IotBattery', 'IotCost',
+  'DataQuality', 'IotCost',
   'ObsCost',
   'RagPlanner', 'Synthetic',
 ]

@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Field, ToolBar, useUrlState, type ToolProps } from './kit'
-import { CELLS, DEFAULTS, LAST_CHECKED, PROFILES, advice, byCell, byInterval, calculate, fmtCurrent, fmtInterval, fmtLife, intervalFor, type Inputs } from './IotBattery.logic'
+import { Field, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { CELLS, DEFAULTS, LAST_CHECKED, PROFILES, SOURCES, advice, byCell, byInterval, calculate, fmtCurrent, fmtInterval, fmtLife, intervalFor, type Inputs } from './IotBattery.logic'
 
 const TOOL = 'iot-battery-calculator'
 const PHASES = [
@@ -76,7 +76,7 @@ export default function IotBattery({ query }: ToolProps) {
         <thead><tr><th>Battery</th><th>Capacity</th><th>Self-discharge</th><th>Life</th><th>Peak current</th></tr></thead>
         <tbody>{byCell(s).map(({ c, r: x }) => <tr key={c.key} className={c.key === s.cell ? 'on' : undefined}><td><button type="button" className="linkish" onClick={() => pickCell(c.key)}>{c.name}</button></td><td className="mono">{c.mAh} mAh</td><td className="mono">{c.selfPctYear}%/yr</td><td className="mono">{fmtLife(x.lifeYears)}</td><td>{x.pulseWarn ? <span className="bad">Too high for this cell</span> : 'OK'}</td></tr>)}</tbody>
       </table></div>
-      <p className="note">Average current = (sleep × sleep time + active × active time + transmit × airtime + receive × receive time) ÷ interval. Life = usable capacity ÷ (load + self-discharge). Cell figures are typical datasheet values at 20 °C, last checked {LAST_CHECKED}; measure your own board with a power profiler before committing.</p>
+      <p className="note">Average current = (sleep × sleep time + active × active time + transmit × airtime + receive × receive time) ÷ interval. Life = usable capacity ÷ (load + self-discharge). Cell figures are typical datasheet values at 20 °C, last checked {LAST_CHECKED}; measure your own board with a power profiler before committing.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

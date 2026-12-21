@@ -2658,7 +2658,7 @@ export const TOOL_CONTENT: Record<string, Content> = {
     ],
     faqs: [
       { question: 'Why is my real battery life shorter than the calculation?', answer: 'Usually because sleep current is higher than expected (regulators, sensors and pull-up resistors left powered), the device retries failed transmissions, or the cold reduces capacity. Measure the whole board in sleep and add 20% or more derating.' },
-      { question: 'Can a CR2032 power a LoRaWAN sensor?', answer: 'Only with care. A LoRa radio draws 30–120 mA while transmitting, but a CR2032 is happiest below about 15 mA; the voltage sags and the device resets. Add a large capacitor, lower the transmit power, or use an AA-size lithium cell.' },
+      { question: 'Can a CR2032 power a LoRaWAN sensor?', answer: 'Only with care. A LoRa radio draws 30–120 mA while transmitting, but a CR2032 is rated for pulses of only about 10 mA (Duracell: 10 mA for 1 second); the voltage sags and the device resets. Add a large capacitor, lower the transmit power, or use an AA-size lithium cell.' },
       { question: 'What is self-discharge?', answer: 'Batteries lose charge even when nothing draws from them. Lithium thionyl chloride cells lose about 1% a year, alkaline 2–3%, and rechargeable lithium-ion 1–2% a month, which matters for devices meant to last years.' },
     ],
   },
