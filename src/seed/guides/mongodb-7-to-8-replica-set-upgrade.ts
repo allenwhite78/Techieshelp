@@ -16,6 +16,7 @@ const S = {
   downgrade: { title: 'Downgrade 8.0 to 7.0 (MongoDB)', url: `${M}/manual/release-notes/8.0-downgrade/` },
   compat: { title: 'Compatibility Changes in MongoDB 8.0 (MongoDB)', url: `${M}/manual/release-notes/8.0-compatibility/` },
   ubuntu: { title: 'Install MongoDB Community Edition on Ubuntu (MongoDB)', url: `${M}/v8.0/tutorial/install-mongodb-on-ubuntu/` },
+  lifecycle: { title: 'MongoDB Software Lifecycle Schedules (MongoDB)', url: 'https://www.mongodb.com/legal/support-policy/lifecycles' },
   dump: { title: 'Back up with mongodump (MongoDB)', url: `${M}/manual/tutorial/backup-with-mongodump/` },
 }
 
@@ -78,7 +79,7 @@ export const mongodb7To8ReplicaSetUpgrade: GuideSeed = {
       watchOut: 'Look for queries that use null to find missing values. In 8.0 they no longer match fields stored as undefined. LDAP sign-in still works in 8.0 but is deprecated.',
       verify: { expected: 'Each member prints 7.0.x and {"version":"7.0"}. The list shows one PRIMARY and the rest SECONDARY.' },
       rollback: 'Nothing has changed yet.',
-      sources: [S.upgrade, S.compat],
+      sources: [S.upgrade, S.compat, S.lifecycle],
     },
     {
       key: 'backup',
@@ -86,7 +87,7 @@ export const mongodb7To8ReplicaSetUpgrade: GuideSeed = {
       diagramFocus: ['primary', 'backup'],
       why: 'MongoDB doesn’t support downgrading the Community Edition binaries, so going back means restoring this backup to a 7.0 server. The --oplog option adds the writes made while the backup runs, so it’s consistent.',
       cli: { tool: 'other', code: 'mongodump --host {{primary}} -u {{adminUser}} --authenticationDatabase admin --oplog --out ./mongodb-before-8' },
-      watchOut: 'mongodump suits small deployments. For a large one, use file system or disk snapshots. The backup folder holds all your data, so protect it like the database.',
+      watchOut: 'Restore with mongorestore --oplogReplay, or the writes made during the backup are left out. That option needs a role with anyAction on anyResource. mongodump suits small deployments; for a large one, use file system or disk snapshots. The backup folder holds all your data, so protect it like the database.',
       verify: { expected: 'The folder has a directory for each database and an oplog.bson file, and a test restore to a separate 7.0 server works.' },
       rollback: 'Delete the backup folder if you don’t need it.',
       sources: [S.dump, S.downgrade],
@@ -146,5 +147,5 @@ export const mongodb7To8ReplicaSetUpgrade: GuideSeed = {
   ],
   status: 'published',
   reviewIntervalDays: 90,
-  reviewNotes: 'Written 21 Dec 2026 by build chat 2 (C2 proposal round 2, batch F) under the label-to-source check. Run here with real MongoDB 7.0.50 and 8.0.40 (conda-forge builds) and mongosh 2.14.4: three members on one machine, no access control, a client writing with majority write concern throughout: 2,119 writes acknowledged, 0 failed, all stored, longest wait about 1 second. Setting the FCV without confirm: true is refused, and 7.0.50 won’t start once the FCV is 8.0 (it does start while the FCV is 7.0, but MongoDB doesn’t support that, so the guide doesn’t offer it). Not run: the apt packages, sign-in with a user, and mongodump. Ours, not MongoDB’s: systemctl stop in place of the shutdown command, removing the 7.0 list file, keeping your mongod.conf, the package hold note, resyncing a broken member, the root role suggestion, the three-member failure warning and the jammy codename (MongoDB’s page shows it on another tab).',
+  reviewNotes: 'Written 21 Dec 2026 by build chat 2 (C2 proposal round 2, batch F) under the label-to-source check. Run here with real MongoDB 7.0.50 and 8.0.40 (conda-forge builds) and mongosh 2.14.4: three members on one machine, no access control, a client writing with majority write concern throughout: 2,119 writes acknowledged, 0 failed, all stored, longest wait about 1 second. Setting the FCV without confirm: true is refused, and 7.0.50 won’t start once the FCV is 8.0 (it does start while the FCV is 7.0, but MongoDB doesn’t support that, so the guide doesn’t offer it). Not run: the apt packages, sign-in with a user, and mongodump. Ours, not MongoDB’s: systemctl stop in place of the shutdown command, removing the 7.0 list file, keeping your mongod.conf, the package hold note, resyncing a broken member, the root role suggestion, the three-member failure warning and the jammy codename (MongoDB’s page shows it on another tab). Corrected on 21 Dec 2026 in re-audit round 10: restoring needs --oplogReplay and its extra role.',
 }

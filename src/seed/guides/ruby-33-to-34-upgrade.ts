@@ -10,7 +10,7 @@ import type { GuideSeed } from '.'
 const S = {
   release: { title: 'Ruby 3.4.0 Released (ruby-lang.org)', url: 'https://www.ruby-lang.org/en/news/2024/12/25/ruby-3-4-0-released/' },
   eol: { title: 'Ruby 3.3.11 Released (ruby-lang.org)', url: 'https://www.ruby-lang.org/en/news/2026/03/26/ruby-3-3-11-released/' },
-  branches: { title: 'Ruby maintenance branches (ruby-lang.org)', url: 'https://www.ruby-lang.org/en/downloads/branches/' },
+  news4: { title: 'NEWS for Ruby 4.0.0 (docs.ruby-lang.org)', url: 'https://docs.ruby-lang.org/en/4.0/NEWS_md.html' },
   update: { title: 'bundle update (RubyGems guides)', url: 'https://guides.rubygems.org/command-reference/bundle-update' },
   rbenv: { title: 'rbenv README (GitHub)', url: 'https://github.com/rbenv/rbenv' },
 }
@@ -61,7 +61,7 @@ export const ruby33To34Upgrade: GuideSeed = {
       watchOut: 'The warning appears only through bundle exec, and only for code the tests load. Search for require lines too: abbrev, base64, bigdecimal, csv, drb, getoptlong, mutex_m, nkf, observer, resolv-replace, rinda and syslog.',
       verify: { expected: 'A line for each library, such as “csv was loaded from the standard library, but will no longer be part of the default gems starting from Ruby 3.4.0”. No lines means the tests don’t load any.' },
       rollback: 'Nothing has changed yet.',
-      sources: [S.release],
+      sources: [S.release, S.eol],
     },
     {
       key: 'gemfile',
@@ -93,7 +93,8 @@ export const ruby33To34Upgrade: GuideSeed = {
       portal: {
         settings: [
           { setting: 'Hash#inspect', value: '{user: 1} and {"k" => 2}, not {:user=>1} and {"k"=>2}' },
-          { setting: 'Error messages', value: 'Quote names with \' on both sides, not ` and \', and show the class name' },
+          { setting: 'Error messages', value: 'Quote names with \' on both sides, not ` and \'' },
+          { setting: 'Backtraces', value: 'Show the class before the method, such as Kernel#require' },
           { setting: 'URI', value: 'The default parser follows RFC 3986, which is stricter in places' },
           { setting: 'String literals', value: 'Changing one in place warns: use +"text" or dup' },
           { setting: 'Timeout.timeout', value: 'Rejects negative values' },
@@ -103,7 +104,7 @@ export const ruby33To34Upgrade: GuideSeed = {
       watchOut: 'Check anything that reads your logs or error text, such as alerts and log parsers. They depend on the old format as much as your tests do.',
       verify: { expected: 'The tests pass on {{newVersion}} with no LoadError.' },
       rollback: 'Go back to your main branch, which still uses {{oldVersion}}.',
-      sources: [S.release],
+      sources: [S.release, S.news4],
     },
     {
       key: 'deploy',
@@ -138,5 +139,5 @@ export const ruby33To34Upgrade: GuideSeed = {
   ],
   status: 'published',
   reviewIntervalDays: 90,
-  reviewNotes: 'Written 21 Dec 2026 by build chat 2 (C2 proposal round 2, batch F) under the label-to-source check. Run here with Ruby 3.3.14 and 3.4.13 on a small app: the csv, base64 and mutex_m warnings under bundle exec (and none without it), LoadError for csv on 3.4, the fix, the Hash#inspect test failure, the string literal warning, and bundle update --ruby changing the lock file. Not run: rbenv, bundle add and gems from rubygems.org (not reachable here). Ours, not Ruby’s: the grep filters, releasing the Gemfile change first, updating a gem that causes a warning, the branch name, the advice on logs, workers and cron, and going to 3.4 before 4.0. Ruby 4.0’s bundled gems are from its NEWS file.',
+  reviewNotes: 'Written 21 Dec 2026 by build chat 2 (C2 proposal round 2, batch F) under the label-to-source check. Run here with Ruby 3.3.14 and 3.4.13 on a small app: the csv, base64 and mutex_m warnings under bundle exec (and none without it), LoadError for csv on 3.4, the fix, the Hash#inspect test failure, the string literal warning, and bundle update --ruby changing the lock file. Not run: rbenv, bundle add and gems from rubygems.org (not reachable here). Ours, not Ruby’s: the grep filters, releasing the Gemfile change first, updating a gem that causes a warning, the branch name, the advice on logs, workers and cron, and going to 3.4 before 4.0. Corrected on 21 Dec 2026 in re-audit round 10: it’s backtraces, not error messages, that gained the class name.',
 }
