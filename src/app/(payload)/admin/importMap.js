@@ -30,6 +30,7 @@ import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c08
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { FreshnessPanel as FreshnessPanel_8f9b64d52127ea01f47da5eae2ae2e36 } from '../../../guides/admin/FreshnessPanel'
+import { SiteStatsDashboard as SiteStatsDashboard_88981b906b1709e78433950bb5d5624d } from '../../../components/admin/SiteStatsDashboard'
 import { SiteStatsPanel as SiteStatsPanel_6ace6ec56a136fe9108795bc26518cfb } from '../../../components/admin/SiteStatsPanel'
 import { default as default_fee271f036789e6b986070cbeaa8e235 } from '../../../components/admin/ReaderFeedback'
 import { NeedsAttention as NeedsAttention_5596161f5d10b88d55735b733b4efd6b } from '../../../guides/admin/NeedsAttention'
@@ -70,6 +71,7 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "/guides/admin/FreshnessPanel#FreshnessPanel": FreshnessPanel_8f9b64d52127ea01f47da5eae2ae2e36,
+  "/components/admin/SiteStatsDashboard#SiteStatsDashboard": SiteStatsDashboard_88981b906b1709e78433950bb5d5624d,
   "/components/admin/SiteStatsPanel#SiteStatsPanel": SiteStatsPanel_6ace6ec56a136fe9108795bc26518cfb,
   "/components/admin/ReaderFeedback#default": default_fee271f036789e6b986070cbeaa8e235,
   "/guides/admin/NeedsAttention#NeedsAttention": NeedsAttention_5596161f5d10b88d55735b733b4efd6b,

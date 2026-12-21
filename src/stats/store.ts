@@ -23,6 +23,8 @@ async function rows<T = Row>(q: ReturnType<typeof sql>): Promise<T[]> {
   const r = (await (await db()).execute(q)) as unknown as { rows?: T[] }
   return r.rows ?? (r as unknown as T[])
 }
+/** Read-only queries for the dashboard (src/stats/report.ts). */
+export const statsRows = rows
 
 export type StatsSettings = { collect: boolean; dailyMonths: number; monthlyYears: number | 'forever'; capMb: number }
 

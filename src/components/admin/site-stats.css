@@ -1,0 +1,52 @@
+/* Engagement → Site stats → Dashboard. Scoped to .ss-dash and mapped onto the admin theme's colours, so the
+   Cost Explorer chart frame (ce-* classes) works here without its site stylesheet. */
+.ss-dash {
+  --ss-line: var(--theme-elevation-150);
+  --ss-muted: var(--theme-elevation-600);
+  --ss-accent: #0f8a7e;
+  --ss-prev: var(--theme-elevation-450);
+  margin: 0 0 24px;
+}
+html[data-theme='dark'] .ss-dash { --ss-accent: #2bb3a3; }
+.ss-dash .ss-muted { color: var(--ss-muted); font-size: 13px; }
+.ss-dash .ss-info, .ss-dash .ss-alert { border: 1px solid var(--theme-elevation-250); border-radius: 8px; padding: 10px 14px; }
+.ss-dash .ss-alert { border-color: var(--theme-error-500); background: var(--theme-error-50); }
+.ss-dash .ss-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 14px; }
+.ss-dash .ss-toolbar label, .ss-dash .ss-filter { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
+.ss-dash input[type='date'], .ss-dash select { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--theme-elevation-300); background: var(--theme-input-bg); color: var(--theme-text); font: inherit; }
+.ss-dash .ss-btn, .ss-dash .btn { padding: 5px 12px; border-radius: 6px; border: 1px solid var(--theme-elevation-300); background: var(--theme-elevation-50); color: var(--theme-text); cursor: pointer; font: inherit; font-size: 13px; }
+.ss-dash .ss-btn.on { background: var(--theme-text); color: var(--theme-bg); border-color: var(--theme-text); }
+.ss-dash .ss-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 16px; }
+.ss-dash .ss-tile { border: 1px solid var(--ss-line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.ss-dash .ss-tile span { font-size: 13px; color: var(--ss-muted); }
+.ss-dash .ss-tile b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.ss-dash .ss-tile small { color: var(--ss-muted); }
+.ss-dash .ss-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; align-items: start; }
+.ss-dash .ce-card { border: 1px solid var(--ss-line); border-radius: 8px; padding: 14px 16px; margin: 0 0 16px; }
+.ss-dash .ce-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ss-dash .ce-card-head h2 { font-size: 17px; margin: 0; }
+.ss-dash .ce-card h3 { font-size: 15px; margin: 16px 0 4px; }
+.ss-dash .ce-chart-actions { display: flex; gap: 8px; align-items: center; }
+.ss-dash .ce-chart-summary p { margin: 8px 0; font-size: 13px; }
+.ss-dash .ce-table-wrap { overflow-x: auto; max-height: 520px; }
+.ss-dash .ce-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ss-dash .ce-table th, .ss-dash .ce-table td { padding: 5px 8px; border-bottom: 1px solid var(--ss-line); text-align: left; }
+.ss-dash .ce-table tbody th { font-weight: 400; word-break: break-all; }
+.ss-dash .ce-table thead th { font-size: 12px; color: var(--ss-muted); font-weight: 600; }
+.ss-dash .ce-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ss-dash .ss-plot { position: relative; }
+.ss-dash .ss-plot svg { width: 100%; height: auto; display: block; touch-action: none; }
+.ss-dash .ss-grid { stroke: var(--ss-line); stroke-width: 1; }
+.ss-dash .ss-axis { fill: var(--ss-muted); font-size: 13px; }
+.ss-dash .ss-line { fill: none; stroke: var(--ss-accent); stroke-width: 2; stroke-linejoin: round; }
+.ss-dash .ss-line-prev { fill: none; stroke: var(--ss-prev); stroke-width: 2; stroke-dasharray: 5 4; }
+.ss-dash .ss-cross { stroke: var(--ss-muted); stroke-width: 1; }
+.ss-dash .ss-dot { fill: var(--ss-accent); stroke: var(--theme-bg); stroke-width: 2; }
+.ss-dash .ce-tip { position: absolute; z-index: 5; pointer-events: none; min-width: 150px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--theme-elevation-250); background: var(--theme-bg); font-size: 13px; box-shadow: 0 6px 18px rgb(0 0 0 / 0.2); }
+.ss-dash .ss-bars { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.ss-dash .ss-bars li { display: grid; grid-template-columns: minmax(120px, 2fr) 3fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.ss-dash .ss-bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ss-dash .ss-bar-track { height: 10px; background: var(--theme-elevation-50); border-radius: 4px; overflow: hidden; }
+.ss-dash .ss-bar { display: block; height: 100%; background: var(--ss-accent); border-radius: 0 4px 4px 0; }
+.ss-dash .ss-bar-value { font-variant-numeric: tabular-nums; text-align: right; min-width: 48px; }
+.ss-dash .ss-tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--ss-line); color: var(--ss-muted); margin-left: 4px; }

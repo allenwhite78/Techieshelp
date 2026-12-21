@@ -14,6 +14,7 @@ import type { Hit } from './classify'
 import { OTHER } from './config'
 import { _useDb, applyBatch, clearStats, CSV_HEADER, exportCsv, getState, recentLog, rollUpBefore, saltFor, sizeReport } from './store'
 import { runMaintenance } from './maintenance'
+import { dashboard } from './report'
 
 const URL = process.env.SITE_STATS_TEST_DB
 const pool = URL ? new pg.Pool({ connectionString: URL, max: 2 }) : null
@@ -121,5 +122,23 @@ describe.skipIf(!URL)('site stats storage (Postgres)', () => {
     expect(lines).toContain('referrers,day,2026-12-21,google.com,,1,1')
     expect(lines).toContain('events,day,2026-12-21,/apps/cidr,app_use,1,')
     expect(lines).toContain('404,day,2026-12-21,/=cmd,,1,1')
+  })
+
+  it('builds the dashboard from daily and rolled-up monthly totals without counting anything twice', async () => {
+    await write([hit({ day: '2026-10-05', referrer: 'chatgpt.com' }), hit({ day: '2026-10-05', visitor: 'v2' })])
+    await write([hit({ day: '2026-12-20' }), hit({ day: '2026-12-21', path: '/apps/dns', referrer: 'www.google.com' }), hit({ day: '2026-12-21', event: 'app_use' }), hit({ day: '2026-12-21', path: '/nope', notFound: true })])
+    await rollUpBefore('2026-11-01')
+    const all = await dashboard({ from: '2026-10-01', to: '2026-12-21' }, [])
+    expect(all.grain).toBe('day')
+    expect(all.monthlyOnly).toBe(true)
+    expect(all.totals.views).toBe(5)
+    expect(all.series.find((p) => p.at === '2026-10-01')?.views).toBe(2)
+    expect(all.pages.find((p) => p.path === '/apps/cidr')).toMatchObject({ views: 3, type: 'tools' })
+    expect(all.referrerGroups.map((g) => [g.group, g.views])).toEqual([['ai', 1], ['search', 1], ['other', 0]])
+    expect(all.notFound).toEqual([{ value: '/nope', views: 1, visitors: 1 }])
+    expect(all.events).toEqual([{ path: '/apps/cidr', type: 'tools', total: 1, events: [{ event: 'app_use', count: 1 }] }])
+    const week = await dashboard({ from: '2026-12-15', to: '2026-12-21' }, [])
+    expect(week.totals.views).toBe(3)
+    expect(week.series.at(-1)).toMatchObject({ at: '2026-12-21', views: 2 })
   })
 })

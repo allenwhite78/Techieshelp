@@ -4,7 +4,7 @@ import { CAP_DEFAULT_MB, RETENTION } from '../stats/config'
 
 /**
  * Engagement → Site stats (claude/proposal-site-stats.md §3–§4): the on/off switch, retention, the size cap and
- * the panel for size, export, clearing and the nightly job's runs. Admins only. S2 adds the dashboard.
+ * the panel for size, export, clearing and the nightly job's runs; and the dashboard (S2, §5). Admins only.
  */
 export const SiteStats: GlobalConfig = {
   slug: 'site-stats',
@@ -34,6 +34,10 @@ export const SiteStats: GlobalConfig = {
     {
       type: 'tabs',
       tabs: [
+        {
+          label: 'Dashboard',
+          fields: [{ name: 'dashboard', type: 'ui', admin: { components: { Field: '/components/admin/SiteStatsDashboard#SiteStatsDashboard' } } }],
+        },
         {
           label: 'Settings',
           fields: [
