@@ -125,6 +125,7 @@ export const LEGAL_SEEDS: LegalSeed[] = [
         insert: 'serverLogs',
       },
       { heading: 'Analytics', insert: 'analytics' },
+      { heading: 'Site stats', insert: 'siteStats' },
       { heading: 'Advertising', insert: 'advertising' },
       { heading: 'Newsletter', insert: 'newsletter' },
       {

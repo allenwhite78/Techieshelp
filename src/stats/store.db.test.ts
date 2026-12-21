@@ -12,7 +12,7 @@ import pg from 'pg'
 import { aggregate, DimCaps } from './aggregate'
 import type { Hit } from './classify'
 import { OTHER } from './config'
-import { _useDb, applyBatch, clearStats, CSV_HEADER, exportCsv, getState, recentLog, rollUpBefore, saltFor, sizeReport } from './store'
+import { _useDb, applyBatch, syncItemStats, clearStats, CSV_HEADER, exportCsv, getState, recentLog, rollUpBefore, saltFor, sizeReport } from './store'
 import { runMaintenance } from './maintenance'
 import { dashboard } from './report'
 
@@ -140,5 +140,17 @@ describe.skipIf(!URL)('site stats storage (Postgres)', () => {
     const week = await dashboard({ from: '2026-12-15', to: '2026-12-21' }, [])
     expect(week.totals.views).toBe(3)
     expect(week.series.at(-1)).toMatchObject({ at: '2026-12-21', views: 2 })
+  })
+
+  it('sets item stats views and uses from the daily totals, leaving downloads alone, and can run twice', async () => {
+    const slug = 'zz-site-stats-test'
+    await d!.execute(sql`delete from item_stats where item_id = ${slug}`)
+    await d!.execute(sql`insert into item_stats (item_type, item_id, day, downloads, updated_at, created_at) values ('app', ${slug}, '2026-12-21', 7, now(), now())`)
+    await write([hit({ path: `/apps/${slug}` }), hit({ path: `/apps/${slug}`, visitor: 'v2' }), hit({ path: `/apps/${slug}`, event: 'app_use' })])
+    expect(await syncItemStats('2026-12-20', '2026-12-21')).toBe(1)
+    await syncItemStats('2026-12-20', '2026-12-21')
+    const [r] = await q<{ views: number; uses: number; downloads: number }>(sql`select views::int as views, uses::int as uses, downloads::int as downloads from item_stats where item_id = ${slug}`)
+    expect(r).toEqual({ views: 2, uses: 1, downloads: 7 })
+    await d!.execute(sql`delete from item_stats where item_id = ${slug}`)
   })
 })

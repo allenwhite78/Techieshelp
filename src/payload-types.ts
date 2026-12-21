@@ -1720,6 +1720,7 @@ export interface LegalPage {
           | 'contact'
           | 'serverLogs'
           | 'analytics'
+          | 'siteStats'
           | 'advertising'
           | 'newsletter'
           | 'storageTable'
@@ -3845,7 +3846,7 @@ export interface PatchTuesdayReview {
 export interface SiteStat {
   id: number;
   /**
-   * Off: the beacon isn’t served and the endpoint drops every hit. The SITE_STATS=off environment variable does the same and wins over this switch.
+   * Off: every hit is dropped, and pages stop including the beacon (the three studio apps are prebuilt, so theirs stays until the next deploy, but its hits are dropped too). SITE_STATS=off in the environment does the same and wins over this switch.
    */
   collect?: boolean | null;
   /**
