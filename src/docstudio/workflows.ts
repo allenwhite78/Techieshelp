@@ -1,0 +1,84 @@
+/**
+ * Workflows (handoff §1): a guided sequence of modules. Each step opens a module (and, for the PDF workbench, one
+ * tool); the file made by one step is the file the next step opens. Ready-made ones cover what's built so far;
+ * the reader can save their own sequence in the project (no content, just the steps).
+ */
+import type { ModuleId } from './types'
+
+export type PdfTool = 'organise' | 'merge' | 'numbers' | 'watermark' | 'compress' | 'properties'
+export type StepId = 'redact' | 'clean' | 'bundle' | `pdf:${PdfTool}`
+export type WorkflowStep = { step: StepId; policy?: string }
+export type Workflow = { id: string; name: string; summary: string; steps: WorkflowStep[]; builtIn?: boolean }
+
+/** Every step a workflow can use, with the words the step bar shows. */
+export const STEPS: Record<StepId, { module: ModuleId; tool?: PdfTool; name: string; hint: string }> = {
+  redact: { module: 'redact', name: 'Redact', hint: 'Review the matches, then Apply and check. Add the result to your files, then go to the next step.' },
+  clean: { module: 'clean', name: 'Clean before sharing', hint: 'Tick what to remove, then Clean and check. Add the result to your files, then go to the next step.' },
+  bundle: { module: 'bundle', name: 'Bundle', hint: 'The files this workflow made are already in the bundle. Add a cover and numbers, then build it.' },
+  'pdf:organise': { module: 'pdf', tool: 'organise', name: 'Organise pages', hint: 'Reorder, turn or delete pages, then save a new PDF and add it to your files.' },
+  'pdf:merge': { module: 'pdf', tool: 'merge', name: 'Merge', hint: 'Tick and order the files to merge, merge them, then add the result to your files.' },
+  'pdf:numbers': { module: 'pdf', tool: 'numbers', name: 'Page numbers', hint: 'Choose the numbers and any header or footer, add them, then add the result to your files.' },
+  'pdf:watermark': { module: 'pdf', tool: 'watermark', name: 'Watermark', hint: 'Add “Confidential” or your own text, then add the result to your files.' },
+  'pdf:compress': { module: 'pdf', tool: 'compress', name: 'Compress', hint: 'Try lossless first; re-render only if it needs to be much smaller.' },
+  'pdf:properties': { module: 'pdf', tool: 'properties', name: 'Properties', hint: 'Set or clear the title and author, then add the result to your files.' },
+}
+export const STEP_IDS = Object.keys(STEPS) as StepId[]
+
+/** Ready-made workflows (handoff §1), only for modules that exist. */
+export const BUILT_IN_WORKFLOWS: Workflow[] = [
+  {
+    id: 'dsar', name: 'DSAR or FOI pack', builtIn: true,
+    summary: 'Redact with the DSAR policy, clean the hidden data out, then build a bundle with an index, page numbers and an evidence manifest.',
+    steps: [{ step: 'redact', policy: 'DSAR standard' }, { step: 'clean' }, { step: 'bundle' }],
+  },
+  {
+    id: 'vendor', name: 'Share logs or screenshots with a vendor', builtIn: true,
+    summary: 'Redact with the IT and secrets rules (IP addresses, hostnames, keys and tokens), then clean the hidden data out.',
+    steps: [{ step: 'redact', policy: 'Logs or screenshots for a vendor' }, { step: 'clean' }],
+  },
+  {
+    id: 'board', name: 'Board or committee pack', builtIn: true,
+    summary: 'Merge the papers into one PDF, add page numbers, mark it confidential, then make it small enough to email.',
+    steps: [{ step: 'pdf:merge' }, { step: 'pdf:numbers' }, { step: 'pdf:watermark' }, { step: 'pdf:compress' }],
+  },
+]
+
+/** Workflows the handoff lists for modules still to come, shown so readers know they're planned. */
+export const COMING_WORKFLOWS = [
+  { name: 'Contract review', summary: 'Compare two versions and export a redline.', release: 3 },
+  { name: 'Letters', summary: 'Mail merge into PDFs, then bundle or zip them.', release: 6 },
+]
+
+/** Which modules a file type can go through, so the studio can warn before a step that can't take it. */
+const STEP_TYPES: Record<ModuleId, string[]> = {
+  redact: ['pdf', 'docx', 'xlsx', 'csv', 'png', 'jpeg', 'webp', 'text', 'eml', 'json', 'markdown'],
+  clean: ['pdf', 'docx', 'xlsx', 'pptx', 'png', 'jpeg', 'webp'],
+  pdf: ['pdf', 'png', 'jpeg', 'webp'],
+  bundle: ['pdf', 'png', 'jpeg', 'webp', 'docx'],
+}
+export const stepTakes = (s: StepId, type: string) => STEP_TYPES[STEPS[s].module].includes(type)
+
+/** The first step of a workflow that can't open this kind of file (or null if it can go all the way). */
+export function blockedStep(w: Workflow, type: string): { index: number; name: string } | null {
+  // Image steps turn pictures into PDFs, and Redact turns a picture into a PNG, so only the first step decides
+  // for pictures; for everything else, each step keeps the type.
+  const i = w.steps.findIndex((s, k) => (k === 0 || !['png', 'jpeg', 'webp'].includes(type)) && !stepTakes(s.step, type))
+  return i < 0 ? null : { index: i, name: STEPS[w.steps[i].step].name }
+}
+
+/** A saved workflow from a project, checked: unknown steps dropped, names trimmed; null if nothing usable is left. */
+export function toWorkflow(v: unknown): Workflow | null {
+  if (!v || typeof v !== 'object') return null
+  const o = v as Record<string, unknown>
+  const name = typeof o.name === 'string' ? o.name.trim().slice(0, 80) : ''
+  const steps = Array.isArray(o.steps) ? o.steps.flatMap((s) => {
+    const step = (s as Record<string, unknown>)?.step
+    const policy = (s as Record<string, unknown>)?.policy
+    return typeof step === 'string' && step in STEPS ? [{ step: step as StepId, ...(typeof policy === 'string' && policy ? { policy: policy.slice(0, 80) } : {}) }] : []
+  }).slice(0, 12) : []
+  if (!name || !steps.length) return null
+  return { id: typeof o.id === 'string' && o.id ? o.id.slice(0, 40) : `own-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`, name, summary: steps.map((s) => STEPS[s.step].name).join(' → '), steps }
+}
+
+/** "Redact → Clean before sharing → Bundle". */
+export const describeSteps = (w: Workflow) => w.steps.map((s) => STEPS[s.step].name).join(' → ')

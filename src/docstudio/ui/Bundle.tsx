@@ -36,11 +36,11 @@ async function asImage(f: TrayFile): Promise<ImageInput> {
   return { name: f.name, kind: 'png', bytes: new Uint8Array(await blob.arrayBuffer()) }
 }
 
-type Props = { file: TrayFile; tray: TrayFile[]; pageSize: 'A4' | 'Letter'; onOutput: (f: File, steps: string[]) => void; onAdd: (files: File[]) => void; onClose: () => void }
+type Props = { file: TrayFile; tray: TrayFile[]; /** Start with just this file (in a workflow: the file the last step made). */ only?: boolean; pageSize: 'A4' | 'Letter'; onOutput: (f: File, steps: string[]) => void; onAdd: (files: File[]) => void; onClose: () => void }
 
-export default function Bundle({ file, tray, pageSize, onOutput, onAdd, onClose }: Props) {
+export default function Bundle({ file, tray, only, pageSize, onOutput, onAdd, onClose }: Props) {
   const usable = useMemo(() => tray.filter((f) => OK.has(f.type)), [tray])
-  const [sections, setSections] = useState<Section[]>(() => [{ key: next(), title: 'Documents', items: [file, ...usable.filter((f) => f.id !== file.id)].filter((f) => OK.has(f.type)).map((f) => ({ key: next(), fileId: f.id, title: baseName(f.name) })) }])
+  const [sections, setSections] = useState<Section[]>(() => [{ key: next(), title: 'Documents', items: (only ? [file] : [file, ...usable.filter((f) => f.id !== file.id)]).filter((f) => OK.has(f.type)).map((f) => ({ key: next(), fileId: f.id, title: baseName(f.name) })) }])
   const [cover, setCover] = useState(true)
   const [coverText, setCoverText] = useState({ title: '', reference: '', date: today(), preparedBy: '' })
   const [index, setIndex] = useState(true)
@@ -136,7 +136,7 @@ export default function Bundle({ file, tray, pageSize, onOutput, onAdd, onClose 
               })}
             </ol>
             {unused.length > 0 && (
-              <label className="ds-field">Add a document
+              <label className="ds-field">{only ? 'Add another document (your files include the originals: pick the redacted copies)' : 'Add a document'}
                 <select value="" onChange={(e) => { const f = byId(e.target.value); if (f) edit((ss) => ss.map((x) => (x.key === s.key ? { ...x, items: [...x.items, { key: next(), fileId: f.id, title: baseName(f.name) }] } : x))) }}>
                   <option value="">Choose from your files…</option>
                   {unused.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
