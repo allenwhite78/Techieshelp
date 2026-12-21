@@ -2,6 +2,7 @@ import { getClient } from '@/lib/data'
 import { isEditor } from '@/access'
 import { checkSize, collectorStatus, currentSettings } from '@/stats/collector'
 import { runMaintenance } from '@/stats/maintenance'
+import { dashboard } from '@/stats/report'
 import { clearStats, compact, exportCsv, log, recentLog, sizeReport } from '@/stats/store'
 
 export const dynamic = 'force-dynamic'
@@ -27,6 +28,17 @@ export async function GET(req: Request, { params }: { params: Promise<{ action: 
   if (action === 'status') {
     const s = await currentSettings(true)
     return json({ settings: s, size: await sizeReport(s.capMb), log: await recentLog(), collector: collectorStatus() })
+  }
+  if (action === 'dashboard') {
+    const u = new URL(req.url)
+    const from = u.searchParams.get('from'), to = u.searchParams.get('to')
+    if (!validDay(from) || !validDay(to) || from > to) return json({ error: 'Choose a valid date range.' }, 400)
+    if (Date.parse(to) - Date.parse(from) > 3700 * 86_400_000) return json({ error: 'Choose ten years or less.' }, 400)
+    const payload = await getClient()
+    const legacy = await payload.find({ collection: 'legacy-hits', sort: '-hits', limit: 15, depth: 0, overrideAccess: true })
+      .then((r) => r.docs.map((d) => ({ path: String(d.path), hits: Number(d.hits ?? 0), lastSeen: (d.lastSeen as string | null | undefined) ?? null })))
+      .catch(() => [])
+    return json(await dashboard({ from, to }, legacy))
   }
   if (action === 'export') {
     const u = new URL(req.url)
