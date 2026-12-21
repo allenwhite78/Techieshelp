@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto'
 import { sql } from '@payloadcms/db-postgres'
 import { CAP_AMBER, OTHER, STATS_TABLES } from './config'
 import type { Batch, Dim } from './aggregate'
+import { itemDays } from './items'
 
 type Row = Record<string, unknown>
 type Db = { execute: (q: ReturnType<typeof sql>) => Promise<unknown>; transaction: <T>(fn: (tx: { execute: (q: ReturnType<typeof sql>) => Promise<unknown> }) => Promise<T>) => Promise<T> }
@@ -227,4 +228,25 @@ export async function* exportCsv(from: string, to: string): AsyncGenerator<strin
     for (const r of await rows<{ p: string; path: string; event: string; count: number }>(sql`select ${sql.raw(col)}::text as p, path, event, count from ${sql.raw(`site_stats_${suffix}_events`)} where ${where} order by 1, count desc`))
       yield line(['events', g, r.p, r.path, r.event, r.count, ''])
   }
+}
+
+/* ---------- Item stats (S3) ---------- */
+
+/**
+ * Sets item_stats views, uses and completions for each day from `from` to `to` from the daily totals, replacing
+ * what was there (so running it twice changes nothing). Downloads and votes, written live, are left alone.
+ */
+export async function syncItemStats(from: string, to: string): Promise<number> {
+  const pages = await rows<{ day: string; path: string; views: number }>(sql`select day::text as day, path, views from site_stats_daily_pages where day between ${from}::date and ${to}::date`)
+  const events = await rows<{ day: string; path: string; event: string; count: number }>(sql`select day::text as day, path, event, count from site_stats_daily_events where day between ${from}::date and ${to}::date`)
+  const items = itemDays(pages.map((p) => ({ ...p, views: Number(p.views) })), events.map((e) => ({ ...e, count: Number(e.count) })))
+  const d = await db()
+  for (let i = 0; i < items.length; i += 500) {
+    const chunk = items.slice(i, i + 500)
+    await d.execute(sql`
+      insert into item_stats (item_type, item_id, day, views, uses, completions, updated_at, created_at) values
+      ${sql.join(chunk.map((r) => sql`(${r.type}, ${r.slug}, ${r.day}::date, ${r.views}, ${r.uses}, ${r.completions}, now(), now())`), sql`, `)}
+      on conflict (item_type, item_id, day) do update set views = excluded.views, uses = excluded.uses, completions = excluded.completions, updated_at = now()`)
+  }
+  return items.length
 }

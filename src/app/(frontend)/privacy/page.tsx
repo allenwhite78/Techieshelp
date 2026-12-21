@@ -5,6 +5,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import { CookieSettingsButton } from '@/components/Analytics'
 import { getIntegrations, getSettings } from '@/lib/data'
 import { pageMeta } from '@/lib/seo'
+import SiteStatsNotice from '@/legal/SiteStatsNotice'
 
 export async function generateMetadata(): Promise<Metadata> {
   const r = await getLegalPage('privacy')
@@ -34,6 +35,8 @@ async function OriginalPrivacy() {
         <p><b>My toolkit</b> and <b>Recently used</b> are stored only in your browser’s local storage. We never see them. Clearing your browser data removes them, and you can export My toolkit to move it to another browser.</p>
         <h2>Analytics</h2>
         <p>{i.ga4MeasurementId ? 'We use Google Analytics 4 to understand which pages and tools are useful.' : 'We may use Google Analytics to understand which pages and tools are useful.'} It uses Google Consent Mode: until you allow analytics cookies, no analytics cookies are set and Google only receives anonymous, cookieless signals (such as a page view without an identifier). IP addresses are anonymised.</p>
+        <h2>Site stats</h2>
+        <SiteStatsNotice />
         <h2>Advertising</h2>
         <p>Direct sponsor placements are served by us and set no cookies; we count anonymous impressions and clicks. Google AdSense ads (if shown) only load with your consent, and use cookies according to Google’s policies.</p>
         <h2>Your choices</h2>

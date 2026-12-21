@@ -1,15 +1,15 @@
 import 'server-only'
 /**
- * The nightly job (§4): purge yesterday's visitor hashes and salt, roll daily rows older than the retention
+ * The nightly job (§4): set item stats views, uses and completions from the daily totals (S3), purge yesterday's visitor hashes and salt, roll daily rows older than the retention
  * period into monthly totals, delete monthly totals past theirs, then check the size cap: above 90% roll up the
  * oldest month early (amber); at the cap, pause collection (red) until there's room again. One job, logged on
  * the Settings page. It runs inside the app (the first flush after midnight UTC), so it needs no secret or
  * scheduled workflow; "Run now" on the Settings page runs it by hand.
  */
-import { dailyCutoff, earlyCutoff, monthlyCutoff, todayUtc } from './dates'
-import { compact, getState, log, oldestDay, purgeBefore, rollUpBefore, setState, sizeReport, trimMonthlyBefore, type StatsSettings } from './store'
+import { addDays, dailyCutoff, earlyCutoff, monthlyCutoff, todayUtc } from './dates'
+import { compact, getState, log, oldestDay, purgeBefore, rollUpBefore, setState, sizeReport, syncItemStats, trimMonthlyBefore, type StatsSettings } from './store'
 
-export type RunResult = { purgedKeys: number; rolledUp: number; earlyRolledUp: number; trimmed: number; totalBytes: number; level: 'ok' | 'amber' | 'red'; paused: boolean }
+export type RunResult = { itemRows: number; purgedKeys: number; rolledUp: number; earlyRolledUp: number; trimmed: number; totalBytes: number; level: 'ok' | 'amber' | 'red'; paused: boolean }
 
 let running: Promise<RunResult> | null = null
 
@@ -17,6 +17,11 @@ let running: Promise<RunResult> | null = null
 export function runMaintenance(s: StatsSettings, who = 'nightly job', today = todayUtc()): Promise<RunResult> {
   running ??= (async () => {
     try {
+      // Item stats first, while yesterday's daily rows are certainly still there: the last three days each night,
+      // or every daily row the first time.
+      const synced = await getState('itemStatsSynced')
+      const itemRows = await syncItemStats(synced ? addDays(today, -3) : '2000-01-01', today)
+      await setState('itemStatsSynced', today)
       const purgedKeys = await purgeBefore(today)
       const rolledUp = await rollUpBefore(dailyCutoff(today, s.dailyMonths))
       const mc = monthlyCutoff(today, s.monthlyYears)
@@ -37,8 +42,8 @@ export function runMaintenance(s: StatsSettings, who = 'nightly job', today = to
       await setState('paused', paused ? 'cap' : '')
       await setState('level', report.level)
       await setState('lastRun', today)
-      const r: RunResult = { purgedKeys, rolledUp, earlyRolledUp, trimmed, totalBytes: report.totalBytes, level: report.level, paused }
-      await log('run', who, `Purged ${purgedKeys} visitor keys; rolled up ${rolledUp} daily rows${earlyRolledUp ? ` (+${earlyRolledUp} early, over 90% of the cap)` : ''}; deleted ${trimmed} old monthly rows; ${(report.totalBytes / 1048576).toFixed(1)} MB of ${s.capMb} MB${paused ? '; collection paused at the cap' : ''}.`)
+      const r: RunResult = { itemRows, purgedKeys, rolledUp, earlyRolledUp, trimmed, totalBytes: report.totalBytes, level: report.level, paused }
+      await log('run', who, `Updated ${itemRows} item stats rows; purged ${purgedKeys} visitor keys; rolled up ${rolledUp} daily rows${earlyRolledUp ? ` (+${earlyRolledUp} early, over 90% of the cap)` : ''}; deleted ${trimmed} old monthly rows; ${(report.totalBytes / 1048576).toFixed(1)} MB of ${s.capMb} MB${paused ? '; collection paused at the cap' : ''}.`)
       return r
     } finally {
       running = null

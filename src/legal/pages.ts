@@ -18,6 +18,7 @@ export const LEGAL_INSERTS = [
   { value: 'contact', label: 'Contact email (from Site settings)' },
   { value: 'serverLogs', label: 'Server log retention (from Site settings)' },
   { value: 'analytics', label: 'Analytics details and retention (from Integrations and Site settings)' },
+  { value: 'siteStats', label: 'Site stats: our own cookieless counts, how visitors are counted and how to opt out (generated)' },
   { value: 'advertising', label: 'Advertising, matching the consent setting (from Integrations)' },
   { value: 'newsletter', label: 'Newsletter: who sends it and how sign-up works (from Integrations)' },
   { value: 'storageTable', label: 'Cookies and browser storage table (from the storage registry)' },

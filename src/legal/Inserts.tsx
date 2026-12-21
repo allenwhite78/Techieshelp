@@ -5,6 +5,7 @@ import { newsletterConfig } from '@/lib/newsletter'
 import { DATA_SOURCES } from './dataSources'
 import { TO_CONFIRM, type LegalInsert } from './pages'
 import thirdParty from './third-party.json'
+import SiteStatsNotice from './SiteStatsNotice'
 
 type Ctx = { settings: SiteSetting & Record<string, unknown>; integrations: Integration }
 
@@ -39,6 +40,8 @@ export default function LegalInsertView({ insert, ctx }: { insert: LegalInsert; 
           <p>Analytics data is kept for <b>{val(s.analyticsRetention, 'analytics retention')}</b>, then deleted by Google. See <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from sites that use its services</a>.</p>
         </>
       ) : <p>We don’t use analytics at the moment. If we switch it on, it will only set cookies with your consent, and this section will say what it collects.</p>
+    case 'siteStats':
+      return <SiteStatsNotice />
     case 'advertising': {
       const cmp = i.consentMode === 'google-cmp'
       return (

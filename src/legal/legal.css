@@ -16,3 +16,4 @@
 .prose.legal-body table th:nth-child(3), .legal-body table td:nth-child(3) { white-space: nowrap; }
 .prose.legal-body table td:nth-child(4) { min-width: 22ch; }
 .legal-changelog ul { padding-left: 1.2em; }
+.legal-gpc { margin: 12px 0; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 8px; }

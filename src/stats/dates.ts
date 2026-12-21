@@ -19,3 +19,6 @@ export function earlyCutoff(day: string, today: string): string | null {
 }
 
 export const todayUtc = (now = new Date()) => now.toISOString().slice(0, 10)
+
+/** `day` moved by `n` days. */
+export const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10)
