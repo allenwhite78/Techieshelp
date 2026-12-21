@@ -12,7 +12,7 @@ import { LAST_CHECKED as CaPlannerChecked, SOURCES as CaPlannerSources } from '.
 import { LAST_CHECKED as CertPathChecked } from './CertPath.data'
 import { LAST_CHECKED as CloudNamingChecked, SOURCES as CloudNamingSources } from './CloudNaming.logic'
 import { LAST_CHECKED as ComplianceChecked } from './Compliance.logic'
-import { LAST_CHECKED as DataContractChecked } from './DataContract.logic'
+import { LAST_CHECKED as DataContractChecked, SOURCES as DataContractSources } from './DataContract.logic'
 import { LAST_CHECKED as DataProductChecked } from './DataProduct.logic'
 import { LAST_CHECKED as DataQualityChecked } from './DataQuality.logic'
 import { LAST_CHECKED as DeadlineChecked, SOURCES as DeadlineSources } from './DeadlineCalendar.logic'
@@ -22,23 +22,23 @@ import { LAST_CHECKED as EgressChecked, SOURCES as EgressSources } from './Egres
 import { LAST_CHECKED as EmailAuthChecked, SOURCES as EmailAuthSources } from './EmailAuth.logic'
 import { LAST_CHECKED as EsphomeChecked, SOURCES as EsphomeSources } from './Esphome.logic'
 import { LAST_CHECKED as FileFormatChecked, SOURCES as FileFormatSources } from './FileFormat.logic'
-import { LAST_CHECKED as HomeAssistantChecked } from './HomeAssistant.logic'
+import { LAST_CHECKED as HomeAssistantChecked, SOURCES as HomeAssistantSources } from './HomeAssistant.logic'
 import { LAST_CHECKED as HomebridgeChecked, SOURCES as HomebridgeSources } from './Homebridge.logic'
-import { LAST_CHECKED as IotBatteryChecked } from './IotBattery.logic'
-import { LAST_CHECKED as IotCostChecked } from './IotCost.logic'
-import { LAST_CHECKED as IotProtocolChecked } from './IotProtocol.data'
+import { LAST_CHECKED as IotBatteryChecked, SOURCES as IotBatterySources } from './IotBattery.logic'
+import { LAST_CHECKED as IotCostChecked, SOURCES as IotCostSources } from './IotCost.logic'
+import { LAST_CHECKED as IotProtocolChecked, SOURCES as IotProtocolSources } from './IotProtocol.data'
 import { LAST_CHECKED as LlmCostChecked, SOURCES as LlmCostSources } from './LlmCost.logic'
 import { LAST_CHECKED as LlmVramChecked, SOURCES as LlmVramSources } from './LlmVram.logic'
 import { LAST_CHECKED as LoraAirtimeChecked, SOURCES as LoraAirtimeSources } from './LoraAirtime.logic'
 import { LAST_CHECKED as M365LicencesChecked, SOURCES as M365LicencesSources } from './M365Licences.logic'
-import { LAST_CHECKED as MailFlowChecked } from './MailFlow.logic'
+import { LAST_CHECKED as MailFlowChecked, SOURCES as MailFlowSources } from './MailFlow.logic'
 import { LAST_CHECKED as McpConfigChecked, SOURCES as McpConfigSources } from './McpConfig.logic'
 import { LAST_CHECKED as ObsCostChecked } from './ObsCost.logic'
 import { LAST_CHECKED as PowerShellBuilderChecked, SOURCES as PowerShellBuilderSources } from './PowerShellBuilder.logic'
 import { LAST_CHECKED as PstiChecked, SOURCES as PstiSources } from './Psti.logic'
-import { LAST_CHECKED as QueryCostChecked } from './QueryCost.logic'
+import { LAST_CHECKED as QueryCostChecked, SOURCES as QueryCostSources } from './QueryCost.logic'
 import { LAST_CHECKED as RagPlannerChecked } from './RagPlanner.logic'
-import { LAST_CHECKED as RetentionChecked } from './Retention.logic'
+import { LAST_CHECKED as RetentionChecked, SOURCES as RetentionSources } from './Retention.logic'
 import { LAST_CHECKED as RetryChecked, SOURCES as RetrySources } from './Retry.logic'
 import { LAST_CHECKED as SyntheticChecked } from './Synthetic.logic'
 import { LAST_CHECKED as TokenCounterChecked, SOURCES as TokenCounterSources } from './TokenCounter.logic'
@@ -59,7 +59,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'cert-path-planner': { lastChecked: CertPathChecked, sources: [] },
   'cloud-naming': { lastChecked: CloudNamingChecked, sources: CloudNamingSources },
   'compliance-mapper': { lastChecked: ComplianceChecked, sources: [] },
-  'data-contract-generator': { lastChecked: DataContractChecked, sources: [] },
+  'data-contract-generator': { lastChecked: DataContractChecked, sources: DataContractSources },
   'data-product-canvas': { lastChecked: DataProductChecked, sources: [] },
   'data-quality-rules': { lastChecked: DataQualityChecked, sources: [] },
   'day-rate-salary-converter': { lastChecked: DayRateChecked, sources: DayRateSources },
@@ -68,23 +68,23 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'email-auth-records': { lastChecked: EmailAuthChecked, sources: EmailAuthSources },
   'esphome-builder': { lastChecked: EsphomeChecked, sources: EsphomeSources },
   'file-format-comparer': { lastChecked: FileFormatChecked, sources: FileFormatSources },
-  'home-assistant-yaml': { lastChecked: HomeAssistantChecked, sources: [] },
+  'home-assistant-yaml': { lastChecked: HomeAssistantChecked, sources: HomeAssistantSources },
   'homebridge-config': { lastChecked: HomebridgeChecked, sources: HomebridgeSources },
-  'iot-battery-calculator': { lastChecked: IotBatteryChecked, sources: [] },
-  'iot-platform-cost': { lastChecked: IotCostChecked, sources: [] },
-  'iot-protocol-selector': { lastChecked: IotProtocolChecked, sources: [] },
+  'iot-battery-calculator': { lastChecked: IotBatteryChecked, sources: IotBatterySources },
+  'iot-platform-cost': { lastChecked: IotCostChecked, sources: IotCostSources },
+  'iot-protocol-selector': { lastChecked: IotProtocolChecked, sources: IotProtocolSources },
   'llm-cost': { lastChecked: LlmCostChecked, sources: LlmCostSources },
   'llm-vram-calculator': { lastChecked: LlmVramChecked, sources: LlmVramSources },
   'lorawan-airtime': { lastChecked: LoraAirtimeChecked, sources: LoraAirtimeSources },
   'm365-licences': { lastChecked: M365LicencesChecked, sources: M365LicencesSources },
-  'mail-flow-troubleshooter': { lastChecked: MailFlowChecked, sources: [] },
+  'mail-flow-troubleshooter': { lastChecked: MailFlowChecked, sources: MailFlowSources },
   'mcp-config-builder': { lastChecked: McpConfigChecked, sources: McpConfigSources },
   'observability-cost': { lastChecked: ObsCostChecked, sources: [] },
   'powershell-builder': { lastChecked: PowerShellBuilderChecked, sources: PowerShellBuilderSources },
   'psti-readiness': { lastChecked: PstiChecked, sources: PstiSources },
-  'query-cost-estimator': { lastChecked: QueryCostChecked, sources: [] },
+  'query-cost-estimator': { lastChecked: QueryCostChecked, sources: QueryCostSources },
   'rag-planner': { lastChecked: RagPlannerChecked, sources: [] },
-  'data-retention-planner': { lastChecked: RetentionChecked, sources: [] },
+  'data-retention-planner': { lastChecked: RetentionChecked, sources: RetentionSources },
   'integration-retry-builder': { lastChecked: RetryChecked, sources: RetrySources },
   'synthetic-check-planner': { lastChecked: SyntheticChecked, sources: [] },
   'token-counter': { lastChecked: TokenCounterChecked, sources: TokenCounterSources },

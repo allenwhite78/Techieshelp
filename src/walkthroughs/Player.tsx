@@ -257,6 +257,15 @@ export default function WalkthroughPlayer({ scene: authored, query, embed, autop
     setPlaying(true)
     track('app_use', { app: `walkthrough:${scene.slug}`, action: 'run' })
   }
+  /** Mini-map: put the view's top left corner here, kept inside the diagram. */
+  const moveView = (x: number, y: number) => {
+    const v = viewRef.current ?? { x: 0, y: 0, w: scene.canvas.w, h: scene.canvas.h }
+    follow.current = false
+    setFollowing(false)
+    manualView.current = { x: Math.max(0, Math.min(scene.canvas.w - v.w, x)), y: Math.max(0, Math.min(scene.canvas.h - v.h, y)), w: v.w, h: v.h }
+    paint(stepRef.current, t.current)
+  }
+
   const go = (n: number) => { if (n >= 0 && n < total) { t.current = 0; setStep(n) } }
   const restart = () => { t.current = 0; setStep(0); setPlaying(true) }
 
@@ -367,25 +376,31 @@ export default function WalkthroughPlayer({ scene: authored, query, embed, autop
             ref={mini}
             className="wt-mini"
             style={{ aspectRatio: `${scene.canvas.w} / ${scene.canvas.h}` }}
-            role="button"
-            tabIndex={0}
-            aria-label="Mini-map: click to move the view"
-            title="Click to move the view"
-            onClick={(e) => {
-              const r = e.currentTarget.getBoundingClientRect()
-              const v = viewRef.current ?? { x: 0, y: 0, w: scene.canvas.w, h: scene.canvas.h }
-              const cx = ((e.clientX - r.left) / r.width) * scene.canvas.w
-              const cy = ((e.clientY - r.top) / r.height) * scene.canvas.h
-              follow.current = false
-              setFollowing(false)
-              manualView.current = { x: Math.max(0, Math.min(scene.canvas.w - v.w, cx - v.w / 2)), y: Math.max(0, Math.min(scene.canvas.h - v.h, cy - v.h / 2)), w: v.w, h: v.h }
-              paint(stepRef.current, t.current)
-            }}
-            onKeyDown={(e) => { if (e.key === 'Escape') { manualView.current = null; paint(stepRef.current, t.current) } }}
           >
-            {miniSvg && <div className="wt-mini-svg wt-ssr-dark" dangerouslySetInnerHTML={{ __html: miniSvg.dark }} />}
-            {miniSvg && <div className="wt-mini-svg wt-ssr-light" dangerouslySetInnerHTML={{ __html: miniSvg.light }} />}
+            {miniSvg && <div className="wt-mini-svg wt-ssr-dark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: miniSvg.dark }} />}
+            {miniSvg && <div className="wt-mini-svg wt-ssr-light" aria-hidden="true" dangerouslySetInnerHTML={{ __html: miniSvg.light }} />}
             <span className="wt-mini-view" />
+            <button
+              type="button"
+              className="wt-mini-btn"
+              aria-label="Mini-map: click or use the arrow keys to move the view, Escape to reset it"
+              title="Click to move the view"
+              onClick={(e) => {
+                if (e.detail === 0) return // pressed with the keyboard: there is no position to go to
+                const r = e.currentTarget.getBoundingClientRect()
+                const v = viewRef.current ?? { x: 0, y: 0, w: scene.canvas.w, h: scene.canvas.h }
+                moveView(((e.clientX - r.left) / r.width) * scene.canvas.w - v.w / 2, ((e.clientY - r.top) / r.height) * scene.canvas.h - v.h / 2)
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Escape') { manualView.current = null; rootRef.current?.focus(); paint(stepRef.current, t.current); return } // the map goes away with the zoom
+                const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]
+                if (!dir) return
+                e.preventDefault()
+                e.stopPropagation() // the player uses the arrow keys to change step
+                const v = viewRef.current ?? { x: 0, y: 0, w: scene.canvas.w, h: scene.canvas.h }
+                moveView(v.x + dir[0]! * v.w * 0.25, v.y + dir[1]! * v.h * 0.25)
+              }}
+            />
           </div>
         )}
         {tip && (

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULTS, advice, aws, azure, byFleet, compare } from './IotCost.logic'
+import { DEFAULTS, advice, aws, awsMessaging, azure, byFleet, compare } from './IotCost.logic'
 
 const s = { ...DEFAULTS, devices: 1000, d2c: 100, sizeKb: 1, c2d: 0, twin: 0, rules: 100, actions: 1, minutes: 1440 }
 
@@ -34,8 +34,21 @@ describe('IoT platform cost', () => {
     expect(aws({ ...s, basicIngest: true }).messaging).toBe(0)
     expect(aws({ ...s, sizeKb: 6 }).msgsMonth).toBeCloseTo(2 * 1000 * 30.44 * 100)
   })
-  it('applies the AWS free tier', () => {
-    expect(aws({ ...s, freeTier: true }).total).toBeLessThan(aws(s).total)
+  it('limits the Free tier to 500 devices', () => {
+    const f1 = (devices: number) => azure({ ...s, devices, d2c: 4, sizeKb: 0.4 }).rows.find((r) => r.key === 'F1')!
+    expect(f1(500).ok).toBe(true)
+    expect(f1(501).ok).toBe(false)
+    expect(f1(501).why).toMatch(/500 devices/)
+  })
+  it('applies the IoT Core volume discount', () => {
+    expect(awsMessaging(1e9, 1)).toBeCloseTo(1000)
+    expect(awsMessaging(5e9, 1)).toBeCloseTo(1000 + 3200)
+    expect(awsMessaging(6e9, 1)).toBeCloseTo(1000 + 3200 + 700)
+    expect(awsMessaging(0, 1)).toBe(0)
+  })
+  it('warns when a message is too big', () => {
+    expect(advice({ ...s, sizeKb: 200 }).join(' ')).toMatch(/IoT Core doesn’t accept/)
+    expect(advice({ ...s, sizeKb: 300 }).join(' ')).toMatch(/Neither platform/)
   })
   it('compares across fleet sizes and advises', () => {
     expect(byFleet(s)).toHaveLength(6)

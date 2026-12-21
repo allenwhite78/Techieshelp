@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest'
  */
 const SOURCES_BACKLOG = [
   'AiModel', 'AiPolicy', 'AiRoi', 'CertPath', 'Compliance', 'DataProduct',
-  'DataQuality', 'IotCost',
+  'DataQuality',
   'ObsCost',
   'RagPlanner', 'Synthetic',
 ]
@@ -38,7 +38,7 @@ describe('official sources next to "last checked" (APP_PRINCIPLES 4.3)', () => {
     const unknown = SOURCES_BACKLOG.filter((t) => !dated.includes(t))
     expect(done, 'These now have SOURCES: remove them from SOURCES_BACKLOG').toEqual([])
     expect(unknown, 'Not a dated tool: remove from SOURCES_BACKLOG').toEqual([])
-    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(12)
+    expect(SOURCES_BACKLOG.length).toBeLessThanOrEqual(10)
   })
 })
 
@@ -54,6 +54,11 @@ describe('machine-readable sources (/data/tool-sources.json)', () => {
       expect(isoMonth(TOOL_SOURCES[key!]!.lastChecked), `${t}: "${TOOL_SOURCES[key!]!.lastChecked}"`).toMatch(/^\d{4}-\d{2}$/)
     }
     expect(Object.keys(TOOL_SOURCES).sort()).toEqual(dated.map((t) => keyFor.get(t)!).sort())
+  })
+  it('lists the sources of every tool that has them, so the weekly freshness check covers them', async () => {
+    const { TOOL_SOURCES } = await import('./sources-index')
+    const empty = dated.filter((t) => has(t, /export const SOURCES\b/) && !TOOL_SOURCES[keyFor.get(t)!]!.sources.length)
+    expect(empty, 'Import SOURCES in src/apps/sources-index.ts').toEqual([])
   })
   it('reads month names', async () => {
     const { isoMonth } = await import('./sources-index')
