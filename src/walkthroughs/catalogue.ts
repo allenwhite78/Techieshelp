@@ -24,6 +24,10 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'The authorisation code flow is how most apps get permission to call an API for a user. PKCE adds a one-time secret so that an intercepted code is useless, which is why it’s now recommended for every client, not just mobile apps and single-page apps. This sequence diagram follows the browser, app, authorisation server and API from the first redirect to the first API call.',
   },
   {
+    ...W('oauth2-device-code', 'OAuth device code flow: signing in a CLI or TV', 'identity-security', 'sequence', 'live'),
+    intro: 'Command-line tools and TVs can’t easily show a sign-in page, so they show a short code instead. This sequence diagram follows the device code flow from the two codes through polling to the token, then shows how attackers abuse it for phishing and how to block it in Microsoft Entra ID.',
+  },
+  {
     ...W('saml-single-sign-on', 'SAML single sign-on: SP- and IdP-initiated', 'identity-security', 'sequence', 'live'),
     intro: 'SAML is how many SaaS apps accept your company sign-in. The app and identity provider never talk directly during sign-in: your browser carries a signed assertion between them. This sequence diagram follows an SP-initiated sign-in from the first page load to the app’s session cookie, then shows how IdP-initiated sign-in differs.',
   },
@@ -198,6 +202,18 @@ export const WALKTHROUGHS: CatalogueItem[] = [
   {
     ...W('dr-failover-failback', 'Disaster recovery failover and failback', 'cloud-infrastructure', 'network', 'live'),
     intro: 'Disaster recovery is two journeys: failing over when a region goes down, and failing back once it returns. This walkthrough follows a warm-standby design through replication, a regional outage, promoting the replica, redirecting users and the careful reverse replication that a safe failback needs.',
+  },
+  {
+    ...W('vm-live-migration', 'VM live migration: vMotion vs Hyper-V vs Proxmox', 'cloud-infrastructure', 'network', 'live'),
+    intro: 'Moving a running virtual machine to another host looks like magic and is mostly careful copying. This walkthrough follows one VM through the memory copy, the brief pause and the storage and network handover, compares VMware vMotion, Hyper-V and Proxmox VE, and shows what blocks a migration.',
+  },
+  {
+    ...W('proxmox-ha-ceph-node-failure', 'Proxmox HA and Ceph: what happens when a node fails', 'cloud-infrastructure', 'network', 'live'),
+    intro: 'Three nodes, one power failure. This walkthrough follows a small Proxmox VE cluster minute by minute: quorum, the watchdog that fences the lost node, the VM restarting elsewhere, Ceph serving the disk from its other copies, and why losing a second node is a different story.',
+  },
+  {
+    ...W('vmware-to-proxmox', 'VMware to Proxmox: how a VM moves across', 'cloud-infrastructure', 'network', 'live'),
+    intro: 'Leaving VMware comes down to moving one VM at a time, safely. This walkthrough follows a virtual machine from ESXi to Proxmox VE with the built-in import wizard: what blocks an import, preparing the guest, the copy, VirtIO drivers, the network, and keeping the original as a way back.',
   },
   {
     ...W('archimate-in-5-minutes', 'ArchiMate in 5 minutes', 'archimate', 'archimate', 'live'),

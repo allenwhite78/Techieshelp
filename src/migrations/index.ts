@@ -63,6 +63,7 @@ import * as migration_20261218_093525_walkthroughs_email_1 from './20261218_0935
 import * as migration_20261218_102618_walkthroughs_windows_dev_1 from './20261218_102618_walkthroughs_windows_dev_1';
 import * as migration_20261221_163210_site_stats from './20261221_163210_site_stats';
 import * as migration_20261221_204320_site_stats_privacy from './20261221_204320_site_stats_privacy';
+import * as migration_20261221_214858_walkthroughs_oauth_virtualisation from './20261221_214858_walkthroughs_oauth_virtualisation';
 
 export const migrations = [
   {
@@ -388,6 +389,11 @@ export const migrations = [
   {
     up: migration_20261221_204320_site_stats_privacy.up,
     down: migration_20261221_204320_site_stats_privacy.down,
-    name: '20261221_204320_site_stats_privacy'
+    name: '20261221_204320_site_stats_privacy',
+  },
+  {
+    up: migration_20261221_214858_walkthroughs_oauth_virtualisation.up,
+    down: migration_20261221_214858_walkthroughs_oauth_virtualisation.down,
+    name: '20261221_214858_walkthroughs_oauth_virtualisation'
   },
 ];

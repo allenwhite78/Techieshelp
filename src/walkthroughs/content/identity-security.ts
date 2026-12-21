@@ -56,6 +56,26 @@ export const IDENTITY_SECURITY: Record<string, WalkthroughContent> = {
     teaches: ['OAuth 2.0 authorisation code flow', 'PKCE code verifier and challenge', 'Access and refresh tokens'],
     level: 'Intermediate',
   },
+  'oauth2-device-code': {
+    topic: 'OAuth 2.0 device code flow',
+    description: 'See how CLIs and TVs sign you in with a short code: device and user codes, polling, tokens, the phishing risk, and blocking the flow in Entra ID.',
+    inShort: 'The OAuth device code flow signs in a device that has no browser. The device shows a short code; you open a web page on your phone, sign in and enter it, while the device polls until it receives a token. Attackers abuse it by sending people their own codes, so Microsoft recommends blocking it wherever you don’t need it.',
+    keyPoints: [
+      'The device gets a secret device code and shows you a separate, short user code.',
+      'You sign in on a device you trust, so the CLI or TV never sees your password.',
+      'The device polls every 5 seconds unless told otherwise, and slows down when asked.',
+      'MFA doesn’t stop device code phishing: the victim signs in for real, on the genuine page.',
+      'In Entra ID, block it with Conditional Access’s Authentication flows condition.',
+    ],
+    faqs: [
+      { question: 'What is device code flow used for?', answer: 'Signing in on devices with no browser or no easy way to type, such as smart TVs, meeting-room devices and command-line tools on remote servers. Apps on a device with a browser should use the authorisation code flow with PKCE instead.' },
+      { question: 'How does device code phishing work?', answer: 'The attacker starts a sign-in on their own device, then sends you the code with a convincing story. You enter it on the real sign-in page and pass MFA, and the token is issued to the attacker’s device.' },
+      { question: 'How do I block device code flow in Microsoft Entra ID?', answer: 'Create a Conditional Access policy for all users and all resources, set Conditions, Authentication flows to Device code flow, and choose Block access. Exclude your emergency access accounts, and run it in report-only mode first.' },
+      { question: 'What does authorization_pending mean?', answer: 'That the person hasn’t finished approving yet. It isn’t a failure: the app should wait for the polling interval and try again until it gets a token, a refusal or an expired code.' },
+    ],
+    teaches: ['Device codes, user codes and polling', 'Why the flow is open to phishing', 'Blocking it with Conditional Access'],
+    level: 'Intermediate',
+  },
   'saml-single-sign-on': {
     topic: 'SAML single sign-on',
     description: 'See how SAML single sign-on works: the browser carries a signed assertion from the identity provider to the app. Covers SP-initiated and IdP-initiated flows.',
