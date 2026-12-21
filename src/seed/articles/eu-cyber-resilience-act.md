@@ -57,7 +57,7 @@ The EU Cyber Resilience Act (Regulation (EU) 2024/2847, the CRA) is the first EU
 | **11 September 2026** | Manufacturers must report actively exploited vulnerabilities and severe incidents (Article 14). |
 | **11 December 2027** | Everything else applies: the security requirements, vulnerability handling, technical documentation, conformity assessment and CE marking. |
 
-So the reporting duty is already live, more than a year before the product rules. Our [IT end-of-support dates 2027](https://techieshelp.com/articles/it-end-of-support-dates) page puts 11 December alongside the year's other deadlines, and the free [IT deadline calendar](https://techieshelp.com/apps/it-deadline-calendar) exports it to your calendar.
+So the reporting duty is already live, more than a year before the product rules. Our [IT end-of-support dates 2027](https://techieshelp.com/articles/it-end-of-support-dates) page puts 11 December alongside the year's other deadlines, and the free [IT Calendar](https://techieshelp.com/apps/it-deadline-calendar) exports it to your calendar.
 
 ## Who it covers
 
