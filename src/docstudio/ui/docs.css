@@ -221,3 +221,36 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .ds-steps li::before { content: counter(st) ". "; }
 .ds-steps li.on { border-color: var(--brand); font-weight: 600; }
 .ds-steps li.done::after { content: " ✓"; }
+
+/* Compare versions (DS9, handoff §6). Insertions and deletions use colour and underline/strike-through, so the
+   difference never depends on colour alone; numbers and dates get a thicker outline as well. */
+.dcmp-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.dcmp-pick .ds-field { flex: 1 1 220px; min-width: 0; }
+.dcmp-pick select { width: 100%; }
+.dcmp-swap { align-self: flex-end; }
+.dcmp-opts { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 12px 0; align-items: center; }
+.dcmp-result { display: grid; gap: 14px; margin-top: 14px; }
+.dcmp-line { margin: 0 0 4px; font-size: 17px; }
+.dcmp-body { display: grid; grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .dcmp-body { grid-template-columns: 1fr; } }
+.dcmp-filter, .dcmp-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.dcmp-nav { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.dcmp-list { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; display: grid; gap: 4px; }
+.dcmp-item { display: block; width: 100%; text-align: left; padding: 6px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; overflow-wrap: anywhere; }
+.dcmp-item:hover, .dcmp-item.on { border-color: var(--accent); }
+.dcmp-kind { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
+.dcmp-kind.k-number, .dcmp-kind.k-date { color: var(--amber); font-weight: 600; }
+.dcmp-key { margin-left: auto; display: flex; gap: 8px; }
+.dcmp-side { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 700px) { .dcmp-side { grid-template-columns: 1fr; } }
+.dcmp-col-h { margin: 0 0 6px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.dcmp-doc { position: relative; max-height: 70vh; overflow: auto; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); line-height: 1.6; font-size: 14px; }
+.dcmp-doc:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dcmp-p { margin: 0 0 10px; overflow-wrap: anywhere; }
+.dcmp-p.whole-del { border-left: 3px solid var(--danger, #b91c1c); padding-left: 8px; }
+.dcmp-p.whole-ins { border-left: 3px solid var(--ok, #15803d); padding-left: 8px; }
+.dcmp ins, .dcmp del { border-radius: 3px; padding: 0 1px; }
+.dcmp ins { text-decoration: underline; text-decoration-thickness: 2px; background: color-mix(in srgb, #16a34a 22%, transparent); color: var(--text); }
+.dcmp del { text-decoration: line-through; background: color-mix(in srgb, #dc2626 20%, transparent); color: var(--text); }
+.dcmp ins.num, .dcmp del.num { outline: 2px solid var(--amber); outline-offset: 0; }
+.dcmp .at { box-shadow: 0 0 0 3px var(--accent); }
