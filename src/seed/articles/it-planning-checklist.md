@@ -22,12 +22,12 @@ faqs:
   - question: "When should I start a project for an October 2027 deadline?"
     answer: "By early summer. Upgrades need an inventory, testing with application owners, change approval and maintenance windows, and Q3 holidays slow everything down."
   - question: "How often is this checklist updated?"
-    answer: "Whenever a vendor or regulator announces or moves a 2027 date. The dates come from the same checked sources as our 2027 end-of-support page and the IT deadline calendar."
+    answer: "Whenever a vendor or regulator announces or moves a 2027 date. The dates come from the same checked sources as our 2027 end-of-support page and the IT Calendar."
 ---
 
 # IT Planning Checklist 2027: What to Do, Quarter by Quarter
 
-[IT end-of-support dates 2027](https://techieshelp.com/articles/it-end-of-support-dates) lists what ends and when. This page turns those dates into work: what to have finished by each point in the year, and what to start early so it doesn't become a crisis. Every date links to a source or to one of our pages that cites it. The free [IT deadline calendar](https://techieshelp.com/apps/it-deadline-calendar) puts the same dates in your own calendar with reminders.
+[IT end-of-support dates 2027](https://techieshelp.com/articles/it-end-of-support-dates) lists what ends and when. This page turns those dates into work: what to have finished by each point in the year, and what to start early so it doesn't become a crisis. Every date links to a source or to one of our pages that cites it. The free [IT Calendar](https://techieshelp.com/apps/it-deadline-calendar) puts the same dates in your own calendar with reminders.
 
 ## Before January: finish, don't start
 
