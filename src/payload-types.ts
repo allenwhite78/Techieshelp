@@ -132,12 +132,14 @@ export interface Config {
     navigation: Navigation;
     integrations: Integration;
     'patch-tuesday-reviews': PatchTuesdayReview;
+    'site-stats': SiteStat;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     integrations: IntegrationsSelect<false> | IntegrationsSelect<true>;
     'patch-tuesday-reviews': PatchTuesdayReviewsSelect<false> | PatchTuesdayReviewsSelect<true>;
+    'site-stats': SiteStatsSelect<false> | SiteStatsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -3835,6 +3837,30 @@ export interface PatchTuesdayReview {
   createdAt?: string | null;
 }
 /**
+ * Our own cookieless page and event counts: no cookies, nothing stored in visitors’ browsers, no IP addresses, no consent prompt. Daily totals only.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-stats".
+ */
+export interface SiteStat {
+  id: number;
+  /**
+   * Off: the beacon isn’t served and the endpoint drops every hit. The SITE_STATS=off environment variable does the same and wins over this switch.
+   */
+  collect?: boolean | null;
+  /**
+   * After this, the nightly job rolls them up into monthly totals (3–36).
+   */
+  dailyMonths: number;
+  monthlyYears: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | 'forever';
+  /**
+   * Over 90%: the oldest month is rolled up early. At the cap: collection pauses until there’s room.
+   */
+  capMb: number;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
@@ -4003,6 +4029,19 @@ export interface PatchTuesdayReviewsSelect<T extends boolean = true> {
         lessons?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-stats_select".
+ */
+export interface SiteStatsSelect<T extends boolean = true> {
+  collect?: T;
+  dailyMonths?: T;
+  monthlyYears?: T;
+  capMb?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

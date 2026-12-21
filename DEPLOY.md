@@ -388,3 +388,13 @@ Check the site, then `docker compose logs --tail 50 techieshelp` for errors.
 | Admin page is blank | Hard refresh. The site address is baked in at build time (GitHub repo variable `NEXT_PUBLIC_SERVER_URL`, default `https://techieshelp.com`) |
 
 **To remove Techies Help completely**, take the `techieshelp.com` blocks out of the Caddyfile, validate it and reload. Then run `cd /opt/techieshelp && docker compose down`. Without `-v` this keeps its data; add `-v` only if you really want its database gone. SAFC Stats is unaffected either way.
+
+---
+
+## Site stats (our own cookieless counts)
+
+- **What it is:** Engagement → Site stats in the admin. It counts page views, visitors (a daily hash, never an IP address), referrer domains, devices, browsers, 404s and tool events as daily totals. No cookies, nothing stored in visitors' browsers, no consent prompt.
+- **Turning it off:** untick **Collect site stats** in the admin. To force it off on the server, add `SITE_STATS: "off"` under `environment:` for `techieshelp` in `docker-compose.yml`, then `docker compose up -d techieshelp`. The environment setting wins.
+- **Size:** the admin page shows each stats table's size against a cap (500 MB by default). Over 90%, the nightly job rolls the oldest month up early; at the cap, collection pauses by itself. The site never slows because of it.
+- **The nightly job** runs inside the app (the first write after midnight UTC). It needs no secret, cron or workflow. Its runs, exports and clears are listed on the Settings page.
+- **Backups:** the stats tables are ordinary tables in the Techies Help database, so the normal database backup includes them.

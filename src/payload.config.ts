@@ -33,6 +33,7 @@ import { Integrations } from './globals/Integrations'
 import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
 import { PatchTuesdayReviews } from './globals/PatchTuesdayReviews'
+import { SiteStats } from './globals/SiteStats'
 import { richEditor } from './lib/editor'
 import { siteUrl } from './lib/site'
 import { migrations } from './migrations'
@@ -54,7 +55,7 @@ export default buildConfig({
     components: { beforeDashboard: ['/guides/admin/NeedsAttention#NeedsAttention'], afterDashboard: ['/components/admin/ReaderFeedback'], beforeNavLinks: ['/guides/admin/NeedsAttention#TasksNavBadge'] },
   },
   collections: [Articles, Apps, Walkthroughs, CheatSheets, Templates, Guides, Vendors, LegalPages, PatchReleases, Authors, Media, Categories, Tags, Topics, Sponsors, Ads, LegacyHits, HallOfFame, ImprovementTasks, ItemStats, Users],
-  globals: [SiteSettings, Navigation, Integrations, PatchTuesdayReviews],
+  globals: [SiteSettings, Navigation, Integrations, PatchTuesdayReviews, SiteStats],
   editor: richEditor,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -62,6 +63,9 @@ export default buildConfig({
     pool: { connectionString: process.env.DATABASE_URL || '' },
     // Development: schema is pushed automatically. Production: migrations in src/migrations run on start-up.
     push: process.env.NODE_ENV !== 'production',
+    // Site stats keeps its own raw SQL tables (src/stats, created by migration 20261221_163210_site_stats); the
+    // development schema push must leave them alone.
+    tablesFilter: ['*', '!site_stats_*'],
     prodMigrations: migrations,
   }),
   sharp,

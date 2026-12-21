@@ -6,6 +6,8 @@ import { siteUrl } from '@/lib/site'
 import { TITLE_SUFFIX } from '@/lib/titles'
 import '../(frontend)/styles.css'
 import '@/studio/studio.css'
+import SiteStatsBeacon from '@/components/SiteStatsBeacon'
+import { beaconOn } from '@/stats/collector'
 
 /** Diagram Studio's own full-screen app (navigation handoff §7): no site header, footer, ads or announcement bar. */
 export const metadata: Metadata = {
@@ -19,13 +21,14 @@ export const metadata: Metadata = {
 }
 export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark light' }
 
-export default function StudioLayout({ children }: { children: React.ReactNode }) {
+export default async function StudioLayout({ children }: { children: React.ReactNode }) {
+  const stats = await beaconOn().catch(() => false)
   return (
     <html lang="en-GB" data-theme="dark" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: studioThemeBootScript }} />
       </head>
-      <body className="studio-body">{children}</body>
+      <body className="studio-body">{children}{stats && <SiteStatsBeacon />}</body>
     </html>
   )
 }

@@ -63,6 +63,12 @@ jobs:
           npm run seed:patch-fixture
           npm run sync:guides
           npm run seed:guide-fixture
+      - name: Site stats storage tests (Postgres)
+        # After the migrations, against the job's own database: batching, roll-up, the cap, clearing and export.
+        run: npx vitest run src/stats/store.db.test.ts
+        env:
+          NODE_ENV: test
+          SITE_STATS_TEST_DB: ${{ env.DATABASE_URL }}
       - name: Use only Ubuntu's apt sources
         # The runner image also lists packages.microsoft.com, which returned 403 on 11 Dec 2026 and failed
         # every apt-get update (Playwright's --with-deps, LibreOffice). Nothing here needs it.

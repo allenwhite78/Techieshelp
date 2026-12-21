@@ -15,6 +15,8 @@ import { getIntegrations, getSettings } from '@/lib/data'
 import { siteLd } from '@/lib/seo'
 import { siteUrl } from '@/lib/site'
 import { gtagInlineScript, validGa4Id } from '@/lib/gtag'
+import SiteStatsBeacon from '@/components/SiteStatsBeacon'
+import { beaconOn } from '@/stats/collector'
 import { parseMetaTags, verificationToken, verificationTokens } from '@/lib/verification'
 
 export const dynamic = 'force-dynamic'
@@ -55,7 +57,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = { themeColor: '#06080c', colorScheme: 'dark light' }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const [settings, integ] = await Promise.all([getSettings(), getIntegrations()])
+  const [settings, integ, stats] = await Promise.all([getSettings(), getIntegrations(), beaconOn().catch(() => false)])
   const ga4 = validGa4Id(integ.ga4MeasurementId)
   return (
     <html lang="en-GB" data-theme="dark" className={fontVariables} suppressHydrationWarning>
@@ -92,6 +94,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           trackEvents={integ.trackAppEvents}
         />
         <Spotlight />
+        {stats && <SiteStatsBeacon />}
       </body>
     </html>
   )
