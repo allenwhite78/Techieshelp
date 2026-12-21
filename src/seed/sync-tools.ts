@@ -7,6 +7,7 @@
  *     unless SYNC_FORCE_CONTENT=1 (every tool), SYNC_FORCE_CONTENT=slug-a,slug-b (just those) or SYNC_FORCE_CONTENT=batch:r3-1
  *     (a named batch in content-batches.ts); forcing also refreshes the summary and the SEO title and description
  *   - fills each tool's SEO title and meta description from tool-seo.ts where they are empty
+ *   - renames a tool listed in RENAMED_FROM only while its name is still the old one
  *   - never touches names, taglines, summaries, body text, SEO or sponsorship you edited in the admin
  *
  * On the server:  docker compose --profile seed run --rm techieshelp-seed npm run sync:tools
@@ -41,6 +42,11 @@ for (const [slug, name, description] of TAGS) {
   const found = await findBy('tags', 'slug', slug)
   tags[slug] = found?.id ?? ((await payload.create({ collection: 'tags', data: { slug, name, description } as never })) as unknown as Doc).id
   if (!found) log(`created tag ${slug}`)
+}
+
+/** Tools renamed in roadmap.ts: slug → the old name. The sync renames a tool only if its name is still the old one. */
+const RENAMED_FROM: Record<string, string> = {
+  'it-deadline-calendar': 'IT Deadline Calendar', // brand review fix 4, 21 Dec 2026
 }
 
 let created = 0, updated = 0
@@ -89,6 +95,8 @@ for (const [i, t] of TOOLS.entries()) {
   if (t.status === 'live' && !existing.liveAt) (fill as Record<string, unknown>).liveAt = existing.status === 'live' ? existing.createdAt : new Date().toISOString()
   // Forced content passes also refresh the summary (shown as "In short").
   if (forced(t.slug) && existing.summary !== t.summary) (fill as Record<string, unknown>).summary = t.summary
+  // Renames: only when the admin still holds the exact old name, so a name edited in the admin always wins.
+  if (RENAMED_FROM[t.slug] === existing.name && existing.name !== t.name) (fill as Record<string, unknown>).name = t.name
   // SEO title and description: fill only the empty ones, so admin edits win
   const meta = (existing.meta ?? {}) as { title?: string | null; description?: string | null; image?: unknown }
   const seo = TOOL_SEO[t.slug]
