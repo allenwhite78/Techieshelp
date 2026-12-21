@@ -3,7 +3,7 @@
  * Written under the label-to-source check (npm run guides:labels).
  * Sources checked 21 Dec 2026 (mongodb.com/docs): Upgrade a Replica Set to 8.0; Downgrade 8.0 to 7.0 (no binary downgrade
  * for Community Edition); Compatibility Changes in MongoDB 8.0; Install MongoDB Community Edition on Ubuntu (v8.0);
- * Back up with mongodump.
+ * Back up and restore with MongoDB tools.
  * Run here on 21 Dec 2026 with MongoDB 7.0.50 and 8.0.40 (conda-forge builds) and mongosh, three members on one machine
  * without access control: rolling upgrade under constant majority writes (2,119 acknowledged, 0 failed, all stored),
  * FCV raised with confirm: true, and 7.0.50 refusing to start on FCV 8.0 data. The apt steps and mongodump weren't run.
@@ -17,7 +17,7 @@ const S = {
   compat: { title: 'Compatibility Changes in MongoDB 8.0 (MongoDB)', url: `${M}/manual/release-notes/8.0-compatibility/` },
   ubuntu: { title: 'Install MongoDB Community Edition on Ubuntu (MongoDB)', url: `${M}/v8.0/tutorial/install-mongodb-on-ubuntu/` },
   lifecycle: { title: 'MongoDB Software Lifecycle Schedules (MongoDB)', url: 'https://www.mongodb.com/legal/support-policy/lifecycles' },
-  dump: { title: 'Back up with mongodump (MongoDB)', url: `${M}/manual/tutorial/backup-with-mongodump/` },
+  dump: { title: 'Back up and restore with MongoDB tools (MongoDB)', url: `${M}/manual/tutorial/backup-and-restore-tools/` },
 }
 
 const sh = (host: string, js: string) => `mongosh --host ${host} -u {{adminUser}} --authenticationDatabase admin --quiet --eval '${js}'`
