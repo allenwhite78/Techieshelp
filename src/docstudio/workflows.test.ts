@@ -21,6 +21,13 @@ describe('workflows', () => {
     expect(blockedStep(board, 'docx')).toEqual({ index: 0, name: 'Merge' })
     expect(blockedStep(board, 'png')).toBeNull()
   })
+  it('has the contract review workflow, with Compare taking Word, PDF and text', () => {
+    const contract = BUILT_IN_WORKFLOWS.find((w) => w.id === 'contract')!
+    expect(describeSteps(contract)).toBe('Compare versions')
+    for (const t of ['docx', 'pdf', 'text']) expect(blockedStep(contract, t)).toBeNull()
+    expect(blockedStep(contract, 'xlsx')).toEqual({ index: 0, name: 'Compare versions' })
+    expect(toWorkflow({ name: 'Review then bundle', steps: [{ step: 'compare' }, { step: 'bundle' }] })?.steps).toEqual([{ step: 'compare' }, { step: 'bundle' }])
+  })
   it('checks saved workflows', () => {
     expect(toWorkflow({ name: '  Monthly pack ', steps: [{ step: 'pdf:merge' }, { step: 'format-c' }, { step: 'pdf:numbers', policy: 7 }] })).toEqual({
       id: 'own-monthly-pack', name: 'Monthly pack', summary: 'Merge → Page numbers', steps: [{ step: 'pdf:merge' }, { step: 'pdf:numbers' }],

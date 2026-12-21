@@ -6,7 +6,7 @@
 import type { ModuleId } from './types'
 
 export type PdfTool = 'organise' | 'merge' | 'numbers' | 'watermark' | 'compress' | 'properties'
-export type StepId = 'redact' | 'clean' | 'bundle' | `pdf:${PdfTool}`
+export type StepId = 'redact' | 'clean' | 'bundle' | 'compare' | `pdf:${PdfTool}`
 export type WorkflowStep = { step: StepId; policy?: string }
 export type Workflow = { id: string; name: string; summary: string; steps: WorkflowStep[]; builtIn?: boolean }
 
@@ -14,6 +14,7 @@ export type Workflow = { id: string; name: string; summary: string; steps: Workf
 export const STEPS: Record<StepId, { module: ModuleId; tool?: PdfTool; name: string; hint: string }> = {
   redact: { module: 'redact', name: 'Redact', hint: 'Review the matches, then Apply and check. Add the result to your files, then go to the next step.' },
   clean: { module: 'clean', name: 'Clean before sharing', hint: 'Tick what to remove, then Clean and check. Add the result to your files, then go to the next step.' },
+  compare: { module: 'compare', name: 'Compare versions', hint: 'Choose the original and the revised version, compare them, then download the redline as Word with tracked changes, a marked-up PDF or a report.' },
   bundle: { module: 'bundle', name: 'Bundle', hint: 'The files this workflow made are already in the bundle. Add a cover and numbers, then build it.' },
   'pdf:organise': { module: 'pdf', tool: 'organise', name: 'Organise pages', hint: 'Reorder, turn or delete pages, then save a new PDF and add it to your files.' },
   'pdf:merge': { module: 'pdf', tool: 'merge', name: 'Merge', hint: 'Tick and order the files to merge, merge them, then add the result to your files.' },
@@ -41,11 +42,15 @@ export const BUILT_IN_WORKFLOWS: Workflow[] = [
     summary: 'Merge the papers into one PDF, add page numbers, mark it confidential, then make it small enough to email.',
     steps: [{ step: 'pdf:merge' }, { step: 'pdf:numbers' }, { step: 'pdf:watermark' }, { step: 'pdf:compress' }],
   },
+  {
+    id: 'contract', name: 'Contract review', builtIn: true,
+    summary: 'Compare two versions of a contract, check the changed numbers and dates, then export a redline: Word with tracked changes, a marked-up PDF or a report.',
+    steps: [{ step: 'compare' }],
+  },
 ]
 
 /** Workflows the handoff lists for modules still to come, shown so readers know they're planned. */
 export const COMING_WORKFLOWS = [
-  { name: 'Contract review', summary: 'Compare two versions and export a redline.', release: 3 },
   { name: 'Letters', summary: 'Mail merge into PDFs, then bundle or zip them.', release: 6 },
 ]
 
