@@ -96,6 +96,11 @@ export const MODULES: ModuleInfo[] = [
     summary: 'Documents in sections become one PDF with a cover, an index, page or Bates numbers, bookmarks and an evidence manifest of SHA-256 hashes.',
     types: ['pdf', 'png', 'jpeg', 'webp', 'docx'],
   },
+  {
+    id: 'compare', name: 'Compare versions', release: 'Release 3',
+    summary: 'Two versions of a Word file, PDF or text, side by side or as one redline: insertions, deletions, moved paragraphs, and changed numbers and dates picked out.',
+    types: ['docx', 'pdf', 'text', 'markdown'],
+  },
 ]
 
 /** The modules that can open a file of this type (the studio suggests them when a file is dropped, handoff §1). */

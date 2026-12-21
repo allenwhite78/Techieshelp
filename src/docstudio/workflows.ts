@@ -55,6 +55,7 @@ const STEP_TYPES: Record<ModuleId, string[]> = {
   clean: ['pdf', 'docx', 'xlsx', 'pptx', 'png', 'jpeg', 'webp'],
   pdf: ['pdf', 'png', 'jpeg', 'webp'],
   bundle: ['pdf', 'png', 'jpeg', 'webp', 'docx'],
+  compare: ['docx', 'pdf', 'text', 'markdown'],
 }
 export const stepTakes = (s: StepId, type: string) => STEP_TYPES[STEPS[s].module].includes(type)
 

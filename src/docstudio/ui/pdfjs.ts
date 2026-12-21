@@ -73,3 +73,31 @@ export const measureText: Measure = (text, font = 'sans-serif') => {
   ctx2d.font = `100px ${font}`
   return ctx2d.measureText(text).width
 }
+
+/**
+ * Compare versions: each page's text as lines (PDF.js items joined until an item ends a line), with each line's
+ * position, for rebuilding paragraphs (compare.ts pdfParagraphs).
+ */
+export async function pdfLines(doc: PdfDoc): Promise<{ text: string; y: number; height: number }[][]> {
+  const pages: { text: string; y: number; height: number }[][] = []
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i)
+    const tc = await page.getTextContent()
+    const lines: { text: string; y: number; height: number }[] = []
+    let cur: { text: string; y: number; height: number } | null = null
+    for (const it of tc.items) {
+      if (!('str' in it)) continue
+      const t = it as { str: string; hasEOL?: boolean; transform: number[]; height: number }
+      const y = t.transform[5]
+      // A new line when PDF.js says so, or when the baseline jumps (some PDFs never set hasEOL).
+      if (cur && Math.abs(cur.y - y) > Math.max(2, (t.height || cur.height) * 0.5)) { lines.push(cur); cur = null }
+      if (!cur) cur = { text: '', y, height: t.height || 0 }
+      cur.text += t.str
+      if (t.hasEOL) { lines.push(cur); cur = null }
+    }
+    if (cur) lines.push(cur)
+    pages.push(lines.filter((l) => l.text.trim()))
+    page.cleanup()
+  }
+  return pages
+}
