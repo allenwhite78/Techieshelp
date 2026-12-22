@@ -24,6 +24,8 @@ import Viewer from './Viewer'
 import Workbench from './Workbench'
 import Bundle from './Bundle'
 import Compare from './Compare'
+import Sign from './Sign'
+import type { AnswerSet } from '../forms'
 import { StepBar, WorkflowsPanel, type WorkflowRun } from './Workflows'
 import { STEPS, toWorkflow, type PdfTool, type Workflow } from '../workflows'
 import { BUILT_IN } from '../policy'
@@ -173,6 +175,9 @@ export default function DocumentStudioApp() {
   const savePolicy = async (pol: Policy) => { const p = await ensureProject(); await persist({ ...p, policies: [...(p.policies ?? []).filter((x) => x.name !== pol.name), pol] }) }
   const deletePolicy = async (name: string) => { const p = await ensureProject(); await persist({ ...p, policies: (p.policies ?? []).filter((x) => x.name !== name) }) }
 
+  const saveAnswers = async (a: AnswerSet) => { const p = await ensureProject(); await persist({ ...p, formAnswers: [...(p.formAnswers ?? []).filter((x) => x.name !== a.name), a] }) }
+  const deleteAnswers = async (name: string) => { const p = await ensureProject(); await persist({ ...p, formAnswers: (p.formAnswers ?? []).filter((x) => x.name !== name) }) }
+
   const newOne = async () => { await persist(newProject(uid(), now())); setTray([]); setSelected(null) }
   const rename = async () => { const p = projectRef.current; if (!p) return; const name = window.prompt('Project name', p.name)?.trim(); if (name) await persist({ ...p, name }) }
   const removeProject = async () => {
@@ -302,6 +307,8 @@ export default function DocumentStudioApp() {
             <Batch files={tray} settings={redactSettings} lists={redactLists} dpi={project?.settings.quality ?? 200} onReview={(id) => { setBatch(false); setSelected(id); setModule('redact') }} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setBatch(false)} />
           ) : redacting && current && module === 'compare' ? (
             <Compare key={current.id} file={current} tray={tray} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={stopRun} />
+          ) : redacting && current && module === 'sign' ? (
+            <Sign key={current.id} file={current} sets={project?.formAnswers ?? []} keeps={project ? storesData('documents', project) : false} onSaveSet={(s) => void saveAnswers(s)} onDeleteSet={(n) => void deleteAnswers(n)} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : redacting && current && module === 'bundle' ? (
             <Bundle key={current.id} file={current} tray={tray} only={!!run} pageSize={project?.settings.pageSize ?? 'A4'} onOutput={(f, steps) => void onOutput(f, steps)} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={stopRun} />
           ) : redacting && current && module === 'pdf' ? (
@@ -327,6 +334,7 @@ export default function DocumentStudioApp() {
                       </> : <span className="muted small">Add a file to start.</span>)
                       : m.id === 'clean' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('clean')}>Clean {current.name.length > 28 ? 'this file' : current.name}</button> : <span className="muted small">Add a file to start.</span>)
                       : m.id === 'compare' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('compare')}>Compare {current.name.length > 28 ? 'this file' : current.name} with another version</button> : <span className="muted small">Add two versions to start.</span>)
+                      : m.id === 'sign' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('sign')}>Fill or sign {current.name.length > 28 ? 'this PDF' : current.name}</button> : <span className="muted small">Add a PDF to start.</span>)
                       : m.id === 'bundle' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('bundle')}>Start a bundle</button> : <span className="muted small">Add documents to start.</span>)
                       : m.id === 'pdf' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('pdf')}>{current.type === 'pdf' ? `Open ${current.name.length > 28 ? 'this PDF' : current.name}` : 'Make a PDF from pictures'}</button> : <span className="muted small">Add a PDF or pictures to start.</span>)
                       : <span className="muted small">Coming in a later update.</span>}

@@ -141,7 +141,7 @@ describe('projects', () => {
     expect(libraryDetail(p)).toBe('3 files: 2 PDF, 1 Word')
   })
   it('suggests modules by type', () => {
-    expect(modulesFor('pdf').map((m) => m.id)).toEqual(['redact', 'clean', 'pdf', 'bundle', 'compare'])
+    expect(modulesFor('pdf').map((m) => m.id)).toEqual(['redact', 'clean', 'pdf', 'bundle', 'compare', 'sign'])
     expect(modulesFor('pptx').map((m) => m.id)).toEqual(['clean'])
     expect(modulesFor('eml').map((m) => m.id)).toEqual(['redact'])
     expect(modulesFor('docx').map((m) => m.id)).toEqual(['redact', 'clean', 'bundle', 'compare'])
