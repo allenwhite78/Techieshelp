@@ -11,6 +11,10 @@ import { STANDARDS as UuidUlid } from './UuidUlid.logic'
 import { STANDARDS as Dscp } from './Dscp.logic'
 import { STANDARDS as Ipv6 } from './Ipv6.logic'
 import { STANDARDS as PasswordPolicy } from './PasswordPolicy.logic'
+import { STANDARDS as HttpReference } from './HttpReference.data'
+import { STANDARDS as Jwt } from './Jwt.logic'
+import { STANDARDS as Ldap } from './Ldap.logic'
+import { STANDARDS as Semver } from './Semver.logic'
 
 export const TOOL_STANDARDS: Record<string, string[]> = {
   'cvss-calculator': Cvss,
@@ -21,6 +25,10 @@ export const TOOL_STANDARDS: Record<string, string[]> = {
   'dscp-qos-reference': Dscp,
   'ipv6-planner': Ipv6,
   'password-policy-checker': PasswordPolicy,
+  'http-reference': HttpReference,
+  'jwt-decoder': Jwt,
+  'ldap-filter-builder': Ldap,
+  'semver-range-tester': Semver,
   'studio:diagram': ['ArchiMate 3.2', 'ArchiMate 4', 'C4 model'],
   'studio:cloud-costs': ['FOCUS 1.0–1.5', 'AWS CUR 2.0'],
 }

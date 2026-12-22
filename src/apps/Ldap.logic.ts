@@ -1,4 +1,14 @@
+import type { Source } from './kit/sources'
+
 /** LDAP / Active Directory filter builder. */
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 4515 (LDAP filters)']
+export const SOURCES: Source[] = [
+  { label: 'Search filter syntax (Microsoft)', url: 'https://learn.microsoft.com/windows/win32/adsi/search-filter-syntax' },
+  { label: 'lockoutTime (Microsoft)', url: 'https://learn.microsoft.com/windows/win32/adschema/a-lockouttime' },
+  { label: 'lastLogonTimestamp (Microsoft)', url: 'https://learn.microsoft.com/windows/win32/adschema/a-lastlogontimestamp' },
+]
 
 export type ObjectType = 'user' | 'computer' | 'group' | 'contact' | 'any'
 export const OBJECT_FILTER: Record<ObjectType, string> = {
@@ -29,7 +39,7 @@ export type Cond = { key: CondKey; label: string; for: ObjectType[]; needs?: 'da
 export const CONDITIONS: Cond[] = [
   { key: 'disabled', label: 'Account is disabled', for: ['user', 'computer'] },
   { key: 'enabled', label: 'Account is enabled', for: ['user', 'computer'] },
-  { key: 'locked', label: 'Locked out (lockoutTime set)', for: ['user'], props: ['lockoutTime'] },
+  { key: 'locked', label: 'Locked out, now or since last sign-in (lockoutTime set)', for: ['user'], props: ['lockoutTime'] },
   { key: 'pwdNeverExpires', label: 'Password never expires', for: ['user'] },
   { key: 'pwdNotRequired', label: 'Password not required (PASSWD_NOTREQD)', for: ['user', 'computer'] },
   { key: 'inactive', label: 'No logon in the last N days', for: ['user', 'computer'], needs: 'days', placeholder: '90', props: ['lastLogonTimestamp'] },

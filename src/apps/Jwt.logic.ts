@@ -1,4 +1,13 @@
+import type { Source } from './kit/sources'
+
 /** JWT decoding and claim explanations. Decoding only: the signature is not verified. */
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 7519 (JWT)', 'RFC 7518 (algorithms)', 'RFC 9864 (Ed25519, Ed448)']
+export const SOURCES: Source[] = [
+  { label: 'JOSE algorithms (IANA)', url: 'https://www.iana.org/assignments/jose/jose.xhtml' },
+  { label: 'Entra ID access token claims', url: 'https://learn.microsoft.com/entra/identity-platform/access-token-claims-reference' },
+]
 
 export type Decoded = {
   header: Record<string, unknown>
@@ -18,7 +27,7 @@ export function decodeJwt(raw: string): { ok: true; jwt: Decoded } | { ok: false
   const token = raw.trim().replace(/^Bearer\s+/i, '').replace(/^["']|["']$/g, '')
   if (!token) return { ok: false, error: 'Paste a token' }
   const parts = token.split('.')
-  if (parts.length === 5) return { ok: false, error: 'This is an encrypted token (JWE). It can only be read with the recipient’s private key.' }
+  if (parts.length === 5) return { ok: false, error: 'This is an encrypted token (JWE). Only the recipient, who holds the key, can read it.' }
   if (parts.length !== 3) return { ok: false, error: `A JWT has three parts separated by dots; this has ${parts.length}.` }
   try {
     const header = JSON.parse(b64urlDecode(parts[0]))
@@ -49,8 +58,9 @@ export const CLAIMS: Record<string, string> = {
   preferred_username: 'Sign-in name',
   name: 'Display name',
   email: 'Email address',
-  appid: 'Client app ID (Entra ID v1 tokens)',
-  appidacr: 'How the app authenticated: 0 public, 1 secret, 2 certificate',
+  appid: 'Client app ID (Entra ID v1.0 tokens; azp in v2.0)',
+  appidacr: 'How the app authenticated: 0 public, 1 secret, 2 certificate (Entra ID v1.0 tokens)',
+  azpacr: 'How the app authenticated: 0 public, 1 secret, 2 certificate (Entra ID v2.0 tokens)',
   idp: 'Identity provider that authenticated the user',
   amr: 'Authentication methods used (e.g. pwd, mfa)',
   acr: 'Authentication context class',
@@ -62,18 +72,34 @@ export const CLAIMS: Record<string, string> = {
   hd: 'Google Workspace domain',
   client_id: 'Client app ID',
   cid: 'Client ID (Okta)',
-  uti: 'Token identifier (Entra ID)',
+  uti: 'Unique token identifier, like jti (Entra ID)',
+  unique_name: 'Name to display only, not to identify the user (Entra ID v1.0 tokens)',
+  acrs: 'Conditional Access authentication contexts the token satisfies (Entra ID)',
+  hasgroups: 'The user is in at least one group: ask Microsoft Graph for the list (Entra ID)',
+  idtyp: 'Token type: “app” for an app-only token (Entra ID, optional)',
+  rh: 'Internal to Entra ID: ignore it',
+  aio: 'Internal to Entra ID: ignore it',
   xms_cc: 'Client capabilities (Entra ID)',
 }
 
 export const ALG_NOTES: Record<string, string> = {
-  none: 'Unsigned token. Never accept it.',
+  none: 'Unsigned token. Never accept it: IANA lists it as deprecated.',
   HS256: 'Shared-secret signature (HMAC). Anyone who can verify it can also forge it.',
   HS384: 'Shared-secret signature (HMAC).',
   HS512: 'Shared-secret signature (HMAC).',
   RS256: 'RSA signature: verify with the issuer’s public key (JWKS).',
+  RS384: 'RSA signature: verify with the issuer’s public key (JWKS).',
+  RS512: 'RSA signature: verify with the issuer’s public key (JWKS).',
   PS256: 'RSA-PSS signature: verify with the issuer’s public key.',
-  ES256: 'Elliptic-curve signature: verify with the issuer’s public key.',
+  PS384: 'RSA-PSS signature: verify with the issuer’s public key.',
+  PS512: 'RSA-PSS signature: verify with the issuer’s public key.',
+  ES256: 'Elliptic-curve signature (P-256): verify with the issuer’s public key.',
+  ES384: 'Elliptic-curve signature (P-384): verify with the issuer’s public key.',
+  ES512: 'Elliptic-curve signature (P-521): verify with the issuer’s public key.',
+  ES256K: 'Elliptic-curve signature (secp256k1): verify with the issuer’s public key.',
+  'ML-DSA-44': 'Post-quantum signature (FIPS 204, RFC 9964): verify with the issuer’s public key.',
+  'ML-DSA-65': 'Post-quantum signature (FIPS 204, RFC 9964): verify with the issuer’s public key.',
+  'ML-DSA-87': 'Post-quantum signature (FIPS 204, RFC 9964): verify with the issuer’s public key.',
   Ed25519: 'Ed25519 signature: verify with the issuer’s public key.',
   Ed448: 'Ed448 signature: verify with the issuer’s public key.',
   EdDSA: 'Ed25519 or Ed448 signature: verify with the issuer’s public key. RFC 9864 (2025) deprecated this name; new tokens should say Ed25519 or Ed448.',

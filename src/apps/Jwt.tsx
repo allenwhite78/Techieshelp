@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Field, OutputBox, ToolBar, type ToolProps } from './kit'
-import { ALG_NOTES, CLAIMS, decodeJwt, isTimeClaim, timing, warningsFor } from './Jwt.logic'
+import { SourceLinks } from './kit/sources'
+import { ALG_NOTES, CLAIMS, LAST_CHECKED, SOURCES, decodeJwt, isTimeClaim, timing, warningsFor } from './Jwt.logic'
 
 const TOOL = 'jwt-decoder'
 // A harmless example token (not from any real system).
@@ -59,7 +60,7 @@ export default function Jwt(_: ToolProps) {
           </div>
         </>
       )}
-      <p className="note">Anyone can read a JWT’s contents: signing stops tampering, it doesn’t hide anything. Don’t put secrets in tokens, and treat a pasted token like a password until it expires.</p>
+      <p className="note">Anyone can read a JWT’s contents: signing stops tampering, it doesn’t hide anything. Don’t put secrets in tokens, and treat a pasted token like a password until it expires. Algorithms and Entra ID claims last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

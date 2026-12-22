@@ -1,7 +1,8 @@
 'use client'
 import { useState } from 'react'
 import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { CONDITIONS, buildFilter, ldapsearch, powershell, type CondKey, type ObjectType, type Selected } from './Ldap.logic'
+import { SourceLinks } from './kit/sources'
+import { CONDITIONS, LAST_CHECKED, SOURCES, buildFilter, ldapsearch, powershell, type CondKey, type ObjectType, type Selected } from './Ldap.logic'
 
 const TOOL = 'ldap-filter-builder'
 const PRESETS: { label: string; type: ObjectType; conds: Selected[] }[] = [
@@ -59,7 +60,7 @@ export default function Ldap({ query }: ToolProps) {
       <OutputBox tool={TOOL} label="LDAP filter" value={filter} filename="ldap-filter.txt" minRows={2} />
       <OutputBox tool={TOOL} label="PowerShell (ActiveDirectory module)" value={powershell(type, filter, s.base, active)} filename="ad-query.ps1" minRows={3} />
       <OutputBox tool={TOOL} label="ldapsearch (Linux)" value={ldapsearch(filter, s.base)} filename="ldapsearch.sh" minRows={2} />
-      <p className="note">Date conditions are calculated from today. lastLogonTimestamp only replicates every 9–14 days, so allow for that with “inactive” queries. Values are escaped per RFC 4515. Built in your browser.</p>
+      <p className="note">Date conditions are calculated from today. lastLogonTimestamp can be 9–14 days behind, and accounts that have never signed in don’t have it, so check “Never logged on” as well as “No logon”. lockoutTime clears only at the next successful sign-in, so it also finds accounts whose lockout has ended: Search-ADAccount -LockedOut lists the ones locked now. Values are escaped per RFC 4515. Built in your browser. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

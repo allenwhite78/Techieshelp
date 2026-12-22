@@ -44,6 +44,17 @@ describe('semver', () => {
     expect(sat('1.2.3-beta.4', '^1.2.3-beta.2')).toBe(true)
     expect(sat('2.0.0-rc.1', '^1.2.3')).toBe(false)
   })
+  it('with pre-releases included, a partial version starts at its first pre-release, as npm does', () => {
+    expect(sat('2.0.0-rc.1', '2.x', true)).toBe(true)
+    expect(sat('2.0.0-rc.1', '^2.0.0', true)).toBe(false)
+    expect(sat('2.0.0-rc.1', '1.x', true)).toBe(false)
+  })
+  it('refuses what npm refuses', () => {
+    for (const bad of ['01.2.3', '1.2.3-01', '1.2.3-a..b']) expect(parseVersion(bad), bad).toBeNull()
+    expect(parseVersion('1.2.3-01a')).not.toBeNull()
+    expect('error' in parseRange('1.x.2')).toBe(true)
+    expect(de('^1.x.2')).toBe('>=1.0.0 <2.0.0-0')
+  })
   it('errors and explanations', () => {
     expect('error' in parseRange('^1.2.3.4')).toBe(true)
     expect('error' in parseRange('banana')).toBe(true)
