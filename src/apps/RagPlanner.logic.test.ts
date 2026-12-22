@@ -19,7 +19,7 @@ describe('RAG planner', () => {
     const p = plan(DEFAULTS)
     expect(p.embedOnce).toBeCloseTo((180000 * 512 / 1e6) * 0.02, 6)
     expect(p.inputPerQuery).toBe(400 + 40 + 5 * 512)
-    expect(p.llmMonthly).toBeCloseTo(50000 * 3000 / 1e6 * 0.15 + 50000 * 350 / 1e6 * 0.6, 6)
+    expect(p.llmMonthly).toBeCloseTo(50000 * 3000 / 1e6 * 0.1 + 50000 * 350 / 1e6 * 0.5, 6)
     expect(p.perQuery).toBeCloseTo(p.monthly / 50000, 9)
   })
   it('gives advice', () => {

@@ -6,10 +6,10 @@ const base: Usage = { inputTokens: 1_000_000, outputTokens: 1_000_000, cachedPct
 
 describe('LLM cost estimator', () => {
   it('prices a million in and out at the list rate', () => {
-    expect(estimate(m('claude-sonnet-5-5'), { ...base, inputTokens: 50_000 }).perRequest).toBeCloseTo(0.1 + 10, 6)
+    expect(estimate(m('claude-sonnet-5-6'), { ...base, inputTokens: 50_000 }).perRequest).toBeCloseTo(0.1 + 10, 6)
   })
   it('applies cache-hit pricing to the cached share', () => {
-    const e = estimate(m('claude-sonnet-5-5'), { ...base, inputTokens: 1000, outputTokens: 0, cachedPct: 50 })
+    const e = estimate(m('claude-sonnet-5-6'), { ...base, inputTokens: 1000, outputTokens: 0, cachedPct: 50 })
     expect(e.perRequest).toBeCloseTo((500 * 2 + 500 * 0.1) / 1e6, 12)
   })
   it('halves everything with batch', () => {
@@ -24,8 +24,18 @@ describe('LLM cost estimator', () => {
     expect(estimate(m('gpt-6.2-sol'), { ...base, inputTokens: 272_000 }).longContext).toBe(false)
     expect(estimate(m('gpt-6.2-sol'), { ...base, inputTokens: 272_001 }).longContext).toBe(true)
   })
+  it('follows a published price change from its date', () => {
+    const u = { ...base, inputTokens: 1_000_000, outputTokens: 0 }
+    expect(estimate(m('gemini-3.8-flash'), u, '2026-12-31').perRequest).toBeCloseTo(0.75, 9)
+    expect(estimate(m('gemini-3.8-flash'), u, '2027-01-01').perRequest).toBeCloseTo(1.5, 9)
+    expect(estimate(m('gemini-3.8-flash'), { ...u, batch: true }, '2027-01-01').perRequest).toBeCloseTo(0.75, 9)
+  })
+  it('has unique keys, and cached input never costs more than fresh input', () => {
+    expect(new Set(MODELS.map((x) => x.key)).size).toBe(MODELS.length)
+    for (const x of MODELS) for (const r of [x, x.long, x.next]) if (r) expect(r.cached).toBeLessThanOrEqual(r.input)
+  })
   it('scales to monthly and annual', () => {
-    const e = estimate(m('gemini-3.5-flash'), { ...base, inputTokens: 1000, outputTokens: 100, requestsPerDay: 100, daysPerMonth: 30 })
+    const e = estimate(m('gemini-helium'), { ...base, inputTokens: 1000, outputTokens: 100, requestsPerDay: 100, daysPerMonth: 30 })
     expect(e.monthly).toBeCloseTo(e.perRequest * 3000, 9)
     expect(e.annual).toBeCloseTo(e.monthly * 12, 9)
     expect(e.monthlyTokens.input).toBe(3_000_000)

@@ -1,14 +1,25 @@
 // AI licence ROI: users × adoption × hours saved × loaded cost, against licence and enablement costs,
 // month by month with an adoption ramp. All prices are editable examples.
 
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+
+export const SOURCES: Source[] = [
+  { label: 'Microsoft: Microsoft 365 Copilot enterprise pricing (UK)', url: 'https://www.microsoft.com/en-gb/copilot/pricing/enterprise' },
+  { label: 'Microsoft: Copilot Business pricing (UK)', url: 'https://www.microsoft.com/en-gb/copilot/pricing/business' },
+  { label: 'OpenAI: ChatGPT Business', url: 'https://help.openai.com/en/articles/8792828-chatgpt-business-overview' },
+  { label: 'GitHub: Copilot licences', url: 'https://docs.github.com/en/billing/concepts/product-billing/github-copilot-licenses' },
+  { label: 'Anthropic: Claude plans', url: 'https://claude.com/pricing' },
+]
 
 export const PRESETS = [
   { key: 'm365-ent', label: 'Microsoft 365 Copilot (enterprise add-on)', price: 23.1, currency: '£', note: 'UK list price, annual commitment, ex VAT. Needs a qualifying Microsoft 365 plan.' },
-  { key: 'm365-bus', label: 'Microsoft 365 Copilot Business (up to 300 users)', price: 16.1, currency: '£', note: 'UK list price, annual commitment, ex VAT. Add-on to Business Basic, Standard or Premium.' },
-  { key: 'chatgpt', label: 'ChatGPT Business (standard seat)', price: 20, currency: '$', note: 'US$ list price per seat, billed annually; $25 billed monthly. Premium seats cost more.' },
-  { key: 'gh-bus', label: 'GitHub Copilot Business', price: 19, currency: '$', note: 'US$ per user per month. Usage beyond the included AI credits is billed separately.' },
-  { key: 'gh-ent', label: 'GitHub Copilot Enterprise', price: 39, currency: '$', note: 'US$ per user per month, GitHub Enterprise Cloud only.' },
+  { key: 'm365-bus', label: 'Microsoft 365 Copilot Business (up to 300 users)', price: 16.1, currency: '£', note: 'UK list price, annual commitment, ex VAT. Add-on to an eligible Business plan. Promotional price £13.80 for the first year if bought by 31 December 2026.' },
+  { key: 'chatgpt', label: 'ChatGPT Business (standard seat)', price: 20, currency: '$', note: 'US$ list price per seat, billed annually; $25 billed monthly. Premium seats are $100, or $125 monthly.' },
+  { key: 'claude-team', label: 'Claude Team (standard seat)', price: 20, currency: '$', note: 'US$ list price per seat plus tax, billed annually; $25 billed monthly. For 2 to 150 people. Premium seats are $100, or $125 monthly.' },
+  { key: 'gh-bus', label: 'GitHub Copilot Business', price: 19, currency: '$', note: 'US$ per user per month. Includes 1,900 AI credits a user; extra credits are $0.01 each.' },
+  { key: 'gh-ent', label: 'GitHub Copilot Enterprise', price: 39, currency: '$', note: 'US$ per user per month, GitHub Enterprise Cloud only. Includes 3,900 AI credits a user; extra credits are $0.01 each.' },
 ] as const
 
 export type Inputs = {

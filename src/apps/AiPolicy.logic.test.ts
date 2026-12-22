@@ -28,7 +28,7 @@ describe('AI acceptable use policy', () => {
     const s = { ...SAMPLE, tools: [{ name: 'X', status: 'approved' as const, maxData: 'restricted' as const, personal: true, notes: '' }], review: [], prohibited: [] }
     const t = checks(s).map((c) => c.text).join(' ')
     expect(t).toMatch(/allows Restricted data/)
-    expect(t).toMatch(/Article 22/)
+    expect(t).toMatch(/Articles 22A to 22D/)
     expect(t).toMatch(/Credentials/)
   })
   it('is clean for the sample', () => {

@@ -5,9 +5,9 @@
  */
 import type { Source } from './kit/sources'
 import { LAST_CHECKED as AiActChecked, SOURCES as AiActSources } from './AiAct.logic'
-import { LAST_CHECKED as AiModelChecked } from './AiModel.data'
-import { LAST_CHECKED as AiPolicyChecked } from './AiPolicy.logic'
-import { LAST_CHECKED as AiRoiChecked } from './AiRoi.logic'
+import { LAST_CHECKED as AiModelChecked, SOURCES as AiModelSources } from './AiModel.data'
+import { LAST_CHECKED as AiPolicyChecked, SOURCES as AiPolicySources } from './AiPolicy.logic'
+import { LAST_CHECKED as AiRoiChecked, SOURCES as AiRoiSources } from './AiRoi.logic'
 import { LAST_CHECKED as CaPlannerChecked, SOURCES as CaPlannerSources } from './CaPlanner.logic'
 import { LAST_CHECKED as CertPathChecked } from './CertPath.data'
 import { LAST_CHECKED as CloudNamingChecked, SOURCES as CloudNamingSources } from './CloudNaming.logic'
@@ -37,7 +37,7 @@ import { LAST_CHECKED as ObsCostChecked, SOURCES as ObsCostSources } from './Obs
 import { LAST_CHECKED as PowerShellBuilderChecked, SOURCES as PowerShellBuilderSources } from './PowerShellBuilder.logic'
 import { LAST_CHECKED as PstiChecked, SOURCES as PstiSources } from './Psti.logic'
 import { LAST_CHECKED as QueryCostChecked, SOURCES as QueryCostSources } from './QueryCost.logic'
-import { LAST_CHECKED as RagPlannerChecked } from './RagPlanner.logic'
+import { LAST_CHECKED as RagPlannerChecked, SOURCES as RagPlannerSources } from './RagPlanner.logic'
 import { LAST_CHECKED as RetentionChecked, SOURCES as RetentionSources } from './Retention.logic'
 import { LAST_CHECKED as RetryChecked, SOURCES as RetrySources } from './Retry.logic'
 import { LAST_CHECKED as SyntheticChecked } from './Synthetic.logic'
@@ -52,9 +52,9 @@ export type ToolSources = { lastChecked: string; sources: Source[] }
 
 export const TOOL_SOURCES: Record<string, ToolSources> = {
   'eu-ai-act-classifier': { lastChecked: AiActChecked, sources: AiActSources },
-  'ai-model-selector': { lastChecked: AiModelChecked, sources: [] },
-  'ai-acceptable-use-policy': { lastChecked: AiPolicyChecked, sources: [] },
-  'ai-roi-calculator': { lastChecked: AiRoiChecked, sources: [] },
+  'ai-model-selector': { lastChecked: AiModelChecked, sources: AiModelSources },
+  'ai-acceptable-use-policy': { lastChecked: AiPolicyChecked, sources: AiPolicySources },
+  'ai-roi-calculator': { lastChecked: AiRoiChecked, sources: AiRoiSources },
   'ca-planner': { lastChecked: CaPlannerChecked, sources: CaPlannerSources },
   'cert-path-planner': { lastChecked: CertPathChecked, sources: [] },
   'cloud-naming': { lastChecked: CloudNamingChecked, sources: CloudNamingSources },
@@ -83,7 +83,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'powershell-builder': { lastChecked: PowerShellBuilderChecked, sources: PowerShellBuilderSources },
   'psti-readiness': { lastChecked: PstiChecked, sources: PstiSources },
   'query-cost-estimator': { lastChecked: QueryCostChecked, sources: QueryCostSources },
-  'rag-planner': { lastChecked: RagPlannerChecked, sources: [] },
+  'rag-planner': { lastChecked: RagPlannerChecked, sources: RagPlannerSources },
   'data-retention-planner': { lastChecked: RetentionChecked, sources: RetentionSources },
   'integration-retry-builder': { lastChecked: RetryChecked, sources: RetrySources },
   'synthetic-check-planner': { lastChecked: SyntheticChecked, sources: [] },

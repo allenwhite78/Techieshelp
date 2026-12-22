@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
-import { ADOPT_GRID, DEFAULTS, LAST_CHECKED, PRESETS, checks, csv, fmtMoney, grid, hourly, summary, tornado, type Inputs, type Month } from './AiRoi.logic'
+import { Field, OutputBox, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { ADOPT_GRID, DEFAULTS, LAST_CHECKED, PRESETS, SOURCES, checks, csv, fmtMoney, grid, hourly, summary, tornado, type Inputs, type Month } from './AiRoi.logic'
 
 const TOOL = 'ai-roi-calculator'
 
@@ -119,7 +119,7 @@ export default function AiRoi({ query }: ToolProps) {
       </table></div>
       <OutputBox tool={TOOL} label="All months (CSV)" value={csv(s)} filename="ai-roi.csv" mime="text/csv" minRows={4} />
 
-      <p className="note">Value = active users × hours saved × working weeks × share turned into value × loaded hourly cost. It counts productive time, not cash: unless freed time is used for work that earns or saves money, the finance team will treat it as a soft benefit. Licence prices are list examples, last checked {LAST_CHECKED}; check your agreement. For a full option comparison with NPV, use the <Link href="/apps/business-case-builder">business case builder</Link>.</p>
+      <p className="note">Value = active users × hours saved × working weeks × share turned into value × loaded hourly cost. It counts productive time, not cash: unless freed time is used for work that earns or saves money, the finance team will treat it as a soft benefit. Licence prices are list examples, last checked {LAST_CHECKED}; check your agreement. For a full option comparison with NPV, use the <Link href="/apps/business-case-builder">business case builder</Link>.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }
