@@ -16,7 +16,7 @@ export const SiteSettings: GlobalConfig = {
           label: 'Brand',
           fields: [
             { name: 'siteName', type: 'text', defaultValue: 'Techies Help', required: true },
-            { name: 'tagline', type: 'text', defaultValue: 'Tools that save you an afternoon.' },
+            { name: 'tagline', type: 'text', defaultValue: 'Tools that save an afternoon. Studios that save a week.' },
             {
               name: 'description',
               type: 'textarea',
@@ -101,7 +101,7 @@ export const SiteSettings: GlobalConfig = {
           label: 'Homepage',
           fields: [
             { name: 'heroEyebrow', type: 'text', defaultValue: 'Free tools · honest insight · no sign-up' },
-            { name: 'heroTitle', type: 'text', defaultValue: 'Tools that save you an afternoon.' },
+            { name: 'heroTitle', type: 'text', defaultValue: 'Tools that save an afternoon. Studios that save a week.' },
             {
               name: 'heroSubtitle',
               type: 'textarea',

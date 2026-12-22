@@ -2225,7 +2225,7 @@ export interface ImprovementTask {
    */
   contactEmail?: string | null;
   /**
-   * One open task per guide + step + signal.
+   * One open task per guide and source page, or per guide, step and signal.
    */
   dedupeKey?: string | null;
   status: 'open' | 'inProgress' | 'done' | 'dismissed';

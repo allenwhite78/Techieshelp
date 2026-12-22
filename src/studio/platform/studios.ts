@@ -16,7 +16,7 @@ export type StudioStatus = 'live' | 'next' | 'planned'
 export type StudioInfo = {
   id: StudioId
   name: string
-  /** One line: the job it does (and, where fair, what it replaces). */
+  /** One line: what you get from it (the home page cards, the menu and `/studios` all show this). */
   tagline: string
   /** A short glyph for menus and cards (decorative; the name carries the meaning). */
   icon: string
@@ -25,6 +25,8 @@ export type StudioInfo = {
   /** The landing page (indexed; holds the SEO). */
   landing: string
   status: StudioStatus
+  /** Shown as a "Beta" label beside the name. */
+  beta?: boolean
   /**
    * Default for the per-project "Store data in this browser" switch (handoff §0.4): on where the project *is* the
    * data the reader made (diagrams, stacks), off where it holds a reader's own export (bills, tenant data).
@@ -41,7 +43,7 @@ export const STUDIOS: StudioInfo[] = [
   {
     id: 'diagram',
     name: 'Diagram Studio',
-    tagline: 'Architecture diagrams in C4, ArchiMate and cloud icons, with Word and PowerPoint export',
+    tagline: 'Go from a blank page to an AWS, Azure, C4 or ArchiMate diagram, ready for Word and PowerPoint',
     icon: '◇',
     app: '/studio',
     landing: '/diagram-studio',
@@ -51,7 +53,7 @@ export const STUDIOS: StudioInfo[] = [
   {
     id: 'it-calendar',
     name: 'IT Calendar',
-    tagline: 'End-of-support, release and compliance dates for the products you run, on one timeline',
+    tagline: 'Know what loses support and when, for the products you run, on one timeline',
     icon: '▦',
     app: '/studio/it-calendar',
     landing: '/apps/it-deadline-calendar',
@@ -74,13 +76,14 @@ export const STUDIOS: StudioInfo[] = [
   {
     id: 'cloud-costs',
     name: 'Cloud Cost Explorer',
-    tagline: 'Beta: explore AWS, Azure, Google Cloud and Oracle bills in your browser, month after month, without uploading them',
+    tagline: 'See why your AWS, Azure, Google Cloud or Oracle bill changed, month after month, without uploading it',
     icon: '£',
     app: '/studio/cloud-costs',
     landing: '/apps/cloud-cost-explorer',
     // Launched as Beta on Chalks' visual review (15 Dec 2026, 15:31 UK: "they look great"). Beta until a real bill of
     // each supported format has reconciled (premium studios handoff, amendment C).
     status: 'live',
+    beta: true,
     storeDataByDefault: false,
   },
   {
@@ -88,7 +91,7 @@ export const STUDIOS: StudioInfo[] = [
     // (19 Dec 2026, 10:20 UK: "The launch document studio is done").
     id: 'documents',
     name: 'Document Studio',
-    tagline: 'Redact and clean documents in your browser: nothing is uploaded, and there’s no AI',
+    tagline: 'Redact, clean, combine and compare documents without uploading them, and with no AI',
     icon: '▤',
     app: '/studio/documents',
     landing: '/document-studio',
@@ -99,6 +102,8 @@ export const STUDIOS: StudioInfo[] = [
 
 /** Studios that keep projects (the library's type filter and the store-data switch only consider these). */
 export const projectStudios = (list: StudioInfo[] = STUDIOS) => list.filter((s) => s.projects !== false)
+/** The app studios shown as large cards on the home page: every live one except listings such as Patch Tuesday. */
+export const appStudios = (list: StudioInfo[] = STUDIOS) => liveStudios(list).filter((s) => !isListingOnly(s))
 /** A studio whose app is its own landing page (only a listing, so menus show one link, not "Open" and "About"). */
 export const isListingOnly = (s: StudioInfo) => s.app === s.landing
 export const studioById = (id: StudioId, list: StudioInfo[] = STUDIOS): StudioInfo | undefined => list.find((s) => s.id === id)

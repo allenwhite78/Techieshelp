@@ -19,7 +19,7 @@ export async function GET() {
     '',
     `> ${i.llmsIntro || s.description}`,
     '',
-    'Free browser-based tools, animated walkthroughs and practitioner-written analysis for IT engineers, sysadmins and solution architects. Sponsored content is always labelled.',
+    'Tools that save an afternoon. Studios that save a week. Free browser-based tools, animated walkthroughs and practitioner-written analysis for IT engineers, sysadmins and solution architects. Sponsored content is always labelled.',
     '',
     'Each tool, walkthrough and article below links to a clean Markdown version of its page. The HTML page is the same URL without `.md`.',
     '',
