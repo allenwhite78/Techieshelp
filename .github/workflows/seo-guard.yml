@@ -42,11 +42,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
+        env:
+          NODE_ENV: development
       # Fails on a known high or critical flaw in anything we ship. Clear it with an update or an override in
       # package.json; what's left (moderate, build-time only) is listed in the security hardening PR.
       - run: npm audit --omit=dev --audit-level=high
-        env:
-          NODE_ENV: development
       # Unit tests and lint on every pull request (before, they only ran after merge in docker-image.yml).
       - name: Unit tests
         run: npx vitest run
