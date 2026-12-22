@@ -103,6 +103,18 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   plan_oncall_rota: [{ start: '2026-12-21', weeks: 3, people: [{ name: 'Ann', away: ['2026-12-24..2026-12-28'] }, { name: 'Bo' }, { name: 'Cy' }], weekdayAllowance: 20 }, ['| 2026-12-21 | 2026-12-27 | Bo |', '## Fairness']],
   build_business_case: [{ title: 'Replace file servers', options: [{ name: 'Do nothing', runPerYear: 50000 }, { name: 'SharePoint', upfront: 40000, runPerYear: 20000, benefitPerYear: 10000 }] }, ['We recommend **SharePoint**', '£106,923', 'optimism bias']],
   write_log_query: [{ source: 'web_access', filters: [{ field: 'status', op: '>=', value: '500' }], calculate: 'count', groupBy: 'host', timeBucket: '5m' }, ['| summarize Result = count() by bin(TimeGenerated, 5m), host', 'by bin(5m) as time, host', '| sort time asc', 'FROM web_access']],
+  estimate_battery_life: [{ battery: 'cr2032', targetYears: 5 }, ['Estimated life:', 'By reporting interval:', '(peak current is too high for it)', /For 5 years|isn’t possible/]],
+  lorawan_airtime: [{ payloadBytes: 12, sendEveryMinutes: 15 }, ['EU868 (Europe, UK): 12 bytes', '| DR5 SF7/125 | 61.7 ms |', '| DR0 SF12/125 | 1,482.8 ms |', 'over TTN fair use']],
+  rf_link_budget: [{ radio: 'ble1m', environment: 'office', distanceMetres: 500, walls: { brick: 2 } }, ['the link won’t work', 'including 16 dB for walls', 'UK/EU limit for this band: 20 dBm']],
+  estimate_iot_data: [{ devices: 100, interval: 10, proto: 'mqtt-tcp' }, ['100 device(s), a reading every 10 s', 'Same data over each protocol', 'clear text']],
+  decode_modbus: [{ registers: '0x0000 0x4148', expected: 12.5 }, ['| CDAB | 12.5 |', 'Matches 12.5: float32 in CDAB order']],
+  build_modbus_request: [{ reference: 40108, quantity: 3, unit: 17 }, ['Function 3 (Read holding registers), unit 17, wire address 107', 'RTU: 11 03 00 6B 00 03 76 87', 'TCP: 00 01 00 00 00 06 11 03 00 6B 00 03']],
+  fibre_link_budget: [{ optic: '10g-sr', fibre: 'OM3', metres: 280, connectors: 4 }, ['Over budget by 0.24 dB', 'against a limit of 2.6 dB', '280 m of 300 m', '1000BASE-SX']],
+  plan_capacity: [{ users: 20000, azs: 3 }, ['Instances:', 'in each of 3 zone(s)', 'if a zone fails', 'minReplicas:', 'Assumed, because you didn’t say']],
+  rank_automation: [{ tasks: [{ name: 'Starter accounts', timesPerMonth: 25, minutesEach: 45, hoursToAutomate: 40 }, { name: 'Yearly report', timesPerMonth: 0.08, minutesEach: 60, hoursToAutomate: 40 }] }, ['| 1 | Starter accounts |', 'Not worth automating on time alone: Yearly report']],
+  cloud_unit_cost: [{ unit: 'order', volumePerMonth: 1000, growthPctPerMonth: 10, targetPerUnit: 1.5, costs: [{ service: 'Compute', monthly: 1000, fixedPct: 50 }, { service: 'Support', monthly: 1000, fixedPct: 100 }] }, ['£2.00 per order now (£1.50 fixed, £0.50 variable), from £2,000.00 a month', '1,500 orders', '| 12 |']],
+  build_sla: [{ service: 'Customer portal', teams: [{ name: 'Web team', kind: 'resolver', priorities: { P1: { responseMinutes: 15, resolveHours: 6 }, P2: { responseMinutes: 30, resolveHours: 5 }, P3: { responseMinutes: 60, resolveHours: 8 }, P4: { responseMinutes: 60, resolveHours: 40 } } }] }, ['# Service Level Agreement: Customer portal', '# Operational Level Agreement: Web team', 'P1: the OLAs add up to 6.25 hours but the SLA promises 4 hours']],
+  build_data_contract: [{ name: 'Store orders', schema: 'CREATE TABLE orders (order_id uuid PRIMARY KEY, email text NOT NULL, total numeric(10,2))', owner: 'Retail', ownerEmail: 'data@contoso.example.com', columns: [{ name: 'total', description: 'Order total in GBP' }], rules: [{ kind: 'unique', column: 'order_id' }] }, ['apiVersion: v3.2.0', 'store_orders', 'Order total in GBP', 'Marked as personal data, partly from column names: email']],
   generate_gitignore: [{ templates: ['node', 'python'], extra: '*.secret' }, ['node_modules/', '__pycache__/', '# Project-specific', '*.secret']],
 }
 
@@ -128,5 +140,15 @@ describe('document builders explain bad input', () => {
     expect(await call('check_raci', { roles: ['Ops'], tasks: [{ name: 'Patch', codes: ['R', 'A'] }] })).toMatch(/^Error: "Patch" has 2 code/)
     expect(await call('write_adr', { title: 'x', options: [{ name: 'A' }], chosen: 'B' })).toMatch(/^Error: chosen "B"/)
     expect(await call('infer_schema', { sample: 'hello' })).toMatch(/^Error:/)
+  })
+  it('says what is wrong with engineering inputs', async () => {
+    expect(await call('build_modbus_request', { reference: 30001, values: [1] })).toBe('Error: input registers are read-only')
+    expect(await call('build_modbus_request', { address: 0, values: [70000] })).toBe('Error: 70000 doesn’t fit in uint16')
+    expect(await call('build_modbus_request', { address: 0, functionCode: 6, values: [1, 2] })).toMatch(/use 16 for 2/)
+    expect(await call('decode_modbus', {})).toBe('Error: give registers or a frame')
+    expect(await call('decode_modbus', { frame: '11 03 00 6B 00 03 76 88' })).toMatch(/CRC doesn’t match/)
+    expect(await call('build_data_contract', { name: 'x', schema: 'create table t (a int)', columns: [{ name: 'b' }] })).toBe('Error: "b" isn’t a column in the schema: a')
+    expect(await call('plan_capacity', { cpuMsPerRequest: 0 })).toMatch(/^Error:/)
+    expect(await call('estimate_battery_life', { reportEveryMinutes: 0.001 })).toMatch(/awake for longer/)
   })
 })

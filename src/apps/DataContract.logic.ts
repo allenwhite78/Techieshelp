@@ -112,7 +112,10 @@ export function importColumns(text: string): { columns: Column[]; error?: string
   if (inf.errors.length && !inf.fields.length) return { columns: [], error: inf.errors[0] }
   const columns = inf.fields.map((f, i) => {
     const pk = i === 0 && /(^id$|_id$|Id$)/.test(f.name) && f.unique && !f.nullable
-    return col(f.name, fromKind(f), { required: !f.nullable && !f.optional, unique: f.unique && inf.records > 1, pk, pii: guessPii(f.name), classification: guessPii(f.name) ? 'confidential' : 'internal', example: f.samples[0] ?? '' })
+    const pii = guessPii(f.name)
+    // A contract is shared widely, so a value from a column that looks personal is never copied into it. Only the key
+    // is promised to be unique: other columns can look unique in a small sample by chance.
+    return col(f.name, fromKind(f), { required: !f.nullable && !f.optional, unique: pk, pk, pii, classification: pii ? 'confidential' : 'internal', example: pii ? '' : (f.samples[0] ?? '') })
   })
   return { columns }
 }

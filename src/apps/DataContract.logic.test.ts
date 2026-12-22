@@ -102,4 +102,8 @@ describe('server block', () => {
     expect(doc.description.purpose).toBe('')
     expect(doc.schema[0].properties).toEqual([])
   })
+  it('never copies a personal value from sample data into the contract, or promises uniqueness by chance', () => {
+    const { columns } = importColumns('order_id,email,total\n1,ann@contoso.com,10.5\n2,bo@contoso.com,11')
+    expect(columns.map((c) => [c.name, c.unique, c.example])).toEqual([['order_id', true, '1'], ['email', false, ''], ['total', false, '10.5']])
+  })
 })
