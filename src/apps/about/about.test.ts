@@ -11,7 +11,7 @@ describe('About panel data', () => {
   it('has a release date for the tools and studios, and never a made-up review date', () => {
     expect(aboutTool('cidr-planner').released).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(aboutTool('studio:diagram').released).toMatch(/^2026-/)
-    expect(aboutTool('cidr-planner').reviewed).toBeUndefined()
+    expect(aboutTool('regex-tester').reviewed).toBeUndefined()
     expect(aboutTool('data-contract-generator').reviewed).toMatch(/2026/)
     expect(aboutTool('no-such-tool')).toEqual({ ...none, released: undefined, reviewed: undefined, tested: undefined, historyUrl: undefined })
     expect(aboutTool(null).released).toBeUndefined()

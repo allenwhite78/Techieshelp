@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Field, OutputBox, Segmented, ToolBar, useDebounced, useUrlState, type ToolProps } from './kit'
-import { ALGOS, decode, digest, encode, extractHash, guessAlgo, type Algo, type Codec } from './Hash.logic'
+import { SourceLinks } from './kit/sources'
+import { ALGOS, LAST_CHECKED, SOURCES, decode, digest, encode, extractHash, guessAlgo, type Algo, type Codec } from './Hash.logic'
 
 const TOOL = 'hash-encoding-suite'
 const MAX_FILE = 1024 ** 3 // 1 GB: Web Crypto needs the whole file in memory
@@ -19,7 +20,7 @@ export default function Hash({ query }: ToolProps) {
         {tab === 'text' && <TextHash />}
         {tab === 'codec' && <Codecs codec={s.codec as Codec} dir={s.dir as 'encode' | 'decode'} set={set} />}
       </div>
-      <p className="note">Everything runs in your browser: files are read locally and never uploaded. MD5 and SHA-1 are fine for spotting corrupted downloads but broken for security; use SHA-256 or better.</p>
+      <p className="note">Everything runs in your browser: files are read locally and never uploaded. MD5 and SHA-1 are fine for spotting corrupted downloads but broken for security; use SHA-256 or better. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

@@ -92,4 +92,28 @@ d('translations', () => {
     expect('schtasks' in daily && daily.schtasks).toContain('/SC DAILY /ST 02:00')
     expect('error' in toWindows(P('0 9,17 * * *'), 'x', 'x')).toBe(true)
   })
+  it('needs both day fields when one starts with *, as crontab(5) says', () => {
+    // Debian's own example: midnight on Sundays that fall on an odd date
+    const s = parseCron('0 0 */2 * sun') as Spec
+    expect(nextRuns(s, new Date(2026, 11, 22), 2).map((d) => d.getDate())).toEqual([27, 3])
+    expect(describe(s)).toMatch(/but only on Sundays/)
+    expect(toSystemd(s).caveat).toBeUndefined()
+    expect(toSystemd(parseCron('0 0 1 * mon') as Spec).caveat).toMatch(/EITHER/)
+  })
+  it('says when a step starts again, and refuses a drifting Windows task', () => {
+    expect(describe(parseCron('*/7 * * * *') as Spec)).toBe('Every 7 minutes, starting again at the top of each hour')
+    expect(describe(parseCron('*/45 * * * *') as Spec)).toBe('At minutes 0 and 45 of every hour')
+    expect(describe(parseCron('0 */5 * * *') as Spec)).toMatch(/starting again at midnight/)
+    expect(toWindows(parseCron('*/7 * * * *') as Spec, 'x.cmd', 't')).toHaveProperty('error')
+    expect(toWindows(parseCron('*/15 * * * *') as Spec, 'x.cmd', 't')).toHaveProperty('ps')
+  })
+  it('writes weekdays systemd accepts', () => {
+    expect(toSystemd(parseCron('0 6 * * 0-2') as Spec).onCalendar).toBe('Mon,Tue,Sun *-*-* 06:00:00')
+    expect(toSystemd(parseCron('0 6 * * */2') as Spec).onCalendar).toBe('Tue,Thu,Sat,Sun *-*-* 06:00:00')
+    expect(toSystemd(parseCron('0 6 * * 1-5') as Spec).onCalendar).toBe('Mon..Fri *-*-* 06:00:00')
+  })
+  it('can work on a UTC clock whatever the computer is set to', () => {
+    const s = parseCron('0 9 * * *') as Spec
+    expect(nextRuns(s, new Date('2026-07-01T12:00:00Z'), 2, 'UTC').map((x) => x.toISOString())).toEqual(['2026-07-02T09:00:00.000Z', '2026-07-03T09:00:00.000Z'])
+  })
 })

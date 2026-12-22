@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 import { SAMPLE_HEADERS } from '../apps/HeaderAnalyzer.logic'
 import { SAMPLE_CERT, SAMPLE_CSR } from '../apps/CertToolkit.samples'
-import { MCP_TOOLS } from './tools'
+import { MCP_TOOLS, clockIn } from './tools'
 import * as Secrets from '../apps/SecretsScanner.logic'
 
 /** One realistic call per tool, through the same input schema the MCP server uses (so defaults apply). */
@@ -150,5 +150,14 @@ describe('document builders explain bad input', () => {
     expect(await call('build_data_contract', { name: 'x', schema: 'create table t (a int)', columns: [{ name: 'b' }] })).toBe('Error: "b" isn’t a column in the schema: a')
     expect(await call('plan_capacity', { cpuMsPerRequest: 0 })).toMatch(/^Error:/)
     expect(await call('estimate_battery_life', { reportEveryMinutes: 0.001 })).toMatch(/awake for longer/)
+  })
+})
+
+describe('clocks', () => {
+  it('reads the time in the zone the caller names, and leaves other labels alone', () => {
+    const now = new Date('2026-07-01T20:30:00Z')
+    expect([clockIn('UTC', now), clockIn('Europe/London', now)].map((d) => d.getHours())).toEqual([20, 21])
+    expect(clockIn('UK time', now)).toBe(now)
+    expect(clockIn('Not/AZone', now)).toBe(now)
   })
 })

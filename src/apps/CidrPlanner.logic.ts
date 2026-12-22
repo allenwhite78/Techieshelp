@@ -1,5 +1,15 @@
 /** Pure IPv4 / CIDR logic for the CIDR & Subnet Planner. No framework code — unit tested. */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 4632 (CIDR)', 'RFC 1918 (private addresses)']
+export const SOURCES: Source[] = [
+  { label: 'Special-purpose addresses (IANA)', url: 'https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml' },
+  { label: 'AWS subnet sizing', url: 'https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html' },
+  { label: 'Azure IP address planning', url: 'https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/plan-for-ip-addressing' },
+]
+
 export type Platform = 'azure' | 'aws' | 'generic'
 export const PLATFORM: Record<Platform, { label: string; reserved: number; firstOffset: number; minPrefix: number; note: string }> = {
   azure: { label: 'Azure VNet', reserved: 5, firstOffset: 4, minPrefix: 29, note: 'Azure reserves 5 IPs per subnet (network, gateway, 2× DNS, broadcast). Smallest subnet /29.' },
@@ -94,6 +104,25 @@ export function decodeReqs(s: string): Req[] {
     .slice(0, 64)
 }
 
+/** Special-purpose blocks from the IANA registry, plus multicast and reserved space. */
+const SPECIAL: [cidr: string, label: string][] = [
+  ['0.0.0.0/8', '“This network” (RFC 791)'], ['10.0.0.0/8', 'Private (RFC 1918)'], ['100.64.0.0/10', 'Shared / CGNAT (RFC 6598)'], ['127.0.0.0/8', 'Loopback'], ['169.254.0.0/16', 'Link-local (APIPA)'],
+  ['172.16.0.0/12', 'Private (RFC 1918)'], ['192.0.0.0/24', 'IETF protocol assignments (RFC 6890)'], ['192.0.2.0/24', 'Documentation (RFC 5737)'], ['192.168.0.0/16', 'Private (RFC 1918)'], ['198.18.0.0/15', 'Benchmark testing (RFC 2544)'],
+  ['198.51.100.0/24', 'Documentation (RFC 5737)'], ['203.0.113.0/24', 'Documentation (RFC 5737)'], ['224.0.0.0/4', 'Multicast'], ['240.0.0.0/4', 'Reserved'],
+]
+function addressKind(c: Cidr): string {
+  const end = c.base + size(c.prefix) - 1
+  const partly = new Set<string>()
+  for (const [cidr, label] of SPECIAL) {
+    const s = parseCidr(cidr) as Cidr
+    const sEnd = s.base + size(s.prefix) - 1
+    if (s.base <= c.base && sEnd >= end) return label
+    if (s.base >= c.base && sEnd <= end) partly.add(label)
+  }
+  if (!partly.size) return 'Public'
+  return partly.size > 2 ? 'Mixed: public and several special-purpose ranges' : `Mixed: public, and ${[...partly].join(' and ')}`
+}
+
 /** Everything about a single network, like a classic subnet calculator. */
 export function subnetInfo(c: Cidr) {
   const total = size(c.prefix)
@@ -104,15 +133,7 @@ export function subnetInfo(c: Cidr) {
   const first = p31or32 ? c.base : c.base + 1
   const last = p31or32 ? broadcast : broadcast - 1
   const usableHosts = c.prefix === 32 ? 1 : c.prefix === 31 ? 2 : total - 2
-  const o = c.base >>> 24, o2 = (c.base >>> 16) & 255
-  const kind =
-    o === 10 || (o === 172 && o2 >= 16 && o2 <= 31) || (o === 192 && o2 === 168) ? 'Private (RFC 1918)'
-    : o === 100 && o2 >= 64 && o2 <= 127 ? 'Shared / CGNAT (RFC 6598)'
-    : o === 127 ? 'Loopback'
-    : o === 169 && o2 === 254 ? 'Link-local (APIPA)'
-    : o >= 224 && o <= 239 ? 'Multicast'
-    : o >= 240 ? 'Reserved'
-    : 'Public'
+  const kind = addressKind(c)
   const bin = (n: number) => [24, 16, 8, 0].map((s) => ((n >>> s) & 255).toString(2).padStart(8, '0')).join('.')
   return {
     network: intToIp(c.base),

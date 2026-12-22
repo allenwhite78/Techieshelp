@@ -31,4 +31,9 @@ describe('hash and encoding suite', () => {
     expect(decode('base64', '***').ok).toBe(false)
     expect(decode('url', '%E0%A4%A').ok).toBe(false)
   })
+  it('encodes long text without overflowing the stack', () => {
+    const long = 'é'.repeat(300_000)
+    const d = decode('base64', encode('base64', long))
+    expect(d.ok && d.value === long).toBe(true)
+  })
 })

@@ -1,5 +1,13 @@
 /** IPv4 route summarisation: exact minimal CIDR cover and a single supernet. Pure functions. */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 4632 (CIDR)']
+export const SOURCES: Source[] = [
+  { label: 'RFC 4632: classless routing (CIDR)', url: 'https://www.rfc-editor.org/rfc/rfc4632' },
+]
+
 export type Net = { start: number; prefix: number; text: string }
 export type Parsed = { nets: Net[]; errors: { line: number; text: string; msg: string }[]; fixed: { from: string; to: string }[] }
 

@@ -1,6 +1,7 @@
 'use client'
 import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { METRICS_31, METRICS_40, TEMPORAL_31, V31_DEFAULT, V40_DEFAULT, firstCalculator40, parse31, score31, severity, vector31, vector40, type Metric, type V31, type V40 } from './Cvss.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, METRICS_31, SOURCES, METRICS_40, TEMPORAL_31, V31_DEFAULT, V40_DEFAULT, firstCalculator40, parse31, score31, severity, vector31, vector40, type Metric, type V31, type V40 } from './Cvss.logic'
 
 const TOOL = 'cvss-calculator'
 const SEV_COLOUR = { None: 'var(--muted)', Low: 'var(--lime)', Medium: 'var(--amber)', High: 'var(--rose)', Critical: 'var(--rose)' }
@@ -51,7 +52,7 @@ export default function Cvss({ query }: ToolProps) {
           <a className="btn primary sm" href={firstCalculator40(v40)} target="_blank" rel="noopener noreferrer">Score this vector on first.org ↗</a>
         </>
       )}
-      <p className="note">CVSS v3.1 scoring follows the FIRST specification exactly (including its rounding rule). A CVSS score measures severity, not risk: weigh exploitability in your environment and whether it’s being exploited (e.g. CISA KEV, EPSS).</p>
+      <p className="note">CVSS v3.1 scoring follows the FIRST specification exactly (including its rounding rule). A CVSS score measures severity, not risk: weigh exploitability in your environment and whether it’s being exploited (e.g. CISA KEV, EPSS). Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

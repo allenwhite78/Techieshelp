@@ -1,7 +1,8 @@
 'use client'
 import { Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { SAMPLE, cidr, n2ip, parse, redundant, summarise, supernet } from './RouteSummary.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SAMPLE, SOURCES, cidr, n2ip, parse, redundant, summarise, supernet } from './RouteSummary.logic'
 
 const TOOL = 'route-summarisation-calculator'
 type Draft = { text: string; fmt: string }
@@ -52,6 +53,7 @@ export default function RouteSummary(_: ToolProps) {
       {sup && sup.extra > 0 && <p className="note">Advertising the single supernet would also attract traffic for the {sup.extra.toLocaleString('en-GB')} addresses that aren’t in your list. That’s fine if they’re unused and you own them; otherwise use the exact summary.</p>}
       {p.fixed.length > 0 && <p className="note">Host bits corrected: {p.fixed.map((f) => `${f.from} → ${f.to}`).join(', ')}.</p>}
       {red.length > 0 && <p className="note">Already covered by a larger network in your list: <span className="mono">{red.join(', ')}</span>.</p>}
+      <p className="note">Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { decode, formatUuid, ulid, uuidV4, uuidV7, type Format } from './UuidUlid.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SOURCES, decode, formatUuid, ulid, uuidV4, uuidV7, type Format } from './UuidUlid.logic'
 
 const TOOL = 'uuid-ulid-tool'
 const DEFAULTS = { kind: 'v4', count: 5, format: 'standard' }
@@ -61,7 +62,7 @@ export default function UuidUlid({ query }: ToolProps) {
           </table>
         </div>
       )}
-      <p className="note">UUID v7 and ULIDs start with the creation time, so they sort in order and make better database keys than v4; they also reveal when they were made. Generated with your browser’s secure random number generator. Nothing is sent anywhere.</p>
+      <p className="note">UUID v7 and ULIDs start with the creation time, so they sort in order and make better database keys than v4; they also reveal when they were made. Generated with your browser’s secure random number generator. Nothing is sent anywhere. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

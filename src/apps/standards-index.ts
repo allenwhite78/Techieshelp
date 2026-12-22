@@ -15,6 +15,10 @@ import { STANDARDS as HttpReference } from './HttpReference.data'
 import { STANDARDS as Jwt } from './Jwt.logic'
 import { STANDARDS as Ldap } from './Ldap.logic'
 import { STANDARDS as Semver } from './Semver.logic'
+import { STANDARDS as CidrPlanner } from './CidrPlanner.logic'
+import { STANDARDS as RouteSummary } from './RouteSummary.logic'
+import { STANDARDS as CronGenerator } from './CronGenerator.logic'
+import { STANDARDS as Hash } from './Hash.logic'
 
 export const TOOL_STANDARDS: Record<string, string[]> = {
   'cvss-calculator': Cvss,
@@ -29,6 +33,10 @@ export const TOOL_STANDARDS: Record<string, string[]> = {
   'jwt-decoder': Jwt,
   'ldap-filter-builder': Ldap,
   'semver-range-tester': Semver,
+  'cidr-planner': CidrPlanner,
+  'route-summarisation-calculator': RouteSummary,
+  'cron-generator': CronGenerator,
+  'hash-suite': Hash,
   'studio:diagram': ['ArchiMate 3.2', 'ArchiMate 4', 'C4 model'],
   'studio:cloud-costs': ['FOCUS 1.0–1.5', 'AWS CUR 2.0'],
 }

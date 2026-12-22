@@ -54,10 +54,22 @@ import { LAST_CHECKED as HttpReferenceChecked, SOURCES as HttpReferenceSources }
 import { LAST_CHECKED as JwtChecked, SOURCES as JwtSources } from './Jwt.logic'
 import { LAST_CHECKED as LdapChecked, SOURCES as LdapSources } from './Ldap.logic'
 import { LAST_CHECKED as SemverChecked, SOURCES as SemverSources } from './Semver.logic'
+import { LAST_CHECKED as CidrPlannerChecked, SOURCES as CidrPlannerSources } from './CidrPlanner.logic'
+import { LAST_CHECKED as RouteSummaryChecked, SOURCES as RouteSummarySources } from './RouteSummary.logic'
+import { LAST_CHECKED as CvssChecked, SOURCES as CvssSources } from './Cvss.logic'
+import { LAST_CHECKED as CronGeneratorChecked, SOURCES as CronGeneratorSources } from './CronGenerator.logic'
+import { LAST_CHECKED as HashChecked, SOURCES as HashSources } from './Hash.logic'
+import { LAST_CHECKED as UuidUlidChecked, SOURCES as UuidUlidSources } from './UuidUlid.logic'
 
 export type ToolSources = { lastChecked: string; sources: Source[] }
 
 export const TOOL_SOURCES: Record<string, ToolSources> = {
+  'uuid-ulid-tool': { lastChecked: UuidUlidChecked, sources: UuidUlidSources },
+  'hash-suite': { lastChecked: HashChecked, sources: HashSources },
+  'cron-generator': { lastChecked: CronGeneratorChecked, sources: CronGeneratorSources },
+  'cvss-calculator': { lastChecked: CvssChecked, sources: CvssSources },
+  'route-summarisation-calculator': { lastChecked: RouteSummaryChecked, sources: RouteSummarySources },
+  'cidr-planner': { lastChecked: CidrPlannerChecked, sources: CidrPlannerSources },
   'semver-range-tester': { lastChecked: SemverChecked, sources: SemverSources },
   'ldap-filter-builder': { lastChecked: LdapChecked, sources: LdapSources },
   'jwt-decoder': { lastChecked: JwtChecked, sources: JwtSources },
