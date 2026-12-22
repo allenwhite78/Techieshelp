@@ -30,4 +30,8 @@ describe('chmod calculator', () => {
     expect(warnings(0o777)[0]).toMatch(/World-writable/)
     expect(warnings(0o644)).toEqual([])
   })
+  it('reads ls output with an ACL or SELinux mark', () => {
+    expect(parseMode('-rwxr-xr-x+')).toBe(0o755)
+    expect(parseMode('drwxr-sr-x.')).toBe(0o2755)
+  })
 })

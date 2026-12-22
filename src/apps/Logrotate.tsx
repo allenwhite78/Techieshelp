@@ -1,6 +1,7 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, PRESETS, check, commands, generate, type Inputs } from './Logrotate.logic'
+import { SourceLinks } from './kit/sources'
+import { DEFAULTS, LAST_CHECKED, PRESETS, SOURCES, check, commands, generate, type Inputs } from './Logrotate.logic'
 
 const TOOL = 'logrotate-generator'
 
@@ -66,7 +67,7 @@ export default function Logrotate({ query }: ToolProps) {
       {issues.filter((x) => x.level === 'warn').map((w) => <p key={w.msg} className="muted">⚠ {w.msg}</p>)}
       <OutputBox tool={TOOL} label={`/etc/logrotate.d/${s.name || 'name'}`} value={errors.length ? '' : generate(i, s.explain)} placeholder={errors.length ? 'Fix the highlighted fields to generate the config.' : undefined} filename={`${s.name || 'logrotate'}.conf`} minRows={12} />
       <OutputBox tool={TOOL} label="Install and test" value={errors.length ? '' : commands(i)} filename="install.sh" minRows={4} />
-      <p className="note">logrotate runs once a day from a systemd timer or cron.daily, so “size” is only checked then; run it hourly if logs grow fast. Comments must sit on their own line in logrotate configs, which is why the explanations go above each directive.</p>
+      <p className="note">logrotate runs once a day from a systemd timer or cron.daily, so “size” is only checked then; run it hourly if logs grow fast. Comments must sit on their own line in logrotate configs, which is why the explanations go above each directive. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

@@ -1,7 +1,8 @@
 'use client'
 import { useEffect, useState } from 'react'
 import { Field, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULT_ZONES, formats, inZone, parseTimestamp, relative } from './Timestamp.logic'
+import { SourceLinks } from './kit/sources'
+import { DEFAULT_ZONES, LAST_CHECKED, SOURCES, formats, inZone, parseTimestamp, relative } from './Timestamp.logic'
 
 const TOOL = 'timestamp-converter'
 const EXAMPLES = ['1796381769', '2026-12-04T10:53:01Z', '133778880000000000', '04/Dec/2026:10:53:01 +0000', 'Dec  4 10:53:01', '46360.5']
@@ -62,7 +63,7 @@ export default function Timestamp({ query }: ToolProps) {
           </div>
         </>
       )}
-      <p className="note">AD attributes like lastLogonTimestamp and pwdLastSet are Windows FILETIME values. Conversion happens in your browser.</p>
+      <p className="note">AD attributes like lastLogonTimestamp and pwdLastSet are Windows FILETIME values. Conversion happens in your browser. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

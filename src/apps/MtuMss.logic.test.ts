@@ -21,4 +21,7 @@ describe('MTU & MSS', () => {
   it('writes the clamp into the commands', () => {
     expect(commands(calculate(1500, ['ipsec-cbc', 'nat-t'], false))).toContain('ip tcp adjust-mss 1375')
   })
+  it('OpenVPN with AES-GCM adds 52 bytes over IPv4', () => {
+    expect(calculate(1500, ['openvpn-udp'], false).mtu).toBe(1448)
+  })
 })

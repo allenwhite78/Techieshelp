@@ -1,5 +1,13 @@
 /** Data size (decimal vs binary, bits vs bytes) and number base conversions. Pure functions. */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['IEC binary prefixes (KiB, MiB, GiB)', 'SI prefixes']
+export const SOURCES: Source[] = [
+  { label: 'Prefixes for binary multiples (NIST)', url: 'https://physics.nist.gov/cuu/Units/binary.html' },
+]
+
 export type Unit = { key: string; label: string; bits: number; family: 'decimal' | 'binary' }
 
 const B = 8
@@ -95,11 +103,11 @@ export function parseNumber(input: string, base: Base | 'auto'): BaseResult | { 
   let v: bigint
   try {
     if (b === 'ipv4') {
-      const parts = t.split('.').map(Number)
+      const parts = t.split('.').map((p) => (/^\d{1,3}$/.test(p) ? Number(p) : NaN))
       if (parts.length !== 4 || parts.some((p) => !Number.isInteger(p) || p < 0 || p > 255)) return { error: 'An IPv4 address has four numbers from 0 to 255' }
       v = parts.reduce((a, p) => (a << 8n) + BigInt(p), 0n)
     } else {
-      t = t.replace(/^0[xbo]/, '')
+      t = t.replace({ dec: /^$/, hex: /^0x/, bin: /^0b/, oct: /^0o/ }[b], '') // only this base's prefix: 0b11 is also a hex number
       const re = { dec: /^[0-9]+$/, hex: /^[0-9a-f]+$/, bin: /^[01]+$/, oct: /^[0-7]+$/ }[b]
       if (!re.test(t)) return { error: `Not a valid ${{ dec: 'decimal', hex: 'hexadecimal', bin: 'binary', oct: 'octal' }[b]} number` }
       v = BigInt({ dec: '', hex: '0x', bin: '0b', oct: '0o' }[b] + t)

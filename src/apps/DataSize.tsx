@@ -1,6 +1,7 @@
 'use client'
 import { Field, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { UNITS, convert, fmt, parseNumber, parseSize, type Base } from './DataSize.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SOURCES, UNITS, convert, fmt, parseNumber, parseSize, type Base } from './DataSize.logic'
 
 const TOOL = 'data-size-converter'
 const SAMPLE = { size: '1 TB', num: '192.168.1.10', base: 'auto' }
@@ -42,7 +43,7 @@ export default function DataSize({ query }: ToolProps) {
               </div>
             ))}
           </div>
-          <p className="note">Drive makers and network speeds use decimal units (1 TB = 10¹² bytes). Windows, and many tools, calculate in binary (1,024-based) but label the result “GB”, which is why a 1 TB drive shows as about 931 GB. Linux tools such as <span className="mono">df -h</span> also use binary units.</p>
+          <p className="note">Drive makers and network speeds use decimal units (1 TB = 10¹² bytes). Windows, and many tools, calculate in binary (1,024-based) but label the result “GB”, which is why a 1 TB drive shows as about 931 GB. Linux tools such as <span className="mono">df -h</span> also use binary units. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
         </>
       )}
 

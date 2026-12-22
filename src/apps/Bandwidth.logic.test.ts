@@ -26,4 +26,8 @@ describe('Bandwidth & transfer time', () => {
     expect(formatBytes(2 ** 41, true)).toBe('2.00 TiB')
     expect(formatDuration(0.25)).toBe('250 ms')
   })
+  it('never shows 60 seconds', () => {
+    expect(formatDuration(119.7)).toBe('2 min')
+    expect(formatDuration(3599.6)).toBe('1 h')
+  })
 })

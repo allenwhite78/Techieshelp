@@ -509,7 +509,7 @@ export const MCP_TOOLS: McpTool[] = [
     run: ({ level, drives, driveTB, groups }) => {
       const r = Raid.calc(level, drives, driveTB, groups)
       if (r.error) return fail(r.error)
-      return lines(`Usable: ${n(r.usableTB)} TB (${n(r.usableTiB)} TiB), ${n(r.efficiency * 100, 0)}% efficient`, `Survives: ${r.tolerance}`, `Relative read ${n(r.read, 1)}×, write ${n(r.write, 1)}× one drive`)
+      return lines(`Usable: ${n(r.usableTB)} TB (${n(r.usableTiB)} TiB), ${n(r.efficiency * 100, 0)}% efficient`, `Survives: ${r.tolerance}`, `Compared with one drive: large reads about ${n(r.read, 1)}×, small random writes about ${n(r.write, 1)}×`)
     },
   }),
 

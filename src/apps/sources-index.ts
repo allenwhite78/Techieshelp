@@ -60,10 +60,20 @@ import { LAST_CHECKED as CvssChecked, SOURCES as CvssSources } from './Cvss.logi
 import { LAST_CHECKED as CronGeneratorChecked, SOURCES as CronGeneratorSources } from './CronGenerator.logic'
 import { LAST_CHECKED as HashChecked, SOURCES as HashSources } from './Hash.logic'
 import { LAST_CHECKED as UuidUlidChecked, SOURCES as UuidUlidSources } from './UuidUlid.logic'
+import { LAST_CHECKED as ChmodChecked, SOURCES as ChmodSources } from './Chmod.logic'
+import { LAST_CHECKED as MtuMssChecked, SOURCES as MtuMssSources } from './MtuMss.logic'
+import { LAST_CHECKED as DataSizeChecked, SOURCES as DataSizeSources } from './DataSize.logic'
+import { LAST_CHECKED as TimestampChecked, SOURCES as TimestampSources } from './Timestamp.logic'
+import { LAST_CHECKED as LogrotateChecked, SOURCES as LogrotateSources } from './Logrotate.logic'
 
 export type ToolSources = { lastChecked: string; sources: Source[] }
 
 export const TOOL_SOURCES: Record<string, ToolSources> = {
+  'logrotate-generator': { lastChecked: LogrotateChecked, sources: LogrotateSources },
+  'timestamp-converter': { lastChecked: TimestampChecked, sources: TimestampSources },
+  'data-size-converter': { lastChecked: DataSizeChecked, sources: DataSizeSources },
+  'mtu-mss-calculator': { lastChecked: MtuMssChecked, sources: MtuMssSources },
+  'chmod-calculator': { lastChecked: ChmodChecked, sources: ChmodSources },
   'uuid-ulid-tool': { lastChecked: UuidUlidChecked, sources: UuidUlidSources },
   'hash-suite': { lastChecked: HashChecked, sources: HashSources },
   'cron-generator': { lastChecked: CronGeneratorChecked, sources: CronGeneratorSources },

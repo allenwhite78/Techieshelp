@@ -47,4 +47,10 @@ describe('number bases', () => {
     const r = parseNumber('f'.repeat(32), 'hex')
     expect('error' in r).toBe(false)
   })
+  it('only strips the prefix of the base that was picked', () => {
+    expect(parseNumber('0b11', 'hex')).toMatchObject({ dec: String(0x0b11) })
+    expect(parseNumber('0b11', 'bin')).toMatchObject({ dec: '3' })
+    expect(parseNumber('0x10', 'dec')).toHaveProperty('error')
+    expect(parseNumber('1.2.3.', 'ipv4')).toHaveProperty('error')
+  })
 })

@@ -19,6 +19,11 @@ import { STANDARDS as CidrPlanner } from './CidrPlanner.logic'
 import { STANDARDS as RouteSummary } from './RouteSummary.logic'
 import { STANDARDS as CronGenerator } from './CronGenerator.logic'
 import { STANDARDS as Hash } from './Hash.logic'
+import { STANDARDS as Chmod } from './Chmod.logic'
+import { STANDARDS as MtuMss } from './MtuMss.logic'
+import { STANDARDS as DataSize } from './DataSize.logic'
+import { STANDARDS as Timestamp } from './Timestamp.logic'
+import { STANDARDS as Logrotate } from './Logrotate.logic'
 
 export const TOOL_STANDARDS: Record<string, string[]> = {
   'cvss-calculator': Cvss,
@@ -37,6 +42,11 @@ export const TOOL_STANDARDS: Record<string, string[]> = {
   'route-summarisation-calculator': RouteSummary,
   'cron-generator': CronGenerator,
   'hash-suite': Hash,
+  'chmod-calculator': Chmod,
+  'mtu-mss-calculator': MtuMss,
+  'data-size-converter': DataSize,
+  'timestamp-converter': Timestamp,
+  'logrotate-generator': Logrotate,
   'studio:diagram': ['ArchiMate 3.2', 'ArchiMate 4', 'C4 model'],
   'studio:cloud-costs': ['FOCUS 1.0–1.5', 'AWS CUR 2.0'],
 }

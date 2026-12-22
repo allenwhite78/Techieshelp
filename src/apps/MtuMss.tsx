@@ -1,6 +1,7 @@
 'use client'
 import { Check, Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
-import { LAYERS, calculate, commands } from './MtuMss.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, LAYERS, SOURCES, calculate, commands } from './MtuMss.logic'
 
 const TOOL = 'mtu-mss-calculator'
 const DEFAULTS = { base: 1500, layers: 'pppoe,ipsec-cbc,nat-t', tcpopt: false }
@@ -53,7 +54,7 @@ export default function MtuMss({ query }: ToolProps) {
       {ids.length > 0 && <p className="muted">Path: {s.base} {ids.map((id) => `− ${LAYERS.find((l) => l.id === id)!.label} ${LAYERS.find((l) => l.id === id)!.bytes}`).join(' ')} = <b className="mono">{r.mtu}</b>. Azure recommends clamping TCP MSS to 1350 on VPN gateway traffic, which leaves room for any of these.</p>}
 
       <OutputBox tool={TOOL} label="Test and configuration commands" value={commands(r)} filename="mtu-mss.txt" minRows={12} />
-      <p className="note">IPsec figures are worst case: CBC padding varies with packet size, so clamping to the worst case avoids fragmentation. Overheads for IPv6 outer headers are 20 bytes higher than IPv4. Runs in your browser.</p>
+      <p className="note">IPsec figures are worst case: CBC padding varies with packet size, so clamping to the worst case avoids fragmentation. Overheads for IPv6 outer headers are 20 bytes higher than IPv4. Runs in your browser. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

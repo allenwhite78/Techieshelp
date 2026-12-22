@@ -39,7 +39,8 @@ export function solve(i: Inputs): Output {
 export function formatDuration(s: number): string {
   if (!Number.isFinite(s) || s <= 0) return '—'
   if (s < 1) return `${Math.round(s * 1000)} ms`
-  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = Math.round(s % 60)
+  s = Math.round(s)
+  const d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60
   const parts = [d && `${d} d`, h && `${h} h`, m && `${m} min`, !d && !h && sec && `${sec} s`].filter(Boolean)
   return parts.join(' ') || '0 s'
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { calc, rebuildReadTB, ureRisk } from './Raid.logic'
+import { calc, parityLeftAfterOneFailure, rebuildReadTB, ureRisk } from './Raid.logic'
 
 describe('RAID calculator', () => {
   it('computes usable capacity', () => {
@@ -20,5 +20,11 @@ describe('RAID calculator', () => {
     expect(rebuildReadTB('raid10', 8, 8)).toBe(8)
     expect(ureRisk(24, 1e14)).toBeGreaterThan(0.8)
     expect(ureRisk(24, 1e15)).toBeCloseTo(1 - Math.exp(-0.192), 6)
+  })
+  it('counts parity in RAID 50 and 60 reads, and a third mirror as protection', () => {
+    expect(calc('raid50', 6, 4, 2).read).toBe(4)
+    expect(calc('raid60', 8, 4, 2).read).toBe(4)
+    expect(calc('raidz2', 3, 4).usableTB).toBe(4)
+    expect(parityLeftAfterOneFailure('raid1', 3)).toBe(1)
   })
 })
