@@ -1,4 +1,11 @@
 /** CVSS v3.1 base + temporal scoring (FIRST specification), and CVSS v4.0 vector building. */
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const SOURCES: Source[] = [
+  { label: 'CVSS v3.1 specification (FIRST)', url: 'https://www.first.org/cvss/v3.1/specification-document' },
+  { label: 'CVSS v4.0 specification (FIRST)', url: 'https://www.first.org/cvss/v4.0/specification-document' },
+]
 /** Standards the tool implements, for the About panel. */
 export const STANDARDS = ['CVSS v3.1', 'CVSS v4.0']
 

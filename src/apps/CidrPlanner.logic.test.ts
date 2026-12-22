@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decodeReqs, encodeReqs, intToIp, parseCidr, plan, prefixFor, subnetInfo, toCsv } from './CidrPlanner.logic'
+import { decodeReqs, encodeReqs, intToIp, parseCidr, plan, prefixFor, subnetInfo, toCsv, type Cidr } from './CidrPlanner.logic'
 
 describe('parseCidr', () => {
   it('parses and normalises to the network address', () => {
@@ -73,5 +73,13 @@ describe('URL encoding', () => {
   it('round-trips subnet requests', () => {
     const reqs = [{ id: 1, name: 'snet-app', hosts: 200 }, { id: 2, name: 'GatewaySubnet', hosts: 20 }]
     expect(decodeReqs(encodeReqs(reqs)).map(({ name, hosts }) => ({ name, hosts }))).toEqual(reqs.map(({ name, hosts }) => ({ name, hosts })))
+  })
+  it('names special-purpose ranges, and says when a block mixes them with public space', () => {
+    const kind = (c: string) => subnetInfo(parseCidr(c) as Cidr).kind
+    expect(kind('203.0.113.0/24')).toMatch(/Documentation/)
+    expect(kind('198.18.4.0/24')).toMatch(/Benchmark/)
+    expect(kind('10.0.0.0/7')).toBe('Mixed: public, and Private (RFC 1918)')
+    expect(kind('172.32.0.0/16')).toBe('Public')
+    expect(kind('0.0.0.0/0')).toMatch(/^Mixed/)
   })
 })

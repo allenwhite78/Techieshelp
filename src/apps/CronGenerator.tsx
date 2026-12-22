@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { track } from '@/lib/track'
 import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
-import { PRESETS, describe, englishToCron, looksLikeCron, nextRuns, parseCron, toSystemd, toWindows } from './CronGenerator.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, PRESETS, SOURCES, describe, englishToCron, looksLikeCron, nextRuns, parseCron, toSystemd, toWindows } from './CronGenerator.logic'
 
 const TOOL = 'cron-generator'
 const SAMPLE = { schedule: 'every weekday at 9:30', command: '/usr/local/bin/backup.sh', task: 'Nightly backup', wincmd: 'C:\\Scripts\\backup.ps1' }
@@ -113,7 +114,7 @@ export default function CronGenerator({ query }: ToolProps) {
           ) : null}
         </>
       )}
-      <p className="note">Cron runs in the server’s time zone (usually UTC on cloud VMs). The next-run times above use your browser’s time zone ({tz || 'local'}).</p>
+      <p className="note">Cron runs in the server’s time zone (usually UTC on cloud VMs). The next-run times above use your browser’s time zone ({tz || 'local'}). Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

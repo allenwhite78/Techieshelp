@@ -152,7 +152,7 @@ export function warnings(s: Spec): string[] {
     const end = new Date(s.supportEnd)
     const years = (end.getTime() - Date.now()) / (365.25 * 86400000)
     if (years < 0) out.push('The support period end date has passed: the product can no longer be sold as supported.')
-    else if (years < 2) out.push(`Security updates end in under two years (${end.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}). Buyers will see this at the point of sale; a longer period is a selling point.`)
+    else if (years < 2) out.push(`Security updates end in under two years (${end.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}). Buyers will see this at the point of sale; a longer period is a selling point.`)
   } else out.push('No support period end date set yet.')
   if (s.answers['pw-serial'] && s.answers['pw-serial'] !== 'yes') out.push('Passwords derived from serial numbers or MAC addresses only comply if made with a keyed hash or encryption; otherwise anyone who can read the label can compute them.')
   if (s.euToo) out.push('Selling in the EU too: the Radio Equipment Directive cybersecurity requirements (EN 18031 series) have applied to new wireless products since 1 August 2025, and the Cyber Resilience Act’s vulnerability reporting duties apply from 11 September 2026, with its main obligations from 11 December 2027.')
@@ -160,7 +160,7 @@ export function warnings(s: Spec): string[] {
   return out
 }
 
-const fmtDate = (d: string) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '[date]')
+const fmtDate = (d: string) => (d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '[date]')
 
 export function statement(s: Spec): string {
   const v = s.stdVer || '[version and date]'

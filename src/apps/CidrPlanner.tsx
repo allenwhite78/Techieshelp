@@ -2,8 +2,9 @@
 import { Fragment, useMemo } from 'react'
 import { track } from '@/lib/track'
 import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
+import { SourceLinks } from './kit/sources'
 import {
-  PLATFORM, decodeReqs, encodeReqs, firstUsable, intToIp, lastUsable, parseCidr, plan, size, subnetInfo, toCsv, toTerraform, usable,
+  LAST_CHECKED, PLATFORM, SOURCES, decodeReqs, encodeReqs, firstUsable, intToIp, lastUsable, parseCidr, plan, size, subnetInfo, toCsv, toTerraform, usable,
   type Platform, type Req,
 } from './CidrPlanner.logic'
 
@@ -142,6 +143,7 @@ function Single({ value, onChange }: { value: string; onChange: (v: string) => v
           </div>
         </>
       )}
+      <p className="note">Address types and cloud limits last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </>
   )
 }

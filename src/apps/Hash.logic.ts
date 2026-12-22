@@ -1,5 +1,15 @@
 /** Hashes (Web Crypto + a small MD5) and text encodings. */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['FIPS 180-4 (SHA)', 'RFC 1321 (MD5)', 'RFC 4648 (Base64)']
+export const SOURCES: Source[] = [
+  { label: 'FIPS 180-4: SHA-1 and SHA-2', url: 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final' },
+  { label: 'RFC 1321: MD5', url: 'https://www.rfc-editor.org/rfc/rfc1321' },
+  { label: 'RFC 4648: Base64 and hex', url: 'https://www.rfc-editor.org/rfc/rfc4648' },
+]
+
 export type Algo = 'MD5' | 'SHA-1' | 'SHA-256' | 'SHA-384' | 'SHA-512'
 export const ALGOS: Algo[] = ['SHA-256', 'SHA-512', 'SHA-384', 'SHA-1', 'MD5']
 
@@ -62,11 +72,14 @@ export type Codec = 'base64' | 'base64url' | 'url' | 'hex' | 'html'
 const enc = new TextEncoder()
 const dec = new TextDecoder('utf-8', { fatal: true })
 
+/** Bytes to a binary string in chunks: spreading a long array into one call overflows the stack. */
+const binary = (b: Uint8Array) => { let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode(...b.subarray(i, i + 8192)); return s }
+
 export function encode(codec: Codec, text: string): string {
   const bytes = enc.encode(text)
   switch (codec) {
-    case 'base64': return btoa(String.fromCharCode(...bytes))
-    case 'base64url': return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+    case 'base64': return btoa(binary(bytes))
+    case 'base64url': return btoa(binary(bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
     case 'url': return encodeURIComponent(text)
     case 'hex': return toHex(bytes)
     case 'html': return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')

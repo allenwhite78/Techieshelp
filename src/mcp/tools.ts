@@ -211,6 +211,15 @@ function searchLoose<T>(q: string, exact: (q: string) => T[], text: (t: T) => st
   return scored.filter((x) => x.n === best).map((x) => x.t)
 }
 
+/** The time now on another zone's clock, as a Date whose local fields read that time. Labels that aren't zones use this computer's clock. */
+export function clockIn(zone: string, now = new Date()): Date {
+  if (!/^(UTC|GMT)$|\//.test(zone)) return now
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: zone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(now).map((x) => [x.type, Number(x.value)]))
+    return new Date(p.year!, p.month! - 1, p.day!, p.hour!, p.minute!)
+  } catch { return now }
+}
+
 export const MCP_TOOLS: McpTool[] = [
   /* ---------------------------------------------------------------- Networking */
   tool({
@@ -539,7 +548,7 @@ export const MCP_TOOLS: McpTool[] = [
       const s = Cron.parseCron(expr)
       if (typeof s === 'string') return fail(s)
       const sd = Cron.toSystemd(s)
-      return lines(`Expression: ${s.expr}`, `Meaning: ${Cron.describe(s)}`, 'Next runs (UTC):', ...Cron.nextRuns(s, new Date(), count).map((d) => `- ${d.toISOString().replace('T', ' ').slice(0, 16)}`), `systemd: OnCalendar=${sd.onCalendar}${sd.caveat ? ` (${sd.caveat})` : ''}`)
+      return lines(`Expression: ${s.expr}`, `Meaning: ${Cron.describe(s)}`, 'Next runs (UTC):', ...Cron.nextRuns(s, new Date(), count, 'UTC').map((d) => `- ${d.toISOString().replace('T', ' ').slice(0, 16)}`), `systemd: OnCalendar=${sd.onCalendar}${sd.caveat ? ` (${sd.caveat})` : ''}`)
     },
   }),
   tool({
@@ -1713,7 +1722,7 @@ export const MCP_TOOLS: McpTool[] = [
     input: {
       service: z.string().min(1), organisation: z.string().default(''), severity: z.enum(Object.keys(Comms.CADENCE) as [string, ...string[]]).default('SEV2'),
       stage: z.enum(['investigating', 'identified', 'monitoring', 'resolved']).default('investigating'), reference: z.string().default(''),
-      started: isoMinute, resolvedAt: isoMinute, timeZone: z.string().default('UTC').describe('Label shown after times, for example GMT'),
+      started: isoMinute, resolvedAt: isoMinute, timeZone: z.string().default('UTC').describe('Shown after times: UTC, GMT or a zone such as Europe/London sets the clock for the next update; any other label uses this computer’s clock'),
       impact: z.string().default('').describe('What people see going wrong'), affected: z.string().default(''), workaround: z.string().default(''), cause: z.string().default(''), fix: z.string().default(''),
       eta: z.string().default(''), nextUpdateMinutes: z.number().int().min(0).max(1440).default(30), statusUrl: z.string().default(''), contact: z.string().default(''), owner: z.string().default(''),
       businessImpact: z.string().default('').describe('For the executive update only'), decisions: z.string().default('').describe('Decisions needed, for the executive update only'),
@@ -1724,7 +1733,7 @@ export const MCP_TOOLS: McpTool[] = [
         service: a.service, org: a.organisation, severity: a.severity, stage: a.stage, ref: a.reference, started: a.started, resolvedAt: a.resolvedAt, impact: a.impact, affected: a.affected,
         workaround: a.workaround, cause: a.cause, fix: a.fix, eta: a.eta, nextMins: a.nextUpdateMinutes, statusUrl: a.statusUrl, contact: a.contact, owner: a.owner, business: a.businessImpact, decisions: a.decisions, tz: a.timeZone,
       }
-      const now = new Date()
+      const now = clockIn(a.timeZone)
       return lines(
         ...a.audiences.map((k) => {
           const m = Comms.message(s, k, s.stage, now)

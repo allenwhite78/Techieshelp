@@ -4,6 +4,16 @@
  * describes schedules, computes next runs, and translates to systemd and Windows Task Scheduler.
  */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['Vixie cron and cronie', 'systemd calendar events']
+export const SOURCES: Source[] = [
+  { label: 'crontab(5), Debian', url: 'https://manpages.debian.org/unstable/cron/crontab.5.en.html' },
+  { label: 'crontab(5), cronie', url: 'https://man7.org/linux/man-pages/man5/crontab.5.html' },
+  { label: 'systemd.time(7)', url: 'https://man7.org/linux/man-pages/man7/systemd.time.7.html' },
+]
+
 export type FieldName = 'minute' | 'hour' | 'dom' | 'month' | 'dow'
 const RANGES: Record<FieldName, [number, number]> = { minute: [0, 59], hour: [0, 23], dom: [1, 31], month: [1, 12], dow: [0, 7] }
 const LABEL: Record<FieldName, string> = { minute: 'minute', hour: 'hour', dom: 'day of month', month: 'month', dow: 'day of week' }
@@ -90,37 +100,42 @@ export function parseCron(input: string): Spec | string {
     if (typeof r === 'string') return r
     sets[names[i]] = r
     fields[names[i]] = parts[i]
-    star[names[i]] = parts[i] === '*' || parts[i] === '?'
+    star[names[i]] = parts[i] === '*' || parts[i] === '?' || parts[i] === '*/1'
   }
   return { expr, fields, sets, star }
 }
 
 export const looksLikeCron = (s: string) => /^@\w+$/.test(s.trim()) || /^[\d*?/,\-A-Za-z]+(\s+[\d*?/,\-A-Za-z]+){4,5}$/.test(s.trim()) && /[\d*]/.test(s.split(/\s+/)[0] ?? '')
 
-function dayMatches(s: Spec, d: Date): boolean {
-  const dom = s.sets.dom.includes(d.getDate())
-  const dow = s.sets.dow.includes(d.getDay())
+// When both day fields are set, cron runs if either matches, unless one of them starts with an asterisk (a step such as
+// every second day): then both must match. crontab(5) defines "restricted" as a field that doesn't start with *.
+export const needsBothDays = (s: Spec) => !s.star.dom && !s.star.dow && (/^[*?]/.test(s.fields.dom) || /^[*?]/.test(s.fields.dow))
+
+function dayMatches(s: Spec, d: Date, z: 'UTC' | ''): boolean {
+  const dom = s.sets.dom.includes(d[`get${z}Date`]())
+  const dow = s.sets.dow.includes(d[`get${z}Day`]())
   if (s.star.dom && s.star.dow) return true
   if (s.star.dom) return dow
   if (s.star.dow) return dom
-  return dom || dow // Vixie cron: either field may match when both are restricted
+  return needsBothDays(s) ? dom && dow : dom || dow
 }
 
 /** Next `n` run times after `from`, in the browser's local time zone. */
-export function nextRuns(s: Spec, from: Date, n = 5): Date[] {
+/** The next run times on the computer's own clock, or on a UTC clock with zone 'UTC'. */
+export function nextRuns(s: Spec, from: Date, n = 5, z: 'UTC' | '' = ''): Date[] {
   if (s.reboot) return []
   const out: Date[] = []
   const d = new Date(from.getTime())
-  d.setSeconds(0, 0)
-  d.setMinutes(d.getMinutes() + 1)
+  d[`set${z}Seconds`](0, 0)
+  d[`set${z}Minutes`](d[`get${z}Minutes`]() + 1)
   let guard = 0
   while (out.length < n && guard++ < 200000) {
-    if (!s.sets.month.includes(d.getMonth() + 1)) { d.setMonth(d.getMonth() + 1, 1); d.setHours(0, 0, 0, 0); continue }
-    if (!dayMatches(s, d)) { d.setDate(d.getDate() + 1); d.setHours(0, 0, 0, 0); continue }
-    if (!s.sets.hour.includes(d.getHours())) { d.setHours(d.getHours() + 1, 0, 0, 0); continue }
-    if (!s.sets.minute.includes(d.getMinutes())) { d.setMinutes(d.getMinutes() + 1, 0, 0); continue }
+    if (!s.sets.month.includes(d[`get${z}Month`]() + 1)) { d[`set${z}Month`](d[`get${z}Month`]() + 1, 1); d[`set${z}Hours`](0, 0, 0, 0); continue }
+    if (!dayMatches(s, d, z)) { d[`set${z}Date`](d[`get${z}Date`]() + 1); d[`set${z}Hours`](0, 0, 0, 0); continue }
+    if (!s.sets.hour.includes(d[`get${z}Hours`]())) { d[`set${z}Hours`](d[`get${z}Hours`]() + 1, 0, 0, 0); continue }
+    if (!s.sets.minute.includes(d[`get${z}Minutes`]())) { d[`set${z}Minutes`](d[`get${z}Minutes`]() + 1, 0, 0); continue }
     out.push(new Date(d.getTime()))
-    d.setMinutes(d.getMinutes() + 1, 0, 0)
+    d[`set${z}Minutes`](d[`get${z}Minutes`]() + 1, 0, 0)
   }
   return out
 }
@@ -143,10 +158,12 @@ export function describe(s: Spec): string {
   let time: string
   const mStep = isStepFrom(M, 0, 59)
   if (s.star.minute && s.star.hour) time = 'every minute'
-  else if (mStep && s.star.hour) time = `every ${mStep} minutes`
-  else if (mStep && contiguous(H)) time = `every ${mStep} minutes between ${pad(H[0])}:00 and ${pad(H[H.length - 1])}:59`
+  else if (mStep && 60 % mStep && M.length > 2 && s.star.hour) time = `every ${mStep} minutes, starting again at the top of each hour`
+  else if (mStep && 60 % mStep === 0 && s.star.hour) time = `every ${mStep} minutes`
+  else if (mStep && 60 % mStep === 0 && contiguous(H)) time = `every ${mStep} minutes between ${pad(H[0])}:00 and ${pad(H[H.length - 1])}:59`
   else if (M.length === 1 && s.star.hour) time = M[0] === 0 ? 'every hour, on the hour' : `at ${M[0]} minutes past every hour`
-  else if (M.length === 1 && isStepFrom(H, 0, 23)) time = `every ${isStepFrom(H, 0, 23)} hours at ${pad(M[0])} minutes past`
+  else if (M.length === 1 && isStepFrom(H, 0, 23) && (H.length > 2 || 24 % H[1]! === 0)) time = `every ${isStepFrom(H, 0, 23)} hours at ${pad(M[0])} minutes past${24 % isStepFrom(H, 0, 23)! ? ', starting again at midnight' : ''}`
+  else if (s.star.hour) time = `at minutes ${andList(M.map(String))} of every hour`
   else if (M.length === 1 && contiguous(H) && H.length > 6) time = `at ${pad(M[0])} minutes past every hour from ${pad(H[0])}:00 to ${pad(H[H.length - 1])}:00`
   else if (M.length * H.length <= 6) time = `at ${andList(H.flatMap((h) => M.map((m) => time12(h, m))))}`
   else time = `at minute ${andList(M.map(String))} past hour ${andList(H.map(String))}`
@@ -158,7 +175,7 @@ export function describe(s: Spec): string {
   let day = ''
   if (s.star.dom && !s.star.dow) day = W.length === 7 ? '' : `on ${dowText()}`
   else if (!s.star.dom && s.star.dow) day = domText()
-  else if (!s.star.dom && !s.star.dow) day = `${domText()}, and also on ${dowText()}`
+  else if (!s.star.dom && !s.star.dow) day = needsBothDays(s) ? `${domText()}, but only on ${dowText()}` : `${domText()}, and also on ${dowText()}`
 
   const month = s.star.month ? '' : `in ${contiguous(Mo) ? `${MONTH_NAMES[Mo[0] - 1]} to ${MONTH_NAMES[Mo[Mo.length - 1] - 1]}` : andList(Mo.map((m) => MONTH_NAMES[m - 1]))}`
   const text = [time, day, month].filter(Boolean).join(', ')
@@ -223,6 +240,11 @@ export function englishToCron(input: string): string | null {
 
 // ───────── Translations ─────────
 const DOW_SD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+/** systemd’s week starts on Monday, and it has no steps for weekdays. */
+function sdDays(set: number[]): string {
+  const days = set.map((d) => (d === 0 ? 7 : d)).sort((a, b) => a - b)
+  return contiguous(days) ? `${DOW_SD[days[0]!]}..${DOW_SD[days[days.length - 1]! % 7]}` : days.map((d) => DOW_SD[d % 7]).join(',')
+}
 function sdField(set: number[], star: boolean, lo: number, hi: number, fmt: (n: number) => string = (n) => String(n)): string {
   if (star) return '*'
   const step = isStepFrom(set, lo, hi)
@@ -234,12 +256,12 @@ function sdField(set: number[], star: boolean, lo: number, hi: number, fmt: (n: 
 /** systemd OnCalendar= equivalent. */
 export function toSystemd(s: Spec): { onCalendar: string; caveat?: string } {
   if (s.reboot) return { onCalendar: '', caveat: 'Use OnBootSec= in the timer instead of OnCalendar.' }
-  const dow = s.star.dow ? '' : `${sdField(s.sets.dow, false, 0, 6, (n) => DOW_SD[n])} `
-  const date = `*-${sdField(s.sets.month, s.star.month, 1, 12, pad)}-${sdField(s.sets.dom, s.star.dom, 1, 31, pad)}`
+  const dow = s.star.dow ? '' : `${sdDays(s.sets.dow)} `
+  const date = `*-${sdField(s.sets.month, s.star.month, 1, 12, pad)}-${s.star.dom ? '*' : contiguous(s.sets.dom) ? sdField(s.sets.dom, false, 1, 31, pad) : s.sets.dom.map(pad).join(',')}`
   const time = `${sdField(s.sets.hour, s.star.hour, 0, 23, pad)}:${sdField(s.sets.minute, s.star.minute, 0, 59, pad)}:00`
   return {
     onCalendar: `${dow}${date} ${time}`,
-    caveat: !s.star.dom && !s.star.dow ? 'cron runs when EITHER the day-of-month OR weekday matches; systemd requires BOTH. Create two timers to match cron exactly.' : undefined,
+    caveat: !s.star.dom && !s.star.dow && !needsBothDays(s) ? 'cron runs when EITHER the day-of-month OR weekday matches; systemd requires BOTH. Create two timers to match cron exactly.' : undefined,
   }
 }
 
@@ -261,6 +283,7 @@ export function toWindows(s: Spec, command: string, taskName: string): WinResult
   if (s.reboot) return { ps: `${action}\n$trigger = New-ScheduledTaskTrigger -AtStartup\n${reg}`, schtasks: st('ONSTART', '') }
   if (!s.star.month) return { error: 'Task Scheduler can’t limit a daily or weekly trigger to certain months. Use a monthly trigger (schtasks /SC MONTHLY /M …) or split it into several tasks.' }
   const mStep = isStepFrom(M, 0, 59)
+  if (mStep && 60 % mStep && s.star.hour && allDays) return { error: `cron restarts this schedule every hour, at minutes ${M.join(', ')}. Task Scheduler would repeat every ${mStep} minutes without restarting, so the times would drift apart. Use a number that divides into 60, or one hourly task for each minute.` }
   if (mStep && s.star.hour && allDays)
     return {
       ps: `${action}\n# Repeats indefinitely on Windows 10 / Server 2016 and later\n$trigger = New-ScheduledTaskTrigger -Once -At '00:00' -RepetitionInterval (New-TimeSpan -Minutes ${mStep})\n${reg}`,
