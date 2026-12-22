@@ -20,7 +20,7 @@ import type { GuideSeed } from '.'
 const V91 = 'https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-1/vcenter-upgrade/upgrading-and-updating-the-vcenter-server-appliance'
 const V90 = 'https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0'
 const VCF = 'https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later'
-const KB = 'https://knowledge.broadcom.com/external/article'
+const KB = 'https://broadcomcms-software.wolkenservicedesk.com/wolken-support/kbsearch/article' // where knowledge.broadcom.com now redirects
 const S = {
   order: { title: 'Upgrading vSphere 8 and optionally vSAN and Aria Operations 8 to 9.1.x (Broadcom)', url: `${VCF}/9-1/deployment/upgrading-your-vsphere-foundation-to-9-1/upgrade-to-91-from-vsphere-8-and-aria-8-environments(1).html` },
   forward: { title: 'Upgrading to vSphere Foundation 9.1.x (Broadcom)', url: `${VCF}/9-1/deployment/upgrading-your-vsphere-foundation-to-9-1.html` },
@@ -37,10 +37,10 @@ const S = {
   licensing: { title: 'Licensing in 9.1 (Broadcom)', url: `${VCF}/9-1/licensing.html` },
   assign: { title: 'Assign a primary license to a vCenter instance in 9.1 (Broadcom)', url: `${VCF}/9-1/licensing/assign-a-licenses-to-a-vcenter-instance.html` },
   licOverview: { title: 'Licensing overview for 9.1 (Broadcom)', url: `${VCF}/9-1/licensing/licensing-overview.html` },
-  devices: { title: 'End-of-life I/O devices and drivers in ESX 9.0, KB 391170 (Broadcom)', url: `${KB}/391170` },
-  offline: { title: 'Manual or offline upgrades with vSphere Lifecycle Manager, KB 453081 (Broadcom)', url: `${KB}/453081/manual-or-offline-esxi-upgrades-using-vs.html` },
-  editImage: { title: 'Vendor add-ons in a cluster image, KB 438776 (Broadcom)', url: `${KB}/438776/missing-upgrade-options-for-vendor-addon.html` },
-  revertVc: { title: 'Go back to the old vCenter after a failed upgrade, KB 320223 (Broadcom)', url: `${KB}/320223/revert-a-failed-migration-of-vcenter-ser.html` },
+  devices: { title: 'End-of-life I/O devices and drivers in ESX 9.0, KB 391170 (Broadcom)', url: `${KB}?articleId=391170` },
+  offline: { title: 'Manual or offline upgrades with vSphere Lifecycle Manager, KB 453081 (Broadcom)', url: `${KB}?articleId=453081` },
+  editImage: { title: 'Vendor add-ons in a cluster image, KB 438776 (Broadcom)', url: `${KB}?articleId=438776` },
+  revertVc: { title: 'Go back to the old vCenter after a failed upgrade, KB 320223 (Broadcom)', url: `${KB}?articleId=320223` },
   revertEsx: { title: 'Reverting to a previous version of ESXi, KB 1033604 (Broadcom)', url: `${KB}?legacyId=1033604` },
 }
 
