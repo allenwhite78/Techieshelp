@@ -18,12 +18,17 @@ describe('DSCP conversions', () => {
     expect(ok('0xB8').dscp).toBe(46)
     expect(ok('precedence 3').dscp).toBe(24)
     expect(ok('DF').dscp).toBe(0)
+    expect(ok('45').phb?.name).toBe('NQB')
   })
   it('AF code points follow class×8 + drop×2', () => {
     for (const p of PHBS.filter((x) => /^AF\d\d$/.test(x.name))) {
       const [c, d] = p.name.slice(2).split('').map(Number)
       expect(p.dscp).toBe(c * 8 + d * 2)
     }
+  })
+  it('puts signalling in CS5 and broadcast video in CS3, as RFC 4594 does', () => {
+    expect(ok('CS5').phb?.cls).toBe('Signalling')
+    expect(ok('CS3').phb?.cls).toBe('Broadcast video')
   })
   it('rejects out of range and junk', () => {
     expect('error' in fromDscp(64)).toBe(true)

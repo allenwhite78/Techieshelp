@@ -1,4 +1,13 @@
+import type { Source } from './kit/sources'
+
 /** IPv6 parsing, formatting (RFC 5952) and nibble-aligned subnet planning. */
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 5952 (IPv6 text format)', 'RFC 9637 (documentation addresses)']
+export const SOURCES: Source[] = [
+  { label: 'RFC 5952: IPv6 text representation', url: 'https://www.rfc-editor.org/rfc/rfc5952' },
+  { label: 'RFC 9637: IPv6 documentation addresses', url: 'https://www.rfc-editor.org/rfc/rfc9637' },
+]
 
 export function parseIpv6(s: string): bigint | null {
   let t = s.trim().toLowerCase()
@@ -21,8 +30,9 @@ export function parseIpv6(s: string): bigint | null {
   return groups.reduce((acc, g) => (acc << 16n) | BigInt(parseInt(g, 16)), 0n)
 }
 
-/** RFC 5952 canonical text: lower case, no leading zeros, longest zero run (2+) as ::. */
+/** RFC 5952 canonical text: lower case, no leading zeros, longest zero run (2+) as ::. IPv4-mapped addresses end in dotted decimal (section 5). */
 export function formatIpv6(v: bigint): string {
+  if (v >> 32n === 0xffffn) return `::ffff:${[24n, 16n, 8n, 0n].map((b) => (v >> b) & 0xffn).join('.')}`
   const g = Array.from({ length: 8 }, (_, i) => Number((v >> BigInt((7 - i) * 16)) & 0xffffn))
   let best = -1, bestLen = 0
   for (let i = 0; i < 8;) {
@@ -88,6 +98,7 @@ export const addressType = (v: bigint): string => {
   if ((top16 & 0xfe00) === 0xfc00) return 'Unique local (fc00::/7): private, not routed on the internet'
   if ((top16 & 0xff00) === 0xff00) return 'Multicast (ff00::/8)'
   if (top16 === 0x2001 && Number((v >> 96n) & 0xffffn) === 0x0db8) return 'Documentation (2001:db8::/32): examples only'
+  if (v >> 108n === 0x3fff0n) return 'Documentation (3fff::/20): examples only'
   if ((top16 & 0xe000) === 0x2000) return 'Global unicast (2000::/3)'
   if ((v >> 32n) === 0xffffn) return 'IPv4-mapped (::ffff:0:0/96)'
   return 'Reserved / other'

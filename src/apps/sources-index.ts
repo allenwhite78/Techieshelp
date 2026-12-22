@@ -47,10 +47,16 @@ import { LAST_CHECKED as HybridBenefitChecked, SOURCES as HybridBenefitSources }
 import { LAST_CHECKED as VmSizesChecked, SOURCES as VmSizesSources } from './VmSizes.data'
 import { LAST_CHECKED as VmwareExitChecked, SOURCES as VmwareExitSources } from './VmwareExit.logic'
 import { LAST_CHECKED as WinErrorsChecked, SOURCES as WinErrorsSources } from './WinErrors.logic'
+import { LAST_CHECKED as DscpChecked, SOURCES as DscpSources } from './Dscp.logic'
+import { LAST_CHECKED as Ipv6Checked, SOURCES as Ipv6Sources } from './Ipv6.logic'
+import { LAST_CHECKED as PasswordPolicyChecked, SOURCES as PasswordPolicySources } from './PasswordPolicy.logic'
 
 export type ToolSources = { lastChecked: string; sources: Source[] }
 
 export const TOOL_SOURCES: Record<string, ToolSources> = {
+  'password-policy-checker': { lastChecked: PasswordPolicyChecked, sources: PasswordPolicySources },
+  'ipv6-planner': { lastChecked: Ipv6Checked, sources: Ipv6Sources },
+  'dscp-qos-reference': { lastChecked: DscpChecked, sources: DscpSources },
   'eu-ai-act-classifier': { lastChecked: AiActChecked, sources: AiActSources },
   'ai-model-selector': { lastChecked: AiModelChecked, sources: AiModelSources },
   'ai-acceptable-use-policy': { lastChecked: AiPolicyChecked, sources: AiPolicySources },

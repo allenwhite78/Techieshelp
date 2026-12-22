@@ -1,6 +1,7 @@
 'use client'
 import { Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { PHBS, TEAMS, marking, parseAny } from './Dscp.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, PHBS, SOURCES, TEAMS, marking, parseAny } from './Dscp.logic'
 
 const TOOL = 'dscp-qos-reference'
 
@@ -68,7 +69,7 @@ export default function Dscp({ query }: ToolProps) {
           </tbody>
         </table>
       </div>
-      <p className="note">Markings only help if every hop trusts and queues on them. Most internet links ignore DSCP, so QoS matters on your LAN, Wi-Fi and private WAN. Sources: RFC 2474, 2597, 3246, 4594, 5865, 8622 and Microsoft’s Teams QoS guidance (last checked Dec 2026).</p>
+      <p className="note">Markings only help if every hop trusts and queues on them. Most internet links ignore DSCP, so QoS matters on your LAN, Wi-Fi and private WAN. CoS values are a common mapping, not a standard. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

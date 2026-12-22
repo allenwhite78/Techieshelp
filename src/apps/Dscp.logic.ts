@@ -1,8 +1,18 @@
+import type { Source } from './kit/sources'
+
 /** DSCP / ToS / IP precedence / CoS conversions and the standard per-hop behaviours. Pure functions. */
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 2474 (DSCP)', 'RFC 4594 (service classes)', 'RFC 8622 (LE)', 'RFC 9956 (NQB)']
+export const SOURCES: Source[] = [
+  { label: 'DSCP registry (IANA)', url: 'https://www.iana.org/assignments/dscp-registry' },
+  { label: 'RFC 4594: service classes', url: 'https://www.rfc-editor.org/rfc/rfc4594' },
+  { label: 'QoS in Microsoft Teams', url: 'https://learn.microsoft.com/microsoftteams/qos-in-teams' },
+]
 
 export type Phb = { name: string; dscp: number; cls: string; use: string; drop?: 'low' | 'medium' | 'high'; cos: number }
 
-/** RFC 2474, 2597, 3246, 5865, 8622 code points, with RFC 4594 service classes and a common CoS mapping. */
+/** RFC 2474, 2597, 3246, 5865, 8622, 9956 code points, with RFC 4594 service classes and a common CoS mapping. */
 export const PHBS: Phb[] = [
   { name: 'CS0 / DF', dscp: 0, cls: 'Default forwarding', use: 'Best effort: everything not marked', cos: 0 },
   { name: 'LE', dscp: 1, cls: 'Lower effort', use: 'Scavenger traffic such as backups and updates (RFC 8622)', cos: 1 },
@@ -14,7 +24,7 @@ export const PHBS: Phb[] = [
   { name: 'AF21', dscp: 18, cls: 'Low-latency data', use: 'Transactional apps, Teams screen sharing', drop: 'low', cos: 2 },
   { name: 'AF22', dscp: 20, cls: 'Low-latency data', use: 'Transactional apps', drop: 'medium', cos: 2 },
   { name: 'AF23', dscp: 22, cls: 'Low-latency data', use: 'Transactional apps', drop: 'high', cos: 2 },
-  { name: 'CS3', dscp: 24, cls: 'Broadcast video / signalling', use: 'Call signalling (SIP), broadcast video', cos: 3 },
+  { name: 'CS3', dscp: 24, cls: 'Broadcast video', use: 'Broadcast TV and live events; many networks use it for call signalling instead', cos: 3 },
   { name: 'AF31', dscp: 26, cls: 'Multimedia streaming', use: 'Streaming video', drop: 'low', cos: 3 },
   { name: 'AF32', dscp: 28, cls: 'Multimedia streaming', use: 'Streaming video', drop: 'medium', cos: 3 },
   { name: 'AF33', dscp: 30, cls: 'Multimedia streaming', use: 'Streaming video', drop: 'high', cos: 3 },
@@ -22,8 +32,9 @@ export const PHBS: Phb[] = [
   { name: 'AF41', dscp: 34, cls: 'Multimedia conferencing', use: 'Video calls, Teams video', drop: 'low', cos: 4 },
   { name: 'AF42', dscp: 36, cls: 'Multimedia conferencing', use: 'Video calls', drop: 'medium', cos: 4 },
   { name: 'AF43', dscp: 38, cls: 'Multimedia conferencing', use: 'Video calls', drop: 'high', cos: 4 },
-  { name: 'CS5', dscp: 40, cls: 'Signalling', use: 'Call signalling (Cisco convention)', cos: 5 },
+  { name: 'CS5', dscp: 40, cls: 'Signalling', use: 'Call signalling (RFC 4594); some networks use CS3 instead', cos: 5 },
   { name: 'VOICE-ADMIT', dscp: 44, cls: 'Capacity-admitted voice', use: 'Voice with call admission control (RFC 5865)', cos: 5 },
+  { name: 'NQB', dscp: 45, cls: 'Non-queue-building', use: 'Low-rate, latency-sensitive traffic that doesn’t build queues (RFC 9956)', cos: 5 },
   { name: 'EF', dscp: 46, cls: 'Telephony', use: 'Voice media, Teams audio', cos: 5 },
   { name: 'CS6', dscp: 48, cls: 'Network control', use: 'Routing protocols: BGP, OSPF, EIGRP', cos: 6 },
   { name: 'CS7', dscp: 56, cls: 'Reserved', use: 'Reserved for link-layer and future use', cos: 7 },

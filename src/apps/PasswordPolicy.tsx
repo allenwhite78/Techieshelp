@@ -1,6 +1,7 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, assess, policyText, score, settings, type Policy } from './PasswordPolicy.logic'
+import { SourceLinks } from './kit/sources'
+import { DEFAULTS, LAST_CHECKED, SOURCES, assess, policyText, score, settings, type Policy } from './PasswordPolicy.logic'
 
 const TOOL = 'password-policy-checker'
 const ICON = { good: '✓', improve: '◐', conflict: '✕' }
@@ -61,7 +62,7 @@ export default function PasswordPolicy({ query }: ToolProps) {
 
       <OutputBox tool={TOOL} label="Settings to apply (AD and Entra ID)" value={settings(p)} filename="password-policy.ps1" minRows={10} />
       <OutputBox tool={TOOL} label="Policy wording for your handbook" value={policyText(p)} filename="password-standard.txt" minRows={9} wrap />
-      <p className="note">Based on NIST SP 800-63B-4 (final, 2025), NCSC password guidance and Microsoft’s password policy recommendations. Guidance, not a compliance certificate: check the requirements of any framework you’re audited against (for example PCI DSS).</p>
+      <p className="note">Based on NIST SP 800-63B-4 (final, 2025), NCSC password guidance and Microsoft’s password policy recommendations. Guidance, not a compliance certificate: check the requirements of any framework you’re audited against (for example PCI DSS). Guidance last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

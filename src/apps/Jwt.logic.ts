@@ -74,7 +74,9 @@ export const ALG_NOTES: Record<string, string> = {
   RS256: 'RSA signature: verify with the issuer’s public key (JWKS).',
   PS256: 'RSA-PSS signature: verify with the issuer’s public key.',
   ES256: 'Elliptic-curve signature: verify with the issuer’s public key.',
-  EdDSA: 'Ed25519 signature: verify with the issuer’s public key.',
+  Ed25519: 'Ed25519 signature: verify with the issuer’s public key.',
+  Ed448: 'Ed448 signature: verify with the issuer’s public key.',
+  EdDSA: 'Ed25519 or Ed448 signature: verify with the issuer’s public key. RFC 9864 (2025) deprecated this name; new tokens should say Ed25519 or Ed448.',
 }
 
 const TIME_CLAIMS = ['exp', 'nbf', 'iat', 'auth_time']
