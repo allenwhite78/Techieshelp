@@ -148,6 +148,9 @@ export function logql(q: Query): string {
 }
 
 // ---------- CloudWatch Logs Insights ----------
+/** Rows for a query split by time: a chart needs every bucket, so it gets the platforms' 10,000-row maximum. */
+const CHART_ROWS = 10_000
+
 export function cloudwatch(q: Query): string {
   const fs = fieldsOf(q.fields)
   const out = [q.mode === 'raw' ? `fields @timestamp${fs.length ? `, ${fs.join(', ')}` : ', @message'}` : 'fields @timestamp, @message']
@@ -169,9 +172,10 @@ export function cloudwatch(q: Query): string {
   if (q.mode === 'raw') out.push(`| sort @timestamp ${q.sortDesc ? 'desc' : 'asc'}`, `| limit ${q.limit}`)
   else {
     const fn: Record<AggFn, string> = { count: 'count(*)', dcount: `count_distinct(${q.aggField})`, sum: `sum(${q.aggField})`, avg: `avg(${q.aggField})`, min: `min(${q.aggField})`, max: `max(${q.aggField})`, p95: `pct(${q.aggField}, 95)`, p99: `pct(${q.aggField}, 99)` }
-    const by = [...(q.bin ? [`bin(${q.bin})`] : []), ...byList(q)]
+    // After stats only its own fields exist, so the bin is named and sorted by that name.
+    const by = [...(q.bin ? [`bin(${q.bin}) as time`] : []), ...byList(q)]
     out.push(`| stats ${fn[q.agg]} as result${by.length ? ` by ${by.join(', ')}` : ''}`)
-    out.push(q.bin ? '| sort @timestamp asc' : `| sort result ${q.sortDesc ? 'desc' : 'asc'}`, `| limit ${q.limit}`)
+    out.push(q.bin ? '| sort time asc' : `| sort result ${q.sortDesc ? 'desc' : 'asc'}`, `| limit ${q.bin ? CHART_ROWS : q.limit}`)
   }
   return `${out.join('\n')}\n# Choose the log group (${q.source || 'your log group'}) and the time range (last ${q.range}) in the console or with --start-time.\n`
 }
@@ -200,7 +204,7 @@ export function esql(q: Query): string {
     const binMap: Record<string, string> = { '1m': '1 minute', '5m': '5 minutes', '15m': '15 minutes', '1h': '1 hour', '1d': '1 day' }
     const by = [...(q.bin ? [`bucket = BUCKET(@timestamp, ${binMap[q.bin]})`] : []), ...byList(q)]
     out.push(`| STATS result = ${fn[q.agg]}${by.length ? ` BY ${by.join(', ')}` : ''}`)
-    out.push(q.bin ? '| SORT bucket ASC' : `| SORT result ${q.sortDesc ? 'DESC' : 'ASC'}`, `| LIMIT ${q.limit}`)
+    out.push(q.bin ? '| SORT bucket ASC' : `| SORT result ${q.sortDesc ? 'DESC' : 'ASC'}`, `| LIMIT ${q.bin ? CHART_ROWS : q.limit}`)
   }
   return out.join('\n') + '\n'
 }

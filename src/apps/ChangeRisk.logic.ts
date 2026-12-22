@@ -36,6 +36,9 @@ export type Result = { impact: number; likelihood: number; score: number; level:
 
 const pick = (q: Q, i: number) => q.options[Math.min(q.options.length - 1, Math.max(0, i))]
 
+/** A question's label ready for its answer: "Testing:", "How complex is it?". */
+const ask = (label: string) => (label.endsWith('?') ? label : `${label}:`)
+
 export function assess(a: Answers): Result {
   const scores = (axis: Q['axis']) => QUESTIONS.filter((q) => q.axis === axis).map((q) => pick(q, a[q.key] as number).score)
   // Impact is the worst case; likelihood averages the risk factors, pulled up by the worst one.
@@ -48,7 +51,7 @@ export function assess(a: Answers): Result {
   const score = impact * likelihood
   const level: Level = score >= 12 ? 'Very high' : score >= 8 ? 'High' : score >= 4 ? 'Medium' : 'Low'
   const reasons: string[] = []
-  for (const q of QUESTIONS) { const o = pick(q, a[q.key] as number); if (o.score >= 3) reasons.push(`${q.label} ${o.label.toLowerCase()}`) }
+  for (const q of QUESTIONS) { const o = pick(q, a[q.key] as number); if (o.score >= 3) reasons.push(`${ask(q.label)} ${o.label.toLowerCase()}`) }
   if (a.security) reasons.push('It changes security controls or compliance scope')
   if (a.supplier) reasons.push('It depends on a supplier or third party')
   if (!a.monitoring) reasons.push('There’s no way to check it worked')
@@ -101,7 +104,7 @@ ${lines(d.description)}
 **Reason:** ${lines(d.reason)}
 
 ## Risk assessment
-${QUESTIONS.map((q) => `- ${q.label} ${pick(q, a[q.key] as number).label}`).join('\n')}
+${QUESTIONS.map((q) => `- ${ask(q.label)} ${pick(q, a[q.key] as number).label}`).join('\n')}
 - Security or compliance impact: ${a.security ? 'yes' : 'no'}
 - Supplier involved: ${a.supplier ? 'yes' : 'no'}
 - Verification and monitoring planned: ${a.monitoring ? 'yes' : 'no'}

@@ -212,7 +212,7 @@ export default async function AppPage({ params, searchParams }: P) {
               {isEmbeddable(app) && <EmbedToolButton slug={app.slug ?? ''} name={app.name} origin={siteUrl} />}
               {MCP_SLUGS.has(app.slug ?? '') && (
                 <p className="mcp-line">
-                  {MCP_RELEASED ? 'Use this tool from your AI assistant' : 'Coming soon: use this tool from your AI assistant'} (Claude, Copilot, Cursor). <Link href="/mcp">Set up the Techies Help MCP server →</Link>
+                  {MCP_RELEASED ? 'Use this tool from your AI assistant' : 'Coming soon: use this tool from your AI assistant'} (Claude, Copilot, Grok Build). <Link href="/mcp">Set up the Techies Help MCP server →</Link>
                 </p>
               )}
             </div>

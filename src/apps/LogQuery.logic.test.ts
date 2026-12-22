@@ -32,13 +32,15 @@ describe('other platforms', () => {
   it('writes CloudWatch Logs Insights', () => {
     const c = cloudwatch(p('5xx'))
     expect(c).toContain('| filter status >= 500')
-    expect(c).toContain('| stats count(*) as result by bin(5m), host')
+    expect(c).toContain('| stats count(*) as result by bin(5m) as time, host\n| sort time asc\n| limit 10000')
+    expect(c).not.toContain('sort @timestamp')
+    expect(cloudwatch(p('signin'))).toContain('| sort result desc\n| limit 50')
     expect(cloudwatch(p('errors'))).toContain('@message like /timeout/')
   })
   it('writes ES|QL', () => {
     const e = esql(p('5xx'))
     expect(e).toContain('FROM web_access\n| WHERE @timestamp > NOW() - 24 hours')
-    expect(e).toContain('| STATS result = COUNT(*) BY bucket = BUCKET(@timestamp, 5 minutes), host')
+    expect(e).toContain('| STATS result = COUNT(*) BY bucket = BUCKET(@timestamp, 5 minutes), host\n| SORT bucket ASC\n| LIMIT 10000')
     expect(esql(p('signin'))).toContain('| WHERE AppDisplayName LIKE "*Office*"')
   })
   it('escapes quotes and validates', () => {
