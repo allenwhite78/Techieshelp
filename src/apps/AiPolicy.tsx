@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { CLASSES, DISCLOSE, EMPTY, LAST_CHECKED, PRESETS, PROHIBITED, REVIEW, SAMPLE, checks, iso, policy, register, summary, type Cls, type Spec, type Tool } from './AiPolicy.logic'
+import { CLASSES, DISCLOSE, EMPTY, LAST_CHECKED, PRESETS, PROHIBITED, REVIEW, SAMPLE, SOURCES, checks, iso, policy, register, summary, type Cls, type Spec, type Tool } from './AiPolicy.logic'
 
 const TOOL = 'ai-acceptable-use-policy'
 type Out = 'policy' | 'summary' | 'register' | 'iso'
@@ -74,7 +74,7 @@ export default function AiPolicy(_: ToolProps) {
           <tbody>{iso(s).map((r) => <tr key={r.a}><td className="mono">{r.a}</td><td>{r.theme}</td><td>{r.how}</td><td>{r.ok ? 'Covered' : <span style={{ color: 'var(--amber)' }}>Gap</span>}</td></tr>)}</tbody>
         </table></div>
       )}
-      <p className="note">A starting point, not legal advice: have HR and legal review it against your contracts and other policies. The ISO/IEC 42001 map shows which Annex A control themes the policy supports; a certifiable AI management system needs much more (risk assessment, impact assessment, objectives, audits). Last checked {LAST_CHECKED}. Saved in this browser only. To strip sensitive details before pasting into a chatbot, use the <Link href="/apps/ai-paste-redactor">Safe-to-Paste Redactor</Link>.</p>
+      <p className="note">A starting point, not legal advice: have HR and legal review it against your contracts and other policies. The ISO/IEC 42001 map shows which Annex A control themes the policy supports; a certifiable AI management system needs much more (risk assessment, impact assessment, objectives, audits). Last checked {LAST_CHECKED}. Saved in this browser only. To strip sensitive details before pasting into a chatbot, use the <Link href="/apps/ai-paste-redactor">Safe-to-Paste Redactor</Link>.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

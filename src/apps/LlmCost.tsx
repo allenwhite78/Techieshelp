@@ -69,7 +69,7 @@ export default function LlmCost({ query }: ToolProps) {
               <Field label="Cached $/M">{(id) => <input id={id} type="number" min={0} step="0.01" value={s.cCached} onChange={(e) => set({ cCached: num(e.target.value, 1000) })} />}</Field>
               <Field label="Output $/M">{(id) => <input id={id} type="number" min={0} step="0.01" value={s.cOut} onChange={(e) => set({ cOut: num(e.target.value, 1000) })} />}</Field>
             </div>
-            <p className="muted" style={{ fontSize: 13 }}>Use this for negotiated rates, Azure OpenAI, Bedrock or Vertex pricing, or a model not listed.</p>
+            <p className="muted" style={{ fontSize: 13 }}>Use this for negotiated rates, Microsoft Foundry, Amazon Bedrock or Google Cloud pricing, or a model not listed.</p>
           </div>
         </div>
       </details>
@@ -88,7 +88,7 @@ export default function LlmCost({ query }: ToolProps) {
           <tbody>
             {results.map((r) => (
               <tr key={r.model.key}>
-                <td><strong>{r.model.name}</strong> <span className="muted" style={{ fontSize: 13 }}>{r.model.provider}</span>{r.longContext && <div className="muted" style={{ fontSize: 12.5 }}>Long-context rates (over {formatTokens(r.model.long!.over)} input)</div>}</td>
+                <td><strong>{r.model.name}</strong> <span className="muted" style={{ fontSize: 13 }}>{r.model.provider}</span>{r.longContext && <div className="muted" style={{ fontSize: 12.5 }}>Long-context rates (over {formatTokens(r.model.long!.over)} input)</div>}{r.model.next && <div className="muted" style={{ fontSize: 12.5 }}>{`$${r.model.next.input.toFixed(2)} in and $${r.model.next.output.toFixed(2)} out from ${r.model.next.from.split('-').reverse().join('/')}`}</div>}</td>
                 <td className="mono" style={{ fontSize: 13.5 }}>{r.rates.input} · {r.rates.cached} · {r.rates.output}</td>
                 <td className="mono">{formatUsd(r.perRequest)}</td>
                 <td className="mono accent">{formatUsd(r.monthly)}</td>
@@ -102,7 +102,7 @@ export default function LlmCost({ query }: ToolProps) {
       <OutputBox tool={TOOL} label="CSV" value={results.length ? csv : ''} filename="llm-cost-estimate.csv" mime="text/csv" minRows={4} />
 
       <p className="note">
-        USD per million tokens at standard pay-as-you-go rates, last checked {LAST_CHECKED}. Not included: cache-write surcharges (Anthropic charges 1.25× input to write a 5-minute cache), Gemini cache storage per hour, tool and search fees, images and audio, regional or data-residency uplifts, and priority tiers.
+        USD per million tokens at standard pay-as-you-go rates, last checked {LAST_CHECKED}. Not included: cache-write surcharges (Anthropic charges 1.25× input to write a 5-minute cache), Gemini Flash cache storage per hour, Gemini Helium’s and Gemini 4’s 1.25× cache-write rate from 12 January 2027, tool and search fees, images and audio, regional or data-residency uplifts, and priority tiers.
         Tokenisers differ, so the same text can be a different number of tokens on each model (newer Claude models produce about 30% more). Prices change often: check the sources before you commit a budget:{' '}
         {SOURCES.map((src, i) => <span key={src.url}>{i ? ', ' : ''}<a href={src.url} target="_blank" rel="noopener noreferrer">{src.label}</a></span>)}.
       </p>
