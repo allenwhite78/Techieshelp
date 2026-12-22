@@ -1,13 +1,15 @@
-// Data contract generator: one form → an Open Data Contract Standard (ODCS v3) style YAML contract,
+// Data contract generator: one form → an Open Data Contract Standard (ODCS v3.2.0 or v3.0.2) YAML contract,
 // a readable Markdown version, SQL quality checks and dbt tests.
 import type { Source } from './kit/sources'
 import { infer, toSnake, type Field as InfField } from './SchemaConvert.logic'
 
 export const LAST_CHECKED = 'December 2026'
 
-/** The standard the YAML follows (checked December 2026: output validates against the v3.0.2 JSON Schema). */
+/** The standard the YAML follows (checked December 2026: output validates against both versions' JSON Schemas). */
 export const SOURCES: Source[] = [
   { label: 'Open Data Contract Standard (Bitol, LF AI & Data)', url: 'https://bitol-io.github.io/open-data-contract-standard/latest/home' },
+  { label: 'ODCS changelog', url: 'https://github.com/bitol-io/open-data-contract-standard/blob/main/CHANGELOG.md' },
+  { label: 'ODCS v3.2.0 JSON Schema', url: 'https://github.com/bitol-io/open-data-contract-standard/blob/main/schema/odcs-json-schema-v3.2.0.json' },
   { label: 'ODCS v3.0.2 JSON Schema', url: 'https://github.com/bitol-io/open-data-contract-standard/blob/main/schema/odcs-json-schema-v3.0.2.json' },
 ]
 
@@ -132,7 +134,10 @@ export function checks(s: Spec): { level: 'warn' | 'info' | 'ok'; text: string }
 }
 
 const q = (v: string) => (v !== '' && /^[\w.@/-]+$/.test(v) && !/^(true|false|null|yes|no|on|off|~|-?\d[\d.e+-]*)$/i.test(v) ? v : JSON.stringify(v))
-const logical = (t: ColType) => (t === 'timestamp' ? 'date' : t === 'decimal' ? 'number' : t === 'uuid' ? 'string' : t)
+/** Versions offered: the current one, and the last one before the team block and data types changed. */
+export const ODCS_VERSIONS = ['v3.2.0', 'v3.0.2'] as const
+export type OdcsVersion = (typeof ODCS_VERSIONS)[number]
+const logical = (t: ColType, v: OdcsVersion) => (t === 'timestamp' ? (v === 'v3.0.2' ? 'date' : 'timestamp') : t === 'decimal' ? 'number' : t === 'uuid' ? 'string' : t)
 const PHYSICAL: Record<Spec['server'], Record<ColType, string>> = {
   postgres: { string: 'text', integer: 'bigint', decimal: 'numeric(18,2)', number: 'double precision', boolean: 'boolean', date: 'date', timestamp: 'timestamptz', uuid: 'uuid', object: 'jsonb', array: 'jsonb' },
   sqlserver: { string: 'nvarchar(255)', integer: 'bigint', decimal: 'decimal(18,2)', number: 'float', boolean: 'bit', date: 'date', timestamp: 'datetime2', uuid: 'uniqueidentifier', object: 'nvarchar(max)', array: 'nvarchar(max)' },
@@ -149,8 +154,8 @@ export function ruleSql(s: Spec, r: Rule): { sql: string; mustBe: string; dimens
   const t = tableRef(s)
   const c = r.column
   switch (r.kind) {
-    case 'rowcount': return { sql: s.server === 'bigquery' || s.server === 'databricks' ? `SELECT COUNT(*) FROM ${t} WHERE DATE(${s.columns.find((x) => x.type === 'timestamp' || x.type === 'date')?.name ?? 'loaded_at'}) = CURRENT_DATE()` : `SELECT COUNT(*) FROM ${t} WHERE CAST(${s.columns.find((x) => x.type === 'timestamp' || x.type === 'date')?.name ?? 'loaded_at'} AS DATE) = CURRENT_DATE`, mustBe: `mustBeGreaterThanOrEqualTo: ${Number(r.value) || 1}`, dimension: 'completeness' }
-    case 'nulls': return { sql: `SELECT COUNT(*) FROM ${t} WHERE ${c} IS NULL`, mustBe: `mustBeLessThanOrEqualTo: ${Number(r.value) || 0}`, dimension: 'completeness' }
+    case 'rowcount': return { sql: s.server === 'bigquery' || s.server === 'databricks' ? `SELECT COUNT(*) FROM ${t} WHERE DATE(${s.columns.find((x) => x.type === 'timestamp' || x.type === 'date')?.name ?? 'loaded_at'}) = CURRENT_DATE()` : `SELECT COUNT(*) FROM ${t} WHERE CAST(${s.columns.find((x) => x.type === 'timestamp' || x.type === 'date')?.name ?? 'loaded_at'} AS DATE) = CURRENT_DATE`, mustBe: `mustBeGreaterOrEqualTo: ${Number(r.value) || 1}`, dimension: 'completeness' }
+    case 'nulls': return { sql: `SELECT COUNT(*) FROM ${t} WHERE ${c} IS NULL`, mustBe: `mustBeLessOrEqualTo: ${Number(r.value) || 0}`, dimension: 'completeness' }
     case 'unique': return { sql: `SELECT COUNT(*) FROM (SELECT ${c} FROM ${t} GROUP BY ${c} HAVING COUNT(*) > 1) d`, mustBe: 'mustBe: 0', dimension: 'uniqueness' }
     case 'allowed': {
       const vals = (r.value ? r.value.split(',').map((x) => x.trim()) : allowedList(s.columns.find((x) => x.name === c))).filter(Boolean)
@@ -164,7 +169,7 @@ export function ruleSql(s: Spec, r: Rule): { sql: string; mustBe: string; dimens
     case 'fresh': {
       const h = Number(r.value) || s.freshnessHours || 24
       const age = s.server === 'bigquery' ? `TIMESTAMP_DIFF(CURRENT_TIMESTAMP(), MAX(${c}), HOUR)` : s.server === 'sqlserver' ? `DATEDIFF(hour, MAX(${c}), SYSUTCDATETIME())` : s.server === 'snowflake' || s.server === 'redshift' ? `DATEDIFF('hour', MAX(${c}), CURRENT_TIMESTAMP())` : s.server === 'databricks' ? `TIMESTAMPDIFF(HOUR, MAX(${c}), CURRENT_TIMESTAMP())` : `EXTRACT(EPOCH FROM (NOW() - MAX(${c}))) / 3600`
-      return { sql: `SELECT ${age} FROM ${t}`, mustBe: `mustBeLessThanOrEqualTo: ${h}`, dimension: 'timeliness' }
+      return { sql: `SELECT ${age} FROM ${t}`, mustBe: `mustBeLessOrEqualTo: ${h}`, dimension: 'timeliness' }
     }
     default: return { sql: r.value || 'SELECT 0', mustBe: 'mustBe: 0', dimension: 'accuracy' }
   }
@@ -177,7 +182,7 @@ const PLACEHOLDER = { host: 'db.example.com', account: 'example-account', projec
 const PORTS: Partial<Record<Spec['server'], number>> = { postgres: 5432, sqlserver: 1433 }
 
 /**
- * The server block's fields, with every field ODCS v3.0.2 requires for that server type.
+ * The server block's fields, with every field ODCS requires for that server type.
  * The location box holds "database.schema" (or "project.dataset" for BigQuery, a path for S3).
  */
 export function serverLines(s: Spec): string[] {
@@ -203,10 +208,19 @@ export function serverLines(s: Spec): string[] {
   return L
 }
 
-export function yaml(s: Spec, created: string = new Date().toISOString().replace(/\.\d+Z$/, 'Z')): string {
+/** Allowed values as an ODCS `enum` (v3.2.0), keeping numbers as numbers for numeric columns. */
+function enumLines(c: Column): string[] {
+  const vals = [...new Set(allowedList(c))]
+  if (!vals.length || c.type === 'object' || c.type === 'array') return []
+  const numeric = (c.type === 'integer' || c.type === 'decimal' || c.type === 'number') && vals.every((v) => /^-?\d+(\.\d+)?$/.test(v))
+  return ['        enum:', ...vals.map((v) => `          - value: ${numeric ? v : q(v)}`)]
+}
+
+export function yaml(s: Spec, created: string = new Date().toISOString().replace(/\.\d+Z$/, 'Z'), std: OdcsVersion = 'v3.2.0'): string {
+  const current = std !== 'v3.0.2'
   const L: string[] = []
   const id = s.id || toSnake(s.name || 'dataset').replace(/_/g, '-')
-  L.push('apiVersion: v3.0.2', 'kind: DataContract', `id: ${q(id)}`, `name: ${q(s.name || 'Dataset')}`, `version: ${q(s.version || '1.0.0')}`, `status: ${s.status}`)
+  L.push(`apiVersion: ${std}`, 'kind: DataContract', `id: ${q(id)}`, `name: ${q(s.name || 'Dataset')}`, `version: ${q(s.version || '1.0.0')}`, `status: ${s.status}`)
   if (s.domain) L.push(`domain: ${q(s.domain)}`)
   if (s.product) L.push(`dataProduct: ${q(s.product)}`)
   L.push('description:')
@@ -218,13 +232,14 @@ export function yaml(s: Spec, created: string = new Date().toISOString().replace
   if (s.purpose) L.push(`    description: ${q(s.purpose)}`)
   L.push(s.columns.length ? '    properties:' : '    properties: []')
   s.columns.forEach((c) => {
-    L.push(`      - name: ${q(c.name)}`, `        logicalType: ${logical(c.type)}`, `        physicalType: ${q(PHYSICAL[s.server][c.type])}`)
+    L.push(`      - name: ${q(c.name)}`, `        logicalType: ${logical(c.type, std)}`, `        physicalType: ${q(PHYSICAL[s.server][c.type])}`)
     if (c.description) L.push(`        description: ${q(c.description)}`)
     if (c.required) L.push('        required: true')
     if (c.unique) L.push('        unique: true')
     if (c.pk) L.push('        primaryKey: true', `        primaryKeyPosition: ${s.columns.filter((x) => x.pk).indexOf(c) + 1}`)
     L.push(`        classification: ${c.classification}`)
     if (c.pii) L.push('        tags: [pii]')
+    if (current) L.push(...enumLines(c))
     if (c.example) L.push('        examples:', `          - ${q(c.example)}`)
     const colRules = s.rules.filter((r) => r.column === c.name)
     if (colRules.length) {
@@ -248,10 +263,19 @@ export function yaml(s: Spec, created: string = new Date().toISOString().replace
   if (s.schedule) L.push('  - property: frequency', `    value: ${q(s.schedule)}`)
   if (s.retentionDays) L.push('  - property: retention', `    value: ${s.retentionDays}`, '    unit: d')
   if (s.availability) L.push('  - property: generalAvailability', `    value: ${q(s.availability + '%')}`)
+  // Every team member needs a username. The steward's isn't asked for, so it's made from their name.
+  const members = [
+    { username: s.ownerEmail || 'owner@example.com', name: s.owner || 'Owner', role: 'owner' },
+    ...(s.steward ? [{ username: toSnake(s.steward).replace(/_/g, '.') || 'steward', name: s.steward, role: 'data steward' }] : []),
+  ]
+  const pad = current ? '    ' : '  '
   L.push('team:')
-  L.push(`  - username: ${q(s.ownerEmail || 'owner@example.com')}`, `    name: ${q(s.owner || 'Owner')}`, '    role: owner')
-  if (s.steward) L.push(`  - name: ${q(s.steward)}`, '    role: data steward')
-  if (s.support) L.push('support:', `  - channel: ${q(s.support)}`, `    url: ${q(s.ownerEmail ? `mailto:${s.ownerEmail}` : '')}`)
+  if (current) L.push(`  name: ${q(s.owner || 'Owner')}`, '  members:')
+  for (const m of members) L.push(`${pad}- username: ${q(m.username)}`, `${pad}  name: ${q(m.name)}`, `${pad}  role: ${m.role}`)
+  if (s.support) {
+    L.push('support:', `  - channel: ${q(s.support)}`)
+    if (s.ownerEmail || !current) L.push(`    url: ${q(s.ownerEmail ? `mailto:${s.ownerEmail}` : '')}`)
+  }
   if (created) L.push(`contractCreatedTs: ${created}`)
   return L.join('\n')
 }
@@ -281,7 +305,8 @@ export function sqlChecks(s: Spec): string {
 }
 
 export function dbt(s: Spec): string {
-  const L = ['version: 2', '', 'models:', `  - name: ${toSnake(s.table || s.name || 'dataset')}`, `    description: ${q(s.purpose || s.name)}`]
+  const nested = s.columns.some((c) => allowedList(c).length)
+  const L = [...(nested ? ['# The arguments: block needs dbt 1.10.5 or later. On older versions, move values: up a level.'] : []), 'version: 2', '', 'models:', `  - name: ${toSnake(s.table || s.name || 'dataset')}`, `    description: ${q(s.purpose || s.name)}`]
   L.push('    config:', '      contract:', '        enforced: true', '    columns:')
   for (const c of s.columns) {
     L.push(`      - name: ${c.name}`, `        data_type: ${PHYSICAL[s.server][c.type].toLowerCase()}`)
@@ -290,7 +315,7 @@ export function dbt(s: Spec): string {
     if (c.required || s.rules.some((r) => r.kind === 'nulls' && r.column === c.name && (Number(r.value) || 0) === 0)) tests.push('          - not_null')
     if (c.unique || c.pk || s.rules.some((r) => r.kind === 'unique' && r.column === c.name)) tests.push('          - unique')
     const vals = allowedList(c)
-    if (vals.length) tests.push('          - accepted_values:', `              values: [${vals.map((v) => `'${v}'`).join(', ')}]`)
+    if (vals.length) tests.push('          - accepted_values:', '              arguments:', `                values: [${vals.map((v) => `'${v}'`).join(', ')}]`)
     if (tests.length) L.push('        data_tests:', ...tests)
   }
   return L.join('\n')
