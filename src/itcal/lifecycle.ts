@@ -59,6 +59,7 @@ export const LIFECYCLE_PAGES: LifecyclePage[] = [
   { slug: 'grafana', product: 'grafana', name: 'Grafana', guides: ['grafana-12-to-13-upgrade', 'prometheus-grafana-docker'] },
   { slug: 'prometheus', product: 'prometheus', name: 'Prometheus', guides: ['prometheus-grafana-docker'] },
   { slug: 'fortios', product: 'fortios', name: 'FortiOS (FortiGate)', guides: ['fortios-7-2-to-7-6-upgrade', 'fortigate-admin-hardening', 'fortigate-aws-site-to-site-vpn', 'fortigate-azure-site-to-site-vpn'] },
+  { slug: 'cisco-ios-xe', product: 'cisco-ios-xe', name: 'Cisco IOS XE', guides: ['cisco-ios-xe-17-12-to-17-18-upgrade'], note: 'Every third 17.x release, such as 17.12, 17.15 and 17.18, gets longer support. Routine fixes end first, then security fixes.' },
   { slug: 'routeros', product: 'routeros', name: 'MikroTik RouterOS', guides: ['mikrotik-routeros-baseline'] },
   { slug: 'opnsense', product: 'opnsense', name: 'OPNsense', guides: ['opnsense-baseline'] },
   { slug: 'veeam-backup-and-replication', product: 'veeam-backup-and-replication', name: 'Veeam Backup & Replication', guides: ['veeam-backup-replication-12-to-13-upgrade', 'veeam-hardened-repository'] },
