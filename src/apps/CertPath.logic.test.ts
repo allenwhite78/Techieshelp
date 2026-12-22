@@ -18,11 +18,21 @@ describe('certification path planner', () => {
     expect(p.steps[0].weeks).toBe(3)
     expect(p.steps[0].exam).toBe('2027-01-25')
     expect(p.steps[1].from).toBe('2027-02-01')
-    expect(p.fees).toBe(99 + 165 + 165 + 70 + 165)
+    expect(p.fees).toBe(99 + 165 + 165 + 71 + 165)
   })
   it('skips held certs and adds prerequisites', () => {
     const p = plan({ ...DEFAULTS, role: 'azadmin', held: [{ id: 'az900', earned: '2024-05-01' }], skip: ['az104'], start: '2027-01-04' }, today)
     expect(p.steps.map((s) => s.cert.id)).toEqual(['az700', 'tf', 'az104', 'az305']) // AZ-104 pulled back in as a prerequisite
+  })
+  it('never plans a retired exam, and stops renewals at retirement', () => {
+    for (const r of ROLES) for (const s of plan({ ...DEFAULTS, role: r.id, start: '2027-01-04' }, today).steps) expect(s.cert.retires, `${r.id}: ${s.cert.code}`).toBeUndefined()
+    expect(plan({ ...DEFAULTS, extra: ['ms102'] }, today).steps.some((s) => s.cert.id === 'ms102')).toBe(false)
+    const held = { ...DEFAULTS, held: [{ id: 'ms102', earned: '2026-06-01' }, { id: 'az400', earned: '2026-06-01' }] }
+    expect(renewals(held, today).some((x) => x.source === 'held')).toBe(false)
+    const tips = checks(held, today).map((a) => a.text).join(' ')
+    expect(tips).toMatch(/MS-102 retired on 2026-11-30, so it can’t be renewed/)
+    expect(tips).toMatch(/AZ-400 retires on 2027-02-01/)
+    expect(checks({ ...DEFAULTS, extra: ['az400'], start: '2027-01-04' }, today).some((a) => a.level === 'warn' && /AZ-400 retires/.test(a.text))).toBe(true)
   })
   it('works out renewals', () => {
     const r = renewals({ ...DEFAULTS, role: 'awsops', held: [{ id: 'saa', earned: '2024-02-10' }], start: '2027-01-04' }, today)

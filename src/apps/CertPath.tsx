@@ -1,10 +1,10 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { BY_ID, CERTS, LAST_CHECKED, ROLES } from './CertPath.data'
-import { DEFAULTS, checks, csv, ics, markdown, plan, renewals, usd, type Input } from './CertPath.logic'
+import { BY_ID, CERTS, LAST_CHECKED, ROLES, SOURCES } from './CertPath.data'
+import { DEFAULTS, checks, csv, ics, markdown, plan, renewals, retired, usd, type Input } from './CertPath.logic'
 
 const TOOL = 'cert-path-planner'
 const SAMPLE: Input = { role: 'seceng', extra: ['tf'], skip: [], held: [{ id: 'az900', earned: '2023-03-14' }, { id: 'secplus', earned: '2024-09-02' }, { id: 'az104', earned: '2026-02-20' }], hoursPerWeek: 6, start: '2027-01-04', buffer: 1 }
@@ -20,8 +20,9 @@ export default function CertPath(_: ToolProps) {
   const p = plan(i)
   const r = renewals(i)
   const tips = checks(i)
+  const todayIso = new Date().toISOString().slice(0, 10)
   const role = ROLES.find((x) => x.id === i.role) ?? ROLES[0]
-  const certOptions = (exclude: string[]) => VENDORS.map((v) => <optgroup key={v} label={v}>{CERTS.filter((c) => c.vendor === v && !exclude.includes(c.id)).map((c) => <option key={c.id} value={c.id}>{c.code}{c.code !== c.name ? ` ${c.name}` : ''}</option>)}</optgroup>)
+  const certOptions = (exclude: string[]) => VENDORS.map((v) => <optgroup key={v} label={v}>{CERTS.filter((c) => c.vendor === v && !exclude.includes(c.id)).map((c) => <option key={c.id} value={c.id}>{c.code}{c.code !== c.name ? ` ${c.name}` : ''}{c.retires ? ` (${retired(c, todayIso) ? 'retired' : 'retiring'})` : ''}</option>)}</optgroup>)
   const value = out === 'md' ? markdown(i) : out === 'ics' ? ics(i) : csv(i)
 
   return (
@@ -43,7 +44,7 @@ export default function CertPath(_: ToolProps) {
             <tr key={h.id}>
               <td>{BY_ID[h.id]?.code} {BY_ID[h.id]?.name}</td>
               <td><input aria-label="Earned" type="date" value={h.earned} onChange={(e) => set({ held: i.held.map((x, j) => (j === k ? { ...x, earned: e.target.value } : x)) })} /></td>
-              <td>{BY_ID[h.id]?.renewal.years ? `Every ${BY_ID[h.id].renewal.years === 1 ? 'year' : `${BY_ID[h.id].renewal.years} years`}` : 'Doesn’t expire'}</td>
+              <td>{BY_ID[h.id] && retired(BY_ID[h.id], todayIso) ? 'Retired: can’t be renewed' : BY_ID[h.id]?.renewal.years ? `Every ${BY_ID[h.id].renewal.years === 1 ? 'year' : `${BY_ID[h.id].renewal.years} years`}` : 'Doesn’t expire'}</td>
               <td><button type="button" className="btn ghost sm" aria-label="Remove" onClick={() => set({ held: i.held.filter((_, j) => j !== k) })}>✕</button></td>
             </tr>
           ))}</tbody>
@@ -78,7 +79,7 @@ export default function CertPath(_: ToolProps) {
         </>
       ) : <p className="note">Nothing left on this path.</p>}
       <div className="btn-row">
-        <select aria-label="Add another certification to the plan" value={addExtra} onChange={(e) => setAddExtra(e.target.value)}><option value="">Add another certification…</option>{certOptions([...i.held.map((h) => h.id), ...p.steps.map((s) => s.cert.id)])}</select>
+        <select aria-label="Add another certification to the plan" value={addExtra} onChange={(e) => setAddExtra(e.target.value)}><option value="">Add another certification…</option>{certOptions([...i.held.map((h) => h.id), ...p.steps.map((s) => s.cert.id), ...CERTS.filter((c) => retired(c, todayIso)).map((c) => c.id)])}</select>
         <button type="button" className="btn ghost sm" disabled={!addExtra} onClick={() => { set({ extra: [...i.extra, addExtra], skip: i.skip.filter((x) => x !== addExtra) }); setAddExtra('') }}>+ Add to plan</button>
         {i.skip.length > 0 && <button type="button" className="btn ghost sm" onClick={() => set({ skip: [] })}>Restore skipped ({i.skip.length})</button>}
       </div>
@@ -100,7 +101,7 @@ export default function CertPath(_: ToolProps) {
         <Segmented label="Output" value={out} onChange={(v) => setOut(v as typeof out)} options={[{ value: 'md', label: 'Plan (Markdown)' }, { value: 'ics', label: 'Calendar (exams and renewals)' }, { value: 'csv', label: 'CSV' }]} />
       </div>
       <OutputBox tool={TOOL} label={out === 'md' ? 'Markdown' : out === 'ics' ? 'iCalendar' : 'CSV'} value={value} filename={out === 'md' ? 'certification-plan.md' : out === 'ics' ? 'certification-plan.ics' : 'certification-plan.csv'} mime={out === 'md' ? 'text/markdown' : out === 'ics' ? 'text/calendar' : 'text/csv'} minRows={10} />
-      <p className="note">Exam codes and renewal rules checked {LAST_CHECKED}; vendors retire and replace exams often, so confirm before booking. Fees are approximate US list prices and differ in the UK and with vouchers. Study hours are typical, not vendor figures. Runs in your browser; kept only on this device.</p>
+      <p className="note">Exam codes and renewal rules checked {LAST_CHECKED}; vendors retire and replace exams often, so confirm before booking. Fees are approximate US list prices and differ in the UK and with vouchers. Study hours are typical, not vendor figures. Runs in your browser; kept only on this device.<SourceLinks sources={SOURCES} /></p>
       <p className="note">Related: map your team’s skills with the <Link href="/apps/skills-matrix">skills matrix</Link>, and prepare for the interview with the <Link href="/apps/interview-question-bank">interview question bank</Link>.</p>
     </div>
   )

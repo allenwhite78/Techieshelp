@@ -14,12 +14,16 @@ const iso = (d: Date) => d.toISOString().slice(0, 10)
 const parse = (s: string) => { const d = new Date(`${s}T00:00:00Z`); return Number.isNaN(d.getTime()) ? null : d }
 const addYears = (s: string, y: number) => { const d = parse(s)!; d.setUTCFullYear(d.getUTCFullYear() + y); return iso(d) }
 
+/** Whether an exam can no longer be taken on a day (YYYY-MM-DD). */
+export const retired = (c: Cert, on: string) => !!c.retires && on > c.retires
+
 export type Step = { cert: Cert; from: string; exam: string; weeks: number; blocked: string | null }
 
 export function plan(i: Input, today = new Date()) {
   const role = ROLES.find((r) => r.id === i.role) ?? ROLES[0]
   const heldIds = new Set(i.held.map((h) => h.id))
-  const ids = [...role.path, ...i.extra].filter((id, k, a) => a.indexOf(id) === k && BY_ID[id] && !heldIds.has(id) && !i.skip.includes(id))
+  const now = iso(today)
+  const ids = [...role.path, ...i.extra].filter((id, k, a) => a.indexOf(id) === k && BY_ID[id] && !retired(BY_ID[id], now) && !heldIds.has(id) && !i.skip.includes(id))
   // Prerequisites first.
   const ordered: string[] = []
   const visit = (id: string) => { if (ordered.includes(id) || heldIds.has(id)) return; for (const n of BY_ID[id].needs ?? []) if (!heldIds.has(n)) visit(n); ordered.push(id) }
@@ -50,7 +54,7 @@ export function renewals(i: Input, today = new Date(), horizonYears = 4): Renew[
     if (!c.renewal.years || !parse(earned)) return
     let due = addYears(earned, c.renewal.years)
     while (parse(due)! < today) due = addYears(due, c.renewal.years)
-    for (let k = 0; k < 6 && parse(due)! <= limit; k++) { out.push({ code: c.code, name: c.name, due, how: c.renewal.how, source }); due = addYears(due, c.renewal.years) }
+    for (let k = 0; k < 6 && parse(due)! <= limit && !retired(c, due); k++) { out.push({ code: c.code, name: c.name, due, how: c.renewal.how, source }); due = addYears(due, c.renewal.years) }
   }
   for (const h of i.held) if (BY_ID[h.id]) add(BY_ID[h.id], h.earned, 'held')
   for (const s of plan(i, today).steps) add(s.cert, s.exam, 'plan')
@@ -70,6 +74,13 @@ export function checks(i: Input, today = new Date()): Advice[] {
     if (s.cert.renewal.years === 1) continue
   }
   if (p.steps.some((s) => s.cert.vendor === 'Microsoft' && s.cert.renewal.years === 1)) out.push({ level: 'info', text: 'Microsoft associate and expert certifications expire after a year, but renewal is a free online assessment. Put the dates in your calendar.' })
+  const late = p.steps.filter((s) => retired(s.cert, s.exam))
+  if (late.length) out.push({ level: 'warn', text: `${late.map((s) => `${s.cert.code} retires on ${s.cert.retires}`).join(', ')}, before your target exam date. Take it sooner or pick its replacement.` })
+  for (const h of i.held) {
+    const c = BY_ID[h.id]
+    if (!c?.retires) continue
+    out.push({ level: 'info', text: retired(c, iso(today)) ? `${c.code} retired on ${c.retires}, so it can’t be renewed. It stays valid until it expires.` : `${c.code} retires on ${c.retires}. If you can renew it before then, do: afterwards it only lasts until it expires.` })
+  }
   const k8s = p.steps.filter((s) => ['cka', 'ckad', 'cks'].includes(s.cert.id))
   if (k8s.length) out.push({ level: 'info', text: 'Kubernetes certifications are hands-on, in a live cluster, and valid for two years. Practise with a local cluster rather than reading.' })
   const levels = p.steps.map((s) => s.cert.level)

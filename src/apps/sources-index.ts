@@ -9,7 +9,7 @@ import { LAST_CHECKED as AiModelChecked, SOURCES as AiModelSources } from './AiM
 import { LAST_CHECKED as AiPolicyChecked, SOURCES as AiPolicySources } from './AiPolicy.logic'
 import { LAST_CHECKED as AiRoiChecked, SOURCES as AiRoiSources } from './AiRoi.logic'
 import { LAST_CHECKED as CaPlannerChecked, SOURCES as CaPlannerSources } from './CaPlanner.logic'
-import { LAST_CHECKED as CertPathChecked } from './CertPath.data'
+import { LAST_CHECKED as CertPathChecked, SOURCES as CertPathSources } from './CertPath.data'
 import { LAST_CHECKED as CloudNamingChecked, SOURCES as CloudNamingSources } from './CloudNaming.logic'
 import { LAST_CHECKED as ComplianceChecked, SOURCES as ComplianceSources } from './Compliance.logic'
 import { LAST_CHECKED as DataContractChecked, SOURCES as DataContractSources } from './DataContract.logic'
@@ -56,7 +56,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'ai-acceptable-use-policy': { lastChecked: AiPolicyChecked, sources: AiPolicySources },
   'ai-roi-calculator': { lastChecked: AiRoiChecked, sources: AiRoiSources },
   'ca-planner': { lastChecked: CaPlannerChecked, sources: CaPlannerSources },
-  'cert-path-planner': { lastChecked: CertPathChecked, sources: [] },
+  'cert-path-planner': { lastChecked: CertPathChecked, sources: CertPathSources },
   'cloud-naming': { lastChecked: CloudNamingChecked, sources: CloudNamingSources },
   'compliance-mapper': { lastChecked: ComplianceChecked, sources: ComplianceSources },
   'data-contract-generator': { lastChecked: DataContractChecked, sources: DataContractSources },
