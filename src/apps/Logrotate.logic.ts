@@ -1,5 +1,13 @@
 /** logrotate configuration from a form, with each directive explained. */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['logrotate']
+export const SOURCES: Source[] = [
+  { label: 'logrotate(8)', url: 'https://man7.org/linux/man-pages/man8/logrotate.8.html' },
+]
+
 export type Inputs = {
   name: string
   paths: string // one per line, globs allowed
@@ -51,6 +59,8 @@ export function check(i: Inputs): Issue[] {
   if (i.size && !SIZE.test(i.size)) out.push({ level: 'error', field: 'size', msg: 'Size like 500k, 100M or 1G.' })
   if (i.mode === 'create' && !/^0?[0-7]{3}$/.test(i.createMode)) out.push({ level: 'error', field: 'createMode', msg: 'Permissions like 0640.' })
   if (i.su && !/^[a-z_][a-z0-9_-]*\s+[a-z_][a-z0-9_-]*$/i.test(i.su.trim())) out.push({ level: 'error', field: 'su', msg: 'su takes a user and a group: “myapp myapp”.' })
+  const [suUser] = i.su.trim().split(/\s+/)
+  if (suUser && suUser !== 'root' && i.mode === 'create' && (i.createOwner || 'root') !== suUser) out.push({ level: 'warn', field: 'su', msg: `Rotating as ${suUser}, logrotate can’t create a file owned by ${i.createOwner || 'root'}, so rotation will fail. Use the same user in both.` })
   if (i.mode === 'copytruncate' && i.postrotate.trim()) out.push({ level: 'warn', field: 'postrotate', msg: 'With copytruncate the app keeps writing to the same file, so a reload is usually unnecessary.' })
   if (i.mode === 'copytruncate') out.push({ level: 'warn', field: 'mode', msg: 'copytruncate can lose lines written between the copy and the truncate. Prefer create plus a reload signal if the app supports one.' })
   if (i.delaycompress && !i.compress) out.push({ level: 'warn', field: 'delaycompress', msg: 'delaycompress only matters with compress.' })
@@ -75,7 +85,12 @@ export function generate(i: Inputs, explain = true): string {
   if (i.notifempty) d('notifempty', 'skip empty logs')
   if (i.compress) d('compress', 'gzip old files')
   if (i.compress && i.delaycompress) d('delaycompress', 'leave the newest old file uncompressed')
-  if (i.dateext) { d('dateext', 'name old files by date'); d('dateformat -%Y%m%d', 'e.g. access.log-20261205') }
+  if (i.dateext) {
+    d('dateext', 'name old files by date')
+    // Rotating by size can happen twice in a day, and the same dated name can't be used twice.
+    if (i.size) d('dateformat -%Y%m%d-%s', 'date, then time in seconds, as size can rotate it twice a day')
+    else d('dateformat -%Y%m%d', 'e.g. access.log-20261205')
+  }
   if (i.mode === 'copytruncate') d('copytruncate', 'copy then empty the file, for apps that can’t reopen logs')
   else d(`create ${i.createMode.padStart(4, '0')} ${i.createOwner || 'root'} ${i.createGroup || 'root'}`, 'new empty log with these permissions')
   if (i.postrotate.trim()) {

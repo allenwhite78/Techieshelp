@@ -1,5 +1,14 @@
 /** chmod / umask conversions. A mode is a 12-bit number: special (suid, sgid, sticky) + user/group/other rwx. */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['GNU coreutils chmod']
+export const SOURCES: Source[] = [
+  { label: 'chmod(1), GNU coreutils', url: 'https://man7.org/linux/man-pages/man1/chmod.1.html' },
+  { label: 'Directories and the setgid bit, GNU coreutils', url: 'https://www.gnu.org/software/coreutils/manual/html_node/Directory-Setuid-and-Setgid.html' },
+]
+
 export const SUID = 0o4000, SGID = 0o2000, STICKY = 0o1000
 
 export function toOctal(mode: number): string {
@@ -29,7 +38,7 @@ export function toChmodSymbolic(mode: number): string {
 
 /** Parse 755, 0755, 4755, rwxr-xr-x, -rwsr-xr-x or drwxrwxrwt. Returns null if it isn't a mode. */
 export function parseMode(input: string): number | null {
-  const s = input.trim()
+  const s = input.trim().replace(/^([-dlbcps][rwxsStT-]{9})[+.@]$/, '$1') // ls adds +, . or @ for ACLs and SELinux
   if (/^0?[0-7]{3,4}$/.test(s)) return parseInt(s, 8) & 0o7777
   const sym = s.length === 10 ? s.slice(1) : s
   if (!/^[r-][w-][xsS-][r-][w-][xsS-][r-][w-][xtT-]$/.test(sym)) return null

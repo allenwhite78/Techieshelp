@@ -4,6 +4,19 @@
  * because a packet that is a byte too big gets fragmented or dropped.
  */
 
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 4303 (ESP)', 'RFC 7348 (VXLAN)', 'RFC 2784 (GRE)']
+export const SOURCES: Source[] = [
+  { label: 'RFC 4303: IPsec ESP', url: 'https://www.rfc-editor.org/rfc/rfc4303' },
+  { label: 'RFC 4106: AES-GCM in ESP', url: 'https://www.rfc-editor.org/rfc/rfc4106' },
+  { label: 'RFC 4868: SHA-256 in IPsec', url: 'https://www.rfc-editor.org/rfc/rfc4868' },
+  { label: 'RFC 7348: VXLAN', url: 'https://www.rfc-editor.org/rfc/rfc7348' },
+  { label: 'WireGuard protocol', url: 'https://www.wireguard.com/protocol/' },
+  { label: 'OpenVPN network protocol', url: 'https://build.openvpn.net/doxygen/network_protocol.html' },
+]
+
 export type Layer = { id: string; label: string; bytes: number; detail: string; group: string }
 
 export const LAYERS: Layer[] = [
@@ -22,7 +35,7 @@ export const LAYERS: Layer[] = [
   { id: 'nat-t', group: 'IPsec (tunnel mode)', label: 'NAT traversal (UDP 4500)', bytes: 8, detail: 'UDP 8, added when either end is behind NAT' },
   { id: 'wireguard', group: 'VPNs', label: 'WireGuard over IPv4', bytes: 60, detail: 'Outer IPv4 20 + UDP 8 + WireGuard 32' },
   { id: 'wireguard6', group: 'VPNs', label: 'WireGuard over IPv6', bytes: 80, detail: 'Outer IPv6 40 + UDP 8 + WireGuard 32 (why WireGuard defaults to 1420)' },
-  { id: 'openvpn-udp', group: 'VPNs', label: 'OpenVPN UDP (AES-GCM)', bytes: 69, detail: 'Outer IPv4 20 + UDP 8 + OpenVPN 41 (opcode, packet ID, tag); varies by version and options' },
+  { id: 'openvpn-udp', group: 'VPNs', label: 'OpenVPN UDP (AES-GCM)', bytes: 52, detail: 'Outer IPv4 20 + UDP 8 + OpenVPN 24 (opcode and peer ID 4, packet ID 4, tag 16); older CBC ciphers and compression add more' },
 ]
 
 export type Result = { overhead: number; mtu: number; mss4: number; mss6: number; ping4: number; ping6: number; warnings: string[] }

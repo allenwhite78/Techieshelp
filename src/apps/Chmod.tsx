@@ -1,7 +1,8 @@
 'use client'
 import { useState } from 'react'
 import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
-import { PRESETS, SGID, STICKY, SUID, parseMode, parseUmask, toChmodSymbolic, toOctal, toSymbolic, umaskDefaults, warnings } from './Chmod.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, PRESETS, SGID, SOURCES, STICKY, SUID, parseMode, parseUmask, toChmodSymbolic, toOctal, toSymbolic, umaskDefaults, warnings } from './Chmod.logic'
 
 const TOOL = 'chmod-calculator'
 const WHO = [{ k: 'Owner (u)', shift: 6 }, { k: 'Group (g)', shift: 3 }, { k: 'Others (o)', shift: 0 }]
@@ -78,7 +79,7 @@ export default function Chmod({ query }: ToolProps) {
           <dt>New folders</dt><dd>{toOctal(def.dir)} · {toSymbolic(def.dir)}</dd>
         </dl>}
       </div>
-      <p className="note">Files start from 666 and directories from 777; the umask removes bits. Nothing leaves your browser.</p>
+      <p className="note">Files start from 666 and directories from 777; the umask removes bits. On a directory, GNU chmod with a number such as 755 doesn’t clear an existing setuid or setgid bit: use <span className="mono">g-s</span> or <span className="mono">00755</span>. Nothing leaves your browser. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

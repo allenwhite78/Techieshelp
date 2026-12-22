@@ -38,4 +38,19 @@ describe('timestamp converter', () => {
     expect(inZone(0, 'Not/AZone')).toBeNull()
     expect(relative(0, 90_000)).toBe('2 minutes ago')
   })
+  it('refuses dates that don’t exist, and reads day-first dates', () => {
+    for (const x of ['2026-02-30', '31/Feb/2026:10:00:00 +0000', '13/13/2026 10:00']) expect(parseTimestamp(x), x).toEqual([])
+    expect(parseTimestamp('25/12/2026 10:00')).toEqual([{ ms: Date.UTC(2026, 11, 25, 10), as: 'UK/EU date D/M/YYYY (read as UTC)', assumedUtc: true }])
+    expect(parseTimestamp('25/12/2026')).toHaveLength(1)
+  })
+  it('puts a December syslog line in last year when read in January', () => {
+    const jan = Date.UTC(2027, 0, 5)
+    expect(parseTimestamp('Dec 28 10:00:00', 2027, jan)[0].ms).toBe(Date.UTC(2026, 11, 28, 10))
+    expect(parseTimestamp('Jan  5 00:00:00', 2027, jan)[0].ms).toBe(jan)
+  })
+  it('keeps FILETIME and ticks exact', () => {
+    const f = formats(1700000000123)
+    expect(f.find((x) => x.label.startsWith('Windows'))!.value).toBe('133444736001230000')
+    expect(f.find((x) => x.label === '.NET ticks')!.value).toBe('638355968001230000')
+  })
 })

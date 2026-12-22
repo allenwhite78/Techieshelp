@@ -27,4 +27,12 @@ describe('logrotate generator', () => {
     expect(msgs).toMatch(/Size like/)
     expect(msgs).toMatch(/user and a group/)
   })
+  it('gives size-based rotations a name that can’t repeat within a day', () => {
+    expect(generate({ ...DEFAULTS, size: '100M' })).toContain('dateformat -%Y%m%d-%s')
+    expect(generate(DEFAULTS)).toMatch(/dateformat -%Y%m%d\n/)
+  })
+  it('warns when su can’t create the new file', () => {
+    expect(check({ ...DEFAULTS, su: 'myapp myapp' }).some((x) => /can’t create/.test(x.msg))).toBe(true)
+    expect(check({ ...DEFAULTS, su: 'www-data adm' }).some((x) => /can’t create/.test(x.msg))).toBe(false)
+  })
 })

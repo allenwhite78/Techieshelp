@@ -22,12 +22,12 @@ export default function Raid({ query }: ToolProps) {
       <p className="muted">Raw: {(s.drives * s.size).toFixed(1)} TB ({((s.drives * s.size * 1e12) / 2 ** 40).toFixed(1)} TiB, which is what most operating systems show).</p>
       <div className="table-wrap">
         <table className="result">
-          <thead><tr><th>Layout</th><th>Usable</th><th>Survives</th><th>Read / write speed*</th><th>Rebuild risk</th><th style={{ width: '14%' }} aria-hidden="true"></th></tr></thead>
+          <thead><tr><th>Layout</th><th>Usable</th><th>Survives</th><th>Large reads / small writes*</th><th>Rebuild risk</th><th style={{ width: '14%' }} aria-hidden="true"></th></tr></thead>
           <tbody>{rows.map(({ l, r }) => {
             // A layout the drive count can't make: same row shape as the others (name, note, then the reason).
             if (r.error) return <tr key={l.key} className="dim"><td><strong>{l.name}</strong><div className="muted" style={{ fontSize: 12.5, whiteSpace: 'normal' }}>{l.note}</div></td><td colSpan={4} className="muted" style={{ whiteSpace: 'normal' }}>{r.error}.</td><td aria-hidden="true" /></tr>
             const risk = ureRisk(rebuildReadTB(l.key as Level, s.drives, s.size, s.groups), ure)
-            const left = parityLeftAfterOneFailure(l.key as Level)
+            const left = parityLeftAfterOneFailure(l.key as Level, s.drives)
             return (
               <tr key={l.key}>
                 <td><strong>{l.name}</strong><div className="muted" style={{ fontSize: 12.5, whiteSpace: 'normal' }}>{l.note}</div></td>
@@ -41,7 +41,7 @@ export default function Raid({ query }: ToolProps) {
           })}</tbody>
         </table>
       </div>
-      <p className="note">*Rough multiples of one drive’s speed for large sequential I/O; parity writes and ZFS random IOPS are slower, and controllers and caches change the picture. Rebuild risk is the chance of an unrecoverable read error while reading the surviving data, based on the drive’s rated error rate. RAID is not a backup. Calculated in your browser.</p>
+      <p className="note">*Rough multiples of one drive: throughput for large reads, and IOPS for small random writes, where parity costs the most. Controllers, caches and large sequential writes change the picture. Rebuild risk is the chance of an unrecoverable read error while reading the surviving data, based on the drive’s rated error rate. RAID is not a backup. Calculated in your browser.</p>
     </div>
   )
 }
