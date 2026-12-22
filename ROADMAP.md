@@ -925,7 +925,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-128 of 156 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+129 of 157 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1074,17 +1074,18 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 143 | **Upgrade Jira Data Center 10.3 LTS to 11.3 LTS on Linux** <br>`/guides/jira-10-3-to-11-3-upgrade` | G7 | migrate | ✅ Live |
 | 144 | **Upgrade Confluence Data Center 9.2 LTS to 10.2 LTS on Linux** <br>`/guides/confluence-9-2-to-10-2-upgrade` | G7 | migrate | ✅ Live |
 | 145 | **Upgrade a Cisco Catalyst 9300 from IOS XE 17.12 to 17.18** 🔒 <br>`/guides/cisco-ios-xe-17-12-to-17-18-upgrade` | G7 | migrate | 🛠 In development |
-| 146 | **Move Office 2016, 2019 and 2021 to Microsoft 365 Apps with the Office Deployment Tool** <br>`/guides/office-to-microsoft-365-apps` | D | migrate | ✅ Live |
-| 147 | **Upgrade MySQL 8.0 to MySQL 8.4 LTS in place** <br>`/guides/mysql-80-to-84-upgrade` | G7 | migrate | ✅ Live |
-| 148 | **Move a PHP site from PHP 8.2 to PHP 8.4 on Debian** <br>`/guides/php-82-to-84-debian` | G7 | migrate | ✅ Live |
-| 149 | **Move a Node.js app to Node.js 26 LTS** <br>`/guides/nodejs-to-26-lts` | G7 | migrate | ✅ Live |
-| 150 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
-| 151 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
-| 152 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
-| 153 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
-| 154 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 155 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 156 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 146 | **Upgrade a Next.js app from version 15 to version 16** <br>`/guides/nextjs-15-to-16-upgrade` | G7 | migrate | ✅ Live |
+| 147 | **Move Office 2016, 2019 and 2021 to Microsoft 365 Apps with the Office Deployment Tool** <br>`/guides/office-to-microsoft-365-apps` | D | migrate | ✅ Live |
+| 148 | **Upgrade MySQL 8.0 to MySQL 8.4 LTS in place** <br>`/guides/mysql-80-to-84-upgrade` | G7 | migrate | ✅ Live |
+| 149 | **Move a PHP site from PHP 8.2 to PHP 8.4 on Debian** <br>`/guides/php-82-to-84-debian` | G7 | migrate | ✅ Live |
+| 150 | **Move a Node.js app to Node.js 26 LTS** <br>`/guides/nodejs-to-26-lts` | G7 | migrate | ✅ Live |
+| 151 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
+| 152 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
+| 153 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
+| 154 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
+| 155 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 156 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 157 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
