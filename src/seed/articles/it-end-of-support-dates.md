@@ -100,7 +100,7 @@ This one starts at the end of December 2026: Exchange Online turns SMTP AUTH Bas
 ## What to do first
 
 1. **Inventory.** List every server, database, hypervisor, device and certificate against the dates above. You can't plan what you haven't found.
-2. **Sort by date and by extension.** Items with no paid extension (SQL Server 2017, SQL Server 2014 after July, the PSTN) come first, because there's no fallback.
+2. **Sort by date and by extension.** Items with no paid extension (SQL Server 2017, SQL Server 2014 after July, the PSTN) come first. The PSTN's only fallback is a limited emergency service for single lines, and ISDN has none.
 3. **Decide per item:** upgrade, replace, retire or (where it exists) buy ESUs while you finish.
 4. **Book the work into the calendar** well before each date. Upgrades and migrations need testing windows and change approvals.
 5. **Recheck this page.** Vendors add and move dates during the year, and we update it as they do.

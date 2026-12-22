@@ -18,7 +18,7 @@ faqs:
   - question: "What are the biggest IT deadlines in 2027?"
     answer: "Windows Server 2016 (12 January), the UK PSTN switch-off (31 January), 100-day TLS certificates (15 March), the last SQL Server 2014 ESUs (12 July), vSphere 8, SQL Server 2017 and Windows 11 24H2 Enterprise (11–12 October) and the EU Cyber Resilience Act (11 December)."
   - question: "Which 2027 deadlines have no paid extension?"
-    answer: "SQL Server 2017 (no ESUs announced as of December 2026), SQL Server 2014 after July 2027 (its last ESU year), and the UK PSTN switch-off. Plan those first, because there's no fallback."
+    answer: "SQL Server 2017 (no ESUs announced as of December 2026), SQL Server 2014 after July 2027 (its last ESU year), and the UK PSTN switch-off, where ISDN has no fallback and single lines get only a limited emergency service. Plan those first."
   - question: "When should I start a project for an October 2027 deadline?"
     answer: "By early summer. Upgrades need an inventory, testing with application owners, change approval and maintenance windows, and Q3 holidays slow everything down."
   - question: "How often is this checklist updated?"

@@ -2,7 +2,7 @@
 title: "UK PSTN Switch-Off 2027: What Breaks and What to Check"
 slug: uk-pstn-switch-off
 excerpt: "BT retires the UK's copper phone network on 31 January 2027, and Openreach says there's no extension. Phones are the easy part: alarms, lifts, card terminals and door entry are what get missed. Here's what to check and what replaces it."
-inShort: "BT retires the UK's analogue PSTN on the Openreach network on 31 January 2027, with no extension. Anything still on an analogue or ISDN line must move to a digital service first: alarm panels, lift lines, card terminals, door entry, telecare, fax and franking. List every line and its device, test each on a digital line, and plan battery backup for power cuts."
+inShort: "BT retires the UK's analogue PSTN on the Openreach network on 31 January 2027, with no extension. Alarms, lift lines, card terminals, telecare and phone systems on analogue or ISDN lines must move to a digital service first. Single lines that miss the date may get a limited emergency service; ISDN can't. List every line, test each device and plan battery backup."
 category: networking
 tags: [networking, compliance, high-availability]
 seoTitle: "UK PSTN Switch-Off 2027: What Breaks | Techies Help"
@@ -12,13 +12,16 @@ keyTakeaways:
   - "BT retires the Openreach PSTN on 31 January 2027, and Openreach says there's no extension."
   - "Phones are the easy part. Alarms, lift lines, payment terminals, door entry and telecare are the usual surprises."
   - "ISDN goes too, so older phone systems on ISDN30 or ISDN2 lines need replacing."
+  - "Single lines not moved in time may go onto a temporary emergency voice service (EVAc). ISDN and multi-line services can't use it."
   - "Digital lines need power: plan battery backup for anything that must work in a power cut."
   - "Openreach raised prices on legacy line rental several times during 2026, so moving early also saves money."
 faqs:
   - question: "When is the UK PSTN switch-off?"
     answer: "BT retires its PSTN, which carries most UK analogue landlines over the Openreach network, by 31 January 2027. Openreach has said the deadline won't be extended. Other networks, such as Virgin Media O2 and KCOM, run their own timetables."
   - question: "Will my business phones stop working?"
-    answer: "Analogue and ISDN lines that haven't been moved to a digital service are at risk of losing service after the switch-off. Your provider should contact you about migrating, but you can ask them now when your lines move and what replaces them."
+    answer: "ISDN and multi-line services that haven't moved are at risk of being cut off, because Openreach's emergency fallback doesn't support them. A single analogue line may be moved to that fallback, which is limited and temporary. Ask your provider now when each line moves and what replaces it."
+  - question: "What happens if my line hasn't moved by 31 January 2027?"
+    answer: "Openreach may move an eligible single analogue line to Emergency Voice Access (EVAc), a limited last-resort phone service, starting on 1 February 2027. Alarms, card terminals and telecare may stop working, and linked broadband is kept only where technically possible. ISDN and multi-line services can't use it."
   - question: "What devices are affected by the PSTN switch-off?"
     answer: "Anything that dials out or answers over an analogue or ISDN line. The government lists alarm systems, telecare, door entry, payment terminals, lifts, intercoms and analogue phones. Fax and franking machines, and remote-access modems, often use the same lines."
   - question: "Do digital landlines work in a power cut?"
@@ -39,7 +42,18 @@ For most office phones the change is routine: your provider moves you to a digit
 - Anything still relying on those lines is at risk of losing service. There's no further extension.
 - Openreach raised the price of legacy line rental in three steps during 2026 (April, July and October), so lines that haven't moved are already costing more.
 
-In February 2026, Openreach put the number of lines still on the PSTN at about 2.8 million, with more than half a million of them serving businesses.
+In December 2026, [Openreach's switch-off report](https://www.openreach.com/news-and-opinion/2026/pstn-switch-off-report) counted just under 800,000 lines still to move, about 280,000 of them serving businesses.
+
+## If a line hasn't moved in time
+
+It depends on the kind of line:
+
+- **A single analogue line** may be moved to Emergency Voice Access (EVAc), which Openreach calls [a limited last-resort phone service](https://www.openreach.com/news/openreach-to-protect-broadband--connections-as-pstn-closure---approaches/) for essential calls. Moves start on 1 February 2027. It's temporary, you can't order it in advance and space on it is limited, so don't plan around it.
+- **ISDN and multi-line services** [can't use EVAc](https://www.itpro.com/business/openreach-issues-last-ditch-warning-over-legacy-business-lines). If your phone system or switchboard is on one, there's no safety net.
+- **Alarms, card terminals and telecare** may stop working even on a line that EVAc keeps alive.
+- **Broadband on the same line** (ADSL or fibre to the cabinet) is kept only where that's technically possible.
+
+If you're starting late, begin with anything to do with safety, such as lift lines, alarms and telecare, along with ISDN and multi-line services. Ordinary phones can follow. Ask your provider for a confirmed date for each line.
 
 ## What breaks: the devices people forget
 
@@ -87,4 +101,5 @@ If you look after staff or residents who use telecare, ask the telecare provider
 
 - GOV.UK, [Moving landlines to digital technologies](https://www.gov.uk/guidance/moving-landlines-to-digital-technologies) and [Telecommunications modernisation connectivity timeline](https://www.gov.uk/guidance/telecommunications-modernisation-connectivity-timeline)
 - Ofcom, [Future of landline calls](https://www.ofcom.org.uk/phones-and-broadband/landline-phones/future-of-landline-calls)
-- Openreach, [Time for a "big switch-up" as PSTN switch-off looms](https://www.openreach.com/news/time-for-a-big-switch-up-as-pstn-switch-off-looms/) (5 February 2026)
+- Openreach, [Time for a "big switch-up" as PSTN switch-off looms](https://www.openreach.com/news/time-for-a-big-switch-up-as-pstn-switch-off-looms/) (5 February 2026), [Openreach to protect broadband connections as PSTN closure approaches](https://www.openreach.com/news/openreach-to-protect-broadband--connections-as-pstn-closure---approaches/) and [The Final Countdown: PSTN Switch-Off Report](https://www.openreach.com/news-and-opinion/2026/pstn-switch-off-report) (December 2026)
+- ITPro, [Openreach issues last-ditch warning over legacy business lines](https://www.itpro.com/business/openreach-issues-last-ditch-warning-over-legacy-business-lines) (25 November 2026)
