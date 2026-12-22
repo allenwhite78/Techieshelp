@@ -72,5 +72,5 @@ export const modelContextProtocol: Scene = {
     },
   ],
   transcript: 'The Model Context Protocol as defined in its specification (version 2026-07-28, modelcontextprotocol.io): hosts, clients and servers exchanging JSON-RPC 2.0 messages; tools, resources and prompts; tools/list and tools/call; tool execution errors reported with isError; and the specification’s guidance on user consent and treating tool annotations as untrusted. Explained in our own words; Contoso’s servers are fictional.',
-  related: { tools: ['mcp-config-builder', 'tool-schema-builder'], articles: ['mcp-servers-config-security', 'function-calling-tool-schemas'], walkthroughs: ['ai-agent-tool-calls', 'multi-agent-orchestration', 'prompt-injection-guardrails'] },
+  related: { tools: ['mcp-config-builder', 'tool-schema-builder'], articles: ['mcp-servers-config-security', 'function-calling-tool-schemas'], walkthroughs: ['mcp-stdio-tool-call', 'mcp-remote-oauth', 'where-mcp-fits', 'ai-agent-tool-calls', 'multi-agent-orchestration', 'prompt-injection-guardrails'] },
 }
