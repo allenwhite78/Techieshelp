@@ -789,6 +789,18 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'MCP is how many AI apps now connect to tools. This walkthrough follows a question from a user to a ticketing tool and back: the host and its clients, tool discovery, the model choosing a call, the user approving it, and why every server is treated as untrusted.',
   },
   {
+    ...W('mcp-stdio-tool-call', 'An MCP tool call, message by message', 'mcp', 'sequence', 'live'),
+    intro: 'What actually passes between an AI app and an MCP server on your computer? This sequence diagram follows one question through every message: starting the server, discovery, the tool list, your approval, the call and its result, using the July 2026 version of the protocol, which dropped the opening handshake.',
+  },
+  {
+    ...W('mcp-remote-oauth', 'Remote MCP servers and OAuth', 'mcp', 'sequence', 'live'),
+    intro: 'A remote MCP server needs to know who you are, without the AI app ever seeing your password. This sequence diagram follows the sign-in from the first 401 to a working token, then shows how an app asks for more access later and why a server must never pass your token on.',
+  },
+  {
+    ...W('where-mcp-fits', 'Where MCP fits: function calling, plugins and APIs', 'mcp', 'archimate', 'live'),
+    intro: 'Do you need an MCP server, or is function calling enough? This walkthrough puts function calling, product plugins and MCP side by side on one architecture diagram, shows how they work together, and ends with a simple way to choose.',
+  },
+  {
     ...W('multi-agent-orchestration', 'Multi-agent orchestration', 'ai', 'archimate', 'live'),
     intro: 'Some AI tasks are better split across several agents. This walkthrough follows a lead agent planning a product comparison, three workers researching in parallel, a reviewer catching a mistake, and the extra cost that comes with it.',
   },

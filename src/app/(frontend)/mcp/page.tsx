@@ -61,7 +61,7 @@ export default function McpPage() {
               <a href="https://registry.modelcontextprotocol.io/v0/servers?search=com.techieshelp" rel="noopener" target="_blank">MCP Registry</a> as <code>com.techieshelp/tools</code>.
             </p>
           )}
-          <p className="muted">New to MCP? <Link href="/walkthroughs/model-context-protocol">Watch how an AI assistant calls a tool over MCP, step by step →</Link></p>
+          <p className="muted">New to MCP? <Link href="/walkthroughs/model-context-protocol">Watch how an AI assistant calls a tool over MCP, step by step →</Link> Then see <Link href="/walkthroughs/mcp-stdio-tool-call">every message in a local tool call</Link>, <Link href="/walkthroughs/mcp-remote-oauth">how remote servers sign you in</Link> and <Link href="/walkthroughs/where-mcp-fits">where MCP fits next to function calling</Link>.</p>
           <CategoryLinks category="mcp" />
         </header>
         <InShort text={IN_SHORT} />
