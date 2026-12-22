@@ -40,7 +40,7 @@ export default function StudiosMenu({ studios }: { studios?: StudioInfo[] }) {
               <li key={s.id}>
                 <Link href={s.landing} className="studios-menu-item" onClick={() => go(s.name)}>
                   <span className="studios-menu-icon" aria-hidden="true">{s.icon}</span>
-                  <span><strong>{s.name}</strong><span className="muted small">{s.tagline}</span></span>
+                  <span><strong>{s.name}{s.beta && <span className="chip studio-beta">Beta</span>}</strong><span className="muted small">{s.tagline}</span></span>
                 </Link>
               </li>
             ))}

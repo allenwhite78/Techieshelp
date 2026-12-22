@@ -7,13 +7,13 @@ import AdSlot from '@/components/AdSlot'
 import { ArticleCard } from '@/components/Cards'
 import { TagCloud, TopicGrid } from '@/components/Taxonomy'
 import { getArticles, getCheatSheets, getPatchReleaseList, getSettings, getSupporters, getTemplates, getWalkthroughs } from '@/lib/data'
+import StudiosSection from '@/components/home/StudiosSection'
 import HomeWalkthrough from '@/components/home/HomeWalkthrough'
 import { getScene } from '@/walkthroughs/scenes'
 import { FORMAT_LABELS, TEMPLATES, getTemplatePage } from '@/templates'
 import { getManifest } from '@/templates/files'
 import { getSheet } from '@/cheatsheets'
 import { hasThumb } from '@/cheatsheets/files'
-import { monthLabel } from '@/patch-tuesday/types'
 import { getTagsWithCounts, getTopicsWithCounts } from '@/lib/taxonomy'
 import type { Media } from '@/payload-types'
 import type { Metadata } from 'next'
@@ -81,8 +81,6 @@ export default async function HomePage() {
   const words = (settings.heroTitle ?? '').split(' ')
 
 
-  const flagCount = patchList[0] ? (patchList[0].stats.exploited > 0 ? patchList[0].stats.exploited : patchList[0].stats.critical) : 0
-
   return (
     <>
       <section className="hero">
@@ -121,33 +119,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Start here: the three flagships, each with a small visual (Chalks, 12 Dec 2026). The Domain Health Check gave its
-          slot to the IT Calendar at launch (14 Dec 2026); it stays in the Tools menu and topic hubs. */}
-      <div className="wrap">
-        <div className="home-flagships" role="list" aria-label="Start here">
-          <Link prefetch={false} href="/studio" className="hero-card flagship flagship-studio" role="listitem">
-            <svg className="flagship-art" viewBox="0 0 120 64" aria-hidden="true"><rect x="4" y="6" width="34" height="20" rx="4" /><rect x="82" y="6" width="34" height="20" rx="4" /><rect x="43" y="38" width="34" height="20" rx="4" /><path d="M38 16h44M21 26v22h22M99 26v22H77" /></svg>
-            <span className="eyebrow">Diagram Studio</span>
-            <b>Draw AWS, Azure, C4 and ArchiMate diagrams in your browser.</b>
-            <span className="flagship-cta">Open Diagram Studio <span aria-hidden="true">→</span></span>
-          </Link>
-          {/* The live studios take the flagship slots as they launch, Patch Tuesday the last one (CIO direction §4.6). */}
-          <Link prefetch={false} href="/apps/it-deadline-calendar" className="hero-card flagship flagship-itcal" role="listitem">
-            <svg className="flagship-art" viewBox="0 0 120 64" aria-hidden="true"><rect x="4" y="8" width="70" height="10" rx="3" /><rect x="22" y="27" width="86" height="10" rx="3" /><rect x="10" y="46" width="44" height="10" rx="3" /><path d="M64 2v60" /></svg>
-            <span className="eyebrow">IT Calendar</span>
-            <b>Every end-of-support and release date for the products you run, on one timeline.</b>
-            <span className="flagship-cta">See what’s ending <span aria-hidden="true">→</span></span>
-          </Link>
-          {patchList[0] && (
-            <Link prefetch={false} href={`/patch-tuesday/${patchList[0].slug}`} className="hero-card flagship hero-pt" role="listitem">
-              <span className="flagship-art flagship-count" aria-hidden="true">{flagCount}</span>
-              <span className="eyebrow">Patch Tuesday · {monthLabel(patchList[0].slug)}</span>
-              <b>{patchList[0].stats.exploited > 0 ? `${patchList[0].stats.exploited} exploited zero-day${patchList[0].stats.exploited === 1 ? '' : 's'}` : `${patchList[0].stats.critical} critical fixes`}, sorted into what to patch first.</b>
-              <span className="flagship-cta">See what to patch first <span aria-hidden="true">→</span></span>
-            </Link>
-          )}
-        </div>
-      </div>
+      <StudiosSection patch={patchList[0] ? { slug: patchList[0].slug, exploited: patchList[0].stats.exploited, critical: patchList[0].stats.critical } : undefined} />
 
       {topics.length > 0 && (
         <section className="section home-topics">

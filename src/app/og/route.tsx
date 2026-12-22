@@ -37,7 +37,7 @@ export async function GET(req: Request) {
           <div style={{ marginLeft: 'auto', fontSize: 24, fontWeight: 600, fontFamily: 'Atkinson Hyperlegible Mono', color: BRAND, textTransform: 'uppercase', letterSpacing: 2 }}>{kicker}</div>
         </div>
         <div style={{ fontSize: title.length > 60 ? 60 : 76, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1.5, maxWidth: 1000 }}>{title}</div>
-        <div style={{ display: 'flex', fontSize: 24, fontWeight: 400, color: '#9aa6b8' }}>Tools that save you an afternoon</div>
+        <div style={{ display: 'flex', fontSize: 24, fontWeight: 400, color: '#9aa6b8' }}>Tools that save an afternoon. Studios that save a week.</div>
       </div>
     ),
     { width: 1200, height: 630, fonts: await loadFonts(), headers: { 'Cache-Control': 'public, max-age=86400, immutable' } },

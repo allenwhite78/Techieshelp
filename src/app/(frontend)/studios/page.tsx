@@ -30,7 +30,7 @@ export default function StudiosHub() {
         {liveStudios().map((s) => (
           <li key={s.id} className="card">
             <span className="studios-menu-icon" aria-hidden="true">{s.icon}</span>
-            <h2><Link href={s.landing}>{s.name}</Link></h2>
+            <h2><Link href={s.landing}>{s.name}</Link>{s.beta && <span className="chip studio-beta">Beta</span>}</h2>
             <p>{s.tagline}</p>
             <p className="studios-hub-actions"><Link href={s.app} className="btn primary sm" prefetch={false}>Open {s.name}</Link>{!isListingOnly(s) && <Link href={s.landing} className="btn ghost sm">About</Link>}</p>
           </li>

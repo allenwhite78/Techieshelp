@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { STUDIOS, isListingOnly, liveStudios, nextStudio, projectStudios, showStudiosMenu, studioById, type StudioInfo } from './studios'
+import { existsSync } from 'node:fs'
+import path from 'node:path'
+import { STUDIOS, appStudios, isListingOnly, liveStudios, nextStudio, projectStudios, showStudiosMenu, studioById, type StudioInfo } from './studios'
 import { persistable, storesData } from './storeData'
 import { filterByType, listAllProjects, typesIn, type LibraryEntry, type Lister } from './library'
 import type { StudioId } from './studios'
@@ -11,6 +13,13 @@ describe('studio registry', () => {
       if (s.projects !== false) expect(s.app.startsWith('/studio')).toBe(true)
       expect(`${s.name} ${s.tagline}`).not.toMatch(/premium/i)
     }
+  })
+  it('has home page card pictures, in dark and light, for every live app studio', () => {
+    expect(appStudios().map((s) => s.id)).toEqual(['diagram', 'it-calendar', 'cloud-costs', 'documents'])
+    for (const s of appStudios()) for (const t of ['dark', 'light']) expect(existsSync(path.join(process.cwd(), `public/images/studios/cards/${s.id}-${t}.webp`)), `${s.id}-${t}`).toBe(true)
+  })
+  it('labels Cloud Cost Explorer as Beta', () => {
+    expect(STUDIOS.filter((s) => s.beta).map((s) => s.id)).toEqual(['cloud-costs'])
   })
   it('shows at most one studio as "In development"', () => {
     expect(STUDIOS.filter((s) => s.status === 'next').length).toBeLessThanOrEqual(1)
