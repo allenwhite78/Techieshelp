@@ -36,14 +36,17 @@ jobs:
       NODE_ENV: production
       ONNXRUNTIME_NODE_INSTALL: skip
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci --no-audit --no-fund
         env:
           NODE_ENV: development
+      # Fails on a known high or critical flaw in anything we ship. Clear it with an update or an override in
+      # package.json; what's left (moderate, build-time only) is listed in the security hardening PR.
+      - run: npm audit --omit=dev --audit-level=high
       # Unit tests and lint on every pull request (before, they only ran after merge in docker-image.yml).
       - name: Unit tests
         run: npx vitest run
@@ -94,7 +97,7 @@ jobs:
         if: always()
         run: node scripts/smoke/run.mjs --base http://localhost:3000
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: seo-audit
           path: |
