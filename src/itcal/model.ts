@@ -117,6 +117,17 @@ export type ProductInfo = {
   versionCommand?: string
   /** endoflife.date page, for attribution and "Report a wrong date". */
   eolPage?: string
+  /** For products whose vendor publishes no end dates: what it says instead, with where and when we checked. */
+  lifecycleNote?: LifecycleNote
+}
+
+export type LifecycleNote = {
+  /** Our own words, in a sentence or two: "Netgate publishes no end dates; only the latest release gets fixes." */
+  text: string
+  /** The vendor's own page. Always https. */
+  source: string
+  /** YYYY-MM-DD. */
+  lastChecked: string
 }
 
 export type CalendarData = {
@@ -127,6 +138,16 @@ export type CalendarData = {
 }
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/
+
+/** Problems with a product's lifecycle note, for the same accuracy gate: an empty list means it may be published. */
+export function lifecycleNoteProblems(n: LifecycleNote): string[] {
+  const p: string[] = []
+  if (!n.text.trim()) p.push('missing text')
+  if (n.text.length > 400) p.push('text is over 400 characters')
+  if (!/^https:\/\/\S+$/.test(n.source)) p.push('source must be an https link')
+  if (!ISO.test(n.lastChecked) || Number.isNaN(Date.parse(n.lastChecked))) p.push('missing last checked')
+  return p
+}
 
 /** Problems with one event, for the accuracy gate (handoff §9): an empty list means it may be published. */
 export function eventProblems(e: ItEvent): string[] {

@@ -8,7 +8,7 @@ import { requestPersistence } from '@/studio/platform/safeguards'
 import { CATEGORIES, CERTAINTY_LABEL, KIND_LABEL, MILESTONE_LABEL, type CalendarData, type Category, type EventKind, type ItEvent, type ProductInfo } from '../model'
 import {
   DEFAULT_FILTERS, HORIZON_LABEL, SAMPLE_STACK, deadlineFor, expandStack, riskSummary, stackIcsEvents, timelineRows, displayDate, eventTitle, exportSettings, filterEvents, groupEvents, horizonOf, inStack, isoDay, monthGrid, newId,
-  parseImport, productStrip, readSettingsFile, relative, urgency, type Filters, type GroupBy, type ImportResult, type SavedView, type Settings, type Stack, type ViewName,
+  parseImport, productStrip, readSettingsFile, relative, urgency, type Filters, type GroupBy, type ImportResult, type SavedView, type Settings, type Stack, type ViewName, undatedProducts,
 } from '../logic'
 import { clearAll, deleteCustom, deleteNote, deleteStack, deleteView, getMeta, getPrefs, isPersistent, listCustom, listNotes, listStacks, listViews, saveCustom, saveNote, saveStack, saveView, setMeta, setPrefs, type Prefs } from './store'
 import { buildIcs } from '@/lib/ics'
@@ -16,7 +16,7 @@ import { EXPORTS, runExport, type ExportType } from '../export/run'
 import { lifecyclePageFor } from '../lifecycle'
 import type { ExportContext } from '../export/content'
 import Timeline from './Timeline'
-import { Countdowns, HeatStrip, NoteEditor, OwnDatesPanel, ProductView, StatusBadge, TableView } from './Register'
+import { Countdowns, HeatStrip, NoteEditor, OwnDatesPanel, LifecycleNoteText, ProductView, StatusBadge, TableView, UndatedProducts } from './Register'
 import { countdowns, customIdOf, customToEvents, heatStrip, isEmptyNote, itemKey, itemKeyOf, readShareHash, shareHash, type CustomEvent, type ItemNote, type Status } from '../register'
 import RiskSummary from './RiskSummary'
 import './itcal.css'
@@ -123,6 +123,7 @@ export default function ItCalendarApp() {
   // Our dates plus your own (handoff §5), so every view, filter and export treats them the same.
   const allEvents = useMemo(() => (data && today ? [...data.events, ...customToEvents(custom, today)].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id)) : []), [data, custom, today])
   const visible = useMemo(() => (today ? filterEvents(allEvents, filters, stack, today, products) : []), [allEvents, filters, stack, today, products])
+  const undated = useMemo(() => undatedProducts(data?.products ?? [], filters, stack), [data, filters, stack])
   const statusOf = useCallback((e: ItEvent): Status | undefined => notes.get(itemKey(e))?.status, [notes])
   const heat = useMemo(() => (today ? heatStrip(visible, today) : null), [visible, today])
   const changeView = (v: ViewName) => withTransition(() => setView(v))
@@ -215,6 +216,12 @@ export default function ItCalendarApp() {
     window.history.replaceState(null, '', `${window.location.pathname}${params.size ? `?${params}` : ''}`)
     queueMicrotask(() => { if (!stacks.length) startSample(); else setFilters({ stackOnly: true }) })
   })
+  /** A product with no dates has no event to add it from, so its own button adds it whole. */
+  const addProduct = (product: string) => {
+    const now = new Date().toISOString()
+    const base: Stack = stack ?? { id: newId(), name: 'My stack', items: [], createdAt: now, updatedAt: now }
+    if (!base.items.some((i) => i.product === product)) void upsertStack({ ...base, items: [...base.items, { product }], updatedAt: now })
+  }
   const toggleInStack = (e: ItEvent) => {
     const now = new Date().toISOString()
     const base: Stack = stack ?? { id: newId(), name: 'My stack', items: [], createdAt: now, updatedAt: now }
@@ -382,6 +389,7 @@ export default function ItCalendarApp() {
           ) : (
             <MonthView events={visible} month={month} setMonth={setMonth} weekStart={settings.weekStart} today={today} products={products} stack={stack} onSelect={setSelected} />
           )}
+          <UndatedProducts {...undated} inStack={(id) => Boolean(stack?.items.some((i) => i.product === id))} onAdd={addProduct} />
         </section>
         {selected && selected.kind === 'own' && (
           <OwnDetail
@@ -571,6 +579,7 @@ function DetailPanel({ e, data, products, today, inMyStack, stackName, deadline,
       <p className="small"><span className={`ic-tag ${e.certainty}`}>{CERTAINTY_LABEL[e.certainty]}</span> {e.certainty === 'confirmed' ? 'On the vendor’s or regulator’s own page.' : e.certainty === 'announced' ? 'The vendor has said so; there’s no page for it yet.' : 'Worked out from a pattern. Check before you plan around it.'}</p>
       {e.notes && <p>{e.notes}</p>}
       {dl && dl.id !== e.id && <p className="small">Your chosen deadline for this version: <button type="button" className="linkish" onClick={() => onSelect(dl)}>{MILESTONE_LABEL[dl.milestone]}, {displayDate(dl)}</button>.</p>}
+      {p?.lifecycleNote && <p className="small"><LifecycleNoteText note={p.lifecycleNote} /></p>}
       {e.help && e.help.length > 0 && (
         <div><h3>Help from Techies Help</h3><ul>{e.help.map((h) => <li key={h.href}><Link href={h.href}>{h.label}</Link></li>)}</ul></div>
       )}

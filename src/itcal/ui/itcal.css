@@ -52,6 +52,10 @@
 .ic-grid td.today { box-shadow: inset 0 0 0 2px var(--brand); }
 .ic-day { display: block; font-size: 12px; color: var(--muted); }
 .ic-chip { display: block; width: 100%; margin: 2px 0; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--bg-2); color: inherit; font: inherit; font-size: 12px; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.ic-undated-products { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 12px; }
+.ic-undated-products summary { cursor: pointer; }
+.ic-undated-products ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.ic-undated-products p { margin: 2px 0; }
 .ic-undated .ic-chip, .ic-strip .ic-chip { display: inline-block; width: auto; }
 .ic-chip.kind-ends { border-left: 3px solid #e5534b; }
 .ic-chip.kind-arrives { border-left: 3px solid #3fb950; }

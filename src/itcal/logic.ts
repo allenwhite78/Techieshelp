@@ -136,6 +136,26 @@ export function filterEvents(events: ItEvent[], f: Filters, stack: Stack | undef
   })
 }
 
+/**
+ * Products whose vendor publishes no end dates (they carry a lifecycle note instead), under the same search,
+ * category and stack filters as the dates. `open` says whether the reader asked for something that found them, so
+ * the list can stay folded away otherwise.
+ */
+export function undatedProducts(products: Iterable<ProductInfo>, f: Pick<Filters, 'q' | 'categories' | 'kinds' | 'stackOnly'>, stack: Stack | undefined): { list: ProductInfo[]; open: boolean } {
+  const mine = new Set((stack?.items ?? []).map((i) => i.product))
+  const words = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  // A filter for arrivals or changes only isn't asking about when support ends.
+  if (f.kinds.length && !f.kinds.includes('ends')) return { list: [], open: false }
+  const list = [...products].filter((p) => {
+    if (!p.lifecycleNote) return false
+    if (f.categories.length && !f.categories.includes(p.category)) return false
+    if (f.stackOnly && !mine.has(p.id)) return false
+    const hay = `${p.name} ${p.vendor} ${p.id} ${CATEGORIES[p.category]}`.toLowerCase()
+    return words.every((w) => hay.includes(w))
+  }).sort((a, b) => Number(mine.has(b.id)) - Number(mine.has(a.id)) || a.name.localeCompare(b.name))
+  return { list, open: Boolean(words.length || f.categories.length || f.stackOnly || list.some((p) => mine.has(p.id))) }
+}
+
 export type Group = { key: string; label: string; events: ItEvent[] }
 
 export function groupEvents(events: ItEvent[], by: GroupBy, today: string): Group[] {

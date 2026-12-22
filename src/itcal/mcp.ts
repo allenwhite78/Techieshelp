@@ -69,15 +69,20 @@ export function upcoming(data: Pick<CalendarData, 'events' | 'products' | 'gener
   return [`${list.length} date${list.length === 1 ? '' : 's'} for ${what} between ${today} and ${until}${list.length > limit ? ` (first ${limit} shown)` : ''}:`, ...list.slice(0, limit).map((e) => line(e, products)), '', footer(data)].join('\n')
 }
 
+/** What the vendor says when it publishes no end dates, with where we checked. */
+const noteLine = (p: ProductInfo) => (p.lifecycleNote ? `${p.lifecycleNote.text} Source: ${p.lifecycleNote.source} (checked ${p.lifecycleNote.lastChecked}).` : '')
+
 export function productLifecycle(data: Pick<CalendarData, 'events' | 'products' | 'generatedAt'>, query: string, today: string): string {
   const f = findProduct(query, data.products)
   if ('error' in f) return `Error: ${f.error}`
   const { rows, columns } = versionRows(f.product.id, f.product, data.events, today)
   const shown = f.cycle ? rows.filter((r) => r.cycle === f.cycle) : rows.slice(0, 15)
+  if (!rows.length && f.product.lifecycleNote) return `${f.product.name} (${f.product.vendor}): no published end dates. ${noteLine(f.product)}\n\n${footer(data)}`
   if (!shown.length) return `No dates for ${f.product.name}${f.cycle ? ` ${f.cycle}` : ''} in the IT Calendar.\n\n${footer(data)}`
   return [
     `${f.product.name} (${f.product.vendor}): ${shown.length}${!f.cycle && rows.length > shown.length ? ` of ${rows.length}` : ''} version${shown.length === 1 ? '' : 's'}.`,
     ...shown.map((r) => `- ${r.label}${r.ended ? ' (ended)' : ''}: ${columns.filter((m) => r.dates[m]).map((m) => `${MILESTONE_LABEL[m].toLowerCase()} ${displayDate(r.dates[m]!)}`).join('; ')}`),
+    ...(f.product.lifecycleNote ? [noteLine(f.product)] : []),
     `Sources: ${[...new Set(shown.flatMap((r) => Object.values(r.dates).map((e) => e!.source)))].slice(0, 5).join(', ')}`,
     '',
     footer(data),

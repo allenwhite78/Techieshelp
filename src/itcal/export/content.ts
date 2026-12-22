@@ -102,12 +102,14 @@ export function workbookSheets(ctx: ExportContext): Sheet[] {
       name: 'My stack',
       columns: [{ header: 'Product', width: 30 }, { header: 'Version', width: 12 }, { header: `Deadline (${ctx.deadlineLabel})`, width: 22 }, { header: 'Date shown', width: 14 }, { header: 'Certainty', width: 12 }, { header: 'Status', width: 14 }, { header: 'Owner', width: 18 }, { header: 'Ticket', width: 16 }, { header: 'Notes', width: 40 }, { header: 'Our guide', width: 34 }, { header: 'Source', width: 40 }],
       rows: ctx.register.map(({ item, e, note }) => [
-        productName(ctx, item), cycleLabel(ctx, item), e ? { date: e.date, month: e.precision !== 'day' } : 'No date published', e ? displayDate(e) : '', e ? CERTAINTY_LABEL[e.certainty] : '', STATUS_LABEL[note?.status ?? 'not-started'], note?.owner ?? '', note?.ticket ?? '', note?.notes ?? '',
-        e && guide(e) ? { link: abs(guide(e)!.href), text: guide(e)!.label } : '', e ? { link: e.source } : '',
+        productName(ctx, item), cycleLabel(ctx, item), e ? { date: e.date, month: e.precision !== 'day' } : undatedNote(ctx, item) ? 'No end dates published' : 'No date published', e ? displayDate(e) : '', e ? CERTAINTY_LABEL[e.certainty] : '', STATUS_LABEL[note?.status ?? 'not-started'], note?.owner ?? '', note?.ticket ?? '', note?.notes ?? '',
+        e && guide(e) ? { link: abs(guide(e)!.href), text: guide(e)!.label } : '', e ? { link: e.source } : undatedNote(ctx, item) ? { link: undatedNote(ctx, item)!.source } : '',
       ]),
       lists: [{ col: 5, values: STATUS_CHOICES }],
     })
   }
+  const undated = undatedInStack(ctx)
+  if (undated.length) sheets.push({ name: 'No end dates', columns: [{ header: 'Product', width: 30 }, { header: 'What the vendor says', width: 70 }, { header: 'Source', width: 50 }, { header: 'Last checked', width: 14 }], rows: undated.map((p) => [p.name, p.lifecycleNote!.text, { link: p.lifecycleNote!.source }, { date: p.lifecycleNote!.lastChecked }]) })
   sheets.push({ name: 'Sources', columns: [{ header: 'Source', width: 60 }, { header: 'Last checked', width: 14 }, { header: 'Dates', width: 8 }], rows: sourcesOf(ctx).map((s) => [{ link: s.url }, { date: s.checked }, s.count]) })
   sheets.push({ name: 'About', table: false, columns: [{ header: 'IT Calendar export', width: 100 }], rows: aboutLines(ctx).map((l) => [l]) })
   return sheets
@@ -133,6 +135,14 @@ function aboutLines(ctx: ExportContext): string[] {
     '"Confirmed" means the vendor publishes the date; "Announced" means the vendor has said it without a dated page; "Expected" is a pattern, not a promise.',
     'Imported dates come from endoflife.date (MIT licence); check the vendor page before acting on a date.',
   ]
+}
+
+const undatedNote = (ctx: ExportContext, item: ExportItem) => ctx.products.get(item.product)?.lifecycleNote
+
+/** Products in the stack whose vendor publishes no end dates: what it says instead, and where. */
+export function undatedInStack(ctx: ExportContext): ProductInfo[] {
+  const ids = new Set((ctx.register ?? []).filter((r) => !r.e).map((r) => r.item.product))
+  return [...ids].flatMap((id) => { const p = ctx.products.get(id); return p?.lifecycleNote ? [p] : [] }).sort((a, b) => a.name.localeCompare(b.name))
 }
 
 const risks = (ctx: ExportContext) => ctx.risk && (ctx.risk.total || ctx.risk.unknown.length)
@@ -170,6 +180,8 @@ export function reportMarkdown(ctx: ExportContext): string {
   if (r.length) out.push(...r.map((x) => `- ${x}`), '')
   out.push(`This report lists **${ctx.events.length}** date${ctx.events.length === 1 ? '' : 's'}${ctx.events.length ? `, from ${displayDate(ctx.events[0]!)} to ${displayDate(ctx.events[ctx.events.length - 1]!)}` : ''}. Every date links to its source in the appendix; check the vendor’s page before acting on it.`, '')
   for (const [h, list] of byHorizon(ctx)) out.push(`## ${HORIZON_LABEL[h]}`, '', tableOf(ctx, list, true), '')
+  const undated = undatedInStack(ctx)
+  if (undated.length) out.push('## No published end dates', '', 'The vendors of these products don’t say when support ends.', '', '| Product | What the vendor says | Checked |', '|---|---|---|', ...undated.map((p) => `| ${cell(p.name)} | ${cell(p.lifecycleNote!.text)} [Source](${p.lifecycleNote!.source}) | ${fmtLong(p.lifecycleNote!.lastChecked)} |`), '')
   out.push('## Sources', '', '| Source | Last checked | Dates |', '|---|---|---|', ...sourcesOf(ctx).map((s) => `| [${cell(s.url.replace(/^https:\/\//, ''))}](${s.url}) | ${fmtLong(s.checked)} | ${s.count} |`), '')
   out.push('## About these dates', '', ...aboutLines(ctx).slice(2).map((l) => `- ${l}`))
   return out.join('\n')
