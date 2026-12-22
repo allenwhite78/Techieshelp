@@ -1,6 +1,6 @@
 import type { Scene } from '../../walkthroughs/types'
 
-/** Backup wave: AWS Backup picks up tagged resources daily into a locked vault, and restore testing proves the backups. AWS icons where they exist; the vault and restore test use generic shapes. */
+/** Backup wave: AWS Backup picks up tagged resources daily into a locked vault, and restore testing proves the backups. AWS's icons for the services; the vault and restore test use generic shapes. */
 const N = { w: 170, h: 104 }
 export const awsBackupVaultLockScene: Scene = {
   slug: 'guide-aws-backup-vault-lock',
@@ -13,7 +13,7 @@ export const awsBackupVaultLockScene: Scene = {
   nodes: [
     { id: 'ec2', kind: 'aws:ec2', label: 'EC2 and EBS', sublabel: '{{tagKey}} = {{tagValue}}', x: 60, y: 70, ...N },
     { id: 'rds', kind: 'aws:rds', label: 'RDS', sublabel: '{{tagKey}} = {{tagValue}}', x: 60, y: 300, ...N },
-    { id: 'plan', kind: 'net:server', label: '{{planName}}', sublabel: 'daily · keep {{retentionDays}} days', x: 380, y: 70, w: 190, h: 104, hidden: true },
+    { id: 'plan', kind: 'aws:backup', label: '{{planName}}', sublabel: 'daily · keep {{retentionDays}} days', x: 380, y: 70, w: 190, h: 104, hidden: true },
     { id: 'role', kind: 'aws:role', label: 'AWSBackupDefaultServiceRole', sublabel: 'service-role/', x: 365, y: 300, w: 220, h: 104, hidden: true },
     { id: 'vault', kind: 'net:database', label: '{{vaultName}}', sublabel: 'recovery points', x: 700, y: 70, w: 190, h: 104, hidden: true },
     { id: 'restore', kind: 'net:server', label: 'Restore test', sublabel: 'restored, checked, deleted', x: 700, y: 300, w: 190, h: 104, hidden: true },

@@ -16,6 +16,7 @@ export const AWS_ICONS: Record<string, IconSource> = {
   'api-gateway': A('Arch_Networking-Content-Delivery', 'Arch_Amazon-API-Gateway_48.svg', 'Amazon API Gateway'),
   dynamodb: A('Arch_Databases', 'Arch_Amazon-DynamoDB_48.svg', 'Amazon DynamoDB'),
   s3: A('Arch_Storage', 'Arch_Amazon-Simple-Storage-Service_48.svg', 'Amazon S3'),
+  backup: A('Arch_Storage', 'Arch_AWS-Backup_48.svg', 'AWS Backup'),
   cloudfront: A('Arch_Networking-Content-Delivery', 'Arch_Amazon-CloudFront_48.svg', 'Amazon CloudFront'),
   route53: A('Arch_Networking-Content-Delivery', 'Arch_Amazon-Route-53_48.svg', 'Amazon Route 53'),
   rds: A('Arch_Databases', 'Arch_Amazon-RDS_48.svg', 'Amazon RDS'),

@@ -67,7 +67,7 @@ const PHASES = ADM_PHASES.filter((p) => p.key.length === 1).map((p) => [p.key, p
 
 /**
  * Our own drawing of the ADM cycle (not The Open Group's figure): eight phases around Requirements Management,
- * with Preliminary above. With `links`, each phase links to its card on the page (#<phase id>).
+ * with Preliminary above. The space between two <text> lines keeps the spoken name matching what's drawn. With `links`, each phase links to its card on the page (#<phase id>).
  */
 export function admWheel(opts: { links?: boolean } = {}): string {
   const cx = 160
@@ -78,14 +78,14 @@ export function admWheel(opts: { links?: boolean } = {}): string {
     const a = (-90 + i * 45) * (Math.PI / 180)
     const x = cx + r * Math.cos(a)
     const y = cy + r * Math.sin(a)
-    return link(id, `Phase ${k}: ${name}`, `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26" fill="#E0F2F7" stroke="#0E7490" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y - 2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#0E7490">${k}</text><text x="${x.toFixed(1)}" y="${(y + 11).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#0B1220">${name}</text>`)
+    return link(id, `Phase ${k}: ${name}`, `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="26" fill="#E0F2F7" stroke="#0E7490" stroke-width="1.3"/><text x="${x.toFixed(1)}" y="${(y - 2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#0E7490">${k}</text> <text x="${x.toFixed(1)}" y="${(y + 11).toFixed(1)}" text-anchor="middle" font-size="6.8" fill="#0B1220">${name}</text>`)
   }).join('')
   const arc = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#9BB8C4" stroke-width="1.2" stroke-dasharray="3 4"/>`
   const spokes = PHASES.map((_, i) => {
     const a = (-90 + i * 45) * (Math.PI / 180)
     return `<path d="M${(cx + 34 * Math.cos(a)).toFixed(1)} ${(cy + 34 * Math.sin(a)).toFixed(1)}L${(cx + 57 * Math.cos(a)).toFixed(1)} ${(cy + 57 * Math.sin(a)).toFixed(1)}" stroke="#9BB8C4" stroke-width="1"/>`
   }).join('')
-  const centre = link('requirements', 'Requirements Management', `<circle cx="${cx}" cy="${cy}" r="32" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.3"/><text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B1220">Requirements</text><text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B1220">management</text>`)
+  const centre = link('requirements', 'Requirements Management', `<circle cx="${cx}" cy="${cy}" r="32" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.3"/><text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B1220">Requirements</text> <text x="${cx}" y="${cy + 8}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0B1220">management</text>`)
   const prelim = link('preliminary', 'Preliminary phase', `<rect x="${cx - 46}" y="2" width="92" height="18" rx="9" fill="#F6F8FB" stroke="#5F6B7D"/><text x="${cx}" y="15" text-anchor="middle" font-size="9" fill="#0B1220">Preliminary</text>`) + `<path d="M${cx} 20V${cy - r - 25}" stroke="#5F6B7D" stroke-width="1"/>`
   return `<svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg" role="${opts.links ? 'group' : 'img'}" aria-label="The ADM cycle: Preliminary, then phases A to H in a loop around Requirements Management." font-family="inherit">${prelim}${arc}${spokes}${centre}${nodes}</svg>`
 }
