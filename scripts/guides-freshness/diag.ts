@@ -7,7 +7,7 @@ async function main() {
   for (let round = 0; round < 6; round++) for (const u of URLS) {
     await sleep(1200)
     try {
-      const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,*/*;q=0.8' }, signal: AbortSignal.timeout(20000) })
+      const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,*/*;q=0.8', 'Accept-Language': 'en' }, signal: AbortSignal.timeout(20000) })
       const t = stableText(await r.text())
       const l = seen.get(u) ?? []
       if (!l.includes(t)) l.push(t)
