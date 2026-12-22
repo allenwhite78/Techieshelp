@@ -1,26 +1,38 @@
-import { stableText } from './checks'
-const URLS: string[] = ["https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/2507-ltsr/upgrade-migrate/upgrade.html", "https://docs.citrix.com/us/en/citrix-virtual-apps-desktops/2607-ltsr/upgrade-migrate/upgrade/preparation.html", "https://docs.cloud.google.com/bigquery/docs/datasets", "https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference", "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language", "https://docs.cloud.google.com/docs/security/security-best-practices-catalog/recommended-iam-groups", "https://docs.cloud.google.com/firewall/docs/firewalls", "https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys", "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-upgrades", "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-pool-upgrade-strategies", "https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-pool-upgrade-strategies", "https://docs.cloud.google.com/logging/docs/audit", "https://docs.cloud.google.com/organization-policy/restrict-service-accounts", "https://docs.cloud.google.com/policy-intelligence/docs/review-apply-role-recommendations", "https://docs.cloud.google.com/resource-manager/docs/default-access-control", "https://docs.cloud.google.com/run/docs/authenticating/developers", "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration", "https://docs.cloud.google.com/run/docs/securing/service-identity", "https://docs.paloaltonetworks.com/pan-os/11-1/pan-os-upgrade/software-and-content-updates/install-content-and-software-updates", "https://knowledge.workspace.google.com/admin/apps/setting-up-sso", "https://knowledge.workspace.google.com/admin/apps/super-administrator-sso", "https://knowledge.workspace.google.com/admin/security/set-up-dmarc", "https://knowledge.workspace.google.com/admin/security/turn-off-dkim"]
-const UA = 'TechiesHelpFreshnessBot/1.0 (+https://techieshelp.com/guides; checks that guide sources still exist)'
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+import { classifyLink } from './checks'
+import { politeFetcher } from './fetch'
+const U = `https://documentation.espressif.com/esp32_datasheet_en.pdf
+https://documentation.espressif.com/esp32-c3_datasheet_en.pdf
+https://documentation.espressif.com/esp32-s3_datasheet_en.pdf
+https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf
+https://www.wi-fi.org/wi-fi-macphy
+https://docs.silabs.com/bluetooth/9.0.1/bluetooth-fundamentals-connections/coded-phy
+https://docs.silabs.com/bluetooth/latest/bluetooth-fundamentals-connections/coded-phy
+https://www.batteryuniversity.com/article/bu-802b-what-does-elevated-self-discharge-do
+https://www.home-assistant.io/docs/automation/building-blocks/
+https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/logs/
+https://docs.soda.io/soda-documentation/soda-v3/sodacl-reference/metrics-and-checks
+https://data.energizer.com/pdfs/L91.pdf
+https://data.energizer.com/pdfs/l91.pdf
+https://data.energizer.com/PDFs/L91.pdf
+https://data.energizer.com/PDFs/l91.pdf
+https://data.energizer.com/pdfs/lithiuml91l92_appman.pdf
+https://static.thesafetysupplycompany.co.uk/L91.pdf
+https://www.duracell.com/wp-content/uploads/2021/06/CR2032CH_225mAh.pdf
+https://www.duracell.com/wp-content/uploads/2021/06/CR2032CH_265mAh-CS.pdf
+https://www.duracell.com/wp-content/uploads/2021/06/CR2032CH_245mAh-CS.pdf
+https://www.duracell.com/wp-content/uploads/2016/04/LI2032US10141.pdf
+https://www.duracell.com/wp-content/uploads/2022/11/CR2032L2r_CSRF_R2-A.pdf
+https://www.mouser.com/datasheet/2/490/LI2032US10141-1863639.pdf
+https://www.isaca.org/credentialing/cism
+https://ftpdocs.broadcom.com/cadocs/0/VVF_SPD_June2026.pdf
+https://ftpdocs.broadcom.com/cadocs/0/VCF_SPD_May2026.pdf
+https://atonementlicensing.com/blog/vmware-vcf-pricing/`.split('\n')
 async function main() {
-  const seen = new Map<string, string[]>()
-  for (let round = 0; round < 6; round++) for (const u of URLS) {
-    await sleep(1200)
-    try {
-      const r = await fetch(u, { headers: { 'User-Agent': UA, Accept: 'text/html,application/xhtml+xml,*/*;q=0.8', 'Accept-Language': 'en' }, signal: AbortSignal.timeout(20000) })
-      const t = stableText(await r.text())
-      const l = seen.get(u) ?? []
-      if (!l.includes(t)) l.push(t)
-      seen.set(u, l)
-    } catch (e) { console.log('ERR', u, (e as Error).message) }
-  }
-  for (const [u, l] of seen) {
-    console.log(`## ${u} variants=${l.length} lengths=${l.map((t) => t.length).join(',')}`)
-    if (l.length < 2) continue
-    const [a, b] = l as [string, string]
-    let i = 0; while (i < a.length && a[i] === b[i]) i++
-    let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++
-    console.log('  at', i, 'A:', a.slice(Math.max(0, i - 40), Math.min(a.length - j + 20, i + 260))); console.log('  B:', b.slice(Math.max(0, i - 40), Math.min(b.length - j + 20, i + 260)))
+  const { allowed, fetchPage } = politeFetcher('TechiesHelpFreshnessBot/1.0 (+https://techieshelp.com/guides; checks that guide sources still exist)')
+  for (const u of U) {
+    if (!(await allowed(u))) { console.log('LINK robots', u); continue }
+    const p = await fetchPage(u); const r = classifyLink(p.hops)
+    console.log('LINK', r.outcome, 'detail' in r ? r.detail ?? '' : '', u, p.hops.map((h) => h.status).join('>'))
   }
 }
 main()
