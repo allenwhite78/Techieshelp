@@ -1,0 +1,56 @@
+/* Fill, annotate and sign (release 4). The handwriting fonts are Apache 2.0 (see THIRD_PARTY_NOTICES.md) and are
+   fetched from our own site only when “Typing” is chosen. */
+@font-face { font-family: 'TH Signature Apple'; src: url('../../fonts/signature/homemade-apple-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'TH Signature Satisfy'; src: url('../../fonts/signature/satisfy-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'TH Signature Graffitti'; src: url('../../fonts/signature/calligraffitti-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+
+.dm-pages { max-width: none; }
+.dm-page { container-type: size; }
+.dm-layer { position: absolute; inset: 0; pointer-events: none; }
+.dm-layer.placing { pointer-events: auto; cursor: crosshair; touch-action: none; }
+.dm-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.dm-page .dm-layer, .dm-page .dm-svg { mix-blend-mode: normal; }
+.dm-handle { position: absolute; min-width: 14px; min-height: 14px; pointer-events: auto; cursor: move; touch-action: none; border-radius: 2px; }
+.dm-handle:hover { outline: 1px dashed #1c4fa3; }
+.dm-handle.on, .dm-handle:focus-visible { outline: 2px solid #1c4fa3; outline-offset: 2px; }
+.dm-grip { display: none; position: absolute; right: -9px; bottom: -9px; width: 16px; height: 16px; background: #fff; border: 2px solid #1c4fa3; border-radius: 3px; cursor: nwse-resize; touch-action: none; }
+.dm-handle.on .dm-grip, .dm-handle:focus-visible .dm-grip { display: block; }
+
+.dm-field { position: absolute; box-sizing: border-box; margin: 0; padding: 0 2px; border: 1px solid #5b7fc4; border-radius: 2px; color-scheme: light; background: #eef4ff; color: #111; font: calc(var(--fs) * 100cqh)/1.15 Helvetica, Arial, sans-serif; resize: none; min-width: 0; min-height: 0; }
+.dm-field[type='checkbox'], .dm-field[type='radio'] { padding: 0; accent-color: #1c4fa3; }
+.dm-field:focus-visible { outline: 2px solid #1c4fa3; outline-offset: 1px; }
+.dm-field:disabled { background: #f3f3f3; border-color: #aaa; color: #444; opacity: 1; }
+
+.dm-fields { display: grid; gap: 4px; }
+.dm-fields .ds-field { margin-bottom: 6px; }
+.dm-fields input:not([type='checkbox']):not([type='radio']), .dm-fields select, .dm-fields textarea, .dm-edit input[type='number'], .dm-edit .ds-field > input { width: 100%; box-sizing: border-box; }
+.dm-radio { border: 0; margin: 0 0 6px; padding: 0; font-size: 14px; }
+.dm-radio legend { padding: 0; }
+.dm-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.dm-tools .on { border-color: var(--brand); color: var(--text); box-shadow: 0 0 0 1px var(--brand) inset; }
+.dm-colours { display: flex; flex-wrap: wrap; gap: 6px; border: 0; margin: 10px 0; padding: 0; font-size: 14px; }
+.dm-colours legend { padding: 0; margin-bottom: 4px; }
+.dm-colours label { position: relative; display: block; width: 28px; height: 28px; border-radius: 999px; border: 2px solid var(--line-2); cursor: pointer; }
+.dm-colours label.on { border-color: var(--text); }
+.dm-colours input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.dm-colours label > span:first-of-type { position: absolute; inset: 3px; border-radius: 999px; pointer-events: none; }
+.dm-colours label:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.dm-place { border-left: 4px solid var(--brand); padding: 2px 10px; margin: 10px 0; }
+.dm-place p { margin: 4px 0; }
+.dm-place input { width: 64px; }
+.dm-modes, .dm-fonts { border: 0; margin: 0 0 8px; padding: 0; font-size: 14px; }
+.dm-modes legend { padding: 0; }
+.dm-pad { display: block; width: 100%; aspect-ratio: 480 / 170; background: #fff; border: 1px solid var(--line-2); border-radius: 8px; touch-action: none; cursor: crosshair; }
+.dm-fonts { display: grid; gap: 6px; }
+.dm-fonts label { position: relative; display: block; padding: 10px 12px; background: #fff; border: 2px solid var(--line-2); border-radius: 8px; cursor: pointer; font-size: 26px; line-height: 1.5; overflow: hidden; white-space: nowrap; }
+.dm-fonts label.on { border-color: var(--brand); }
+.dm-fonts label:focus-within { outline: 2px solid var(--brand); outline-offset: 2px; }
+.dm-fonts input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dm-pic { display: block; max-width: 100%; max-height: 140px; margin: 8px 0; background: #fff; border: 1px solid var(--line-2); border-radius: 6px; }
+.dm-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; }
+.dm-list li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 5px 8px; border: 1px solid var(--line-2); border-radius: 8px; overflow-wrap: anywhere; }
+.dm-list li.on { border-color: var(--brand); }
+.dm-list li > .muted { margin-left: auto; }
+.dm-edit { border-top: 1px solid var(--line-2); padding-top: 8px; }
+.dm-edit h4 { margin: 0 0 6px; font-size: 14px; }
+.dm-note { margin: 0 0 10px; }

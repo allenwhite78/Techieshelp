@@ -5,6 +5,7 @@
  */
 import { TYPE_LABEL } from './intake'
 import type { Workflow } from './workflows'
+import type { AnswerSet } from './forms'
 import type { Policy } from './policy'
 import type { RedactLists, RedactSettings } from './redact'
 import type { DocType, FileRef, ModuleId, TrayFile } from './types'
@@ -32,12 +33,14 @@ export type DocProject = {
   policies?: Policy[]
   /** Workflows the reader saved: steps only, no content. */
   workflows?: Workflow[]
+  /** Saved form answers (Fill, annotate and sign). Content, so kept only when the project stores data. */
+  formAnswers?: AnswerSet[]
 }
 
-/** What's written to this browser: everything, or without the reader's lists when the project doesn't store data. */
+/** What's written to this browser: everything, or without the reader's lists and form answers when the project doesn't store data. */
 export function forStorage(p: DocProject): DocProject {
   if (p.storeData) return p
-  const { redactLists: _lists, ...rest } = p
+  const { redactLists: _lists, formAnswers: _answers, ...rest } = p
   return rest
 }
 
@@ -100,6 +103,11 @@ export const MODULES: ModuleInfo[] = [
     id: 'compare', name: 'Compare versions', release: 'Release 3',
     summary: 'Two versions of a Word file, PDF or text, side by side or as one redline: insertions, deletions, moved paragraphs, and changed numbers and dates picked out. Export Word with tracked changes, a marked-up PDF or a report.',
     types: ['docx', 'pdf', 'text', 'markdown'],
+  },
+  {
+    id: 'sign', name: 'Fill, annotate and sign', release: 'Release 4',
+    summary: 'Fill in PDF forms and save your answers for next time; add text, highlights, arrows and stamps; place a picture of your signature. Flatten it so nothing can be edited.',
+    types: ['pdf'],
   },
 ]
 

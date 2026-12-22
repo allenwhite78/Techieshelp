@@ -60,3 +60,10 @@ as packaged by Fontsource 5.3.1: the Latin subset of each variable font, unmodif
 (`src/fonts/`). Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors and The Atkinson Hyperlegible
 Mono Project Authors. Licence: SIL Open Font License 1.1, with the Reserved Font Names "Atkinson" and
 "Hyperlegible"; the full text is in `src/fonts/OFL.txt` and at https://openfontlicense.org.
+
+## Homemade Apple, Satisfy and Calligraffitti (fonts)
+
+Document Studio offers these handwriting fonts for a typed signature. We serve the Latin subset of each, unmodified,
+from our own site (`src/fonts/signature/`), as packaged by Fontsource 5.3.1 (`@fontsource/homemade-apple`,
+`@fontsource/satisfy`, `@fontsource/calligraffitti`). Licence: Apache 2.0, as declared in each package; the full text
+is in `src/fonts/signature/LICENSE.txt`.
