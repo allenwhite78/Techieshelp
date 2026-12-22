@@ -471,6 +471,7 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
   },
   {
     slug: 'runbook',
+    studios: ['screenshot-annotator'],
     inShort:
       'A runbook, or standard operating procedure, gives step-by-step instructions for one operational task, such as rotating a certificate or failing over a database. A good one can be followed by an on-call engineer who has never done the task before. This free Word template has numbered steps with commands and checks, plus rollback and escalation.',
     about: [
