@@ -12,7 +12,7 @@ export const SOURCES: Source[] = [
   { label: 'AWS: recertification', url: 'https://aws.amazon.com/certification/recertification/' },
   { label: 'CompTIA: exam vouchers', url: 'https://www.comptia.org/en-us/certifications/exam-vouchers/' },
   { label: 'ISC2: exam pricing', url: 'https://www.isc2.org/register-for-exam/isc2-exam-pricing' },
-  { label: 'ISACA: CISM exam', url: 'https://www.isaca.org/credentialing/cism/cism-exam' },
+  { label: 'ISACA: CISM', url: 'https://www.isaca.org/credentialing/cism' },
   { label: 'Linux Foundation: certifications', url: 'https://training.linuxfoundation.org/certification-catalog/' },
   { label: 'HashiCorp: Terraform Associate', url: 'https://developer.hashicorp.com/certifications/terraform-associate' },
   { label: 'Google Cloud: Associate Cloud Engineer', url: 'https://cloud.google.com/learn/certification/cloud-engineer' },
