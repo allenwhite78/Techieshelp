@@ -39,7 +39,7 @@ export default function LinuxAcl({ query }: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Who</th><th>Name</th><th>r</th><th>w</th><th>x</th><th title="Execute only on folders and files already executable">X</th><th>Default</th><th /></tr></thead>
+          <thead><tr><th>Who</th><th>Name</th><th>r</th><th>w</th><th>x</th><th title="Execute only on folders and files already executable">X</th><th>Default</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {entries.map((e, i) => (
               <tr key={i}>

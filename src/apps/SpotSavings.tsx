@@ -20,7 +20,7 @@ export default function SpotSavings(_: ToolProps) {
       <ToolBar tool={TOOL} onSample={() => setI(DEFAULTS)} onClear={() => { clear(); setI({ ...DEFAULTS, workloads: [{ ...NEW }] }) }} />
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Workload</th><th>Type</th><th>Instances</th><th>On-demand {i.currency}/h each</th><th>Hours/month</th><th>Checkpoints</th><th></th></tr></thead>
+          <thead><tr><th>Workload</th><th>Type</th><th>Instances</th><th>On-demand {i.currency}/h each</th><th>Hours/month</th><th>Checkpoints</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {i.workloads.map((w, k) => (
               <tr key={k}>

@@ -44,7 +44,7 @@ export default function DayRate({ query }: ToolProps) {
       <div className="dr-cards">
         {rows.map(({ r, equiv, totalTax }, i) => (
           <div key={i} className="dr-card" style={{ '--dc': COLOURS[i] } as React.CSSProperties}>
-            <h4>{r.label}</h4>
+            <h3>{r.label}</h3>
             <div className="dr-take"><span className="mono">{gbp(r.takeHome)}</span><small>take-home a year · {gbp(r.takeHome / 12)} a month</small></div>
             {r.pension > 0 && <p className="mono mb-small">+ {gbp(r.pension)} into your pension</p>}
             {r.retained > 1 && <p className="mono mb-small">+ {gbp(r.retained)} left in the company</p>}

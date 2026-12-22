@@ -34,7 +34,7 @@ export default function RagPlanner({ query }: ToolProps) {
         {num('chunk', 'Chunk size (tokens)', undefined, 1)}
         {num('overlap', 'Overlap (tokens)', 'Repeated between neighbouring chunks so ideas aren’t cut in half', 1)}
       </div>
-      <div className="rag-doc" aria-label={`One document of ${p.tokensPerDoc} tokens split into ${p.chunksPerDoc} chunks`}>
+      <div className="rag-doc" role="img" aria-label={`One document of ${p.tokensPerDoc} tokens split into ${p.chunksPerDoc} chunks`}>
         {Array.from({ length: show }, (_, k) => <span key={k} style={{ left: `${(k * p.step / p.tokensPerDoc) * 100}%`, width: `${(Math.min(s.chunk, p.tokensPerDoc) / p.tokensPerDoc) * 100}%`, top: `${(k % 3) * 9}px` }} />)}
       </div>
       <p className="muted" style={{ fontSize: 14 }}>One {p.tokensPerDoc.toLocaleString('en-GB')}-token document becomes {p.chunksPerDoc} chunk{p.chunksPerDoc === 1 ? '' : 's'}{p.chunksPerDoc > show ? ` (first ${show} shown)` : ''}. Overlap adds {(p.overlapWaste * 100).toFixed(0)}% to what’s embedded.</p>

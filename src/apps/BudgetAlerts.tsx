@@ -47,7 +47,7 @@ export default function BudgetAlerts(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Alert at</th><th>Based on</th><th>Fires at</th><th /></tr></thead>
+          <thead><tr><th>Alert at</th><th>Based on</th><th>Fires at</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {s.thresholds.map((t, i) => (
               <tr key={i}>

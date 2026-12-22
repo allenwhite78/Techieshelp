@@ -38,7 +38,7 @@ export default function CertPath(_: ToolProps) {
       <h3>Certifications you hold</h3>
       {i.held.length > 0 && (
         <div className="table-wrap"><table className="result compact rt-edit">
-          <thead><tr><th>Certification</th><th>Earned or last renewed</th><th>Renewal</th><th /></tr></thead>
+          <thead><tr><th>Certification</th><th>Earned or last renewed</th><th>Renewal</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{i.held.map((h, k) => (
             <tr key={h.id}>
               <td>{BY_ID[h.id]?.code} {BY_ID[h.id]?.name}</td>

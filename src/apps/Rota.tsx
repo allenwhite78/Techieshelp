@@ -35,7 +35,7 @@ export default function Rota(_: ToolProps) {
 
       <h3>People</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Name</th><th>Away (dates or ranges)</th><th /></tr></thead>
+        <thead><tr><th>Name</th><th>Away (dates or ranges)</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{p.people.map((x, i) => (
           <tr key={i}>
             <td><input aria-label="Name" value={x.name} onChange={(e) => setPerson(i, { name: e.target.value })} /></td>

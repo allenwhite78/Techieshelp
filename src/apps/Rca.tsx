@@ -58,7 +58,7 @@ export default function Rca(_: ToolProps) {
 
       <h3>Actions</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Action</th><th>Type</th><th>Owner</th><th>Due</th><th /></tr></thead>
+        <thead><tr><th>Action</th><th>Type</th><th>Owner</th><th>Due</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{s.actions.map((a, i) => (
           <tr key={i}>
             <td><input aria-label="Action" value={a.what} onChange={(e) => setAction(i, { what: e.target.value })} /></td>

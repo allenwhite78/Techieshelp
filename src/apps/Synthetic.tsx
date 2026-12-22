@@ -23,7 +23,7 @@ export default function Synthetic(_: ToolProps) {
     <div className="tool">
       <ToolBar tool={TOOL} onSample={() => setP(SAMPLE)} onClear={clear} />
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Check</th><th>Type</th><th>URL or host</th><th>Every (min)</th><th>Locations</th><th>Expect (status or text)</th><th>Pages</th><th>Runs a month</th><th /></tr></thead>
+        <thead><tr><th>Check</th><th>Type</th><th>URL or host</th><th>Every (min)</th><th>Locations</th><th>Expect (status or text)</th><th>Pages</th><th>Runs a month</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{p.checks.map((c, i) => (
           <tr key={i}>
             <td><input aria-label="Check name" value={c.name} onChange={(e) => setC(i, { name: e.target.value })} /></td>

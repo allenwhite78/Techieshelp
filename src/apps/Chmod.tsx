@@ -39,7 +39,7 @@ export default function Chmod({ query }: ToolProps) {
 
       <div className="table-wrap" style={{ marginTop: 14 }}>
         <table className="result compact">
-          <thead><tr><th></th>{PERM.map((p) => <th key={p.k}>{p.k}</th>)}<th>Value</th></tr></thead>
+          <thead><tr><th><span className="sr-only">Who</span></th>{PERM.map((p) => <th key={p.k}>{p.k}</th>)}<th>Value</th></tr></thead>
           <tbody>
             {WHO.map((w) => (
               <tr key={w.k}>
@@ -73,10 +73,10 @@ export default function Chmod({ query }: ToolProps) {
       <h3>umask</h3>
       <div className="tool-grid">
         <Field label="umask" hint="Run umask to see yours. 022 is common; 027 or 077 is stricter" error={um == null ? 'Three octal digits, e.g. 022' : null}>{(id) => <input id={id} className="mono" value={s.umask} onChange={(e) => set({ umask: e.target.value })} />}</Field>
-        {def && <div className="decode" style={{ alignSelf: 'center' }}>
+        {def && <dl className="decode" style={{ alignSelf: 'center', margin: 0 }}>
           <dt>New files</dt><dd>{toOctal(def.file)} · {toSymbolic(def.file)}</dd>
           <dt>New folders</dt><dd>{toOctal(def.dir)} · {toSymbolic(def.dir)}</dd>
-        </div>}
+        </dl>}
       </div>
       <p className="note">Files start from 666 and directories from 777; the umask removes bits. Nothing leaves your browser.</p>
     </div>

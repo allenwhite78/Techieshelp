@@ -37,7 +37,7 @@ export default function Strategy(_: ToolProps) {
 
       <h3>Objectives</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Objective</th><th>Measure</th><th>Target</th><th>By (e.g. 2028 Q2)</th><th /></tr></thead>
+        <thead><tr><th>Objective</th><th>Measure</th><th>Target</th><th>By (e.g. 2028 Q2)</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{s.objectives.map((o, i) => (
           <tr key={i}>
             <td><span className="st-dot" style={{ background: COLORS[i % 5] }} /><input aria-label="Objective" value={o.name} onChange={(e) => setO(i, { name: e.target.value })} /></td>
@@ -52,7 +52,7 @@ export default function Strategy(_: ToolProps) {
 
       <h3>Initiatives</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Initiative</th><th>Delivers</th><th>Start</th><th>End</th><th>Owner</th><th>Cost (£)</th><th /></tr></thead>
+        <thead><tr><th>Initiative</th><th>Delivers</th><th>Start</th><th>End</th><th>Owner</th><th>Cost (£)</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{s.initiatives.map((x, i) => (
           <tr key={i}>
             <td><input aria-label="Initiative" value={x.name} onChange={(e) => setI(i, { name: e.target.value })} /></td>
@@ -71,7 +71,7 @@ export default function Strategy(_: ToolProps) {
         <>
           <h3>Roadmap</h3>
           <div className="table-wrap"><table className="st-road">
-            <thead><tr><th />{qs.map((q) => <th key={q}>{qLabel(q)}</th>)}</tr></thead>
+            <thead><tr><th><span className="sr-only">Initiative</span></th>{qs.map((q) => <th key={q}>{qLabel(q)}</th>)}</tr></thead>
             <tbody>
               {s.initiatives.map((x, i) => { const a = qIndex(x.start), b = qIndex(x.end); return (
                 <tr key={i}><td>{x.name}</td>{qs.map((q) => <td key={q}>{a !== null && b !== null && q >= a && q <= b ? <span className="st-bar" style={{ background: x.objective >= 0 ? COLORS[x.objective % 5] : 'var(--muted)' }} /> : null}</td>)}</tr>
@@ -85,7 +85,7 @@ export default function Strategy(_: ToolProps) {
 
       <h3>Risks</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Mitigation</th><th /></tr></thead>
+        <thead><tr><th>Risk</th><th>Impact</th><th>Likelihood</th><th>Mitigation</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{s.risks.map((r, i) => (
           <tr key={i}>
             <td><input aria-label="Risk" value={r.risk} onChange={(e) => setR(i, { risk: e.target.value })} /></td>

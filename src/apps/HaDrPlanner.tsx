@@ -55,7 +55,7 @@ export default function HaDrPlanner(_: ToolProps) {
       </div>
       <div className="table-wrap">
         <table className="result">
-          <thead><tr><th>Workload</th><th>RTO</th><th>RPO</th><th>Strategy</th><th aria-label="Remove"></th></tr></thead>
+          <thead><tr><th>Workload</th><th>RTO</th><th>RPO</th><th>Strategy</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {parsed.map((r, i) => {
               const p = plans[i]
@@ -97,7 +97,7 @@ export default function HaDrPlanner(_: ToolProps) {
       <p className="muted" style={{ marginTop: -4 }}>List what a request passes through. Each is needed, so their availabilities multiply. Running instances in parallel (in different zones) raises each one.</p>
       <div className="table-wrap">
         <table className="result">
-          <thead><tr><th>Component</th><th>SLA %</th><th>Parallel</th><th>Effective</th><th aria-label="Remove"></th></tr></thead>
+          <thead><tr><th>Component</th><th>SLA %</th><th>Parallel</th><th>Effective</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{chain.map((c, i) => (
             <tr key={i} className={c === weakest && chain.length > 1 ? 'dim' : ''}>
               <td><input aria-label={`Component ${i + 1} name`} value={c.name} onChange={(e) => setComp(i, { name: e.target.value })} placeholder="Component" /></td>

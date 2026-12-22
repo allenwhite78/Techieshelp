@@ -63,7 +63,7 @@ export default function Postmortem(_: ToolProps) {
 
       <h3>Actions</h3>
       <div className="table-wrap"><table className="result itb-table">
-        <thead><tr><th>Action</th><th>Type</th><th>Owner</th><th>Priority</th><th>Due</th><th>Ticket</th><th></th></tr></thead>
+        <thead><tr><th>Action</th><th>Type</th><th>Owner</th><th>Priority</th><th>Due</th><th>Ticket</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{d.actions.map((a, i) => (
           <tr key={i}>
             <td><input aria-label="Action" value={a.text} onChange={(e) => setA(i, { text: e.target.value })} /></td>

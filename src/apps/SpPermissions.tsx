@@ -50,8 +50,10 @@ export default function SpPermissions(_: ToolProps) {
         <Field label="Your email domain" hint="Addresses from other domains count as guests">{(id) => <input id={id} className="mono" value={plan.domain} onChange={(e) => setPlan((x) => ({ ...x, domain: e.target.value.trim() }))} />}</Field>
       </div>
 
-      <div className="pill-row" role="tablist" aria-label="Sites">
-        {plan.sites.map((s, j) => <button key={j} type="button" role="tab" aria-selected={j === i} className={`pill${j === i ? ' on' : ''}`} onClick={() => setSel(j)}>{s.title || s.url || `Site ${j + 1}`}</button>)}
+      <div className="pill-row">
+        <div className="pill-row" style={{ margin: 0 }} role="tablist" aria-label="Sites">
+          {plan.sites.map((s, j) => <button key={j} type="button" role="tab" aria-selected={j === i} className={`pill${j === i ? ' on' : ''}`} onClick={() => setSel(j)}>{s.title || s.url || `Site ${j + 1}`}</button>)}
+        </div>
         <select aria-label="Add a site" value="" onChange={(e) => { const v = e.target.value; if (v === 'blank') addSite(blankSite(plan.sites.length + 1)); else if (TEMPLATES[v]) addSite(TEMPLATES[v].site) }}>
           <option value="">+ Add a site…</option>
           <option value="blank">Blank site</option>

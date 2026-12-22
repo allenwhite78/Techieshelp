@@ -71,7 +71,7 @@ export default function DataContract(_: ToolProps) {
         <button type="button" className="btn sm" onClick={doImport}>Replace columns</button> {impMsg && <span className="muted" style={{ fontSize: 14 }}>{impMsg}</span>}
       </details>
       <div className="table-wrap"><table className="result compact dc-cols">
-        <thead><tr><th>Column</th><th>Type</th><th title="Required">Req</th><th title="Primary key">PK</th><th>Unique</th><th>Classification</th><th title="Personal data">PII</th><th>Description</th><th>Allowed values</th><th /></tr></thead>
+        <thead><tr><th>Column</th><th>Type</th><th title="Required">Req</th><th title="Primary key">PK</th><th>Unique</th><th>Classification</th><th title="Personal data">PII</th><th>Description</th><th>Allowed values</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{s.columns.map((col, i) => (
           <tr key={i}>
             <td><input aria-label="Column name" className="mono" value={col.name} onChange={(e) => setCol(i, { name: e.target.value, ...(guessPii(e.target.value) && !col.pii ? { pii: true, classification: 'confidential' as const } : {}) })} /></td>

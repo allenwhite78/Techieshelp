@@ -22,7 +22,7 @@ export default function HybridBenefit(_: ToolProps) {
       <ToolBar tool={TOOL} onSample={() => setI(DEFAULTS)} onClear={() => { clear(); setI({ ...DEFAULTS, vms: [{ ...NEW }] }) }} />
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>VM group</th><th>vCPUs each</th><th>VMs</th><th>Hours / month</th><th>OS</th><th>SQL Server</th><th></th></tr></thead>
+          <thead><tr><th>VM group</th><th>vCPUs each</th><th>VMs</th><th>Hours / month</th><th>OS</th><th>SQL Server</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {i.vms.map((v, k) => (
               <tr key={k}>

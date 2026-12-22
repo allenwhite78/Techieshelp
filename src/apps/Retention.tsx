@@ -35,7 +35,7 @@ export default function Retention(_: ToolProps) {
 
       <h3>Datasets</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Dataset</th><th>Record type</th><th>Location</th><th>Date column</th><th>Keep (months)</th><th>Then</th><th>Personal columns</th><th>Reason if different</th><th /></tr></thead>
+        <thead><tr><th>Dataset</th><th>Record type</th><th>Location</th><th>Date column</th><th>Keep (months)</th><th>Then</th><th>Personal columns</th><th>Reason if different</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{p.datasets.map((d, i) => {
           const cat = CAT[d.category] ?? CAT.custom
           return (

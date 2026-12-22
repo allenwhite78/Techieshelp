@@ -47,7 +47,7 @@ export default function OverlapChecker({ query }: ToolProps) {
           {conflicts.length > 0 && (
             <div className="table-wrap">
               <table className="result">
-                <thead><tr><th>Range</th><th></th><th>Clashes with</th></tr></thead>
+                <thead><tr><th>Range</th><th><span className="sr-only">How they clash</span></th><th>Clashes with</th></tr></thead>
                 <tbody>
                   {conflicts.map((c, i) => (
                     <tr key={i} className={c.a.isDefault || c.b.isDefault ? '' : 'bad'}>

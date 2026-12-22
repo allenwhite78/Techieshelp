@@ -33,7 +33,7 @@ export default function AiPolicy(_: ToolProps) {
       <h3>Tools</h3>
       <p className="muted" style={{ fontSize: 14 }}>List the tools people actually use, including the ones you want to stop. “Highest data” is the most sensitive classification that may go into the tool.</p>
       <div className="table-wrap"><table className="result compact aup-tools">
-        <thead><tr><th>Tool</th><th>Status</th><th>Highest data</th><th>Personal data</th><th>Notes</th><th /></tr></thead>
+        <thead><tr><th>Tool</th><th>Status</th><th>Highest data</th><th>Personal data</th><th>Notes</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>
           {s.tools.map((t, i) => (
             <tr key={i}>

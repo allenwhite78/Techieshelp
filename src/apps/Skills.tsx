@@ -45,7 +45,7 @@ export default function Skills(_: ToolProps) {
       <div className="table-wrap"><table className="result compact sk-grid">
         <thead><tr><th>Skill</th><th>Critical</th>{m.people.map((n, p) => (
           <th key={p}><input aria-label="Person name" value={n} onChange={(e) => set({ people: m.people.map((x, j) => (j === p ? e.target.value : x)) })} /><button type="button" className="linkish" aria-label={`Remove ${n}`} onClick={() => delPerson(p)}>✕</button></th>
-        ))}<th>Can work alone</th><th /></tr></thead>
+        ))}<th>Can work alone</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{m.skills.map((s, i) => {
           const r = rows[i]
           return (

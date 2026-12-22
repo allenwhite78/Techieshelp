@@ -163,7 +163,7 @@ export default async function AppPage({ params, searchParams }: P) {
             <a href={app.externalUrl} target="_blank" rel="noopener" className="btn primary">Launch {app.name} →</a>
           </div>
         ) : Tool ? (
-          <div className="app-stage-body"><Tool query={query} slug={app.slug ?? ''} notations={notations} /></div>
+          <div className="app-stage-body"><h2 className="sr-only">Use the tool</h2><Tool query={query} slug={app.slug ?? ''} notations={notations} /></div>
         ) : (
           <div className="coming-soon"><p>Tool not configured.</p></div>
         )}

@@ -7,6 +7,7 @@ import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import Analytics from '@/components/Analytics'
 import Spotlight from '@/components/Spotlight'
+import ScrollRegions from '@/components/ScrollRegions'
 import { themeBootScript } from '@/components/ThemeToggle'
 import JsonLd from '@/components/JsonLd'
 import AdSlot from '@/components/AdSlot'
@@ -94,6 +95,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           trackEvents={integ.trackAppEvents}
         />
         <Spotlight />
+        <ScrollRegions />
         {stats && <SiteStatsBeacon />}
       </body>
     </html>

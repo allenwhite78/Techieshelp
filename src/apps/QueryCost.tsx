@@ -24,7 +24,7 @@ export default function QueryCost(_: ToolProps) {
       <ToolBar tool={TOOL} onSample={() => setW(SAMPLE)} onClear={clear} />
       <h3>Tables</h3>
       <div className="table-wrap"><table className="result compact qc-edit">
-        <thead><tr><th>Table</th><th>Size as stored (GB)</th><th>Format</th><th>Columns</th><th>Partitioned by date</th><th>Days of data</th><th /></tr></thead>
+        <thead><tr><th>Table</th><th>Size as stored (GB)</th><th>Format</th><th>Columns</th><th>Partitioned by date</th><th>Days of data</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{w.tables.map((t, i) => (
           <tr key={i}>
             <td><input aria-label="Table name" className="mono" value={t.name} onChange={(e) => setT(i, { name: e.target.value })} /></td>
@@ -41,7 +41,7 @@ export default function QueryCost(_: ToolProps) {
 
       <h3>Queries that run regularly</h3>
       <div className="table-wrap"><table className="result compact qc-edit">
-        <thead><tr><th>Query</th><th>Table</th><th>Columns read</th><th>SELECT *</th><th>Days of data read</th><th>Runs a day</th><th /></tr></thead>
+        <thead><tr><th>Query</th><th>Table</th><th>Columns read</th><th>SELECT *</th><th>Days of data read</th><th>Runs a day</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{w.queries.map((q, i) => (
           <tr key={i}>
             <td><input aria-label="Query name" value={q.name} onChange={(e) => setQ(i, { name: e.target.value })} /></td>

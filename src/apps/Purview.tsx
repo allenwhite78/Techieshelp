@@ -22,7 +22,7 @@ export default function Purview(_: ToolProps) {
       <h3 className="tool-section-title">Sensitivity labels (in priority order, least sensitive first)</h3>
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Label</th><th>Sub-label of</th><th>Tooltip</th><th>Encrypt</th><th>Who can open</th><th>Footer</th><th>Watermark</th><th></th></tr></thead>
+          <thead><tr><th>Label</th><th>Sub-label of</th><th>Tooltip</th><th>Encrypt</th><th>Who can open</th><th>Footer</th><th>Watermark</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {p.sens.map((s, k) => (
               <tr key={k}>
@@ -44,7 +44,7 @@ export default function Purview(_: ToolProps) {
       <h3 className="tool-section-title">Retention labels</h3>
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Label</th><th>Years</th><th>Counted from</th><th>At the end</th><th>Record</th><th></th></tr></thead>
+          <thead><tr><th>Label</th><th>Years</th><th>Counted from</th><th>At the end</th><th>Record</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {p.ret.map((r, k) => (
               <tr key={k}>
