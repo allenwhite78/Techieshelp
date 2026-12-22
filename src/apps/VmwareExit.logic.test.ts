@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { DEFAULTS, PROXMOX_EUR, WS_DATACENTER_16, calculate, cheapest, vmwareCores, windowsCoresPerHost } from './VmwareExit.logic'
 
 describe('VMware exit calculator', () => {
+  it('leaves the withdrawn 72-core minimum off unless asked', () => {
+    // One 16-core host is billed for 16 cores, not 72.
+    expect(vmwareCores({ ...DEFAULTS, hosts: 1, cpusPerHost: 1, coresPerCpu: 16 })).toMatchObject({ billable: 16, reason: '' })
+  })
   it('applies the 16-core-per-CPU and 72-core minimums', () => {
     expect(vmwareCores({ ...DEFAULTS, hosts: 2, cpusPerHost: 1, coresPerCpu: 8, min72: false })).toMatchObject({ physical: 16, billable: 32, reason: '16-core minimum per CPU' })
     expect(vmwareCores({ ...DEFAULTS, hosts: 2, cpusPerHost: 1, coresPerCpu: 8, min72: true })).toMatchObject({ billable: 72, reason: '72-core minimum order' })

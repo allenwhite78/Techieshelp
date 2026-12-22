@@ -61,7 +61,7 @@ export default function VmwareExit({ query }: ToolProps) {
           <div className="field">
             <span className="field-label">VMware bundle</span>
             <Segmented label="Bundle" value={inputs.bundle} onChange={(bundle) => set({ bundle })} options={[{ value: 'vvf', label: 'vSphere Foundation' }, { value: 'vcf', label: 'Cloud Foundation' }]} />
-            <Check label="Apply the 72-core minimum order" checked={s.min72} onChange={(min72) => set({ min72 })} hint="Broadcom’s rule from April 2025; some resellers no longer enforce it" />
+            <Check label="Apply the 72-core minimum order" checked={s.min72} onChange={(min72) => set({ min72 })} hint="Announced for April 2025 and reported withdrawn within days. Broadcom’s own documents give only 16 cores per CPU, so tick this only if your quote includes it" />
           </div>
           <Num label={`VMware price per core per year (USD, 0 = list ${VMWARE_LIST[inputs.bundle]})`} value={s.vmwarePrice} onChange={u('vmwarePrice')} hint="Use your renewal quote if you have one" />
           <Num label="VMware discount %" value={s.vmwareDiscount} onChange={u('vmwareDiscount')} max={95} />

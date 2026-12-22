@@ -78,7 +78,7 @@ export default function DataQuality(_: ToolProps) {
       <ul className="itb-checks">{tips.map((t, i) => <li key={i} className={t.level}>{t.text}</li>)}</ul>
 
       <div className="field"><span className="field-label">Output</span>
-        <Segmented label="Output" value={out} onChange={(v) => setOut(v as typeof out)} options={[{ value: 'dbt', label: 'dbt' }, { value: 'gx', label: 'Great Expectations' }, { value: 'soda', label: 'SodaCL' }, { value: 'sql', label: 'SQL' }]} />
+        <Segmented label="Output" value={out} onChange={(v) => setOut(v as typeof out)} options={[{ value: 'dbt', label: 'dbt' }, { value: 'gx', label: 'Great Expectations' }, { value: 'soda', label: 'Soda v3' }, { value: 'sql', label: 'SQL' }]} />
       </div>
       {(out === 'sql' || out === 'gx') && (
         <div className="field"><span className="field-label">SQL dialect</span>

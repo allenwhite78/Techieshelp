@@ -6,7 +6,7 @@ import type { Scene } from '../types'
  * (24 h, 72 h, then 14 days after a fix for vulnerabilities or one month for incidents), the rest from 11 Dec 2027.
  * NIS2 (Commission FAQ): essential and important entities; 24 h, 72 h, one month. DORA (Regulation (EU) 2022/2554 and
  * Delegated Regulation (EU) 2025/301): financial entities from 17 Jan 2025; 4 h after classifying as major and within
- * 24 h of awareness, 72 h, one month; lex specialis to NIS2 (recital 16). Facts, not legal advice. Contoso is fictional.
+ * 24 h of awareness, or 4 h after classifying if that comes later (Article 5(2)), 72 h, one month; lex specialis to NIS2 (recital 16). Facts, not legal advice. Contoso is fictional.
  */
 const N = { w: 270, h: 84 }
 export const craNis2Dora: Scene = {
@@ -73,8 +73,8 @@ export const craNis2Dora: Scene = {
     },
     {
       id: 'report', title: 'A flaw is attacked: three clocks',
-      caption: 'Contoso warns within 24 hours and gives details within 72. The hospital does the same if its services are seriously hit. The bank has 4 hours from classing the incident as major, and at most 24 from learning of it.',
-      actions: [{ do: 'show', target: ['srp', 'csirt', 'sup'] }, { do: 'badge', target: 'maker', text: '24 h · 72 h', tone: 'warn', at: 500 }, { do: 'badge', target: 'entity', text: '24 h · 72 h', tone: 'warn', at: 900 }, { do: 'badge', target: 'bank', text: '4 h (24 h at most) · 72 h', tone: 'fail', at: 1300 }, { do: 'highlight', target: ['srp', 'csirt', 'sup'], colour: 'rose', at: 1300 }],
+      caption: 'Contoso warns within 24 hours and gives details within 72. The hospital does the same if its services are seriously hit. The bank has 4 hours from classing the incident as major, usually within 24 hours of learning of it.',
+      actions: [{ do: 'show', target: ['srp', 'csirt', 'sup'] }, { do: 'badge', target: 'maker', text: '24 h · 72 h', tone: 'warn', at: 500 }, { do: 'badge', target: 'entity', text: '24 h · 72 h', tone: 'warn', at: 900 }, { do: 'badge', target: 'bank', text: '4 h once major · 72 h', tone: 'fail', at: 1300 }, { do: 'highlight', target: ['srp', 'csirt', 'sup'], colour: 'rose', at: 1300 }],
     },
     {
       id: 'do', title: 'Work out where you stand',

@@ -7,6 +7,7 @@ export const LAST_CHECKED = 'December 2026'
 
 export const SOURCES = [
   { label: 'Counting cores for VCF and vSphere Foundation: the 16-core minimum per CPU (Broadcom)', url: 'https://knowledge.broadcom.com/external/article?articleNumber=313548' },
+  { label: 'vSphere Foundation product document, June 2026: 16 cores per processor (Broadcom)', url: 'https://ftpdocs.broadcom.com/cadocs/0/VVF_SPD_June2026.pdf' },
   { label: 'Windows Server 2025 pricing (Microsoft)', url: 'https://www.microsoft.com/en-us/windows-server/pricing' },
   { label: 'Proxmox VE subscription pricing (Proxmox)', url: 'https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing' },
 ]
@@ -30,6 +31,7 @@ export type Inputs = {
   bundle: 'vcf' | 'vvf'
   vmwarePrice: number // USD per core per year (0 = list price for the bundle)
   vmwareDiscount: number // %
+  /** The 72-core minimum order a distributor announced for April 2025; reported withdrawn within days, so off by default. */
   min72: boolean
   // Hyper-V
   windowsOwned: boolean // Windows Server Datacenter already licensed on every host (for Windows guests)
@@ -52,7 +54,7 @@ export type Inputs = {
 
 export const DEFAULTS: Inputs = {
   years: 3, hosts: 6, cpusPerHost: 2, coresPerCpu: 16, vms: 250, vcpus: 700, storageTb: 60,
-  bundle: 'vvf', vmwarePrice: 0, vmwareDiscount: 0, min72: true,
+  bundle: 'vvf', vmwarePrice: 0, vmwareDiscount: 0, min72: false,
   windowsOwned: true, saPct: 25,
   proxmoxTier: 'standard', eurToUsd: 1.0856,
   cloudVcpuMonth: 20, cloudStorageTbMonth: 90, rightsizePct: 25,

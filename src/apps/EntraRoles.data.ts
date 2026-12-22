@@ -8,7 +8,7 @@ export type Task = { area: string; task: string; least: string; alternatives: st
 
 export const ROLES: Record<string, Role> = {
   'Global Administrator': { name: 'Global Administrator', privileged: true, scope: 'Everything. Keep to 2–4 break-glass and emergency accounts.' },
-  'Global Reader': { name: 'Global Reader', privileged: false, scope: 'Read everything a Global Administrator can see, change nothing.' },
+  'Global Reader': { name: 'Global Reader', privileged: true, scope: 'Read everything a Global Administrator can see, change nothing.' },
   'Privileged Role Administrator': { name: 'Privileged Role Administrator', privileged: true, scope: 'Assign roles and manage PIM; grant consent to any permission.' },
   'Privileged Authentication Administrator': { name: 'Privileged Authentication Administrator', privileged: true, scope: 'Reset passwords and MFA for any user, including admins.' },
   'Authentication Administrator': { name: 'Authentication Administrator', privileged: true, scope: 'Reset MFA methods and passwords for non-admin users.' },
@@ -46,9 +46,9 @@ export const ROLES: Record<string, Role> = {
   'Attack Simulation Administrator': { name: 'Attack Simulation Administrator', privileged: false, scope: 'Create and manage phishing simulations and training.' },
   'Power Platform Administrator': { name: 'Power Platform Administrator', privileged: false, scope: 'Power Apps, Power Automate, Dataverse environments and DLP.' },
   'Fabric Administrator': { name: 'Fabric Administrator', privileged: false, scope: 'Microsoft Fabric and Power BI tenant settings.' },
-  'AI Administrator': { name: 'AI Administrator', privileged: false, scope: 'Microsoft 365 Copilot settings, agents and AI features.' },
+  'AI Administrator': { name: 'AI Administrator', privileged: true, scope: 'Microsoft 365 Copilot settings, agents and AI features.' },
   'Printer Administrator': { name: 'Printer Administrator', privileged: false, scope: 'Universal Print printers and connectors.' },
-  'Lifecycle Workflows Administrator': { name: 'Lifecycle Workflows Administrator', privileged: false, scope: 'Joiner, mover and leaver workflows in Entra ID Governance.' },
+  'Lifecycle Workflows Administrator': { name: 'Lifecycle Workflows Administrator', privileged: true, scope: 'Joiner, mover and leaver workflows in Entra ID Governance.' },
   'Knowledge Administrator': { name: 'Knowledge Administrator', privileged: false, scope: 'Knowledge and learning settings, topics.' },
 }
 
