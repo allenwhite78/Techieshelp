@@ -4,7 +4,7 @@
  * table, countdown cards and the per-product view. All of it stays in the reader's browser.
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { CERTAINTY_LABEL, KIND_LABEL, MILESTONE_LABEL, displayDate, type Category, type ItEvent, type ProductInfo } from '../model'
+import { CERTAINTY_LABEL, KIND_LABEL, MILESTONE_LABEL, displayDate, type Category, type ItEvent, type LifecycleNote, type ProductInfo } from '../model'
 import { eventTitle, relative, timelineRow, type TimelineRow } from '../logic'
 import { OWN_TYPES, STATUS_LABEL, STATUSES, customProblems, productEvents, safeLink, sortEvents, type Countdown, type CustomEvent, type Heat, type ItemNote, type OwnType, type Sort, type SortKey, type Status } from '../register'
 import Timeline from './Timeline'
@@ -174,6 +174,31 @@ export function Countdowns({ items, products, onSelect }: { items: Countdown[]; 
   )
 }
 
+// ---------- products with no published end dates ----------
+
+export function LifecycleNoteText({ note }: { note: LifecycleNote }) {
+  return <>{note.text} <span className="muted small">Source: <a href={note.source} rel="noopener" target="_blank">{new URL(note.source).hostname}</a>, checked {displayDate({ date: note.lastChecked, precision: 'day' })}.</span></>
+}
+
+/** Products whose vendor doesn't say when support ends. Folded away until a search, a filter or the stack finds one. */
+export function UndatedProducts({ list, open, inStack, onAdd }: { list: ProductInfo[]; open: boolean; inStack: (id: string) => boolean; onAdd: (id: string) => void }) {
+  if (!list.length) return null
+  return (
+    <details className="ic-undated-products" open={open} key={String(open)}>
+      <summary>{list.length} product{list.length === 1 ? '' : 's'} with no published end dates</summary>
+      <ul>
+        {list.map((p) => (
+          <li key={p.id}>
+            <p><b>{p.name}</b> <span className="muted small">{p.vendor}</span></p>
+            <p><LifecycleNoteText note={p.lifecycleNote!} /></p>
+            {inStack(p.id) ? <p className="muted small">In your stack</p> : <p><button type="button" className="btn ghost sm" onClick={() => onAdd(p.id)} aria-label={`Add to my stack: ${p.name}`}>Add to my stack</button></p>}
+          </li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
 // ---------- product view ----------
 
 export function ProductView({ product, info, events, today, onSelect, onClose }: { product: string; info?: ProductInfo; events: ItEvent[]; today: string; onSelect: (e: ItEvent) => void; onClose: () => void }) {
@@ -188,7 +213,8 @@ export function ProductView({ product, info, events, today, onSelect, onClose }:
     <section className="ic-panel ic-product" aria-label={`${info?.name ?? product}: every version`} tabIndex={-1} ref={ref}>
       <div className="ic-panel-head"><h2>{info?.name ?? product}: every version</h2><button type="button" className="btn ghost sm" onClick={onClose} aria-label="Close product view">✕</button></div>
       <p className="muted small">{info?.vendor ? `${info.vendor}. ` : ''}{rows.length} version{rows.length === 1 ? '' : 's'} with dates, {list.length} date{list.length === 1 ? '' : 's'} in all.</p>
-      <Timeline rows={rows} today={today} onSelect={onSelect} />
+      {info?.lifecycleNote && <p><LifecycleNoteText note={info.lifecycleNote} /></p>}
+      {rows.length > 0 && <Timeline rows={rows} today={today} onSelect={onSelect} />}
     </section>
   )
 }

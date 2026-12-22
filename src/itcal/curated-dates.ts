@@ -209,6 +209,11 @@ export const CURATED_DATES: ItEvent[] = [
   ...AZURE_ENDS.map(azureEnd),
 ]
 
+/**
+ * Products for the dates above, plus products whose vendor publishes no end dates: give those `cycles: []` and a
+ * `lifecycleNote` (our own words, the vendor's page, and the day it was checked). For a product the import already
+ * lists, use its id: the note is added to it.
+ */
 export const CURATED_DATE_PRODUCTS: ProductInfo[] = [
   { id: 'system-center', name: 'Microsoft System Center', vendor: 'Microsoft', category: 'windows-server', cycles: [{ id: '2025', label: '2025' }, { id: '2022', label: '2022' }, { id: '2019', label: '2019' }] },
   ...awsProducts(),

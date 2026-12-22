@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import data from './data/endoflife.json'
 import { CATEGORY_OVERRIDES } from './endoflife'
 import type { Category } from './model'
-import { eventProblems } from './model'
+import { eventProblems, lifecycleNoteProblems } from './model'
 import { CURATED_DATES, CURATED_DATE_PRODUCTS } from './curated-dates'
 import { calendarData } from './data'
 import { awsServices } from '../reference/data/aws-services'
@@ -51,6 +51,16 @@ describe('IT Calendar curated dates (C2)', () => {
     // A curated date may belong to a curated product or to one the endoflife.date import already lists.
     const products = new Set([...CURATED_DATE_PRODUCTS, ...calendarData(new Date('2026-12-12T12:00:00Z')).products].map((p) => p.id))
     expect(CURATED_DATES.filter((e) => !products.has(e.product)).map((e) => e.id)).toEqual([])
+  })
+
+  it('give every curated product dates or a lifecycle note that passes the accuracy gate', () => {
+    const data = calendarData(new Date('2026-12-12T12:00:00Z'))
+    const dated = new Set(data.events.map((e) => e.product))
+    expect(CURATED_DATE_PRODUCTS.filter((p) => !p.lifecycleNote && !dated.has(p.id)).map((p) => p.id)).toEqual([])
+    expect(data.products.flatMap((p) => (p.lifecycleNote ? lifecycleNoteProblems(p.lifecycleNote).map((x) => `${p.id}: ${x}`) : []))).toEqual([])
+    // A note never makes a product appear twice.
+    const noted = data.products.filter((p) => p.lifecycleNote).map((p) => p.id)
+    expect(noted.filter((id) => data.products.filter((p) => p.id === id).length > 1)).toEqual([])
   })
 
   it('reach the published calendar without clashing with imported events', () => {

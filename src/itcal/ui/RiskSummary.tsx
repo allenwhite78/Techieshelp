@@ -33,7 +33,7 @@ export default function RiskSummary({ risk, products, onSelect }: { risk: Risk; 
           <text x="0" y="59" className="axis">{risk.exposure[0]?.label}</text>
           <text x={risk.exposure.length * 22} y="59" textAnchor="end" className="axis">{last?.label}</text>
         </svg>
-        <figcaption className="muted small">By {last?.label}, {last?.count ?? 0} of {risk.total} version{risk.total === 1 ? '' : 's'} in this stack will be past the deadline you chose{risk.unknown.length ? `; ${risk.unknown.length} ${risk.unknown.length === 1 ? 'has' : 'have'} no end date yet` : ''}.</figcaption>
+        <figcaption className="muted small">{!risk.total ? 'Nothing in this stack has an end date yet.' : <>By {last?.label}, {last?.count ?? 0} of {risk.total} version{risk.total === 1 ? '' : 's'} in this stack will be past the deadline you chose{risk.unknown.length ? `; ${risk.unknown.length} ${risk.unknown.length === 1 ? 'has' : 'have'} no end date yet` : ''}.</>}</figcaption>
       </figure>
     </section>
   )

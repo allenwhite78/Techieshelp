@@ -25,7 +25,13 @@ export function mergeCalendar(file: Pick<ImportedFile, 'events' | 'products'>, c
   }
   for (const r of recurring) byId.set(r.id, r)
   const events = [...byId.values()].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
-  const products = [...file.products, ...extraProducts].sort((a, b) => a.name.localeCompare(b.name))
+  // A lifecycle note for a product the import already lists is added to it, rather than listing the product twice.
+  const notes = new Map(extraProducts.filter((p) => p.lifecycleNote).map((p) => [p.id, p.lifecycleNote!]))
+  const importedIds = new Set(file.products.map((p) => p.id))
+  const products = [
+    ...file.products.map((p) => (notes.has(p.id) ? { ...p, lifecycleNote: notes.get(p.id) } : p)),
+    ...extraProducts.filter((p) => !(p.lifecycleNote && importedIds.has(p.id))),
+  ].sort((a, b) => a.name.localeCompare(b.name))
   return { data: { schema: SCHEMA_VERSION, products, events }, conflicts }
 }
 
