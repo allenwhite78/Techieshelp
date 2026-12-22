@@ -43,6 +43,7 @@ export const LIFECYCLE_PAGES: LifecyclePage[] = [
   { slug: 'php', product: 'php', name: 'PHP', guides: ['php-82-to-84-debian'], tools: [{ label: 'Regex tester', href: '/apps/regex-tester' }] },
   { slug: 'nodejs', product: 'nodejs', name: 'Node.js', guides: ['nodejs-to-26-lts'], tools: [{ label: 'Dockerfile generator', href: '/apps/dockerfile-generator' }], related: ['nextjs'] },
   { slug: 'nextjs', product: 'nextjs', name: 'Next.js', guides: ['nextjs-15-to-16-upgrade'], note: 'The Next.js team extended version 15 to 31 January 2027. It hasn’t published an end date for version 16, so the one here is worked out from its two-year policy.', related: ['nodejs'] },
+  { slug: 'nextcloud', product: 'nextcloud', name: 'Nextcloud', guides: ['nextcloud-33-to-35-upgrade'], note: 'Nextcloud supports each major version for about a year and gives the month support ends, not the day. The dates here are the last day of that month, so plan to move a little earlier.' },
   { slug: 'python', product: 'python', name: 'Python', guides: ['python-310-to-313-upgrade'], tools: [{ label: 'systemd unit file generator', href: '/apps/systemd-unit-generator' }] },
   { slug: 'ruby', product: 'ruby', name: 'Ruby', guides: ['ruby-33-to-34-upgrade'], tools: [{ label: 'Dockerfile generator', href: '/apps/dockerfile-generator' }] },
   { slug: 'oracle-jdk', product: 'oracle-jdk', name: 'Oracle JDK', guides: ['java-17-to-25-lts'], tools: [{ label: 'Dockerfile generator', href: '/apps/dockerfile-generator' }] },
