@@ -32,7 +32,7 @@ export const acmeCertificateAutomation: Scene = {
   steps: [
     {
       id: 'why', title: 'Certificates expire, often',
-      caption: 'TLS certificates expire, and renewing by hand gets forgotten and causes outages. Under CA/Browser Forum ballot SC-081, maximum lifetimes are falling step by step to 47 days by 2029, so automation is becoming essential.',
+      caption: 'TLS certificates expire, and renewing by hand gets forgotten and causes outages. The longest a public certificate may last falls to 100 days on 15 March 2027 and 47 days on 15 March 2029, so automation is becoming essential.',
       actions: [{ do: 'highlight', target: 'client', colour: 'amber' }],
     },
     {
@@ -66,6 +66,6 @@ export const acmeCertificateAutomation: Scene = {
       actions: [{ do: 'packet', edge: 'c-ca', label: 'renew', colour: 'violet' }, { do: 'badge', target: 'cert', text: 'Renewed early', tone: 'ok', at: 900 }],
     },
   ],
-  transcript: 'The Automatic Certificate Management Environment protocol (RFC 8555): accounts, orders, HTTP-01 and DNS-01 challenges, finalisation with a CSR and certificate issuance, as used by certificate authorities such as Let’s Encrypt, and the CA/Browser Forum ballot SC-081 schedule reducing maximum TLS certificate lifetimes to 47 days by 2029. Explained in our own words; names are fictional.',
-  related: { tools: ['ssl-certificate-csr-toolkit', 'tls-config-generator'], articles: ['tls-certificates-200-day-validity-san-csr', 'tls-configuration-best-practice'], walkthroughs: ['tls-13-handshake', 'pki-certificate-chain', 'secrets-management-rotation'] },
+  transcript: 'The Automatic Certificate Management Environment protocol (RFC 8555): accounts, orders, HTTP-01 and DNS-01 challenges, finalisation with a CSR and certificate issuance, as used by certificate authorities such as Let’s Encrypt, and the CA/Browser Forum ballot SC-081 schedule reducing maximum TLS certificate lifetimes: 200 days from 15 March 2026, 100 days from 15 March 2027 and 47 days from 15 March 2029. Explained in our own words; names are fictional.',
+  related: { tools: ['ssl-certificate-csr-toolkit', 'tls-config-generator'], articles: ['tls-certificates-100-day-limit', 'tls-configuration-best-practice'], walkthroughs: ['tls-13-handshake', 'pki-certificate-chain', 'secrets-management-rotation'] },
 }
