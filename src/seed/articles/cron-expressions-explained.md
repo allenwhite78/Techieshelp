@@ -2,7 +2,7 @@
 title: "Cron Expressions Explained: Five Fields, Common Traps and the Windows Equivalent"
 slug: cron-expressions-explained
 excerpt: "Cron syntax is short, powerful and easy to get subtly wrong: jobs that run on every Friday instead of Friday the 13th, or an hour early after the clocks change. Here's how cron really works, plus systemd timers and Windows Task Scheduler."
-inShort: "A cron expression has five fields: minute, hour, day of month, month and day of week. If both day fields are set, cron runs when either matches, not both, and it uses the server’s time zone, usually UTC on cloud VMs, so check before scheduling anything time-critical."
+inShort: "A cron expression has five fields: minute, hour, day of month, month and day of week. If you give values for both day fields, cron runs when either matches, not both. It uses the server’s time zone, usually UTC on cloud VMs, so check before scheduling anything time-critical."
 category: sysadmin
 tags: [linux, windows, automation, powershell]
 seoTitle: "Cron Expressions Explained, With Examples | Techies Help"
@@ -10,7 +10,7 @@ metaDescription: "The five cron fields, special characters and common examples, 
 relatedApp: cron-task-generator
 keyTakeaways:
   - "The five fields are minute, hour, day of month, month and day of week."
-  - "If both day of month and day of week are set, cron runs when either matches, not both."
+  - "If you give values for both day of month and day of week, cron runs when either matches. If one of them starts with an asterisk, such as */2, both must match."
   - "Cron uses the server's time zone, usually UTC on cloud VMs. Check before you schedule anything time-critical."
 faqs:
   - question: "What do the five cron fields mean?"
@@ -66,7 +66,7 @@ Some implementations add shortcuts such as `@daily`, `@hourly` and `@reboot`.
 
 ## Trap 1: day of month OR day of week
 
-When **both** the day-of-month and day-of-week fields are restricted (not `*`), standard cron runs the job when **either** matches. So:
+When neither the day-of-month nor the day-of-week field starts with `*`, standard cron runs the job when **either** matches. So:
 
 ```text
 0 0 13 * 5
@@ -79,6 +79,15 @@ runs at midnight on the 13th of every month **and** every Friday. To run only on
 ```
 
 (Note the escaped `%`. In a crontab, an unescaped `%` is treated as a newline.)
+
+There’s a catch. If either day field **starts with `*`**, even with a step such as `*/2`, the common Linux versions of cron need **both** to match:
+
+```text
+0 0 */2 * 1      midnight on Mondays, but only on odd dates (1st, 3rd, 5th …)
+0 0 1-31/2 * 1   midnight on every odd date, and also every Monday
+```
+
+`*/2` and `1-31/2` mean the same days, but the first starts with `*` and the second doesn’t. Other schedulers can treat this differently, so check the next few run times before you rely on it.
 
 ## Trap 2: there's no "last day of the month"
 
