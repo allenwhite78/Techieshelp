@@ -82,7 +82,7 @@
     "hyparquet-writer": "0.18.10",
     "jszip": "^3.10.2",
     "node-html-parser": "9.0.22",
-    "playwright": "1.63.0",
+    "playwright": "1.66.1",
     "pptxgenjs": "^4.0.1",
     "prettier": "^3.10.3",
     "tsx": "4.23.16",
