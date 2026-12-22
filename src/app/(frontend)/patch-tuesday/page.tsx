@@ -1,3 +1,5 @@
+import AboutPanel from '@/apps/about/AboutPanel'
+import { aboutTool } from '@/apps/about'
 import type { Metadata } from 'next'
 import Link from '../../../components/Link'
 import Breadcrumbs from '@/components/Breadcrumbs'
@@ -159,6 +161,12 @@ export default async function PatchTuesdayHub() {
           ))}
         </section>
       )}
+
+      {/* Patch Tuesday's changes are its own: what changed in the latest month since release (handoff §2). */}
+      <AboutPanel
+        heading="About this studio"
+        about={{ ...aboutTool('studio:patch-tuesday'), historyUrl: undefined, changes: (r?.changelog ?? []).flatMap((c) => c.changes.map((text) => ({ date: c.at.slice(0, 10), text }))).slice(-3).reverse() }}
+      />
 
       <p className="muted pt-sources">
         {SOURCE_LINE} {DISCLAIMER} Microsoft only: other vendors&rsquo; updates aren&rsquo;t covered.

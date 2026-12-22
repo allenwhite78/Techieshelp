@@ -2,6 +2,8 @@
  * Document Studio's landing pages (handoff §14): the studio and one page per module, from the words in ./landing.
  * Indexed only once the studio is live; until then they're for review. No ads.
  */
+import AboutPanel from '@/apps/about/AboutPanel'
+import { aboutTool } from '@/apps/about'
 import type { Metadata } from 'next'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
@@ -133,6 +135,8 @@ export default function DocsLandingPage({ id }: { id: DocsLanding['id'] }) {
           <ul>{l.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a></li>)}</ul>
         </section>
       )}
+
+      <AboutPanel about={aboutTool('studio:documents')} heading="About this studio" />
 
       <section aria-labelledby="related">
         <h2 className="sub" id="related">Related</h2>

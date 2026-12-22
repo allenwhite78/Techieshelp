@@ -1,3 +1,5 @@
+import AboutPanel from '@/apps/about/AboutPanel'
+import { aboutTool } from '@/apps/about'
 import type { Metadata } from 'next'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
@@ -146,6 +148,8 @@ export default async function DiagramStudioLanding() {
         <h2 className="sub" id="faqs">Questions</h2>
         <Faq items={c.faqs} />
       </section>
+
+      <AboutPanel about={aboutTool('studio:diagram')} heading="About this studio" />
 
       <p className="ds-cta">
         <StudioLaunch href="/studio" source="landing" className="btn primary">Open Diagram Studio →</StudioLaunch>

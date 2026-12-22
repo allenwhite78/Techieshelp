@@ -2,6 +2,8 @@
 // a readable Markdown version, SQL quality checks and dbt tests.
 import type { Source } from './kit/sources'
 import { infer, toSnake, type Field as InfField } from './SchemaConvert.logic'
+/** Standards the tool implements, for the About panel. */
+export const STANDARDS = ['ODCS v3.2.0', 'ODCS v3.0.2']
 
 export const LAST_CHECKED = 'December 2026'
 
