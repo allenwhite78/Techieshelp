@@ -1,11 +1,14 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { EMPTY, KINDS, LAST_CHECKED, SAMPLE, blackbox, checks, csv, datadog, detect, k6, quotes, runs, totals, usd, type Check, type Kind, type Plan } from './Synthetic.logic'
+import { EMPTY, KINDS, LAST_CHECKED, SAMPLE, SOURCES, blackbox, checks, csv, datadog, detect, k6, quotes, runs, totals, usd, type Check, type Kind, type Plan } from './Synthetic.logic'
 
 const TOOL = 'synthetic-check-planner'
+
+/** Sentences in table cells: wrap them so the Notes column stays on screen. */
+const WRAP = { whiteSpace: 'normal', minWidth: 180, textAlign: 'left' } as const
 
 export default function Synthetic(_: ToolProps) {
   // URLs and hostnames are environment-specific: kept in this browser only.
@@ -56,10 +59,10 @@ export default function Synthetic(_: ToolProps) {
           <div className="table-wrap"><table className="result compact">
             <thead><tr><th>Platform</th><th>Cost a month</th><th>How it’s charged</th><th>Notes</th></tr></thead>
             <tbody>{qs.map((q) => (
-              <tr key={q.name}><td>{q.name}</td><td className="mono">{!q.browser && t.browser ? `${usd(q.total)} + browser elsewhere` : usd(q.total)}</td><td>{q.detail}</td><td>{q.note}</td></tr>
+              <tr key={q.name}><td>{q.name}</td><td className="mono">{!q.browser && t.browser ? `${usd(q.total)} + browser elsewhere` : q.plus ? `${usd(q.total)} + ${q.plus}` : usd(q.total)}</td><td style={WRAP}>{q.detail}</td><td style={WRAP}>{q.note}</td></tr>
             ))}</tbody>
           </table></div>
-          <p className="note">List prices in US dollars, last checked {LAST_CHECKED}. A month is counted as 43,200 minutes, as the vendors do.</p>
+          <p className="note">List prices in US dollars, last checked {LAST_CHECKED}. A month is counted as 43,200 minutes, as the vendors do.<SourceLinks sources={SOURCES} /></p>
         </>
       )}
 

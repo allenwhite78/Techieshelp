@@ -3,7 +3,13 @@
  * what it promises and who runs it. Outputs a printable canvas, Markdown and an
  * Open Data Product Standard (ODPS) descriptor.
  */
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+export const SOURCES: Source[] = [
+  { label: 'Bitol: Open Data Product Standard v1.1.0', url: 'https://bitol.io/odps/' },
+  { label: 'Bitol: ODPS definition', url: 'https://bitol-io.github.io/open-data-product-standard/latest/' },
+]
 export const ODPS_VERSION = 'v1.1.0'
 
 export const STATUSES = ['proposed', 'draft', 'active', 'deprecated', 'retired'] as const
