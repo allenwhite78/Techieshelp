@@ -64,6 +64,13 @@ describe('source fingerprints', () => {
     expect(compareFingerprint(mark(PAGE(), NOV), next, '2026-12-01T00:00:00Z').outcome).toBe('baseline')
     expect(compareFingerprint({ url: 'u', kind: 'etag', value: '"abc"', recordedAt: NOV }, next, OCT).outcome).toBe('baseline')
   })
+  it('gives no marker for a page that came back in another language', () => {
+    expect(fingerprint({ url: 'u', html: PAGE().replace('<html>', '<html lang="zh-Hans">') })).toBeUndefined()
+    expect(fingerprint({ url: 'u', html: PAGE().replace('<html>', '<html class="x" lang="en-GB">') })).toBeDefined()
+  })
+  it('ignores a long-form "Updated on" stamp', () => {
+    expect(stableText('<main>Updated on Wed Dec 16 19:48:42 PST 2026 Focus Home</main>')).toBe('focus home')
+  })
   it('gives no marker for a page with no readable text', () => {
     expect(fingerprint({ url: 'u', html: '<main><div id="app"></div>Loading…</main>' })).toBeUndefined()
   })

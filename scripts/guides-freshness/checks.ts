@@ -57,6 +57,8 @@ const DATE = String.raw`(?:\d{4}-\d{2}-\d{2}|\d{1,2}(?:st|nd|rd|th)? [a-z]{3,9},
 const COSMETIC: RegExp[] = [
   // "Last updated 21 Dec 2026", "Published on 2026-12-21 10:04 UTC". Other dates stay: a support date that moves matters.
   new RegExp(String.raw`\b(?:last )?(?:updated|modified|published|reviewed|edited|revised|generated|built|created)(?: on| at| by [a-z .]{1,40} on)?:? ${DATE}(?:[ ,t]+\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?)?(?: ?(?:utc|gmt|z|am|pm)\b)?`, 'g'),
+  // "Updated on Wed Dec 16 19:48:42 PST 2026" (Palo Alto Networks)
+  /\bupdated on [a-z]{3} [a-z]{3} \d{1,2} \d{1,2}:\d{2}:\d{2} [a-z]{2,5} \d{4}\b/g,
   /\b(?:about |over )?(?:an?|\d+) (?:second|minute|hour|day|week|month|year)s? ago\b/g,
   /\b(?:yesterday|last (?:week|month|year))\b/g,
   // Repository counters. Not "release 1.31", "3 tags" or "100 pulls per 6 hours": those can be the content.
@@ -105,9 +107,12 @@ function nearHash(text: string, terms: string[]): string {
  * What a cited page looks like this week. Only its words decide whether it has changed: vendors republish whole doc
  * sites every few days, so ETag, Last-Modified and even ms.date move when nothing else does (21 Dec 2026: about 150
  * of 161 tasks). An unchanged ETag or Last-Modified still proves nothing changed. Everything is packed into `value`,
- * so the stored shape, and the database, stay as they were. Returns undefined if the page has no readable text.
+ * so the stored shape, and the database, stay as they were. Returns undefined if the page has no readable text, or came
+ * back in another language (every source is cited in English).
  */
 export function fingerprint(page: { url: string; html: string; headers?: Record<string, string | undefined> }, terms: string[] = [], now = new Date().toISOString()): Fingerprint | undefined {
+  const lang = /<html\b[^>]*\slang=["']?([a-z]{2,3})/i.exec(page.html)?.[1]?.toLowerCase()
+  if (lang && lang !== 'en') return undefined
   const text = stableText(page.html)
   if (text.length < MIN_TEXT) return undefined
   const etag = page.headers?.etag
