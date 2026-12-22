@@ -50,10 +50,18 @@ import { LAST_CHECKED as WinErrorsChecked, SOURCES as WinErrorsSources } from '.
 import { LAST_CHECKED as DscpChecked, SOURCES as DscpSources } from './Dscp.logic'
 import { LAST_CHECKED as Ipv6Checked, SOURCES as Ipv6Sources } from './Ipv6.logic'
 import { LAST_CHECKED as PasswordPolicyChecked, SOURCES as PasswordPolicySources } from './PasswordPolicy.logic'
+import { LAST_CHECKED as HttpReferenceChecked, SOURCES as HttpReferenceSources } from './HttpReference.data'
+import { LAST_CHECKED as JwtChecked, SOURCES as JwtSources } from './Jwt.logic'
+import { LAST_CHECKED as LdapChecked, SOURCES as LdapSources } from './Ldap.logic'
+import { LAST_CHECKED as SemverChecked, SOURCES as SemverSources } from './Semver.logic'
 
 export type ToolSources = { lastChecked: string; sources: Source[] }
 
 export const TOOL_SOURCES: Record<string, ToolSources> = {
+  'semver-range-tester': { lastChecked: SemverChecked, sources: SemverSources },
+  'ldap-filter-builder': { lastChecked: LdapChecked, sources: LdapSources },
+  'jwt-decoder': { lastChecked: JwtChecked, sources: JwtSources },
+  'http-reference': { lastChecked: HttpReferenceChecked, sources: HttpReferenceSources },
   'password-policy-checker': { lastChecked: PasswordPolicyChecked, sources: PasswordPolicySources },
   'ipv6-planner': { lastChecked: Ipv6Checked, sources: Ipv6Sources },
   'dscp-qos-reference': { lastChecked: DscpChecked, sources: DscpSources },

@@ -1,7 +1,8 @@
 'use client'
 import { useState } from 'react'
 import { Field, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { STATUS_CLASSES } from './HttpReference.data'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SOURCES, STATUS_CLASSES } from './HttpReference.data'
 import { parseResponse, searchHeaders, searchStatuses } from './HttpReference.logic'
 
 const TOOL = 'http-reference'
@@ -78,7 +79,7 @@ export default function HttpReference({ query }: ToolProps) {
           </div>
         </>
       )}
-      <p className="note">Standard codes from RFC 9110 and related RFCs, plus common non-standard codes from IIS, Nginx and Cloudflare. Default timeouts quoted are the vendors’ defaults and may differ in your setup.</p>
+      <p className="note">Standard codes from RFC 9110 and related RFCs, plus common non-standard codes from IIS, Nginx and Cloudflare. Default timeouts quoted are the vendors’ defaults and may differ in your setup. Standard codes last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

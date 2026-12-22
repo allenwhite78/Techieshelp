@@ -1,10 +1,27 @@
+import type { Source } from './kit/sources'
+
 /** npm-style semantic version ranges (node-semver rules): parse, desugar, test and explain. Pure functions. */
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['Semantic Versioning 2.0.0', 'node-semver 7 ranges']
+export const SOURCES: Source[] = [
+  { label: 'Semantic Versioning 2.0.0', url: 'https://semver.org/spec/v2.0.0.html' },
+  { label: 'node-semver', url: 'https://github.com/npm/node-semver' },
+]
 
 export type Ver = { major: number; minor: number; patch: number; pre: (string | number)[]; raw: string }
 type Op = '<' | '<=' | '>' | '>=' | '='
-export type Comp = { op: Op; v: Ver } | { any: true }
+/** fromX: a lower bound that came from a partial version (2.x, ~2, >=2) or a hyphen range. With pre-releases included, npm starts it at 2.0.0-0. */
+export type Comp = { op: Op; v: Ver; fromX?: boolean } | { any: true }
 
-const VER = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-.]+)?$/
+// Semantic Versioning 2.0.0, items 2 and 9: numbers have no leading zeros.
+const NUM = '(?:0|[1-9]\\d*)'
+const PRE = `(?:${NUM}|\\d*[A-Za-z-][0-9A-Za-z-]*)`
+const PRES = `${PRE}(?:\\.${PRE})*`
+const BUILD = '(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?'
+const VER = new RegExp(`^v?(${NUM})\\.(${NUM})\\.(${NUM})(?:-(${PRES}))?${BUILD}$`)
+const XR = `(\\*|x|X|${NUM})`
+const PARTIAL = new RegExp(`^v?${XR}(?:\\.${XR}(?:\\.${XR}(?:-(${PRES}))?${BUILD})?)?$`)
 
 export function parseVersion(s: string): Ver | null {
   const m = s.trim().match(VER)
@@ -34,15 +51,16 @@ export function compare(a: Ver, b: Ver): number {
   return 0
 }
 
-type Partial = { major?: number; minor?: number; patch?: number; pre: (string | number)[] }
+type Partial = { major?: number; minor?: number; patch?: number; pre: (string | number)[]; afterX?: boolean }
 const isX = (s: string | undefined) => s === undefined || s === '' || s === '*' || s.toLowerCase() === 'x'
 
 function parsePartial(s: string): Partial | null {
-  const m = s.match(/^v?(\*|x|X|\d+)(?:\.(\*|x|X|\d+)(?:\.(\*|x|X|\d+)(?:-([0-9A-Za-z-.]+))?)?)?(?:\+[0-9A-Za-z-.]+)?$/)
+  const m = s.match(PARTIAL)
   if (!m) return null
   const num = (x: string | undefined) => (isX(x) ? undefined : Number(x))
   const p: Partial = { major: num(m[1]), minor: num(m[2]), patch: num(m[3]), pre: m[4] ? m[4].split('.').map((x) => (/^\d+$/.test(x) ? Number(x) : x)) : [] }
   // once a part is x, everything after it is x
+  if ((p.major === undefined && (p.minor ?? p.patch) !== undefined) || (p.minor === undefined && p.patch !== undefined)) p.afterX = true
   if (p.major === undefined) { p.minor = undefined; p.patch = undefined }
   if (p.minor === undefined) p.patch = undefined
   return p
@@ -58,28 +76,29 @@ function desugar(tok: string): Comp[] | null {
   const op = m[1] ?? ''
   const p = parsePartial(m[2])
   if (!p) return null
+  if (p.afterX && op !== '^' && op !== '~' && op !== '~>') return null // npm refuses 1.x.2 and >=1.x.2, but reads ^1.x.2 as ^1
   if (p.major === undefined) {
     if (op === '<' || op === '>') return [{ op: '<', v: mk(0, 0, 0, [0]) }] // matches nothing
     return [{ any: true }]
   }
   const full = p.patch !== undefined
   if (op === '^') {
-    const lo: Comp = { op: '>=', v: lower(p) }
+    const lo: Comp = { op: '>=', v: lower(p), fromX: !full }
     if (p.major > 0 || p.minor === undefined) return [lo, { op: '<', v: mk(p.major + 1, 0, 0, [0]) }]
     if (p.minor > 0 || p.patch === undefined) return [lo, { op: '<', v: mk(0, p.minor + 1, 0, [0]) }]
     return [lo, { op: '<', v: mk(0, 0, p.patch + 1, [0]) }]
   }
   if (op === '~' || op === '~>') {
-    return [{ op: '>=', v: lower(p) }, { op: '<', v: p.minor === undefined ? mk(p.major + 1, 0, 0, [0]) : mk(p.major, p.minor + 1, 0, [0]) }]
+    return [{ op: '>=', v: lower(p), fromX: !full }, { op: '<', v: p.minor === undefined ? mk(p.major + 1, 0, 0, [0]) : mk(p.major, p.minor + 1, 0, [0]) }]
   }
   if (op === '' || op === '=') {
     if (full) return [{ op: '=', v: lower(p) }]
-    return [{ op: '>=', v: lower(p) }, { op: '<', v: upperX(p) }]
+    return [{ op: '>=', v: lower(p), fromX: true }, { op: '<', v: upperX(p) }]
   }
   if (full) return [{ op: op as Op, v: lower(p) }]
   // operators with partial versions
-  if (op === '>') return [{ op: '>=', v: p.minor === undefined ? mk(p.major + 1, 0, 0) : mk(p.major, p.minor + 1, 0) }]
-  if (op === '>=') return [{ op: '>=', v: lower(p) }]
+  if (op === '>') return [{ op: '>=', v: p.minor === undefined ? mk(p.major + 1, 0, 0) : mk(p.major, p.minor + 1, 0), fromX: true }]
+  if (op === '>=') return [{ op: '>=', v: lower(p), fromX: true }]
   if (op === '<') return [{ op: '<', v: mk(p.major, p.minor ?? 0, 0, [0]) }]
   return [{ op: '<', v: upperX(p) }] // <=
 }
@@ -98,7 +117,7 @@ export function parseRange(input: string): Range {
       const b = parsePartial(hy[2])
       if (!a || !b) return { error: `Can’t read the hyphen range “${part.trim()}”` }
       const set: Comp[] = []
-      if (a.major !== undefined) set.push({ op: '>=', v: lower(a) })
+      if (a.major !== undefined) set.push({ op: '>=', v: lower(a), fromX: !a.pre.length })
       if (b.major !== undefined) set.push(b.patch !== undefined ? { op: '<=', v: lower(b) } : { op: '<', v: upperX(b) })
       sets.push(set.length ? set : [{ any: true }])
       continue
@@ -113,19 +132,21 @@ export function parseRange(input: string): Range {
     }
     sets.push(set)
   }
-  return { sets }
+  // as in npm, a range that includes “any version” is just that
+  const any = sets.find((set) => set.every((c) => 'any' in c || (c.op === '>=' && c.v.raw === '0.0.0')))
+  return { sets: any && sets.length > 1 ? [[{ any: true }]] : sets }
 }
 
-function testComp(c: Comp, v: Ver): boolean {
+function testComp(c: Comp, v: Ver, includePrerelease: boolean): boolean {
   if ('any' in c) return true
-  const r = compare(v, c.v)
+  const r = compare(v, c.fromX && includePrerelease ? { ...c.v, pre: [0] } : c.v)
   return { '<': r < 0, '<=': r <= 0, '>': r > 0, '>=': r >= 0, '=': r === 0 }[c.op]
 }
 
 export function satisfies(v: Ver, range: Range, includePrerelease = false): boolean {
   if ('error' in range) return false
   return range.sets.some((set) => {
-    if (!set.every((c) => testComp(c, v))) return false
+    if (!set.every((c) => testComp(c, v, includePrerelease))) return false
     if (!v.pre.length || includePrerelease) return true
     // a pre-release only matches if a comparator in this set opts in on the same major.minor.patch
     return set.some((c) => !('any' in c) && c.v.pre.length > 0 && !(c.v.pre.length === 1 && c.v.pre[0] === 0 && c.op === '<') && c.v.major === v.major && c.v.minor === v.minor && c.v.patch === v.patch)

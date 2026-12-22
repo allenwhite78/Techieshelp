@@ -1,6 +1,7 @@
 'use client'
 import { Check, Field, ToolBar, useUrlState, type ToolProps } from './kit'
-import { compare, desugared, explain, maxSatisfying, parseRange, parseVersion, satisfies } from './Semver.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SOURCES, compare, desugared, explain, maxSatisfying, parseRange, parseVersion, satisfies } from './Semver.logic'
 
 const TOOL = 'semver-range-tester'
 const SAMPLE = { range: '^1.2.3', versions: '1.2.2 1.2.3 1.4.0 1.9.9 1.10.0-beta.1 2.0.0 2.0.0-rc.1', pre: false }
@@ -53,7 +54,7 @@ export default function Semver({ query }: ToolProps) {
           </table>
         </div>
       )}
-      <p className="note">Caret (^) allows changes that don’t modify the left-most non-zero number, so ^0.2.3 stops at 0.3.0. Tilde (~) allows patch updates when a minor is given. Follows node-semver’s rules; Composer and Cargo use similar but not identical rules.</p>
+      <p className="note">Caret (^) allows changes that don’t modify the left-most non-zero number, so ^0.2.3 stops at 0.3.0. Tilde (~) allows patch updates when a minor is given. Follows node-semver’s rules; Composer and Cargo use similar but not identical rules. Last checked {LAST_CHECKED}, against node-semver 7.8.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

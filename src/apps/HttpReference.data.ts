@@ -1,16 +1,31 @@
+import type { Source } from './kit/sources'
+
 /** HTTP status codes and headers: meaning, likely causes, and where to look. */
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 9110 (HTTP semantics)']
+export const SOURCES: Source[] = [
+  { label: 'HTTP status codes (IANA)', url: 'https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml' },
+  { label: 'Cloudflare 5xx errors', url: 'https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/' },
+]
 
 export type Status = { code: number; name: string; meaning: string; causes?: string; look?: 'client' | 'server' | 'proxy' | 'either'; source?: string }
 
 export const STATUSES: Status[] = [
   { code: 100, name: 'Continue', meaning: 'The server got the request headers; the client can send the body (used with Expect: 100-continue).' },
   { code: 101, name: 'Switching Protocols', meaning: 'The server is switching protocol as asked, usually to WebSocket.', causes: 'Normal for WebSocket upgrades. If a proxy strips the Upgrade header, WebSockets fail instead.' },
+  { code: 102, name: 'Processing', meaning: 'WebDAV: the server is still working on a long request. Rarely used now.' },
   { code: 103, name: 'Early Hints', meaning: 'Preliminary headers (usually Link preload hints) sent before the final response.' },
   { code: 200, name: 'OK', meaning: 'The request succeeded.' },
   { code: 201, name: 'Created', meaning: 'A new resource was created; the Location header usually points to it.' },
   { code: 202, name: 'Accepted', meaning: 'The request was accepted for processing but isn’t finished: poll the status URL if one is given.' },
+  { code: 203, name: 'Non-Authoritative Information', meaning: 'Success, but a proxy changed the response on its way from the origin.' },
   { code: 204, name: 'No Content', meaning: 'Success with no body, common for DELETE and some PUT/PATCH requests.' },
+  { code: 205, name: 'Reset Content', meaning: 'Success; the client should clear the form it sent.' },
   { code: 206, name: 'Partial Content', meaning: 'Part of the resource was returned, in answer to a Range request (resumed downloads, video seeking).' },
+  { code: 207, name: 'Multi-Status', meaning: 'Several results in one response, each with its own status code (WebDAV, some bulk APIs).', causes: 'Check every item: a 207 can contain failures.', look: 'client' },
+  { code: 208, name: 'Already Reported', meaning: 'WebDAV: these items were already listed earlier in the same 207 response.' },
+  { code: 300, name: 'Multiple Choices', meaning: 'The resource has more than one version, and the client should pick one.' },
   { code: 301, name: 'Moved Permanently', meaning: 'The resource has a new permanent URL. Browsers and search engines cache it.', causes: 'HTTP to HTTPS redirects, domain moves. Browsers may change POST to GET; use 308 to keep the method.', look: 'server' },
   { code: 302, name: 'Found', meaning: 'Temporary redirect to the Location header.', causes: 'Sign-in redirects (SSO), load balancer stickiness. A loop of 302s usually means a cookie or session isn’t being kept.', look: 'server' },
   { code: 303, name: 'See Other', meaning: 'Go and GET another URL, typically after a form POST.' },
@@ -19,6 +34,7 @@ export const STATUSES: Status[] = [
   { code: 308, name: 'Permanent Redirect', meaning: 'Permanent redirect that keeps the method and body.' },
   { code: 400, name: 'Bad Request', meaning: 'The server couldn’t understand the request.', causes: 'Malformed JSON, invalid query parameters, headers or cookies too large (often a huge cookie or Kerberos token), a client sending HTTP to an HTTPS port.', look: 'client' },
   { code: 401, name: 'Unauthorized', meaning: 'Authentication is missing or failed. The WWW-Authenticate header says which scheme to use.', causes: 'Expired or missing token, wrong audience in a JWT, Kerberos falling back to NTLM, clock skew.', look: 'client' },
+  { code: 402, name: 'Payment Required', meaning: 'Reserved in the standard. Some APIs use it for unpaid accounts or used-up quotas.', look: 'client' },
   { code: 403, name: 'Forbidden', meaning: 'The server knows who you are but won’t allow it.', causes: 'Missing role or scope, IP restriction, WAF block, file permissions, directory listing disabled, Conditional Access.', look: 'server' },
   { code: 404, name: 'Not Found', meaning: 'Nothing at this URL (or the server hides that it exists).', causes: 'Wrong path, case sensitivity on Linux, missing rewrite rule, wrong virtual host, deployment slot mismatch.', look: 'either' },
   { code: 405, name: 'Method Not Allowed', meaning: 'The URL exists but doesn’t accept this method; the Allow header lists the ones it does.', causes: 'POST to a static file, WebDAV module intercepting PUT/DELETE on IIS, missing CORS preflight handler.', look: 'server' },
@@ -33,10 +49,12 @@ export const STATUSES: Status[] = [
   { code: 414, name: 'URI Too Long', meaning: 'The URL is too long for the server.', causes: 'Huge query strings, redirect loops appending parameters, SAML requests sent by GET.', look: 'client' },
   { code: 415, name: 'Unsupported Media Type', meaning: 'The server doesn’t accept this Content-Type.', causes: 'Sending JSON without Content-Type: application/json, or form data to a JSON API.', look: 'client' },
   { code: 416, name: 'Range Not Satisfiable', meaning: 'The requested byte range is outside the file.' },
+  { code: 417, name: 'Expectation Failed', meaning: 'The server can’t meet the Expect header, usually Expect: 100-continue.', look: 'either' },
   { code: 418, name: "I'm a teapot", meaning: 'An April Fools’ joke from RFC 2324, sometimes used to reject bots.' },
   { code: 421, name: 'Misdirected Request', meaning: 'The request reached a server that can’t answer for this host.', causes: 'HTTP/2 connection reuse across hostnames sharing a certificate but not a server, SNI and Host header mismatch.', look: 'server' },
   { code: 422, name: 'Unprocessable Content', meaning: 'The request was well-formed but failed validation.', causes: 'Missing required fields or invalid values in an API call; the body usually lists them.', look: 'client' },
   { code: 423, name: 'Locked', meaning: 'The resource is locked (WebDAV, SharePoint files checked out or open elsewhere).' },
+  { code: 424, name: 'Failed Dependency', meaning: 'WebDAV: this action failed because one it depended on failed.' },
   { code: 425, name: 'Too Early', meaning: 'The server won’t process a request that might be replayed (TLS 1.3 early data).' },
   { code: 426, name: 'Upgrade Required', meaning: 'Use a different protocol, e.g. TLS or HTTP/2.' },
   { code: 428, name: 'Precondition Required', meaning: 'The server needs a conditional request (If-Match) to avoid lost updates.' },
