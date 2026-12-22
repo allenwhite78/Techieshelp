@@ -52,7 +52,7 @@ export function parseTimestamp(raw: string, nowYear = new Date().getUTCFullYear(
   if (clf) {
     const mon = MONTHS.indexOf(clf[2].toLowerCase())
     if (mon >= 0) {
-      const off = clf[7] ? (Number(clf[7].slice(0, 3)) * 60 + Math.sign(Number(clf[7].slice(0, 3)) || 1) * Number(clf[7].slice(3))) : 0
+      const off = clf[7] ? (clf[7][0] === '-' ? -1 : 1) * (Number(clf[7].slice(1, 3)) * 60 + Number(clf[7].slice(3))) : 0
       add(Date.UTC(+clf[3], mon, +clf[1], +clf[4], +clf[5], +clf[6]) - off * 60000, 'Apache / nginx access log', !clf[7])
     }
     return out

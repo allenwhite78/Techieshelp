@@ -1,6 +1,7 @@
 'use client'
 import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
-import { addressType, expandIpv6, fmtPrefix, formatIpv6, parseIpv6, parsePrefix, plan, subnet, type Prefix } from './Ipv6.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SOURCES, addressType, expandIpv6, fmtPrefix, formatIpv6, parseIpv6, parsePrefix, plan, subnet, type Prefix } from './Ipv6.logic'
 
 const TOOL = 'ipv6-planner'
 const SAMPLE = { prefix: '2001:db8:abcd::/48', sites: 12, vlans: 20, addr: '2001:0db8:0000:0000:0000:ff00:0042:8329' }
@@ -52,7 +53,7 @@ export default function Ipv6({ query }: ToolProps) {
       <h3>Address check</h3>
       <Field label="Any IPv6 address" error={s.addr && a == null ? 'Not a valid IPv6 address' : null}>{(id) => <input id={id} className="mono" value={s.addr} onChange={(e) => set({ addr: e.target.value })} spellCheck={false} />}</Field>
       {a != null && <dl className="decode"><dt>Compressed</dt><dd>{formatIpv6(a)}</dd><dt>Full</dt><dd>{expandIpv6(a)}</dd><dt>Type</dt><dd>{addressType(a)}</dd><dt>Its /64</dt><dd>{fmtPrefix(parsePrefix(`${formatIpv6(a)}/64`) as Prefix)}</dd></dl>}
-      <p className="note">Every LAN should be a /64: SLAAC and many features assume it. Use 2001:db8::/32 only for documentation. Calculated in your browser.</p>
+      <p className="note">Every LAN should be a /64: SLAAC and many features assume it. Use 2001:db8::/32 and 3fff::/20 only for documentation. Calculated in your browser. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

@@ -21,6 +21,8 @@ describe('timestamp converter', () => {
     expect(first('2026-12-04').assumedUtc).toBe(true)
     expect(first('04/Dec/2026:10:53:01 +0000').ms).toBe(Date.UTC(2026, 11, 4, 10, 53, 1))
     expect(first('04/Dec/2026:10:53:01 -0500').ms).toBe(Date.UTC(2026, 11, 4, 15, 53, 1))
+    expect(first('04/Dec/2026:10:53:01 -0030').ms).toBe(Date.UTC(2026, 11, 4, 11, 23, 1))
+    expect(first('04/Dec/2026:10:53:01 +0530').ms).toBe(Date.UTC(2026, 11, 4, 5, 23, 1))
     expect(first('Dec  4 10:53:01').ms).toBe(Date.UTC(2026, 11, 4, 10, 53, 1))
     const both = parseTimestamp('4/12/2026 10:53:01 PM')
     expect(both).toHaveLength(2)

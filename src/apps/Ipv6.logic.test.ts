@@ -8,7 +8,7 @@ describe('IPv6 planner', () => {
     expect(formatIpv6(parseIpv6('2001:db8:0:1:1:1:1:1')!)).toBe('2001:db8:0:1:1:1:1:1')
     expect(formatIpv6(parseIpv6('::')!)).toBe('::')
     expect(expandIpv6(parseIpv6('::1')!)).toBe('0000:0000:0000:0000:0000:0000:0000:0001')
-    expect(formatIpv6(parseIpv6('::ffff:192.0.2.1')!)).toBe('::ffff:c000:201')
+    expect(formatIpv6(parseIpv6('::ffff:192.0.2.1')!)).toBe('::ffff:192.0.2.1')
     for (const bad of ['1::2::3', '12345::', 'g::1', '1:2:3:4:5:6:7']) expect(parseIpv6(bad)).toBeNull()
   })
   it('masks prefixes and makes subnets', () => {
@@ -33,5 +33,9 @@ describe('IPv6 planner', () => {
     expect(addressType(parseIpv6('fd12:3456::1')!)).toMatch(/Unique local/)
     expect(addressType(parseIpv6('2606:4700::1111')!)).toMatch(/Global/)
     expect(addressType(parseIpv6('2001:db8::1')!)).toMatch(/Documentation/)
+    // RFC 9637 (2024) added 3fff::/20: 3fff:0000 to 3fff:0fff
+    expect(addressType(parseIpv6('3fff:fff::1')!)).toMatch(/Documentation/)
+    expect(addressType(parseIpv6('3fff:1000::1')!)).toMatch(/Global/)
+    expect(addressType(parseIpv6('::ffff:192.0.2.1')!)).toMatch(/IPv4-mapped/)
   })
 })

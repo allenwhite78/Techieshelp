@@ -1,6 +1,16 @@
+import type { Source } from './kit/sources'
+
 /**
  * Compare a password policy with NIST SP 800-63B-4 (final, 2025), NCSC guidance and Microsoft's recommendations.
  */
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['NIST SP 800-63B-4']
+export const SOURCES: Source[] = [
+  { label: 'NIST SP 800-63B-4', url: 'https://pages.nist.gov/800-63-4/sp800-63b.html' },
+  { label: 'NCSC: updating your approach to password policy', url: 'https://www.ncsc.gov.uk/collection/passwords/updating-your-approach' },
+  { label: 'Password policy recommendations (Microsoft 365)', url: 'https://learn.microsoft.com/microsoft-365/admin/misc/password-policy-recommendations' },
+]
 
 export type Policy = {
   minLength: number
@@ -74,7 +84,7 @@ export function assess(p: Policy): Finding[] {
   f.push({
     area: 'Lockout and throttling', yours: p.lockoutThreshold ? `Lock after ${p.lockoutThreshold} failures for ${p.lockoutMinutes || 'until unlocked'}${p.lockoutMinutes ? ' min' : ''}` : 'No lockout',
     verdict: !p.lockoutThreshold || p.lockoutThreshold > 100 ? 'conflict' : p.lockoutThreshold < 5 ? 'improve' : 'good',
-    guidance: 'NIST: limit failed attempts (no more than 100 consecutive failures). NCSC suggests around 10. Very low thresholds help attackers lock people out; Entra smart lockout locks attackers rather than the user.',
+    guidance: 'NIST: limit failed attempts (no more than 100 consecutive failures). NCSC prefers throttling (a growing delay), or a lockout after 5 to 10 attempts. Very low thresholds help attackers lock people out; Entra smart lockout locks attackers rather than the user.',
     fix: !p.lockoutThreshold || p.lockoutThreshold > 100 ? 'Add throttling or lockout at about 10 attempts.' : p.lockoutThreshold < 5 ? 'Raise the threshold to around 10 and use a short, automatic lockout.' : undefined,
   })
   f.push({
@@ -114,7 +124,7 @@ export function settings(p: Policy): string {
     '# Passwords never expire for a domain (Graph PowerShell)',
     "Connect-MgGraph -Scopes 'Domain.ReadWrite.All' -NoWelcome",
     "Update-MgDomain -DomainId 'contoso.com' -PasswordValidityPeriodInDays 2147483647",
-    '# Banned passwords and smart lockout: Entra admin centre → Protection → Authentication methods → Password protection',
+    '# Banned passwords and smart lockout: Entra admin centre → Authentication methods → Password protection',
     '#   Enforce custom list: Yes (add company, product and place names); Lockout threshold: 10; on-premises mode: Enforced',
     '# Cloud-only users always need at least 8 characters and a mix of character types; this can’t be changed in Entra.',
   ].join('\n')

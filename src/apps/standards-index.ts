@@ -8,6 +8,9 @@ import { STANDARDS as DataContract } from './DataContract.logic'
 import { STANDARDS as DataProduct } from './DataProduct.logic'
 import { STANDARDS as EmailAuth } from './EmailAuth.logic'
 import { STANDARDS as UuidUlid } from './UuidUlid.logic'
+import { STANDARDS as Dscp } from './Dscp.logic'
+import { STANDARDS as Ipv6 } from './Ipv6.logic'
+import { STANDARDS as PasswordPolicy } from './PasswordPolicy.logic'
 
 export const TOOL_STANDARDS: Record<string, string[]> = {
   'cvss-calculator': Cvss,
@@ -15,6 +18,9 @@ export const TOOL_STANDARDS: Record<string, string[]> = {
   'data-product-canvas': DataProduct,
   'email-auth-records': EmailAuth,
   'uuid-ulid-tool': UuidUlid,
+  'dscp-qos-reference': Dscp,
+  'ipv6-planner': Ipv6,
+  'password-policy-checker': PasswordPolicy,
   'studio:diagram': ['ArchiMate 3.2', 'ArchiMate 4', 'C4 model'],
   'studio:cloud-costs': ['FOCUS 1.0–1.5', 'AWS CUR 2.0'],
 }

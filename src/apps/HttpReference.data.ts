@@ -64,7 +64,7 @@ export const STATUSES: Status[] = [
   { code: 521, name: 'Web Server Is Down', meaning: 'Cloudflare: the origin refused the connection.', causes: 'Origin down, or a firewall blocking Cloudflare’s IP ranges.', source: 'Cloudflare', look: 'server' },
   { code: 522, name: 'Connection Timed Out', meaning: 'Cloudflare: couldn’t complete a TCP connection to the origin.', source: 'Cloudflare', look: 'server' },
   { code: 523, name: 'Origin Is Unreachable', meaning: 'Cloudflare: no route to the origin, often wrong DNS records.', source: 'Cloudflare', look: 'server' },
-  { code: 524, name: 'A Timeout Occurred', meaning: 'Cloudflare: connected, but the origin took over 100 seconds to answer.', source: 'Cloudflare', look: 'server' },
+  { code: 524, name: 'A Timeout Occurred', meaning: 'Cloudflare: connected, but the origin took too long to answer (about two minutes by default).', source: 'Cloudflare', look: 'server' },
   { code: 525, name: 'SSL Handshake Failed', meaning: 'Cloudflare: TLS handshake with the origin failed.', source: 'Cloudflare', look: 'server' },
   { code: 526, name: 'Invalid SSL Certificate', meaning: 'Cloudflare (Full strict): the origin certificate isn’t valid.', source: 'Cloudflare', look: 'server' },
 ]
