@@ -16,7 +16,7 @@ import type { GuideSeed } from '.'
 
 const G = 'https://grafana.com/docs/grafana/latest'
 const S = {
-  v13: { title: 'Upgrade to Grafana v13.0 (Grafana Labs)', url: `${G}/upgrade-guide/upgrade-v13.0/` },
+  v13: { title: 'Upgrade to Grafana v13.0 (Grafana Labs)', url: `${G}/upgrade-guide/upgrade-v13/upgrade-v13.0/` },
   v134: { title: 'Upgrade to Grafana v13.4 (Grafana Labs)', url: `${G}/upgrade-guide/upgrade-v13/upgrade-v13.4/` },
   when: { title: 'Strategies for upgrading your self-managed Grafana instance (Grafana Labs)', url: `${G}/upgrade-guide/when-to-upgrade/` },
   cli: { title: 'Grafana CLI (Grafana Labs)', url: `${G}/administration/cli/` },

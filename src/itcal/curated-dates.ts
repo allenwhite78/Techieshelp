@@ -170,7 +170,32 @@ const azureProducts = (): ProductInfo[] => Object.entries(AZURE_PRODUCT_NAMES).m
   cycles: [...new Set(AZURE_ENDS.filter((e) => e[0] === id && e[1]).map((e) => e[1]!))].map((c) => ({ id: c, label: AZURE_CYCLE_LABELS[c] ?? c })),
 }))
 
+/**
+ * Elastic ends maintenance (fixes and security patches) of the 8.x stack six months before support. endoflife.date carries
+ * only the support date. Source checked 21 Dec 2026: elastic.co/support/eol, 8.x, End of Maintenance Term 15 Jan 2027.
+ */
+const elasticMaintenance = (product: string, name: string, category: ItEvent['category']): ItEvent => ({
+  id: `${product}/8.19/mainstream-end`,
+  product,
+  cycle: '8.19',
+  vendor: 'Elastic',
+  category,
+  kind: 'ends',
+  milestone: 'mainstream-end',
+  date: '2027-01-15',
+  precision: 'day',
+  certainty: 'confirmed',
+  notes: `Elastic stops maintaining ${name} 8.x, including security patches. Support for subscribers runs to 15 July 2027. Move to 9.x.`,
+  source: 'https://www.elastic.co/support/eol',
+  lastChecked: '2026-12-21',
+  origin: BY,
+})
+
 export const CURATED_DATES: ItEvent[] = [
+  elasticMaintenance('elasticsearch', 'Elasticsearch', 'databases'),
+  elasticMaintenance('kibana', 'Kibana', 'monitoring'),
+  elasticMaintenance('logstash', 'Logstash', 'monitoring'),
+  elasticMaintenance('beats', 'Beats', 'enterprise-apps'),
   sc('2022', 'mainstream-end', '2027-04-13', 'The System Center 2022 products (Operations Manager, Data Protection Manager, Virtual Machine Manager, Orchestrator and Service Manager) move to extended support, which carries security updates only.'),
   sc('2019', 'end-of-support', '2029-04-09', 'The whole System Center 2019 suite reaches end of extended support. Plan the move to System Center 2025 or a cloud replacement well before.'),
   sc('2025', 'mainstream-end', '2030-01-08', 'System Center 2025 moves to extended support, which carries security updates only.'),
