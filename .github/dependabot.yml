@@ -1,0 +1,19 @@
+# Weekly, grouped dependency updates (security hardening, master roadmap C1 item 7). Payload's packages must move
+# together, so they have a group of their own. A security fix opens its own PR as soon as it's published.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '07:00', timezone: Europe/London }
+    open-pull-requests-limit: 3
+    groups:
+      payload: { patterns: ['payload', '@payloadcms/*'] }
+      minor-and-patch: { patterns: ['*'], exclude-patterns: ['payload', '@payloadcms/*'], update-types: [minor, patch] }
+    ignore:
+      # Major versions are planned work, not a weekly surprise.
+      - { dependency-name: '*', update-types: ['version-update:semver-major'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '07:00', timezone: Europe/London }
+    groups:
+      actions: { patterns: ['*'] }

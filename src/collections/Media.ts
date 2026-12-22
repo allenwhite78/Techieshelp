@@ -20,7 +20,8 @@ export const Media: CollectionConfig = {
   upload: {
     // Stored on a Docker volume in production (see docker-compose.yml)
     staticDir: path.resolve(process.cwd(), 'media'),
-    mimeTypes: ['image/*'],
+    // Raster formats only: an SVG can carry script, and uploads are served from our own address.
+    mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/gif'],
     focalPoint: true,
     imageSizes: [
       { name: 'thumb', width: 480 },
