@@ -58,7 +58,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # 56 minutes on 22 Dec 2026 (about 940 guide sources and 400 other links, at one request per site every 1.5 s).
+    timeout-minutes: 120
     steps:
       # Catch-up slots (Tuesday to Thursday) do nothing once this week's report issue exists.
       - name: Already ran this week?
