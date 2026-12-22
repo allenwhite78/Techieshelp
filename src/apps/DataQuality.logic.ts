@@ -16,7 +16,7 @@ export const SOURCES: Source[] = [
   { label: 'dbt_expectations', url: 'https://hub.getdbt.com/metaplane/dbt_expectations/latest/' },
   { label: 'dbt_utils', url: 'https://hub.getdbt.com/dbt-labs/dbt_utils/latest/' },
   { label: 'Great Expectations: custom SQL expectations', url: 'https://docs.greatexpectations.io/docs/core/customize_expectations/use_sql_to_define_a_custom_expectation/' },
-  { label: 'Soda: SodaCL checks (Soda v3)', url: 'https://docs.soda.io/soda-documentation/soda-v3/soda-cl-overview' },
+  { label: 'Soda: SodaCL checks (Soda Core v3)', url: 'https://github.com/sodadata/soda-core/tree/v3' },
 ]
 
 export type Check =

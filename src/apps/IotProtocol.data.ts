@@ -6,7 +6,7 @@ export const LAST_CHECKED = 'December 2026'
 /** Where the figures in the comparison come from (checked December 2026). */
 export const SOURCES: Source[] = [
   { label: 'LoRaWAN EU863-870: data rates, payload sizes and duty cycle (The Things Network, from LoRa Alliance RP002)', url: 'https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/eu868/' },
-  { label: 'Wi-Fi CERTIFIED HaLow: sub-1 GHz, about 1 km (Wi-Fi Alliance)', url: 'https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-halow' },
+  { label: 'Wi-Fi HaLow: sub-1 GHz, about 1 km (Wi-Fi Alliance)', url: 'https://www.wi-fi.org/wi-fi-macphy' },
   { label: 'Z-Wave frequencies by country (Silicon Labs)', url: 'https://www.silabs.com/wireless/z-wave/global-regions' },
   { label: 'Bluetooth LE 2M and Coded PHY: 125 kbps to 2 Mbps (Silicon Labs)', url: 'https://docs.silabs.com/bluetooth/latest/bluetooth-fundamentals-connections/coded-phy' },
   { label: 'Thread on IEEE 802.15.4: 250 kbps at 2.4 GHz, border routers (Silicon Labs)', url: 'https://docs.silabs.com/openthread/2.7.3/thread-fundamentals/02-thread-technology-overview' },

@@ -11,7 +11,7 @@ export const SOURCES: Source[] = [
   { label: 'Datadog allotments', url: 'https://www.datadoghq.com/pricing/allotments/' },
   { label: 'New Relic pricing', url: 'https://newrelic.com/info/pricing' },
   { label: 'Grafana pricing', url: 'https://grafana.com/pricing/' },
-  { label: 'How Grafana Cloud bills logs', url: 'https://grafana.com/docs/grafana-cloud/cost-management-and-billing/manage-invoices/understand-your-invoice/logs-invoice/' },
+  { label: 'How Grafana Cloud bills logs', url: 'https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/logs/' },
   { label: 'Amazon CloudWatch pricing', url: 'https://aws.amazon.com/cloudwatch/pricing/' },
   { label: 'Azure Monitor pricing', url: 'https://azure.microsoft.com/en-us/pricing/details/monitor/' },
   { label: 'Azure Monitor log retention', url: 'https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure' },
