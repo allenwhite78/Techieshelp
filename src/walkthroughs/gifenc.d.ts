@@ -6,6 +6,6 @@ declare module 'gifenc' {
   export function GIFEncoder(opts?: { auto?: boolean }): {
     writeFrame(index: Uint8Array, width: number, height: number, opts?: { palette?: Palette; delay?: number; repeat?: number; transparent?: boolean }): void
     finish(): void
-    bytes(): Uint8Array
+    bytes(): Uint8Array<ArrayBuffer>
   }
 }

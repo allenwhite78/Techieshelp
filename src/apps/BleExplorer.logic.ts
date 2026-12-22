@@ -109,7 +109,7 @@ export function decode(uuid: string, b: Uint8Array): Decoded[] {
   return out
 }
 
-export function encodeWrite(text: string, as: 'hex' | 'text' | 'uint8' | 'uint16'): { bytes: Uint8Array | null; error?: string } {
+export function encodeWrite(text: string, as: 'hex' | 'text' | 'uint8' | 'uint16'): { bytes: Uint8Array<ArrayBuffer> | null; error?: string } {
   if (as === 'text') return { bytes: new TextEncoder().encode(text) }
   if (as === 'hex') {
     const c = text.replace(/0x/gi, '').replace(/[\s,:-]+/g, '')
