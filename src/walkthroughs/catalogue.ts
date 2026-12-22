@@ -649,6 +649,18 @@ export const WALKTHROUGHS: CatalogueItem[] = [
     intro: 'When a PC stops at the BitLocker recovery screen, someone needs the right 48-digit key fast. This walkthrough shows why recovery happens, how the key ID finds the right key, where keys are stored in Entra ID and Active Directory, self-service and helpdesk retrieval, and rotating the key afterwards.',
   },
   {
+    ...W('extended-security-updates', 'Extended Security Updates vs migrating', 'windows', 'archimate', 'live'),
+    intro: 'Windows Server 2016 support ends on 12 January 2027. This walkthrough shows what Extended Security Updates really buy you, what they leave out, how you enrol and what you pay for, and how to use the extra time to move rather than to wait.',
+  },
+  {
+    ...W('cra-nis2-dora', 'Cyber Resilience Act, NIS2 and DORA: which applies to whom', 'identity-security', 'archimate', 'live'),
+    intro: 'Three EU security laws, often mentioned in one breath. This walkthrough puts a firewall maker, a hospital and a bank on one diagram to show who each law applies to, where they overlap, and how quickly each one has to report an attack. It’s a factual summary, not legal advice.',
+  },
+  {
+    ...W('pstn-replacement', 'What replaces the PSTN: digital voice, SIP trunks and SoGEA', 'networking', 'network', 'live'),
+    intro: 'The UK’s analogue phone network closes on 31 January 2027. This walkthrough follows three kinds of line in one office, a desk phone, a phone system and an alarm, to what replaces each, and shows what happens to them all in a power cut.',
+  },
+  {
     ...W('edr-detect-contain-remediate', 'EDR: detect, contain, remediate', 'identity-security', 'archimate', 'live'),
     intro: 'EDR is how most security teams spot and stop attacks on devices. This walkthrough follows a malicious macro from the first suspicious process through detection, incident, process tree investigation, isolation, clean-up and hunting.',
   },
@@ -662,7 +674,7 @@ export const WALKTHROUGHS: CatalogueItem[] = [
   },
   {
     ...W('acme-certificate-automation', 'Certificate automation with ACME', 'identity-security', 'archimate', 'live'),
-    intro: 'Short certificate lifetimes make manual renewals unworkable. This walkthrough follows ACME as a server gets a certificate on its own: placing an order, passing an HTTP-01 or DNS-01 challenge, sending a CSR and renewing on schedule.',
+    intro: 'Short certificate lifetimes make manual renewals unworkable. With the limit at 100 days from 15 March 2027 and 47 days from 2029, this walkthrough follows ACME as a server gets a certificate on its own: placing an order, passing an HTTP-01 or DNS-01 challenge, sending a CSR and renewing on schedule.',
   },
   {
     ...W('secrets-management-rotation', 'Secrets management and rotation', 'identity-security', 'archimate', 'live'),

@@ -311,6 +311,26 @@ export const NETWORKING_EMAIL: Record<string, WalkthroughContent> = {
     teaches: ['TCP and TLS versus QUIC handshakes', 'Head-of-line blocking and streams', '0-RTT, connection migration and firewall impact'],
     level: 'Intermediate',
   },
+  'pstn-replacement': {
+    topic: 'What replaces the PSTN',
+    description: 'See what replaces UK analogue phone lines on 31 January 2027: SoGEA, digital voice, SIP trunks and 4G units for alarms and lifts, and power cut backup.',
+    inShort: 'Openreach’s analogue phone network, the PSTN, closes on 31 January 2027, and ISDN goes with it. Calls move to broadband: digital voice for single phones, SIP trunks or a cloud service for phone systems, and often a mobile unit for alarms and lifts. SoGEA is broadband without a phone line. Digital lines need mains power, so plan battery backup.',
+    keyPoints: [
+      'The PSTN and ISDN on Openreach’s network close on 31 January 2027.',
+      'SoGEA is broadband with no phone service on the line.',
+      'SIP trunks replace ISDN for a phone system you keep.',
+      'Alarms, lifts and telecare need checking with their own suppliers.',
+      'Digital phones stop in a power cut unless the router has a battery.',
+    ],
+    faqs: [
+      { question: 'What is SoGEA?', answer: 'Single Order Generic Ethernet Access: a fibre-to-the-cabinet broadband line sold on its own, without the analogue phone service that older broadband needed. It’s used where full fibre isn’t available yet.' },
+      { question: 'What is a SIP trunk?', answer: 'A service that connects a business phone system to the phone network over an internet connection. It replaces ISDN lines, so you can keep a phone system that’s still in good shape.' },
+      { question: 'Will my alarm or lift phone work on a digital line?', answer: 'Don’t assume so. Ask the alarm company or lift maintainer whether the device works on a digital line or needs an internet or mobile unit, then test it with a real call after the change.' },
+      { question: 'Do digital phone lines work in a power cut?', answer: 'Only if the router and phone have backup power. Ofcom expects providers to offer a way to reach the emergency services for at least an hour, free of charge to people who depend on their landline.' },
+    ],
+    teaches: ['SoGEA, digital voice and SIP trunks', 'What to do about alarms and lifts', 'Planning for power cuts'],
+    level: 'Beginner',
+  },
   'traceroute-mtu': {
     topic: 'Traceroute and MTU problems',
     description: 'See how traceroute uses TTL and ICMP to find each hop, how Path MTU Discovery works, why blocking ICMP causes black holes, and how to test and fix MTU.',

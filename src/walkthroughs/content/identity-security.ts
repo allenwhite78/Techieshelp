@@ -513,7 +513,7 @@ export const IDENTITY_SECURITY: Record<string, WalkthroughContent> = {
   'acme-certificate-automation': {
     topic: 'Certificate automation with ACME',
     description: 'See how ACME gets and renews TLS certificates automatically: an account and order, HTTP-01 or DNS-01 challenges, a CSR, issuance and scheduled renewal.',
-    inShort: 'ACME (RFC 8555) lets a client on your server get TLS certificates from a certificate authority such as Let’s Encrypt with no manual steps. The client places an order, proves control of the domain with an HTTP-01 file or a DNS-01 TXT record, sends a CSR and installs the certificate. It renews automatically, which matters as maximum lifetimes shrink to 47 days by 2029.',
+    inShort: 'ACME (RFC 8555) lets a client on your server get TLS certificates from a certificate authority such as Let’s Encrypt with no manual steps. The client places an order, proves control of the domain with an HTTP-01 file or a DNS-01 TXT record, sends a CSR and installs the certificate. It renews automatically, which matters as the maximum lifetime drops to 100 days in March 2027 and 47 in 2029.',
     keyPoints: [
       'ACME is the protocol between a client and a certificate authority.',
       'HTTP-01 proves control with a file on the website.',
@@ -524,10 +524,50 @@ export const IDENTITY_SECURITY: Record<string, WalkthroughContent> = {
     faqs: [
       { question: 'What is ACME?', answer: 'The Automatic Certificate Management Environment protocol, RFC 8555, which lets software request, validate and renew certificates from a certificate authority automatically.' },
       { question: 'What is the difference between HTTP-01 and DNS-01?', answer: 'HTTP-01 proves control by serving a token file over HTTP on port 80. DNS-01 uses a TXT record, works for servers not reachable from the internet and is needed for wildcard certificates.' },
-      { question: 'Why are TLS certificate lifetimes getting shorter?', answer: 'CA/Browser Forum ballot SC-081 reduces the maximum lifetime in steps to 47 days by 2029, which makes automated renewal essential.' },
+      { question: 'Why are TLS certificate lifetimes getting shorter?', answer: 'CA/Browser Forum ballot SC-081 reduces the maximum lifetime in steps: 200 days from 15 March 2026, 100 days from 15 March 2027 and 47 days from 15 March 2029. That makes automated renewal essential.' },
     ],
     teaches: ['ACME protocol', 'Domain validation', 'Certificate lifecycle'],
     level: 'Intermediate',
+  },
+  'extended-security-updates': {
+    topic: 'Extended Security Updates (ESU)',
+    description: 'See what Extended Security Updates for Windows Server 2016 include, leave out and cost, how to enrol through Azure Arc or Azure, and when to migrate instead.',
+    inShort: 'Extended Security Updates are a paid way to keep getting Critical and Important security updates after support ends. For Windows Server 2016, support ends on 12 January 2027 and ESUs run for up to three years, to 8 January 2030. They add no features or ordinary bug fixes and cost extra even on Azure VMs, so use them only for servers you can’t move in time.',
+    keyPoints: [
+      'Windows Server 2016 support ends on 12 January 2027.',
+      'ESUs give security updates only, for up to three years.',
+      'Outside Azure, you enrol through Azure Arc and need Software Assurance, SPLA or a server subscription.',
+      '2016 ESUs are charged on Azure VMs too, unlike Windows Server 2012.',
+      'Through Azure Arc you pay monthly and stop when a server is upgraded or retired.',
+    ],
+    faqs: [
+      { question: 'What are Extended Security Updates?', answer: 'A paid Microsoft programme that provides Critical and Important security updates for some products after their support ends, for up to three years. Microsoft describes it as a last resort, not a long-term plan.' },
+      { question: 'Are Windows Server 2016 ESUs free in Azure?', answer: 'No. Microsoft’s lifecycle FAQ lists them as a paid offering in Azure, and you opt in each virtual machine. That’s a change from Windows Server 2012, whose ESUs were free on Azure VMs.' },
+      { question: 'When do Windows Server 2016 ESUs end?', answer: 'Year one runs to 11 January 2028, year two to 9 January 2029 and year three to 8 January 2030. After that there are no more updates to buy.' },
+      { question: 'Do I need Azure Arc to get ESUs?', answer: 'It’s Microsoft’s recommended way for servers on your own hardware or in another cloud: there are no product keys to install, and the charge is monthly. Azure virtual machines are enrolled in Azure itself.' },
+    ],
+    teaches: ['What ESUs include and leave out', 'Ways to enrol, and what you pay for', 'Combining ESUs with a migration'],
+    level: 'Beginner',
+  },
+  'cra-nis2-dora': {
+    topic: 'The Cyber Resilience Act, NIS2 and DORA',
+    description: 'See which EU security law applies to you: the Cyber Resilience Act for products, NIS2 for essential services, DORA for finance, and their reporting deadlines.',
+    inShort: 'The Cyber Resilience Act sets rules for hardware and software products sold in the EU. NIS2 sets rules for organisations that run essential or important services. DORA sets rules for financial firms. A company can be covered by more than one. Where DORA and NIS2 overlap, financial firms follow DORA. All three set reporting deadlines counted in hours.',
+    keyPoints: [
+      'The Cyber Resilience Act covers products; NIS2 and DORA cover organisations.',
+      'CRA reporting began on 11 September 2026; most other duties start on 11 December 2027.',
+      'NIS2 is a directive, so national laws set the details.',
+      'DORA has applied since 17 January 2025 and takes the place of NIS2’s equivalent rules for financial firms.',
+      'First reports: 24 hours for the CRA and NIS2; for DORA, 4 hours after classing an incident as major and at most 24 after learning of it.',
+    ],
+    faqs: [
+      { question: 'What is the difference between NIS2 and the Cyber Resilience Act?', answer: 'NIS2 is about how essential and important organisations protect the services they run. The Cyber Resilience Act is about the security of the products that makers sell. A company that does both can be covered by both.' },
+      { question: 'Does DORA replace NIS2 for banks?', answer: 'For technology risk management and incident reporting, yes: DORA is the more specific law, so financial entities follow its rules instead of NIS2’s equivalents.' },
+      { question: 'Do these laws apply to UK companies?', answer: 'They’re EU laws, but the Cyber Resilience Act covers products sold in the EU wherever the maker is based. A UK firm with EU operations, or one that supplies EU banks or essential services, can also be affected. Take legal advice on your own position.' },
+      { question: 'What are the reporting deadlines?', answer: 'The Cyber Resilience Act and NIS2 both ask for an early warning within 24 hours and a fuller notification within 72 hours. DORA asks for a first notification within 4 hours of classing an incident as major, and no later than 24 hours after becoming aware of it.' },
+    ],
+    teaches: ['Who each EU security law covers', 'Where DORA and NIS2 overlap', 'Reporting deadlines compared'],
+    level: 'Beginner',
   },
   'secrets-management-rotation': {
     topic: 'Secrets management and rotation',
