@@ -33,7 +33,7 @@ import { LAST_CHECKED as LoraAirtimeChecked, SOURCES as LoraAirtimeSources } fro
 import { LAST_CHECKED as M365LicencesChecked, SOURCES as M365LicencesSources } from './M365Licences.logic'
 import { LAST_CHECKED as MailFlowChecked, SOURCES as MailFlowSources } from './MailFlow.logic'
 import { LAST_CHECKED as McpConfigChecked, SOURCES as McpConfigSources } from './McpConfig.logic'
-import { LAST_CHECKED as ObsCostChecked } from './ObsCost.logic'
+import { LAST_CHECKED as ObsCostChecked, SOURCES as ObsCostSources } from './ObsCost.logic'
 import { LAST_CHECKED as PowerShellBuilderChecked, SOURCES as PowerShellBuilderSources } from './PowerShellBuilder.logic'
 import { LAST_CHECKED as PstiChecked, SOURCES as PstiSources } from './Psti.logic'
 import { LAST_CHECKED as QueryCostChecked, SOURCES as QueryCostSources } from './QueryCost.logic'
@@ -79,7 +79,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'm365-licences': { lastChecked: M365LicencesChecked, sources: M365LicencesSources },
   'mail-flow-troubleshooter': { lastChecked: MailFlowChecked, sources: MailFlowSources },
   'mcp-config-builder': { lastChecked: McpConfigChecked, sources: McpConfigSources },
-  'observability-cost': { lastChecked: ObsCostChecked, sources: [] },
+  'observability-cost': { lastChecked: ObsCostChecked, sources: ObsCostSources },
   'powershell-builder': { lastChecked: PowerShellBuilderChecked, sources: PowerShellBuilderSources },
   'psti-readiness': { lastChecked: PstiChecked, sources: PstiSources },
   'query-cost-estimator': { lastChecked: QueryCostChecked, sources: QueryCostSources },

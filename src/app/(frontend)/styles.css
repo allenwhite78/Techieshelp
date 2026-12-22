@@ -1327,6 +1327,9 @@ td.nowrap { white-space: nowrap; }
 .obs-fill.best { background: #3fa86b; }
 .obs-total { text-align: right; }
 .obs-detail { grid-column: 1 / -1; }
+.obs-detail table.result { width: 100%; }
+.obs-detail table.result td { white-space: normal; }
+.obs-detail table.result td:last-child { white-space: nowrap; text-align: right; }
 .obs-detail td.muted { color: var(--muted); font-size: 13px; }
 @media (max-width: 520px) { .obs-row { grid-template-columns: 110px 1fr 70px; } }
 

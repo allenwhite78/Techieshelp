@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Field, OutputBox, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, LAST_CHECKED, PRICES, csv, quotes, tips, usd, volumes, type Prices, type Usage } from './ObsCost.logic'
+import { Field, OutputBox, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { DEFAULTS, LAST_CHECKED, PRICES, SOURCES, csv, quotes, tips, usd, volumes, type Prices, type Usage } from './ObsCost.logic'
 
 const TOOL = 'observability-cost'
 const SAMPLE: Usage = { hosts: 120, apmHosts: 60, logsGbDay: 180, indexedPct: 70, avgLogBytes: 900, logRetentionDays: 30, series: 260000, tracesPerDay: 15000000, avgTraceKb: 12, sampledPct: 60, fullUsers: 12 }
@@ -66,9 +66,9 @@ export default function ObsCost({ query }: ToolProps) {
       <details className="mb-small">
         <summary>Prices (US list prices, last checked {LAST_CHECKED})</summary>
         <div className="tool-grid">
-          {price('ddInfra', 'Datadog infra host ($)')}{price('ddApm', 'Datadog APM host ($)')}{price('ddIngest', 'Datadog log ingest ($/GB)')}{price('ddCustomMetric', 'Datadog custom metric ($ each)')}
+          {price('ddInfra', 'Datadog infra host ($)')}{price('ddApm', 'Datadog APM host ($)')}{price('ddIngest', 'Datadog log ingest ($/GB)')}{price('ddCustomMetric', 'Datadog custom metric ($ each)')}{price('ddSpansIndexed', 'Datadog indexed spans ($/million)')}
           {price('nrPerGb', 'New Relic ingest ($/GB)')}{price('nrUser', 'New Relic full user ($)')}
-          {price('gcSeries', 'Grafana metrics ($/1k series)')}{price('gcLogGb', 'Grafana logs ($/GB)')}{price('gcTraceGb', 'Grafana traces ($/GB)')}
+          {price('gcSeries', 'Grafana metrics ($/1k series)')}{price('gcProcessGb', 'Grafana processed ($/GB)')}{price('gcWriteGb', 'Grafana written ($/GB)')}{price('gcRetainGb', 'Grafana retained ($/GB per 30 days)')}{price('gcUser', 'Grafana active user ($)')}
           {price('cwLogGb', 'CloudWatch log ingest ($/GB)')}{price('cwTraceM', 'X-Ray ($/million traces)')}
           {price('azLogGb', 'Azure Analytics Logs ($/GB)')}{price('azRetainGb', 'Azure retention ($/GB-month)')}
         </div>
@@ -76,7 +76,7 @@ export default function ObsCost({ query }: ToolProps) {
       </details>
 
       <OutputBox tool={TOOL} label="Breakdown (CSV)" value={csv(u, p)} filename="observability-cost.csv" mime="text/csv" minRows={6} />
-      <p className="note">Estimates for comparison, not quotes: discounts, commitments, regions and features you add (RUM, synthetics, security) change the bill. Runs in your browser.</p>
+      <p className="note">Estimates for comparison, not quotes: discounts, commitments, regions and features you add (RUM, synthetics, security) change the bill. Runs in your browser.<SourceLinks sources={SOURCES} /></p>
       <p className="note">Related: move queries between platforms with the <Link href="/apps/log-query-translator">log query translator</Link>, set up the <Link href="/apps/golden-signals-dashboard">golden signals dashboard</Link>, and check service levels with the <Link href="/apps/slo-error-budget">SLO and error budget calculator</Link>.</p>
     </div>
   )
