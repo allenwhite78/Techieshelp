@@ -3,9 +3,9 @@ import { parse } from 'yaml'
 import { EMPTY, SAMPLE, checks, dbt, guessPii, importColumns, markdown, ruleSql, sqlChecks, yaml, type Spec } from './DataContract.logic'
 
 describe('data contract', () => {
-  it('writes ODCS v3 style YAML that parses', () => {
+  it('writes ODCS v3.2.0 YAML that parses', () => {
     const doc = parse(yaml(SAMPLE))
-    expect(doc.apiVersion).toBe('v3.0.2')
+    expect(doc.apiVersion).toBe('v3.2.0')
     expect(doc.kind).toBe('DataContract')
     expect(doc.id).toBe('contoso-retail-store-orders')
     expect(doc.servers[0]).toMatchObject({ type: 'snowflake', account: 'example-account', database: 'ANALYTICS', schema: 'SALES' })
@@ -14,9 +14,24 @@ describe('data contract', () => {
     expect(props[0]).toMatchObject({ name: 'order_id', logicalType: 'string', physicalType: 'VARCHAR(36)', primaryKey: true, required: true })
     expect(props[1].tags).toEqual(['pii'])
     expect(props[0].quality[0]).toMatchObject({ type: 'sql', dimension: 'uniqueness', mustBe: 0 })
-    expect(doc.schema[0].quality[0].mustBeGreaterThanOrEqualTo).toBe(1000)
+    expect(doc.schema[0].quality[0].mustBeGreaterOrEqualTo).toBe(1000)
     expect(doc.slaProperties[0]).toMatchObject({ property: 'latency', value: 6, unit: 'h' })
-    expect(doc.team[0].role).toBe('owner')
+    expect(doc.team).toMatchObject({ name: 'Retail Data Team', members: [{ username: 'retail-data@contoso.example.com', role: 'owner' }, { username: 'sales.operations', role: 'data steward' }] })
+    expect(props[4].enum).toEqual(['placed', 'completed', 'cancelled', 'refunded'].map((value) => ({ value })))
+    expect(props[5].logicalType).toBe('timestamp')
+  })
+  it('still writes v3.0.2 for tools that need it', () => {
+    const doc = parse(yaml(SAMPLE, '', 'v3.0.2'))
+    expect(doc.apiVersion).toBe('v3.0.2')
+    expect(doc.team.map((m: { role: string }) => m.role)).toEqual(['owner', 'data steward'])
+    expect(doc.team.every((m: { username?: string }) => m.username)).toBe(true)
+    expect(doc.schema[0].properties[4].enum).toBeUndefined()
+    expect(doc.schema[0].properties[5].logicalType).toBe('date')
+  })
+  it('keeps numeric allowed values as numbers', () => {
+    const d = parse(yaml({ ...SAMPLE, columns: [{ ...SAMPLE.columns[7], allowed: '1, 2, 2' }, { ...SAMPLE.columns[3], allowed: '1, yes' }] }))
+    expect(d.schema[0].properties[0].enum).toEqual([{ value: 1 }, { value: 2 }])
+    expect(d.schema[0].properties[1].enum).toEqual([{ value: '1' }, { value: 'yes' }])
   })
   it('quotes risky YAML scalars', () => {
     const d = parse(yaml({ ...SAMPLE, version: '1.0', columns: [{ ...SAMPLE.columns[0], example: 'yes', description: 'a: b # c' }] }))
@@ -37,7 +52,7 @@ describe('data contract', () => {
     const d = parse(dbt(SAMPLE))
     const cols = d.models[0].columns
     expect(cols[0].data_tests).toEqual(['not_null', 'unique'])
-    expect(cols[4].data_tests[1]).toEqual({ accepted_values: { values: ['placed', 'completed', 'cancelled', 'refunded'] } })
+    expect(cols[4].data_tests[1]).toEqual({ accepted_values: { arguments: { values: ['placed', 'completed', 'cancelled', 'refunded'] } } })
     expect(d.models[0].config.contract.enforced).toBe(true)
   })
   it('imports a CREATE TABLE', () => {

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import Link from '../components/Link'
 import { Field, OutputBox, Segmented, ToolBar, type ToolProps, SourceLinks } from './kit'
 import { useLocalDraft } from './kit/local'
-import { CLASSES, EMPTY, LAST_CHECKED, SAMPLE, SOURCES, TYPES, checks, dbt, guessPii, importColumns, markdown, sqlChecks, yaml, type Column, type Rule, type Spec } from './DataContract.logic'
+import { CLASSES, EMPTY, LAST_CHECKED, ODCS_VERSIONS, SAMPLE, SOURCES, TYPES, checks, dbt, guessPii, importColumns, markdown, sqlChecks, yaml, type Column, type OdcsVersion, type Rule, type Spec } from './DataContract.logic'
 
 const TOOL = 'data-contract-generator'
 type Out = 'yaml' | 'md' | 'sql' | 'dbt'
@@ -24,6 +24,7 @@ export default function DataContract(_: ToolProps) {
   const [created, setCreated] = useState('')
   useEffect(() => { setCreated(new Date().toISOString().replace(/\.\d+Z$/, 'Z')) }, [])
   const [out, setOut] = useState<Out>('yaml')
+  const [std, setStd] = useState<OdcsVersion>('v3.2.0')
   const [imp, setImp] = useState('')
   const [impMsg, setImpMsg] = useState('')
   const set = (p: Partial<Spec>) => setS({ ...s, ...p })
@@ -110,11 +111,12 @@ export default function DataContract(_: ToolProps) {
       <h3>Checks</h3>
       <ul className="itb-checks">{c.map((x, i) => <li key={i} className={x.level}>{x.text}</li>)}</ul>
       <Segmented label="Output" value={out} onChange={setOut} options={[{ value: 'yaml', label: 'ODCS YAML' }, { value: 'md', label: 'Readable (Markdown)' }, { value: 'sql', label: 'SQL checks' }, { value: 'dbt', label: 'dbt schema.yml' }]} />
-      {out === 'yaml' && <OutputBox tool={TOOL} label="datacontract.odcs.yaml" value={yaml(s, created)} filename={`${(s.id || s.name || 'dataset').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.odcs.yaml`} mime="text/yaml" minRows={20} />}
+      {out === 'yaml' && <Field label="Version of the standard" hint="v3.2.0 is current. Choose v3.0.2 if the tool that reads your contract doesn’t support it yet.">{(id) => <select id={id} value={std} onChange={(e) => setStd(e.target.value as OdcsVersion)}>{ODCS_VERSIONS.map((v) => <option key={v}>{v}</option>)}</select>}</Field>}
+      {out === 'yaml' && <OutputBox tool={TOOL} label="datacontract.odcs.yaml" value={yaml(s, created, std)} filename={`${(s.id || s.name || 'dataset').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.odcs.yaml`} mime="text/yaml" minRows={20} />}
       {out === 'md' && <OutputBox tool={TOOL} label="Contract (Markdown)" value={markdown(s)} filename="data-contract.md" mime="text/markdown" minRows={18} wrap />}
       {out === 'sql' && <OutputBox tool={TOOL} label="Quality checks (SQL)" value={sqlChecks(s)} filename="quality-checks.sql" minRows={14} />}
       {out === 'dbt' && <OutputBox tool={TOOL} label="schema.yml (dbt)" value={dbt(s)} filename="schema.yml" mime="text/yaml" minRows={16} />}
-      <p className="note">The YAML follows the Open Data Contract Standard (ODCS) v3 structure: validate it with the ODCS JSON Schema or the Data Contract CLI before publishing. Physical types are typical for the platform; adjust lengths and precision to match your tables. Last checked {LAST_CHECKED}. Saved in this browser only. To infer types from sample data in other formats, use the <Link href="/apps/schema-converter">Schema Converter</Link>.<SourceLinks sources={SOURCES} /></p>
+      <p className="note">The YAML follows the Open Data Contract Standard (ODCS): validate it with the ODCS JSON Schema or the Data Contract CLI before publishing. Physical types are typical for the platform; adjust lengths and precision to match your tables. Last checked {LAST_CHECKED}. Saved in this browser only. To infer types from sample data in other formats, use the <Link href="/apps/schema-converter">Schema Converter</Link>.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }
