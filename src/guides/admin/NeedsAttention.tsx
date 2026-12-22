@@ -49,7 +49,7 @@ export async function NeedsAttention({ payload }: { payload: Payload }) {
               return (
                 <li key={t.id} style={{ marginBottom: 4 }}>
                   <Link href={taskHref(t)}>{kind}{name}</Link>
-                  {' '}<span style={{ opacity: 0.75 }}>· {t.severity}{t.step ? ` · step ${t.step}` : ''} · {t.source === 'readerReport' ? 'reader report' : 'freshness check'} · <Link href={`/admin/collections/improvement-tasks/${t.id}`}>task</Link></span>
+                  {' '}<span style={{ opacity: 0.75 }}>· {t.severity}{t.step ? ` · step${t.step.includes(',') ? 's' : ''} ${t.step}` : ''} · {t.source === 'readerReport' ? 'reader report' : 'freshness check'} · <Link href={`/admin/collections/improvement-tasks/${t.id}`}>task</Link></span>
                 </li>
               )
             })}

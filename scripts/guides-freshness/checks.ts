@@ -4,7 +4,7 @@
  * functions only decide what to flag.
  */
 import { createHash } from 'node:crypto'
-import type { Fingerprint, FreshnessSignal, FreshnessState, Severity, Signal } from '../../src/guides/types'
+import type { Fingerprint, FreshnessSignal, FreshnessState, GuideStep, Severity, Signal } from '../../src/guides/types'
 
 // ---------- Review due ----------
 
@@ -51,39 +51,91 @@ export function mainText(html: string): string {
     .trim()
 }
 
-/**
- * The best "has this document changed?" marker a page offers, in order: Microsoft Learn ms.date, a
- * published "last updated"/modified date, ETag, Last-Modified, then a hash of the main article text.
- */
-export function fingerprint(page: { url: string; html: string; headers?: Record<string, string | undefined> }, now = new Date().toISOString()): Fingerprint {
-  const at = { url: page.url, recordedAt: now }
-  const ms = meta(page.html, 'ms.date')
-  if (ms && normaliseDate(ms)) return { ...at, kind: 'msDate', value: normaliseDate(ms)! }
-  const mod = meta(page.html, 'article:modified_time') ?? meta(page.html, 'dcterms.modified') ?? meta(page.html, 'last-modified') ?? meta(page.html, 'date')
-  if (mod && normaliseDate(mod)) return { ...at, kind: 'lastUpdated', value: normaliseDate(mod)! }
-  const text = mainText(page.html)
-  const lu = /Last (?:updated|modified)(?: on)?:?\s+([A-Z][a-z]+ \d{1,2},? \d{4}|\d{4}-\d{2}-\d{2}|\d{1,2} [A-Z][a-z]+ \d{4})/.exec(text)
-  if (lu && normaliseDate(lu[1]!)) return { ...at, kind: 'lastUpdated', value: normaliseDate(lu[1]!)! }
-  const etag = page.headers?.etag
-  if (etag && !etag.startsWith('W/')) return { ...at, kind: 'etag', value: etag }
-  const lm = page.headers?.['last-modified']
-  if (lm && normaliseDate(lm)) return { ...at, kind: 'lastModified', value: normaliseDate(lm)! }
-  return { ...at, kind: 'hash', value: createHash('sha256').update(text).digest('hex').slice(0, 32) }
+/** A page with less text than this is a shell filled in by scripts, or an error page: we can't judge it. */
+const MIN_TEXT = 200
+const DATE = String.raw`(?:\d{4}-\d{2}-\d{2}|\d{1,2}(?:st|nd|rd|th)? [a-z]{3,9},? \d{4}|[a-z]{3,9} \d{1,2}(?:st|nd|rd|th)?,? \d{4}|\d{1,2}/\d{1,2}/\d{4})`
+const COSMETIC: RegExp[] = [
+  // "Last updated 21 Dec 2026", "Published on 2026-12-21 10:04 UTC". Other dates stay: a support date that moves matters.
+  new RegExp(String.raw`\b(?:last )?(?:updated|modified|published|reviewed|edited|revised|generated|built|created)(?: on| at| by [a-z .]{1,40} on)?:? ${DATE}(?:[ ,t]+\d{1,2}:\d{2}(?::\d{2})?(?:\.\d+)?)?(?: ?(?:utc|gmt|z|am|pm)\b)?`, 'g'),
+  /\b(?:about |over )?(?:an?|\d+) (?:second|minute|hour|day|week|month|year)s? ago\b/g,
+  /\b(?:yesterday|last (?:week|month|year))\b/g,
+  // Repository counters. Not "release 1.31", "3 tags" or "100 pulls per 6 hours": those can be the content.
+  /\b\d[\d,.]*[km]? (?:stars?|forks?|watching|watchers?|likes?|contributors?|commits?)\b/g,
+  /\b(?:stars?|forks?|issues|pull requests|contributors|watching) \d[\d,.]*[km]?\b/g,
+  /\b\d+ min(?:ute)?s? read\b/g,
+  /\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g, // commit and build ids
+  /\baws[- ]cli[ /]v?\d+\.\d+\.\d+\b/g, // the AWS CLI reference prints its own version on every page
+]
+
+/** Page text with what vendors change without changing the words taken out: their dates, counters and build ids. */
+export function stableText(html: string): string {
+  let t = mainText(html).toLowerCase()
+  for (const re of COSMETIC) t = t.replace(re, ' ')
+  return t.replace(/\s+/g, ' ').trim()
 }
 
-export type FingerprintResult = { outcome: 'baseline' | 'same' | 'changed'; changedOn?: string; detail?: string }
+const sha = (s: string, n = 16) => createHash('sha256').update(s).digest('hex').slice(0, n)
+
+/** The labels and command names a guide's steps take from a source: a change near one of these matters more. */
+export function citedTerms(steps: Pick<GuideStep, 'portal' | 'cli' | 'powershell'>[]): string[] {
+  const out = new Set<string>()
+  const add = (t: string | null | undefined) => {
+    const v = (t ?? '').replace(/\{\{[^}]*\}\}/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
+    if (v.length >= 4) out.add(v)
+  }
+  for (const s of steps) {
+    for (const b of s.portal?.breadcrumb ?? []) add(b.item)
+    for (const x of s.portal?.settings ?? []) add(x.setting)
+    const code = s.cli?.code ?? ''
+    for (const m of code.matchAll(/(?:^|\s)(--[a-z][a-z0-9-]+)/g)) add(m[1])
+    for (const call of parseCli(code)) add(call.words.at(-1))
+    for (const call of parsePowerShell(s.powershell ?? '')) add(call.cmdlet)
+  }
+  return [...out].sort()
+}
+
+/** Hash of the text around each cited term (150 characters each side), wherever on the page it now sits. "" if none appear. */
+function nearHash(text: string, terms: string[]): string {
+  const around: string[] = []
+  for (const t of terms) for (let i = text.indexOf(t), n = 0; i >= 0 && n < 5; i = text.indexOf(t, i + t.length), n++) around.push(text.slice(Math.max(0, i - 150), i + t.length + 150))
+  return around.length ? sha(around.join('\n')) : ''
+}
 
 /**
- * Compare a source's stored fingerprint with today's. A fingerprint recorded before the guide was last
- * reviewed is re-baselined silently ("Mark reviewed" means a human checked against the current page).
+ * What a cited page looks like this week. Only its words decide whether it has changed: vendors republish whole doc
+ * sites every few days, so ETag, Last-Modified and even ms.date move when nothing else does (21 Dec 2026: about 150
+ * of 161 tasks). An unchanged ETag or Last-Modified still proves nothing changed. Everything is packed into `value`,
+ * so the stored shape, and the database, stay as they were. Returns undefined if the page has no readable text.
+ */
+export function fingerprint(page: { url: string; html: string; headers?: Record<string, string | undefined> }, terms: string[] = [], now = new Date().toISOString()): Fingerprint | undefined {
+  const text = stableText(page.html)
+  if (text.length < MIN_TEXT) return undefined
+  const etag = page.headers?.etag
+  const mark = etag && !etag.startsWith('W/') ? etag : page.headers?.['last-modified'] ?? ''
+  const stated = meta(page.html, 'ms.date') ?? meta(page.html, 'article:modified_time') ?? meta(page.html, 'dcterms.modified') ?? meta(page.html, 'last-modified')
+    ?? /last (?:updated|modified)(?: on)?:?\s+([a-z]+ \d{1,2},? \d{4}|\d{4}-\d{2}-\d{2}|\d{1,2} [a-z]+ \d{4})/i.exec(mainText(page.html))?.[1]
+  const value = [sha(text, 32), nearHash(text, terms), sha(terms.join('\n'), 8), mark ? sha(mark, 8) : '', (stated && normaliseDate(stated)) || ''].join('|')
+  return { url: page.url, kind: 'text', value, recordedAt: now }
+}
+
+const unpack = (v: string) => { const [text, near, terms, mark, date] = v.split('|'); return { text, near, terms, mark, date } }
+
+export type FingerprintResult = { outcome: 'baseline' | 'same' } | { outcome: 'changed'; severity: Severity; changedOn: string; detail: string }
+
+/**
+ * Compare a source's stored fingerprint with today's. A changed page is Low, or Medium when the change is next to a
+ * label or command the guide uses. A fingerprint recorded before the guide was last reviewed is re-baselined silently
+ * ("Mark reviewed" means a human checked against the current page), and so is one from the older header-based check.
  */
 export function compareFingerprint(prev: Fingerprint | undefined, next: Fingerprint, lastReviewedAt?: string | null): FingerprintResult {
   if (!prev || prev.kind !== next.kind) return { outcome: 'baseline' }
   if (lastReviewedAt && prev.recordedAt < lastReviewedAt) return { outcome: 'baseline' }
-  if (prev.value === next.value) return { outcome: 'same' }
-  const dated = next.kind === 'msDate' || next.kind === 'lastUpdated' || next.kind === 'lastModified'
-  if (dated && next.value < prev.value) return { outcome: 'same' } // a page reverting its date isn't a change worth a task
-  return { outcome: 'changed', changedOn: dated ? next.value : next.recordedAt.slice(0, 10), detail: `${next.kind} ${prev.value.slice(0, 16)} → ${next.value.slice(0, 16)}` }
+  const a = unpack(prev.value), b = unpack(next.value)
+  if (a.text === b.text || (a.mark && a.mark === b.mark)) return { outcome: 'same' }
+  // If the guide's own steps changed since, the two "near" hashes looked for different terms and can't be compared.
+  const near = a.terms === b.terms && a.near !== b.near
+  const changedOn = b.date && b.date !== a.date ? b.date : next.recordedAt.slice(0, 10)
+  return { outcome: 'changed', severity: near ? 'medium' : 'low', changedOn, detail: near ? 'the text next to a label or command this guide uses has changed' : 'the page’s text has changed, away from the labels and commands this guide uses' }
 }
 
 // ---------- Links ----------
@@ -198,7 +250,8 @@ export function checkCliCall(call: CliCall, help: (words: string[]) => CliHelp):
   // option the guide doesn't use mustn't flag the whole command (az aks create, 14 Dec 2026).
   const dep = /(this command (group )?(has been|is) deprecated|deprecated and will be removed|\[deprecated\])/i.exec(commandSection(resolved.text))
   if (dep) return { severity: 'medium', signal: 'cliDeprecated', detail: `\`${call.tool} ${call.words.slice(0, depth).join(' ')}\` is marked deprecated` }
-  for (const f of call.flags) if (new RegExp(`${f}(?![a-z0-9-])[^\\n]*\\[?deprecated`, 'i').test(resolved.text)) return { severity: 'medium', signal: 'cliDeprecated', detail: `${f} is marked deprecated` }
+  // The words must say the option is deprecated. "--stage [CURRENT|DEPRECATED|LATEST]" only lists a value it accepts (oci secrets, 21 Dec 2026).
+  for (const f of call.flags) if (new RegExp(`${f}(?![a-z0-9-])[^\\n]*(?:\\[[Dd]eprecated|\\(([Dd]eprecated|DEPRECATED)\\)|\\b(?:is|are|been|now) deprecated|\\bDeprecated[.:]|\\bDEPRECATED:)`).test(resolved.text)) return { severity: 'medium', signal: 'cliDeprecated', detail: `${f} is marked deprecated` }
   return null
 }
 
@@ -273,22 +326,44 @@ export function stateOf(signals: Pick<FreshnessSignal, 'severity'>[]): Freshness
   return 'fresh'
 }
 
-export const taskKey = (guideId: string | number, step: string | null | undefined, signal: string) => `guide:${guideId}:${step ?? '-'}:${signal}`
+/** A source page is one job however many steps cite it, so its tasks are per guide + page; the rest are per step. */
+const PER_PAGE: Signal[] = ['sourceChanged', 'brokenLink']
+export const taskKey = (guideId: string | number, s: Pick<FreshnessSignal, 'stepKey' | 'signal' | 'pageUrl'>) =>
+  PER_PAGE.includes(s.signal) && s.pageUrl ? `guide:${guideId}:${s.signal}:${s.pageUrl}` : `guide:${guideId}:${s.stepKey ?? '-'}:${s.signal}`
 
-export type TaskPlan = { create: { dedupeKey: string; signal: FreshnessSignal }[]; update: { id: string | number; dedupeKey: string; signal: FreshnessSignal }[] }
+type OpenTask = { id: string | number; dedupeKey?: string | null; signal?: string | null }
+type Planned = { dedupeKey: string; signal: FreshnessSignal; steps: string[] }
+export type TaskPlan = { create: Planned[]; update: (Planned & { id: string | number })[]; close: { id: string | number; why: string }[] }
 
-/** One open task per guide + step + signal: re-runs update the evidence instead of adding duplicates. */
-export function planTasks(guideId: string | number, signals: FreshnessSignal[], open: { id: string | number; dedupeKey?: string | null }[]): TaskPlan {
+/**
+ * One open task per guide + page (or guide + step + signal): re-runs update the evidence instead of adding duplicates.
+ * Open tasks this run no longer finds are closed, but only if it really looked: `unchecked` holds the pages it couldn't
+ * read, and `ran` says which kinds of check happened at all. Review-due tasks stay for "Mark reviewed".
+ */
+export function planTasks(guideId: string | number, signals: FreshnessSignal[], open: OpenTask[], seen: { unchecked?: string[]; ran?: Signal[] } = {}): TaskPlan {
   const byKey = new Map(open.filter((t) => t.dedupeKey).map((t) => [t.dedupeKey!, t]))
-  const plan: TaskPlan = { create: [], update: [] }
-  const seen = new Set<string>()
+  const found = new Map<string, Planned>()
+  const rank = { low: 0, medium: 1, high: 2 }
   for (const s of signals) {
-    const key = taskKey(guideId, s.stepKey, s.signal)
-    if (seen.has(key)) continue // several sources on one step with the same signal: one task
-    seen.add(key)
-    const existing = byKey.get(key)
-    if (existing) plan.update.push({ id: existing.id, dedupeKey: key, signal: s })
-    else plan.create.push({ dedupeKey: key, signal: s })
+    const key = taskKey(guideId, s)
+    const had = found.get(key)
+    if (!had) { found.set(key, { dedupeKey: key, signal: s, steps: s.stepKey ? [s.stepKey] : [] }); continue }
+    if (s.stepKey && !had.steps.includes(s.stepKey)) had.steps.push(s.stepKey)
+    if (rank[s.severity] > rank[had.signal.severity]) had.signal = s
+  }
+  const plan: TaskPlan = { create: [], update: [], close: [] }
+  for (const p of found.values()) {
+    const t = byKey.get(p.dedupeKey)
+    if (t) plan.update.push({ ...p, id: t.id })
+    else plan.create.push(p)
+  }
+  for (const t of open) {
+    if (!t.dedupeKey || found.has(t.dedupeKey) || !seen.ran?.includes(t.signal as Signal)) continue
+    const perPage = PER_PAGE.includes(t.signal as Signal)
+    const url = perPage ? new RegExp(`:${t.signal}:(https?://.*)$`).exec(t.dedupeKey)?.[1] : undefined
+    if (url && seen.unchecked?.includes(url)) continue
+    if (perPage && !url) plan.close.push({ id: t.id, why: 'Opened by the older check, which raised one task per step and trusted page headers. This run checked the page again and tracks it under one task if anything is wrong.' })
+    else plan.close.push({ id: t.id, why: t.signal === 'sourceChanged' ? 'The page reads the same as when the guide was last checked, or the guide no longer cites it.' : 'No longer found: fixed or removed.' })
   }
   return plan
 }

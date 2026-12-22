@@ -92,8 +92,8 @@ export type FreshnessState = 'fresh' | 'due' | 'needsReview' | 'broken'
 export type Severity = 'low' | 'medium' | 'high'
 export type Signal = 'reviewDue' | 'sourceChanged' | 'brokenLink' | 'cliMissing' | 'cliDeprecated' | 'iacInvalid' | 'newMajorVersion' | 'readerReport'
 
-export type FreshnessSignal = { stepKey?: string | null; signal: Signal; severity: Severity; detail: string; sourceUrl?: string | null; changedOn?: string | null; at: string }
-export type Fingerprint = { url: string; kind: 'msDate' | 'lastUpdated' | 'etag' | 'lastModified' | 'hash'; value: string; recordedAt: string }
+export type FreshnessSignal = { stepKey?: string | null; signal: Signal; severity: Severity; detail: string; sourceUrl?: string | null; changedOn?: string | null; at: string; /** The URL as the guide cites it (tasks only, not stored on the guide). */ pageUrl?: string }
+export type Fingerprint = { url: string; /** 'text' since 22 Dec 2026; the others are from the older check and are replaced on the next run. */ kind: 'text' | 'msDate' | 'lastUpdated' | 'etag' | 'lastModified' | 'hash'; value: string; recordedAt: string }
 
 export type Freshness = {
   state?: FreshnessState | null

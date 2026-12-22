@@ -23,7 +23,7 @@ import { validateGuide } from '../../src/guides/validate'
 import { fill } from '../../src/guides/template'
 import type { Fingerprint, FreshnessSignal, GuideData, GuideStep, Severity, Signal } from '../../src/guides/types'
 import {
-  RELEASE_WATCH, checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, newMajor, parseCli, parsePowerShell,
+  RELEASE_WATCH, checkCliCall, checkPsCall, citedTerms, classifyLink, compareFingerprint, fingerprint, newMajor, parseCli, parsePowerShell,
   planTasks, recheckDue, RECHECK_DAYS, reviewDue, robotsDisallows, setupProblem, stateOf, weekTitle, type CliHelp, type Hop, type PsCall,
 } from './checks'
 import { permissionReport, siteBotKey } from '../site-bot/bot'
@@ -46,6 +46,8 @@ const log = (...m: unknown[]) => console.log(...m)
 
 type Guide = GuideData & { id: number | string }
 type Found = FreshnessSignal & { autofix?: { from: string; to: string } }
+const markers = new Map<string, string>()
+let closed = 0
 
 // ---------- Payload REST (bot API key) ----------
 
@@ -176,26 +178,32 @@ async function checkGuide(g: Guide, tags: Record<string, string>, ps: Map<string
   const prevFp = new Map((g.freshness?.fingerprints ?? []).map((f) => [f.url, f]))
   const fps: Fingerprint[] = []
   const skipped: string[] = []
+  const unchecked: string[] = [] // pages we couldn't read this time: their open tasks stay open
 
   if (!SEEDS && reviewDue(g.lastReviewedAt, g.reviewIntervalDays, NOW)) add({ signal: 'reviewDue', severity: 'low', detail: `Last reviewed ${g.lastReviewedAt?.slice(0, 10) ?? 'never'}; interval ${g.reviewIntervalDays ?? 180} days` })
   else if (!SEEDS && recheckDue(g.lastReviewedAt, NOW)) add({ signal: 'reviewDue', severity: 'low', detail: `${RECHECK_DAYS}-day re-check: last reviewed ${g.lastReviewedAt?.slice(0, 10)}. Check portal paths, setting labels and rollbacks against the sources, then mark the guide reviewed.` })
 
   const urls = [...new Set(g.steps.flatMap((s) => (s.sources ?? []).map((x) => x.url)))]
   for (const url of urls) {
-    if (!(await allowed(url))) { skipped.push(url); if (prevFp.has(url)) fps.push(prevFp.get(url)!); continue }
+    if (!(await allowed(url))) { skipped.push(url); unchecked.push(url); if (prevFp.has(url)) fps.push(prevFp.get(url)!); continue }
     const page = await fetchPage(url)
     const link = classifyLink(page.hops)
     const steps = stepsCiting(g, url)
-    if (link.outcome === 'broken') for (const s of steps) add({ stepKey: s.key, signal: 'brokenLink', severity: 'high', detail: `${url}: ${link.detail}`, sourceUrl: url })
-    if (link.outcome === 'autofix') for (const s of steps) add({ stepKey: s.key, signal: 'brokenLink', severity: 'low', detail: `Auto-fixed: ${url} ${link.detail}`, sourceUrl: link.url, autofix: { from: url, to: link.url } })
-    if (link.outcome === 'unknown') { skipped.push(`${url} (${link.detail})`); if (prevFp.has(url)) fps.push(prevFp.get(url)!); continue }
-    if (!page.html) continue
+    if (link.outcome === 'broken') for (const s of steps) add({ stepKey: s.key, signal: 'brokenLink', severity: 'high', detail: `${url}: ${link.detail}`, sourceUrl: url, pageUrl: url })
+    if (link.outcome === 'autofix') for (const s of steps) add({ stepKey: s.key, signal: 'brokenLink', severity: 'low', detail: `Auto-fixed: ${url} ${link.detail}`, sourceUrl: link.url, pageUrl: url, autofix: { from: url, to: link.url } })
+    if (link.outcome === 'unknown') { skipped.push(`${url} (${link.detail})`); unchecked.push(url); if (prevFp.has(url)) fps.push(prevFp.get(url)!); continue }
     const finalUrl = link.outcome === 'autofix' ? link.url : url
-    const next = fingerprint({ url: finalUrl, html: page.html, headers: page.headers }, NOW_ISO)
     const prev = prevFp.get(url) ?? prevFp.get(finalUrl)
+    const next = page.html ? fingerprint({ url: finalUrl, html: page.html, headers: page.headers }, citedTerms(steps), NOW_ISO) : undefined
+    if (!next) { // broken, or no readable text
+      if (link.outcome !== 'broken') unchecked.push(url)
+      if (prev) fps.push(prev)
+      continue
+    }
+    if (DRY) markers.set(url, next.value.split('|')[0]!)
     const cmp = compareFingerprint(prev, next, g.lastReviewedAt)
     if (cmp.outcome === 'changed') {
-      for (const s of steps) add({ stepKey: s.key, signal: 'sourceChanged', severity: 'medium', detail: `${url}: ${cmp.detail}`, sourceUrl: finalUrl, changedOn: cmp.changedOn })
+      for (const s of steps) add({ stepKey: s.key, signal: 'sourceChanged', severity: cmp.severity, detail: `${url}: ${cmp.detail}`, sourceUrl: finalUrl, pageUrl: url, changedOn: cmp.changedOn })
       fps.push(prev!) // keep the old marker until someone marks the guide reviewed
     } else fps.push(cmp.outcome === 'same' ? prev! : next)
   }
@@ -215,7 +223,7 @@ async function checkGuide(g: Guide, tags: Record<string, string>, ps: Map<string
   }
   signals.push(...iacSignals(g))
   for (const n of newMajor(g.worksWith, tags)) add(n)
-  return { signals, fps, skipped }
+  return { signals, fps, skipped, unchecked }
 }
 
 function psCallsOf(guides: Guide[]): string[] {
@@ -225,14 +233,14 @@ function psCallsOf(guides: Guide[]): string[] {
 
 // ---------- Writing results ----------
 
-type TaskDoc = { id: number; dedupeKey?: string; severity?: Severity; status: string; source: string; step?: string; reports?: number }
+type TaskDoc = { id: number; dedupeKey?: string; signal?: Signal; evidence?: Record<string, unknown> | null; severity?: Severity; status: string; source: string; step?: string; reports?: number }
 
-async function writeResults(g: Guide, signals: Found[], fps: Fingerprint[]) {
+async function writeResults(g: Guide, signals: Found[], fps: Fingerprint[], unchecked: string[]) {
   const open = (await api<{ docs: TaskDoc[] }>(`/improvement-tasks?where[guide][equals]=${g.id}&where[status][in]=open,inProgress&limit=500&depth=0`)).docs
   // Open reader reports are signals too (Medium, or High at 3+ reports).
   const readerSignals: FreshnessSignal[] = open.filter((t) => t.source === 'readerReport').map((t) => ({ stepKey: t.step, signal: 'readerReport' as Signal, severity: t.severity ?? 'medium', detail: `${t.reports ?? 1} reader report(s)`, at: NOW_ISO }))
   const autofix = signals.filter((s) => s.autofix)
-  const publicSignals = [...signals.filter((s) => !s.autofix), ...(readerSignals as Found[])].map(({ autofix: _a, ...s }) => s as FreshnessSignal)
+  const publicSignals = [...signals.filter((s) => !s.autofix), ...(readerSignals as Found[])].map(({ autofix: _a, pageUrl: _p, ...s }) => s as FreshnessSignal)
   const data: Record<string, unknown> = { freshness: { state: stateOf(publicSignals), lastCheckedAt: NOW_ISO, signals: publicSignals, fingerprints: fps } }
   if (autofix.length) {
     const map = new Map(autofix.map((a) => [a.autofix!.from, a.autofix!.to]))
@@ -240,14 +248,18 @@ async function writeResults(g: Guide, signals: Found[], fps: Fingerprint[]) {
   }
   await api(`/guides/${g.id}`, { method: 'PATCH', body: JSON.stringify(data) })
 
-  const plan = planTasks(g.slug, signals.map(({ autofix: _a, ...s }) => s), open.filter((t) => t.source === 'freshnessBot'))
+  // A missing CLI can't clear a task that CLI raised.
+  const ran: Signal[] = ['sourceChanged', 'brokenLink', ...(['az', 'aws', 'gcloud', 'oci', 'pwsh', 'terraform'].every((t) => tools[t as keyof typeof tools]) ? (['cliMissing', 'cliDeprecated', 'iacInvalid'] as const) : [])]
+  const plan = planTasks(g.slug, signals.map(({ autofix: _a, ...s }) => s), open.filter((t) => t.source === 'freshnessBot'), { unchecked, ran })
   const created: { severity: Severity; title: string }[] = []
-  const body = (s: FreshnessSignal) => ({ itemType: 'guide', itemId: g.slug, guide: g.id, step: s.stepKey ?? undefined, source: 'freshnessBot', signal: s.signal, severity: s.severity, evidence: { detail: s.detail, sourceUrl: s.sourceUrl, changedOn: s.changedOn, checkedAt: NOW_ISO }, autoFixed: /^Auto-fixed/.test(s.detail) })
+  const body = ({ signal: s, steps }: { signal: FreshnessSignal; steps: string[] }) => ({ itemType: 'guide', itemId: g.slug, guide: g.id, step: steps.join(', ') || null, source: 'freshnessBot', signal: s.signal, severity: s.severity, evidence: { detail: s.detail, steps, sourceUrl: s.sourceUrl, changedOn: s.changedOn, checkedAt: NOW_ISO }, autoFixed: /^Auto-fixed/.test(s.detail) })
   for (const c of plan.create) {
-    await api('/improvement-tasks', { method: 'POST', body: JSON.stringify({ ...body(c.signal), dedupeKey: c.dedupeKey, status: 'open' }) })
-    created.push({ severity: c.signal.severity, title: `${g.title}${c.signal.stepKey ? ` · step ${c.signal.stepKey}` : ''}: ${c.signal.detail}` })
+    await api('/improvement-tasks', { method: 'POST', body: JSON.stringify({ ...body(c), dedupeKey: c.dedupeKey, status: 'open' }) })
+    created.push({ severity: c.signal.severity, title: `${g.title}${c.steps.length ? ` · step${c.steps.length > 1 ? 's' : ''} ${c.steps.join(', ')}` : ''}: ${c.signal.detail}` })
   }
-  for (const u of plan.update) await api(`/improvement-tasks/${u.id}`, { method: 'PATCH', body: JSON.stringify(body(u.signal)) })
+  for (const u of plan.update) await api(`/improvement-tasks/${u.id}`, { method: 'PATCH', body: JSON.stringify(body(u)) })
+  for (const c of plan.close) await api(`/improvement-tasks/${c.id}`, { method: 'PATCH', body: JSON.stringify({ status: 'done', evidence: { ...(open.find((t) => t.id === c.id)?.evidence ?? {}), closed: `${NOW_ISO.slice(0, 10)}: ${c.why}` } }) })
+  closed += plan.close.length
   return created
 }
 
@@ -318,16 +330,19 @@ async function main() {
       for (const e of errs) log(`✗ ${g.slug} ${e.where}: ${e.msg}`)
       if (errs.length) failed = true
     }
-    const { signals, fps, skipped } = await checkGuide(g, tags, ps)
+    const { signals, fps, skipped, unchecked } = await checkGuide(g, tags, ps)
     const n = (s: Severity) => signals.filter((x) => x.severity === s && !x.autofix).length
     for (const s of signals) log(`${s.severity === 'high' ? '✗' : s.severity === 'medium' ? '!' : '·'} ${g.slug}${s.stepKey ? ` [${s.stepKey}]` : ''} ${s.signal}: ${s.detail}`)
     lines.push(`| ${g.slug} | ${stateOf(signals.filter((s) => !s.autofix))} | ${n('high')} | ${n('medium')} | ${n('low')} | ${skipped.length} |`)
     if (SEEDS && n('high')) failed = true
     if (!DRY) {
-      try { created.push(...(await writeResults(g, signals, fps))) } catch (e) { log(`✗ couldn't write results for ${g.slug}: ${(e as Error).message}`); failed = true }
+      try { created.push(...(await writeResults(g, signals, fps, unchecked))) } catch (e) { log(`✗ couldn't write results for ${g.slug}: ${(e as Error).message}`); failed = true }
     }
   }
 
+  if (!DRY) lines.push('', `${created.length} new task${created.length === 1 ? '' : 's'}; ${closed} closed because the problem has gone.`)
+  // Compare these between two runs to spot a page whose text differs on every visit.
+  if (DRY && markers.size) log(`::group::Page text markers\n${[...markers].map(([u, m]) => `marker ${m} ${u}`).join('\n')}\n::endgroup::`)
   const summary = lines.join('\n')
   log(`\n${summary}`)
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Setup guides freshness\n\n${summary}\n`)
