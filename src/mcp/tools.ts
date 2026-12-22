@@ -49,6 +49,20 @@ import { RULES } from '../docstudio/rules'
 import { studioById } from '../studio/platform/studios'
 import * as Diff from '../apps/Diff.logic'
 import * as Sql from '../apps/SqlFormat.logic'
+import * as AdrDoc from '../apps/AdrGenerator.logic'
+import * as Raci from '../apps/Raci.logic'
+import * as Decision from '../apps/DecisionMatrix.logic'
+import * as RaidLog from '../apps/RaidLog.logic'
+import * as Comms from '../apps/IncidentComms.logic'
+import * as Postmortem from '../apps/Postmortem.logic'
+import * as ChangeRisk from '../apps/ChangeRisk.logic'
+import * as Priority from '../apps/IncidentPriority.logic'
+import * as Waves from '../apps/MigrationWaves.logic'
+import * as Capture from '../apps/PacketFilter.logic'
+import * as SchemaConv from '../apps/SchemaConvert.logic'
+import * as Rota from '../apps/Rota.logic'
+import * as BizCase from '../apps/BusinessCase.logic'
+import * as LogQuery from '../apps/LogQuery.logic'
 import * as Ldap from '../apps/Ldap.logic'
 import * as Compose from '../apps/DockerCompose.logic'
 import * as DockerfileGen from '../apps/Dockerfile.logic'
@@ -122,6 +136,19 @@ export type McpTool = {
 const lines = (...xs: (string | false | null | undefined)[]) => xs.filter((x): x is string => typeof x === 'string').join('\n')
 const n = (v: number, d = 2) => (Number.isInteger(v) ? v.toLocaleString('en-GB') : v.toLocaleString('en-GB', { maximumFractionDigits: d }))
 const fail = (msg: string) => `Error: ${msg}`
+
+/** Shared input pieces for the document builders (batch 4). */
+const isoDay = z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/, 'use YYYY-MM-DD').default('')
+const isoMinute = z.string().regex(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})?$/, 'use YYYY-MM-DDTHH:MM').default('')
+const textList = (what: string) => z.array(z.string()).default([]).describe(what)
+const notes = (title: string, xs: string[]) => (xs.length ? `\n${title}\n${xs.map((x) => `- ${x}`).join('\n')}` : '')
+const steps = (xs: string[]) => xs.map((x, i) => `${i + 1}. ${x}`).join('\n')
+/** One of a change-risk question's own answers, chosen by its wording. */
+const riskAnswer = (key: string) => {
+  const q = ChangeRisk.QUESTIONS.find((x) => x.key === key)!
+  return z.enum(q.options.map((o) => o.label) as [string, ...string[]]).describe(q.label)
+}
+const riskIndex = (key: string, label: string) => ChangeRisk.QUESTIONS.find((x) => x.key === key)!.options.findIndex((o) => o.label === label)
 
 function tool<S extends z.ZodRawShape>(t: { name: string; slug: string; title: string; description: string; input: S; run: (a: z.infer<z.ZodObject<S>>) => string | Promise<string> }): McpTool {
   return t as unknown as McpTool
@@ -1576,6 +1603,317 @@ export const MCP_TOOLS: McpTool[] = [
     description: `Builds a .gitignore from templates, with duplicates removed. Templates: ${GITIGNORE_TEMPLATES.map((t) => `${t.key} (${t.label})`).join(', ')}.`,
     input: { templates: z.array(z.enum(GITIGNORE_TEMPLATES.map((t) => t.key) as [string, ...string[]])).min(1), extra: z.string().default('').describe('Your own rules, one per line') },
     run: ({ templates, extra }) => GitIgnore.gitignore(templates, extra) || fail('nothing to write'),
+  }),
+  // Batch 4: document builders and planners
+  tool({
+    name: 'write_adr',
+    slug: 'adr-generator',
+    title: 'Architecture decision record',
+    description: 'Writes an architecture decision record (ADR) in Markdown, in MADR or Nygard format, with a file name and a list of what is still missing.',
+    input: {
+      title: z.string().min(1).max(200), number: z.number().int().min(0).max(9999).default(1),
+      status: z.enum(['Proposed', 'Accepted', 'Rejected', 'Deprecated', 'Superseded']).default('Proposed'),
+      date: isoDay, deciders: z.string().default(''), context: z.string().default('').describe('The problem and why a decision is needed'),
+      drivers: textList('What matters in the decision'),
+      options: z.array(z.object({ name: z.string().min(1), pros: textList('Advantages'), cons: textList('Drawbacks') })).min(1).max(10),
+      chosen: z.string().default('').describe('Name of the chosen option; the first one if empty'),
+      rationale: z.string().default(''), positive: textList('Good consequences'), negative: textList('Bad consequences'), links: textList('Related documents'),
+      supersedes: z.string().default(''), format: z.enum(['madr', 'nygard']).default('madr'),
+    },
+    run: (a) => {
+      const chosen = a.chosen ? a.options.findIndex((o) => o.name.trim().toLowerCase() === a.chosen.trim().toLowerCase()) : 0
+      if (chosen < 0) return fail(`chosen "${a.chosen}" isn't one of the options: ${a.options.map((o) => o.name).join(', ')}`)
+      const doc: AdrDoc.Adr = {
+        number: a.number, title: a.title, status: a.status, date: a.date, deciders: a.deciders, context: a.context, drivers: a.drivers.join('\n'),
+        options: a.options.map((o) => ({ name: o.name, pros: o.pros.join('\n'), cons: o.cons.join('\n') })), chosen, rationale: a.rationale,
+        positive: a.positive.join('\n'), negative: a.negative.join('\n'), links: a.links.join('\n'), supersedes: a.supersedes,
+      }
+      const c = AdrDoc.completeness(doc)
+      return lines(`File: ${AdrDoc.filename(doc)}`, '', a.format === 'nygard' ? AdrDoc.toNygard(doc) : AdrDoc.toMadr(doc), notes('Still missing:', c.missing) || null)
+    },
+  }),
+  tool({
+    name: 'check_raci',
+    slug: 'raci-matrix-builder',
+    title: 'RACI matrix',
+    description: 'Builds a RACI matrix as Markdown or CSV and checks it: exactly one accountable role per task, someone responsible, and no overloaded roles.',
+    input: {
+      title: z.string().default('RACI matrix'), roles: z.array(z.string().min(1)).min(1).max(20),
+      tasks: z.array(z.object({ name: z.string().min(1), codes: z.array(z.enum(['', 'R', 'A', 'A/R', 'C', 'I'])).describe('One code per role, in the same order as roles') })).min(1).max(100),
+      format: z.enum(['markdown', 'csv']).default('markdown'),
+    },
+    run: ({ title, roles, tasks, format }) => {
+      const bad = tasks.find((t) => t.codes.length !== roles.length)
+      if (bad) return fail(`"${bad.name}" has ${bad.codes.length} code(s) for ${roles.length} role(s): give one per role, "" for none`)
+      const m: Raci.Matrix = { title, roles, tasks: tasks.map((t) => ({ name: t.name, cells: t.codes })) }
+      const issues = Raci.check(m)
+      return lines(format === 'csv' ? Raci.toCsv(m) : Raci.toMarkdown(m), issues.length ? notes('Checks:', issues.map((i) => `${i.level === 'error' ? 'ERROR' : 'WARN'}: ${i.msg}`)) : '\nChecks: no problems found.')
+    },
+  }),
+  tool({
+    name: 'score_decision',
+    slug: 'decision-matrix',
+    title: 'Weighted decision matrix',
+    description: 'Scores options against weighted criteria, ranks them, and says how close the result is and which criteria would change the winner.',
+    input: {
+      title: z.string().default('Decision'), criteria: z.array(z.object({ name: z.string().min(1), weight: z.number().min(0).max(10) })).min(1).max(20),
+      options: z.array(z.object({ name: z.string().min(1), scores: z.array(z.number().min(0).max(Decision.MAX_SCORE)).describe(`One score from 0 to ${Decision.MAX_SCORE} per criterion, in order; higher is better`) })).min(2).max(12),
+    },
+    run: ({ title, criteria, options }) => {
+      const bad = options.find((o) => o.scores.length !== criteria.length)
+      if (bad) return fail(`"${bad.name}" has ${bad.scores.length} score(s) for ${criteria.length} criteria`)
+      const m: Decision.Matrix = { title, criteria, options: options.map((o) => o.name), scores: options.map((o) => o.scores) }
+      const problems = Decision.check(m)
+      if (problems.length) return fail(problems.join(' '))
+      const swings = Decision.sensitivity(m).flatMap((x) => [x.ifRemoved && `Without “${x.criterion}”, ${x.ifRemoved} would win.`, x.ifDoubled && `With “${x.criterion}” counting double, ${x.ifDoubled} would win.`]).filter((x): x is string => !!x)
+      const gap = Decision.margin(m)
+      return lines(Decision.toMarkdown(m), notes('How firm is it?', [gap < 5 ? `A near tie: the gap is ${n(gap, 1)} points.` : `The gap is ${n(gap, 1)} points.`, ...(swings.length ? swings : ['Removing or doubling any one criterion doesn’t change the winner.'])]))
+    },
+  }),
+  tool({
+    name: 'build_raid_log',
+    slug: 'raid-log-generator',
+    title: 'RAID log',
+    description: 'Builds a RAID log (risks, assumptions, issues, dependencies) with IDs, scores and ratings, sorted worst first, and flags missing owners, actions and overdue dates.',
+    input: {
+      project: z.string().default('Project'), today: isoDay.describe('Used to find overdue items (YYYY-MM-DD)'),
+      items: z.array(z.object({
+        kind: z.enum(['risk', 'assumption', 'issue', 'dependency']), title: z.string().min(1), owner: z.string().default(''),
+        likelihood: z.number().int().min(1).max(5).default(3), impact: z.number().int().min(1).max(5).default(3),
+        status: z.enum(['open', 'monitoring', 'closed']).default('open'), response: z.enum(['', 'avoid', 'reduce', 'transfer', 'accept']).default(''),
+        action: z.string().default(''), due: isoDay,
+      })).min(1).max(200),
+      format: z.enum(['markdown', 'csv']).default('markdown'),
+    },
+    run: ({ project, today, items, format }) => {
+      const KIND = { risk: 'R', assumption: 'A', issue: 'I', dependency: 'D' } as const
+      const log: RaidLog.Log = { project, items: items.map((i) => ({ ...i, kind: KIND[i.kind] })) }
+      const day = today || new Date().toISOString().slice(0, 10)
+      return lines(format === 'csv' ? RaidLog.toCsv(log) : RaidLog.toMarkdown(log, day), notes('Checks:', RaidLog.checks(log.items, day).map((c) => `${c.level === 'error' ? 'ERROR' : 'WARN'}: ${c.msg}`)) || null)
+    },
+  }),
+  tool({
+    name: 'write_incident_update',
+    slug: 'incident-comms-builder',
+    title: 'Incident updates',
+    description: `Writes incident updates for each audience (${Comms.AUDIENCES.map((a) => a.label.toLowerCase()).join(', ')}) at one stage of an incident, and checks them for gaps and over-promising.`,
+    input: {
+      service: z.string().min(1), organisation: z.string().default(''), severity: z.enum(Object.keys(Comms.CADENCE) as [string, ...string[]]).default('SEV2'),
+      stage: z.enum(['investigating', 'identified', 'monitoring', 'resolved']).default('investigating'), reference: z.string().default(''),
+      started: isoMinute, resolvedAt: isoMinute, timeZone: z.string().default('UTC').describe('Label shown after times, for example GMT'),
+      impact: z.string().default('').describe('What people see going wrong'), affected: z.string().default(''), workaround: z.string().default(''), cause: z.string().default(''), fix: z.string().default(''),
+      eta: z.string().default(''), nextUpdateMinutes: z.number().int().min(0).max(1440).default(30), statusUrl: z.string().default(''), contact: z.string().default(''), owner: z.string().default(''),
+      businessImpact: z.string().default('').describe('For the executive update only'), decisions: z.string().default('').describe('Decisions needed, for the executive update only'),
+      audiences: z.array(z.enum(Comms.AUDIENCES.map((a) => a.key) as [Comms.Audience, ...Comms.Audience[]])).min(1).default(['status', 'internal', 'exec']),
+    },
+    run: (a) => {
+      const s: Comms.Spec = {
+        service: a.service, org: a.organisation, severity: a.severity, stage: a.stage, ref: a.reference, started: a.started, resolvedAt: a.resolvedAt, impact: a.impact, affected: a.affected,
+        workaround: a.workaround, cause: a.cause, fix: a.fix, eta: a.eta, nextMins: a.nextUpdateMinutes, statusUrl: a.statusUrl, contact: a.contact, owner: a.owner, business: a.businessImpact, decisions: a.decisions, tz: a.timeZone,
+      }
+      const now = new Date()
+      return lines(
+        ...a.audiences.map((k) => {
+          const m = Comms.message(s, k, s.stage, now)
+          return lines(`## ${Comms.AUDIENCES.find((x) => x.key === k)!.label}`, m.subject ? `Subject: ${m.subject}` : null, m.body, '')
+        }),
+        notes('Checks:', Comms.checks(s, now).map((c) => c.text)) || null,
+      )
+    },
+  }),
+  tool({
+    name: 'write_postmortem',
+    slug: 'postmortem-generator',
+    title: 'Blameless postmortem',
+    description: 'Writes a blameless postmortem in Markdown from the timeline, contributing factors and actions; works out time to detect, mitigate and resolve, and flags blaming wording and weak actions.',
+    input: {
+      title: z.string().min(1), date: isoDay, authors: z.string().default(''), status: z.enum(['Draft', 'In review', 'Final']).default('Draft'), severity: z.string().default('SEV2'),
+      summary: z.string().default(''), impact: z.string().default(''), usersAffected: z.string().default(''), trigger: z.string().default(''),
+      timeline: z.array(z.object({ at: isoMinute, kind: z.enum(['start', 'detect', 'escalate', 'action', 'mitigate', 'resolve', 'note']), text: z.string() })).default([]),
+      factors: z.array(z.object({ kind: z.enum(['Technical', 'Process', 'Detection', 'Change', 'Dependency', 'Communication']), text: z.string() })).default([]),
+      wentWell: textList('What went well'), wentBadly: textList('What went badly'), lucky: textList('Where we got lucky'),
+      actions: z.array(z.object({ text: z.string(), type: z.enum(['Prevent', 'Detect', 'Mitigate', 'Process']), owner: z.string().default(''), due: isoDay, priority: z.enum(['P1', 'P2', 'P3']).default('P2'), ticket: z.string().default('') })).default([]),
+      lessons: z.string().default(''),
+    },
+    run: ({ timeline, wentWell, wentBadly, lucky, ...a }) => {
+      const d: Postmortem.Doc = { ...a, events: timeline, wentWell: wentWell.join('\n'), wentBadly: wentBadly.join('\n'), lucky: lucky.join('\n') }
+      return lines(Postmortem.markdown(d), notes('Checks:', [...Postmortem.checks(d), ...Postmortem.languageCheck(d).map((x) => `“${x}” sounds like blame: say how the system or process allowed it.`)]) || null)
+    },
+  }),
+  tool({
+    name: 'assess_change_risk',
+    slug: 'change-risk-assessment',
+    title: 'Change risk assessment',
+    description: 'Scores an IT change for impact and likelihood, gives its risk level, change type (standard, normal, emergency), approvals and mitigations, and writes the change summary.',
+    input: {
+      title: z.string().min(1), service: riskAnswer('service'), users: riskAnswer('users'), outage: riskAnswer('outage'), complexity: riskAnswer('complexity'), experience: riskAnswer('experience'),
+      testing: riskAnswer('testing'), backout: riskAnswer('backout'), timing: riskAnswer('timing'),
+      security: z.boolean().default(false).describe('Affects security controls'), supplier: z.boolean().default(false).describe('Relies on a supplier'), monitoring: z.boolean().default(true).describe('Monitoring will show if it goes wrong'),
+      preApproved: z.boolean().default(false).describe('A pre-approved standard change'), emergency: z.boolean().default(false).describe('Needed now to fix or prevent an incident'),
+      description: z.string().default(''), reason: z.string().default(''), start: isoMinute, end: isoMinute, implementer: z.string().default(''),
+      plan: textList('Steps, in order'), backoutPlan: textList('Backout steps, in order'), verification: z.string().default(''), comms: z.string().default('').describe('Who is told, and when'),
+    },
+    run: (a) => {
+      const answers = {
+        ...Object.fromEntries(ChangeRisk.QUESTIONS.map((q) => [q.key, riskIndex(q.key, a[q.key as 'service'])])),
+        security: a.security, supplier: a.supplier, monitoring: a.monitoring, preApproved: a.preApproved, emergency: a.emergency,
+      } as ChangeRisk.Answers
+      const d: ChangeRisk.Details = { title: a.title, description: a.description, reason: a.reason, start: a.start, end: a.end, implementer: a.implementer, plan: steps(a.plan), backoutPlan: steps(a.backoutPlan), verification: a.verification, comms: a.comms }
+      const r = ChangeRisk.assess(answers)
+      return lines(ChangeRisk.summary(d, answers, r), notes('Checks:', ChangeRisk.checks(d, r)) || null)
+    },
+  }),
+  tool({
+    name: 'incident_priority',
+    slug: 'incident-priority-matrix',
+    title: 'Incident priority',
+    description: 'Works out an incident’s priority from its impact and urgency, with the reasons and example response, resolution and update targets.',
+    input: {
+      usersAffected: z.enum(['organisation', 'site', 'team', 'one']).default('team'), criticalService: z.boolean().default(false), workaround: z.boolean().default(false).describe('A workaround exists'),
+      regulated: z.boolean().default(false).describe('Legal, safety or regulatory effect'), vip: z.boolean().default(false), growing: z.boolean().default(false).describe('Getting worse or spreading'),
+      deadline: z.boolean().default(false).describe('Blocks a deadline today'), request: z.boolean().default(false).describe('A request, not a fault'), matrixSize: z.enum(['3', '4']).default('4'),
+    },
+    run: (a) => {
+      const cfg: Priority.Config = { ...Priority.DEFAULT_CONFIG, ...Priority.PRESETS[Number(a.matrixSize) as 3 | 4] }
+      const r = Priority.classify({ users: a.usersAffected === 'organisation' ? 'org' : a.usersAffected, critical: a.criticalService, regulated: a.regulated, vip: a.vip, workaround: a.workaround, growing: a.growing, deadline: a.deadline, request: a.request }, cfg)
+      const t = cfg.targets[r.priority]
+      const f = (m: number) => Priority.fmtDuration(m, t.hours)
+      return lines(
+        `Priority: P${r.priority} (${Priority.P_LABEL[r.priority]})${t.major ? ', treat as a major incident' : ''}`,
+        `Impact: ${cfg.impact[r.impact]}`, `Urgency: ${cfg.urgency[r.urgency]}`, notes('Why:', r.reasons) || null,
+        `\nExample targets (${t.hours === '24x7' ? '24x7' : 'business hours'}): respond in ${f(t.response)}, resolve in ${f(t.resolution)}, update every ${f(t.update)}. Use your own service levels if they differ.`,
+      )
+    },
+  }),
+  tool({
+    name: 'plan_migration_waves',
+    slug: 'migration-wave-planner',
+    title: 'Migration wave planner',
+    description: 'Groups applications that depend on each other, orders them into migration waves (a low-risk pilot first), and flags unknown or awkward dependencies.',
+    input: {
+      title: z.string().default('Migration plan'), perWave: z.number().int().min(1).max(100).default(5).describe('Applications per wave'), pilot: z.boolean().default(true),
+      apps: z.array(z.object({
+        name: z.string().min(1), strategy: z.enum(Object.keys(Waves.STRATEGIES) as [Waves.Strategy, ...Waves.Strategy[]]).default('rehost'),
+        criticality: z.number().int().min(1).max(3).default(2).describe('1 low, 3 business-critical'), complexity: z.number().int().min(1).max(3).default(2).describe('1 simple, 3 hard'),
+        dependsOn: textList('Names of other apps in this list'), notes: z.string().default(''),
+      })).min(1).max(300),
+      format: z.enum(['markdown', 'csv']).default('markdown'),
+    },
+    run: ({ title, perWave, pilot, apps, format }) => {
+      const comma = apps.find((x) => x.name.includes(','))
+      if (comma) return fail(`"${comma.name}": application names can't contain commas`)
+      const plan: Waves.Plan = { title, perWave, pilot, apps: apps.map((x) => ({ ...x, criticality: x.criticality as Waves.Level, complexity: x.complexity as Waves.Level, dependsOn: x.dependsOn.join(', ') })) }
+      return lines(format === 'csv' ? Waves.toCsv(plan) : Waves.toMarkdown(plan), notes('Checks:', Waves.checks(plan.apps)) || null)
+    },
+  }),
+  tool({
+    name: 'build_capture_filter',
+    slug: 'packet-capture-filter-builder',
+    title: 'Packet capture filter',
+    description: 'Builds matching packet capture filters: the BPF capture filter, the Wireshark display filter, and tcpdump, tshark and Windows pktmon commands.',
+    input: {
+      hosts: textList('IP addresses or host names'), hostDirection: z.enum(['either', 'src', 'dst']).default('either'), network: z.string().default('').describe('CIDR, for example 10.0.0.0/24'),
+      ports: z.string().default('').describe('For example "443, 8000-8080"'), portDirection: z.enum(['either', 'src', 'dst']).default('either'), protocol: z.enum(['any', 'tcp', 'udp', 'icmp', 'icmp6', 'arp']).default('any'),
+      synOnly: z.boolean().default(false), rstOnly: z.boolean().default(false), excludeSsh: z.boolean().default(false).describe('Leave out your own SSH session'), vlan: z.boolean().default(false).describe('Traffic is VLAN-tagged'),
+      interface: z.string().default('any'), count: z.number().int().min(0).default(0).describe('Stop after this many packets; 0 for no limit'), snapLength: z.number().int().min(0).max(262_144).default(0), file: z.string().default('').describe('File to write'),
+    },
+    run: (a) => {
+      const i: Capture.Inputs = {
+        hosts: a.hosts.join(' '), hostDir: a.hostDirection, net: a.network, ports: a.ports, portDir: a.portDirection, proto: a.protocol, synOnly: a.synOnly, rstOnly: a.rstOnly,
+        excludeSsh: a.excludeSsh, vlan: a.vlan, iface: a.interface, count: a.count, snaplen: a.snapLength, file: a.file,
+      }
+      const issues = Capture.check(i)
+      if (issues.length) return fail(issues.map((x) => x.msg).join(' '))
+      return lines(`Capture filter (BPF): ${Capture.bpf(i) || '(everything)'}`, `Display filter (Wireshark): ${Capture.display(i) || '(everything)'}`, '', '# tcpdump', Capture.tcpdump(i), '', '# tshark', Capture.tshark(i), '', '# Windows pktmon', Capture.pktmon(i), notes('In words:', Capture.explain(i)) || null)
+    },
+  }),
+  tool({
+    name: 'infer_schema',
+    slug: 'schema-converter',
+    title: 'Schema from sample data',
+    description: `Infers a schema from sample JSON, NDJSON or CSV and writes it as CREATE TABLE (${Object.values(SchemaConv.DIALECTS).join(', ')}), JSON Schema, Avro, AWS Glue, Pydantic or TypeScript.`,
+    input: {
+      sample: z.string().min(1).max(2_000_000), name: z.string().default('my_table').describe('Table or type name'),
+      output: z.enum(['postgres', 'sqlserver', 'snowflake', 'bigquery', 'json-schema', 'avro', 'glue', 'pydantic', 'typescript']).default('postgres'),
+      snakeCase: z.boolean().default(true), textSlack: z.number().min(1).max(10).default(2).describe('Multiply the longest text seen by this for the column length'),
+    },
+    run: ({ sample, name, output, snakeCase, textSlack }) => {
+      const inf = SchemaConv.infer(sample)
+      if (!inf.fields.length) return fail(inf.errors.join(' ') || 'no fields found in the sample')
+      const o: SchemaConv.Opts = { table: name, snake: snakeCase, varcharSlack: textSlack }
+      const write = { 'json-schema': SchemaConv.jsonSchema, avro: SchemaConv.avro, glue: SchemaConv.glue, pydantic: SchemaConv.pydantic, typescript: SchemaConv.typescript }
+      const body = output in write ? write[output as keyof typeof write](inf, o) : SchemaConv.ddl(inf, output as SchemaConv.Dialect, o)
+      return lines(body, '', `Inferred from ${n(inf.records)} record(s) of ${inf.format}. A small sample can miss longer values, nulls and rarer fields: check it against real data.`, notes('Problems in the sample:', inf.errors) || null)
+    },
+  }),
+  tool({
+    name: 'plan_oncall_rota',
+    slug: 'oncall-rota-planner',
+    title: 'On-call rota',
+    description: 'Builds a fair on-call rota around people’s leave, with primary and secondary cover, weekends and England and Wales bank holidays (known to the end of 2027) shared out; checks load and gaps. Output as Markdown, CSV or an iCalendar file.',
+    input: {
+      team: z.string().default('On-call'), start: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'use YYYY-MM-DD'), weeks: z.number().int().min(1).max(52).default(12), shiftDays: z.number().int().min(1).max(14).default(7),
+      handover: z.string().regex(/^\d{2}:\d{2}$/, 'use HH:MM').default('09:00'), secondary: z.boolean().default(true),
+      people: z.array(z.object({ name: z.string().min(1), away: textList('Dates or ranges: 2027-02-14, or 2027-01-04..2027-01-08') })).min(1).max(40),
+      weekdayAllowance: z.number().min(0).default(0).describe('Pounds a day on call; 0 if not known'), weekendAllowance: z.number().min(0).default(0), bankHolidayAllowance: z.number().min(0).default(0),
+      format: z.enum(['markdown', 'csv', 'ics']).default('markdown'),
+    },
+    run: ({ team, start, weeks, shiftDays, handover, secondary, people, format, weekdayAllowance, weekendAllowance, bankHolidayAllowance }) => {
+      const p: Rota.Plan = { team, start, weeks, days: shiftDays, handover, secondary, people: people.map((x) => ({ name: x.name, away: x.away.join(', ') })), rateWeekday: weekdayAllowance, rateWeekend: weekendAllowance, rateBank: bankHolidayAllowance }
+      const b = Rota.build(p)
+      if (b.errors.length) return fail(b.errors.join(' '))
+      if (!b.shifts.length) return fail('no shifts: check the start date')
+      if (format === 'ics') return Rota.ics(p)
+      return lines(format === 'csv' ? Rota.csv(p) : Rota.markdown(p), notes('Checks:', Rota.checks(p).map((c) => c.text)) || null)
+    },
+  }),
+  tool({
+    name: 'build_business_case',
+    slug: 'business-case-builder',
+    title: 'IT business case',
+    description: 'Compares options over several years (cost, benefit, NPV, ROI, payback, IRR, optimism bias) and writes the business case in Markdown, with checks for weak spots.',
+    input: {
+      title: z.string().min(1), sponsor: z.string().default(''), problem: z.string().default(''), objectives: textList('What success looks like'), constraints: textList('Limits to work within'),
+      years: z.number().int().min(1).max(15).default(5), discountRatePct: z.number().min(0).max(30).default(3.5), currency: z.string().max(3).default('£'),
+      options: z.array(z.object({
+        name: z.string().min(1), summary: z.string().default(''), upfront: z.number().min(0).default(0).describe('One-off cost now'), upfrontYear1: z.number().min(0).default(0), runPerYear: z.number().min(0).default(0),
+        benefitPerYear: z.number().min(0).default(0).describe('Cash benefit a year once fully running'), rampYears: z.number().min(0).max(10).default(1).describe('Years to reach the full benefit'),
+        optimismBiasPct: z.number().min(0).max(200).default(0), risk: z.enum(['low', 'medium', 'high']).default('medium'), otherBenefits: z.string().default(''),
+      })).min(2).max(8).describe('Put "do nothing" first: the others are compared with it'),
+      preferred: z.string().default('').describe('Name of the preferred option; the second one if empty'), procurement: z.string().default(''), milestones: textList('Dates and steps'), risks: textList('Main risks'),
+    },
+    run: (a) => {
+      const preferred = a.preferred ? a.options.findIndex((o) => o.name.trim().toLowerCase() === a.preferred.trim().toLowerCase()) : 1
+      if (preferred < 0) return fail(`preferred "${a.preferred}" isn't one of the options: ${a.options.map((o) => o.name).join(', ')}`)
+      const c: BizCase.Case = {
+        title: a.title, sponsor: a.sponsor, problem: a.problem, objectives: a.objectives.join('\n'), constraints: a.constraints.join('\n'), years: a.years, rate: a.discountRatePct, currency: a.currency,
+        options: a.options.map((o) => ({ name: o.name, summary: o.summary, upfront: o.upfront, upfrontY1: o.upfrontYear1, run: o.runPerYear, benefit: o.benefitPerYear, ramp: o.rampYears, optimism: o.optimismBiasPct, risk: o.risk, nonCash: o.otherBenefits })),
+        preferred, procurement: a.procurement, milestones: a.milestones.join('\n'), risks: a.risks.join('\n'),
+      }
+      return lines(BizCase.markdown(c), notes('Checks:', BizCase.checks(c)) || null)
+    },
+  }),
+  tool({
+    name: 'write_log_query',
+    slug: 'log-query-translator',
+    title: 'Log query translator',
+    description: `Writes one log search for several platforms: ${LogQuery.PLATFORMS.map((p) => `${p.label} (${p.sub})`).join(', ')}. Describe it as filters and an optional calculation.`,
+    input: {
+      source: z.string().min(1).describe('Table, index or log group'), range: z.enum(LogQuery.RANGES as [string, ...string[]]).default('24h'), text: z.string().default('').describe('Words to search for'),
+      filters: z.array(z.object({ field: z.string().min(1), op: z.enum(LogQuery.OPS.map((o) => o.op) as [LogQuery.Op, ...LogQuery.Op[]]), value: z.string().default('') })).default([]),
+      calculate: z.enum(['none', 'count', 'dcount', 'sum', 'avg', 'min', 'max', 'p95', 'p99']).default('none').describe('none lists matching events'), calculateField: z.string().default(''),
+      groupBy: z.string().default(''), timeBucket: z.enum(LogQuery.BINS as [string, ...string[]]).default(''), fields: z.string().default('').describe('Columns to show when listing events'),
+      limit: z.number().int().min(1).max(10_000).default(100), newestOrLargestFirst: z.boolean().default(true), json: z.boolean().default(true).describe('Log lines are JSON (used by Loki)'),
+      platforms: z.array(z.enum(LogQuery.PLATFORMS.map((p) => p.key) as unknown as ['kql', 'spl', 'logql', 'cw', 'esql'])).min(1).default(['kql', 'spl', 'logql', 'cw', 'esql']),
+    },
+    run: (a) => {
+      const q: LogQuery.Query = {
+        source: a.source, range: a.range, text: a.text, filters: a.filters, mode: a.calculate === 'none' ? 'raw' : 'agg', fields: a.fields, agg: a.calculate === 'none' ? 'count' : a.calculate,
+        aggField: a.calculateField, by: a.groupBy, bin: a.timeBucket, sortDesc: a.newestOrLargestFirst, limit: a.limit, json: a.json,
+      }
+      const problems = LogQuery.validate(q)
+      return lines(...LogQuery.PLATFORMS.filter((p) => a.platforms.includes(p.key)).map((p) => `# ${p.label} (${p.sub})\n${p.fn(q)}\n`), notes('Check:', problems) || null)
+    },
   }),
 ]
 

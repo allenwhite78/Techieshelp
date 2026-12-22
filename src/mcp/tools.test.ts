@@ -89,6 +89,20 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   build_esphome_config: [{ board: 'esp32dev', name: 'hall-sensor' }, ['esphome:', '!secret', '# secrets.yaml']],
   translate_powershell_bash: [{ query: 'list processes' }, ['PowerShell:', 'Bash:', 'Get-Process']],
   run_jq: [{ json: '{"users":[{"name":"ann","admin":true},{"name":"bob","admin":false}]}', query: '.users[] | select(.admin) | .name' }, ['"ann"']],
+  write_adr: [{ title: 'Use PostgreSQL for orders', options: [{ name: 'PostgreSQL', pros: ['Open source'], cons: ['New skills'] }, { name: 'MySQL' }], chosen: 'mysql', rationale: 'the team knows it' }, ['0001-use-postgresql-for-orders.md', 'Chosen option: **MySQL**', 'Good, because open source', 'Still missing']],
+  check_raci: [{ roles: ['Ops', 'Security'], tasks: [{ name: 'Patch', codes: ['R', 'A'] }, { name: 'Audit', codes: ['A', 'A'] }] }, ['| Patch | R | A |', 'ERROR', '2 Accountable']],
+  score_decision: [{ criteria: [{ name: 'Cost', weight: 5 }, { name: 'Risk', weight: 4 }], options: [{ name: 'Buy', scores: [2, 5] }, { name: 'Build', scores: [4, 2] }] }, ['**66.7%** (#1)', 'A near tie: the gap is 4.4 points', 'With “Cost” counting double, Build would win.']],
+  build_raid_log: [{ project: 'Contoso move', today: '2026-12-22', items: [{ kind: 'risk', title: 'Supplier late', likelihood: 4, impact: 4, due: '2026-12-01' }] }, ['R01', '16 Critical', 'has no owner', 'overdue']],
+  write_incident_update: [{ service: 'online checkout', organisation: 'Contoso', severity: 'SEV1', stage: 'identified', impact: 'some card payments fail', audiences: ['status', 'exec'] }, ['## Status page', '## Executive update', 'Subject: SEV1', 'Some card payments fail']],
+  write_postmortem: [{ title: 'Checkout outage', timeline: [{ at: '2026-12-22T09:00', kind: 'start', text: 'Certificate expired' }, { at: '2026-12-22T09:12', kind: 'detect', text: 'Alert' }], factors: [{ kind: 'Process', text: 'Human error during renewal' }] }, ['**Time to detect** | 12 min', '“Human error” sounds like blame']],
+  assess_change_risk: [{ title: 'Upgrade VPN gateway', service: 'A business-critical service', users: 'The whole organisation', outage: 'None', complexity: 'One setting or component', experience: 'Never', testing: 'Not tested', backout: 'No backout possible', timing: 'Business hours', plan: ['Back up', 'Upgrade'] }, ['**Type** | Normal', '- Testing: Not tested', '- How complex is it? One setting', '2. Upgrade']],
+  incident_priority: [{ usersAffected: 'organisation', criticalService: true }, ['Priority: P1 (Critical), treat as a major incident', 'respond in 15 min']],
+  plan_migration_waves: [{ perWave: 2, apps: [{ name: 'Intranet', criticality: 1, complexity: 1 }, { name: 'Shop', criticality: 3, dependsOn: ['ShopDB'] }, { name: 'ShopDB', criticality: 3 }, { name: 'HR', dependsOn: ['Payroll'] }] }, ['## Pilot', '- Shop (rehost) + ShopDB (rehost)', '“Payroll”, which isn’t in the list']],
+  build_capture_filter: [{ hosts: ['192.0.2.10'], ports: '443', protocol: 'tcp', excludeSsh: true }, ['tcp and host 192.0.2.10 and port 443 and not port 22', 'tcp.port == 443', 'pktmon filter add']],
+  infer_schema: [{ sample: '[{"orderId":1,"placedAt":"2026-12-22T09:00:00Z"},{"orderId":2,"placedAt":"2026-12-22T10:00:00Z","note":"x"}]', name: 'orders', output: 'sqlserver' }, ['CREATE TABLE [dbo].[orders]', '[placed_at] datetimeoffset NOT NULL', 'Inferred from 2 record(s)']],
+  plan_oncall_rota: [{ start: '2026-12-21', weeks: 3, people: [{ name: 'Ann', away: ['2026-12-24..2026-12-28'] }, { name: 'Bo' }, { name: 'Cy' }], weekdayAllowance: 20 }, ['| 2026-12-21 | 2026-12-27 | Bo |', '## Fairness']],
+  build_business_case: [{ title: 'Replace file servers', options: [{ name: 'Do nothing', runPerYear: 50000 }, { name: 'SharePoint', upfront: 40000, runPerYear: 20000, benefitPerYear: 10000 }] }, ['We recommend **SharePoint**', '£106,923', 'optimism bias']],
+  write_log_query: [{ source: 'web_access', filters: [{ field: 'status', op: '>=', value: '500' }], calculate: 'count', groupBy: 'host', timeBucket: '5m' }, ['| summarize Result = count() by bin(TimeGenerated, 5m), host', 'by bin(5m) as time, host', '| sort time asc', 'FROM web_access']],
   generate_gitignore: [{ templates: ['node', 'python'], extra: '*.secret' }, ['node_modules/', '__pycache__/', '# Project-specific', '*.secret']],
 }
 
@@ -105,4 +119,14 @@ describe('MCP tools', () => {
       for (const e of expects) expect(out).toMatch(typeof e === 'string' ? new RegExp(e.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')) : e)
     })
   }
+})
+
+describe('document builders explain bad input', () => {
+  const call = (name: string, args: Record<string, unknown>) => { const t = MCP_TOOLS.find((x) => x.name === name)!; return t.run(z.object(t.input).parse(args)) }
+  it('names the row that doesn’t fit', async () => {
+    expect(await call('score_decision', { criteria: [{ name: 'Cost', weight: 5 }], options: [{ name: 'Buy', scores: [2, 5] }, { name: 'Build', scores: [4] }] })).toBe('Error: "Buy" has 2 score(s) for 1 criteria')
+    expect(await call('check_raci', { roles: ['Ops'], tasks: [{ name: 'Patch', codes: ['R', 'A'] }] })).toMatch(/^Error: "Patch" has 2 code/)
+    expect(await call('write_adr', { title: 'x', options: [{ name: 'A' }], chosen: 'B' })).toMatch(/^Error: chosen "B"/)
+    expect(await call('infer_schema', { sample: 'hello' })).toMatch(/^Error:/)
+  })
 })
