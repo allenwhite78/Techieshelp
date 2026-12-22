@@ -49,6 +49,16 @@ export const BUILT_IN_WORKFLOWS: Workflow[] = [
     summary: 'Compare two versions of a contract, check the changed numbers and dates, then export a redline: Word with tracked changes, a marked-up PDF or a report.',
     steps: [{ step: 'compare' }],
   },
+  {
+    id: 'form', name: 'Fill in, sign and send a form', builtIn: true,
+    summary: 'Fill in a PDF form, add a picture of your signature and the date, then take out hidden data before you send it.',
+    steps: [{ step: 'sign' }, { step: 'clean' }],
+  },
+  {
+    id: 'howto', name: 'How-to guide from screenshots', builtIn: true,
+    summary: 'Number the steps on your screenshots, add a caption to each and make a PDF guide, then add page numbers. For Word, download it from the first step.',
+    steps: [{ step: 'images' }, { step: 'pdf:numbers' }],
+  },
 ]
 
 /** Workflows the handoff lists for modules still to come, shown so readers know they're planned. */

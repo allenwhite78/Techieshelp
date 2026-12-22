@@ -1,7 +1,7 @@
 /**
  * Words for Document Studio's landing pages (handoff §14): the studio (/document-studio) and one page per module
  * (/apps/redact-documents, /apps/remove-document-metadata, /apps/pdf-workbench, /apps/document-bundle-builder,
- * /apps/compare-documents). Only what's built is described. Honest limits on
+ * /apps/compare-documents, /apps/fill-and-sign-pdf, /apps/screenshot-annotator). Only what's built is described. Honest limits on
  * every page; never a claim of legal compliance. The pages stay noindex until the studio is live.
  */
 
@@ -9,10 +9,12 @@ export const DOCS_APP_PATH = '/studio/documents'
 
 export type LandingSource = { label: string; url: string }
 export type DocsLanding = {
-  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle' | 'compare'
+  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle' | 'compare' | 'sign' | 'images'
   path: string
   /** For links from the MCP and tool pages: the slug under /apps/, when the page is there. */
   slug?: string
+  /** When the page was added, if later than the first ones. */
+  added?: string
   kicker: string
   title: string
   h1: string
@@ -39,7 +41,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     h1: 'Document Studio: redact, clean and prepare documents in your browser',
     description: 'Redact PDFs, Word and Excel files, images and logs, and remove hidden data before sharing. Free, nothing uploaded, no AI. Every output is checked.',
     lede: 'Hide names, numbers and secrets for good, and strip out the comments, tracked changes and properties people forget are there. Your files never leave this device.',
-    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs, and Compare versions shows what changed between two drafts and exports a redline with tracked changes. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
+    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs, and Compare versions shows what changed between two drafts and exports a redline with tracked changes. You can also fill in and sign PDF forms, annotate screenshots and turn them into step-by-step guides. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
     shots: [
       { id: 'review', alt: 'Document Studio’s Redact review screen: a PDF page with highlighted matches, the rules on the left and a list of matches grouped by type on the right.', caption: 'Review every match before anything changes.' },
       { id: 'verified', alt: 'A “Verified” result after redacting: items removed, none found in the output, and the document properties that were removed.', caption: 'Every output is read back and checked.' },
@@ -52,6 +54,8 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { title: 'PDF workbench', points: ['Reorder, turn, delete, duplicate and extract pages', 'Merge PDFs and pictures, with a bookmark per file; split by ranges, every N pages, bookmarks or size', 'Page numbers, headers, footers and watermarks', 'Lossless or re-rendered compression, pages to pictures and pictures to PDF'] },
       { title: 'Bundle builder and workflows', points: ['Sections of documents become one PDF with a cover, an index, page or Bates numbers and bookmarks', 'An evidence manifest with each file’s SHA-256 hash', 'Workflows that carry a file from one module to the next: a DSAR or FOI pack, logs for a vendor, a board pack, a contract review, or your own'] },
       { title: 'Compare versions', points: ['Two Word files, two PDFs, a Word file against a PDF, or text, compared word by word', 'Moved paragraphs, and changed numbers and dates, picked out', 'Side by side, or one redline; export Word with real tracked changes, a marked-up PDF or a report'] },
+      { title: 'Fill, annotate and sign', points: ['Fill in PDF forms, and flatten them so the answers can’t be edited as fields', 'Text, highlights, arrows, boxes and stamps', 'A picture of your signature, drawn, typed or from a photo (not a certified electronic signature)'] },
+      { title: 'Images and screenshots', points: ['Step numbers, arrows, callouts and solid redaction boxes on screenshots', 'Many pictures resized, converted and shrunk at once', 'Screenshots with captions turned into a Word or PDF guide'] },
     ],
     limits: [
       'Text inside pictures and scanned pages isn’t found automatically (there’s no OCR): draw boxes over it.',
@@ -73,6 +77,8 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'PDF workbench', href: '/apps/pdf-workbench' },
       { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
       { label: 'Compare documents', href: '/apps/compare-documents' },
+      { label: 'Fill and sign PDF', href: '/apps/fill-and-sign-pdf' },
+      { label: 'Screenshot annotator', href: '/apps/screenshot-annotator' },
       { label: 'AI paste redactor', href: '/apps/ai-paste-redactor' },
       { label: 'Log sanitiser', href: '/apps/log-sanitizer' },
       { label: 'Secrets scanner', href: '/apps/secrets-scanner' },
@@ -313,6 +319,110 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
       { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
       { label: 'PDF workbench', href: '/apps/pdf-workbench' },
+    ],
+  },
+  {
+    id: 'sign',
+    path: '/apps/fill-and-sign-pdf',
+    slug: 'fill-and-sign-pdf',
+    added: '2026-12-22',
+    kicker: 'Fill and sign PDF',
+    title: 'Fill in and sign a PDF in your browser, without uploading it',
+    h1: 'Fill in, annotate and sign a PDF without uploading it',
+    description: 'Fill in PDF forms, add text, highlights and stamps, and place a picture of your signature. Free, no sign-up, and the PDF never leaves your device.',
+    lede: 'Type into a form, mark up a page or add your signature, then download a new PDF. The file and your signature stay on this device.',
+    inShort: 'Fill and sign PDF is Document Studio’s module for completing a PDF. It fills in the form fields a PDF already has (text, tick boxes, radio buttons and lists), adds text, highlights, underlines, strike-throughs, boxes, arrows and stamps, and places a signature you draw, type or take from a photo. The result is a new PDF, flattened if you like so the answers can’t be edited as fields. The signature is a picture, not a certified electronic signature. It runs in your browser and nothing is uploaded.',
+    shots: [
+      { id: 'sign-fill', alt: 'Filling in a fictional equipment request form: the form’s fields listed on the left and the same answers shown on the PDF page.', caption: 'Fill in the list or type on the page: they’re the same answers.' },
+      { id: 'sign-place', alt: 'The Sign tab with a signature and today’s date placed on the form’s signature line, and a note that this is a picture of a signature.', caption: 'Place your signature and the date where they belong.' },
+    ],
+    features: [
+      { title: 'Fill in forms', points: ['Text boxes, tick boxes, radio buttons, dropdowns and lists', 'Answer in a list at the side or on the page itself', 'Required fields you’ve missed are listed before you export', 'Download your answers and load them again next time you get the same form'] },
+      { title: 'Annotate', points: ['Text, highlight, underline and strike-through', 'Boxes and arrows in six colours', 'Stamps such as APPROVED or RECEIVED, or your own words, with today’s date if you want it', 'Move and resize marks with the mouse, touch or arrow keys'] },
+      { title: 'Sign', points: ['Draw it, type it in one of three handwriting fonts, or use a photo of your signature with the paper background removed', 'Black or blue ink, with today’s date placed separately', 'Your signature is never uploaded, and it isn’t saved with the project'] },
+      { title: 'The finished PDF', points: ['Flatten the form so the answers become part of the page, or leave it fillable', 'Marks and signatures become part of the page', 'Your original isn’t changed', 'Take the result to Clean before sharing, the PDF workbench or a bundle'] },
+    ],
+    steps: [
+      { title: 'Add the PDF', text: 'Drop it into Document Studio and open Fill, annotate and sign.' },
+      { title: 'Fill it in', text: 'If the PDF has form fields, answer them in the list or on the page. If it doesn’t, use Annotate and Text to type on top.' },
+      { title: 'Sign and date it', text: 'On the Sign tab, draw, type or add a photo of your signature, then click the line to sign on. Add today’s date the same way.' },
+      { title: 'Make the PDF', text: 'Choose whether to flatten the form, make the PDF, and check it before you send it.' },
+    ],
+    limits: [
+      'The signature is a picture. It isn’t a certified electronic signature: it doesn’t prove who signed, or show whether the file has changed since.',
+      'It can’t send a document to other people to sign, and it keeps no signing record.',
+      'If the PDF already has a digital signature, any change makes that signature invalid. The studio warns you first.',
+      'Forms made only in Adobe’s XFA format can’t be filled in: type on top instead. Totals worked out by a form’s own script aren’t calculated.',
+      'Typed answers and text use Helvetica, so only Western European letters are supported.',
+      'Password-protected PDFs can’t be opened.',
+      'A box or highlight doesn’t remove what’s underneath. To hide something for good, use Redact.',
+    ],
+    faqs: [
+      { question: 'Is this a legally binding signature?', answer: 'This page can’t tell you that. What counts depends on the document, the country and what the other side accepts. For England and Wales, the Law Commission’s 2019 report says electronic signatures can be used to execute documents, provided the person means to authenticate the document and any formalities, such as a witness, are met. What we place is a picture of a signature, with no proof of who placed it. If you need that proof, use a signing service or a digital certificate, and take legal advice for anything important.' },
+      { question: 'Is my signature stored anywhere?', answer: 'No. It stays in the browser tab while you work. It isn’t uploaded and it isn’t saved with your project, so you make it again next time. It is, of course, in the PDF you download.' },
+      { question: 'My PDF has no boxes to type in. Can I still fill it in?', answer: 'Yes. Choose Annotate, then Text, and click where the answer goes. The text becomes part of the page when you make the PDF.' },
+      { question: 'What does flattening a form do?', answer: 'It draws your answers onto the page and removes the form fields, so nobody can change them by typing in the form. Someone with a PDF editor can still alter the page, so flattening isn’t protection against tampering.' },
+      { question: 'Can I reuse my answers on the same form?', answer: 'Yes. Download your answers as a small file and load it next time, or keep them in the project if you’ve turned on “Store data in this browser”. The studio tells you if the answers came from a different form.' },
+    ],
+    sources: [
+      { label: 'Law Commission: electronic execution of documents (England and Wales, 2019)', url: 'https://www.gov.uk/government/publications/electronic-execution-of-documents' },
+    ],
+    related: [
+      { label: 'Document Studio', href: '/document-studio' },
+      { label: 'PDF workbench', href: '/apps/pdf-workbench' },
+      { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+      { label: 'Redact documents', href: '/apps/redact-documents' },
+    ],
+  },
+  {
+    id: 'images',
+    path: '/apps/screenshot-annotator',
+    slug: 'screenshot-annotator',
+    added: '2026-12-22',
+    kicker: 'Screenshot annotator',
+    title: 'Annotate screenshots and make step-by-step guides',
+    h1: 'Annotate screenshots and turn them into step-by-step guides',
+    description: 'Add numbered steps, arrows, callouts and solid redaction boxes to screenshots, then make a Word or PDF how-to guide. Free, in your browser, nothing uploaded.',
+    lede: 'Paste a screenshot, number the steps, hide what shouldn’t be seen, and build a how-to guide. Nothing is uploaded.',
+    inShort: 'The Screenshot annotator is Document Studio’s module for pictures. It adds step numbers that keep themselves in order, arrows, boxes, highlights, callouts and solid redaction boxes to screenshots, and crops them. It resizes, converts and shrinks many pictures at once and removes their location and camera details. And it turns a set of screenshots into a step-by-step guide in Word or PDF, with a caption for each step. It runs in your browser and nothing is uploaded.',
+    shots: [
+      { id: 'images-annotate', alt: 'A fictional password reset screen being annotated with numbered steps, an arrow, a callout and a solid black redaction box, with the list of marks on the right.', caption: 'Number the steps, point things out and black out what’s private.' },
+      { id: 'images-guide', alt: 'The Make a guide tab: a title, an introduction and three screenshots in order, each with its caption.', caption: 'One caption per screenshot, then Word or PDF.' },
+      { id: 'images-tidy', alt: 'The Tidy many tab after shrinking three pictures, with a table of sizes before and after.', caption: 'Shrink a batch and see what you saved.' },
+    ],
+    features: [
+      { title: 'Annotate', points: ['Step numbers that renumber themselves when you delete one', 'Arrows, boxes, highlights, text and callouts in six colours', 'Solid redaction boxes, never blur, and a crop you can adjust', 'Paste more screenshots as you go: each keeps its own marks', 'Save as PNG, JPEG or WebP'] },
+      { title: 'Make a guide', points: ['A title, an introduction and a caption for each screenshot, in the order you choose', 'Word, ready to edit, or PDF, in A4 or US Letter', 'Each caption is also the picture’s description in the Word file, for people using a screen reader'] },
+      { title: 'Tidy many pictures', points: ['Resize by longest side or percentage; pictures are never enlarged', 'Convert between PNG, JPEG and WebP, with a quality setting', 'Sizes before and after, and one zip to download', 'Location, camera and other hidden details always removed'] },
+    ],
+    steps: [
+      { title: 'Paste or drop your screenshots', text: 'Press Ctrl+V (⌘V on a Mac) in Document Studio, or drop in PNG, JPEG or WebP files, then open Images and screenshots.' },
+      { title: 'Mark them up', text: 'Click where each step number goes, drag arrows and boxes, and cover anything private with a redaction box.' },
+      { title: 'Add captions', text: 'On Make a guide, put the screenshots in order and say what to do in each step.' },
+      { title: 'Download', text: 'Save a single picture, or the whole guide as Word or PDF.' },
+    ],
+    limits: [
+      'Nothing is found for you: there’s no OCR, so look over each picture and cover what’s private yourself.',
+      'It doesn’t take screenshots: use your computer’s own shortcut, then paste.',
+      'Marks aren’t saved with the project. Download the picture or guide before you close the tab.',
+      'Your original picture still shows what’s under a redaction box, so share the new one.',
+      'Guides hold one screenshot per step. For more, edit the Word file.',
+      'The PDF guide uses Helvetica: characters outside Western European alphabets show as “?”. Word keeps them.',
+    ],
+    faqs: [
+      { question: 'Why is there no blur tool?', answer: 'Because blurred or pixelated text can sometimes be worked out again. Security firm Bishop Fox showed this with a tool that recovers pixelated text by guessing letters and comparing the result, and recommends solid black bars. A redaction box here replaces those pixels in the new picture, so there’s nothing left to recover.' },
+      { question: 'Can I make a how-to guide in Word from screenshots?', answer: 'Yes. Add the screenshots, write a caption for each, and choose Download as Word. You get a title, an introduction, and a heading, caption and picture for each step, using Word’s own heading styles so you can restyle it or add a contents list.' },
+      { question: 'Are my screenshots uploaded?', answer: 'No. They’re opened, drawn on and saved in your browser. Nothing from them is sent to our server or to analytics.' },
+      { question: 'Does it remove location data from photos?', answer: 'Yes. Every picture it makes leaves out location, camera and other hidden details. To remove those without changing the picture at all, use Clean before sharing.' },
+    ],
+    sources: [
+      { label: 'Bishop Fox: never use pixelation for redacting text', url: 'https://bishopfox.com/blog/unredacter-tool-never-pixelation' },
+    ],
+    related: [
+      { label: 'Document Studio', href: '/document-studio' },
+      { label: 'Redact documents', href: '/apps/redact-documents' },
+      { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+      { label: 'Fill and sign PDF', href: '/apps/fill-and-sign-pdf' },
     ],
   },
 ]

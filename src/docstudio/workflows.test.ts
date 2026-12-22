@@ -28,6 +28,14 @@ describe('workflows', () => {
     expect(blockedStep(contract, 'xlsx')).toEqual({ index: 0, name: 'Compare versions' })
     expect(toWorkflow({ name: 'Review then bundle', steps: [{ step: 'compare' }, { step: 'bundle' }] })?.steps).toEqual([{ step: 'compare' }, { step: 'bundle' }])
   })
+  it('has the form and how-to workflows, each for the files it can open', () => {
+    const by = (id: string) => BUILT_IN_WORKFLOWS.find((w) => w.id === id)!
+    expect(describeSteps(by('form'))).toBe('Fill, annotate and sign → Clean before sharing')
+    expect(blockedStep(by('form'), 'pdf')).toBeNull()
+    expect(blockedStep(by('form'), 'docx')).toEqual({ index: 0, name: 'Fill, annotate and sign' })
+    for (const t of ['png', 'jpeg', 'webp']) expect(blockedStep(by('howto'), t)).toBeNull()
+    expect(blockedStep(by('howto'), 'pdf')).toEqual({ index: 0, name: 'Images and screenshots' })
+  })
   it('checks saved workflows', () => {
     expect(toWorkflow({ name: '  Monthly pack ', steps: [{ step: 'pdf:merge' }, { step: 'format-c' }, { step: 'pdf:numbers', policy: 7 }] })).toEqual({
       id: 'own-monthly-pack', name: 'Monthly pack', summary: 'Merge → Page numbers', steps: [{ step: 'pdf:merge' }, { step: 'pdf:numbers' }],
