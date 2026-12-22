@@ -1,7 +1,16 @@
 // AI acceptable use policy generator: structured choices → an editable policy, a one-page staff summary,
 // a tool register and a mapping to ISO/IEC 42001 Annex A control themes.
 
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+export const SOURCES: Source[] = [
+  { label: 'legislation.gov.uk: automated decision-making, Data (Use and Access) Act 2025 section 80', url: 'https://www.legislation.gov.uk/ukpga/2025/18/section/80' },
+  { label: 'ICO: check whether you make automated decisions', url: 'https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/organisations-urged-to-check-whether-they-are-making-automated-decisions/' },
+  { label: 'European Commission: navigating the AI Act', url: 'https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act' },
+  { label: 'European Commission: AI Act Article 50 transparency', url: 'https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act' },
+  { label: 'NIST: AI RMF to ISO/IEC 42001 crosswalk', url: 'https://airc.nist.gov/docs/NIST_AI_RMF_to_ISO_IEC_42001_Crosswalk.pdf' },
+]
 
 export const CLASSES = [
   { key: 'none', label: 'No company data' },
@@ -78,7 +87,7 @@ export function checks(s: Spec): { level: 'warn' | 'info' | 'ok'; text: string }
   if (restricted.length) out.push({ level: 'warn', text: `${restricted.map((t) => t.name).join(', ')} allows Restricted data. Only do this with a DPIA, a signed data processing agreement and confirmed data residency.` })
   const pers = s.tools.filter((t) => t.status !== 'prohibited' && t.personal)
   if (pers.length) out.push({ level: 'info', text: `Personal data is allowed in ${pers.map((t) => t.name).join(', ')}. Record these tools in your record of processing and check a DPIA is in place.` })
-  if (!s.review.includes('people') && !s.prohibited.includes('decisions')) out.push({ level: 'warn', text: 'Nothing requires human review of decisions about people. UK GDPR Article 22 restricts solely automated decisions with significant effects.' })
+  if (!s.review.includes('people') && !s.prohibited.includes('decisions')) out.push({ level: 'warn', text: 'Nothing requires human review of decisions about people. UK GDPR Articles 22A to 22D (which replaced Article 22) require safeguards when a significant decision is made with no meaningful human involvement.' })
   if (!s.prohibited.includes('secrets')) out.push({ level: 'warn', text: 'Credentials are not explicitly banned from prompts. Add it: it is the most common real leak.' })
   if (!s.contact) out.push({ level: 'warn', text: 'No contact for reporting incidents or asking questions.' })
   if (s.training === 'none') out.push({ level: 'warn', text: 'No training requirement. If you operate in the EU, the AI Act requires providers and deployers to take measures supporting their staff’s AI literacy (Article 4, as amended in 2026), and policies without training are rarely followed.' })

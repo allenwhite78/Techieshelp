@@ -1,6 +1,6 @@
 'use client'
-import { Check, Field, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, EMBEDDERS, LAST_CHECKED, LLMS, STORES, advice, big, plan, usd, type Inputs } from './RagPlanner.logic'
+import { Check, Field, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { DEFAULTS, EMBEDDERS, LAST_CHECKED, LLMS, SOURCES, STORES, advice, big, plan, usd, type Inputs } from './RagPlanner.logic'
 
 const TOOL = 'rag-planner'
 
@@ -79,7 +79,7 @@ export default function RagPlanner({ query }: ToolProps) {
       </div>
       <p className="vram-legend">{parts.map((x) => <span key={x.label} style={{ display: 'contents' }}><span style={{ background: x.c }} />{x.label} {usd(x.v)} </span>)}</p>
       {tips.length > 0 && <ul className="vram-warn">{tips.map((t, k) => <li key={k}>{t}</li>)}</ul>}
-      <p className="note">Token counts assume about 4 characters per token for English. Storage = vectors × (dimensions × bytes + metadata + text) plus index overhead. Prices are editable examples, last checked {LAST_CHECKED}; managed services also charge for compute, reads and writes. Excludes the application, hosting and the people to run it.</p>
+      <p className="note">Token counts assume about 4 characters per token for English. Storage = vectors × (dimensions × bytes + metadata + text) plus index overhead. Prices are editable examples, last checked {LAST_CHECKED}; managed services also charge for compute, reads and writes. Excludes the application, hosting and the people to run it.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

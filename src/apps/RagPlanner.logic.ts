@@ -2,7 +2,20 @@
  * RAG sizing: corpus → chunks → embeddings → vector storage → per-query retrieval and generation.
  * Prices are editable examples, not quotes.
  */
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+export const SOURCES: Source[] = [
+  { label: 'OpenAI: API pricing', url: 'https://developers.openai.com/api/docs/pricing' },
+  { label: 'Anthropic: Claude pricing', url: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+  { label: 'Cohere: Embed models', url: 'https://docs.cohere.com/docs/cohere-embed' },
+  { label: 'AWS: Amazon Bedrock pricing', url: 'https://aws.amazon.com/bedrock/pricing/' },
+  { label: 'BAAI: bge-m3', url: 'https://huggingface.co/BAAI/bge-m3' },
+  { label: 'BAAI: bge-small-en-v1.5', url: 'https://huggingface.co/BAAI/bge-small-en-v1.5' },
+  { label: 'Pinecone: pricing', url: 'https://www.pinecone.io/pricing/' },
+  { label: 'Microsoft: Azure AI Search performance and cost example', url: 'https://learn.microsoft.com/en-us/azure/search/search-performance-tips' },
+  { label: 'AWS: Amazon EBS pricing', url: 'https://aws.amazon.com/ebs/pricing/' },
+]
 
 export type Embedder = { key: string; label: string; dims: number; pricePerM: number; maxTokens: number; local?: boolean }
 export const EMBEDDERS: Embedder[] = [
@@ -15,17 +28,17 @@ export const EMBEDDERS: Embedder[] = [
 ]
 export type Store = { key: string; label: string; perGbMonth: number; note: string }
 export const STORES: Store[] = [
-  { key: 'pgvector', label: 'PostgreSQL + pgvector (managed)', perGbMonth: 0.25, note: 'Storage only; the database instance is extra. Good up to tens of millions of vectors.' },
-  { key: 'search', label: 'Managed search service (Azure AI Search, OpenSearch)', perGbMonth: 2.5, note: 'Priced by capacity units; this is a rough per-GB equivalent. Adds hybrid keyword + vector search.' },
-  { key: 'serverless', label: 'Serverless vector database', perGbMonth: 0.33, note: 'Storage plus read and write units; reads are estimated separately below.' },
-  { key: 'self', label: 'Self-hosted (Qdrant, Weaviate, Chroma)', perGbMonth: 0.1, note: 'Disk only; the server or cluster is extra. Vectors usually live in RAM for speed.' },
+  { key: 'pgvector', label: 'PostgreSQL + pgvector (managed)', perGbMonth: 0.25, note: 'Example storage rate; the database instance is extra. Good up to tens of millions of vectors.' },
+  { key: 'search', label: 'Managed search service (Azure AI Search, OpenSearch)', perGbMonth: 1.6, note: 'Priced by capacity, not per GB: this spreads an example $250 a month over a 160 GB partition, so small indexes cost far more per GB. Adds hybrid keyword + vector search.' },
+  { key: 'serverless', label: 'Serverless vector database', perGbMonth: 0.33, note: 'Storage plus read and write units; those units, and any monthly minimum, are extra.' },
+  { key: 'self', label: 'Self-hosted (Qdrant, Weaviate, Chroma)', perGbMonth: 0.08, note: 'Disk only; the server or cluster is extra. Vectors usually live in RAM for speed.' },
 ]
 export type Llm = { key: string; label: string; inPerM: number; outPerM: number; context: number }
 /** Price tiers rather than products: models and prices change monthly. */
 export const LLMS: Llm[] = [
-  { key: 'small', label: 'Small, fast model', inPerM: 0.15, outPerM: 0.6, context: 128000 },
-  { key: 'mid', label: 'Mid-size model', inPerM: 3, outPerM: 15, context: 200000 },
-  { key: 'large', label: 'Largest frontier model', inPerM: 15, outPerM: 75, context: 200000 },
+  { key: 'small', label: 'Small, fast model', inPerM: 0.1, outPerM: 0.5, context: 1000000 },
+  { key: 'mid', label: 'Mid-size model', inPerM: 2, outPerM: 10, context: 1000000 },
+  { key: 'large', label: 'Largest frontier model', inPerM: 8, outPerM: 40, context: 1000000 },
   { key: 'local', label: 'Self-hosted open model', inPerM: 0, outPerM: 0, context: 32768 },
 ]
 
@@ -43,7 +56,7 @@ export const DEFAULTS: Inputs = {
   embedder: 'oai-small', embedPrice: 0.02, dims: 1536, bytesPerDim: 4, metaBytes: 300, storeText: true,
   store: 'pgvector', storePrice: 0.25, indexOverhead: 50, churnPct: 5,
   queries: 50000, topK: 5, rerank: false,
-  llm: 'small', inPrice: 0.15, outPrice: 0.6, systemTokens: 400, questionTokens: 40, answerTokens: 350, context: 128000,
+  llm: 'small', inPrice: 0.1, outPrice: 0.5, systemTokens: 400, questionTokens: 40, answerTokens: 350, context: 1000000,
 }
 
 /** About 4 characters (¾ of a word) per token for English text with common tokenisers. */
