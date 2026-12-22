@@ -127,6 +127,8 @@ export async function redlineDocx(c: Comparison, date = new Date()): Promise<Uin
   // trackRevisions: further edits by the recipient are tracked too.
   z.file('word/settings.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:settings xmlns:w="${W_NS}"><w:trackRevisions/></w:settings>`)
   z.file('docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xmlText(`Changes from ${c.a.name} to ${c.b.name}`)}</dc:title><dc:creator>${EXPORT_AUTHOR}</dc:creator></cp:coreProperties>`)
+  // Folder entries in the ZIP can stop a cloud editor opening the file.
+  for (const n of Object.keys(z.files)) if (z.files[n].dir) delete z.files[n]
   return z.generateAsync({ type: 'uint8array', compression: 'DEFLATE' })
 }
 
