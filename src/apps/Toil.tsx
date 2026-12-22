@@ -48,7 +48,7 @@ export default function Toil(_: ToolProps) {
 
       <h3>Manual tasks</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Task</th><th>Times a month</th><th>Minutes each</th><th>Error %</th><th>Minutes to fix an error</th><th>Interrupts?</th><th>Build (hours)</th><th>Automated %</th><th>Upkeep (h/month)</th><th /></tr></thead>
+        <thead><tr><th>Task</th><th>Times a month</th><th>Minutes each</th><th>Error %</th><th>Minutes to fix an error</th><th>Interrupts?</th><th>Build (hours)</th><th>Automated %</th><th>Upkeep (h/month)</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{p.tasks.map((t, i) => (
           <tr key={i}>
             <td><input aria-label="Task" value={t.name} onChange={(e) => setT(i, { name: e.target.value })} /></td>

@@ -39,7 +39,7 @@ export default function MigrationWaves(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact mw-table">
-          <thead><tr><th>Application</th><th>Strategy</th><th>Criticality</th><th>Complexity</th><th>Depends on</th><th>Notes</th><th /></tr></thead>
+          <thead><tr><th>Application</th><th>Strategy</th><th>Criticality</th><th>Complexity</th><th>Depends on</th><th>Notes</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {plan.apps.map((a, i) => (
               <Fragment key={i}>

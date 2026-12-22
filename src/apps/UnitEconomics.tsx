@@ -32,7 +32,7 @@ export default function UnitEconomics(_: ToolProps) {
       </div>
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Cost line</th><th>Monthly ({c})</th><th>Fixed share (%)</th><th>Per {i.unit}</th><th></th></tr></thead>
+          <thead><tr><th>Cost line</th><th>Monthly ({c})</th><th>Fixed share (%)</th><th>Per {i.unit}</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {r.perLine.map((l, k) => (
               <tr key={k}>
@@ -59,7 +59,7 @@ export default function UnitEconomics(_: ToolProps) {
       <div className="table-wrap">
         <table className="result compact">
           <thead><tr><th>Month</th><th>{i.unit}s</th><th>Monthly cost</th><th>Per {i.unit}</th><th aria-hidden></th></tr></thead>
-          <tbody>{shown.map((p) => <tr key={p.month}><td className="mono">{p.month}</td><td className="mono">{Math.round(p.volume).toLocaleString('en-GB')}</td><td className="mono">{money(p.cost)}</td><td className="mono">{money(p.unitCost, 2)}</td><td style={{ width: '30%' }}><div className="usage-bar" aria-hidden><span style={{ width: `${(p.unitCost / maxUnit) * 100}%` }} /></div></td></tr>)}</tbody>
+          <tbody>{shown.map((p) => <tr key={p.month}><td className="mono">{p.month}</td><td className="mono">{Math.round(p.volume).toLocaleString('en-GB')}</td><td className="mono">{money(p.cost)}</td><td className="mono">{money(p.unitCost, 2)}</td><td style={{ width: '30%' }} aria-hidden><div className="usage-bar"><span style={{ width: `${(p.unitCost / maxUnit) * 100}%` }} /></div></td></tr>)}</tbody>
         </table>
       </div>
       <OutputBox tool={TOOL} label="Projection (CSV)" value={toCsv(i, r)} filename="unit-economics.csv" mime="text/csv" minRows={4} />

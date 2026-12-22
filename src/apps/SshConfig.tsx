@@ -21,7 +21,7 @@ export default function SshConfig(_: ToolProps) {
       <h3 className="tool-section-title">Hosts</h3>
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Alias</th><th>Host name / IP</th><th>User</th><th>Port</th><th>Key</th><th>Jump via</th><th>Local forward</th><th>Agent</th><th></th></tr></thead>
+          <thead><tr><th>Alias</th><th>Host name / IP</th><th>User</th><th>Port</th><th>Key</th><th>Jump via</th><th>Local forward</th><th>Agent</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {i.hosts.map((h, k) => (
               <tr key={k}>

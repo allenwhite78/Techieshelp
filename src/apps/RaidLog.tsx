@@ -55,7 +55,7 @@ export default function RaidLog(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact raid-table">
-          <thead><tr><th>ID</th><th>Type</th><th>Title</th><th>Owner</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Response</th><th>Action</th><th>Due</th><th>Status</th><th /></tr></thead>
+          <thead><tr><th>ID</th><th>Type</th><th>Title</th><th>Owner</th><th>Likelihood</th><th>Impact</th><th>Score</th><th>Response</th><th>Action</th><th>Due</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {rows.map(({ item: it, index: i }) => {
               const s = score(it)

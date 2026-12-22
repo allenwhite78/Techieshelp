@@ -66,7 +66,7 @@ export default function Renewals(_: ToolProps) {
       </details>
 
       <div className="table-wrap"><table className="result compact rt-edit rn-edit">
-        <thead><tr><th>Supplier</th><th>Service</th><th>Category</th><th>Owner</th><th>Start</th><th>Term (months)</th><th>Auto-renews</th><th>Renews for (months)</th><th>Notice (days)</th><th>£ a year</th><th>Uplift %</th><th /></tr></thead>
+        <thead><tr><th>Supplier</th><th>Service</th><th>Category</th><th>Owner</th><th>Start</th><th>Term (months)</th><th>Auto-renews</th><th>Renews for (months)</th><th>Notice (days)</th><th>£ a year</th><th>Uplift %</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{b.contracts.map((c, i) => (
           <tr key={i}>
             <td><input aria-label="Supplier" value={c.supplier} onChange={(e) => setC(i, { supplier: e.target.value })} /></td>

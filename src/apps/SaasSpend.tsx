@@ -34,7 +34,7 @@ export default function SaasSpend(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Tool</th><th>Category</th><th>Owner</th><th>Seats</th><th>Used</th><th>Price per seat</th><th>Billed</th><th>Renewal</th><th>Notice (days)</th><th>Per year</th><th>Used</th><th /></tr></thead>
+          <thead><tr><th>Tool</th><th>Category</th><th>Owner</th><th>Seats</th><th>Used</th><th>Price per seat</th><th>Billed</th><th>Renewal</th><th>Notice (days)</th><th>Per year</th><th>Used</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {t.subs.map((s, i) => (
               <tr key={i}>

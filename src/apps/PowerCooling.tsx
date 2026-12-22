@@ -22,7 +22,7 @@ export default function PowerCooling(_: ToolProps) {
       <ToolBar tool={TOOL} onSample={() => setS(SAMPLE)} onClear={() => set({ items: [] })} />
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Equipment</th><th>Qty</th><th>Watts each</th><th>Total W</th><th /></tr></thead>
+          <thead><tr><th>Equipment</th><th>Qty</th><th>Watts each</th><th>Total W</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {s.items.map((x, i) => (
               <tr key={i}>

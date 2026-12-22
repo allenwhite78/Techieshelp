@@ -35,7 +35,7 @@ export default function DnsRecords(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact dns-table">
-          <thead><tr><th>Type</th><th>Name</th><th>Value</th><th>Extra</th><th>TTL</th><th /></tr></thead>
+          <thead><tr><th>Type</th><th>Name</th><th>Value</th><th>Extra</th><th>TTL</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {d.records.map((r, i) => {
               const mine = issues.filter((x) => x.index === i)

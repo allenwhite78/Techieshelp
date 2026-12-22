@@ -45,7 +45,7 @@ export default function ShutdownSavings({ query }: ToolProps) {
           </div>
           <div className="table-wrap">
             <table className="result">
-              <thead><tr><th></th><th>Always on</th><th>Scheduled</th></tr></thead>
+              <thead><tr><th><span className="sr-only">Cost</span></th><th>Always on</th><th>Scheduled</th></tr></thead>
               <tbody>
                 <tr><td>Compute</td><td className="mono">{money(s.currency, r.before - s.vms * s.storageMonthly)}</td><td className="mono">{money(s.currency, r.after - s.vms * s.storageMonthly)}</td></tr>
                 <tr><td>Disks</td><td className="mono">{money(s.currency, s.vms * s.storageMonthly)}</td><td className="mono">{money(s.currency, s.vms * s.storageMonthly)}</td></tr>

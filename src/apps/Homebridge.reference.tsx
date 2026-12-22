@@ -8,7 +8,7 @@ import { PLUGINS_CHECKED, RECIPES, referenceRows } from './Homebridge.plugins'
 export default function HomebridgeReference() {
   const rows = referenceRows()
   return (
-    <section aria-labelledby="hb-reference" className="ha-ref">
+    <section className="ha-ref">
       <h2 className="sub" id="hb-reference">Plugins with a form</h2>
       <p>
         These {rows.length} plugins are Homebridge Verified and were updated in the last year. Each form is drawn from the plugin’s own config.schema.json at the version shown (checked {PLUGINS_CHECKED}).

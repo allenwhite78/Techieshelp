@@ -119,7 +119,7 @@ export default function PiiDetector(_: ToolProps) {
 
           <h3>Findings ({found.length})</h3>
           <div className="table-wrap"><table className="result compact">
-            <thead><tr><th>Text <button type="button" className="linkish" onClick={() => setReveal(!reveal)}>{reveal ? 'hide' : 'show'}</button></th><th>Type</th><th>Found by</th><th>Confidence</th><th></th></tr></thead>
+            <thead><tr><th>Text <button type="button" className="linkish" onClick={() => setReveal(!reveal)}>{reveal ? 'hide' : 'show'}</button></th><th>Type</th><th>Found by</th><th>Confidence</th><th><span className="sr-only">Actions</span></th></tr></thead>
             <tbody>{found.map((f, i) => (
               <tr key={i}>
                 <td className="mono rd-orig">{reveal ? f.text : `${f.text.slice(0, 1)}${'•'.repeat(Math.min(10, f.text.length - 1))}`}</td>

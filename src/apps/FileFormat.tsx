@@ -44,7 +44,7 @@ export default function FileFormat({ query }: ToolProps) {
         {best.label}: about {bytes(best.bytes)} on disk ({best.vsCsv.toFixed(1)}× smaller than CSV) and {bytes(best.scannedPerQuery)} scanned per query, so {money(best.monthly)} a month for {s.queries.toLocaleString('en-GB')} queries.
       </div>
       <div className="table-wrap"><table className="result ff-table">
-        <thead><tr><th>Format</th><th>Size</th><th></th><th>vs CSV</th><th>Scanned per query</th><th>Per month</th><th>Splittable</th></tr></thead>
+        <thead><tr><th>Format</th><th>Size</th><th><span className="sr-only">Size compared</span></th><th>vs CSV</th><th>Scanned per query</th><th>Per month</th><th>Splittable</th></tr></thead>
         <tbody>{rows.map((r) => (
           <tr key={r.label} className={r === best ? 'on' : undefined}>
             <td>{r.label}{r.columnar && <small className="muted"> columnar</small>}</td>

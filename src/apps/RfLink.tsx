@@ -54,7 +54,7 @@ export default function RfLink({ query }: ToolProps) {
 
       <h3>Other data rates on this band</h3>
       <div className="table-wrap"><table className="result compact">
-        <thead><tr><th>Radio</th><th>Sensitivity</th><th>Range with margin</th><th /></tr></thead>
+        <thead><tr><th>Radio</th><th>Sensitivity</th><th>Range with margin</th><th>Note</th></tr></thead>
         <tbody>{byPreset(s).map(({ p, r }) => <tr key={p.key} className={p.key === s.preset ? 'on' : undefined}><td><button type="button" className="linkish" onClick={() => pick(p.key)}>{p.label}</button></td><td className="mono">{dbm(p.sens)}</td><td className="mono">{fmtDist(r.range)}</td><td className="muted">{p.note}</td></tr>)}</tbody>
       </table></div>
       <p className="note">Path loss = free-space loss at 1 m + 10·n·log₁₀(distance) + walls, where n reflects the environment. Real links vary by ±10 dB or more with antenna height, foliage, people and interference, so treat range as an estimate and confirm with a site survey. Walls: {wallLoss(s)} dB in total. First Fresnel zone at the estimated range: {b.fresnelAtRange.toFixed(1)} m radius at the midpoint. Sensitivities are typical datasheet values. For LoRa airtime and duty cycle, see the <Link href="/apps/lorawan-airtime">LoRaWAN airtime calculator</Link>; to choose a radio, the <Link href="/apps/iot-protocol-selector">IoT protocol selector</Link>.</p>

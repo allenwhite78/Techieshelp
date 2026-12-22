@@ -31,7 +31,7 @@ export default function Ups({ query }: ToolProps) {
       <h3 style={{ marginTop: 0 }}>1. What’s plugged in</h3>
       <div className="table-wrap">
         <table className="result">
-          <thead><tr><th>Device</th><th>Watts each</th><th>Qty</th><th>Total</th><th aria-label="Remove"></th></tr></thead>
+          <thead><tr><th>Device</th><th>Watts each</th><th>Qty</th><th>Total</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{devices.map((d, i) => (
             <tr key={i}>
               <td><input aria-label={`Device ${i + 1} name`} value={d.name} onChange={(e) => setDev(i, { name: e.target.value })} /></td>

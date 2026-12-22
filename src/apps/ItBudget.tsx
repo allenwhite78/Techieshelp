@@ -35,7 +35,7 @@ export default function ItBudget(_: ToolProps) {
 
       <h3>Budget lines</h3>
       <div className="table-wrap"><table className="result itb-table">
-        <thead><tr><th>Item</th><th>Category</th><th>Run / change</th><th>Opex / capex</th><th>Annual ({cur})</th><th>Renews</th><th>Owner</th><th></th></tr></thead>
+        <thead><tr><th>Item</th><th>Category</th><th>Run / change</th><th>Opex / capex</th><th>Annual ({cur})</th><th>Renews</th><th>Owner</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{b.lines.map((l, i) => (
           <tr key={i}>
             <td><input aria-label="Item" value={l.name} onChange={(e) => setL(i, { name: e.target.value })} /></td>

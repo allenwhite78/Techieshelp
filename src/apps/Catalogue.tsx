@@ -80,7 +80,7 @@ export default function Catalogue(_: ToolProps) {
 
       <h3>Request form</h3>
       <div className="table-wrap"><table className="result compact rt-edit">
-        <thead><tr><th>Question</th><th>Type</th><th>Required</th><th>Options (a|b|c)</th><th>Help text</th><th /></tr></thead>
+        <thead><tr><th>Question</th><th>Type</th><th>Required</th><th>Options (a|b|c)</th><th>Help text</th><th><span className="sr-only">Actions</span></th></tr></thead>
         <tbody>{e.fields.map((f, i) => (
           <tr key={i}>
             <td><input aria-label="Question" value={f.label} onChange={(ev) => setF(i, { label: ev.target.value })} /></td>

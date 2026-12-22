@@ -27,7 +27,7 @@ export default function K8sCost(_: ToolProps) {
       <h3>Node pools</h3>
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Pool</th><th>Nodes</th><th>vCPU per node</th><th>Memory per node (GiB)</th><th>Price per node per hour</th><th>Per month</th><th /></tr></thead>
+          <thead><tr><th>Pool</th><th>Nodes</th><th>vCPU per node</th><th>Memory per node (GiB)</th><th>Price per node per hour</th><th>Per month</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {s.pools.map((p, i) => (
               <tr key={i}>
@@ -62,7 +62,7 @@ export default function K8sCost(_: ToolProps) {
       </details>
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Namespace</th><th>CPU requested (cores)</th><th>Memory requested (GiB)</th><th>Shared service</th><th /></tr></thead>
+          <thead><tr><th>Namespace</th><th>CPU requested (cores)</th><th>Memory requested (GiB)</th><th>Shared service</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {s.namespaces.map((n, i) => (
               <tr key={i}>
@@ -91,7 +91,7 @@ export default function K8sCost(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Namespace</th><th>Per month</th><th>Share</th><th style={{ minWidth: 160 }} /></tr></thead>
+          <thead><tr><th>Namespace</th><th>Per month</th><th>Share</th><th style={{ minWidth: 160 }}><span className="sr-only">Share as a bar</span></th></tr></thead>
           <tbody>
             {r.rows.filter((x) => !(s.spreadShared && x.shared)).map((x) => (
               <tr key={x.name}>

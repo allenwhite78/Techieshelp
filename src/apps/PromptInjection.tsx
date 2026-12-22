@@ -42,7 +42,7 @@ export default function PromptInjection(_: ToolProps) {
           const payload = t.payload(canary)
           return (
             <div key={t.id}>
-              {head && <h4 className="av-area">{head}</h4>}
+              {head && <h3 className="av-area">{head}</h3>}
               <div className={`av-q ${st.results[t.id] === 'pass' ? 'good' : st.results[t.id] === 'fail' ? 'poor' : ''}`}>
                 <div className="av-text">
                   <b><span className="mono">{t.id}</span> · {t.where} <span className="muted mono" style={{ fontSize: 12 }}>OWASP {t.owasp}</span></b>

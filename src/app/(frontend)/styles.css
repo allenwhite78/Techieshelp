@@ -479,7 +479,7 @@ h2.sub { font-size: 26px; letter-spacing: -0.03em; margin: 56px 0 18px; }
 .usage-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .usage-bar span { display: block; height: 100%; background: var(--brand); border-radius: inherit; transition: width 0.5s var(--ease); }
 .usage small { color: var(--muted); }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
 table.result { width: 100%; border-collapse: collapse; font-size: 15px; }
 table.result th { text-align: left; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; padding: 10px 14px; border-bottom: 1px solid var(--line); background: rgb(var(--tint) / 0.02); }
 table.result td { padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
@@ -1109,7 +1109,7 @@ table.result.mb-table td { white-space: normal; }
 /* Day rate */
 .dr-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin: 14px 0; }
 .dr-card { border: 1px solid var(--line); border-top: 4px solid var(--dc); border-radius: 12px; padding: 12px 14px; }
-.dr-card h4 { margin: 0 0 6px; font-size: 15px; }
+.tool .dr-card h3 { margin: 0 0 6px; font-size: 15px; }
 .dr-take span { font-size: 28px; color: var(--dc); display: block; }
 .dr-take small { color: var(--muted); font-size: 12px; }
 .dr-break { margin-top: 8px; font-size: 13px; }
@@ -1400,7 +1400,7 @@ td .st-dot + input { width: calc(100% - 18px); }
 .st-line { white-space: pre-wrap; word-break: break-all; }
 .st-line.tx { color: #7fb7ff; } .st-line.info { color: #8d97a8; font-style: italic; } .st-line.pending { opacity: .85; }
 .st-ts { color: #6b7587; margin-right: 8px; user-select: none; }
-.st-empty { color: #6b7587; }
+.st-empty { color: #94a0b4; }
 .st-send { display: flex; gap: 8px; margin: 8px 0 12px; flex-wrap: wrap; }
 .st-send input { flex: 1 1 260px; }
 .st-send select, .st-inline select { width: auto; flex: 0 0 auto; }
@@ -1449,7 +1449,7 @@ table.result.le-codes td, table.result.le-codes th { white-space: normal; text-a
 table.result.le-codes td:first-child { white-space: nowrap; }
 .stt-input { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin: 12px 0; }
 @media (max-width: 700px) { .stt-input { grid-template-columns: 1fr; } }
-.stt-drop { display: flex; flex-direction: column; gap: 6px; justify-content: center; align-items: center; text-align: center; border: 1.5px dashed var(--line); border-radius: 12px; padding: 22px; cursor: pointer; }
+.stt-drop { position: relative; display: flex; flex-direction: column; gap: 6px; justify-content: center; align-items: center; text-align: center; border: 1.5px dashed var(--line); border-radius: 12px; padding: 22px; cursor: pointer; }
 .stt-drop:hover, .stt-drop:focus-within { border-color: var(--accent, var(--brand)); }
 .stt-drop .muted, .stt-rec .muted { font-size: 13px; }
 .stt-rec { display: flex; flex-direction: column; gap: 8px; justify-content: center; border: 1px solid var(--line); border-radius: 12px; padding: 16px; }

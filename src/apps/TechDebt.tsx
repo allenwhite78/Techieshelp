@@ -25,7 +25,7 @@ export default function TechDebt(_: ToolProps) {
       <ToolBar tool={TOOL} onSample={() => setItems({ list: SAMPLE })} onClear={() => { clear(); setItems({ list: [{ ...NEW }] }) }} />
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Debt item</th><th>Area</th><th title="Cost to the business or the team if left">Impact</th><th title="Chance and severity of an incident">Risk</th><th title="Size of the fix">Effort</th><th>Owner</th><th></th></tr></thead>
+          <thead><tr><th>Debt item</th><th>Area</th><th title="Cost to the business or the team if left">Impact</th><th title="Chance and severity of an incident">Risk</th><th title="Size of the fix">Effort</th><th>Owner</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {list.map((it, k) => (
               <tr key={k}>

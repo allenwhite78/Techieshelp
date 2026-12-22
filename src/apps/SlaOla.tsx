@@ -68,7 +68,7 @@ export default function SlaOla(_: ToolProps) {
             <button type="button" className="btn ghost sm" aria-label={`Remove ${t.name}`} onClick={() => set({ teams: s.teams.filter((_, k) => k !== i) })}>✕</button>
           </div>
           <div className="table-wrap"><table className="result compact qc-edit">
-            <thead><tr><th /> {PRIS.map((p) => <th key={p}>{p}</th>)}</tr></thead>
+            <thead><tr><th><span className="sr-only">Measure</span></th> {PRIS.map((p) => <th key={p}>{p}</th>)}</tr></thead>
             <tbody>
               <tr><td>{t.kind === 'triage' ? 'Pick up (min)' : 'Respond (min)'}</td>{PRIS.map((p) => <td key={p}>{n(t.targets[p].response, (v) => setTT(i, p, { response: v }), `${t.name} ${p} response`, 1)}</td>)}</tr>
               <tr><td>{t.kind === 'triage' ? 'Route (h)' : 'Resolve (h)'}</td>{PRIS.map((p) => <td key={p}>{n(t.targets[p].resolve, (v) => setTT(i, p, { resolve: v }), `${t.name} ${p} resolve`)}</td>)}</tr>
@@ -100,7 +100,7 @@ export default function SlaOla(_: ToolProps) {
         <summary>Exclusions and service credits</summary>
         <Field label="Exclusions" hint="One per line.">{(id) => <textarea id={id} rows={4} value={s.exclusions} onChange={(e) => set({ exclusions: e.target.value })} />}</Field>
         <div className="table-wrap"><table className="result compact qc-edit">
-          <thead><tr><th>Availability below (%)</th><th>Credit (% of monthly charge)</th><th /></tr></thead>
+          <thead><tr><th>Availability below (%)</th><th>Credit (% of monthly charge)</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>{s.credits.map((c, i) => (
             <tr key={i}><td>{n(c.below, (v) => setCredit(i, { below: v }), 'Below')}</td><td>{n(c.credit, (v) => setCredit(i, { credit: v }), 'Credit')}</td>
               <td><button type="button" className="btn ghost sm" aria-label="Remove credit" onClick={() => set({ credits: s.credits.filter((_, k) => k !== i) })}>✕</button></td></tr>

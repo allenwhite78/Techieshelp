@@ -31,7 +31,7 @@ export default function Rack(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Device</th><th>Height (U)</th><th>Bottom U</th><th>Watts</th><th>kg</th><th>Feed</th><th></th></tr></thead>
+          <thead><tr><th>Device</th><th>Height (U)</th><th>Bottom U</th><th>Watts</th><th>kg</th><th>Feed</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {r.devices.map((d, k) => (
               <tr key={k}>

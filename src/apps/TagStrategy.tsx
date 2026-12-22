@@ -50,7 +50,7 @@ export default function TagStrategy(_: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Tag name</th><th>Key</th><th>Required</th><th>Allowed values</th><th>Example</th><th>Purpose</th><th /></tr></thead>
+          <thead><tr><th>Tag name</th><th>Key</th><th>Required</th><th>Allowed values</th><th>Example</th><th>Purpose</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {s.tags.map((t, i) => (
               <tr key={i}>
