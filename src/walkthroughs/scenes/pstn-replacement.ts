@@ -5,7 +5,8 @@ import type { Scene } from '../types'
  * (31 January 2027) and its guide for care providers (battery backup); GOV.UK, "Moving landlines to digital technologies"
  * (devices affected; VoIP, Digital Voice) and "UK transition from analogue to digital landlines" (ISDN goes too; not
  * every provider's analogue service ends in 2027); Ofcom's minimum of one hour's access to emergency calls in a power
- * cut for people who depend on their landline. Matches our article uk-pstn-switch-off. Contoso is fictional.
+ * cut for people who depend on their landline. Late lines: Openreach's switch-off report (Emergency Voice Access from
+ * 1 February 2027) and ITPro (not for ISDN or multi-line services). Matches our article uk-pstn-switch-off. Contoso is fictional.
  */
 const N = { w: 210, h: 100 }
 export const pstnReplacement: Scene = {
@@ -46,7 +47,7 @@ export const pstnReplacement: Scene = {
     },
     {
       id: 'off', title: 'On 31 January 2027 it closes',
-      caption: 'Openreach’s analogue phone network shuts on 31 January 2027. ISDN lines, which many office phone systems use, go with it. From then on, calls travel as data over a broadband connection.',
+      caption: 'Openreach’s analogue phone network shuts on 31 January 2027. ISDN lines, which many office phone systems use, go with it. A single line that misses the date may get a limited emergency service for a while. ISDN and multi-line services can’t.',
       actions: [{ do: 'hide', target: ['ph-ex', 'pbx-ex', 'al-ex', 'ex-w'] }, { do: 'badge', target: 'exchange', text: 'closes 31 Jan 2027', tone: 'fail' }, { do: 'highlight', target: 'exchange', colour: 'rose' }],
     },
     {

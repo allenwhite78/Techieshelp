@@ -435,7 +435,7 @@ export const TOOL_CONTENT: Record<string, Content> = {
     component: 'vmware-exit',
     features: [
       { title: 'Four options side by side', description: 'Staying on VMware (VCF or VVF) against Hyper-V, Proxmox VE and public cloud, over one to ten years.' },
-      { title: 'Broadcom’s core rules built in', description: 'Applies the 16-core-per-CPU minimum and, optionally, the 72-core minimum order, and shows how many cores you pay for that you don’t have.' },
+      { title: 'Broadcom’s core rules built in', description: 'Applies the 16-core-per-CPU minimum and shows how many cores you pay for that you don’t have.' },
       { title: 'The whole cost', description: 'Licences, migration effort, training, hardware refresh and datacentre running costs, each with a breakdown.' },
       { title: 'Your numbers', description: 'Every price and rate is editable, in 15 currencies, with sourced 2026 defaults.' },
     ],
@@ -446,7 +446,8 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { step: 'Compare the totals and copy the summary', detail: '' },
     ],
     faqs: [
-      { question: 'How is VMware licensed now?', answer: 'Since Broadcom’s acquisition, VMware is sold as per-core subscriptions in two main bundles: VMware Cloud Foundation (VCF) and vSphere Foundation (VVF). Every physical core is counted, with a minimum of 16 cores per CPU, and Broadcom introduced a 72-core minimum order in April 2025.' },
+      { question: 'How is VMware licensed now?', answer: 'Since Broadcom’s acquisition, VMware is sold as per-core subscriptions in two main bundles: VMware Cloud Foundation (VCF) and vSphere Foundation (VVF). Every physical core is counted, with a minimum of 16 cores per CPU.' },
+      { question: 'Is there a 72-core minimum order?', answer: 'Not in Broadcom’s own documents, which give only the 16-core minimum per CPU. A distributor announced a 72-core minimum order for April 2025, and it was reported withdrawn within days. The calculator leaves it off; tick it if your quote includes it.' },
       { question: 'Do I need extra Windows licences for Hyper-V?', answer: 'Usually not. If you already license Windows Server Datacenter on every host for your Windows VMs, which you need on VMware too, that same licence covers Hyper-V and unlimited Windows VMs.' },
       { question: 'Is Proxmox free?', answer: 'Proxmox VE is open source and free to use. The subscription, priced per CPU socket per year, buys access to the enterprise update repository and technical support.' },
       { question: 'What does this leave out?', answer: 'Backup and monitoring licence changes, storage or network redesign, downtime during migration, and any VMware contract penalties. Add them to the training and tooling figure if they apply.' },
@@ -3430,7 +3431,7 @@ export const TOOL_CONTENT: Record<string, Content> = {
     component: 'data-quality-rules',
     features: [
       { title: 'Write rules once', description: 'A short rule per column (not_null, unique, accepted values, ranges, regex, length, freshness, references, row count) compiled to four formats.' },
-      { title: 'dbt, GX, Soda and SQL', description: 'dbt tests with the arguments block, a Great Expectations 1.x suite, SodaCL checks and a SQL script for PostgreSQL, Snowflake, BigQuery or SQL Server.' },
+      { title: 'dbt, GX, Soda and SQL', description: 'dbt tests with the arguments block, a Great Expectations 1.x suite, Soda v3 (SodaCL) checks and a SQL script for PostgreSQL, Snowflake, BigQuery or SQL Server.' },
       { title: 'Suggest from a sample', description: 'Paste CSV or JSON rows to get suggested rules for keys, allowed values, ranges, codes and freshness.' },
       { title: 'Test before you ship', description: 'Runs the rules on the sample and shows failing rows and examples, so you catch rules that are wrong as well as data that is.' },
     ],
@@ -3438,11 +3439,12 @@ export const TOOL_CONTENT: Record<string, Content> = {
       { step: 'Name the table', detail: 'It becomes the dbt model, Soda dataset and SQL table name.' },
       { step: 'Write or suggest rules', detail: 'Type column: check, check, or paste a sample and press Suggest.' },
       { step: 'Check the results', detail: 'See which rules fail on the sample and read the checks for missing coverage.' },
-      { step: 'Copy the output', detail: 'Choose dbt, Great Expectations, SodaCL or SQL and download it.' },
+      { step: 'Copy the output', detail: 'Choose dbt, Great Expectations, Soda v3 or SQL and download it.' },
     ],
     faqs: [
       { question: 'Which data quality checks matter most?', answer: 'A unique, not-null key; a row-count check so empty loads fail; a freshness check so stale data fails; and accepted values or ranges on the columns people filter and sum on.' },
       { question: 'Do unique tests catch nulls?', answer: 'No. dbt, Great Expectations, Soda and SQL GROUP BY all ignore nulls when checking uniqueness, so pair unique with not_null on keys.' },
+      { question: 'Does the Soda output work with Soda v4?', answer: 'No. It’s SodaCL, the format Soda v3 reads. Soda v4 uses data contracts, which are written differently.' },
       { question: 'Is my sample data uploaded?', answer: 'No. The sample is parsed and tested in your browser and isn’t saved; the rules are kept only in this browser.' },
     ],
   },

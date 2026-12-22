@@ -1409,7 +1409,7 @@ export const MCP_TOOLS: McpTool[] = [
     name: 'compare_vmware_exit',
     slug: 'vmware-exit-calculator',
     title: 'VMware exit cost comparison',
-    description: `Compares the cost of staying on VMware (VCF or VVF per-core subscriptions, 72-core minimum) with moving to Hyper-V, Proxmox VE or the cloud over a number of years: licences, hardware refresh, migration effort and training. List prices last checked ${VmwareExit.LAST_CHECKED}; enter your own quotes where you have them.`,
+    description: `Compares the cost of staying on VMware (VCF or VVF per-core subscriptions, at least 16 cores per CPU) with moving to Hyper-V, Proxmox VE or the cloud over a number of years: licences, hardware refresh, migration effort and training. List prices last checked ${VmwareExit.LAST_CHECKED}; enter your own quotes where you have them.`,
     input: optionsFrom(VmwareExit.DEFAULTS, { bundle: ['vcf', 'vvf'], proxmoxTier: Object.keys(VmwareExit.PROXMOX_EUR) }, { vmwarePrice: 'USD per core per year; 0 = list price', cloudVcpuMonth: 'USD per vCPU per month after reservations' }),
     run: (a) => {
       const i = merged(VmwareExit.DEFAULTS, a)

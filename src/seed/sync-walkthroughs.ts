@@ -9,6 +9,9 @@
  * WALKTHROUGHS_ADD_TOOLS=1 also adds tools that the code lists for a walkthrough but its related tools don't have
  * yet (it never removes one). Use it once after a PR adds tool links to walkthroughs that already had some.
  *   docker compose --profile seed run --rm -e WALKTHROUGHS_ADD_TOOLS=1 techieshelp-seed npm run sync:walkthroughs
+ *
+ * SYNC_FORCE_CONTENT=slug-a,slug-b replaces In short, key points and FAQs for those walkthroughs with the code's
+ * version. Use it after a PR corrects them. It overwrites admin edits to those three fields.
  */
 import { getPayload } from 'payload'
 import config from '@payload-config'
@@ -30,6 +33,9 @@ async function idsBySlug(collection: 'apps' | 'articles' | 'walkthroughs', slugs
 
 let created = 0, updated = 0, toolLinks = 0
 const ADD_TOOLS = process.env.WALKTHROUGHS_ADD_TOOLS === '1'
+const FORCE = new Set((process.env.SYNC_FORCE_CONTENT ?? '').split(',').map((s) => s.trim()).filter(Boolean))
+const unknownForced = [...FORCE].filter((s) => !CONTENT[s])
+if (unknownForced.length) log(`SYNC_FORCE_CONTENT: no walkthrough content for ${unknownForced.join(', ')}`)
 const QUIET_KEYS = new Set(['category', 'order', 'relatedApps'])
 const idOf = (v: unknown) => (typeof v === 'object' && v !== null ? (v as Doc).id : (v as number))
 // Pass 1: every page exists. Pass 2: links between walkthroughs (they need each other's ids).
@@ -44,9 +50,10 @@ for (const pass of [1, 2]) {
       if (!found || empty(found.summary)) fill.summary = scene?.summary ?? ''
       if (!found || empty(found.intro)) fill.intro = w.intro ?? ''
       const c = CONTENT[w.slug]
-      if (c && (!found || empty(found.inShort))) fill.inShort = c.inShort
-      if (c && (!found || empty(found.keyPoints))) fill.keyPoints = c.keyPoints.map((point) => ({ point }))
-      if (c && (!found || empty(found.faqs))) fill.faqs = c.faqs
+      const force = FORCE.has(w.slug)
+      if (c && (!found || force || empty(found.inShort))) fill.inShort = c.inShort
+      if (c && (!found || force || empty(found.keyPoints))) fill.keyPoints = c.keyPoints.map((point) => ({ point }))
+      if (c && (!found || force || empty(found.faqs))) fill.faqs = c.faqs
       if (!found || empty(found.relatedApps)) fill.relatedApps = await idsBySlug('apps', scene?.related.tools)
       else if (ADD_TOOLS && scene?.related.tools?.length) {
         const have = (found.relatedApps as unknown[]).map(idOf)

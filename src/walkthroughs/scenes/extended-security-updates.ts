@@ -53,7 +53,7 @@ export const extendedSecurityUpdates: Scene = {
     },
     {
       id: 'not', title: 'What it leaves out',
-      caption: 'You get updates rated Critical or Important, and nothing else: no new features, no fixes for ordinary bugs and only limited technical support. Software makers may drop the old version too, ESU or not.',
+      caption: 'You get updates rated Critical or Important. There are no new features, you can’t ask for other fixes, and technical support is limited. Software makers may drop the old version too, ESU or not.',
       actions: [{ do: 'badge', target: 'y1', text: 'security updates', tone: 'ok' }, { do: 'badge', target: 'y2', text: 'no bug fixes', tone: 'fail', at: 700 }, { do: 'badge', target: 'y3', text: 'no features', tone: 'fail', at: 1200 }],
     },
     {

@@ -9,7 +9,7 @@ export const LAST_CHECKED = 'December 2026'
 export const SOURCES: Source[] = [
   { label: 'Connect to local MCP servers: Claude Desktop (modelcontextprotocol.io)', url: 'https://modelcontextprotocol.io/docs/develop/connect-local-servers' },
   { label: 'Connect Claude Code to tools via MCP (Claude Code docs)', url: 'https://code.claude.com/docs/en/mcp' },
-  { label: 'Add and use MCP servers in VS Code (Visual Studio Code docs)', url: 'https://code.visualstudio.com/docs/copilot/customization/mcp-servers' },
+  { label: 'Add and use MCP servers in VS Code (Visual Studio Code docs)', url: 'https://code.visualstudio.com/docs/agent-customization/mcp-servers' },
   { label: 'Model Context Protocol (Cursor / Grok Build desktop docs)', url: 'https://cursor.com/docs/mcp' },
   { label: 'MCP servers (Grok Build terminal docs)', url: 'https://docs.x.ai/build/features/mcp-servers' },
 ]

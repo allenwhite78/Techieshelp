@@ -316,13 +316,14 @@ export const NETWORKING_EMAIL: Record<string, WalkthroughContent> = {
     description: 'See what replaces UK analogue phone lines on 31 January 2027: SoGEA, digital voice, SIP trunks and 4G units for alarms and lifts, and power cut backup.',
     inShort: 'Openreach’s analogue phone network, the PSTN, closes on 31 January 2027, and ISDN goes with it. Calls move to broadband: digital voice for single phones, SIP trunks or a cloud service for phone systems, and often a mobile unit for alarms and lifts. SoGEA is broadband without a phone line. Digital lines need mains power, so plan battery backup.',
     keyPoints: [
-      'The PSTN and ISDN on Openreach’s network close on 31 January 2027.',
+      'The PSTN and ISDN on Openreach’s network close on 31 January 2027. Only single lines may get a limited emergency service after that.',
       'SoGEA is broadband with no phone service on the line.',
       'SIP trunks replace ISDN for a phone system you keep.',
       'Alarms, lifts and telecare need checking with their own suppliers.',
       'Digital phones stop in a power cut unless the router has a battery.',
     ],
     faqs: [
+      { question: 'What happens if a line hasn’t moved by 31 January 2027?', answer: 'Openreach may move a single analogue line to Emergency Voice Access, a limited last-resort service that starts on 1 February 2027. Alarms, card terminals and telecare may stop working on it. ISDN and multi-line services can’t use it, so they have nothing to fall back on.' },
       { question: 'What is SoGEA?', answer: 'Single Order Generic Ethernet Access: a fibre-to-the-cabinet broadband line sold on its own, without the analogue phone service that older broadband needed. It’s used where full fibre isn’t available yet.' },
       { question: 'What is a SIP trunk?', answer: 'A service that connects a business phone system to the phone network over an internet connection. It replaces ISDN lines, so you can keep a phone system that’s still in good shape.' },
       { question: 'Will my alarm or lift phone work on a digital line?', answer: 'Don’t assume so. Ask the alarm company or lift maintainer whether the device works on a digital line or needs an internet or mobile unit, then test it with a real call after the change.' },
