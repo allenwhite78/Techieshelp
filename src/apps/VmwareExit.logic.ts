@@ -6,7 +6,7 @@
 export const LAST_CHECKED = 'December 2026'
 
 export const SOURCES = [
-  { label: 'VCF and VVF per-core list prices and the 16-core minimum (Redress Compliance)', url: 'https://redresscompliance.com/vmware-cloud-foundation-vs-vsphere-foundation-cost-comparison' },
+  { label: 'Counting cores for VCF and vSphere Foundation: the 16-core minimum per CPU (Broadcom)', url: 'https://knowledge.broadcom.com/external/article?articleNumber=313548' },
   { label: 'Windows Server 2025 pricing (Microsoft)', url: 'https://www.microsoft.com/en-us/windows-server/pricing' },
   { label: 'Proxmox VE subscription pricing (Proxmox)', url: 'https://www.proxmox.com/en/products/proxmox-virtual-environment/pricing' },
 ]

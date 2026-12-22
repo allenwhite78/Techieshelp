@@ -9,9 +9,9 @@ export const SOURCES: Source[] = [
   { label: 'Over-the-air updates (ESPHome docs)', url: 'https://esphome.io/components/ota/' },
   { label: 'Dallas temperature sensor on the 1-Wire bus (ESPHome docs)', url: 'https://esphome.io/components/sensor/dallas_temp/' },
   { label: 'BME280 sensor (ESPHome docs)', url: 'https://esphome.io/components/sensor/bme280/' },
-  { label: 'ESP32 Series datasheet (Espressif)', url: 'https://www.espressif.com/documentation/esp32_datasheet_en.pdf' },
-  { label: 'ESP32-C3 Series datasheet (Espressif)', url: 'https://www.espressif.com/documentation/esp32-c3_datasheet_en.pdf' },
-  { label: 'ESP32-S3 Series datasheet (Espressif)', url: 'https://documentation.espressif.com/esp32-s3_datasheet_en.html' },
+  { label: 'ESP32 Series datasheet (Espressif)', url: 'https://documentation.espressif.com/esp32_datasheet_en.pdf' },
+  { label: 'ESP32-C3 Series datasheet (Espressif)', url: 'https://documentation.espressif.com/esp32-c3_datasheet_en.pdf' },
+  { label: 'ESP32-S3 Series datasheet (Espressif)', url: 'https://documentation.espressif.com/esp32-s3_datasheet_en.pdf' },
   { label: 'ESP8266EX datasheet (Espressif)', url: 'https://www.espressif.com/sites/default/files/documentation/0a-esp8266ex_datasheet_en.pdf' },
 ]
 

@@ -10,9 +10,9 @@ export const CHECKED_RELEASE = '2026.12'
 
 export const SOURCES: Source[] = [
   { label: 'Automation triggers (home-assistant.io)', url: 'https://www.home-assistant.io/docs/automation/trigger/' },
-  { label: 'Conditions (home-assistant.io)', url: 'https://www.home-assistant.io/docs/scripts/conditions/' },
+  { label: 'Conditions (home-assistant.io)', url: 'https://www.home-assistant.io/docs/automation/condition/' },
   { label: 'Script building blocks: choose, if, repeat, wait, parallel, stop, variables (home-assistant.io)', url: 'https://www.home-assistant.io/building-blocks/' },
-  { label: 'Scripts: continue_on_error and enabled (home-assistant.io)', url: 'https://www.home-assistant.io/docs/scripts/' },
+  { label: 'Options for any step: continue_on_error and enabled (home-assistant.io)', url: 'https://www.home-assistant.io/docs/automation/building-blocks/' },
   { label: 'Actionable notifications (Home Assistant Companion docs)', url: 'https://companion.home-assistant.io/docs/notifications/actionable-notifications/' },
   { label: 'Text-to-speech: tts.speak (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/tts/' },
   { label: 'Calendar trigger (home-assistant.io)', url: 'https://www.home-assistant.io/integrations/calendar/' },

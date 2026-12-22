@@ -22,7 +22,7 @@ export const SOURCES: Source[] = [
   { label: 'SX1276 LoRa radio: 120 mA transmitting at +20 dBm, about 11 mA receiving (Semtech)', url: 'https://cdn.sparkfun.com/assets/7/7/3/2/2/SX1276_Datasheet.pdf' },
   { label: 'nRF52832 BLE radio: 7.1 mA transmitting at 0 dBm (Nordic)', url: 'https://docs.nordicsemi.com/bundle/ps_nrf52832/page/pmu.html' },
   { label: 'EFR32MG21 Zigbee radio: 33.8 mA at +10 dBm, 9.4 mA receiving, 5 µA deep sleep (Silicon Labs)', url: 'https://www.silabs.com/documents/public/data-sheets/efr32mg21-datasheet.pdf' },
-  { label: 'ESP32: 10 µA deep sleep, 240 mA Wi-Fi transmit, 95–100 mA receive (Espressif)', url: 'https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf' },
+  { label: 'ESP32: 10 µA deep sleep, 240 mA Wi-Fi transmit, 95–100 mA receive (Espressif)', url: 'https://documentation.espressif.com/esp32_datasheet_en.pdf' },
 ]
 
 export type Cell = { key: string; name: string; mAh: number; volts: number; selfPctYear: number; maxPulseMa: number; note: string }
