@@ -109,6 +109,11 @@ export const MODULES: ModuleInfo[] = [
     summary: 'Fill in PDF forms and save your answers for next time; add text, highlights, arrows and stamps; place a picture of your signature. Flatten it so nothing can be edited.',
     types: ['pdf'],
   },
+  {
+    id: 'images', name: 'Images and screenshots', release: 'Release 4',
+    summary: 'Add step numbers, arrows, callouts and solid redaction boxes to screenshots; crop them; resize, convert and shrink many pictures at once; or turn screenshots into a step-by-step Word document or PDF.',
+    types: ['png', 'jpeg', 'webp'],
+  },
 ]
 
 /** The modules that can open a file of this type (the studio suggests them when a file is dropped, handoff §1). */

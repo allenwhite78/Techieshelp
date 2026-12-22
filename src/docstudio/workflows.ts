@@ -6,7 +6,7 @@
 import type { ModuleId } from './types'
 
 export type PdfTool = 'organise' | 'merge' | 'numbers' | 'watermark' | 'compress' | 'properties'
-export type StepId = 'redact' | 'clean' | 'bundle' | 'compare' | 'sign' | `pdf:${PdfTool}`
+export type StepId = 'redact' | 'clean' | 'bundle' | 'compare' | 'sign' | 'images' | `pdf:${PdfTool}`
 export type WorkflowStep = { step: StepId; policy?: string }
 export type Workflow = { id: string; name: string; summary: string; steps: WorkflowStep[]; builtIn?: boolean }
 
@@ -16,6 +16,7 @@ export const STEPS: Record<StepId, { module: ModuleId; tool?: PdfTool; name: str
   clean: { module: 'clean', name: 'Clean before sharing', hint: 'Tick what to remove, then Clean and check. Add the result to your files, then go to the next step.' },
   compare: { module: 'compare', name: 'Compare versions', hint: 'Choose the original and the revised version, compare them, then download the redline as Word with tracked changes, a marked-up PDF or a report.' },
   sign: { module: 'sign', name: 'Fill, annotate and sign', hint: 'Fill in the form, add any notes and your signature, make the PDF, then add it to your files.' },
+  images: { module: 'images', name: 'Images and screenshots', hint: 'Annotate the screenshot or make a guide, then add the result to your files.' },
   bundle: { module: 'bundle', name: 'Bundle', hint: 'The files this workflow made are already in the bundle. Add a cover and numbers, then build it.' },
   'pdf:organise': { module: 'pdf', tool: 'organise', name: 'Organise pages', hint: 'Reorder, turn or delete pages, then save a new PDF and add it to your files.' },
   'pdf:merge': { module: 'pdf', tool: 'merge', name: 'Merge', hint: 'Tick and order the files to merge, merge them, then add the result to your files.' },
@@ -63,6 +64,7 @@ const STEP_TYPES: Record<ModuleId, string[]> = {
   bundle: ['pdf', 'png', 'jpeg', 'webp', 'docx'],
   compare: ['docx', 'pdf', 'text', 'markdown'],
   sign: ['pdf'],
+  images: ['png', 'jpeg', 'webp'],
 }
 export const stepTakes = (s: StepId, type: string) => STEP_TYPES[STEPS[s].module].includes(type)
 

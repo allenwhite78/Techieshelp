@@ -146,7 +146,7 @@ describe('projects', () => {
     expect(modulesFor('eml').map((m) => m.id)).toEqual(['redact'])
     expect(modulesFor('docx').map((m) => m.id)).toEqual(['redact', 'clean', 'bundle', 'compare'])
     expect(modulesFor('markdown').map((m) => m.id)).toEqual(['redact', 'compare'])
-    expect(modulesFor('webp').map((m) => m.id)).toEqual(['redact', 'clean', 'pdf', 'bundle'])
+    expect(modulesFor('webp').map((m) => m.id)).toEqual(['redact', 'clean', 'pdf', 'bundle', 'images'])
   })
   it('names outputs after the original', () => {
     expect(outputName('report.pdf', 'redacted')).toBe('report-redacted.pdf')

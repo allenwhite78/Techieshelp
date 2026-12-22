@@ -28,12 +28,22 @@ export type Mark = Place & (
   /** Pen strokes: points as fractions of the mark's own box; `pen` is the line width as a fraction of its height. */
   | { kind: 'ink'; strokes: [number, number][][]; pen: number }
   | { kind: 'image'; image: { kind: 'png' | 'jpeg'; bytes: Uint8Array } }
+  /* Pictures only (§8; drawn by picture.ts, never into a PDF page): */
+  | { kind: 'callout'; text: string; size: number }
+  | { kind: 'step'; n: number }
+  /** A solid black box. Safe on a picture, where the pixels underneath are replaced; a PDF page needs Redact. */
+  | { kind: 'redact' | 'crop' }
 )
 export type MarkKind = Mark['kind']
 
 export const MARK_LABEL: Record<MarkKind, string> = {
-  text: 'Text', highlight: 'Highlight', underline: 'Underline', strike: 'Strike-through', box: 'Box', arrow: 'Arrow', stamp: 'Stamp', ink: 'Signature', image: 'Signature picture',
+  text: 'Text', highlight: 'Highlight', underline: 'Underline', strike: 'Strike-through', box: 'Box', arrow: 'Arrow', stamp: 'Stamp', ink: 'Signature', image: 'Signature picture', callout: 'Callout', step: 'Step number', redact: 'Redaction box', crop: 'Crop',
 }
+
+/** Text colour that reads on a mark filled with this colour. */
+export const onColor = (c: MarkColor) => (c === 'yellow' ? '#111' : '#fff')
+/** A callout's padding, as a share of its text size. */
+export const CALLOUT_PAD = 0.55
 
 /* ---------- text the standard fonts can draw ---------- */
 

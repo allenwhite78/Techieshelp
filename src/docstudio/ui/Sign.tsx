@@ -6,11 +6,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { track } from '@/lib/track'
 import { answerSet, fillAndMark, missingRequired, readAnswerSet, readForm, type Answer, type Answers, type AnswerSet, type FillResult, type FormField, type FormInfo } from '../forms'
-import { cssColor, MARK_COLORS, MARK_LABEL, unsupportedChars, type Mark, type MarkColor, type MarkKind } from '../marks'
+import { MARK_COLORS, MARK_LABEL, unsupportedChars, type Mark, type MarkColor, type MarkKind } from '../marks'
 import { outputName } from '../project'
 import type { TrayFile } from '../types'
 import { download } from './apply'
 import MarkLayer, { DRAG_KINDS, keepOn, useMetrics, type NewMark } from './MarkLayer'
+import { Colours, INKS, leaving, MarksPanel, PlaceHelp } from './MarkParts'
 import { openPdf, type PdfDoc } from './pdfjs'
 import SignaturePad, { type Signature } from './SignaturePad'
 import { PdfPage } from './Viewer'
@@ -23,7 +24,6 @@ const TOOLS: { kind: MarkKind; hint: string }[] = [
 ]
 const STAMPS = ['APPROVED', 'RECEIVED', 'DRAFT', 'CONFIDENTIAL', 'PAID', 'COPY']
 const today = () => new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
-const INKS: MarkColor[] = ['black', 'blue']
 const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`
 
 export default function Sign({ file, sets, keeps, onSaveSet, onDeleteSet, onOutput, onClose }: {
@@ -89,8 +89,6 @@ export default function Sign({ file, sets, keeps, onSaveSet, onDeleteSet, onOutp
   const valueOf = (f: FormField): Answer => answers[f.name] ?? f.value
   const answer = (f: FormField, v: Answer) => setAnswers((a) => ({ ...a, [f.name]: v }))
   const tool: NewMark | null = tab === 'annotate' && kind ? { kind, color } : tab === 'sign' && placing === 'date' ? { kind: 'text', color: ink } : tab === 'sign' && placing && signature ? { kind: signature.kind, color: ink } : null
-  const current = marks.find((m) => m.id === selected) ?? null
-  const edit = (p: Partial<Mark>) => setMarks((ms) => ms.map((m) => (m.id === selected ? ({ ...m, ...p } as Mark) : m)))
 
   /** Put a mark on a page with its top left at (x, y); without a place, in the middle of the page. */
   const place = (page: number, x?: number, y?: number) => {
@@ -119,6 +117,7 @@ export default function Sign({ file, sets, keeps, onSaveSet, onDeleteSet, onOutp
   }
 
   const changed = Object.keys(answers).length
+  const close = () => { if (result || leaving(changed + marks.length)) onClose() }
   const missing = missingRequired(fields, answers)
   const run = async () => {
     setBusy(true); setError(''); setSent(false)
@@ -150,7 +149,7 @@ export default function Sign({ file, sets, keeps, onSaveSet, onDeleteSet, onOutp
       <div className="dr-head">
         <h2 id="dm-h" ref={headRef} tabIndex={-1}>Fill, annotate and sign: {file.name}</h2>
         <span className="sd-spacer" />
-        <button type="button" className="btn ghost sm" onClick={onClose}>Back to the studio</button>
+        <button type="button" className="btn ghost sm" onClick={close}>Back to the studio</button>
       </div>
 
       {result ? (
@@ -236,28 +235,7 @@ export default function Sign({ file, sets, keeps, onSaveSet, onDeleteSet, onOutp
           </div>
 
           <div className="ds-card dr-review">
-            <h3>Marks</h3>
-            {!marks.length && <p className="muted small">Nothing added yet.</p>}
-            {marks.length > 0 && <ul className="dm-list">{marks.map((m) => (
-              <li key={m.id} className={m.id === selected ? 'on' : undefined}>
-                <button type="button" className="linkish small" aria-pressed={m.id === selected} onClick={() => { setSelected(m.id); document.querySelector(`[data-mark="${m.id}"]`)?.scrollIntoView({ block: 'center' }) }}>{MARK_LABEL[m.kind]}{'text' in m && m.text ? `: ${m.text.slice(0, 24)}` : ''}</button>
-                <span className="muted small">page {m.page}</span>
-                <button type="button" className="linkish small" aria-label={`Delete the ${MARK_LABEL[m.kind].toLowerCase()} on page ${m.page}`} onClick={() => { setMarks((ms) => ms.filter((x) => x.id !== m.id)); if (selected === m.id) setSelected(null) }}>Delete</button>
-              </li>
-            ))}</ul>}
-            {current && <div className="dm-edit">
-              <h4>{MARK_LABEL[current.kind]}</h4>
-              {current.kind === 'text' && <>
-                <label className="ds-field">Text <textarea rows={3} value={current.text} onChange={(e) => edit({ text: e.target.value })} /></label>
-                <label className="ds-field">Size in points <input type="number" min={6} max={96} value={Math.round(current.size)} onChange={(e) => { const n = Number(e.target.value); if (n >= 6 && n <= 96) edit({ size: n }) }} /></label>
-              </>}
-              {current.kind === 'stamp' && <>
-                <label className="ds-field">Text <input value={current.text} maxLength={30} onChange={(e) => edit({ text: e.target.value })} /></label>
-                <label className="ds-field">Second line <input value={current.sub ?? ''} maxLength={40} onChange={(e) => edit({ sub: e.target.value || undefined })} /></label>
-              </>}
-              {current.kind !== 'image' && <Colours value={current.color} onChange={(c) => edit({ color: c })} options={current.kind === 'ink' ? INKS : Object.keys(MARK_COLORS) as MarkColor[]} name="dm-edit-colour" />}
-              {sizes.length > 1 && <label className="ds-field">Page <input type="number" min={1} max={sizes.length} value={current.page} onChange={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= sizes.length) edit({ page: n }) }} /></label>}
-            </div>}
+            <MarksPanel marks={marks} setMarks={setMarks} selected={selected} onSelect={setSelected} pages={sizes.length} />
 
             <div className="dr-apply">
               {fields.length > 0 && <label className="dr-inline"><input type="checkbox" checked={flatten} onChange={(e) => setFlatten(e.target.checked)} /> Flatten the form, so the answers can’t be edited</label>}
@@ -275,26 +253,6 @@ export default function Sign({ file, sets, keeps, onSaveSet, onDeleteSet, onOutp
 }
 
 /* ---------- parts ---------- */
-
-function Colours({ value, onChange, options, label = 'Colour', name = 'dm-colour' }: { value: MarkColor; onChange: (c: MarkColor) => void; options: MarkColor[]; label?: string; name?: string }) {
-  return (
-    <fieldset className="dm-colours">
-      <legend>{label}</legend>
-      {options.map((c) => <label key={c} title={MARK_COLORS[c].label} className={value === c ? 'on' : ''}><input type="radio" name={`${name}-${label}`} checked={value === c} onChange={() => onChange(c)} /><span style={{ background: cssColor(c) }} aria-hidden="true" /><span className="sr-only">{MARK_COLORS[c].label}</span></label>)}
-    </fieldset>
-  )
-}
-
-/** How to place the chosen thing by pointer, and a button that does it without one. */
-function PlaceHelp({ hint, pages, target, setTarget, onPlace }: { hint: string; pages: number; target: number; setTarget: (n: number) => void; onPlace: () => void }) {
-  return (
-    <div className="dm-place">
-      <p><b>{hint}.</b></p>
-      <p className="dr-actions small">Or <button type="button" className="btn ghost sm" onClick={onPlace}>add it to page {target}</button>
-        {pages > 1 && <label>Page <input type="number" min={1} max={pages} value={target} onChange={(e) => { const n = Number(e.target.value); if (Number.isInteger(n) && n >= 1 && n <= pages) setTarget(n) }} /></label>} and move it with the arrow keys.</p>
-    </div>
-  )
-}
 
 function FieldInput({ f, id, value, onChange }: { f: FormField; id: string; value: Answer; onChange: (v: Answer) => void }) {
   const label = <>{f.label}{f.required && <span className="muted"> (required)</span>}{f.readOnly && <span className="muted"> (set by the form)</span>}</>

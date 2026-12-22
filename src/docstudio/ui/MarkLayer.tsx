@@ -5,7 +5,7 @@
  */
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { PDFFont } from 'pdf-lib'
-import { arrowHead, cssColor, LINE, loadMetrics, MARK_LABEL, stampSizes, strokeOf, textExtent, type Mark, type MarkColor, type MarkKind } from '../marks'
+import { arrowHead, CALLOUT_PAD, cssColor, LINE, loadMetrics, MARK_LABEL, onColor, stampSizes, strokeOf, textExtent, type Mark, type MarkColor, type MarkKind } from '../marks'
 
 export type Metrics = { regular: PDFFont; bold: PDFFont }
 export function useMetrics(): Metrics | null {
@@ -15,7 +15,9 @@ export function useMetrics(): Metrics | null {
 }
 
 /** Drawn by dragging; the others are placed with a click. */
-export const DRAG_KINDS = new Set<MarkKind>(['highlight', 'underline', 'strike', 'box', 'arrow'])
+export const DRAG_KINDS = new Set<MarkKind>(['highlight', 'underline', 'strike', 'box', 'arrow', 'redact', 'crop'])
+/** How strongly a highlight tints a picture (multiplying, as on paper, would vanish on a dark screenshot). */
+export const WASH = 0.4
 export type NewMark = { kind: MarkKind; color: MarkColor }
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
 
@@ -32,12 +34,19 @@ function ImageMark({ m, vw, vh }: { m: Mark & { kind: 'image' }; vw: number; vh:
   return <image href={url} x={m.x * vw} y={m.y * vh} width={m.w * vw} height={m.h * vh} preserveAspectRatio="none" />
 }
 
-function Shape({ m, vw, vh, metrics }: { m: Mark; vw: number; vh: number; metrics: Metrics }) {
+function Shape({ m, vw, vh, metrics, wash }: { m: Mark; vw: number; vh: number; metrics: Metrics; wash?: boolean }) {
   const x = m.x * vw, y = m.y * vh, w = m.w * vw, h = m.h * vh
   const c = cssColor(m.color), s = strokeOf(vw)
   const pen = { stroke: c, strokeWidth: s, strokeLinecap: 'round' as const, fill: 'none' }
   if (m.kind === 'text') return <text fill={c} fontSize={m.size} fontFamily="Helvetica, Arial, sans-serif" style={{ whiteSpace: 'pre' }}>{m.text.split(/\r?\n/).map((t, i) => <tspan key={i} x={x} y={y + m.size * (0.95 + i * LINE)}>{t.replace(/\t/g, '    ')}</tspan>)}</text>
-  if (m.kind === 'highlight') return <rect x={x} y={y} width={w} height={h} fill={c} style={{ mixBlendMode: 'multiply' }} />
+  if (m.kind === 'highlight') return <rect x={x} y={y} width={w} height={h} fill={c} {...(wash ? { opacity: WASH } : { style: { mixBlendMode: 'multiply' as const } })} />
+  if (m.kind === 'redact') return <rect x={x} y={y} width={w} height={h} fill="#000" />
+  if (m.kind === 'crop') return <><path d={`M0 0H${vw}V${vh}H0ZM${x} ${y}V${y + h}H${x + w}V${y}Z`} fill="#000" fillOpacity={0.55} fillRule="evenodd" /><rect x={x} y={y} width={w} height={h} fill="none" stroke="#fff" strokeWidth={s} strokeDasharray={`${s * 4} ${s * 3}`} /></>
+  if (m.kind === 'step') return <g><circle cx={x + w / 2} cy={y + h / 2} r={w / 2} fill={c} stroke="#fff" strokeWidth={w * 0.06} /><text x={x + w / 2} y={y + h / 2 + w * 0.19} textAnchor="middle" fill={onColor(m.color)} fontSize={w * (m.n > 9 ? 0.46 : 0.54)} fontWeight={700} fontFamily="Helvetica, Arial, sans-serif">{m.n}</text></g>
+  if (m.kind === 'callout') {
+    const e = textExtent(metrics.regular, m.text || ' ', m.size), p = m.size * CALLOUT_PAD
+    return <g><rect x={x} y={y} width={e.w + 2 * p} height={e.h + 2 * p} rx={m.size * 0.3} fill={c} /><text fill={onColor(m.color)} fontSize={m.size} fontFamily="Helvetica, Arial, sans-serif" style={{ whiteSpace: 'pre' }}>{m.text.split(/\r?\n/).map((t, i) => <tspan key={i} x={x + p} y={y + p + m.size * (0.92 + i * LINE)}>{t.replace(/\t/g, '    ')}</tspan>)}</text></g>
+  }
   if (m.kind === 'box') return <rect x={x} y={y} width={w} height={h} {...pen} />
   if (m.kind === 'underline') return <line x1={x} x2={x + w} y1={y + h} y2={y + h} {...pen} />
   if (m.kind === 'strike') return <line x1={x} x2={x + w} y1={y + h / 2} y2={y + h / 2} {...pen} />
@@ -59,13 +68,14 @@ function Shape({ m, vw, vh, metrics }: { m: Mark; vw: number; vh: number; metric
 /** Where a mark's handle sits, in fractions of the page (text is as big as its words; an arrow's box is made positive). */
 function handleBox(m: Mark, vw: number, vh: number, metrics: Metrics) {
   if (m.kind === 'text') { const e = textExtent(metrics.regular, m.text || ' ', m.size); return { x: m.x, y: m.y, w: e.w / vw, h: e.h / vh } }
+  if (m.kind === 'callout') { const e = textExtent(metrics.regular, m.text || ' ', m.size), p = 2 * m.size * CALLOUT_PAD; return { x: m.x, y: m.y, w: (e.w + p) / vw, h: (e.h + p) / vh } }
   return { x: Math.min(m.x, m.x + m.w), y: Math.min(m.y, m.y + m.h), w: Math.abs(m.w), h: Math.abs(m.h) }
 }
 const pct = (r: { x: number; y: number; w: number; h: number }) => ({ left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` })
 
 type Drag = { mode: 'draw' | 'move' | 'resize'; id: string; x0: number; y0: number; start: Mark }
 
-export default function MarkLayer({ page, vw, vh, marks, setMarks, tool, selected, onSelect, onPlace, metrics }: {
+export default function MarkLayer({ page, vw, vh, marks, setMarks, tool, selected, onSelect, onPlace, metrics, wash }: {
   page: number
   /** The page's visible size in points. */
   vw: number
@@ -79,6 +89,8 @@ export default function MarkLayer({ page, vw, vh, marks, setMarks, tool, selecte
   /** A click with a tool that places rather than draws (text, stamp, signature). */
   onPlace: (page: number, x: number, y: number) => void
   metrics: Metrics
+  /** Highlights as a tint rather than ink on paper (pictures). */
+  wash?: boolean
 }) {
   const layer = useRef<HTMLDivElement>(null)
   const drag = useRef<Drag | null>(null)
@@ -108,7 +120,7 @@ export default function MarkLayer({ page, vw, vh, marks, setMarks, tool, selecte
     const s = d.start
     let next: Mark
     if (d.mode === 'move') next = keepOn({ ...s, x: s.x + dx, y: s.y + dy })
-    else if (d.mode === 'resize') next = s.kind === 'text' ? { ...s, size: clamp(s.size + dy * vh, 6, 96) } : s.kind === 'ink' || s.kind === 'image' ? scaled(s, 1 + dx / Math.max(0.01, s.w)) : keepOn({ ...s, w: s.w + dx, h: s.h + dy })
+    else if (d.mode === 'resize') next = s.kind === 'text' || s.kind === 'callout' ? { ...s, size: clamp(s.size + dy * vh, 6, 96) } : s.kind === 'ink' || s.kind === 'image' || s.kind === 'step' ? scaled(s, 1 + dx / Math.max(0.01, s.w)) : keepOn({ ...s, w: s.w + dx, h: s.h + dy })
     else if (s.kind === 'arrow') next = { ...s, w: clamp(p.x, 0, 1) - s.x, h: clamp(p.y, 0, 1) - s.y }
     else {
       const x = clamp(p.x, 0, 1), y = clamp(p.y, 0, 1)
@@ -130,15 +142,15 @@ export default function MarkLayer({ page, vw, vh, marks, setMarks, tool, selecte
     if (!dx && !dy) return
     e.preventDefault()
     const next = !e.altKey ? keepOn({ ...m, x: m.x + dx, y: m.y + dy })
-      : m.kind === 'text' ? { ...m, size: clamp(m.size + Math.sign(dx + dy), 6, 96) }
-      : m.kind === 'ink' || m.kind === 'image' ? scaled(m, 1 + (dx + dy) * 5)
+      : m.kind === 'text' || m.kind === 'callout' ? { ...m, size: clamp(m.size + Math.sign(dx + dy), 6, 96) }
+      : m.kind === 'ink' || m.kind === 'image' || m.kind === 'step' ? scaled(m, 1 + (dx + dy) * 5)
       : keepOn({ ...m, w: m.w + dx, h: m.h + dy })
     setMarks((ms) => ms.map((x) => (x.id === m.id ? next : x)))
   }
   const mine = marks.filter((m) => m.page === page)
   return (
     <div ref={layer} className={`dm-layer${tool ? ' placing' : ''}`} onPointerDown={(e) => down(e, 'draw')} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
-      <svg className="dm-svg" viewBox={`0 0 ${vw} ${vh}`} preserveAspectRatio="none" aria-hidden="true">{mine.map((m) => <Shape key={m.id} m={m} vw={vw} vh={vh} metrics={metrics} />)}</svg>
+      <svg className="dm-svg" viewBox={`0 0 ${vw} ${vh}`} preserveAspectRatio="none" aria-hidden="true">{mine.map((m) => <Shape key={m.id} m={m} vw={vw} vh={vh} metrics={metrics} wash={wash} />)}</svg>
       {mine.map((m) => (
         <div
           key={m.id} role="button" tabIndex={0} data-mark={m.id} className={`dm-handle${selected === m.id ? ' on' : ''}`} style={pct(handleBox(m, vw, vh, metrics))}

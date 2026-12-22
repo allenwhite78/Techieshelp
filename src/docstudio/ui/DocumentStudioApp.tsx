@@ -24,6 +24,7 @@ import Viewer from './Viewer'
 import Workbench from './Workbench'
 import Bundle from './Bundle'
 import Compare from './Compare'
+import Images from './Images'
 import Sign from './Sign'
 import type { AnswerSet } from '../forms'
 import { StepBar, WorkflowsPanel, type WorkflowRun } from './Workflows'
@@ -148,8 +149,8 @@ export default function DocumentStudioApp() {
   const [run, setRun] = useState<WorkflowRun | null>(null)
   const [tool, setTool] = useState<PdfTool | undefined>(undefined)
   /** A module's result: added to the tray, and remembered by a running workflow. */
-  const onOutput = async (f: File, steps: string[]) => {
-    const added = await addFiles([f], { steps, select: false })
+  const onOutput = async (f: File | File[], steps: string[]) => {
+    const added = await addFiles(Array.isArray(f) ? f : [f], { steps, select: false })
     if (added.length) setRun((r) => (r ? { ...r, made: [...r.made, ...added.map((a) => a.id)] } : r))
   }
   const openStep = async (wf: Workflow, i: number, fileId: string, made: string[]) => {
@@ -307,6 +308,8 @@ export default function DocumentStudioApp() {
             <Batch files={tray} settings={redactSettings} lists={redactLists} dpi={project?.settings.quality ?? 200} onReview={(id) => { setBatch(false); setSelected(id); setModule('redact') }} onOutput={(f, steps) => void addFiles([f], { steps, select: false })} onClose={() => setBatch(false)} />
           ) : redacting && current && module === 'compare' ? (
             <Compare key={current.id} file={current} tray={tray} onAdd={(fs) => void addFiles(fs, { select: false })} onClose={stopRun} />
+          ) : redacting && current && module === 'images' ? (
+            <Images file={current} tray={tray} pageSize={project?.settings.pageSize ?? 'A4'} onSelectFile={setSelected} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : redacting && current && module === 'sign' ? (
             <Sign key={current.id} file={current} sets={project?.formAnswers ?? []} keeps={project ? storesData('documents', project) : false} onSaveSet={(s) => void saveAnswers(s)} onDeleteSet={(n) => void deleteAnswers(n)} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : redacting && current && module === 'bundle' ? (
@@ -334,6 +337,7 @@ export default function DocumentStudioApp() {
                       </> : <span className="muted small">Add a file to start.</span>)
                       : m.id === 'clean' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('clean')}>Clean {current.name.length > 28 ? 'this file' : current.name}</button> : <span className="muted small">Add a file to start.</span>)
                       : m.id === 'compare' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('compare')}>Compare {current.name.length > 28 ? 'this file' : current.name} with another version</button> : <span className="muted small">Add two versions to start.</span>)
+                      : m.id === 'images' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('images')}>Annotate or tidy pictures</button> : <span className="muted small">Add or paste a screenshot to start.</span>)
                       : m.id === 'sign' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('sign')}>Fill or sign {current.name.length > 28 ? 'this PDF' : current.name}</button> : <span className="muted small">Add a PDF to start.</span>)
                       : m.id === 'bundle' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('bundle')}>Start a bundle</button> : <span className="muted small">Add documents to start.</span>)
                       : m.id === 'pdf' ? (current ? <button type="button" className="btn primary sm" onClick={() => setModule('pdf')}>{current.type === 'pdf' ? `Open ${current.name.length > 28 ? 'this PDF' : current.name}` : 'Make a PDF from pictures'}</button> : <span className="muted small">Add a PDF or pictures to start.</span>)
