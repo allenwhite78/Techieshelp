@@ -27,7 +27,7 @@ export const ImprovementTasks: CollectionConfig = {
   admin: {
     group: 'Engagement',
     useAsTitle: 'itemId',
-    defaultColumns: ['itemType', 'itemId', 'reason', 'status', 'createdAt'],
+    defaultColumns: ['itemType', 'itemId', 'source', 'signal', 'severity', 'status', 'createdAt'],
     description: 'Reader feedback from “Was this useful? 👎”, reader reports, and the weekly site freshness check (guides, articles, cheat sheets, walkthroughs, tools). Work through them and set the status; the check closes its own tasks once the problem has gone.',
   },
   access: { read: botRead, create: ({ req: { user } }) => isEditor(user as U) || isFreshnessBot(user as U), update: botOwn, delete: isAdmin },
@@ -68,7 +68,7 @@ export const ImprovementTasks: CollectionConfig = {
         { name: 'evidence', type: 'json', admin: { description: 'What changed: old and new date or fingerprint, the failing command output, links.' } },
         { type: 'row', fields: [{ name: 'reports', type: 'number', defaultValue: 1, admin: { description: 'Reader reports merged into this task.' } }, { name: 'autoFixed', type: 'checkbox', admin: { description: 'The bot updated a permanently redirected source URL itself.' } }] },
         { name: 'contactEmail', type: 'email', admin: { description: 'Only if the reader chose to give one.' } },
-        { name: 'dedupeKey', type: 'text', index: true, admin: { readOnly: true, description: 'One open task per guide + step + signal.' } },
+        { name: 'dedupeKey', type: 'text', index: true, admin: { readOnly: true, description: 'One open task per guide and source page, or per guide, step and signal.' } },
       ],
     },
     {

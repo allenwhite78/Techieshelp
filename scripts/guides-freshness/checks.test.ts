@@ -1,10 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { checkCliCall, checkPsCall, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, recheckDue, reviewDue, robotsDisallows, setupProblem, stateOf, weekTitle, worksWithMajor } from './checks'
+import { checkCliCall, checkPsCall, citedTerms, classifyLink, compareFingerprint, fingerprint, isLandingPage, newMajor, normaliseDate, parseCli, parsePowerShell, planTasks, recheckDue, reviewDue, robotsDisallows, setupProblem, stableText, stateOf, weekTitle, worksWithMajor } from './checks'
 import { scopeBotUpdate, BotScopeError } from '../../src/guides/botScope'
 import { FIXTURE_GUIDE } from '../../src/guides/fixtures'
 import { mergeReport, parseReport } from '../../src/guides/report'
 
-const LEARN = (date: string) => `<html><head><meta name="ms.date" content="${date}" /><title>x</title></head><body><main><h1>Manage resource groups</h1><p>Text</p></main></body></html>`
+const BODY = 'A resource group is a container that holds related resources for an Azure solution. You decide which resources belong in it, based on what makes the most sense for your organisation. '.repeat(3)
+const PAGE = ({ date = '12/03/2026', updated = '3 December 2026', setting = 'Set Region to the location where the metadata is stored.', tail = 'Tags help you organise resources.' } = {}) =>
+  `<html><head><meta name="ms.date" content="${date}" /><title>x</title></head><body><nav>menu</nav><main><h1>Manage resource groups</h1><p>Last updated on ${updated}</p><p>${setting}</p><p>${BODY}</p><p>${tail}</p></main></body></html>`
+const TERMS = ['region', 'resource groups']
+const mark = (html: string, at: string, headers: Record<string, string> = {}, terms = TERMS) => fingerprint({ url: 'u', html, headers }, terms, at)!
+const OCT = '2026-10-01T00:00:00Z', NOV = '2026-11-10T00:00:00Z', DEC = '2026-12-21T05:30:00Z'
 
 describe('review due', () => {
   it('is due after the interval, or when never reviewed', () => {
@@ -22,33 +27,60 @@ describe('review due', () => {
 })
 
 describe('source fingerprints', () => {
-  it('reads Microsoft Learn ms.date (US order)', () => {
-    expect(fingerprint({ url: 'https://learn.microsoft.com/x', html: LEARN('12/03/2026') }, '2026-12-07T05:30:00Z')).toMatchObject({ kind: 'msDate', value: '2026-12-03' })
+  it('opens nothing when only the ETag or Last-Modified changed (21 Dec 2026)', () => {
+    const a = mark(PAGE(), NOV, { etag: '"v848S7"', 'last-modified': 'Mon, 14 Dec 2026 10:00:00 GMT' })
+    const b = mark(PAGE(), DEC, { etag: '"awMjFS"', 'last-modified': 'Mon, 21 Dec 2026 10:00:00 GMT' })
+    expect(compareFingerprint(a, b, OCT).outcome).toBe('same')
   })
-  it('falls back to "Last updated" text, ETag, Last-Modified, then a hash of the main text', () => {
-    expect(fingerprint({ url: 'u', html: '<main><p>Last updated 2026-11-20 UTC.</p></main>' })).toMatchObject({ kind: 'lastUpdated', value: '2026-11-20' })
-    expect(fingerprint({ url: 'u', html: '<main>x</main>', headers: { etag: '"abc"' } })).toMatchObject({ kind: 'etag', value: '"abc"' })
-    expect(fingerprint({ url: 'u', html: '<main>x</main>', headers: { etag: 'W/"weak"', 'last-modified': 'Tue, 01 Dec 2026 10:00:00 GMT' } })).toMatchObject({ kind: 'lastModified', value: '2026-12-01' })
-    const a = fingerprint({ url: 'u', html: '<main><p>Same words</p><script>var t=1</script></main>' })
-    const b = fingerprint({ url: 'u', html: '<nav>menu</nav><main><p>Same   words</p><script>var t=2</script></main>' })
-    expect(a.kind).toBe('hash')
-    expect(a.value).toBe(b.value)
+  it('opens nothing when only the page’s own date changed', () => {
+    expect(compareFingerprint(mark(PAGE(), NOV), mark(PAGE({ date: '12/21/2026', updated: 'December 21, 2026' }), DEC), OCT).outcome).toBe('same')
+  })
+  it('opens nothing when only counters, build ids or the AWS CLI version changed', () => {
+    const page = (stars: string, id: string, cli: string) => PAGE({ tail: `${stars} stars. Built from ${id}. AWS CLI ${cli} Command Reference. 3 days ago` })
+    expect(compareFingerprint(mark(page('61.2k', '3f9ac21', '2.32.1'), NOV), mark(page('61.9k', 'b07d44e', '2.33.0'), DEC), OCT).outcome).toBe('same')
+  })
+  it('keeps dates, versions and limits that are part of the content', () => {
+    expect(stableText('<main>Support ends on 14 October 2026. Requires release 1.31. Limit: 100 pulls per 6 hours.</main>')).toBe('support ends on 14 october 2026. requires release 1.31. limit: 100 pulls per 6 hours.')
+  })
+  it('opens a Low signal when the text changed away from anything the guide cites', () => {
+    const r = compareFingerprint(mark(PAGE(), NOV), mark(PAGE({ tail: 'Tags and locks help you organise and protect things.' }), DEC), OCT)
+    expect(r).toMatchObject({ outcome: 'changed', severity: 'low', changedOn: '2026-12-21' })
+  })
+  it('opens a Medium signal when the text next to a cited label changed, with the page’s own date', () => {
+    const r = compareFingerprint(mark(PAGE(), NOV), mark(PAGE({ date: '12/18/2026', setting: 'Set Region to the nearest paired location.' }), DEC), OCT)
+    expect(r).toMatchObject({ outcome: 'changed', severity: 'medium', changedOn: '2026-12-18' })
+  })
+  it('doesn’t call it Medium because the guide’s own steps changed', () => {
+    const r = compareFingerprint(mark(PAGE(), NOV), mark(PAGE({ tail: 'Something else entirely.' }), DEC, {}, ['tags']), OCT)
+    expect(r).toMatchObject({ outcome: 'changed', severity: 'low' })
+  })
+  it('takes an unchanged ETag as proof that nothing changed', () => {
+    const h = { etag: '"same"' }
+    expect(compareFingerprint(mark(PAGE(), NOV, h), mark(PAGE({ tail: 'A rotating tip of the day.' }), DEC, h), OCT).outcome).toBe('same')
+  })
+  it('re-baselines silently on the first run, after "Mark reviewed", and from the old header-based markers', () => {
+    const next = mark(PAGE({ tail: 'New words.' }), DEC)
+    expect(compareFingerprint(undefined, next, null).outcome).toBe('baseline')
+    expect(compareFingerprint(mark(PAGE(), NOV), next, '2026-12-01T00:00:00Z').outcome).toBe('baseline')
+    expect(compareFingerprint({ url: 'u', kind: 'etag', value: '"abc"', recordedAt: NOV }, next, OCT).outcome).toBe('baseline')
+  })
+  it('gives no marker for a page that came back in another language', () => {
+    expect(fingerprint({ url: 'u', html: PAGE().replace('<html>', '<html lang="zh-Hans">') })).toBeUndefined()
+    expect(fingerprint({ url: 'u', html: PAGE().replace('<html>', '<html class="x" lang="en-GB">') })).toBeDefined()
+  })
+  it('ignores a long-form "Updated on" stamp', () => {
+    expect(stableText('<main>Updated on Wed Dec 16 19:48:42 PST 2026 Focus Home</main>')).toBe('focus home')
+  })
+  it('gives no marker for a page with no readable text', () => {
+    expect(fingerprint({ url: 'u', html: '<main><div id="app"></div>Loading…</main>' })).toBeUndefined()
+  })
+  it('collects the labels and commands the steps use', () => {
+    expect(citedTerms([{ portal: { breadcrumb: [{ item: 'Resource groups' }], settings: [{ setting: 'Region', value: 'x' }] }, cli: { tool: 'az', code: 'az group create --name {{rg}} --location uksouth' }, powershell: 'New-AzResourceGroup -Name x' }]))
+      .toEqual(['--location', '--name', 'create', 'new-azresourcegroup', 'region', 'resource groups'])
   })
   it('normalises dates', () => {
     expect(normaliseDate('1/9/2027')).toBe('2027-01-09')
     expect(normaliseDate('2026-12-03T10:00:00Z')).toBe('2026-12-03')
-  })
-  it('flags a changed ms.date with the date it changed', () => {
-    const prev = fingerprint({ url: 'u', html: LEARN('11/02/2026') }, '2026-11-10T00:00:00Z')
-    const next = fingerprint({ url: 'u', html: LEARN('12/03/2026') }, '2026-12-07T00:00:00Z')
-    expect(compareFingerprint(prev, next, '2026-10-01T00:00:00Z')).toMatchObject({ outcome: 'changed', changedOn: '2026-12-03' })
-    expect(compareFingerprint(prev, prev, '2026-10-01T00:00:00Z').outcome).toBe('same')
-  })
-  it('re-baselines silently after "Mark reviewed" or the first run', () => {
-    const prev = fingerprint({ url: 'u', html: LEARN('11/02/2026') }, '2026-11-10T00:00:00Z')
-    const next = fingerprint({ url: 'u', html: LEARN('12/03/2026') }, '2026-12-07T00:00:00Z')
-    expect(compareFingerprint(prev, next, '2026-12-01T00:00:00Z').outcome).toBe('baseline')
-    expect(compareFingerprint(undefined, next, null).outcome).toBe('baseline')
   })
 })
 
@@ -106,6 +138,10 @@ aws s3 cp ./file.txt s3://bucket/ --sse AES256 && echo done`
     const aksHelp = 'Command\n    az aks create : Create a new managed Kubernetes cluster.\n\nArguments\n    --name -n [Required]\n    --tier\n    --enable-pod-security-policy [Deprecated] : Enable pod security policy.\n        Argument \'enable_pod_security_policy\' has been deprecated and will be removed in a future release.\n'
     expect(checkCliCall({ tool: 'az', words: ['aks', 'create'], flags: ['--name', '--tier'], line: 1 }, help({ 'aks create': aksHelp }))).toBeNull()
   })
+  it("doesn't flag an option because DEPRECATED is one of the values it accepts (oci secrets, 21 Dec 2026)", () => {
+    const text = 'Usage: oci secrets secret-bundle get [OPTIONS]\n\nOptions:\n  --secret-id TEXT  The OCID. [required]\n  --stage [CURRENT|DEPRECATED|LATEST|PENDING|PREVIOUS]\n  --stage [text] Accepted values are: CURRENT, DEPRECATED, LATEST, PENDING, PREVIOUS\n'
+    expect(checkCliCall({ tool: 'oci', words: ['secrets', 'secret-bundle', 'get'], flags: ['--secret-id', '--stage'], line: 1 }, help({ 'secrets secret-bundle get': text }))).toBeNull()
+  })
   it('still flags a deprecated option the guide uses', () => {
     const h = 'Command\n    az aks create : Create.\n\nArguments\n    --enable-pod-security-policy [Deprecated] : Enable pod security policy.\n'
     expect(checkCliCall({ tool: 'az', words: ['aks', 'create'], flags: ['--enable-pod-security-policy'], line: 1 }, help({ 'aks create': h }))).toMatchObject({ signal: 'cliDeprecated', detail: expect.stringMatching(/--enable-pod-security-policy/) })
@@ -151,11 +187,29 @@ describe('state and task de-duplication', () => {
     expect(stateOf([{ severity: 'low' }, { severity: 'medium' }])).toBe('needsReview')
     expect(stateOf([{ severity: 'medium' }, { severity: 'high' }])).toBe('broken')
   })
-  it('keeps one open task per guide + step + signal', () => {
-    const s = (step: string, signal: 'sourceChanged' | 'brokenLink') => ({ stepKey: step, signal, severity: 'medium' as const, detail: '', at: '' })
-    const plan = planTasks(7, [s('a', 'sourceChanged'), s('a', 'sourceChanged'), s('a', 'brokenLink'), s('b', 'sourceChanged')], [{ id: 99, dedupeKey: 'guide:7:a:sourceChanged' }])
-    expect(plan.update.map((u) => u.id)).toEqual([99])
-    expect(plan.create.map((c) => c.dedupeKey)).toEqual(['guide:7:a:brokenLink', 'guide:7:b:sourceChanged'])
+  const U = 'https://docs.example.com/a', V = 'https://docs.example.com/b'
+  const changed = (step: string, pageUrl: string, severity: 'low' | 'medium' = 'low') => ({ stepKey: step, signal: 'sourceChanged' as const, severity, detail: '', at: '', pageUrl })
+  const missing = (step: string) => ({ stepKey: step, signal: 'cliMissing' as const, severity: 'high' as const, detail: '', at: '' })
+  const ran = ['sourceChanged', 'brokenLink'] as const
+
+  it('keeps one open task per guide + page, listing its steps, and per step for the rest', () => {
+    const plan = planTasks('g', [changed('a', U), changed('b', U, 'medium'), changed('a', V), missing('a'), missing('b')], [{ id: 99, dedupeKey: `guide:g:sourceChanged:${U}`, signal: 'sourceChanged' }], { ran: [...ran] })
+    expect(plan.update).toMatchObject([{ id: 99, steps: ['a', 'b'], signal: { severity: 'medium' } }])
+    expect(plan.create.map((c) => c.dedupeKey)).toEqual([`guide:g:sourceChanged:${V}`, 'guide:g:a:cliMissing', 'guide:g:b:cliMissing'])
+    expect(plan.close).toEqual([])
+  })
+  it('closes a task when the page reads the same again, but not one it couldn’t check', () => {
+    const open = [{ id: 1, dedupeKey: `guide:g:sourceChanged:${U}`, signal: 'sourceChanged' }, { id: 2, dedupeKey: `guide:g:brokenLink:${V}`, signal: 'brokenLink' }]
+    expect(planTasks('g', [], open, { ran: [...ran], unchecked: [V] }).close.map((c) => c.id)).toEqual([1])
+    expect(planTasks('g', [], open, { ran: [...ran] }).close.map((c) => c.id)).toEqual([1, 2])
+  })
+  it('closes the older one-per-step tasks', () => {
+    expect(planTasks('g', [], [{ id: 5, dedupeKey: 'guide:g:step-one:sourceChanged', signal: 'sourceChanged' }], { ran: [...ran] }).close).toMatchObject([{ id: 5, why: expect.stringMatching(/older check/) }])
+  })
+  it('leaves review-due tasks, and CLI tasks when a CLI was missing, alone', () => {
+    const open = [{ id: 6, dedupeKey: 'guide:g:-:reviewDue', signal: 'reviewDue' }, { id: 7, dedupeKey: 'guide:g:a:cliMissing', signal: 'cliMissing' }]
+    expect(planTasks('g', [], open, { ran: [...ran] }).close).toEqual([])
+    expect(planTasks('g', [], open, { ran: [...ran, 'cliMissing'] }).close.map((c) => c.id)).toEqual([7])
   })
 })
 
