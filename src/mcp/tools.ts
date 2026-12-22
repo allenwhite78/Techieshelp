@@ -105,6 +105,17 @@ import * as Tokens from '../apps/TokenCounter.logic'
 import * as VmSizes from '../apps/VmSizes.logic'
 import * as VmSizeData from '../apps/VmSizes.data'
 import * as Ups from '../apps/Ups.logic'
+import * as Battery from '../apps/IotBattery.logic'
+import * as Lora from '../apps/LoraAirtime.logic'
+import * as Rf from '../apps/RfLink.logic'
+import * as IotData from '../apps/IotData.logic'
+import * as Modbus from '../apps/Modbus.logic'
+import * as Fibre from '../apps/LinkBudget.logic'
+import * as Capacity from '../apps/CapacityPlanner.logic'
+import * as Toil from '../apps/Toil.logic'
+import * as UnitCost from '../apps/UnitEconomics.logic'
+import * as SlaOla from '../apps/SlaOla.logic'
+import * as DataContract from '../apps/DataContract.logic'
 import { pluginChecks as homebridgePluginChecks } from '../apps/Homebridge.plugins'
 import { calendarData } from '../itcal/data'
 import importedCalendar from '../itcal/data/endoflife.json'
@@ -143,6 +154,8 @@ const isoMinute = z.string().regex(/^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2})?$/, 'use YY
 const textList = (what: string) => z.array(z.string()).default([]).describe(what)
 const notes = (title: string, xs: string[]) => (xs.length ? `\n${title}\n${xs.map((x) => `- ${x}`).join('\n')}` : '')
 const steps = (xs: string[]) => xs.map((x, i) => `${i + 1}. ${x}`).join('\n')
+/** The same details for each of P1 to P4. */
+const slaPriorities = <T extends z.ZodTypeAny>(t: T) => z.object({ P1: t, P2: t, P3: t, P4: t })
 /** One of a change-risk question's own answers, chosen by its wording. */
 const riskAnswer = (key: string) => {
   const q = ChangeRisk.QUESTIONS.find((x) => x.key === key)!
@@ -1913,6 +1926,334 @@ export const MCP_TOOLS: McpTool[] = [
       }
       const problems = LogQuery.validate(q)
       return lines(...LogQuery.PLATFORMS.filter((p) => a.platforms.includes(p.key)).map((p) => `# ${p.label} (${p.sub})\n${p.fn(q)}\n`), notes('Check:', problems) || null)
+    },
+  }),
+  tool({
+    name: 'estimate_battery_life',
+    slug: 'iot-battery-calculator',
+    title: 'IoT battery life',
+    description: 'Estimates how long a battery-powered sensor lasts from its sleep, active, transmit and receive currents and how often it reports; compares reporting intervals and battery types, and finds the interval needed for a target life.',
+    input: {
+      battery: z.enum(Battery.CELLS.map((c) => c.key) as [string, ...string[]]).default('er14505').describe(Battery.CELLS.map((c) => `${c.key}: ${c.name}`).join('; ')),
+      device: z.enum(Battery.PROFILES.map((p) => p.key) as [string, ...string[]]).default('lorawan').describe(`Typical currents to start from. ${Battery.PROFILES.map((p) => `${p.key}: ${p.label}`).join('; ')}`),
+      reportEveryMinutes: z.number().positive().max(525_600).default(15), batteries: z.number().int().min(1).max(100).default(1).describe('In parallel'), deratingPct: z.number().min(0).max(90).default(20).describe('Allowance for temperature, ageing and cut-off voltage'),
+      capacityMah: z.number().positive().optional().describe('Overrides the battery’s typical capacity'), sleepMicroamps: z.number().min(0).optional(), activeMilliamps: z.number().min(0).optional(), activeMs: z.number().min(0).optional(),
+      transmitMilliamps: z.number().min(0).optional(), transmitMs: z.number().min(0).optional(), receiveMilliamps: z.number().min(0).optional(), receiveMs: z.number().min(0).optional(),
+      targetYears: z.number().positive().max(50).optional(),
+    },
+    run: (a) => {
+      const cell = Battery.CELLS.find((c) => c.key === a.battery)!
+      const { intervalMin: _own, ...patch } = Battery.PROFILES.find((p) => p.key === a.device)!.patch
+      const i = merged<Battery.Inputs>({ ...Battery.DEFAULTS, ...patch, cell: cell.key, mAh: cell.mAh, selfPctYear: cell.selfPctYear, count: a.batteries, derate: a.deratingPct, intervalMin: a.reportEveryMinutes }, {
+        mAh: a.capacityMah, sleepUa: a.sleepMicroamps, activeMa: a.activeMilliamps, activeMs: a.activeMs, txMa: a.transmitMilliamps, txMs: a.transmitMs, rxMa: a.receiveMilliamps, rxMs: a.receiveMs,
+      })
+      if (i.activeMs + i.txMs + i.rxMs > i.intervalMin * 60_000) return fail('the device is awake for longer than the reporting interval')
+      const r = Battery.calculate(i)
+      const pct = (x: number) => `${Math.round(x * 100)}%`
+      const need = a.targetYears ? Battery.intervalFor(i, a.targetYears) : null
+      return lines(
+        `Estimated life: ${Battery.fmtLife(r.lifeYears)} on ${i.count > 1 ? `${i.count} × ` : ''}${cell.name}, reporting every ${Battery.fmtInterval(i.intervalMin)}`,
+        `Average current: ${Battery.fmtCurrent(r.avgUa)}. Usable capacity: ${n(r.usableMah, 0)} mAh.`,
+        `Where the charge goes: sleep ${pct(r.share.sleep)}, active ${pct(r.share.active)}, transmit ${pct(r.share.tx)}, receive ${pct(r.share.rx)}. Self-discharge takes ${pct(r.selfShare)} of the battery.`,
+        `Currents used: sleep ${n(i.sleepUa)} µA; active ${n(i.activeMa)} mA for ${n(i.activeMs)} ms; transmit ${n(i.txMa)} mA for ${n(i.txMs)} ms; receive ${n(i.rxMa)} mA for ${n(i.rxMs)} ms.`,
+        a.targetYears ? (need === null ? `A ${n(a.targetYears)}-year life isn’t possible: sleep current and self-discharge alone use the battery sooner.` : `For ${n(a.targetYears)} years, report no more often than every ${Battery.fmtInterval(need)}.`) : null,
+        notes('By reporting interval:', Battery.byInterval(i).filter((x) => i.activeMs + i.txMs + i.rxMs <= x.m * 60_000).map((x) => `${Battery.fmtInterval(x.m)}: ${Battery.fmtLife(x.r.lifeYears)}`)),
+        a.capacityMah ? null : notes('By battery:', Battery.byCell(i).map((x) => `${x.c.name}: ${Battery.fmtLife(x.r.lifeYears)}${x.r.pulseWarn ? ' (peak current is too high for it)' : ''}`)),
+        notes('Checks:', Battery.advice(i, r)) || null,
+      )
+    },
+  }),
+  tool({
+    name: 'lorawan_airtime',
+    slug: 'lorawan-airtime',
+    title: 'LoRaWAN airtime',
+    description: 'Works out LoRaWAN time on air for every data rate in a region, and which rates meet the payload, duty-cycle, dwell-time and The Things Network fair-use limits for a given payload and interval.',
+    input: {
+      region: z.enum(Lora.REGIONS.map((r) => r.key) as [string, ...string[]]).default('eu868').describe(Lora.REGIONS.map((r) => `${r.key}: ${r.label}`).join('; ')),
+      payloadBytes: z.number().int().min(0).max(242).describe('Application payload, without the LoRaWAN header'), sendEveryMinutes: z.number().positive().max(525_600).default(15),
+      macCommandBytes: z.number().int().min(0).max(15).default(0), confirmed: z.boolean().default(false), thingsNetwork: z.boolean().default(true).describe('Apply The Things Network fair-use limits; false for a private network'),
+    },
+    run: (a) => {
+      const region = Lora.REGIONS.find((r) => r.key === a.region)!
+      const plan: Lora.Plan = { payload: a.payloadBytes, fopts: a.macCommandBytes, intervalMin: a.sendEveryMinutes, confirmed: a.confirmed, ttn: a.thingsNetwork }
+      const { sf: _sf, bw: _bw, ...radio } = Lora.DEFAULT_RADIO
+      const rows = Lora.table(region, plan, radio)
+      const best = Lora.bestRate(rows)
+      const why = (r: Lora.Row) => [r.tooBig && `payload over ${r.maxPayload} bytes`, !r.dwellOk && 'over the dwell time', !r.dutyOk && 'over the duty cycle', !r.ttnOk && 'over TTN fair use'].filter(Boolean).join(', ')
+      return lines(
+        `${region.label}: ${a.payloadBytes} bytes every ${n(a.sendEveryMinutes)} minute(s)`,
+        best ? `Longest-range rate that meets every limit: DR${best.dr} (SF${best.sf}, ${best.bw} kHz), ${n(best.ms, 1)} ms on air` : 'No data rate meets every limit.', '',
+        '| Rate | Airtime | Airtime a day | Shortest gap by duty cycle | Result |', '|---|---|---|---|---|',
+        ...rows.map((r) => `| DR${r.dr} SF${r.sf}/${r.bw} | ${n(r.ms, 1)} ms | ${n(r.airPerDayS, 1)} s | ${r.minGapS === null ? 'no duty cycle' : `${n(r.minGapS, 1)} s`} | ${r.ok ? 'OK' : why(r)} |`),
+        notes('Checks:', Lora.advice(rows, plan, region)) || null, `\nRegion rules: ${region.note}`,
+      )
+    },
+  }),
+  tool({
+    name: 'rf_link_budget',
+    slug: 'rf-link-budget',
+    title: 'Radio link budget',
+    description: 'Radio link budget for LoRa, Bluetooth LE, Zigbee/Thread and Wi-Fi: EIRP against the UK/EU limit, received signal, margin at a distance and estimated range, allowing for the environment and walls.',
+    input: {
+      radio: z.enum(Rf.PRESETS.map((p) => p.key) as [string, ...string[]]).default('lora10').describe(Rf.PRESETS.map((p) => `${p.key}: ${p.label}`).join('; ')),
+      environment: z.enum(Rf.ENVIRONMENTS.map((e) => e.key) as [string, ...string[]]).default('suburban').describe(Rf.ENVIRONMENTS.map((e) => `${e.key}: ${e.label}`).join('; ')),
+      distanceMetres: z.number().positive().max(1_000_000), marginDb: z.number().min(0).max(60).default(10).describe('Spare signal you want'),
+      frequencyMhz: z.number().positive().optional(), transmitDbm: z.number().optional(), sensitivityDbm: z.number().max(0).optional(),
+      transmitAntennaDbi: z.number().default(2), transmitCableLossDb: z.number().min(0).default(0.5), receiveAntennaDbi: z.number().default(2), receiveCableLossDb: z.number().min(0).default(0.5),
+      walls: z.object({ glass: z.number().int().min(0).default(0), plasterboard: z.number().int().min(0).default(0), brick: z.number().int().min(0).default(0), concrete: z.number().int().min(0).default(0), metalCoatedGlass: z.number().int().min(0).default(0) }).default({ glass: 0, plasterboard: 0, brick: 0, concrete: 0, metalCoatedGlass: 0 }).describe('How many the signal passes through'),
+    },
+    run: (a) => {
+      const p = Rf.PRESETS.find((x) => x.key === a.radio)!
+      const s: Rf.Inputs = {
+        preset: p.key, freq: a.frequencyMhz ?? p.freq, tx: a.transmitDbm ?? p.tx, sens: a.sensitivityDbm ?? p.sens, txGain: a.transmitAntennaDbi, txLoss: a.transmitCableLossDb, rxGain: a.receiveAntennaDbi, rxLoss: a.receiveCableLossDb,
+        margin: a.marginDb, env: a.environment, distance: a.distanceMetres, glass: a.walls.glass, plaster: a.walls.plasterboard, brick: a.walls.brick, concrete: a.walls.concrete, lowe: a.walls.metalCoatedGlass,
+      }
+      const b = Rf.budget(s)
+      return lines(
+        `${p.label} at ${Rf.fmtDist(s.distance)}: ${b.linkMargin < 0 ? 'the link won’t work' : b.linkMargin < s.margin ? 'works, with less margin than you asked for' : 'works'} (margin ${n(b.linkMargin, 1)} dB)`,
+        `Received signal: ${Rf.dbm(b.rx)}; receiver sensitivity: ${Rf.dbm(s.sens)}`, `Path loss: ${n(b.pl, 1)} dB, including ${n(Rf.wallLoss(s))} dB for walls`,
+        `EIRP: ${Rf.dbm(b.eirp)}${b.limit ? ` (UK/EU limit for this band: ${b.limit} dBm)` : ''}`, `Estimated range with ${n(s.margin)} dB of margin: ${Rf.fmtDist(b.range)}`,
+        notes('Checks:', Rf.advice(s)) || null, '\nAn estimate from a path-loss model and typical sensitivities: survey the site before you buy.',
+      )
+    },
+  }),
+  tool({
+    name: 'estimate_iot_data',
+    slug: 'iot-data-volume',
+    title: 'IoT data volume',
+    description: 'Estimates the data a sensor fleet sends (payload, protocol, TLS and reconnects) per message, device and month, compares protocols, and sizes the storage with roll-ups.',
+    input: optionsFrom(IotData.DEFAULTS, { format: IotData.FORMATS.map((x) => x.k), proto: IotData.PROTOS.map((x) => x.k), engine: IotData.ENGINES.map((x) => x.k) }, {
+      devices: 'Default 500', interval: 'Seconds between readings (default 60)', batch: 'Readings per message', fields: 'Values per reading', custom: 'Bytes per reading, for format custom', proto: 'Protocol', qos: 'MQTT QoS 0 or 1 (for CoAP, 1 means confirmable)',
+      topic: 'MQTT topic length in characters', keepalive: 'MQTT keep-alive in seconds', reconnects: 'Reconnections per device per day', mtls: 'Devices use client certificates', engine: 'Where the data is stored',
+      rawDays: 'Days to keep raw readings', minDays: 'Days to keep one-minute roll-ups', hourDays: 'Days to keep hourly roll-ups',
+    }),
+    run: (a) => {
+      const s = merged(IotData.DEFAULTS, a)
+      if (s.devices < 1 || s.interval <= 0) return fail('devices and interval must be more than 0')
+      const r = IotData.calc(s)
+      const st = IotData.storage(s)
+      const b = IotData.fmtBytes
+      return lines(
+        `${n(s.devices)} device(s), a reading every ${n(s.interval)} s, ${IotData.PROTOS.find((p) => p.k === s.proto)!.label}`,
+        `Per message: ${b(r.m.total)} on the wire for ${b(r.m.payload)} of payload`, `Per device: ${b(r.deviceDay)} a day, ${b(r.deviceMonth)} a month`, `Fleet: ${b(r.fleetMonth)} and ${n(r.msgsMonthFleet, 0)} messages a month, ${IotData.fmtBps(r.fleetBps)} on average`,
+        `Sensor data as a share of all bytes sent: ${Math.round(r.efficiency * 100)}%`,
+        notes('Same data over each protocol, per device per month:', IotData.byProtocol(s).map((p) => `${p.label}: ${b(p.r.deviceMonth)}`)),
+        `\nStorage (${st.engine.label}): ${b(st.total)} once every retention period is full, or ${b(st.withoutRollups)} if raw readings were kept throughout`,
+        notes('Checks:', IotData.advice(s)) || null,
+      )
+    },
+  }),
+  tool({
+    name: 'decode_modbus',
+    slug: 'modbus-decoder',
+    title: 'Modbus decoder',
+    description: 'Decodes Modbus registers in all four byte and word orders (16, 32 and 64-bit integers and floats, text), or a captured RTU or TCP frame, checking the CRC and explaining exceptions.',
+    input: {
+      registers: z.string().max(20_000).default('').describe('Register values, for example "0x4148 0x0000" or "16712, 0"'), radix: z.enum(['hex', 'dec']).default('hex').describe('How the registers are written'),
+      frame: z.string().max(4_000).default('').describe('A whole RTU or TCP frame in hex, instead of registers'), expected: z.number().optional().describe('The value you expect, to find the byte order'),
+    },
+    run: ({ registers, radix, frame, expected }) => {
+      if (frame.trim()) {
+        const f = Modbus.decodeFrame(frame)
+        if (!('lines' in f)) return fail(f.error ?? 'that isn’t a Modbus frame')
+        return lines(`Modbus ${f.kind} frame${f.ok ? '' : ' (CRC doesn’t match: corrupted, incomplete, or not a Modbus frame)'}`, ...f.lines.map(([k, v]) => `${k}: ${v}`))
+      }
+      const { regs, error } = Modbus.parseRegisters(registers, radix)
+      if (error) return fail(error)
+      if (!regs.length) return fail('give registers or a frame')
+      const d = Modbus.decode(regs)
+      const f = (x: number | bigint | null) => (x === null ? '–' : typeof x === 'number' && !Number.isInteger(x) ? String(Number(x.toPrecision(7))) : String(x))
+      const near = (x: number | bigint | null) => expected !== undefined && x !== null && Math.abs(Number(x) - expected) <= Math.max(Math.abs(expected) * 0.005, 1e-9)
+      const hits = expected === undefined ? [] : [
+        ...d.int16.flatMap((x, k) => (near(x) ? [`register ${k + 1} as int16`] : near(d.uint16[k]!) ? [`register ${k + 1} as uint16`] : [])),
+        ...d.orders.flatMap((o) => (['float32', 'int32', 'uint32', 'float64', 'int64', 'uint64'] as const).filter((t) => near(o[t])).map((t) => `${t} in ${o.order} order`)),
+      ]
+      return lines(
+        `uint16: ${d.uint16.join(', ')}`, `int16: ${d.int16.join(', ')}`, `Text: ${d.ascii}`,
+        regs.length < 2 ? null : lines('', '| Order | float32 | int32 | uint32 |', '|---|---|---|---|', ...d.orders.map((o) => `| ${o.order} | ${f(o.float32)} | ${f(o.int32)} | ${f(o.uint32)} |`)),
+        regs.length < 4 ? null : lines('', '| Order | float64 | int64 | uint64 |', '|---|---|---|---|', ...d.orders.map((o) => `| ${o.order} | ${o.float64 === null ? '–' : String(o.float64)} | ${f(o.int64)} | ${f(o.uint64)} |`)),
+        expected === undefined ? null : `\n${hits.length ? `Matches ${n(expected)}: ${hits.join('; ')}` : `Nothing matches ${n(expected)}. Check for a scale factor (×10 or ×100) or a different start address.`}`,
+        regs.length > 2 ? '\n32 and 64-bit values start at the first register.' : null,
+      )
+    },
+  }),
+  tool({
+    name: 'build_modbus_request',
+    slug: 'modbus-decoder',
+    title: 'Modbus request frame',
+    description: 'Builds a Modbus read or write request as RTU (with CRC) and TCP frames in hex. Takes a wire address or a 40001-style reference, and encodes numbers into registers in the byte order you choose.',
+    input: {
+      unit: z.number().int().min(0).max(255).default(1), functionCode: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(15), z.literal(16)]).optional().describe('Worked out from the reference if you give one'),
+      address: z.number().int().min(0).max(65_535).optional().describe('Zero-based wire address'), reference: z.number().int().positive().optional().describe('40001-style reference, instead of the address'),
+      quantity: z.number().int().min(1).max(2000).default(1).describe('For reads'), values: z.array(z.number()).default([]).describe('For writes: values to write, or 0 and 1 for coils'),
+      valueType: z.enum(['int16', 'uint16', 'int32', 'uint32', 'float32', 'float64']).default('uint16'), order: z.enum(Modbus.ORDERS32.map((o) => o.key) as [Modbus.Order, ...Modbus.Order[]]).default('ABCD'),
+    },
+    run: (a) => {
+      const ref = a.reference === undefined ? null : Modbus.fromReference(a.reference)
+      if (a.reference !== undefined && !ref) return fail(`${a.reference} isn’t a Modbus reference. Holding registers start at 40001, input registers at 30001.`)
+      const address = a.address ?? ref?.address
+      if (address === undefined) return fail('give an address or a reference')
+      const coils = a.functionCode === 5 || a.functionCode === 15
+      const encoded = coils ? a.values.map((v) => [v ? 1 : 0]) : a.values.map((v) => Modbus.encode(v, a.valueType, a.order))
+      const bad = encoded.findIndex((x) => x === null)
+      if (bad >= 0) return fail(`${a.values[bad]} doesn’t fit in ${a.valueType}`)
+      const values = (encoded as number[][]).flat()
+      const fn = a.functionCode ?? (values.length ? (ref && ref.fn !== 3 ? null : values.length === 1 ? 6 : 16) : ref?.fn ?? 3)
+      if (fn === null) return fail(ref!.fn === 1 ? 'to write a coil, set functionCode to 5 (one) or 15 (several)' : `${ref!.table}s are read-only`)
+      if ((fn === 5 || fn === 6) && values.length > 1) return fail(`function ${fn} writes one ${fn === 5 ? 'coil' : 'register'}; use ${fn === 5 ? 15 : 16} for ${values.length}`)
+      if (fn === 5 && !values.length) return fail('give the value to write: 1 for on, 0 for off')
+      const req: Modbus.Req = { unit: a.unit, fn, address, quantity: a.quantity, values }
+      const rtu = Modbus.rtuFrame(req)
+      const tcp = Modbus.tcpFrame(req)
+      if (typeof rtu === 'string' || typeof tcp === 'string') return fail(String(typeof rtu === 'string' ? rtu : tcp))
+      return lines(
+        `Function ${fn} (${Modbus.FUNCTIONS[fn]}), unit ${a.unit}, wire address ${address}${ref ? ` (${ref.table} ${a.reference})` : ''}`, `RTU: ${Modbus.toHex(rtu)}`, `TCP: ${Modbus.toHex(tcp)}`,
+        values.length && !coils ? `Registers: ${values.map((v) => `0x${v.toString(16).toUpperCase().padStart(4, '0')}`).join(' ')} (${a.valueType}${a.valueType.endsWith('16') ? '' : `, ${a.order}`})` : null,
+        fn >= 5 ? '\nThis changes the device. Check the address against its manual, and test somewhere safe first.' : null,
+      )
+    },
+  }),
+  tool({
+    name: 'fibre_link_budget',
+    slug: 'link-budget-calculator',
+    title: 'Fibre link budget',
+    description: 'Checks a fibre run against an Ethernet optic: cable, connector and splice loss compared with the optic’s limit, and its reach on OM3, OM4, OM5 or OS2.',
+    input: {
+      optic: z.enum(Fibre.OPTICS.map((o) => o.id) as [string, ...string[]]).describe(Fibre.OPTICS.map((o) => `${o.id}: ${o.name}`).join('; ')), fibre: z.enum(['OM3', 'OM4', 'OM5', 'OS2']), metres: z.number().min(0).max(200_000),
+      connectors: z.number().int().min(0).max(100).default(2).describe('Mated pairs, including patch panels'), connectorLossDb: z.number().min(0).max(5).default(0.5), splices: z.number().int().min(0).max(500).default(0), spliceLossDb: z.number().min(0).max(5).default(0.3),
+    },
+    run: (a) => {
+      const i: Fibre.Inputs = { optic: a.optic, fibre: a.fibre, metres: a.metres, connectors: a.connectors, connLoss: a.connectorLossDb, splices: a.splices, spliceLoss: a.spliceLossDb }
+      const r = Fibre.calc(i)
+      return lines(
+        Fibre.verdict(r, i),
+        r.compatible ? `Loss: ${n(r.total)} dB (cable ${n(r.cable)}, connectors ${n(r.conn)}, splices ${n(r.splice)}) against a limit of ${n(r.budget)} dB` : null,
+        r.compatible ? `Length: ${n(a.metres)} m of ${n(r.reach)} m` : null,
+        r.compatible ? notes('Other optics that work on this run:', Fibre.OPTICS.filter((o) => o.id !== a.optic && Fibre.calc({ ...i, optic: o.id }).ok).map((o) => o.name)) || null : null,
+        '\nTypical limits: confirm against the transceiver’s datasheet, and test the installed link.',
+      )
+    },
+  }),
+  tool({
+    name: 'plan_capacity',
+    slug: 'capacity-planner',
+    title: 'Capacity plan',
+    description: 'Turns user numbers into requests per second, concurrency, instances per zone and bandwidth, checks what happens if a zone fails, and gives matching autoscaling settings.',
+    input: optionsFrom(Capacity.DEFAULTS, {}, {
+      users: 'Total users', activePct: '% active in the busiest hour', actionsPerHour: 'Page views or API calls per active user per hour', requestsPerAction: 'Back-end requests per action', peakFactor: 'Busiest minute compared with the busiest hour’s average',
+      latencyMs: 'Average time to serve a request', cpuMsPerRequest: 'CPU time per request, from a load test', targetCpu: '% CPU to run at', azs: 'Availability zones', nPlus: 'Spare instances', kbPerResponse: 'KB per response',
+    }),
+    run: (a) => {
+      const i = merged(Capacity.DEFAULTS, a)
+      if (Object.values(i).some((v) => v < 0) || i.cpuMsPerRequest <= 0 || i.vcpuPerInstance <= 0 || i.targetCpu <= 0 || i.targetCpu > 100) return fail('CPU time per request, vCPUs and target CPU must be more than 0, target CPU at most 100, and nothing can be negative')
+      i.azs = Math.max(1, Math.round(i.azs))
+      i.peakFactor = Math.max(1, i.peakFactor)
+      const r = Capacity.calculate(i)
+      const left = Object.keys(Capacity.DEFAULTS).filter((k) => a[k] === undefined)
+      return lines(
+        `Instances: ${r.instances} (${r.perAz} in each of ${i.azs} zone(s)); ${r.instancesForLoad} needed for the peak alone`, `Peak: ${n(r.peakRps, 0)} requests a second (average ${n(r.avgRps, 0)}), about ${n(r.concurrency, 0)} in progress at once`,
+        `Each instance handles ${n(r.rpsPerInstance, 0)} requests a second at ${n(i.targetCpu)}% CPU`, `CPU at peak: ${n(r.utilisationAtPeak, 0)}%${Number.isFinite(r.afterLoss) ? `, or ${n(r.afterLoss, 0)}% if a zone fails` : ''}`, `Outbound bandwidth at peak: ${n(r.bandwidthMbps, 0)} Mbit/s`,
+        notes('Checks:', r.warnings) || null, '', Capacity.scaling(i, r),
+        left.length ? `\nAssumed, because you didn’t say: ${left.map((k) => `${k} ${n(i[k as keyof Capacity.Inputs])}`).join(', ')}. CPU time per request matters most: measure it with a load test.` : null,
+      )
+    },
+  }),
+  tool({
+    name: 'rank_automation',
+    slug: 'toil-roi-calculator',
+    title: 'Automation payback',
+    description: 'Ranks repetitive tasks by what automating them returns: hours saved, payback, and net saving after 1 and 3 years, counting mistakes, interruptions and upkeep. Also gives the team’s share of time spent on toil.',
+    input: {
+      hourlyRate: z.number().min(0).default(45).describe('Cost of an hour, in pounds'), teamSize: z.number().positive().max(10_000).default(5), hoursPerWeek: z.number().positive().max(100).default(37.5),
+      tasks: z.array(z.object({
+        name: z.string().min(1), timesPerMonth: z.number().min(0), minutesEach: z.number().min(0), errorPct: z.number().min(0).max(100).default(0).describe('% of runs that go wrong'), minutesToFixError: z.number().min(0).default(0),
+        hoursToAutomate: z.number().min(0), upkeepHoursPerMonth: z.number().min(0).default(0.5), coveragePct: z.number().min(0).max(100).default(100).describe('% of the work automation would do'), interrupts: z.boolean().default(false).describe('Pulls people off other work'),
+      })).min(1).max(100),
+      format: z.enum(['markdown', 'csv']).default('markdown'),
+    },
+    run: ({ hourlyRate, teamSize, hoursPerWeek, tasks, format }) => {
+      const p: Toil.Plan = { rate: hourlyRate, teamSize, hoursPerWeek, tasks: tasks.map((t) => ({ name: t.name, perMonth: t.timesPerMonth, minutes: t.minutesEach, errorPct: t.errorPct, fixMinutes: t.minutesToFixError, buildHours: t.hoursToAutomate, upkeepHours: t.upkeepHoursPerMonth, coverage: t.coveragePct, interrupt: t.interrupts })) }
+      return format === 'csv' ? Toil.csv(p) : lines(Toil.markdown(p), notes('Checks:', Toil.checks(p).map((c) => c.text)) || null)
+    },
+  }),
+  tool({
+    name: 'cloud_unit_cost',
+    slug: 'unit-economics-calculator',
+    title: 'Cloud unit economics',
+    description: 'Works out cloud cost per customer, order or other unit, splits it into fixed and variable cost, projects it as volume grows, and finds the volume needed to reach a target.',
+    input: {
+      unit: z.string().min(1).max(60).default('customer').describe('Singular, for example "order"'), volumePerMonth: z.number().positive(), growthPctPerMonth: z.number().min(-50).max(100).default(0), months: z.number().int().min(1).max(60).default(12), currency: z.string().max(3).default('£'), targetPerUnit: z.number().min(0).default(0),
+      costs: z.array(z.object({ service: z.string().min(1), monthly: z.number().min(0), fixedPct: z.number().min(0).max(100).default(50).describe('% that doesn’t change with volume') })).min(1).max(100),
+    },
+    run: (a) => {
+      const i: UnitCost.Inputs = { unit: a.unit, volume: a.volumePerMonth, growthPct: a.growthPctPerMonth, months: a.months, currency: a.currency, target: a.targetPerUnit, lines: a.costs }
+      const r = UnitCost.calc(i)
+      const m = (v: number) => `${a.currency}${v.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+      const every = a.months > 12 ? Math.ceil(a.months / 12) : 1
+      return lines(
+        `${m(r.now)} per ${a.unit} now (${m(r.fixedPerUnit)} fixed, ${m(r.varPerUnit)} variable), from ${m(r.total)} a month`, notes('What it means:', UnitCost.insight(i, r)), '',
+        '| Service | A month | Per unit | Share |', '|---|---|---|---|', ...r.perLine.map((l) => `| ${l.service} | ${m(l.monthly)} | ${m(l.perUnit)} | ${n(l.share, 0)}% |`),
+        a.growthPctPerMonth ? lines('', '| Month | Volume | Cost | Per unit |', '|---|---|---|---|', ...r.proj.filter((p) => p.month % every === 0 || p.month === a.months).map((p) => `| ${p.month} | ${n(p.volume, 0)} | ${m(p.cost)} | ${m(p.unitCost)} |`)) : null,
+      )
+    },
+  }),
+  tool({
+    name: 'build_sla',
+    slug: 'sla-ola-builder',
+    title: 'SLA and OLAs',
+    description: 'Writes a service level agreement with availability, priorities and service credits, plus an operational level agreement for each internal team and supplier, and checks that their times fit inside what the SLA promises.',
+    input: {
+      service: z.string().min(1), provider: z.string().default('IT'), customer: z.string().default(''), hours: z.enum(['24x7', 'business', 'extended']).default('business').describe('business: Monday to Friday; extended: every day'),
+      dayStart: z.string().regex(/^\d{2}:\d{2}$/, 'use HH:MM').default('08:00'), dayEnd: z.string().regex(/^\d{2}:\d{2}$/, 'use HH:MM').default('18:00'), availabilityPct: z.number().min(0).max(100).default(99.5), maintenanceHoursPerMonth: z.number().min(0).default(4), maintenanceWindow: z.string().default('by agreement'),
+      priorities: slaPriorities(z.object({ responseMinutes: z.number().positive(), resolveHours: z.number().positive(), withinTargetPct: z.number().min(1).max(100).default(95), clock: z.enum(['24x7', 'service']).default('service').describe('service: counts service hours only') })).optional().describe('Leave out for typical targets'),
+      teams: z.array(z.object({ name: z.string().min(1), kind: z.enum(['triage', 'resolver', 'supplier']), hours: z.enum(['24x7', 'business', 'extended']).default('business'), priorities: slaPriorities(z.object({ responseMinutes: z.number().min(0), resolveHours: z.number().min(0) })) })).max(20).default([]),
+      credits: z.array(z.object({ belowPct: z.number().min(0).max(100), creditPct: z.number().min(0).max(100) })).default([]), exclusions: textList('What doesn’t count'), reviewMonths: z.number().int().min(1).max(60).default(12),
+    },
+    run: (a) => {
+      const byPri = <T,>(f: (p: SlaOla.Pri) => T) => Object.fromEntries(SlaOla.PRIS.map((p) => [p, f(p)])) as Record<SlaOla.Pri, T>
+      const s: SlaOla.Spec = {
+        service: a.service, provider: a.provider, customer: a.customer, hours: a.hours, dayStart: a.dayStart, dayEnd: a.dayEnd, availability: a.availabilityPct, maintenanceHours: a.maintenanceHoursPerMonth, maintenanceWindow: a.maintenanceWindow,
+        targets: a.priorities ? byPri((p) => { const t = a.priorities![p]; return { response: t.responseMinutes, resolve: t.resolveHours, pct: t.withinTargetPct, clock: t.clock } }) : SlaOla.EMPTY.targets,
+        teams: a.teams.map((t) => ({ name: t.name, kind: t.kind, hours: t.hours, targets: byPri((p) => ({ response: t.priorities[p].responseMinutes, resolve: t.priorities[p].resolveHours })) })),
+        credits: a.credits.map((c) => ({ below: c.belowPct, credit: c.creditPct })), exclusions: a.exclusions.join('\n'), reviewMonths: a.reviewMonths,
+      }
+      if (s.hours !== '24x7' && SlaOla.hoursPerWeek(s.hours, s.dayStart, s.dayEnd) <= 0) return fail('the service day must end after it starts')
+      return lines(SlaOla.sla(s), ...s.teams.map((t) => SlaOla.ola(s, t)), notes('Checks:', SlaOla.checks(s).map((c) => c.text)) || null)
+    },
+  }),
+  tool({
+    name: 'build_data_contract',
+    slug: 'data-contract-generator',
+    title: 'Data contract',
+    description: 'Writes a data contract in the Open Data Contract Standard (YAML) from a CREATE TABLE statement or sample data, with ownership, service levels and quality rules. Can also write dbt tests, SQL checks or a readable page, and flags likely personal data.',
+    input: {
+      name: z.string().min(1), schema: z.string().min(1).max(500_000).describe('A CREATE TABLE statement, or sample CSV, JSON or NDJSON'), table: z.string().default('').describe('Defaults to the name'), location: z.string().default('').describe('Database and schema, or bucket path'),
+      server: z.enum(['postgres', 'snowflake', 'bigquery', 'databricks', 's3', 'sqlserver', 'redshift']).default('postgres'), version: z.string().default('1.0.0'), status: z.enum(['draft', 'active', 'deprecated']).default('draft'), domain: z.string().default(''), product: z.string().default(''),
+      purpose: z.string().default(''), usage: z.string().default(''), limitations: z.string().default(''), owner: z.string().default(''), ownerEmail: z.string().default(''), steward: z.string().default(''), support: z.string().default(''),
+      freshnessHours: z.number().min(0).default(24), schedule: z.string().default(''), retentionDays: z.number().int().min(0).default(0), availabilityPct: z.number().min(0).max(100).default(99.5), consumers: textList('Who uses it'),
+      columns: z.array(z.object({ name: z.string().min(1), description: z.string().optional(), classification: z.enum(DataContract.CLASSES).optional(), personalData: z.boolean().optional(), required: z.boolean().optional(), unique: z.boolean().optional(), primaryKey: z.boolean().optional(), allowed: z.array(z.string()).optional() })).default([]).describe('Details to add to columns found in the schema'),
+      rules: z.array(z.object({ kind: z.enum(['rowcount', 'nulls', 'unique', 'allowed', 'range', 'fresh', 'sql']), column: z.string().default(''), value: z.string().default('').describe('rowcount: at least; nulls: at most; range: 0..100; fresh: hours; sql: the query'), severity: z.enum(['error', 'warning']).default('error'), description: z.string().default('') })).default([]),
+      output: z.enum(['odcs', 'dbt', 'sql', 'markdown']).default('odcs'), standard: z.enum(DataContract.ODCS_VERSIONS).default('v3.2.0'),
+    },
+    run: (a) => {
+      const got = DataContract.importColumns(a.schema)
+      if (got.error || !got.columns.length) return fail(got.error ?? 'no columns found in the schema')
+      const unknown = a.columns.find((c) => !got.columns.some((g) => g.name.toLowerCase() === c.name.toLowerCase()))
+      if (unknown) return fail(`"${unknown.name}" isn’t a column in the schema: ${got.columns.map((c) => c.name).join(', ')}`)
+      const columns = got.columns.map((g) => {
+        const c = a.columns.find((x) => x.name.toLowerCase() === g.name.toLowerCase())
+        if (!c) return g
+        const pk = c.primaryKey ?? g.pk
+        return merged(g, { description: c.description, classification: c.classification, pii: c.personalData, pk, required: c.required ?? (pk || g.required), unique: c.unique ?? (pk || g.unique), allowed: c.allowed?.join(', ') })
+      })
+      const slug = (x: string) => x.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+      const s: DataContract.Spec = {
+        name: a.name, id: [a.domain, a.name].filter(Boolean).map(slug).join('-'), version: a.version, status: a.status, domain: a.domain, product: a.product, purpose: a.purpose, usage: a.usage, limitations: a.limitations, owner: a.owner, ownerEmail: a.ownerEmail,
+        steward: a.steward, support: a.support, server: a.server, location: a.location, table: a.table || slug(a.name).replace(/-/g, '_'), freshnessHours: a.freshnessHours, schedule: a.schedule, retentionDays: a.retentionDays, availability: String(a.availabilityPct), columns, rules: a.rules, consumers: a.consumers.join('\n'),
+      }
+      const body = { odcs: () => DataContract.yaml(s, undefined, a.standard), dbt: () => DataContract.dbt(s), sql: () => DataContract.sqlChecks(s), markdown: () => DataContract.markdown(s) }[a.output]()
+      const pii = columns.filter((c) => c.pii).map((c) => c.name)
+      return lines(body, notes('Checks:', DataContract.checks(s).map((c) => c.text)) || null, pii.length ? `\nMarked as personal data, partly from column names: ${pii.join(', ')}. Confirm each one.` : null, /^\s*create\s/i.test(a.schema) ? null : '\nTypes and required columns were worked out from the sample: check them against the real table, and check that the examples are safe to share.')
     },
   }),
 ]
