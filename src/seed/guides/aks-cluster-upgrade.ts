@@ -23,6 +23,7 @@ const S = {
   upgrade: { title: 'Upgrade an Azure Kubernetes Service (AKS) cluster (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/aks/upgrade-aks-cluster' },
   nodePools: { title: 'Upgrade node pools in Azure Kubernetes Service (AKS) (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/aks/upgrade-node-pools' },
   rolling: { title: 'Customize rolling upgrades for AKS node pools (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/aks/upgrade-aks-node-pools-rolling' },
+  fieldSelectors: { title: 'Field selectors (Kubernetes documentation)', url: 'https://kubernetes.io/docs/concepts/overview/working-with-objects/field-selectors/' },
   breaking: { title: 'Stop AKS cluster upgrades automatically on API breaking changes (Microsoft Learn)', url: 'https://learn.microsoft.com/azure/aks/stop-cluster-upgrade-api-breaking-changes' },
 }
 
@@ -84,7 +85,7 @@ export const aksClusterUpgrade: GuideSeed = {
       diagramFocus: ['cp'],
       why: 'get-upgrades lists the versions this cluster can move to. Unless it’s on an AKS long-term support version, it must go up one minor version at a time.',
       cli: { tool: 'az', code: 'az aks get-upgrades --resource-group {{resourceGroup}} --name {{clusterName}} --output table' },
-      watchOut: 'If the version you want isn’t listed, you may need to go through the minor version in between first.',
+      watchOut: 'If the version you want isn’t listed, you may need to go through the minor version in between first. If the cluster is already on an unsupported version, upgrade the whole cluster at once (leave out --control-plane-only in the next step): Microsoft doesn’t support a control-plane-only upgrade there.',
       verify: { expected: '{{toVersion}} appears in the list of available upgrades.' },
       rollback: 'Nothing has changed yet.',
       sources: [S.upgrade],
@@ -116,11 +117,11 @@ export const aksClusterUpgrade: GuideSeed = {
       title: 'Upgrade each node pool',
       diagramFocus: ['pool', 'cp'],
       why: 'Each node pool must stay within two minor versions of the control plane and can’t be newer than it. Upgrade the pools one at a time and wait for each to finish: its provisioningState goes from Upgrading to Succeeded.',
-      cli: { tool: 'az', code: 'az aks nodepool upgrade \\\n    --resource-group {{resourceGroup}} \\\n    --cluster-name {{clusterName}} \\\n    --name {{nodePool}} \\\n    --kubernetes-version {{toVersion}} \\\n    --no-wait\n\naz aks nodepool list --resource-group {{resourceGroup}} --cluster-name {{clusterName}} \\\n    --query "[].{Name:name,Version:orchestratorVersion,State:provisioningState}" --output table\n\nkubectl get events --field-selector reason=Drain,reason=Surge,reason=Upgrade' },
+      cli: { tool: 'az', code: 'az aks nodepool upgrade \\\n    --resource-group {{resourceGroup}} \\\n    --cluster-name {{clusterName}} \\\n    --name {{nodePool}} \\\n    --kubernetes-version {{toVersion}} \\\n    --no-wait\n\naz aks nodepool list --resource-group {{resourceGroup}} --cluster-name {{clusterName}} \\\n    --query "[].{Name:name,Version:orchestratorVersion,State:provisioningState}" --output table\n\nkubectl get events -A | grep -E "Drain|Surge|Upgrade"' },
       watchOut: 'If the drain timeout runs out while pods are still running, the upgrade stops. Find the pod that won’t move (often a too-strict pod disruption budget), fix it, then run the upgrade again to resume.',
       verify: { expected: 'Each pool shows Version {{toVersion}} and State Succeeded.' },
       rollback: 'Node pools can’t be downgraded either. A failed pool can be upgraded again once the cause is fixed.',
-      sources: [S.nodePools, S.rolling],
+      sources: [S.nodePools, S.rolling, S.fieldSelectors],
     },
     {
       key: 'check',
@@ -155,5 +156,5 @@ export const aksClusterUpgrade: GuideSeed = {
   ],
   status: 'published',
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 21 Dec 2026 by build chat 2 (C2 proposal round 2, batch D) under the label-to-source check, roles sourced. Sources: Learn’s Upgrade an AKS cluster, Upgrade node pools, Customize rolling upgrades, and Stop AKS cluster upgrades on API breaking changes. Not run: no Azure subscription here; CI checks the az commands against the CLI’s help. Ours, not Microsoft’s: the State column in the nodepool list query (provisioningState is named on the node pools page), the kubectl get pods filter, a new cluster as the only way back, and the watch-outs about turning auto-upgrade back on and about quota scaling with surge.',
+  reviewNotes: 'Written 21 Dec 2026 by build chat 2 (C2 proposal round 2, batch D) under the label-to-source check, roles sourced. Sources: Learn’s Upgrade an AKS cluster, Upgrade node pools, Customize rolling upgrades, and Stop AKS cluster upgrades on API breaking changes. Not run: no Azure subscription here; CI checks the az commands against the CLI’s help. Ours, not Microsoft’s: the State column in the nodepool list query (provisioningState is named on the node pools page), the kubectl get pods filter, a new cluster as the only way back, and the watch-outs about turning auto-upgrade back on and about quota scaling with surge. Rechecked 22 Dec 2026 (re-audit round 10, whole batch): Microsoft’s kubectl get events line joins three reasons with commas, which Kubernetes reads as “all of these”, so it can’t match anything; we use grep instead. Added the unsupported-version case. Microsoft’s pages disagree on how far node pools may lag (two minor versions on the node pools page, three from 1.28 on the cluster page); we keep the stricter two.',
 }
