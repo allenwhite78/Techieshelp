@@ -4,6 +4,7 @@
  */
 import type { App, Article, Category, Walkthrough } from '@/payload-types'
 import { TOOL_REFERENCE_MD } from '@/apps/referenceMarkdown'
+import { aboutMarkdown, aboutTool } from '@/apps/about'
 import { absoluteUrl } from './site'
 import { trustFor } from './trust'
 import { contentDate } from './contentDate'
@@ -39,6 +40,7 @@ export function toolMarkdown(app: App, reading: { slug?: string | null; title: s
     app.body && `## The guide\n\n${lexicalToMarkdown(app.body).replace(/^## /gm, '### ')}`,
     faqsMd(app.faqs),
     related.length && ['## Related tools', ...related.map((r) => `- [${r.name}](${absoluteUrl(`/apps/${r.slug}`)}): ${r.tagline}`)].join('\n'),
+    (app.status === 'live' || app.status === 'beta') && aboutMarkdown(aboutTool(app.component), app.slug === 'it-deadline-calendar' ? 'About this studio' : undefined),
     footer(path, contentDate(app)),
   ])
 }

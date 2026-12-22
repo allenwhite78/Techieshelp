@@ -2283,6 +2283,24 @@ body:has(.not-found) aside[aria-label='Advertisement'] { display: none; }
 .section.home-studios { padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(32px, 4vw, 56px); }
 .home-studios .section-head { margin-bottom: 18px; }
 .home-studios h2 { font-size: clamp(26px, 3vw, 36px); }
+/* "About this tool" (Chalks, 22 Dec 2026): quiet, open on wider screens, closed to start with on phones. */
+.about-panel { margin: 32px 0 0; border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 18px; font-size: 15px; }
+.about-panel summary { cursor: pointer; }
+.about-panel summary h2 { display: inline; margin: 0; font-size: 17px; letter-spacing: 0; }
+.about-panel dl { margin: 12px 0 0; display: grid; gap: 10px; }
+.about-panel dl > div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 4px 16px; }
+.about-panel dt { color: var(--text-2); }
+.about-panel dd { margin: 0; }
+.about-panel ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.about-panel a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .about-panel dl > div { grid-template-columns: 1fr; } }
+@supports selector(::details-content) {
+  @media (min-width: 641px) {
+    .about-panel::details-content { content-visibility: visible; height: auto; }
+    .about-panel summary { list-style: none; pointer-events: none; }
+    .about-panel summary::-webkit-details-marker { display: none; }
+  }
+}
 /* Studios on the home page (Chalks, 22 Dec 2026): one large card per live app studio, then a row for the monthly pages. */
 .home-studios-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .home-studio { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--line-2); border-radius: 14px; overflow: hidden; background: var(--surface); color: var(--text); transition: border-color 0.2s, transform 0.2s; }

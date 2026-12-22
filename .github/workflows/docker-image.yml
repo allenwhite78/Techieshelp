@@ -26,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0 # the About panel's release history reads every commit
 
       - name: Test
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -36,6 +38,8 @@ jobs:
         env:
           ONNXRUNTIME_NODE_INSTALL: skip
       - run: npx vitest run
+      # "About this tool": release history from git, and today as the day the tests last passed (they just have).
+      - run: node scripts/about/generate.mjs --tested "$(date -u +%F)"
       - run: npm run lint
 
       # Cheat sheet PDFs (A4 + US Letter) and print-preview thumbnails, rendered here and shipped in the

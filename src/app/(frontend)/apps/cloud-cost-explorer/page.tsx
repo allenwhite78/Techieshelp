@@ -1,3 +1,5 @@
+import AboutPanel from '@/apps/about/AboutPanel'
+import { aboutTool } from '@/apps/about'
 import type { Metadata } from 'next'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
@@ -124,6 +126,8 @@ export default function CloudCostExplorerLanding() {
         <h2 className="sub" id="faqs">Questions</h2>
         <Faq items={c.faqs} />
       </section>
+
+      <AboutPanel about={aboutTool('studio:cloud-costs')} heading="About this studio" />
 
       <p className="ds-cta">
         <StudioLaunch href={`${COST_APP_PATH}#sample`} source="landing" className="btn primary">Try it with sample data →</StudioLaunch>

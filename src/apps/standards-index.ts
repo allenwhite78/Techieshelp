@@ -1,0 +1,20 @@
+/**
+ * The standards and versions each tool implements or was checked against, for the "About this tool" panel. Keyed like
+ * TOOL_SOURCES (the component key), plus the studios. List only what the code really does; a tool that isn't here has no
+ * "Standards and versions" row. Add a STANDARDS export beside the tool's SOURCES, then a line here.
+ */
+import { STANDARDS as Cvss } from './Cvss.logic'
+import { STANDARDS as DataContract } from './DataContract.logic'
+import { STANDARDS as DataProduct } from './DataProduct.logic'
+import { STANDARDS as EmailAuth } from './EmailAuth.logic'
+import { STANDARDS as UuidUlid } from './UuidUlid.logic'
+
+export const TOOL_STANDARDS: Record<string, string[]> = {
+  'cvss-calculator': Cvss,
+  'data-contract-generator': DataContract,
+  'data-product-canvas': DataProduct,
+  'email-auth-records': EmailAuth,
+  'uuid-ulid-tool': UuidUlid,
+  'studio:diagram': ['ArchiMate 3.2', 'ArchiMate 4', 'C4 model'],
+  'studio:cloud-costs': ['FOCUS 1.0–1.5', 'AWS CUR 2.0'],
+}

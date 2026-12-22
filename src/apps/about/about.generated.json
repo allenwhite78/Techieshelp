@@ -1,0 +1,1554 @@
+{
+ "cidr-planner": {
+  "file": "src/apps/CidrPlanner.tsx",
+  "released": "2026-12-03",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Mask table, worked examples, FAQs"
+   }
+  ]
+ },
+ "log-sanitizer": {
+  "file": "src/apps/LogSanitizer.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "cron-generator": {
+  "file": "src/apps/CronGenerator.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "config-formatter": {
+  "file": "src/apps/ConfigFormatter.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "copy-command-builder": {
+  "file": "src/apps/CopyCommandBuilder.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "sla-calculator": {
+  "file": "src/apps/SlaCalculator.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "overlap-checker": {
+  "file": "src/apps/OverlapChecker.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "email-auth-records": {
+  "file": "src/apps/EmailAuth.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "cert-toolkit": {
+  "file": "src/apps/CertToolkit.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "header-analyzer": {
+  "file": "src/apps/HeaderAnalyzer.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-11",
+    "text": "Show me how this email was checked"
+   }
+  ]
+ },
+ "security-headers": {
+  "file": "src/apps/SecurityHeaders.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "cloud-naming": {
+  "file": "src/apps/CloudNaming.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "m365-licences": {
+  "file": "src/apps/M365Licences.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "llm-cost": {
+  "file": "src/apps/LlmCost.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Current models, prices and rules, with official sources"
+   }
+  ]
+ },
+ "powershell-builder": {
+  "file": "src/apps/PowerShellBuilder.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-16",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "windows-errors": {
+  "file": "src/apps/WinErrors.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "ca-planner": {
+  "file": "src/apps/CaPlanner.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Figures checked against official sources, with corrections"
+   }
+  ]
+ },
+ "adr-generator": {
+  "file": "src/apps/AdrGenerator.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "ha-dr-planner": {
+  "file": "src/apps/HaDrPlanner.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "well-architected": {
+  "file": "src/apps/WellArchitected.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "vmware-exit": {
+  "file": "src/apps/VmwareExit.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "tco-calc": {
+  "file": "src/apps/TcoCalc.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "compliance-mapper": {
+  "file": "src/apps/Compliance.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Official sources added, with corrections"
+   }
+  ]
+ },
+ "jwt-decoder": {
+  "file": "src/apps/Jwt.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "regex-tester": {
+  "file": "src/apps/Regex.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "hash-suite": {
+  "file": "src/apps/Hash.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "timestamp-converter": {
+  "file": "src/apps/Timestamp.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "password-generator": {
+  "file": "src/apps/Password.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "chmod-calculator": {
+  "file": "src/apps/Chmod.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "port-lookup": {
+  "file": "src/apps/Ports.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "ipv6-planner": {
+  "file": "src/apps/Ipv6.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "ldap-filter-builder": {
+  "file": "src/apps/Ldap.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "systemd-generator": {
+  "file": "src/apps/Systemd.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "raid-calculator": {
+  "file": "src/apps/Raid.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "ups-estimator": {
+  "file": "src/apps/Ups.tsx",
+  "released": "2026-12-04",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "cvss-calculator": {
+  "file": "src/apps/Cvss.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "backup-calculator": {
+  "file": "src/apps/Backup.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "config-diff": {
+  "file": "src/apps/Diff.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "egress-estimator": {
+  "file": "src/apps/Egress.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "reservation-breakeven": {
+  "file": "src/apps/Reservation.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "vm-rightsizing": {
+  "file": "src/apps/Rightsize.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "cloud-selector": {
+  "file": "src/apps/CloudSelector.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "db-selector": {
+  "file": "src/apps/DbSelector.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "firewall-translator": {
+  "file": "src/apps/Firewall.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "iam-blueprint": {
+  "file": "src/apps/Iam.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "ir-playbooks": {
+  "file": "src/apps/Playbooks.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "integration-advisor": {
+  "file": "src/apps/Integration.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "ioc-extractor": {
+  "file": "src/apps/IocExtractor.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "mtu-mss-calculator": {
+  "file": "src/apps/MtuMss.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "bandwidth-calculator": {
+  "file": "src/apps/Bandwidth.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "uuid-ulid-tool": {
+  "file": "src/apps/UuidUlid.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "http-reference": {
+  "file": "src/apps/HttpReference.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "kubernetes-yaml-generator": {
+  "file": "src/apps/K8sYaml.tsx",
+  "released": "2026-12-04",
+  "changes": []
+ },
+ "docker-compose-builder": {
+  "file": "src/apps/DockerCompose.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "dns-record-generator": {
+  "file": "src/apps/DnsRecords.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "windows-event-id-lookup": {
+  "file": "src/apps/EventIds.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "logrotate-generator": {
+  "file": "src/apps/Logrotate.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "linux-acl-builder": {
+  "file": "src/apps/LinuxAcl.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "gitignore-generator": {
+  "file": "src/apps/Gitignore.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "password-policy-checker": {
+  "file": "src/apps/PasswordPolicy.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "phishing-triage-checklist": {
+  "file": "src/apps/PhishingTriage.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "storage-iops-calculator": {
+  "file": "src/apps/StorageIops.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "power-cooling-calculator": {
+  "file": "src/apps/PowerCooling.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "capacity-planner": {
+  "file": "src/apps/CapacityPlanner.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "raci-matrix-builder": {
+  "file": "src/apps/Raci.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "iac-snippet-generator": {
+  "file": "src/apps/IacSnippets.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "intune-compliance-baseline": {
+  "file": "src/apps/IntuneCompliance.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "copilot-readiness-checklist": {
+  "file": "src/apps/CopilotReadiness.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "m365-governance-generator": {
+  "file": "src/apps/M365Governance.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "tag-strategy-builder": {
+  "file": "src/apps/TagStrategy.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "budget-alert-generator": {
+  "file": "src/apps/BudgetAlerts.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "data-size-converter": {
+  "file": "src/apps/DataSize.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "dev-test-shutdown-savings": {
+  "file": "src/apps/ShutdownSavings.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "latency-throughput-calculator": {
+  "file": "src/apps/Latency.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "route-summarisation-calculator": {
+  "file": "src/apps/RouteSummary.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "dscp-qos-reference": {
+  "file": "src/apps/Dscp.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "semver-range-tester": {
+  "file": "src/apps/Semver.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "decision-matrix": {
+  "file": "src/apps/DecisionMatrix.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "tls-config-generator": {
+  "file": "src/apps/TlsConfig.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "secrets-scanner": {
+  "file": "src/apps/SecretsScanner.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "packet-capture-filter-builder": {
+  "file": "src/apps/PacketFilter.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "vpn-tunnel-builder": {
+  "file": "src/apps/VpnTunnel.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "reverse-proxy-generator": {
+  "file": "src/apps/ReverseProxy.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "sudoers-builder": {
+  "file": "src/apps/Sudoers.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "ssh-config-builder": {
+  "file": "src/apps/SshConfig.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "fstab-mount-builder": {
+  "file": "src/apps/Fstab.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "powershell-bash-translator": {
+  "file": "src/apps/PsBash.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "nfr-builder": {
+  "file": "src/apps/Nfr.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "tech-debt-register": {
+  "file": "src/apps/TechDebt.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "architecture-principles": {
+  "file": "src/apps/Principles.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "hld-generator": {
+  "file": "src/apps/Hld.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "rack-elevation-planner": {
+  "file": "src/apps/Rack.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "link-budget-calculator": {
+  "file": "src/apps/LinkBudget.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "ansible-snippet-generator": {
+  "file": "src/apps/Ansible.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "load-balancer-health-check-planner": {
+  "file": "src/apps/HealthCheck.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "cicd-pipeline-generator": {
+  "file": "src/apps/Cicd.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "jq-playground": {
+  "file": "src/apps/Jq.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "dockerfile-generator": {
+  "file": "src/apps/Dockerfile.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "entra-role-finder": {
+  "file": "src/apps/EntraRoles.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "graph-permission-finder": {
+  "file": "src/apps/GraphPerms.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "purview-label-planner": {
+  "file": "src/apps/Purview.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "mailbox-type-chooser": {
+  "file": "src/apps/MailboxChooser.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "windows11-readiness": {
+  "file": "src/apps/Win11.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "hybrid-benefit-calculator": {
+  "file": "src/apps/HybridBenefit.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "Figures checked against official sources, with corrections"
+   }
+  ]
+ },
+ "storage-lifecycle-savings": {
+  "file": "src/apps/StorageTiering.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "spot-savings-estimator": {
+  "file": "src/apps/SpotSavings.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "unit-economics-calculator": {
+  "file": "src/apps/UnitEconomics.tsx",
+  "released": "2026-12-05",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "vendor-security-questionnaire": {
+  "file": "src/apps/VendorSaq.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "dpia-screening": {
+  "file": "src/apps/Dpia.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "jml-access-checklist": {
+  "file": "src/apps/Jml.tsx",
+  "released": "2026-12-05",
+  "changes": []
+ },
+ "raid-log-generator": {
+  "file": "src/apps/RaidLog.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "migration-wave-planner": {
+  "file": "src/apps/MigrationWaves.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "vm-size-converter": {
+  "file": "src/apps/VmSizes.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Figures checked against official sources, with corrections"
+   }
+  ]
+ },
+ "idle-resource-finder": {
+  "file": "src/apps/IdleResources.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "k8s-cost-estimator": {
+  "file": "src/apps/K8sCost.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "saas-spend-tracker": {
+  "file": "src/apps/SaasSpend.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "security-policy-generator": {
+  "file": "src/apps/SecurityPolicy.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "gpo-intune-mapper": {
+  "file": "src/apps/GpoIntune.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "teams-policy-comparer": {
+  "file": "src/apps/TeamsPolicy.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "sharepoint-permission-planner": {
+  "file": "src/apps/SpPermissions.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "sql-formatter": {
+  "file": "src/apps/SqlFormat.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "wifi-planner": {
+  "file": "src/apps/WifiPlanner.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "mail-flow-troubleshooter": {
+  "file": "src/apps/MailFlow.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-15",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "architecture-diagram-generator": {
+  "file": "src/apps/ArchitectureDiagram.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-11",
+    "text": "See any ArchiMate diagram in version 4, with what changed"
+   },
+   {
+    "date": "2026-12-11",
+    "text": "A trademark notice, and no ads around the generator"
+   }
+  ]
+ },
+ "archimate-4-converter": {
+  "file": "src/apps/ArchiMate4Converter.tsx",
+  "released": "2026-12-12",
+  "changes": []
+ },
+ "it-deadline-calendar": {
+  "file": "src/apps/DeadlineCalendar.tsx",
+  "released": "2026-12-12",
+  "changes": [
+   {
+    "date": "2026-12-21",
+    "text": "Clearer version labels and working vendor links"
+   },
+   {
+    "date": "2026-12-21",
+    "text": "Clearer wording about what it covers"
+   },
+   {
+    "date": "2026-12-16",
+    "text": "Java 27 end dates corrected"
+   }
+  ]
+ },
+ "llm-vram-calculator": {
+  "file": "src/apps/LlmVram.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Figures checked against official sources, with corrections"
+   }
+  ]
+ },
+ "lorawan-airtime": {
+  "file": "src/apps/LoraAirtime.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-16",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "schema-converter": {
+  "file": "src/apps/SchemaConvert.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "incident-priority-matrix": {
+  "file": "src/apps/IncidentPriority.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "slo-error-budget": {
+  "file": "src/apps/SloBudget.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "business-case-builder": {
+  "file": "src/apps/BusinessCase.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "iot-battery-calculator": {
+  "file": "src/apps/IotBattery.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-21",
+    "text": "Official sources and checked cell figures"
+   }
+  ]
+ },
+ "rag-planner": {
+  "file": "src/apps/RagPlanner.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Current models, prices and rules, with official sources"
+   },
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "file-format-comparer": {
+  "file": "src/apps/FileFormat.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "change-risk-assessment": {
+  "file": "src/apps/ChangeRisk.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "log-query-translator": {
+  "file": "src/apps/LogQuery.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "it-budget-planner": {
+  "file": "src/apps/ItBudget.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "modbus-decoder": {
+  "file": "src/apps/Modbus.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "mqtt-topic-designer": {
+  "file": "src/apps/MqttTopics.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "agent-instructions-builder": {
+  "file": "src/apps/AgentInstructions.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "mcp-config-builder": {
+  "file": "src/apps/McpConfig.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "Cursor is now Grok Build"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "VS Code’s portable .mcp.json format"
+   }
+  ]
+ },
+ "postmortem-generator": {
+  "file": "src/apps/Postmortem.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "alert-rule-builder": {
+  "file": "src/apps/AlertRule.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "token-counter": {
+  "file": "src/apps/TokenCounter.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Figures checked against official sources, with corrections"
+   }
+  ]
+ },
+ "ai-roi-calculator": {
+  "file": "src/apps/AiRoi.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Current models, prices and rules, with official sources"
+   }
+  ]
+ },
+ "ai-acceptable-use-policy": {
+  "file": "src/apps/AiPolicy.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Current models, prices and rules, with official sources"
+   },
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "ai-paste-redactor": {
+  "file": "src/apps/Redactor.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "iot-data-volume": {
+  "file": "src/apps/IotData.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "iot-protocol-selector": {
+  "file": "src/apps/IotProtocol.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-19",
+    "text": "Official sources added, with Z-Wave and LoRaWAN figures updated"
+   }
+  ]
+ },
+ "psti-readiness": {
+  "file": "src/apps/Psti.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "data-contract-generator": {
+  "file": "src/apps/DataContract.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "ODCS v3.2.0, and correct quality operators"
+   },
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   },
+   {
+    "date": "2026-12-19",
+    "text": "Official sources added, with corrections"
+   }
+  ]
+ },
+ "query-cost-estimator": {
+  "file": "src/apps/QueryCost.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   },
+   {
+    "date": "2026-12-15",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "incident-comms-builder": {
+  "file": "src/apps/IncidentComms.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "day-rate-salary-converter": {
+  "file": "src/apps/DayRate.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   },
+   {
+    "date": "2026-12-12",
+    "text": "Figures checked against official sources, with corrections"
+   }
+  ]
+ },
+ "ai-model-selector": {
+  "file": "src/apps/AiModel.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Current models, prices and rules, with official sources"
+   }
+  ]
+ },
+ "it-prompt-library": {
+  "file": "src/apps/PromptLib.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "tool-schema-builder": {
+  "file": "src/apps/ToolSchema.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "eu-ai-act-classifier": {
+  "file": "src/apps/AiAct.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Figures checked against official sources, with corrections"
+   }
+  ]
+ },
+ "ai-vendor-questionnaire": {
+  "file": "src/apps/AiVendor.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Current models, prices and rules, with official sources"
+   }
+  ]
+ },
+ "prompt-injection-tests": {
+  "file": "src/apps/PromptInjection.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "rf-link-budget": {
+  "file": "src/apps/RfLink.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "iot-platform-cost": {
+  "file": "src/apps/IotCost.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Official sources added, with corrected costs"
+   }
+  ]
+ },
+ "home-assistant-yaml": {
+  "file": "src/apps/HomeAssistant.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-16",
+    "text": "Save and share projects, and the page's reference list"
+   },
+   {
+    "date": "2026-12-16",
+    "text": "Configuration blocks and packages"
+   },
+   {
+    "date": "2026-12-15",
+    "text": "Check or upgrade pasted YAML, entity list"
+   }
+  ]
+ },
+ "homebridge-config": {
+  "file": "src/apps/Homebridge.tsx",
+  "released": "2026-12-16",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   },
+   {
+    "date": "2026-12-16",
+    "text": "Plugin forms from their own schemas, recipes, comparison, save and share"
+   }
+  ]
+ },
+ "esphome-builder": {
+  "file": "src/apps/Esphome.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-16",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "iot-provisioning-helper": {
+  "file": "src/apps/IotProvision.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "ot-segmentation-planner": {
+  "file": "src/apps/OtSeg.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "partitioning-planner": {
+  "file": "src/apps/Partition.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "data-pattern-advisor": {
+  "file": "src/apps/DataPattern.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "data-quality-rules": {
+  "file": "src/apps/DataQuality.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Official sources added, with corrections"
+   }
+  ]
+ },
+ "data-product-canvas": {
+  "file": "src/apps/DataProduct.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Official sources added, with corrections"
+   }
+  ]
+ },
+ "data-retention-planner": {
+  "file": "src/apps/Retention.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   },
+   {
+    "date": "2026-12-19",
+    "text": "Official sources added, with corrections"
+   }
+  ]
+ },
+ "integration-retry-builder": {
+  "file": "src/apps/Retry.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-12",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "oncall-rota-planner": {
+  "file": "src/apps/Rota.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "kb-article-builder": {
+  "file": "src/apps/KbArticle.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "sla-ola-builder": {
+  "file": "src/apps/SlaOla.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "root-cause-worksheet": {
+  "file": "src/apps/Rca.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "service-catalogue-entry": {
+  "file": "src/apps/Catalogue.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "observability-cost": {
+  "file": "src/apps/ObsCost.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Official sources, included allowances and phone layout"
+   }
+  ]
+ },
+ "golden-signals-dashboard": {
+  "file": "src/apps/GoldenSignals.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "synthetic-check-planner": {
+  "file": "src/apps/Synthetic.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Official sources added, with corrections"
+   },
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "toil-roi-calculator": {
+  "file": "src/apps/Toil.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "it-strategy-on-a-page": {
+  "file": "src/apps/Strategy.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "cert-path-planner": {
+  "file": "src/apps/CertPath.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "December 2026 exam changes, retirement handling and official sources"
+   },
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "skills-matrix": {
+  "file": "src/apps/Skills.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "interview-question-bank": {
+  "file": "src/apps/Interview.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "contract-renewal-calendar": {
+  "file": "src/apps/Renewals.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "web-serial-terminal": {
+  "file": "src/apps/SerialTerm.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "ble-explorer": {
+  "file": "src/apps/BleExplorer.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "semantic-search-playground": {
+  "file": "src/apps/SemanticSearch.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "local-pii-detector": {
+  "file": "src/apps/PiiDetector.tsx",
+  "released": "2026-12-07",
+  "changes": [
+   {
+    "date": "2026-12-22",
+    "text": "Clearer tables and headings for keyboard and screen reader users"
+   }
+  ]
+ },
+ "local-log-explainer": {
+  "file": "src/apps/LogExplainer.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "local-speech-to-text": {
+  "file": "src/apps/SpeechToText.tsx",
+  "released": "2026-12-07",
+  "changes": []
+ },
+ "dns-lookup": {
+  "file": "src/apps/DnsLookup.tsx",
+  "released": "2026-12-10",
+  "changes": []
+ },
+ "dns-propagation-checker": {
+  "file": "src/apps/DnsPropagation.tsx",
+  "released": "2026-12-10",
+  "changes": []
+ },
+ "reverse-dns-checker": {
+  "file": "src/apps/ReverseDns.tsx",
+  "released": "2026-12-10",
+  "changes": []
+ },
+ "rdap-lookup": {
+  "file": "src/apps/Rdap.tsx",
+  "released": "2026-12-10",
+  "changes": []
+ },
+ "domain-health-check": {
+  "file": "src/apps/DomainHealth.tsx",
+  "released": "2026-12-11",
+  "changes": [
+   {
+    "date": "2026-12-16",
+    "text": "Official sources added"
+   }
+  ]
+ },
+ "whats-my-ip": {
+  "file": "src/apps/WhatsMyIp.tsx",
+  "released": "2026-12-10",
+  "changes": []
+ },
+ "studio:diagram": {
+  "file": "src/studio",
+  "released": "2026-12-11",
+  "changes": [
+   {
+    "date": "2026-12-15",
+    "text": "The last ten templates and the governance sample project"
+   },
+   {
+    "date": "2026-12-15",
+    "text": "Ten more templates"
+   },
+   {
+    "date": "2026-12-15",
+    "text": "Ten most-searched templates"
+   }
+  ]
+ },
+ "studio:it-calendar": {
+  "file": "src/itcal",
+  "released": "2026-12-12",
+  "changes": [
+   {
+    "date": "2026-12-21",
+    "text": "Clearer version labels and working vendor links"
+   },
+   {
+    "date": "2026-12-16",
+    "text": "Java 27 end dates corrected"
+   },
+   {
+    "date": "2026-12-15",
+    "text": "Seven more products with end-of-support pages"
+   }
+  ]
+ },
+ "studio:cloud-costs": {
+  "file": "src/cost",
+  "released": "2026-12-14",
+  "changes": [
+   {
+    "date": "2026-12-21",
+    "text": "Clearer wording about what it covers"
+   },
+   {
+    "date": "2026-12-16",
+    "text": "OCI cost reports"
+   },
+   {
+    "date": "2026-12-16",
+    "text": "Google Cloud billing export (BigQuery JSON or Parquet)"
+   }
+  ]
+ },
+ "studio:documents": {
+  "file": "src/docstudio",
+  "released": "2026-12-18",
+  "changes": [
+   {
+    "date": "2026-12-21",
+    "text": "Compare versions: exports and a contract review workflow"
+   },
+   {
+    "date": "2026-12-21",
+    "text": "Compare two versions of a document"
+   },
+   {
+    "date": "2026-12-21",
+    "text": "Workflows that run several steps in one go"
+   }
+  ]
+ },
+ "studio:patch-tuesday": {
+  "file": "src/patch-tuesday",
+  "released": "2026-12-08",
+  "changes": [
+   {
+    "date": "2026-12-16",
+    "text": "Fixes to how some updates are filed"
+   },
+   {
+    "date": "2026-12-11",
+    "text": "Trends, and an annual review page"
+   }
+  ]
+ }
+}

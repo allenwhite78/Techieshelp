@@ -11,6 +11,8 @@ export const SOURCES: Source[] = [
   { label: 'Bitol: ODPS definition', url: 'https://bitol-io.github.io/open-data-product-standard/latest/' },
 ]
 export const ODPS_VERSION = 'v1.1.0'
+/** Standards the tool implements, for the About panel. */
+export const STANDARDS = [`ODPS ${ODPS_VERSION}`]
 
 export const STATUSES = ['proposed', 'draft', 'active', 'deprecated', 'retired'] as const
 export type Status = (typeof STATUSES)[number]

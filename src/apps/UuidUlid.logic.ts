@@ -1,6 +1,8 @@
 /**
  * Generate and decode UUIDs (RFC 9562) and ULIDs. Randomness comes from crypto.getRandomValues.
  */
+/** Standards the tool implements, for the About panel. */
+export const STANDARDS = ['RFC 9562 (UUID)']
 
 export type Rand = (n: number) => Uint8Array
 export const cryptoRand: Rand = (n) => crypto.getRandomValues(new Uint8Array(n))

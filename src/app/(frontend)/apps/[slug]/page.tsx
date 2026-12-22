@@ -1,3 +1,5 @@
+import AboutPanel from '@/apps/about/AboutPanel'
+import { aboutTool } from '@/apps/about'
 import { isNew } from '@/components/engage/Badges'
 import ItemEngage from '@/components/engage/ItemEngage'
 import UsefulVote from '@/components/engage/UsefulVote'
@@ -217,6 +219,7 @@ export default async function AppPage({ params, searchParams }: P) {
               )}
             </div>
           )}
+          {!isSoon && <AboutPanel about={aboutTool(app.component)} heading={app.slug === 'it-deadline-calendar' ? 'About this studio' : undefined} reportHref="#report-a-problem" />}
           <p className="muted" style={{ marginTop: 32, fontSize: 14 }}>
             Last updated <time dateTime={contentDate(app)}>{formatDate(contentDate(app))}</time>
             {primary && <> · More in <Link className="accent" href={`/topics/${primary.slug}`}>{primary.name}</Link></>}

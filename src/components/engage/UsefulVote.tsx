@@ -33,6 +33,19 @@ export default function UsefulVote({ itemType, itemId }: { itemType: ItemType; i
     setReady(true)
   }, [itemType, itemId])
 
+  // The About panel's "Report a problem" link (#report-a-problem) opens the feedback form straight away.
+  useEffect(() => {
+    const open = () => {
+      if (window.location.hash !== '#report-a-problem') return
+      setReady(true)
+      setStage('feedback')
+      requestAnimationFrame(() => document.getElementById('report-a-problem')?.scrollIntoView({ block: 'center' }))
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [])
+
   if (!ready) return null
 
   const cast = (value: 1 | -1) => {
@@ -58,7 +71,7 @@ export default function UsefulVote({ itemType, itemId }: { itemType: ItemType; i
   }
 
   return (
-    <section className="useful-vote" aria-labelledby={`${ids}-h`}>
+    <section className="useful-vote" id="report-a-problem" aria-labelledby={`${ids}-h`}>
       {stage === 'ask' && (
         <div className="uv-row">
           <h2 className="uv-q" id={`${ids}-h`}>Was this useful?</h2>
@@ -79,7 +92,7 @@ export default function UsefulVote({ itemType, itemId }: { itemType: ItemType; i
       )}
       {stage === 'feedback' && (
         <form onSubmit={sendFeedback}>
-          <h2 className="uv-q" id={`${ids}-h`}>Sorry about that. What was missing?</h2>
+          <h2 className="uv-q" id={`${ids}-h`}>What’s wrong or missing?</h2>
           <fieldset className="uv-chips">
             <legend className="sr-only">Reason</legend>
             {DOWN_REASONS.map((r) => (

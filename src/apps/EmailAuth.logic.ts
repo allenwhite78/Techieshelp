@@ -1,4 +1,6 @@
 import type { Source } from './kit/sources'
+/** Standards the tool implements, for the About panel. */
+export const STANDARDS = ['RFC 7208 (SPF)', 'RFC 7489 (DMARC)']
 /** SPF, DKIM & DMARC Record Generator — pure logic. */
 
 export const LAST_CHECKED = 'December 2026'

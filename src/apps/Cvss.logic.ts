@@ -1,4 +1,6 @@
 /** CVSS v3.1 base + temporal scoring (FIRST specification), and CVSS v4.0 vector building. */
+/** Standards the tool implements, for the About panel. */
+export const STANDARDS = ['CVSS v3.1', 'CVSS v4.0']
 
 export type V31 = { AV: 'N' | 'A' | 'L' | 'P'; AC: 'L' | 'H'; PR: 'N' | 'L' | 'H'; UI: 'N' | 'R'; S: 'U' | 'C'; C: 'H' | 'L' | 'N'; I: 'H' | 'L' | 'N'; A: 'H' | 'L' | 'N'; E: 'X' | 'H' | 'F' | 'P' | 'U'; RL: 'X' | 'U' | 'W' | 'T' | 'O'; RC: 'X' | 'C' | 'R' | 'U' }
 
