@@ -1,7 +1,7 @@
 /**
  * Site stats against a real Postgres (§6 S1 tests): batching, visitors counted once, roll-up totals equal the
  * daily sums, the cap pausing collection, clearing a range and everything, and the CSV export. Opt-in: set
- * SITE_STATS_TEST_DB to a database that has the 20261221_163210_site_stats migration applied. The tests empty
+ * SITE_STATS_TEST_DB to a database that has every migration applied. The tests empty
  * the stats tables (never anything else).
  */
 import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -11,8 +11,8 @@ import { sql } from '@payloadcms/db-postgres'
 import pg from 'pg'
 import { aggregate, DimCaps } from './aggregate'
 import type { Hit } from './classify'
-import { OTHER } from './config'
-import { _useDb, applyBatch, syncItemStats, clearStats, CSV_HEADER, exportCsv, getState, recentLog, rollUpBefore, saltFor, sizeReport } from './store'
+import { OTHER, STATS_TABLES } from './config'
+import { _useDb, applyBatch, syncItemStats, clearStats, CSV_HEADER, exportCsv, getState, landingValues, recentLog, rollUpBefore, saltFor, sizeReport } from './store'
 import { runMaintenance } from './maintenance'
 import { dashboard } from './report'
 
@@ -29,7 +29,7 @@ const SETTINGS = { collect: true, dailyMonths: 13, monthlyYears: 5 as const, cap
 
 describe.skipIf(!URL)('site stats storage (Postgres)', () => {
   beforeEach(async () => {
-    await d!.execute(sql`truncate site_stats_daily_pages, site_stats_daily_dims, site_stats_daily_events, site_stats_monthly_pages, site_stats_monthly_dims, site_stats_monthly_events, site_stats_seen, site_stats_salt, site_stats_state, site_stats_log`)
+    await d!.execute(sql`truncate ${sql.raw(STATS_TABLES.join(', '))}`)
   })
   afterAll(async () => { _useDb(null); await pool?.end() })
 
@@ -42,6 +42,26 @@ describe.skipIf(!URL)('site stats storage (Postgres)', () => {
     expect(site).toEqual([{ views: 5, visitors: 3 }])
     // One row per page per day, never a row per hit.
     expect((await q<{ n: number }>(sql`select count(*)::int as n from site_stats_daily_pages`))[0].n).toBe(2)
+  })
+
+  it('counts visitors per event and landings once a day, across batches, and keeps the landing cap across restarts', async () => {
+    await write([hit({ event: 'app_use' }), hit({ event: 'app_use' }), hit({ event: 'app_use', visitor: 'v2' }), hit({ referrer: 'google.com' })])
+    await write([hit({ event: 'app_use' }), hit({ event: 'app_use', visitor: 'v3' }), hit({ referrer: 'google.co.uk' }), hit({ referrer: 'bing.com', visitor: 'v2' })])
+    expect(await q(sql`select event, count, visitors from site_stats_daily_events`)).toEqual([{ event: 'app_use', count: 5, visitors: 3 }])
+    expect(await q(sql`select source, path, views, visitors from site_stats_daily_landings order by source`)).toEqual([{ source: 'bing', path: '/apps/cidr', views: 1, visitors: 1 }, { source: 'google', path: '/apps/cidr', views: 2, visitors: 1 }])
+    expect((await landingValues('2026-12-21')).sort()).toEqual(['bing /apps/cidr', 'google /apps/cidr'])
+  })
+
+  it('keeps event totals from before visitors were counted blank, not zero, through roll-ups and the dashboard', async () => {
+    await d!.execute(sql`insert into site_stats_daily_events (day, path, event, count) values ('2025-10-03', '/apps/cidr', 'app_use', 4), ('2025-10-04', '/apps/dns', 'app_use', 2)`)
+    await write([hit({ day: '2025-10-05', event: 'app_use' }), hit({ day: '2025-10-05', referrer: 'claude.ai' })])
+    const before = await dashboard({ from: '2025-10-01', to: '2025-10-31' }, [])
+    expect(before.eventVisitorsPartial).toBe(true)
+    await rollUpBefore('2025-10-04')
+    await rollUpBefore('2025-11-01') // a second roll-up into the same month adds to it
+    expect(await q(sql`select path, count::int as count, visitors::int as visitors from site_stats_monthly_events order by path`)).toEqual([{ path: '/apps/cidr', count: 5, visitors: 1 }, { path: '/apps/dns', count: 2, visitors: null }])
+    expect(await q(sql`select source, path, views::int as views from site_stats_monthly_landings`)).toEqual([{ source: 'ai', path: '/apps/cidr', views: 1 }])
+    expect(await q(sql`select 1 from site_stats_daily_landings`)).toEqual([])
   })
 
   it('keeps one salt per day for every process', async () => {
@@ -105,10 +125,10 @@ describe.skipIf(!URL)('site stats storage (Postgres)', () => {
   })
 
   it('clears everything', async () => {
-    await write([hit(), hit({ day: '2025-01-02' })])
+    await write([hit({ referrer: 'google.com' }), hit({ day: '2025-01-02', referrer: 'google.com' })])
     await rollUpBefore('2025-02-01')
     await clearStats('all', false)
-    for (const t of ['site_stats_daily_pages', 'site_stats_daily_dims', 'site_stats_daily_events', 'site_stats_monthly_pages', 'site_stats_monthly_dims', 'site_stats_monthly_events', 'site_stats_seen'])
+    for (const t of ['site_stats_daily_pages', 'site_stats_daily_dims', 'site_stats_daily_events', 'site_stats_monthly_pages', 'site_stats_monthly_dims', 'site_stats_monthly_events', 'site_stats_daily_landings', 'site_stats_monthly_landings', 'site_stats_seen'])
       expect((await q<{ n: number }>(sql`select count(*)::int as n from ${sql.raw(t)}`))[0].n).toBe(0)
   })
 
@@ -120,7 +140,8 @@ describe.skipIf(!URL)('site stats storage (Postgres)', () => {
     expect(lines[0]).toBe(CSV_HEADER)
     expect(lines).toContain('pages,day,2026-12-21,/apps/cidr,,2,1')
     expect(lines).toContain('referrers,day,2026-12-21,google.com,,1,1')
-    expect(lines).toContain('events,day,2026-12-21,/apps/cidr,app_use,1,')
+    expect(lines).toContain('events,day,2026-12-21,/apps/cidr,app_use,1,1')
+    expect(lines).toContain('landings,day,2026-12-21,/apps/cidr,google,1,1')
     expect(lines).toContain('404,day,2026-12-21,/=cmd,,1,1')
   })
 
@@ -136,7 +157,10 @@ describe.skipIf(!URL)('site stats storage (Postgres)', () => {
     expect(all.pages.find((p) => p.path === '/apps/cidr')).toMatchObject({ views: 3, type: 'tools' })
     expect(all.referrerGroups.map((g) => [g.group, g.views])).toEqual([['ai', 1], ['search', 1], ['other', 0]])
     expect(all.notFound).toEqual([{ value: '/nope', views: 1, visitors: 1 }])
-    expect(all.events).toEqual([{ path: '/apps/cidr', type: 'tools', total: 1, events: [{ event: 'app_use', count: 1 }] }])
+    expect(all.events).toEqual([{ path: '/apps/cidr', type: 'tools', total: 1, events: [{ event: 'app_use', count: 1, visitors: 1 }] }])
+    expect(all.eventVisitorsPartial).toBe(false)
+    expect(all.landings.map((l) => [l.source, l.path, l.views, l.visitors])).toEqual([['ai', '/apps/cidr', 1, 1], ['google', '/apps/dns', 1, 1]])
+    expect(all.landingTotals.map((t) => [t.source, t.views])).toEqual([['google', 1], ['bing', 0], ['ai', 1], ['other', 0]])
     const week = await dashboard({ from: '2026-12-15', to: '2026-12-21' }, [])
     expect(week.totals.views).toBe(3)
     expect(week.series.at(-1)).toMatchObject({ at: '2026-12-21', views: 2 })

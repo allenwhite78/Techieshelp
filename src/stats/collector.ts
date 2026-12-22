@@ -12,7 +12,7 @@ import type { Hit } from './classify'
 import { knownPaths } from './paths'
 import { dueToday, runMaintenance } from './maintenance'
 import { todayUtc } from './dates'
-import { applyBatch, dimValues, getState, saltFor, setState, sizeReport, type StatsSettings } from './store'
+import { applyBatch, dimValues, getState, landingValues, saltFor, setState, sizeReport, type StatsSettings } from './store'
 
 /** Above this many buffered hits (the database is down or slow), new hits are dropped rather than held. */
 const BUFFER_MAX = 10_000
@@ -109,7 +109,7 @@ export function flush(): Promise<void> {
     try {
       const known = await knownPaths()
       const days = [...new Set(hits.map((h) => h.day))]
-      for (const day of days) for (const dim of ['referrer', '404'] as const) if (!st.caps.seeded(day, dim)) st.caps.seed(day, dim, await dimValues(day, dim))
+      for (const day of days) for (const dim of ['referrer', '404', 'landing'] as const) if (!st.caps.seeded(day, dim)) st.caps.seed(day, dim, await (dim === 'landing' ? landingValues(day) : dimValues(day, dim)))
       st.caps.prune(days.sort()[0])
       const batch = aggregate(hits, (path, notFound) => (known.has(path) ? { page: path } : notFound ? { notFound: path } : { page: OTHER }), st.caps.fits)
       await applyBatch(batch)

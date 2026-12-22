@@ -4,7 +4,8 @@ import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
 import { aggregate, DimCaps, seenKey } from './aggregate'
 import { browserOf, deviceOf, normalisePath, referrerDomain, toHit, type Hit } from './classify'
-import { DIM_CAP, OTHER, STATS_EVENTS } from './config'
+import { DIM_CAP, LANDING_CAP, OTHER, STATS_EVENTS } from './config'
+import { landingSource } from './sources'
 import { dailyCutoff, earlyCutoff, monthlyCutoff } from './dates'
 import { visitorHash } from './visitor'
 
@@ -97,6 +98,36 @@ describe('aggregating a batch into daily totals', () => {
   })
 })
 
+describe('visitors per event and landings (S4)', () => {
+  it('counts each visitor once per event and page', () => {
+    const b = aggregate([hit({ event: 'app_use' }), hit({ event: 'app_use' }), hit({ event: 'app_use', visitor: 'v2' }), hit({ event: 'share' })], resolve, new DimCaps().fits)
+    expect(b.seen.map((s) => s.target)).toEqual([
+      { kind: 'event', path: '/apps/cidr', event: 'app_use' }, { kind: 'event', path: '/apps/cidr', event: 'app_use' }, { kind: 'event', path: '/apps/cidr', event: 'share' },
+    ])
+    expect(b.landings).toEqual([])
+  })
+  it('groups landings by source from the domain alone', () => {
+    const of = (list: string[]) => list.map(landingSource)
+    expect(of(['google.com', 'www.google.co.uk', 'google.com.au', 'google.de'])).toEqual(Array(4).fill('google'))
+    expect(of(['bing.com', 'cn.bing.com'])).toEqual(['bing', 'bing'])
+    expect(of(['chatgpt.com', 'gemini.google.com', 'copilot.microsoft.com', 'claude.ai', 'perplexity.ai'])).toEqual(Array(5).fill('ai'))
+    // Search Console and Gmail are Google's, but nobody searched there.
+    expect(of(['search.google.com', 'mail.google.com', 'notgoogle.com', 'google.com.evil.example', 'notbing.com', 'reddit.com'])).toEqual(Array(6).fill('other'))
+  })
+  it('counts only pages reached from another site, with missing pages as other pages', () => {
+    const b = aggregate([hit({ referrer: 'google.com' }), hit({ referrer: 'google.co.uk', visitor: 'v2' }), hit(), hit({ path: '/guides/x', referrer: 'chatgpt.com' }), hit({ path: '/gone', notFound: true, referrer: 'bing.com' })], resolve, new DimCaps().fits)
+    expect(b.landings).toEqual([
+      { day: '2026-12-21', source: 'google', path: '/apps/cidr', views: 2 }, { day: '2026-12-21', source: 'ai', path: '/guides/x', views: 1 }, { day: '2026-12-21', source: 'bing', path: OTHER, views: 1 },
+    ])
+  })
+  it('caps landing rows a day; the rest count as other pages', () => {
+    const many = Array.from({ length: LANDING_CAP + 7 }, (_, i) => hit({ path: `/apps/t${i}`, referrer: 'google.com', visitor: `v${i}` }))
+    const b = aggregate(many, (p) => ({ page: p }), new DimCaps().fits)
+    expect(b.landings).toHaveLength(LANDING_CAP + 1)
+    expect(b.landings.find((l) => l.path === OTHER)?.views).toBe(7)
+  })
+})
+
 describe('retention dates', () => {
   it('rolls up whole months', () => {
     expect(dailyCutoff('2026-12-21', 13)).toBe('2025-11-01')
@@ -129,6 +160,9 @@ describe('privacy and consistency guards', () => {
     expect(src).not.toMatch(/document\.cookie|localStorage|sessionStorage|indexedDB|caches\./)
     expect(src).toMatch(/globalPrivacyControl/)
     expect(src).toMatch(/sendBeacon/)
+    // Automated browsers are skipped before anything is sent, and the flag itself is never part of what's sent.
+    expect(src).toMatch(/if \(n\.globalPrivacyControl \|\| n\.webdriver \|\|[^\n]*\) return/)
+    expect(src.match(/n\.webdriver/g)).toHaveLength(1)
     // Under 1 KB of logic once comments and whitespace are gone (§2).
     const code = src.replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '').replace(/\s+/g, ' ')
     expect(code.length).toBeLessThan(1024)
@@ -141,7 +175,7 @@ describe('privacy and consistency guards', () => {
       expect(src, f).not.toMatch(/set-cookie|cookies\(\)/i)
     }
     // The tables hold no IP, user agent or raw visitor hash column.
-    const mig = readFileSync('src/migrations/20261221_163210_site_stats.ts', 'utf8')
+    const mig = ['20261221_163210_site_stats', '20261222_222500_site_stats_landings'].map((m) => readFileSync(`src/migrations/${m}.ts`, 'utf8')).join('\n')
     expect(mig).not.toMatch(/"ip|user_agent|"ua"|"visitor"/i)
   })
   it('the endpoint answers 204 for every outcome', () => {

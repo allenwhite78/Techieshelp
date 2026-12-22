@@ -6,7 +6,9 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import ChartFrame, { Tip } from '@/cost/ui/charts/ChartFrame'
+import { OTHER } from '@/stats/config'
 import { change, PAGE_TYPE_LABEL, PAGE_TYPES, presetRange, REF_GROUP_LABEL, type Dashboard, type PageType, type Preset, type RefGroup } from '@/stats/dashboard'
+import { LANDING_SOURCE_LABEL, LANDING_SOURCES, type LandingSource } from '@/stats/sources'
 import './site-stats.css'
 
 const nf = (n: number) => n.toLocaleString('en-GB')
@@ -97,6 +99,8 @@ export function SiteStatsDashboard() {
   const [type, setType] = useState<PageType | 'all'>('all')
   const [group, setGroup] = useState<RefGroup | 'all'>('all')
 
+  const [source, setSource] = useState<LandingSource | 'all'>('all')
+
   const load = useCallback(async () => {
     if (!range.from || !range.to || range.from > range.to) { setErr('Choose a start date on or before the end date.'); return }
     setBusy(true)
@@ -113,7 +117,8 @@ export function SiteStatsDashboard() {
 
   const pages = d ? (type === 'all' ? d.pages : d.pages.filter((p) => p.type === type)).slice(0, 25) : []
   const refs = d ? (group === 'all' ? d.referrers : d.referrers.filter((r) => r.group === group)).slice(0, 20) : []
-  const studioEvents = d ? d.events.filter((e) => e.type === 'tools' || e.type === 'studios').slice(0, 20) : []
+  const studioEvents = d ? d.events.filter((e) => e.type === 'tools' || e.type === 'studios').flatMap((e) => e.events.map((x) => ({ path: e.path, ...x }))).sort((a, b) => b.count - a.count).slice(0, 40) : []
+  const landings = d ? (source === 'all' ? d.landings : d.landings.filter((l) => l.source === source)).slice(0, 25) : []
 
   return (
     <div className="ss-dash">
@@ -172,12 +177,26 @@ export function SiteStatsDashboard() {
         </div>
 
         <section className="ce-card">
+          <div className="ce-card-head"><h2>Where visitors from search and AI land</h2>
+            <label className="ss-filter">From <select value={source} onChange={(e) => setSource(e.target.value as LandingSource | 'all')}><option value="all">All sources</option>{LANDING_SOURCES.map((s) => <option key={s} value={s}>{LANDING_SOURCE_LABEL[s]}</option>)}</select></label>
+          </div>
+          <p>{d.landingTotals.map((t) => `${LANDING_SOURCE_LABEL[t.source]}: ${nf(t.views)}`).join(' · ')}.</p>
+          <p className="ss-muted">The first page of each visit that came from another site. Visitors are each day’s visitors, added up. What people searched for isn’t passed on, so it isn’t here: use Search Console for that.</p>
+          <div className="ce-table-wrap" tabIndex={0} role="region" aria-label="Landing pages by source">
+            <table className="ce-table">
+              <thead><tr><th scope="col">Landing page</th><th scope="col">From</th><th scope="col" className="num">Landings</th><th scope="col" className="num">Visitors (daily)</th></tr></thead>
+              <tbody>{landings.length ? landings.map((l) => <tr key={`${l.source} ${l.path}`}><th scope="row">{l.path === OTHER ? 'Other pages' : <a href={l.path} target="_blank" rel="noreferrer">{l.path}</a>}</th><td>{LANDING_SOURCE_LABEL[l.source]}</td><td className="num">{nf(l.views)}</td><td className="num">{nf(l.visitors)}</td></tr>) : <tr><td colSpan={4}>No landings from {source === 'all' ? 'other sites' : LANDING_SOURCE_LABEL[source]} in this range.</td></tr>}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="ce-card">
           <div className="ce-card-head"><h2>Tool and studio events</h2></div>
-          <p className="ss-muted">The same event names the site sends to Google Analytics, counted per page.</p>
+          <p className="ss-muted">The same event names the site sends to Google Analytics, counted per page. Visitors are each day’s visitors, added up.{d.eventVisitorsPartial ? ' Some events in this range were counted before visitors were, so their visitors are too low or blank.' : ''}</p>
           <div className="ce-table-wrap" tabIndex={0} role="region" aria-label="Tool and studio events">
             <table className="ce-table">
-              <thead><tr><th scope="col">Page</th><th scope="col" className="num">Events</th><th scope="col">Most frequent</th></tr></thead>
-              <tbody>{studioEvents.length ? studioEvents.map((e) => <tr key={e.path}><th scope="row">{e.path}</th><td className="num">{nf(e.total)}</td><td>{e.events.slice(0, 3).map((x) => `${EVENT_LABEL(x.event)} (${nf(x.count)})`).join(', ')}</td></tr>) : <tr><td colSpan={3}>No events in this range.</td></tr>}</tbody>
+              <thead><tr><th scope="col">Page</th><th scope="col">Event</th><th scope="col" className="num">Times</th><th scope="col" className="num">Visitors (daily)</th></tr></thead>
+              <tbody>{studioEvents.length ? studioEvents.map((e) => <tr key={`${e.path} ${e.event}`}><th scope="row">{e.path}</th><td>{EVENT_LABEL(e.event)}</td><td className="num">{nf(e.count)}</td><td className="num">{e.visitors === null ? '–' : nf(e.visitors)}</td></tr>) : <tr><td colSpan={4}>No events in this range.</td></tr>}</tbody>
             </table>
           </div>
           <h3>Return visits to studios</h3>

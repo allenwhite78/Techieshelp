@@ -34,6 +34,8 @@ describe('site stats dashboard', () => {
     expect(referrerGroup('duckduckgo.com')).toBe('search')
     expect(referrerGroup('notgoogle.com')).toBe('other')
     expect(referrerGroup('reddit.com')).toBe('other')
+    // Search Console, not a search.
+    expect(referrerGroup('search.google.com')).toBe('other')
   })
   it('describes changes plainly', () => {
     expect(change(112, 100)).toBe('+12%')
@@ -53,7 +55,9 @@ describe('site stats dashboard', () => {
         { dim: 'referrer', value: 'chatgpt.com', views: 3, visitors: 2 }, { dim: 'referrer', value: 'www.google.com', views: 5, visitors: 3 }, { dim: 'referrer', value: '(other)', views: 1, visitors: 1 },
         { dim: 'device', value: 'desktop', views: 12, visitors: 5 }, { dim: '404', value: '/nope', views: 2, visitors: 1 },
       ],
-      events: [{ path: '/studio/cloud-costs', event: 'cost_new_month_imported', count: 2 }, { path: '/studio/cloud-costs', event: 'cost_sql_run', count: 5 }, { path: '/apps/x', event: 'app_use', count: 3 }],
+      events: [{ path: '/studio/cloud-costs', event: 'cost_new_month_imported', count: 2, visitors: null, partial: true }, { path: '/studio/cloud-costs', event: 'cost_sql_run', count: 5, visitors: 2, partial: false }, { path: '/apps/x', event: 'app_use', count: 3, visitors: 1, partial: false }],
+      landings: [{ source: 'ai', path: '/apps/cloud-cost-explorer', views: 2, visitors: 2 }, { source: 'google', path: '/guides/a', views: 5, visitors: 3 }],
+      landingTotals: [{ source: 'google', views: 5, visitors: 3 }, { source: 'ai', views: 2, visitors: 2 }],
       dailyFrom: '2026-12-01', legacy: [],
     }
     const d = shape(raw, studios)
@@ -63,6 +67,10 @@ describe('site stats dashboard', () => {
     expect(d.pages[0]).toMatchObject({ path: '/guides/a', previousViews: 3, type: 'guides' })
     expect(d.referrerGroups).toEqual([{ group: 'ai', views: 3, visitors: 2 }, { group: 'search', views: 5, visitors: 3 }, { group: 'other', views: 1, visitors: 1 }])
     expect(d.events[0]).toMatchObject({ path: '/studio/cloud-costs', total: 7, type: 'studios' })
+    expect(d.events[0].events[0]).toEqual({ event: 'cost_sql_run', count: 5, visitors: 2 })
+    expect(d.eventVisitorsPartial).toBe(true)
+    expect(d.landings.map((l) => [l.source, l.path, l.type])).toEqual([['google', '/guides/a', 'guides'], ['ai', '/apps/cloud-cost-explorer', 'studios']])
+    expect(d.landingTotals.map((t) => [t.source, t.views])).toEqual([['google', 5], ['bing', 0], ['ai', 2], ['other', 0]])
     expect(d.returns.find((r) => r.event === 'cost_new_month_imported')?.count).toBe(2)
     expect(d.notFound).toEqual([{ value: '/nope', views: 2, visitors: 1 }])
     expect(d.monthlyOnly).toBe(false)
@@ -71,7 +79,7 @@ describe('site stats dashboard', () => {
     const raw: Raw = {
       range: { from: '2025-11-01', to: '2026-02-10' }, previous: { from: '2025-07-23', to: '2025-10-31' }, grain: 'month',
       series: [{ at: '2025-11-01', views: 100, visitors: 50 }, { at: '2026-02-01', views: 2, visitors: 1 }, { at: '2026-02-02', views: 3, visitors: 1 }],
-      previousSeries: [], pages: [], previousPages: [], dims: [], events: [], dailyFrom: '2025-12-01', legacy: [],
+      previousSeries: [], pages: [], previousPages: [], dims: [], events: [], landings: [], landingTotals: [], dailyFrom: '2025-12-01', legacy: [],
     }
     const d = shape(raw, studios)
     expect(d.series.map((p) => [p.at, p.views])).toEqual([['2025-11-01', 100], ['2025-12-01', 0], ['2026-01-01', 0], ['2026-02-01', 5]])

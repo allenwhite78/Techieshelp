@@ -7,7 +7,7 @@ import 'server-only'
 import { randomBytes } from 'node:crypto'
 import { sql } from '@payloadcms/db-postgres'
 import { CAP_AMBER, OTHER, STATS_TABLES } from './config'
-import type { Batch, Dim } from './aggregate'
+import { landingValue, type Batch, type Dim } from './aggregate'
 import { itemDays } from './items'
 
 type Row = Record<string, unknown>
@@ -42,30 +42,42 @@ export async function applyBatch(b: Batch): Promise<number> {
       for (const r of res.rows) fresh.add(`${r.day}|${r.key}`)
     }
   }
-  const pageVisitors = new Map<string, number>(), dimVisitors = new Map<string, number>()
+  // New visitors per row, keyed as the row is.
+  const visitors = new Map<string, number>()
+  const scope = (t: Batch['seen'][number]['target']) => (t.kind === 'page' ? `p|${t.path}` : t.kind === 'dim' ? `d|${t.dim}|${t.value}` : t.kind === 'event' ? `e|${t.event}|${t.path}` : `l|${t.source}|${t.path}`)
   for (const s of b.seen) {
     if (!fresh.has(`${s.day}|${s.key}`)) continue
-    if (s.target.kind === 'page') { const k = `${s.day}|${s.target.path}`; pageVisitors.set(k, (pageVisitors.get(k) ?? 0) + 1) }
-    else { const k = `${s.day}|${s.target.dim}|${s.target.value}`; dimVisitors.set(k, (dimVisitors.get(k) ?? 0) + 1) }
+    const k = `${s.day}|${scope(s.target)}`
+    visitors.set(k, (visitors.get(k) ?? 0) + 1)
   }
+  const people = (day: string, t: Batch['seen'][number]['target']) => visitors.get(`${day}|${scope(t)}`) ?? 0
   if (b.pages.length) await d.execute(sql`
     insert into site_stats_daily_pages (day, path, views, visitors) values
-    ${sql.join(b.pages.map((p) => sql`(${p.day}::date, ${p.path}, ${p.views}, ${pageVisitors.get(`${p.day}|${p.path}`) ?? 0})`), sql`, `)}
+    ${sql.join(b.pages.map((p) => sql`(${p.day}::date, ${p.path}, ${p.views}, ${people(p.day, { kind: 'page', path: p.path })})`), sql`, `)}
     on conflict (day, path) do update set views = site_stats_daily_pages.views + excluded.views, visitors = site_stats_daily_pages.visitors + excluded.visitors`)
   if (b.dims.length) await d.execute(sql`
     insert into site_stats_daily_dims (day, dim, value, views, visitors) values
-    ${sql.join(b.dims.map((x) => sql`(${x.day}::date, ${x.dim}, ${x.value}, ${x.views}, ${dimVisitors.get(`${x.day}|${x.dim}|${x.value}`) ?? 0})`), sql`, `)}
+    ${sql.join(b.dims.map((x) => sql`(${x.day}::date, ${x.dim}, ${x.value}, ${x.views}, ${people(x.day, { kind: 'dim', dim: x.dim, value: x.value })})`), sql`, `)}
     on conflict (day, dim, value) do update set views = site_stats_daily_dims.views + excluded.views, visitors = site_stats_daily_dims.visitors + excluded.visitors`)
   if (b.events.length) await d.execute(sql`
-    insert into site_stats_daily_events (day, path, event, count) values
-    ${sql.join(b.events.map((e) => sql`(${e.day}::date, ${e.path}, ${e.event}, ${e.count})`), sql`, `)}
-    on conflict (day, path, event) do update set count = site_stats_daily_events.count + excluded.count`)
-  return b.pages.length + b.dims.length + b.events.length
+    insert into site_stats_daily_events (day, path, event, count, visitors) values
+    ${sql.join(b.events.map((e) => sql`(${e.day}::date, ${e.path}, ${e.event}, ${e.count}, ${people(e.day, { kind: 'event', path: e.path, event: e.event })})`), sql`, `)}
+    on conflict (day, path, event) do update set count = site_stats_daily_events.count + excluded.count, visitors = coalesce(site_stats_daily_events.visitors, 0) + excluded.visitors`)
+  if (b.landings.length) await d.execute(sql`
+    insert into site_stats_daily_landings (day, source, path, views, visitors) values
+    ${sql.join(b.landings.map((l) => sql`(${l.day}::date, ${l.source}, ${l.path}, ${l.views}, ${people(l.day, { kind: 'landing', source: l.source, path: l.path })})`), sql`, `)}
+    on conflict (day, source, path) do update set views = site_stats_daily_landings.views + excluded.views, visitors = site_stats_daily_landings.visitors + excluded.visitors`)
+  return b.pages.length + b.dims.length + b.events.length + b.landings.length
 }
 
 /** The values already stored today for a capped dimension (so the cap holds across restarts). */
 export async function dimValues(day: string, dim: Dim): Promise<string[]> {
   return (await rows<{ value: string }>(sql`select value from site_stats_daily_dims where day = ${day}::date and dim = ${dim} and value <> ${OTHER}`)).map((r) => r.value)
+}
+
+/** The landings already stored today, for their own cap. */
+export async function landingValues(day: string): Promise<string[]> {
+  return (await rows<{ source: string; path: string }>(sql`select source, path from site_stats_daily_landings where day = ${day}::date and path <> ${OTHER}`)).map((r) => landingValue(r.source, r.path))
 }
 
 /* ---------- The daily salt ---------- */
@@ -118,7 +130,8 @@ export const levelFor = (bytes: number, cap: number): SizeReport['level'] => (by
 const DAILY = [
   { daily: 'site_stats_daily_pages', monthly: 'site_stats_monthly_pages', keys: 'path', sums: ['views', 'visitors'] },
   { daily: 'site_stats_daily_dims', monthly: 'site_stats_monthly_dims', keys: 'dim, value', sums: ['views', 'visitors'] },
-  { daily: 'site_stats_daily_events', monthly: 'site_stats_monthly_events', keys: 'path, event', sums: ['count'] },
+  { daily: 'site_stats_daily_events', monthly: 'site_stats_monthly_events', keys: 'path, event', sums: ['count', 'visitors'] },
+  { daily: 'site_stats_daily_landings', monthly: 'site_stats_monthly_landings', keys: 'source, path', sums: ['views', 'visitors'] },
 ] as const
 
 /**
@@ -131,7 +144,7 @@ export async function rollUpBefore(cutoff: string): Promise<number> {
   await (await db()).transaction(async (tx) => {
     for (const t of DAILY) {
       const sums = t.sums.map((c) => `sum(${c})`).join(', ')
-      const set = t.sums.map((c) => `${c} = ${t.monthly}.${c} + excluded.${c}`).join(', ')
+      const set = t.sums.map((c) => `${c} = coalesce(${t.monthly}.${c} + excluded.${c}, ${t.monthly}.${c}, excluded.${c})`).join(', ')
       await tx.execute(sql`
         insert into ${sql.raw(t.monthly)} (month, ${sql.raw(t.keys)}, ${sql.raw(t.sums.join(', '))})
         select date_trunc('month', day)::date, ${sql.raw(t.keys)}, ${sql.raw(sums)} from ${sql.raw(t.daily)} where day < ${cutoff}::date
@@ -183,7 +196,7 @@ export async function clearStats(range: ClearRange, alsoItemStats: boolean): Pro
     for (const t of DAILY) {
       n += Number((await rows<{ n: string }>(sql`select count(*)::bigint as n from ${sql.raw(t.daily)}`))[0]?.n ?? 0) + Number((await rows<{ n: string }>(sql`select count(*)::bigint as n from ${sql.raw(t.monthly)}`))[0]?.n ?? 0)
     }
-    await d.execute(sql`truncate site_stats_daily_pages, site_stats_daily_dims, site_stats_daily_events, site_stats_monthly_pages, site_stats_monthly_dims, site_stats_monthly_events, site_stats_seen`)
+    await d.execute(sql`truncate ${sql.raw([...DAILY.flatMap((t) => [t.daily, t.monthly]), 'site_stats_seen'].join(', '))}`)
     if (alsoItemStats) await d.execute(sql`update item_stats set views = 0, uses = 0 where coalesce(views, 0) <> 0 or coalesce(uses, 0) <> 0`)
     return { rows: n }
   }
@@ -205,7 +218,7 @@ const csvCell = (v: unknown) => {
   if (/^[=+\-@\t\r]/.test(s)) s = `'${s}` // so a spreadsheet never treats a value as a formula
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
 }
-export const CSV_HEADER = 'section,granularity,period,item,event,views_or_count,visitors'
+export const CSV_HEADER = 'section,granularity,period,item,event_or_source,views_or_count,visitors'
 
 /**
  * The CSV export (§4: "export before clearing"): daily and monthly totals for a date range, a month at a time,
@@ -225,8 +238,10 @@ export async function* exportCsv(from: string, to: string): AsyncGenerator<strin
       yield line(['pages', g, r.p, r.path, '', r.views, r.visitors])
     for (const r of await rows<{ p: string; dim: string; value: string; views: number; visitors: number }>(sql`select ${sql.raw(col)}::text as p, dim, value, views, visitors from ${sql.raw(`site_stats_${suffix}_dims`)} where ${where} order by 1, dim, views desc`))
       yield line([section(r.dim), g, r.p, r.value, '', r.views, r.visitors])
-    for (const r of await rows<{ p: string; path: string; event: string; count: number }>(sql`select ${sql.raw(col)}::text as p, path, event, count from ${sql.raw(`site_stats_${suffix}_events`)} where ${where} order by 1, count desc`))
-      yield line(['events', g, r.p, r.path, r.event, r.count, ''])
+    for (const r of await rows<{ p: string; path: string; event: string; count: number; visitors: number | null }>(sql`select ${sql.raw(col)}::text as p, path, event, count, visitors from ${sql.raw(`site_stats_${suffix}_events`)} where ${where} order by 1, count desc`))
+      yield line(['events', g, r.p, r.path, r.event, r.count, r.visitors])
+    for (const r of await rows<{ p: string; source: string; path: string; views: number; visitors: number }>(sql`select ${sql.raw(col)}::text as p, source, path, views, visitors from ${sql.raw(`site_stats_${suffix}_landings`)} where ${where} order by 1, views desc`))
+      yield line(['landings', g, r.p, r.path, r.source, r.views, r.visitors])
   }
 }
 

@@ -4,7 +4,8 @@
  * queries. Visitors are counted per day (the visitor hash resets every midnight), so a total over several days is
  * daily visitors added up: nobody is followed from one day to the next.
  */
-import { AI_REFERRERS, OTHER } from './config'
+import { OTHER } from './config'
+import { isAi, isGoogleSearch, LANDING_SOURCES, type LandingSource } from './sources'
 
 export type Preset = '7d' | '30d' | '90d' | '12m' | 'custom'
 export type Range = { from: string; to: string }
@@ -70,14 +71,13 @@ export function pageType(path: string, studioPaths: ReadonlySet<string>): PageTy
 
 export type RefGroup = 'ai' | 'search' | 'other'
 export const REF_GROUP_LABEL: Record<RefGroup, string> = { ai: 'AI assistants', search: 'Search engines', other: 'Other sites' }
-const SEARCH = [/(^|\.)google\.[a-z.]+$/, /(^|\.)bing\.com$/, /(^|\.)duckduckgo\.com$/, /(^|\.)ecosia\.org$/, /(^|\.)search\.yahoo\.com$/, /(^|\.)yandex\.[a-z.]+$/, /(^|\.)baidu\.com$/, /^search\.brave\.com$/, /(^|\.)qwant\.com$/, /(^|\.)startpage\.com$/]
-const endsWith = (d: string, root: string) => d === root || d.endsWith(`.${root}`)
+const SEARCH = [/(^|\.)bing\.com$/, /(^|\.)duckduckgo\.com$/, /(^|\.)ecosia\.org$/, /(^|\.)search\.yahoo\.com$/, /(^|\.)yandex\.[a-z.]+$/, /(^|\.)baidu\.com$/, /^search\.brave\.com$/, /(^|\.)qwant\.com$/, /(^|\.)startpage\.com$/]
 
 /** AI assistants first (Gemini lives under google.com, so it must be checked before search engines). */
 export function referrerGroup(domain: string): RefGroup {
   const d = domain.toLowerCase()
-  if (AI_REFERRERS.some((a) => endsWith(d, a))) return 'ai'
-  if (SEARCH.some((re) => re.test(d))) return 'search'
+  if (isAi(d)) return 'ai'
+  if (isGoogleSearch(d) || SEARCH.some((re) => re.test(d))) return 'search'
   return 'other'
 }
 
@@ -86,7 +86,9 @@ export function referrerGroup(domain: string): RefGroup {
 export type Point = { at: string; views: number; visitors: number }
 export type Count = { value: string; views: number; visitors: number }
 export type PageCount = { path: string; views: number; visitors: number }
-export type EventCount = { path: string; event: string; count: number }
+/** `visitors` is null for totals from before S4, when visitors per event weren't counted; `partial` when only some days were. */
+export type EventCount = { path: string; event: string; count: number; visitors: number | null; partial: boolean }
+export type LandingCount = { source: LandingSource; path: string; views: number; visitors: number }
 
 export type Raw = {
   range: Range
@@ -98,6 +100,8 @@ export type Raw = {
   previousPages: PageCount[]
   dims: { dim: string; value: string; views: number; visitors: number }[]
   events: EventCount[]
+  landings: LandingCount[]
+  landingTotals: { source: LandingSource; views: number; visitors: number }[]
   /** First day held as daily totals (older days only have monthly totals), or null. */
   dailyFrom: string | null
   legacy: { path: string; hits: number; lastSeen: string | null }[]
@@ -118,7 +122,12 @@ export type Dashboard = {
   devices: Count[]
   browsers: Count[]
   notFound: Count[]
-  events: { path: string; type: PageType; total: number; events: { event: string; count: number }[] }[]
+  events: { path: string; type: PageType; total: number; events: { event: string; count: number; visitors: number | null }[] }[]
+  /** True when some event totals in the range were recorded before visitors per event were counted. */
+  eventVisitorsPartial: boolean
+  /** Where visits from other sites started, by source (S4). */
+  landings: (LandingCount & { type: PageType })[]
+  landingTotals: { source: LandingSource; views: number; visitors: number }[]
   /** Events from studios that mean someone came back to saved work (the nearest honest measure of return visits). */
   returns: { event: string; label: string; count: number }[]
   legacy: Raw['legacy']
@@ -165,8 +174,8 @@ export function shape(raw: Raw, studioPaths: ReadonlySet<string>): Dashboard {
     return { group, views: sum(rs, (r) => r.views), visitors: sum(rs, (r) => r.visitors) }
   })
 
-  const evByPath = new Map<string, { event: string; count: number }[]>()
-  for (const e of raw.events) evByPath.set(e.path, [...(evByPath.get(e.path) ?? []), { event: e.event, count: e.count }])
+  const evByPath = new Map<string, { event: string; count: number; visitors: number | null }[]>()
+  for (const e of raw.events) evByPath.set(e.path, [...(evByPath.get(e.path) ?? []), { event: e.event, count: e.count, visitors: e.visitors }])
   const events = [...evByPath].map(([path, es]) => ({ path, type: pageType(path, studioPaths), total: sum(es, (e) => e.count), events: es.sort((a, b) => b.count - a.count) })).sort((a, b) => b.total - a.total)
   const returns = Object.entries(RETURN_EVENTS).map(([event, label]) => ({ event, label, count: sum(raw.events.filter((e) => e.event === event), (e) => e.count) }))
 
@@ -177,7 +186,10 @@ export function shape(raw: Raw, studioPaths: ReadonlySet<string>): Dashboard {
     totals: { views: sum(series, (p) => p.views), visitors: sum(series, (p) => p.visitors), previousViews: sum(series, (p) => p.previousViews), previousVisitors: sum(series, (p) => p.previousVisitors) },
     series, pages, byType, referrers, referrerGroups,
     devices: dim('device'), browsers: dim('browser'), notFound: dim('404'),
-    events, returns, legacy: raw.legacy,
+    events, eventVisitorsPartial: raw.events.some((e) => e.partial),
+    landings: raw.landings.map((l) => ({ ...l, type: pageType(l.path, studioPaths) })).sort(byViews),
+    landingTotals: LANDING_SOURCES.map((source) => raw.landingTotals.find((t) => t.source === source) ?? { source, views: 0, visitors: 0 }),
+    returns, legacy: raw.legacy,
   }
 }
 

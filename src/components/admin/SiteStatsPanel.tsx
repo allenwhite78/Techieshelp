@@ -89,7 +89,7 @@ export function SiteStatsPanel() {
 
       <section style={box} aria-labelledby="ss-export">
         <h3 id="ss-export" style={{ marginTop: 0 }}>Export as CSV</h3>
-        <p>Pages, referrers, devices, browsers, 404s and events for a date range, from the daily and monthly totals.</p>
+        <p>Pages, referrers, landings, devices, browsers, 404s and events for a date range, from the daily and monthly totals.</p>
         <div style={{ display: 'flex', gap: 12, alignItems: 'end', flexWrap: 'wrap' }}>
           <label>From <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} style={input} /></label>
           <label>To <input type="date" value={to} onChange={(e) => setTo(e.target.value)} style={input} /></label>
