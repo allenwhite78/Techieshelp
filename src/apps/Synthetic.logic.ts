@@ -3,7 +3,18 @@
  * monthly runs, time to detect, cost across platforms and example configs
  * (blackbox_exporter, k6, Datadog Terraform).
  */
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+export const SOURCES: Source[] = [
+  { label: 'Datadog: price list', url: 'https://www.datadoghq.com/pricing/list/' },
+  { label: 'Grafana: Synthetic Monitoring pricing', url: 'https://grafana.com/docs/grafana-cloud/platform/pricing-and-usage/synthetic-monitoring/' },
+  { label: 'Grafana: Grafana Cloud pricing', url: 'https://grafana.com/pricing/' },
+  { label: 'New Relic: pricing', url: 'https://newrelic.com/info/pricing' },
+  { label: 'AWS: Amazon CloudWatch pricing', url: 'https://aws.amazon.com/cloudwatch/pricing/' },
+  { label: 'Microsoft: Azure Monitor pricing', url: 'https://azure.microsoft.com/en-us/pricing/details/monitor/' },
+  { label: 'Prometheus: staleness', url: 'https://prometheus.io/docs/prometheus/latest/querying/basics/' },
+]
 export type Kind = 'http' | 'browser' | 'ssl' | 'dns' | 'tcp'
 export const KINDS: Record<Kind, string> = { http: 'HTTP/API', browser: 'Browser journey', ssl: 'TLS certificate', dns: 'DNS', tcp: 'TCP port' }
 export type Check = { name: string; target: string; kind: Kind; every: number; locations: number; critical: boolean; expect: string }
@@ -35,17 +46,18 @@ export function totals(p: Plan) {
 /** Worst-case minutes to alert: wait for the next run, then N consecutive failures. */
 export const detect = (c: Check, failures: number) => c.every * Math.max(1, failures)
 
-export type Quote = { name: string; total: number; detail: string; note: string; browser: boolean }
+export type Quote = { name: string; total: number; detail: string; note: string; browser: boolean; plus?: string }
 export const usd = (n: number) => (n < 10 ? `$${n.toFixed(2)}` : `$${Math.round(n).toLocaleString('en-US')}`)
 
 export function quotes(p: Plan): Quote[] {
   const t = totals(p)
   return [
-    { name: 'Datadog', total: (t.api / 1e4) * 5 + (t.browser / 1e3) * 12, detail: '$5 per 10k API runs, $12 per 1k browser runs', note: 'Annual-commit rates; on demand costs more.', browser: true },
-    { name: 'Grafana Cloud', total: 19 + Math.max(0, t.api - 1e5) / 1e4 * 5 + Math.max(0, t.browser - 1e4) / 1e4 * 50, detail: '$19 platform; 100k API and 10k browser runs included, then $5 and $50 per 10k', note: 'Shares the Pro platform fee with metrics and logs.', browser: true },
-    { name: 'New Relic', total: Math.max(0, t.all - 1e4) * 0.005, detail: '10k checks included, then $0.005 a check', note: 'Plus data ingest and users on your plan.', browser: true },
-    { name: 'CloudWatch Synthetics', total: Math.max(0, t.all - 100) * 0.0012, detail: '$0.0012 a canary run after 100 free', note: 'Each run also bills Lambda, logs and S3, often 30% more.', browser: true },
-    { name: 'Azure standard tests', total: t.api * 0.0008, detail: '$0.0008 per standard test run (HTTP only)', note: 'Browser journeys need Playwright testing or another tool.', browser: false },
+    { name: 'Datadog', total: (t.api / 1e4) * 5 + (t.browser / 1e3) * 12, detail: '$5 per 10k API runs, $12 per 1k browser runs', note: 'Annual-commit rates; on demand is $7.20 and $18.', browser: true },
+    { name: 'Grafana Cloud', total: 19 + Math.max(0, t.api - 1e5) / 1e4 * 5 + Math.max(0, t.browser - 1e4) / 1e4 * 50, detail: '$19 platform; 100k API and 10k browser runs included, then $5 and $50 per 10k', note: 'Shares the Pro platform fee with metrics and logs. A run that lasts over a minute counts once for each minute started.', browser: true },
+    { name: 'New Relic Standard', total: Math.max(0, t.all - 1e4) * 0.005, detail: '10k checks included, then $0.005 a check', note: 'Plus data ingest and users. Simple ping monitors are free and don’t count, so HTTP checks can cost less.', browser: true, plus: 'users' },
+    { name: 'New Relic Pro', total: Math.max(0, t.all - 1e6) * 0.005, detail: '1 million checks included, then $0.005 a check', note: 'Pro users cost more than Standard ones, and are extra here.', browser: true, plus: 'users' },
+    { name: 'CloudWatch Synthetics', total: Math.max(0, t.all - 100) * 0.0012, detail: '$0.0012 a canary run after 100 free', note: 'US East rate. Each run also bills Lambda, logs, S3 and any alarms.', browser: true },
+    { name: 'Azure standard tests', total: t.api * 0.0005, detail: '$0.0005 per standard test run in East US (HTTP only)', note: 'About $0.0006 in UK South. Browser journeys need Playwright testing or another tool.', browser: false },
     { name: 'Self-hosted blackbox_exporter', total: 0, detail: 'Prometheus and blackbox_exporter on your own servers', note: 'Free software; you run the probes, so place them outside your own network.', browser: false },
   ]
 }
@@ -76,6 +88,11 @@ export function checks(p: Plan): Advice[] {
 // ---------- Configs ----------
 
 const host = (t: string) => t.replace(/^[a-z]+:\/\//i, '').replace(/\/.*$/, '')
+/**
+ * Prometheus forgets a sample after 5 minutes, so a probe scraped less often than that has gaps and its alerts
+ * reset. Slower checks are scraped every 2 minutes: probes are cheap, and it's the rate Prometheus' developers advise.
+ */
+const MAX_SCRAPE = 2
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'check'
 
 export function blackbox(p: Plan): string {
@@ -91,7 +108,7 @@ export function blackbox(p: Plan): string {
     const every = Math.min(...p.checks.filter((c) => (mod === 'http_2xx' ? c.kind === 'http' : mod === 'tls_cert' ? c.kind === 'ssl' : mod === 'dns_a' ? c.kind === 'dns' : c.kind === 'tcp')).map((c) => c.every))
     return `  - job_name: blackbox_${mod}
     metrics_path: /probe
-    scrape_interval: ${every >= 60 ? `${Math.round(every / 60)}h` : `${every}m`}
+    scrape_interval: ${Math.min(every, MAX_SCRAPE)}m${every > MAX_SCRAPE ? `  # planned every ${every}m; Prometheus loses samples older than 5m, so alerts need this or faster` : ''}
     params:
       module: [${mod}]
     static_configs:

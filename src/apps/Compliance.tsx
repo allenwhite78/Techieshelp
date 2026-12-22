@@ -1,7 +1,7 @@
 'use client'
-import { Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { CONTROLS, FRAMEWORKS, LAST_CHECKED, readiness, toCsv, toMarkdown, type FrameworkKey, type Status } from './Compliance.logic'
+import { CONTROLS, FRAMEWORKS, LAST_CHECKED, SOURCES, readiness, toCsv, toMarkdown, type FrameworkKey, type Status } from './Compliance.logic'
 
 const TOOL = 'compliance-readiness-mapper'
 type Draft = { org: string; frameworks: FrameworkKey[]; answers: Record<string, Status>; format: 'md' | 'csv' }
@@ -72,7 +72,7 @@ export default function Compliance(_: ToolProps) {
       </div>
       <OutputBox tool={TOOL} label={d.format === 'csv' ? 'CSV' : 'Report'} value={answered ? out : ''} filename={d.format === 'csv' ? 'compliance-control-matrix.csv' : 'compliance-gaps.md'} mime={d.format === 'csv' ? 'text/csv' : 'text/markdown'} minRows={8} />
       <p className="note">
-        A readiness check, not an audit. Clause references are indicative and at category level. Each framework also has its own documentation, scoping and evidence requirements (and NIS2 depends on your country’s implementing law), so confirm with the standard or an auditor. Reviewed {LAST_CHECKED}. Your answers are saved in this browser only.
+        A readiness check, not an audit. Clause references are indicative and at category level. Each framework also has its own documentation, scoping and evidence requirements (and NIS2 depends on your country’s implementing law), so confirm with the standard or an auditor. Reviewed {LAST_CHECKED}. Your answers are saved in this browser only.<SourceLinks sources={SOURCES} />
       </p>
     </div>
   )

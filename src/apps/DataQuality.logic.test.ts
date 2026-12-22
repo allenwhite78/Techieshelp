@@ -87,4 +87,10 @@ describe('data quality rules', () => {
     expect(advice(p, 'sqlserver').some((a) => /SQL Server 2025/.test(a.text))).toBe(true)
     expect(advice(p, 'postgres', ['order_id']).some((a) => /Not in the sample/.test(a.text))).toBe(true)
   })
+  it('writes GX regex patterns that Python reads back unchanged', () => {
+    const out = gx('t', parse('email: regex(^[^@\\s]+@x$)').rules, 'postgres')
+    const literal = out.match(/regex=(r?)("(?:[^"\\]|\\.)*")/)!
+    expect(literal[1]).toBe('') // a raw string would keep both backslashes
+    expect(JSON.parse(literal[2]!)).toBe('^[^@\\s]+@x$')
+  })
 })

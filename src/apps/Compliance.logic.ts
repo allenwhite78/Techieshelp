@@ -4,7 +4,17 @@
  * References are indicative (category level), not an official crosswalk.
  */
 
+import type { Source } from './kit/sources'
+
 export const LAST_CHECKED = 'December 2026'
+export const SOURCES: Source[] = [
+  { label: 'NCSC: Cyber Essentials', url: 'https://www.ncsc.gov.uk/cyberessentials/overview' },
+  { label: 'ISO: ISO/IEC 27001:2022', url: 'https://www.iso.org/standard/27001' },
+  { label: 'AICPA: 2017 Trust Services Criteria (2022 points of focus)', url: 'https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022' },
+  { label: 'NIST: Cybersecurity Framework 2.0', url: 'https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf' },
+  { label: 'EUR-Lex: NIS2 Directive (EU) 2022/2555', url: 'https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng' },
+  { label: 'legislation.gov.uk: UK GDPR', url: 'https://www.legislation.gov.uk/eur/2016/679/contents' },
+]
 
 export type FrameworkKey = 'ce' | 'iso' | 'soc2' | 'nist' | 'nis2' | 'gdpr'
 export const FRAMEWORKS: { key: FrameworkKey; name: string; short: string; note: string }[] = [

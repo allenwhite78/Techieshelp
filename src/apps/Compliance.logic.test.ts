@@ -27,4 +27,11 @@ describe('Compliance readiness mapper', () => {
     expect(md).toContain('# Compliance readiness: Acme')
     expect(md).toContain('[No] Backups are protected from ransomware')
   })
+  it('names only categories that exist in NIST CSF 2.0 and measures that exist in NIS2 Article 21(2)', () => {
+    const csf = ['GV.OC', 'GV.RM', 'GV.RR', 'GV.PO', 'GV.OV', 'GV.SC', 'ID.AM', 'ID.RA', 'ID.IM', 'PR.AA', 'PR.AT', 'PR.DS', 'PR.PS', 'PR.IR', 'DE.CM', 'DE.AE', 'RS.MA', 'RS.AN', 'RS.CO', 'RS.MI', 'RC.RP', 'RC.CO']
+    for (const c of CONTROLS) {
+      for (const r of c.refs.nist?.split(', ') ?? []) expect(csf, `${c.id}: ${r}`).toContain(r)
+      for (const r of c.refs.nis2?.split(', ') ?? []) expect(r, c.id).toMatch(/^(21\(2\)\([a-j]\)|Art\. (20(\(2\))?|23))$/)
+    }
+  })
 })

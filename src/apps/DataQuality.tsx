@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Field, OutputBox, Segmented, ToolBar, useDebounced, type ToolProps } from './kit'
+import { Field, OutputBox, Segmented, SourceLinks, ToolBar, useDebounced, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { DIALECTS, HELP, LAST_CHECKED, SAMPLE_DATA, SAMPLE_RULES, advice, dbt, gx, parse, run, soda, sqlScript, suggest, type Dialect } from './DataQuality.logic'
+import { DIALECTS, HELP, LAST_CHECKED, SAMPLE_DATA, SAMPLE_RULES, SOURCES, advice, dbt, gx, parse, run, soda, sqlScript, suggest, type Dialect } from './DataQuality.logic'
 
 const TOOL = 'data-quality-rules'
 type Draft = { model: string; rules: string; dialect: Dialect }
@@ -86,7 +86,7 @@ export default function DataQuality(_: ToolProps) {
         </div>
       )}
       <OutputBox tool={TOOL} label={out === 'dbt' ? 'schema.yml' : out === 'gx' ? 'Python' : out === 'soda' ? 'checks.yml' : 'SQL'} value={output} filename={out === 'dbt' ? `${model}.yml` : out === 'gx' ? `${model}_quality.py` : out === 'soda' ? `checks_${model}.yml` : `${model}_checks.sql`} mime={out === 'gx' ? 'text/x-python' : out === 'sql' ? 'application/sql' : 'text/yaml'} minRows={12} />
-      <p className="note">Range, regex and length tests in dbt use the dbt_utils and dbt_expectations packages; the generated file lists them. Freshness and row-count tests sit at model level. Syntax checked against dbt 1.10, GX 1.x and SodaCL in {LAST_CHECKED}. Runs in your browser.</p>
+      <p className="note">Range, regex and length tests in dbt use the dbt_utils and dbt_expectations packages; the generated file lists them. Freshness and row-count tests sit at model level. Syntax checked against dbt 1.10.5 and later, GX 1.x and SodaCL (Soda v3) in {LAST_CHECKED}. Runs in your browser.<SourceLinks sources={SOURCES} /></p>
       <p className="note">Related: put these rules into a <Link href="/apps/data-contract-generator">data contract</Link>, or plan the <Link href="/apps/data-retention-planner">retention and deletion</Link> for the same table.</p>
     </div>
   )

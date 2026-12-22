@@ -11,10 +11,10 @@ import { LAST_CHECKED as AiRoiChecked, SOURCES as AiRoiSources } from './AiRoi.l
 import { LAST_CHECKED as CaPlannerChecked, SOURCES as CaPlannerSources } from './CaPlanner.logic'
 import { LAST_CHECKED as CertPathChecked } from './CertPath.data'
 import { LAST_CHECKED as CloudNamingChecked, SOURCES as CloudNamingSources } from './CloudNaming.logic'
-import { LAST_CHECKED as ComplianceChecked } from './Compliance.logic'
+import { LAST_CHECKED as ComplianceChecked, SOURCES as ComplianceSources } from './Compliance.logic'
 import { LAST_CHECKED as DataContractChecked, SOURCES as DataContractSources } from './DataContract.logic'
-import { LAST_CHECKED as DataProductChecked } from './DataProduct.logic'
-import { LAST_CHECKED as DataQualityChecked } from './DataQuality.logic'
+import { LAST_CHECKED as DataProductChecked, SOURCES as DataProductSources } from './DataProduct.logic'
+import { LAST_CHECKED as DataQualityChecked, SOURCES as DataQualitySources } from './DataQuality.logic'
 import { LAST_CHECKED as DeadlineChecked, SOURCES as DeadlineSources } from './DeadlineCalendar.logic'
 import { LAST_CHECKED as DayRateChecked, SOURCES as DayRateSources } from './DayRate.logic'
 import { LAST_CHECKED as DomainHealthChecked, SOURCES as DomainHealthSources } from './DomainHealth.logic'
@@ -40,7 +40,7 @@ import { LAST_CHECKED as QueryCostChecked, SOURCES as QueryCostSources } from '.
 import { LAST_CHECKED as RagPlannerChecked, SOURCES as RagPlannerSources } from './RagPlanner.logic'
 import { LAST_CHECKED as RetentionChecked, SOURCES as RetentionSources } from './Retention.logic'
 import { LAST_CHECKED as RetryChecked, SOURCES as RetrySources } from './Retry.logic'
-import { LAST_CHECKED as SyntheticChecked } from './Synthetic.logic'
+import { LAST_CHECKED as SyntheticChecked, SOURCES as SyntheticSources } from './Synthetic.logic'
 import { LAST_CHECKED as TokenCounterChecked, SOURCES as TokenCounterSources } from './TokenCounter.logic'
 import { LAST_CHECKED as ToolSchemaChecked, SOURCES as ToolSchemaSources } from './ToolSchema.logic'
 import { LAST_CHECKED as HybridBenefitChecked, SOURCES as HybridBenefitSources } from './HybridBenefit.logic'
@@ -58,10 +58,10 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'ca-planner': { lastChecked: CaPlannerChecked, sources: CaPlannerSources },
   'cert-path-planner': { lastChecked: CertPathChecked, sources: [] },
   'cloud-naming': { lastChecked: CloudNamingChecked, sources: CloudNamingSources },
-  'compliance-mapper': { lastChecked: ComplianceChecked, sources: [] },
+  'compliance-mapper': { lastChecked: ComplianceChecked, sources: ComplianceSources },
   'data-contract-generator': { lastChecked: DataContractChecked, sources: DataContractSources },
-  'data-product-canvas': { lastChecked: DataProductChecked, sources: [] },
-  'data-quality-rules': { lastChecked: DataQualityChecked, sources: [] },
+  'data-product-canvas': { lastChecked: DataProductChecked, sources: DataProductSources },
+  'data-quality-rules': { lastChecked: DataQualityChecked, sources: DataQualitySources },
   'day-rate-salary-converter': { lastChecked: DayRateChecked, sources: DayRateSources },
   'domain-health-check': { lastChecked: DomainHealthChecked, sources: DomainHealthSources },
   'egress-estimator': { lastChecked: EgressChecked, sources: EgressSources },
@@ -86,7 +86,7 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'rag-planner': { lastChecked: RagPlannerChecked, sources: RagPlannerSources },
   'data-retention-planner': { lastChecked: RetentionChecked, sources: RetentionSources },
   'integration-retry-builder': { lastChecked: RetryChecked, sources: RetrySources },
-  'synthetic-check-planner': { lastChecked: SyntheticChecked, sources: [] },
+  'synthetic-check-planner': { lastChecked: SyntheticChecked, sources: SyntheticSources },
   'token-counter': { lastChecked: TokenCounterChecked, sources: TokenCounterSources },
   'tool-schema-builder': { lastChecked: ToolSchemaChecked, sources: ToolSchemaSources },
   'vmware-exit': { lastChecked: VmwareExitChecked, sources: VmwareExitSources },

@@ -8,8 +8,16 @@
  *   @table: min_rows(1)
  */
 import { readRecords, toSnake } from './SchemaConvert.logic'
+import type { Source } from './kit/sources'
 
 export const LAST_CHECKED = 'December 2026'
+export const SOURCES: Source[] = [
+  { label: 'dbt: data tests', url: 'https://docs.getdbt.com/docs/build/data-tests' },
+  { label: 'dbt_expectations', url: 'https://hub.getdbt.com/metaplane/dbt_expectations/latest/' },
+  { label: 'dbt_utils', url: 'https://hub.getdbt.com/dbt-labs/dbt_utils/latest/' },
+  { label: 'Great Expectations: custom SQL expectations', url: 'https://docs.greatexpectations.io/docs/core/customize_expectations/use_sql_to_define_a_custom_expectation/' },
+  { label: 'Soda: SodaCL checks (Soda v3)', url: 'https://docs.soda.io/soda-documentation/soda-v3/soda-cl-overview' },
+]
 
 export type Check =
   | { k: 'not_null' }
@@ -222,7 +230,7 @@ export function gx(model: string, rules: Rule[], dialect: Dialect): string {
       case 'unique': e = `gx.expectations.ExpectColumnValuesToBeUnique(column=${col})`; break
       case 'accepted': e = `gx.expectations.ExpectColumnValuesToBeInSet(column=${col}, value_set=[${c.values.map(pyVal).join(', ')}])`; break
       case 'between': e = `gx.expectations.ExpectColumnValuesToBeBetween(column=${col}${c.min !== null ? `, min_value=${c.min}` : ''}${c.max !== null ? `, max_value=${c.max}` : ''})`; break
-      case 'regex': e = `gx.expectations.ExpectColumnValuesToMatchRegex(column=${col}, regex=r${py(c.pattern)})`; break
+      case 'regex': e = `gx.expectations.ExpectColumnValuesToMatchRegex(column=${col}, regex=${py(c.pattern)})`; break
       case 'max_length': e = `gx.expectations.ExpectColumnValueLengthsToBeBetween(column=${col}, max_value=${c.n})`; break
       case 'min_rows': e = `gx.expectations.ExpectTableRowCountToBeBetween(min_value=${c.n})`; break
       case 'fresh': e = `gx.expectations.UnexpectedRowsExpectation(\n    description="${r.column} is fresh",\n    unexpected_rows_query="SELECT MAX(${r.column}) AS newest FROM {batch} HAVING MAX(${r.column}) < ${ago(dialect, c.hours)}",\n)`; break
@@ -247,7 +255,7 @@ export function gx(model: string, rules: Rule[], dialect: Dialect): string {
 
 export function soda(model: string, rules: Rule[]): string {
   const t = toSnake(model) || 'my_table'
-  const L = [`checks for ${t}:`]
+  const L = ['# SodaCL, for Soda v3. Soda v4 uses data contracts with a different syntax.', `checks for ${t}:`]
   const thresh = (metric: string, r: Rule, cfg: string[] = []) => {
     if (r.severity === 'warn') { L.push(`  - ${metric}:`, '      warn: when > 0', ...cfg.map((x) => `      ${x}`)); return }
     if (cfg.length) { L.push(`  - ${metric} = 0:`, ...cfg.map((x) => `      ${x}`)); return }

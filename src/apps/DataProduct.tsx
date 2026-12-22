@@ -1,9 +1,9 @@
 'use client'
 import { useState } from 'react'
 import Link from '../components/Link'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { CLASSES, EMPTY, KINDS, LAST_CHECKED, ODPS_VERSION, SAMPLE, STATUSES, blocks, canvasHtml, checks, completeness, markdown, odps, type Cls, type Kind, type Spec, type Status } from './DataProduct.logic'
+import { CLASSES, EMPTY, KINDS, LAST_CHECKED, ODPS_VERSION, SAMPLE, SOURCES, STATUSES, blocks, canvasHtml, checks, completeness, markdown, odps, type Cls, type Kind, type Spec, type Status } from './DataProduct.logic'
 
 const TOOL = 'data-product-canvas'
 
@@ -94,7 +94,7 @@ export default function DataProduct(_: ToolProps) {
         <Segmented label="Output" value={out} onChange={(v) => setOut(v as typeof out)} options={[{ value: 'md', label: 'Markdown' }, { value: 'odps', label: `ODPS ${ODPS_VERSION}` }, { value: 'html', label: 'Printable canvas' }]} />
       </div>
       <OutputBox tool={TOOL} label={out === 'md' ? 'Markdown' : out === 'odps' ? 'Open Data Product Standard YAML' : 'HTML page (A3 landscape)'} value={value} filename={out === 'md' ? `${file}.md` : out === 'odps' ? `${file}.odps.yaml` : `${file}-canvas.html`} mime={out === 'md' ? 'text/markdown' : out === 'odps' ? 'text/yaml' : 'text/html'} minRows={12} />
-      <p className="note">{out === 'html' ? 'Download the page, open it in a browser and print or save as PDF. ' : ''}{out === 'odps' ? 'Ports without a contract id are marked TODO. ODPS field names checked against the Bitol standard in ' + LAST_CHECKED + '; validate against its JSON Schema before you publish. ' : ''}Runs in your browser; nothing is uploaded.</p>
+      <p className="note">{out === 'html' ? 'Download the page, open it in a browser and print or save as PDF. ' : ''}{out === 'odps' ? 'Ports without a contract id are marked TODO. ODPS field names checked against the Bitol standard in ' + LAST_CHECKED + '; validate against its JSON Schema before you publish. ' : ''}Runs in your browser; nothing is uploaded.<SourceLinks sources={SOURCES} /></p>
       <p className="note">Related: write the contract for each output port with the <Link href="/apps/data-contract-generator">data contract generator</Link> and its tests with the <Link href="/apps/data-quality-rules">data quality rules builder</Link>.</p>
     </div>
   )

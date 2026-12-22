@@ -39,4 +39,16 @@ describe('synthetic check planner', () => {
     expect(d).toContain('tick_every = 60')
     expect(csv(SAMPLE).split('\n')).toHaveLength(8)
   })
+  it('never scrapes a probe less often than Prometheus keeps its samples (5 minutes)', () => {
+    const plan = { ...SAMPLE, checks: SAMPLE.checks.map((c) => ({ ...c, every: 360 })) }
+    const intervals = [...blackbox(plan).matchAll(/scrape_interval: (\d+)([mh])/g)].map((m) => Number(m[1]) * (m[2] === 'h' ? 60 : 1))
+    expect(intervals.length).toBeGreaterThan(0)
+    for (const m of intervals) expect(m).toBeLessThan(5)
+  })
+  it('prices New Relic by edition and Azure at the East US rate', () => {
+    const q = Object.fromEntries(quotes(SAMPLE).map((x) => [x.name, x.total]))
+    expect(q['New Relic Standard']).toBeCloseTo((totals(SAMPLE).all - 1e4) * 0.005, 5)
+    expect(q['New Relic Pro']).toBe(0)
+    expect(q['Azure standard tests']).toBeCloseTo(totals(SAMPLE).api * 0.0005, 5)
+  })
 })
