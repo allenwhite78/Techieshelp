@@ -1,0 +1,158 @@
+/**
+ * Upgrade guide (C2 proposal round 4, batch K): RabbitMQ 4.3 to 4.4, one node at a time.
+ * Brings the /end-of-support/rabbitmq page. Label-to-source checked (npm run guides:labels).
+ * Sources checked 23 Dec 2026 (RabbitMQ): release information (4.3 community support ends 31 Jan 2027, 4.4 on 31 Jul 2027),
+ * upgrade guide, Erlang versions, feature flags, 4.4.0 release notes, installing on Debian and Ubuntu.
+ * Run here: a three-node 4.3.9 cluster on Erlang 27, upgraded node by node to 4.4.2 with quorum and classic queues holding
+ * messages. 4.3.9 refused to start on 4.4.2 data; restoring all three data directories brought 4.3.9 and the messages back.
+ */
+import type { GuideSeed } from '.'
+
+const D = 'https://www.rabbitmq.com'
+const S = {
+  releases: { title: 'Release information (RabbitMQ)', url: `${D}/release-information` },
+  upgrade: { title: 'Upgrading RabbitMQ (RabbitMQ)', url: `${D}/docs/upgrade` },
+  erlang: { title: 'Erlang version requirements (RabbitMQ)', url: `${D}/docs/which-erlang` },
+  flags: { title: 'Feature flags (RabbitMQ)', url: `${D}/docs/feature-flags` },
+  notes: { title: 'RabbitMQ 4.4.0 release notes (GitHub)', url: 'https://github.com/rabbitmq/rabbitmq-server/releases/tag/v4.4.0' },
+  debian: { title: 'Installing on Debian and Ubuntu (RabbitMQ)', url: `${D}/docs/install-debian` },
+}
+
+export const rabbitmq43To44Upgrade: GuideSeed = {
+  slug: 'rabbitmq-43-to-44-upgrade',
+  title: 'Upgrade RabbitMQ 4.3 to 4.4 without stopping the cluster',
+  summary: 'Move a RabbitMQ cluster from 4.3 to 4.4 one node at a time before community support for 4.3 ends on 31 January 2027: check Erlang and feature flags, take a backup you can go back to, drain and upgrade each node, then enable the new features.',
+  outcome: 'By the end every node runs RabbitMQ 4.4 with the same messages and queues, and you have a tested way back that you no longer need.',
+  inShort: 'Community support for RabbitMQ 4.3 ends on 31 January 2027. Version 4.4 has it until 31 July 2027. You can upgrade a cluster one node at a time: check that every node runs Erlang 27 or later and that all stable feature flags are on, then drain, stop, upgrade and start each node in turn. When all of them run 4.4, turn on its feature flags. You can’t downgrade: a 4.3 node won’t start with data that 4.4 has upgraded. Your ways back are a backup of every node’s data, or a second cluster.',
+  keyPoints: [
+    { point: 'You can go to 4.4 directly from 4.2 or 4.3. Older versions go to 4.2 first.' },
+    { point: '4.4 needs Erlang 27 or later. Nodes don’t start on anything older.' },
+    { point: 'Before stopping a node, ask RabbitMQ whether any queue depends on it.' },
+    { point: 'Leave the 4.4 feature flags off until every node has been upgraded.' },
+    { point: 'RabbitMQ doesn’t support downgrades. Decide how you’d go back before you start.' },
+  ],
+  guideType: 'migrate',
+  category: 'linux-devops',
+  vendors: ['rabbitmq'],
+  product: 'RabbitMQ',
+  difficulty: 'intermediate',
+  timeMinutes: 90,
+  costNote: 'Free',
+  costGbp: 0,
+  freeToTry: true,
+  worksWith: 'RabbitMQ 4.3 to 4.4.2 on Debian or Ubuntu, packages from RabbitMQ’s own repository (December 2026)',
+  roles: [{ role: 'An account that can use sudo on every node' }],
+  prerequisites: [
+    { item: 'A cluster of three or more nodes for an upgrade without stopping. A single node works too, with a short outage.' },
+    { item: 'RabbitMQ’s own apt repository. Ubuntu’s and Debian’s own packages are usually older.' },
+    { item: 'Client applications that reconnect by themselves.' },
+    { item: 'A quiet time, because the cluster runs with one node fewer.' },
+  ],
+  blastRadius: 'Every application that sends or receives messages through this cluster. Each one is disconnected at least once.',
+  productionWarning: 'Try the upgrade on a test cluster first, with your own configuration file and plugins.',
+  sceneSlug: 'guide-rabbitmq-44',
+  variables: [
+    { key: 'version', label: 'Package version', default: '4.4.2-1', pattern: '^4\\.4\\.[0-9]+-[0-9]+$', help: 'Step 3 lists the versions your repository offers' },
+    { key: 'backup', label: 'Backup folder', default: '/var/backups/rabbitmq', pattern: '^/[A-Za-z0-9._/-]+$' },
+  ],
+  steps: [
+    {
+      key: 'check',
+      title: 'Check versions, flags and health',
+      diagramFocus: ['n1', 'n2', 'n3'],
+      why: 'A node on old Erlang or with a feature flag turned off can fail to start after the upgrade. It’s easier to fix now.',
+      cli: { tool: 'other', code: "sudo rabbitmqctl cluster_status\nsudo rabbitmqctl list_feature_flags name state stability\nsudo rabbitmq-diagnostics check_local_alarms\nsudo rabbitmq-diagnostics check_if_any_deprecated_features_are_used" },
+      watchOut: 'If a stable flag is disabled, run sudo rabbitmqctl enable_feature_flag all. You can’t turn a flag off again. If Erlang is older than 27, upgrade it on each node first, while you’re still on 4.3. Keep the same Erlang version on every node.',
+      verify: { expected: 'Every node is running 4.3 on Erlang 27 or later, every stable flag is enabled, and there are no alarms or deprecated features in use.' },
+      rollback: 'These commands only read.',
+      sources: [S.upgrade, S.erlang, S.flags],
+    },
+    {
+      key: 'notes',
+      title: 'Check the 4.4 changes against your setup',
+      diagramFocus: ['apps', 'n1'],
+      why: 'Most clusters need no changes. These are the ones that can stop sign-ins or scripts.',
+      portal: {
+        settings: [
+          { setting: 'Sign-in with OAuth 2 and OpenID Connect discovery', value: 'Now checked more strictly. Providers with http:// addresses, or an issuer that doesn’t match, fail' },
+          { setting: 'If your provider can’t be fixed', value: 'Set auth_oauth2.discovery.verify_issuer or auth_oauth2.discovery.verify_https_endpoints to false before you upgrade' },
+          { setting: 'GET /api/auth/hash_password', value: 'Replaced by POST /api/auth/hash_password' },
+          { setting: 'Topic exchange bindings', value: 'At most two # wildcards in one binding key' },
+          { setting: 'Delivery limits set by policy', value: 'Now apply to quorum queues that already exist' },
+          { setting: 'Community plugins', value: 'Get versions made for 4.4. The ones that come with RabbitMQ are fine' },
+        ],
+      },
+      watchOut: 'Turning off the OpenID Connect checks makes sign-in less safe. Fix the provider if you can.',
+      verify: { expected: 'You’ve checked each line, and changed your configuration or scripts where needed.' },
+      rollback: 'Nothing has changed on the cluster yet.',
+      sources: [S.notes, S.upgrade],
+    },
+    {
+      key: 'backup',
+      title: 'Decide how you’d go back, and back up',
+      diagramFocus: ['n1', 'n2', 'n3', 'backup'],
+      why: 'There’s no downgrade. A copy of the data only works if RabbitMQ was stopped when you made it, and a cluster needs copies of all its nodes from the same moment.',
+      cli: { tool: 'other', code: "apt-cache madison rabbitmq-server | head\n\nsudo install -d -m 700 {{backup}}\nsudo rabbitmqctl export_definitions {{backup}}/definitions.json\nsudo cp -a /etc/rabbitmq {{backup}}/etc\n\n# full backup: stop RabbitMQ on EVERY node first, then on each node:\nsudo systemctl stop rabbitmq-server\nsudo cp -a /var/lib/rabbitmq {{backup}}/data\n\n# when every copy is finished, on every node:\nsudo systemctl start rabbitmq-server" },
+      watchOut: 'The full backup needs a short outage of the whole cluster. If you can’t have one, build a second cluster and move the applications to it instead. RabbitMQ calls that blue-green, and says it’s the safest way. The definitions file holds queues, users and password hashes, but no messages. Keep the backup private.',
+      verify: { shell: 'bash', code: 'sudo ls {{backup}} {{backup}}/data/mnesia\nsudo rabbitmqctl cluster_status', expected: 'Definitions, configuration and data for every node, and all nodes running again on 4.3.' },
+      rollback: 'Start RabbitMQ on every node. The copies don’t change anything.',
+      sources: [S.upgrade, S.debian],
+    },
+    {
+      key: 'nodes',
+      title: 'Upgrade one node at a time',
+      diagramFocus: ['n1', 'n2', 'n3'],
+      why: 'The other nodes keep serving messages while one is down. Finish each node before you start the next.',
+      cli: { tool: 'other', code: "# on one node:\nsudo rabbitmq-upgrade await_online_quorum_plus_one\nsudo rabbitmq-diagnostics check_if_node_is_quorum_critical\nsudo rabbitmq-upgrade drain\nsudo systemctl stop rabbitmq-server\n\nsudo apt-get update\nsudo apt-get install rabbitmq-server={{version}}\nsudo systemctl start rabbitmq-server\nsudo rabbitmqctl await_startup" },
+      watchOut: 'If the second command says a queue depends on this node, stop and find out why before you go on. Classic queues live on one node only, so their messages aren’t available while that node is down. If apt asks about a changed configuration file, keep yours.',
+      verify: { shell: 'bash', code: 'sudo rabbitmq-diagnostics check_running\nsudo rabbitmqctl cluster_status', expected: 'This node shows 4.4, every node is running, and none is under maintenance. Then do the next node.' },
+      rollback: 'Stop RabbitMQ on every node. On each one, install the 4.3 package you had, move /var/lib/rabbitmq aside, copy {{backup}}/data back to /var/lib/rabbitmq, then start them all. Messages sent since the backup are lost. A single node can’t go back on its own.',
+      sources: [S.upgrade, S.debian],
+    },
+    {
+      key: 'finish',
+      title: 'Turn on the 4.4 features and rebalance',
+      diagramFocus: ['n1', 'n2', 'n3'],
+      why: 'The new feature flags make the next upgrade possible. Rebalancing spreads the busy copies of queues across the nodes again.',
+      cli: { tool: 'other', code: "# once, on any node, after ALL nodes run 4.4:\nsudo rabbitmqctl enable_feature_flag all\nsudo rabbitmq-queues rebalance all" },
+      watchOut: 'After this, a node on 4.3 can’t join the cluster.',
+      verify: { shell: 'bash', code: 'sudo rabbitmqctl list_feature_flags name state stability\nsudo rabbitmqctl list_queues name type messages leader', expected: 'Every stable flag is enabled, and your queues are there with the messages you expect.' },
+      rollback: 'You can’t turn flags off. To go back, use the rollback in step 4.',
+      sources: [S.flags, S.upgrade],
+    },
+    {
+      key: 'apps',
+      title: 'Check the applications',
+      diagramFocus: ['apps', 'n1'],
+      why: 'Client applications were disconnected during the upgrade. Some don’t reconnect until you restart them.',
+      cli: { tool: 'other', code: "sudo rabbitmqctl list_connections user peer_host state\nsudo rabbitmqctl list_queues name messages consumers" },
+      watchOut: 'If the management website behaves oddly, clear your browser’s stored data for it. For queues in another virtual host, add -p and its name.',
+      verify: { expected: 'Every application is connected, each queue has the consumers you expect, and message counts aren’t growing.' },
+      rollback: 'Restart an application that hasn’t reconnected.',
+      sources: [S.upgrade],
+    },
+  ],
+  finalChecks: 'All nodes run 4.4 on the same Erlang version, every stable feature flag is enabled, there are no alarms, and every application is sending and receiving.',
+  teardown: 'Delete the backups once you’re happy, because they hold messages and password hashes. Support for 4.4 ends on 31 July 2027, so add the next upgrade to your calendar.',
+  related: {
+    tools: ['sla-downtime-calculator', 'dockerfile-generator'],
+    walkthroughs: ['change-advisory-board'],
+    articles: ['it-end-of-support-dates'],
+    cheatSheets: [],
+    guides: ['mysql-80-to-84-upgrade', 'postgresql-major-upgrade-ubuntu'],
+  },
+  nextSteps: [
+    { label: 'PostgreSQL major upgrade on Ubuntu', href: '/guides/postgresql-major-upgrade-ubuntu' },
+    { label: 'IT end-of-support dates 2027', href: '/articles/it-end-of-support-dates' },
+  ],
+  faqs: [
+    { question: 'When does RabbitMQ 4.3 support end?', answer: 'Community support ends on 31 January 2027. Broadcom’s paid support lasts until about 30 April 2028.' },
+    { question: 'Can I upgrade from 3.13 to 4.4?', answer: 'Not directly. Go to 4.2 first, then to 4.4. If you turned on Khepri in 3.13, you can’t upgrade in place at all: move to a new cluster.' },
+    { question: 'Can I downgrade from 4.4 to 4.3?', answer: 'No. RabbitMQ doesn’t support it. In our test, a 4.3.9 node refused to start with data from 4.4.2. Restoring the data of all the nodes from before the upgrade did work.' },
+    { question: 'Do I need Erlang 28 or 29?', answer: 'No. 4.4 works with 27, 28 and 29. Upgrade RabbitMQ first and change Erlang as a separate job.' },
+    { question: 'What about Amazon MQ, Docker or Kubernetes?', answer: 'The checks are the same, but the upgrade isn’t. Change the image version for Docker or the Kubernetes operator, or the engine version in Amazon MQ.' },
+  ],
+  status: 'published',
+  reviewIntervalDays: 60,
+  reviewNotes: 'Written 23 Dec 2026 by build chat 2 (C2 proposal round 4, batch K) under the label-to-source check. Run here on Ubuntu 24.04 with RabbitMQ’s generic Linux builds: a three-node 4.3.9 cluster (Erlang 27.3) with a quorum queue and a classic queue of 200 messages each, drained and upgraded node by node to 4.4.2. Both queues kept all their messages, and only the rabbitmq_4.4.0 flag needed enabling. Afterwards a 4.3.9 node refused to start (“unsupported”), and restoring all three data directories brought back 4.3.9 with every message. Importing the definitions into an empty node recreated the queues without messages. Not run: the apt and systemctl commands (the repository can’t be reached from here), await_online_quorum_plus_one, and single sign-on. Ours, not RabbitMQ’s: stopping the whole cluster for the backup, the backup folder, checking application connections, and doing Erlang separately.',
+}
