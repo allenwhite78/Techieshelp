@@ -1,7 +1,8 @@
 /**
  * Words for Document Studio's landing pages (handoff §14): the studio (/document-studio) and one page per module
  * (/apps/redact-documents, /apps/remove-document-metadata, /apps/pdf-workbench, /apps/document-bundle-builder,
- * /apps/compare-documents, /apps/fill-and-sign-pdf, /apps/screenshot-annotator, /apps/spreadsheet-cleaner). Only what's built is described. Honest limits on
+ * /apps/compare-documents, /apps/fill-and-sign-pdf, /apps/screenshot-annotator, /apps/spreadsheet-cleaner,
+ * /apps/mail-merge). Only what's built is described. Honest limits on
  * every page; never a claim of legal compliance. The pages stay noindex until the studio is live.
  */
 
@@ -9,7 +10,7 @@ export const DOCS_APP_PATH = '/studio/documents'
 
 export type LandingSource = { label: string; url: string }
 export type DocsLanding = {
-  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle' | 'compare' | 'sign' | 'images' | 'sheet'
+  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle' | 'compare' | 'sign' | 'images' | 'sheet' | 'merge'
   path: string
   /** For links from the MCP and tool pages: the slug under /apps/, when the page is there. */
   slug?: string
@@ -41,7 +42,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     h1: 'Document Studio: redact, clean and prepare documents in your browser',
     description: 'Redact PDFs, Word and Excel files, images and logs, and remove hidden data before sharing. Free, nothing uploaded, no AI. Every output is checked.',
     lede: 'Hide names, numbers and secrets for good, and strip out the comments, tracked changes and properties people forget are there. Your files never leave this device.',
-    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs, and Compare versions shows what changed between two drafts and exports a redline with tracked changes. You can also fill in and sign PDF forms, annotate screenshots and turn them into step-by-step guides, and tidy, match and summarise spreadsheets. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
+    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs, and Compare versions shows what changed between two drafts and exports a redline with tracked changes. You can also fill in and sign PDF forms, annotate screenshots and turn them into step-by-step guides, tidy, match and summarise spreadsheets, and mail merge letters, labels and email drafts. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
     shots: [
       { id: 'review', alt: 'Document Studio’s Redact review screen: a PDF page with highlighted matches, the rules on the left and a list of matches grouped by type on the right.', caption: 'Review every match before anything changes.' },
       { id: 'verified', alt: 'A “Verified” result after redacting: items removed, none found in the output, and the document properties that were removed.', caption: 'Every output is read back and checked.' },
@@ -57,6 +58,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { title: 'Fill, annotate and sign', points: ['Fill in PDF forms, and flatten them so the answers can’t be edited as fields', 'Text, highlights, arrows, boxes and stamps', 'A picture of your signature, drawn, typed or from a photo (not a certified electronic signature)'] },
       { title: 'Images and screenshots', points: ['Step numbers, arrows, callouts and solid redaction boxes on screenshots', 'Many pictures resized, converted and shrunk at once', 'Screenshots with captions turned into a Word or PDF guide'] },
       { title: 'Spreadsheet workbench', points: ['Tidy a CSV or Excel sheet, and give dates, phone numbers, postcodes and names one format', 'Duplicates and near duplicates, two lists matched, two versions compared', 'Steps saved as a recipe to run on next month’s file'] },
+      { title: 'Mail merge', points: ['Letters from your own Word template or a ready-made layout, one per row of a spreadsheet', 'Certificates, A4 address labels and email drafts', 'Checks for missing columns and empty values first; it never sends anything'] },
     ],
     limits: [
       'Text inside pictures and scanned pages isn’t found automatically (there’s no OCR): draw boxes over it.',
@@ -81,6 +83,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'Fill and sign PDF', href: '/apps/fill-and-sign-pdf' },
       { label: 'Screenshot annotator', href: '/apps/screenshot-annotator' },
       { label: 'Spreadsheet cleaner', href: '/apps/spreadsheet-cleaner' },
+      { label: 'Mail merge', href: '/apps/mail-merge' },
       { label: 'AI paste redactor', href: '/apps/ai-paste-redactor' },
       { label: 'Log sanitiser', href: '/apps/log-sanitizer' },
       { label: 'Secrets scanner', href: '/apps/secrets-scanner' },
@@ -483,6 +486,64 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'Document Studio', href: '/document-studio' },
       { label: 'Redact documents', href: '/apps/redact-documents' },
       { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+      { label: 'Compare documents', href: '/apps/compare-documents' },
+    ],
+  },
+  {
+    id: 'merge',
+    path: '/apps/mail-merge',
+    slug: 'mail-merge',
+    added: '2026-12-23',
+    kicker: 'Mail merge',
+    title: 'Mail merge letters, labels and emails in your browser',
+    h1: 'Mail merge letters, labels and email drafts without uploading your list',
+    description: 'Merge a CSV or Excel list into Word letters, PDFs, certificates, A4 address labels or email drafts. Free, nothing uploaded, and it never sends anything.',
+    lede: 'Turn a spreadsheet into letters, certificates, address labels or email drafts. Check every row first. Your list stays on this device.',
+    inShort: 'Mail merge is part of Document Studio. Give it a CSV or Excel file and your own Word template with placeholders such as {{First name}}, or start from a ready-made letter, certificate, label sheet or email. It matches the columns, warns about missing columns, empty values and repeated file names, and previews any row. You get one Word file or PDF per row in a zip, one document to print, a sheet of A4 labels, or email drafts to send yourself. It runs in your browser: nothing is uploaded or sent.',
+    shots: [
+      { id: 'merge-letter', alt: 'A fictional Word template merged with a staff list: the checks at the top, then a preview of one letter with the values from the spreadsheet marked.', caption: 'Problems are listed before anything is made, and you can look at any row.' },
+      { id: 'merge-labels', alt: 'A preview of an A4 sheet of 21 address labels with fictional names and addresses, starting part-way down the sheet.', caption: 'Labels to scale, starting from the first unused one.' },
+      { id: 'merge-email', alt: 'An email draft with a subject and message filled in for one fictional person, and a warning about an address that doesn’t look right.', caption: 'Email drafts for you to check and send.' },
+    ],
+    features: [
+      { title: 'Your own Word template', points: ['Type {{First name}} wherever a value should go, in the text, tables, headers, footers or notes', 'Word’s own merge fields are read too', 'Fonts, tables, pictures and layout stay as they are', 'One Word file per row, or one document where each person’s page numbers, lists and notes start again'] },
+      { title: 'Ready-made layouts', points: ['A letter and a certificate, as Word or PDF', 'Download either as a Word template and add your own logo'] },
+      { title: 'Address labels', points: ['A4 sheets of 8, 10, 14, 18, 21, 24 or 65 labels, or your own measurements', 'Start part-way through a used sheet', 'Long addresses get smaller text; outlines and small adjustments help you line up the printer'] },
+      { title: 'Email drafts', points: ['One .eml file per person, with their own subject and message', 'You open, check and send each one from your own mail app'] },
+      { title: 'Checks before you start', points: ['Placeholders with no column, empty values, and dates or amounts that can’t be read', 'Email addresses that look wrong or come up twice, and labels with too much text', 'Repeated file names, which get a number'] },
+      { title: 'Values written properly', points: ['Dates as 23 December 2026 or 23/12/2026, amounts as £1,234.50, or capitals', 'Your own words when a value is empty', 'Blank address lines closed up'] },
+    ],
+    steps: [
+      { title: 'Add the files', text: 'Drop your spreadsheet into Document Studio, and your Word template if you have one, then open Mail merge.' },
+      { title: 'Match the columns', text: 'Columns with the same name as a placeholder are matched for you. Choose the rest, and how dates and amounts are written.' },
+      { title: 'Check', text: 'Read the list of problems and look through a few rows in the preview.' },
+      { title: 'Download', text: 'Make the files and read a few of them before you print, post or email anything.' },
+    ],
+    limits: [
+      'It never sends anything. Email drafts are files for you to open and send.',
+      'Your own Word template makes Word files. For PDFs that look like it, make one document, open it in Word and save it as a PDF.',
+      'PDFs use a built-in font that covers western European letters. If a name needs others, such as Ł, it tells you and you can choose Word instead.',
+      'Word’s IF, NEXT, ADDRESSBLOCK and GREETINGLINE fields aren’t supported, and placeholders in a link’s address aren’t filled in.',
+      'Up to 5,000 rows at a time. A zip of about 400 MB is the most it makes.',
+      'Label measurements are for common A4 sheets. Check them against your pack and print a test on plain paper.',
+      'It takes one sheet of a workbook, and dates need to be like 2026-12-23 to be written another way: the Spreadsheet workbench can change them.',
+    ],
+    faqs: [
+      { question: 'Is my mailing list uploaded?', answer: 'No. The spreadsheet and the template are opened in your browser, and the letters are made there. Nothing in them, including column names, is sent to our server or to analytics.' },
+      { question: 'Can I use my existing Word mail merge template?', answer: 'Usually. Merge fields such as «First_Name» are read as placeholders and matched to your columns. Formats set inside a field aren’t used, so choose them on the page. If the template has rules such as IF or NEXT, it tells you, because those stay as they are.' },
+      { question: 'How do I print labels in the right place?', answer: 'Tick the outlines, print one sheet on plain paper at actual size (100%, not “fit to page”), and hold it against a label sheet. If it’s slightly out, use “Printing slightly off?” to move everything by a millimetre or two.' },
+      { question: 'Does it send the emails?', answer: 'No. You get a draft file for each person. Outlook and Thunderbird open them ready to send. Some mail apps, and some versions of the new Outlook, show them as received messages instead, so try one first.' },
+      { question: 'What happens to an empty second address line?', answer: 'It’s closed up, so there’s no gap in the address. You can turn that off, or write your own words when a value is empty.' },
+    ],
+    sources: [
+      { label: 'Microsoft: Word’s MergeField field', url: 'https://support.microsoft.com/en-US/Word/field-codes-mergefield-field' },
+      { label: 'Microsoft: opening .eml files in the new Outlook', url: 'https://support.microsoft.com/en-US/Outlook/mail/open-eml-msg-and-oft-files-in-new-outlook-and-outlook-on-the-web' },
+      { label: 'Mozilla: Thunderbird support for unsent .eml files', url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=166541' },
+    ],
+    related: [
+      { label: 'Document Studio', href: '/document-studio' },
+      { label: 'Spreadsheet cleaner', href: '/apps/spreadsheet-cleaner' },
+      { label: 'Bundle builder', href: '/apps/document-bundle-builder' },
       { label: 'Compare documents', href: '/apps/compare-documents' },
     ],
   },
