@@ -3,7 +3,7 @@
  * Lock-out risk (the device reboots and may not load its configuration), so a draft for Chalks.
  * Brings the /end-of-support/f5-big-ip page. Label-to-source checked (npm run guides:labels).
  * Sources checked 23 Dec 2026 (F5):
- * - Guide to Updating and Upgrading BIG-IP, version 1.2 (13 May 2022), PDF: the pair procedure, tmsh commands, rollback.
+ * - K60339442 and K15134306 (extracts): the pair procedure and commands. Detail from F5's 2022 PDF guide, since withdrawn.
  * - Release notes 21.1.0 and 21.1.0.3: 17.1 goes straight to 21.1; not on iSeries, VIPRION or vCMP; in-place upgrade experimental.
  * - Release notes 17.5.1.11: from 15.x or later; Advanced WAF notes.
  * - K5903 dates (17.1 to 31 Mar 2027, 17.5 to 1 Jan 2029, 21.1 to 5 May 2029), K7727 licence check dates, K9476: F5's
@@ -14,7 +14,9 @@ import type { GuideSeed } from '.'
 
 const S = {
   policy: { title: 'K5903: BIG-IP software support policy (F5)', url: 'https://my.f5.com/manage/s/article/K5903' },
-  guide: { title: 'Guide to Updating and Upgrading BIG-IP, PDF (F5)', url: 'https://www.f5.com/pdf/deployment-guides/bigip-update-upgrade-guide.pdf' },
+  guide: { title: 'K60339442: Update or upgrade BIG-IP HA systems using the TMOS Shell (F5)', url: 'https://my.f5.com/manage/s/article/K60339442' },
+  contents: { title: 'K84205182: BIG-IP update and upgrade guide, contents (F5)', url: 'https://my.f5.com/manage/s/article/K84205182' },
+  ucs: { title: 'K13132: Backing up and restoring BIG-IP configuration files with a UCS archive (F5)', url: 'https://my.f5.com/manage/s/article/K13132' },
   notes21: { title: 'Upgrading to BIG-IP 21.1.0.3 (F5)', url: 'https://techdocs.f5.com/en-us/bigip-21-1-0-3/big-ip-release-notes/big-ip-upgrade.html' },
   new21: { title: 'New features in BIG-IP 21.1.0 (F5)', url: 'https://techdocs.f5.com/en-us/bigip-21-1-0/big-ip-release-notes/big-ip-new-features.html' },
   notes175: { title: 'Upgrading to BIG-IP 17.5.1.11 (F5)', url: 'https://techdocs.f5.com/en-us/bigip-17-5-1-11/big-ip-release-notes/big-ip-upgrade.html' },
@@ -120,7 +122,7 @@ export const f5BigIp171Upgrade: GuideSeed = {
       watchOut: 'You can’t restore an encrypted archive without its passphrase, so store it in your password manager. The archive contains private keys. Upload the QKView file to F5 iHealth, which reports known upgrade problems. The archive leaves out the root crontab: if you use it, copy /var/spool/cron/root as well.',
       verify: { expected: 'The configuration check finds no errors, an archive from each unit is stored somewhere else, and iHealth shows nothing you need to fix first.' },
       rollback: 'Set Sync Type back to what it was.',
-      sources: [S.guide],
+      sources: [S.contents, S.ucs, S.guide],
     },
     {
       key: 'standby',
@@ -185,5 +187,5 @@ export const f5BigIp171Upgrade: GuideSeed = {
   ],
   status: 'draft',
   reviewIntervalDays: 60,
-  reviewNotes: 'Written 23 Dec 2026 by build chat 2 (C2 proposal round 4, batch K) under the label-to-source check. A draft, because a failed upgrade can take a load balancer and remote access offline: publish after Chalks’ review. Not run (no BIG-IP here), so somebody with one should try it. F5’s knowledge site doesn’t load from here. The support dates, licence check dates and hardware limits (K5903, K7727, K9476) were read in search extracts, and agree with F5’s release notes and other sites. The procedure comes from F5’s own PDF, whose last version is from 2022 and uses 16.x examples: check it against the current online guide. The default image name is an example. Ours, not F5’s: reactivating on the standby unit first, waiting a day or two, checking the passwords, how long to keep the old volume, and an hour for a single unit.',
+  reviewNotes: 'Written 23 Dec 2026 by build chat 2 (C2 proposal round 4, batch K) under the label-to-source check. A draft, because a failed upgrade can take a load balancer and remote access offline: publish after Chalks’ review. Not run (no BIG-IP here), so somebody with one should try it. F5’s knowledge site doesn’t load from here. The support dates, licence check dates and hardware limits (K5903, K7727, K9476) were read in search extracts, and agree with F5’s release notes and other sites. The detail of the procedure was read in F5’s PDF guide of 2022 (16.x examples), which F5 has since taken down. Extracts of its online replacement, K60339442 and K15134306, give the same commands and order, but the full articles couldn’t be read: open them at the next review. The default image name is an example. Ours, not F5’s: reactivating on the standby unit first, waiting a day or two, checking the passwords, how long to keep the old volume, and an hour for a single unit.',
 }
