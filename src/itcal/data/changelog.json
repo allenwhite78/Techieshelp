@@ -1,5 +1,40 @@
 [
  {
+  "id": "ruby-on-rails/8.1/mainstream-end",
+  "from": "2026-10-10",
+  "to": "2027-07-01",
+  "accepted": "2026-12-23",
+  "note": "Rails maintenance policy: 8.1 gets bug fixes until 1 Jul 2027 (checked 23 Dec 2026)"
+ },
+ {
+  "id": "ruby-on-rails/8.0/mainstream-end",
+  "from": "2026-05-07",
+  "to": null,
+  "accepted": "2026-12-23",
+  "note": "Rails maintenance policy: 8.0's bug fixes now end on the same day as its security fixes, 31 Jan 2027 (checked 23 Dec 2026)"
+ },
+ {
+  "id": "ruby-on-rails/8.0/end-of-support",
+  "from": "2026-11-07",
+  "to": "2027-01-31",
+  "accepted": "2026-12-23",
+  "note": "Rails maintenance policy: 8.0 gets bug and security fixes until 31 Jan 2027 (checked 23 Dec 2026)"
+ },
+ {
+  "id": "metabase/0.66/end-of-support",
+  "from": "2027-02-01",
+  "to": "2027-03-01",
+  "accepted": "2026-12-23",
+  "note": "Metabase's version support page: 66 ends 1 Mar 2027 (checked 23 Dec 2026)"
+ },
+ {
+  "id": "metabase/0.65/end-of-support",
+  "from": "2027-01-01",
+  "to": "2027-02-01",
+  "accepted": "2026-12-23",
+  "note": "Metabase's version support page: 65 ends 1 Feb 2027 (checked 23 Dec 2026)"
+ },
+ {
   "id": "mageia/10/ga",
   "from": "2026-06-29",
   "to": "2026-06-30",
