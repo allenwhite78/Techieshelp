@@ -34,17 +34,17 @@ async function load(f: TrayFile, sheet: number | null, headers: boolean): Promis
 
 const sheets = (tray: TrayFile[], not: TrayFile) => tray.filter((f) => f.id !== not.id && (f.type === 'csv' || f.type === 'xlsx'))
 
-function AddFile({ onAdd, many = false }: { onAdd: (fs: File[]) => void; many?: boolean }) {
+export function AddFile({ onAdd, many = false, accept = '.csv,.xlsx', what }: { onAdd: (fs: File[]) => void; many?: boolean; accept?: string; what?: string }) {
   const input = useRef<HTMLInputElement>(null)
   return <>
-    <button type="button" className="btn ghost sm" onClick={() => input.current?.click()}>Add {many ? 'files' : 'a file'} from this device</button>
-    <input ref={input} type="file" accept=".csv,.xlsx" multiple={many} hidden aria-hidden="true" onChange={(e) => { const fs = [...(e.target.files ?? [])]; e.target.value = ''; if (fs.length) onAdd(fs) }} />
+    <button type="button" className="btn ghost sm" onClick={() => input.current?.click()}>Add {what ?? (many ? 'files' : 'a file')} from this device</button>
+    <input ref={input} type="file" accept={accept} multiple={many} hidden aria-hidden="true" onChange={(e) => { const fs = [...(e.target.files ?? [])]; e.target.value = ''; if (fs.length) onAdd(fs) }} />
   </>
 }
 
 /** Choose the other file (and sheet), and read it. */
-function Second({ label, choices, onAdd, onTable }: { label: string; choices: TrayFile[]; onAdd: (fs: File[]) => void; onTable: (t: Table | null, f: TrayFile | null) => void }) {
-  const [id, setId] = useState('')
+export function Second({ label, choices, onAdd, onTable, first = '', what }: { label: string; choices: TrayFile[]; onAdd: (fs: File[]) => void; /** The file to start with. */ first?: string; what?: string; onTable: (t: Table | null, f: TrayFile | null) => void }) {
+  const [id, setId] = useState(first)
   const [sheet, setSheet] = useState<number | null>(null)
   const [names, setNames] = useState<{ name: string; hidden: boolean }[]>([])
   const [headers, setHeaders] = useState(true)
@@ -70,7 +70,7 @@ function Second({ label, choices, onAdd, onTable }: { label: string; choices: Tr
     {chosen && names.length > 1 && <label className="ds-field">Its sheet<select value={sheet ?? Math.max(0, names.findIndex((n) => !n.hidden))} onChange={(e) => setSheet(Number(e.target.value))}>{names.map((n, i) => <option key={i} value={i}>{n.name}{n.hidden ? ' (hidden)' : ''}</option>)}</select></label>}
     {chosen && <Tick checked={headers} onChange={setHeaders}>Its first row has the column names</Tick>}
     {error && <p className="dr-error small" role="alert">{error}</p>}
-    <AddFile onAdd={onAdd} />
+    <AddFile onAdd={onAdd} what={what} />
   </>
 }
 

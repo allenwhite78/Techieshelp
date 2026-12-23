@@ -6,7 +6,7 @@
 import type { ModuleId } from './types'
 
 export type PdfTool = 'organise' | 'merge' | 'numbers' | 'watermark' | 'compress' | 'properties'
-export type StepId = 'redact' | 'clean' | 'bundle' | 'compare' | 'sign' | 'images' | 'sheet' | `pdf:${PdfTool}`
+export type StepId = 'redact' | 'clean' | 'bundle' | 'compare' | 'sign' | 'images' | 'sheet' | 'merge' | `pdf:${PdfTool}`
 export type WorkflowStep = { step: StepId; policy?: string }
 export type Workflow = { id: string; name: string; summary: string; steps: WorkflowStep[]; builtIn?: boolean }
 
@@ -18,6 +18,7 @@ export const STEPS: Record<StepId, { module: ModuleId; tool?: PdfTool; name: str
   sign: { module: 'sign', name: 'Fill, annotate and sign', hint: 'Fill in the form, add any notes and your signature, make the PDF, then add it to your files.' },
   images: { module: 'images', name: 'Images and screenshots', hint: 'Annotate the screenshot or make a guide, then add the result to your files.' },
   sheet: { module: 'sheet', name: 'Spreadsheet workbench', hint: 'Add your steps or run a saved recipe, then add the result to your files.' },
+  merge: { module: 'merge', name: 'Mail merge', hint: 'Choose the template and the spreadsheet, check a few rows, then make one document and add it to your files.' },
   bundle: { module: 'bundle', name: 'Bundle', hint: 'The files this workflow made are already in the bundle. Add a cover and numbers, then build it.' },
   'pdf:organise': { module: 'pdf', tool: 'organise', name: 'Organise pages', hint: 'Reorder, turn or delete pages, then save a new PDF and add it to your files.' },
   'pdf:merge': { module: 'pdf', tool: 'merge', name: 'Merge', hint: 'Tick and order the files to merge, merge them, then add the result to your files.' },
@@ -82,6 +83,7 @@ const STEP_TYPES: Record<ModuleId, string[]> = {
   sign: ['pdf'],
   images: ['png', 'jpeg', 'webp'],
   sheet: ['csv', 'xlsx'],
+  merge: ['docx', 'csv', 'xlsx'],
 }
 export const stepTakes = (s: StepId, type: string) => STEP_TYPES[STEPS[s].module].includes(type)
 

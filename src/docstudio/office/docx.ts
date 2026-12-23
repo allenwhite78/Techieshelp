@@ -43,7 +43,8 @@ export const normalisePart = (xml: string) => removeHidden(acceptChanges(xml))
 /* ---------- paragraphs, with where their text sits in the XML ---------- */
 
 type TNode = { start: number; end: number; tagStart: number; tag: string; text: string; at: number }
-export type WordParagraph = { text: string; nodes: TNode[] }
+/** `start` and `end` bound the paragraph's XML. `marks` are its tabs, breaks and hyphens: one character of `text` each. */
+export type WordParagraph = { text: string; nodes: TNode[]; start: number; end: number; marks: { start: number; end: number; at: number; xml: string }[] }
 
 /**
  * Every paragraph in a part, innermost first-class: a paragraph in a text box is its own paragraph, and its text
@@ -56,12 +57,12 @@ export function wordParagraphs(xml: string): WordParagraph[] {
   for (const m of xml.matchAll(re)) {
     const s = m[0]
     if (s.startsWith('<w:p') && !s.startsWith('<w:pPr')) {
-      const p: WordParagraph = { text: '', nodes: [] }
+      const p: WordParagraph = { text: '', nodes: [], start: m.index!, end: m.index! + s.length, marks: [] }
       out.push(p)
       if (m[1] !== '/') stack.push(p)
       continue
     }
-    if (s === '</w:p>') { stack.pop(); continue }
+    if (s === '</w:p>') { const done = stack.pop(); if (done) done.end = m.index! + s.length; continue }
     const p = stack[stack.length - 1]
     if (!p) continue
     if (m[3] !== undefined) {
@@ -69,9 +70,11 @@ export function wordParagraphs(xml: string): WordParagraph[] {
       const start = m.index! + m[3].length
       p.nodes.push({ start, end: start + m[4].length, tagStart: m.index!, tag: m[3], text, at: p.text.length })
       p.text += text
-    } else if (s.startsWith('<w:tab')) p.text += '\t'
-    else if (s.startsWith('<w:noBreakHyphen')) p.text += '-'
-    else if (s.startsWith('<w:br') || s.startsWith('<w:cr')) p.text += '\n'
+      continue
+    }
+    if (m[2] !== undefined) continue
+    p.marks.push({ start: m.index!, end: m.index! + s.length, at: p.text.length, xml: s })
+    p.text += s.startsWith('<w:tab') ? '\t' : s.startsWith('<w:noBreakHyphen') ? '-' : '\n'
   }
   return out
 }
