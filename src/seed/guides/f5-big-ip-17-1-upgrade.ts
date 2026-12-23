@@ -57,6 +57,10 @@ export const f5BigIp171Upgrade: GuideSeed = {
   ],
   blastRadius: 'Every application behind this pair, and remote access if you use Access Policy Manager. A failover can drop connections.',
   productionWarning: 'Upgrade a test unit or virtual edition first if you have one. Never upgrade both units at the same time.',
+  lockout: {
+    beforeYouStart: 'Connect to the console of both units and sign in with the local admin and root accounts, not a RADIUS, LDAP or TACACS+ one. Download an archive from each unit. If you reach the management network through this BIG-IP, arrange another way in.',
+    undo: 'On the console, sign in as root and run tmsh reboot volume followed by the old volume’s name. The unit comes back on 17.1 with its old configuration. While the other unit is still on 17.1, it keeps serving traffic.',
+  },
   sceneSlug: 'guide-f5-big-ip-upgrade',
   variables: [
     { key: 'image', label: 'Image file name', default: 'BIGIP-21.1.0.3-0.0.20.iso', pattern: '^BIGIP-[A-Za-z0-9._-]+\\.iso$', help: 'The exact name of the file you downloaded' },
