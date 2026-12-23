@@ -124,7 +124,7 @@ export const MODULES: ModuleInfo[] = [
   },
   {
     id: 'merge', name: 'Mail merge', release: 'Release 6',
-    summary: 'Fill a Word template from a spreadsheet: one letter per row, as separate Word files or one document to print. It checks for missing columns, empty values and repeated file names first, shows any row before you start, and never sends anything.',
+    summary: 'Turn a spreadsheet into letters from your own Word template, or ready-made letters, certificates, address labels and email drafts. It checks for missing columns and empty values first, shows any row before you start, and never sends anything.',
     types: ['docx', 'csv', 'xlsx'],
   },
 ]

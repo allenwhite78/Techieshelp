@@ -2,7 +2,7 @@
 /** Workflows on the studio home (handoff §1), and the step bar shown above a module while one runs. */
 import { useState } from 'react'
 import type { TrayFile } from '../types'
-import { BUILT_IN_WORKFLOWS, blockedStep, COMING_WORKFLOWS, describeSteps, STEP_IDS, STEPS, type StepId, type Workflow } from '../workflows'
+import { BUILT_IN_WORKFLOWS, blockedStep, describeSteps, STEP_IDS, STEPS, type StepId, type Workflow } from '../workflows'
 
 export type WorkflowRun = { wf: Workflow; step: number; /** Files this run made, in order. */ made: string[]; /** The file the current step opened. */ file: string; /** How many of `made` came before this step. */ from: number }
 
@@ -48,7 +48,6 @@ export function WorkflowsPanel({ current, saved, onStart, onSave, onDelete }: Pa
             </li>
           )
         })}
-        {COMING_WORKFLOWS.map((w) => <li key={w.name} className="ds-wf-coming"><div><b>{w.name}</b><p className="small muted">{w.summary} Coming with release {w.release}.</p></div></li>)}
       </ul>
       {!building ? <button type="button" className="btn ghost sm" onClick={() => setBuilding(true)}>Make your own workflow</button> : (
         <fieldset className="dw-fields ds-wf-build">

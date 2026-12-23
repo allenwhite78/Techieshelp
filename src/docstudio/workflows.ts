@@ -18,7 +18,7 @@ export const STEPS: Record<StepId, { module: ModuleId; tool?: PdfTool; name: str
   sign: { module: 'sign', name: 'Fill, annotate and sign', hint: 'Fill in the form, add any notes and your signature, make the PDF, then add it to your files.' },
   images: { module: 'images', name: 'Images and screenshots', hint: 'Annotate the screenshot or make a guide, then add the result to your files.' },
   sheet: { module: 'sheet', name: 'Spreadsheet workbench', hint: 'Add your steps or run a saved recipe, then add the result to your files.' },
-  merge: { module: 'merge', name: 'Mail merge', hint: 'Choose the template and the spreadsheet, check a few rows, then make one document and add it to your files.' },
+  merge: { module: 'merge', name: 'Mail merge', hint: 'Choose what to make, check a few rows, then download the result. A single document or sheet of labels can go into your files.' },
   bundle: { module: 'bundle', name: 'Bundle', hint: 'The files this workflow made are already in the bundle. Add a cover and numbers, then build it.' },
   'pdf:organise': { module: 'pdf', tool: 'organise', name: 'Organise pages', hint: 'Reorder, turn or delete pages, then save a new PDF and add it to your files.' },
   'pdf:merge': { module: 'pdf', tool: 'merge', name: 'Merge', hint: 'Tick and order the files to merge, merge them, then add the result to your files.' },
@@ -66,11 +66,11 @@ export const BUILT_IN_WORKFLOWS: Workflow[] = [
     summary: 'Tidy a CSV or Excel sheet, or run last month’s recipe, then redact it with the rules and your own list of names, and check nothing is left.',
     steps: [{ step: 'sheet' }, { step: 'redact' }],
   },
-]
-
-/** Workflows the handoff lists for modules still to come, shown so readers know they're planned. */
-export const COMING_WORKFLOWS = [
-  { name: 'Letters', summary: 'Mail merge into PDFs, then bundle or zip them.', release: 6 },
+  {
+    id: 'letters', name: 'Letters, labels or email drafts from a list', builtIn: true,
+    summary: 'Tidy the list first (duplicates, postcodes, date formats), then merge it into letters, certificates, labels or email drafts.',
+    steps: [{ step: 'sheet' }, { step: 'merge' }],
+  },
 ]
 
 /** Which modules a file type can go through, so the studio can warn before a step that can't take it. */
