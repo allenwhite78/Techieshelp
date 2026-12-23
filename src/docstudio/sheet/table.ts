@@ -176,7 +176,7 @@ function readSheet(xml: string, strings: string[], kinds: StyleKind[], base1904:
 /* ---------- writing ---------- */
 
 /** Cells a spreadsheet would run as a formula when it opens the CSV (OWASP: CSV injection). Plain numbers are fine. */
-export const looksLikeFormula = (v: string) => /^[=+\-@\t\r]/.test(v) && !/^[+-]?[\d\s().,]+%?$/.test(v)
+export const looksLikeFormula = (v: string) => /^[=+\-@\t\r\n＝＋－＠]/.test(v) && !/^[+-]?[\d\s().,]+%?$/.test(v)
 export const countFormulas = (t: Table) => t.rows.reduce((n, r) => n + r.filter(looksLikeFormula).length, 0)
 
 /** CSV with a byte order mark, so Excel reads £ and accents correctly. `guard` puts a ' in front of formula-like cells. */

@@ -1,7 +1,7 @@
 /**
  * Words for Document Studio's landing pages (handoff §14): the studio (/document-studio) and one page per module
  * (/apps/redact-documents, /apps/remove-document-metadata, /apps/pdf-workbench, /apps/document-bundle-builder,
- * /apps/compare-documents, /apps/fill-and-sign-pdf, /apps/screenshot-annotator). Only what's built is described. Honest limits on
+ * /apps/compare-documents, /apps/fill-and-sign-pdf, /apps/screenshot-annotator, /apps/spreadsheet-cleaner). Only what's built is described. Honest limits on
  * every page; never a claim of legal compliance. The pages stay noindex until the studio is live.
  */
 
@@ -9,7 +9,7 @@ export const DOCS_APP_PATH = '/studio/documents'
 
 export type LandingSource = { label: string; url: string }
 export type DocsLanding = {
-  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle' | 'compare' | 'sign' | 'images'
+  id: 'studio' | 'redact' | 'clean' | 'workbench' | 'bundle' | 'compare' | 'sign' | 'images' | 'sheet'
   path: string
   /** For links from the MCP and tool pages: the slug under /apps/, when the page is there. */
   slug?: string
@@ -41,7 +41,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
     h1: 'Document Studio: redact, clean and prepare documents in your browser',
     description: 'Redact PDFs, Word and Excel files, images and logs, and remove hidden data before sharing. Free, nothing uploaded, no AI. Every output is checked.',
     lede: 'Hide names, numbers and secrets for good, and strip out the comments, tracked changes and properties people forget are there. Your files never leave this device.',
-    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs, and Compare versions shows what changed between two drafts and exports a redline with tracked changes. You can also fill in and sign PDF forms, annotate screenshots and turn them into step-by-step guides. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
+    inShort: 'Document Studio is a free set of tools for preparing documents to share. Redact finds personal data, identifiers and secrets with rules and your own lists, lets you review every match, removes it for good and then checks the new file. Clean before sharing removes hidden information such as authors, comments, tracked changes, speaker notes and photo locations. The PDF workbench and Bundle builder merge, split, number and bundle PDFs, and Compare versions shows what changed between two drafts and exports a redline with tracked changes. You can also fill in and sign PDF forms, annotate screenshots and turn them into step-by-step guides, and tidy, match and summarise spreadsheets. Everything runs in your browser: nothing is uploaded, and there’s no AI.',
     shots: [
       { id: 'review', alt: 'Document Studio’s Redact review screen: a PDF page with highlighted matches, the rules on the left and a list of matches grouped by type on the right.', caption: 'Review every match before anything changes.' },
       { id: 'verified', alt: 'A “Verified” result after redacting: items removed, none found in the output, and the document properties that were removed.', caption: 'Every output is read back and checked.' },
@@ -56,6 +56,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { title: 'Compare versions', points: ['Two Word files, two PDFs, a Word file against a PDF, or text, compared word by word', 'Moved paragraphs, and changed numbers and dates, picked out', 'Side by side, or one redline; export Word with real tracked changes, a marked-up PDF or a report'] },
       { title: 'Fill, annotate and sign', points: ['Fill in PDF forms, and flatten them so the answers can’t be edited as fields', 'Text, highlights, arrows, boxes and stamps', 'A picture of your signature, drawn, typed or from a photo (not a certified electronic signature)'] },
       { title: 'Images and screenshots', points: ['Step numbers, arrows, callouts and solid redaction boxes on screenshots', 'Many pictures resized, converted and shrunk at once', 'Screenshots with captions turned into a Word or PDF guide'] },
+      { title: 'Spreadsheet workbench', points: ['Tidy a CSV or Excel sheet, and give dates, phone numbers, postcodes and names one format', 'Duplicates and near duplicates, two lists matched, two versions compared', 'Steps saved as a recipe to run on next month’s file'] },
     ],
     limits: [
       'Text inside pictures and scanned pages isn’t found automatically (there’s no OCR): draw boxes over it.',
@@ -79,6 +80,7 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'Compare documents', href: '/apps/compare-documents' },
       { label: 'Fill and sign PDF', href: '/apps/fill-and-sign-pdf' },
       { label: 'Screenshot annotator', href: '/apps/screenshot-annotator' },
+      { label: 'Spreadsheet cleaner', href: '/apps/spreadsheet-cleaner' },
       { label: 'AI paste redactor', href: '/apps/ai-paste-redactor' },
       { label: 'Log sanitiser', href: '/apps/log-sanitizer' },
       { label: 'Secrets scanner', href: '/apps/secrets-scanner' },
@@ -423,6 +425,65 @@ export const DOCS_LANDINGS: DocsLanding[] = [
       { label: 'Redact documents', href: '/apps/redact-documents' },
       { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
       { label: 'Fill and sign PDF', href: '/apps/fill-and-sign-pdf' },
+    ],
+  },
+  {
+    id: 'sheet',
+    path: '/apps/spreadsheet-cleaner',
+    slug: 'spreadsheet-cleaner',
+    added: '2026-12-23',
+    kicker: 'Spreadsheet cleaner',
+    title: 'Clean up a CSV or Excel file in your browser',
+    h1: 'Clean up, match and compare spreadsheets without uploading them',
+    description: 'Tidy a CSV or Excel sheet: fix dates and UK phone numbers, find near duplicates, match two lists and redact columns. Free, no AI, nothing uploaded.',
+    lede: 'Fix messy columns, find duplicates and match two lists, then save the steps and run them on next month’s file. Your data stays on this device.',
+    inShort: 'The Spreadsheet cleaner is Document Studio’s workbench for CSV and Excel files. It trims, splits, joins and replaces; gives dates, UK phone numbers, postcodes, emails and names one format; and finds exact and near duplicates. It also matches two lists without VLOOKUP, compares two versions row by row, merges and splits files, summarises with a chart, and redacts columns. Every change is a step you can undo, save as a recipe and run again on another file. It runs in your browser, with no AI, and nothing is uploaded.',
+    shots: [
+      { id: 'sheet-standardise', alt: 'A fictional starters list in the Spreadsheet workbench. The Standardise tab shows how a column of mixed dates will be rewritten, next to the table.', caption: 'See what will change before you add a step.' },
+      { id: 'sheet-match', alt: 'Two fictional lists matched on company name, with a Match column showing which rows matched exactly and which matched by likeness.', caption: 'Near matches say how alike they are, so you can check them.' },
+      { id: 'sheet-redact', alt: 'A name column redacted in a fictional list, with a warning that a redacted name is still in the Notes column.', caption: 'After redacting, it looks for the same values elsewhere in the sheet.' },
+    ],
+    features: [
+      { title: 'Tidy', points: ['Trim stray spaces, including invisible ones', 'Find and replace text or patterns, change capitals, split and join columns', 'Fill down, rename or remove columns, and remove empty rows and columns'] },
+      { title: 'One format per column', points: ['Dates in mixed styles written one way. If a column could be day first or month first, it asks', 'UK phone numbers grouped by area code, with a dropped leading zero put back', 'UK postcodes, email addresses, and names such as O’Brien and McDonald', 'Anything that doesn’t fit is left alone and listed'] },
+      { title: 'Duplicates and matching', points: ['Exact duplicates by any columns; near duplicates, such as typing slips, checked by you before anything goes', 'Match two lists on up to four columns, bring columns across, and see what’s missing on each side', 'Compare two versions: rows added, removed and changed, with old and new values'] },
+      { title: 'Merge, split and summarise', points: ['Files with the same columns stacked into one, lined up by name', 'One file per value of a column, in a zip', 'Count, sum, average, smallest and largest by group or by month, with a bar chart on screen'] },
+      { title: 'Redact columns', points: ['Whole columns, or only the emails, phone numbers, identifiers and secrets found in them', 'Then a check for the same values left in other columns, such as a name in a notes field'] },
+      { title: 'Recipes', points: ['Every change is a step you can undo', 'Save the steps in your project or as a small file, and run them on next month’s export', 'A recipe holds column names and the text you typed, never your rows'] },
+    ],
+    steps: [
+      { title: 'Add the file', text: 'Drop a CSV or Excel file into Document Studio and open the Spreadsheet workbench. For a workbook, choose the sheet.' },
+      { title: 'Add steps', text: 'Choose a change and add it. The table updates and the step joins the recipe.' },
+      { title: 'Check what was left', text: 'Values that didn’t fit are listed under their step, with the reason. Fix them with another step, or in the original.' },
+      { title: 'Download', text: 'Save as Excel or CSV. Save the recipe too if you’ll get the same file again.' },
+    ],
+    limits: [
+      'It works on one sheet at a time, and the new file has values only: no formulas, colours, charts or other sheets. Your original isn’t changed.',
+      'Formulas are read as the result Excel last saved, and numbers come in without their currency or percentage format.',
+      'It was tested with 50,000 rows. The most it opens is 200,000, and large files depend on your device’s memory.',
+      'Phone numbers and postcodes are UK only, and it checks the format, not whether they exist.',
+      'Near matching counts letters. It doesn’t know that Bill is William, or that two companies are the same group.',
+      'The redaction rules don’t find names: redact the whole column, or use the Redact module with your own list.',
+      'Old .xls files aren’t supported: save them as .xlsx or CSV first.',
+    ],
+    faqs: [
+      { question: 'Is my spreadsheet uploaded?', answer: 'No. It’s opened and changed in your browser. Nothing in it, including column names, is sent to our server or to analytics.' },
+      { question: 'How does it know whether 03/04/2026 is April or March?', answer: 'It looks for proof in the rest of the column: 13/04/2026 can only be day first. If nothing in the column settles it, it asks you rather than guessing. Dates that can’t be read in the order you choose are left as they were and listed.' },
+      { question: 'How do I put back the zeros missing from phone numbers?', answer: 'Choose Standardise, then UK phone numbers. A ten-digit number such as 7700900123 gets its 0 back, and the step tells you how many were changed. Download as Excel to keep them: the numbers are saved as text.' },
+      { question: 'Can I look up values from another file without VLOOKUP?', answer: 'Yes. Open the first list, choose Combine, then Match with another list. Pick the column the lists share and the columns to bring across. If a key appears more than once in the second list, the first row is used, and it tells you.' },
+      { question: 'What does the apostrophe option in the CSV download do?', answer: 'A cell that starts with a sign such as =, +, - or @ can run as a formula when someone opens the CSV in a spreadsheet. If your data came from people you don’t know, tick the option to put an apostrophe in front of those cells. OWASP calls this problem CSV injection, and warns that no single fix is safe in every program.' },
+    ],
+    sources: [
+      { label: 'Ofcom: telephone numbering, including the National Telephone Numbering Plan', url: 'https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbering/' },
+      { label: 'NHS Data Dictionary: postcode formats and the letters they never use', url: 'https://v2.datadictionary.nhs.uk/data_dictionary/data_field_notes/p/postcode_de.asp@shownav=0.html' },
+      { label: 'Microsoft: how Excel works with two-digit year numbers', url: 'https://learn.microsoft.com/en-us/troubleshoot/office/excel/two-digit-year-numbers' },
+      { label: 'OWASP: CSV injection', url: 'https://community.owasp.org/attacks/CSV_Injection' },
+    ],
+    related: [
+      { label: 'Document Studio', href: '/document-studio' },
+      { label: 'Redact documents', href: '/apps/redact-documents' },
+      { label: 'Remove document metadata', href: '/apps/remove-document-metadata' },
+      { label: 'Compare documents', href: '/apps/compare-documents' },
     ],
   },
 ]

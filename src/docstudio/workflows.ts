@@ -60,6 +60,11 @@ export const BUILT_IN_WORKFLOWS: Workflow[] = [
     summary: 'Number the steps on your screenshots, add a caption to each and make a PDF guide, then add page numbers. For Word, download it from the first step.',
     steps: [{ step: 'images' }, { step: 'pdf:numbers' }],
   },
+  {
+    id: 'spreadsheet', name: 'Tidy a spreadsheet and share it safely', builtIn: true,
+    summary: 'Tidy a CSV or Excel sheet, or run last month’s recipe, then redact it with the rules and your own list of names, and check nothing is left.',
+    steps: [{ step: 'sheet' }, { step: 'redact' }],
+  },
 ]
 
 /** Workflows the handoff lists for modules still to come, shown so readers know they're planned. */

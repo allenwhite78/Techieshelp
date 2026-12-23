@@ -5,6 +5,7 @@
  */
 import { columnNames, type Table } from './table'
 import { exactDuplicates } from './duplicates'
+import { numberer, redactCell, type CellResult, type TextStyle } from './redact'
 import { DATE_OUT, KINDS, PHONE_OUT, standardise, type DateOrder, type DateOut, type Kind, type PhoneOut } from './standardise'
 
 /** `cols: null` means every column. */
@@ -20,6 +21,7 @@ export type Step =
   | { type: 'remove'; cols: string[] }
   | { type: 'standardise'; col: string; kind: Kind; order?: DateOrder; dateOut?: DateOut; phoneOut?: PhoneOut }
   | { type: 'dedupe'; cols: string[] | null; keep: 'first' | 'last'; ignoreCase: boolean }
+  | { type: 'redact'; cols: string[]; how: 'whole' | 'rules'; style: TextStyle }
   /** Rows picked by hand after a near-duplicate review. Row numbers only make sense for this file, so it's never saved. */
   | { type: 'drop'; rows: number[]; why: string }
 
@@ -34,6 +36,10 @@ export type StepResult = {
   /** Cells this step changed, as `row:column` in the new table (for highlighting). Capped. */
   changed: Set<string>
   skipped?: string
+  /** Redact steps only: the values taken out, kept in this tab so the rest of the table can be checked for them. */
+  removed?: string[]
+  /** Redact steps only: how many things were taken out. */
+  items?: number
 }
 const MAX_PROBLEMS = 200
 const MAX_MARKS = 20_000
@@ -61,6 +67,7 @@ export function describe(s: Step): string {
       return `${kind} in ${s.col}${as}`
     }
     case 'dedupe': return `Remove exact duplicates by ${list(s.cols)}, keeping the ${s.keep}`
+    case 'redact': return s.how === 'whole' ? `Redact everything in ${list(s.cols)}` : `Redact personal details and secrets found in ${list(s.cols)}`
     case 'drop': return s.why
   }
 }
@@ -183,6 +190,21 @@ export function applyStep(t: Table, s: Step): StepResult {
       const drop = new Set(exactDuplicates(t.rows, idx, s))
       return done({ columns: t.columns, rows: drop.size ? t.rows.filter((_, i) => !drop.has(i)) : t.rows }, `${n(drop.size, 'row')} removed`)
     }
+    case 'redact': {
+      if (!s.cols.length) return skip('Choose a column to redact.')
+      const give = numberer()
+      const cache = new Map<string, CellResult>()
+      const removed = new Set<string>()
+      let items = 0
+      const table = each((v, _, c) => {
+        const k = `${c}\u0001${v}`
+        let x = cache.get(k)
+        if (!x) { x = redactCell(t.columns[c], v, s.how, s.style, give); cache.set(k, x); for (const y of x.removed) removed.add(y) }
+        items += x.removed.length
+        return x.text
+      })
+      return { ...done(table, s.how === 'whole' ? `${n(items, 'cell')} redacted` : `${n(items, 'item')} redacted in ${n(cells, 'cell')}`), removed: [...removed], items }
+    }
     case 'drop': {
       const drop = new Set(s.rows)
       return done({ columns: t.columns, rows: t.rows.filter((_, i) => !drop.has(i)) }, `${n(drop.size, 'row')} removed`)
@@ -235,6 +257,7 @@ export function readStep(v: unknown): Step | null {
       return { type: 'standardise', col, kind, ...(kind === 'date' ? { order: pick(o.order, ['dmy', 'mdy'] as const) ?? 'dmy', dateOut: pick(o.dateOut, DATE_OUT.map((d) => d.id)) ?? 'iso' } : {}), ...(kind === 'phone' ? { phoneOut: pick(o.phoneOut, PHONE_OUT.map((d) => d.id)) ?? 'national' } : {}) }
     }
     case 'dedupe': return cols || all ? { type: 'dedupe', cols, keep: pick(o.keep, ['first', 'last']) ?? 'first', ignoreCase: o.ignoreCase !== false } : null
+    case 'redact': return cols ? { type: 'redact', cols, how: pick(o.how, ['whole', 'rules']) ?? 'whole', style: pick(o.style, ['tag', 'placeholder', 'bar']) ?? 'tag' } : null
     default: return null
   }
 }
