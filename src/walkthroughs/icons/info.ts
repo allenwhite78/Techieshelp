@@ -12,6 +12,7 @@ const AWS: Record<string, Info> = {
   'api-gateway': ['Publishes, secures and throttles APIs in front of your back ends.', 'https://aws.amazon.com/api-gateway/'],
   dynamodb: ['Serverless NoSQL key-value and document database.', 'https://aws.amazon.com/dynamodb/'],
   s3: ['Object storage: buckets of files with fine-grained access control.', 'https://aws.amazon.com/s3/'],
+  backup: ['Central backup plans, vaults and restore testing across AWS services.', 'https://aws.amazon.com/backup/'],
   cloudfront: ['Content delivery network that caches content close to users.', 'https://aws.amazon.com/cloudfront/'],
   route53: ['DNS service with health checks and routing policies.', 'https://aws.amazon.com/route53/'],
   rds: ['Managed relational databases such as PostgreSQL, MySQL and SQL Server.', 'https://aws.amazon.com/rds/'],
