@@ -73,7 +73,7 @@ export const openshift420To422Upgrade: GuideSeed = {
       diagramFocus: ['operators', 'control'],
       why: 'An Operator that doesn’t support the next version can block the update, or stop working after it.',
       cli: { tool: 'other', code: "oc get csv -A\noc get apirequestcounts -o jsonpath='{range .items[?(@.status.removedInRelease!=\"\")]}{.status.removedInRelease}{\"\\t\"}{.metadata.name}{\"\\n\"}{end}'\noc get containerruntimeconfig" },
-      watchOut: 'Look up each Operator’s supported OpenShift versions, storage and virtualisation ones first. Some need an update of their own between 4.21 and 4.22. Red Hat lists no Kubernetes API removals from 4.21 onwards, but check again on the day. If you chose the runC container runtime, 4.22 still runs it but marks it as deprecated, so plan a move to crun.',
+      watchOut: 'Look up each Operator’s supported OpenShift versions, storage and virtualisation ones first. Some need an update of their own between 4.21 and 4.22. Red Hat lists no Kubernetes API removals from 4.21 onwards, but check again on the day. The second command can miss scripts and tools that rarely run, so check those yourself. If you chose the runC container runtime, 4.22 still runs it but marks it as deprecated, so plan a move to crun.',
       verify: { expected: 'Every Operator is updated and has a version for 4.21 and 4.22, and nothing you run uses an API listed as removed in those versions.' },
       rollback: 'Nothing has changed, unless you updated an Operator. Follow its own documentation for that.',
       sources: [S.update, S.apis, S.notes],
@@ -137,7 +137,7 @@ export const openshift420To422Upgrade: GuideSeed = {
     { label: 'IT end-of-support dates 2027', href: '/articles/it-end-of-support-dates' },
   ],
   faqs: [
-    { question: 'When does OpenShift 4.20 support end?', answer: 'Maintenance support ends on 21 April 2027. 4.20 also has Extended Update Support, which lasts longer. Whether you have it depends on your subscription.' },
+    { question: 'When does OpenShift 4.20 support end?', answer: 'Maintenance support ends on 21 April 2027. 4.20 also has Extended Update Support, which adds at least six months, until 21 October 2027. Premium subscriptions include that part. With a Standard one, you pay extra.' },
     { question: 'Can I go straight from 4.20 to 4.22?', answer: 'Not for the control plane: it goes through 4.21. The workers can, if you pause them, and that’s what this guide does.' },
     { question: 'Should I go to OpenShift 5 instead?', answer: 'Get to 4.22 first. OpenShift 5 changes more, including the operating system under the nodes, so treat it as a separate project.' },
     { question: 'Does this work for ROSA, Azure Red Hat OpenShift or OpenShift Dedicated?', answer: 'Not as written. Those are managed services with their own versions, dates and update steps, so follow the provider’s documentation.' },
