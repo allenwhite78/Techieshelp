@@ -311,3 +311,6 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .sh-bar-t > span { position: absolute; top: 0; bottom: 0; min-width: 1px; background: var(--brand); border-radius: 0 4px 4px 0; }
 .sh-bar-t > span.neg { border-radius: 4px 0 0 4px; }
 @media (forced-colors: active) { .sh-bar-t > span { background: CanvasText; } }
+.sh-main .dr-warn details summary { padding: 3px 0; cursor: pointer; }
+.sh-main .dr-warn li { overflow-wrap: anywhere; }
+.sh-ok { margin: 10px 0; }

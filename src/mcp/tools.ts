@@ -46,6 +46,7 @@ import * as Sanitizer from '../apps/LogSanitizer.logic'
 import * as Secrets from '../apps/SecretsScanner.logic'
 import * as DocText from '../docstudio/text'
 import { RULES } from '../docstudio/rules'
+import { dateEvidence, standardise } from '../docstudio/sheet/standardise'
 import { studioById } from '../studio/platform/studios'
 import * as Diff from '../apps/Diff.logic'
 import * as Sql from '../apps/SqlFormat.logic'
@@ -890,6 +891,30 @@ export const MCP_TOOLS: McpTool[] = [
         'Rules can miss unusual formats and over-match: check the result before sharing it.',
         '',
         r.output,
+      )
+    },
+  }), tool({
+    name: 'standardise_values',
+    slug: 'spreadsheet-cleaner',
+    title: 'Standardise values (Document Studio)',
+    description: 'Gives a list of values one format: dates, UK phone numbers, UK postcodes, email addresses or people\'s names. Rules only: a value that doesn\'t fit is returned unchanged with the reason. For numeric dates that could be day first or month first, it uses proof in the list (13/04/2026 can only be day first), and otherwise asks for dateOrder instead of guessing. Checks the format only, not whether a number or postcode exists.',
+    input: {
+      values: z.array(z.string().max(500)).min(1).max(1000),
+      kind: z.enum(['date', 'phone', 'postcode', 'email', 'name']),
+      dateOrder: z.enum(['dmy', 'mdy']).optional().describe('How numeric dates are written: dmy (25/12/2026) or mdy (12/25/2026)'),
+      dateFormat: z.enum(['iso', 'dmy', 'mdy', 'long']).default('iso').describe('iso: 2026-12-25; dmy: 25/12/2026; mdy: 12/25/2026; long: 25 Dec 2026'),
+      phoneFormat: z.enum(['national', 'international', 'e164']).default('national').describe('national: 020 7946 0958; international: +44 20 7946 0958; e164: +442079460958'),
+    },
+    run: ({ values, kind, dateOrder, dateFormat, phoneFormat }) => {
+      const e = kind === 'date' && !dateOrder ? dateEvidence(values) : null
+      if (e && !e.order && (e.ambiguous || e.dmy)) return fail(e.dmy ? 'the list mixes day-first and month-first dates; set dateOrder, and check the ones that are left' : `${e.example} could be day first or month first, and nothing in the list settles it; set dateOrder`)
+      const order = dateOrder ?? e?.order ?? 'dmy'
+      const out = values.map((v) => ({ v, f: standardise(kind, v, { order, dateOut: dateFormat, phoneOut: phoneFormat }) }))
+      const left = out.filter((x) => !x.f.ok).length
+      return lines(
+        `${values.length - left} of ${values.length} value(s) fit${kind === 'date' ? `, read ${order === 'dmy' ? 'day' : 'month'} first` : ''}.${left ? ` ${left} left unchanged.` : ''}`,
+        '',
+        ...out.map(({ v, f }) => (f.ok ? `${v} -> ${f.value}${f.note ? ` (${f.note})` : ''}` : `${v} -> unchanged: ${f.why}`)),
       )
     },
   })] : []),

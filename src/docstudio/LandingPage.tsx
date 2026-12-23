@@ -17,7 +17,7 @@ import { DOCS_APP_PATH, DOCS_PRIVACY, docsLanding, type DocsLanding } from './la
 
 /** When the pages were written. Move dateModified on when a page's content changes. */
 const LANDING_DATE = '2026-12-18'
-const STUDIO_MODIFIED = '2026-12-22'
+const STUDIO_MODIFIED = '2026-12-23'
 
 export const docsLive = () => studioById('documents')?.status === 'live'
 
@@ -132,7 +132,7 @@ export default function DocsLandingPage({ id }: { id: DocsLanding['id'] }) {
 
       {l.sources && (
         <section aria-labelledby="sources">
-          <h2 className="sub" id="sources">{id === 'sign' || id === 'images' ? 'Sources' : 'Where the checks come from'}</h2>
+          <h2 className="sub" id="sources">{id === 'sign' || id === 'images' || id === 'sheet' ? 'Sources' : 'Where the checks come from'}</h2>
           <ul>{l.sources.map((s) => <li key={s.url}><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a></li>)}</ul>
         </section>
       )}

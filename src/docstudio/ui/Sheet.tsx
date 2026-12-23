@@ -7,6 +7,8 @@ import { useDeferredValue, useEffect, useId, useMemo, useRef, useState } from 'r
 import { track } from '@/lib/track'
 import { outputName } from '../project'
 import { DEFAULT_NEAR, nearDuplicates, type NearGroup, type NearOptions } from '../sheet/duplicates'
+import { leftBehind, type TextStyle } from '../sheet/redact'
+import { redactedStep } from '../bundle'
 import { describe, findRegex, readRecipe, recipeFileName, recipeJson, reusable, runRecipe, toRecipe, type Recipe, type Step, type StepResult } from '../sheet/recipe'
 import { DATE_OUT, dateEvidence, KINDS, PHONE_OUT, standardise, type DateOrder, type DateOut, type Kind, type PhoneOut } from '../sheet/standardise'
 import { countFormulas, MAX_ROWS, openSpreadsheet, toCsv, toTable, type Grid, type Loaded, type Table } from '../sheet/table'
@@ -160,6 +162,27 @@ function Duplicates({ table, onAdd, onReview, busy }: { table: Table; onAdd: (s:
   )
 }
 
+function RedactColumns({ table, onAdd }: { table: Table; onAdd: (s: Step) => void }) {
+  const [cols, setCols] = useState<string[]>([])
+  const [how, setHow] = useState<'whole' | 'rules'>('whole')
+  const [style, setStyle] = useState<TextStyle>('tag')
+  const name = useId()
+  const picked = cols.filter((c) => table.columns.includes(c))
+  return (
+    <form className="sh-form" onSubmit={(e) => { e.preventDefault(); if (picked.length) { onAdd({ type: 'redact', cols: picked, how, style }); setCols([]) } }}>
+      <Columns columns={table.columns} value={picked} onChange={(v) => setCols(v ?? [])} />
+      <fieldset className="sh-cols"><legend>Take out</legend>
+        <label className="dr-inline"><input type="radio" name={name} checked={how === 'whole'} onChange={() => setHow('whole')} /> <span>Everything in these columns</span></label>
+        <label className="dr-inline"><input type="radio" name={name} checked={how === 'rules'} onChange={() => setHow('rules')} /> <span>Only personal details and secrets found in them</span></label>
+      </fieldset>
+      {how === 'rules' && <p className="small dr-warn" role="note">Rules find emails, phone numbers, postcodes, UK identifiers, bank and card numbers and secrets. They don’t find names, and can miss unusual formats, so check the result.</p>}
+      <label className="ds-field">Put in their place<select value={style} onChange={(e) => setStyle(e.target.value as TextStyle)}><option value="tag">[REDACTED]</option><option value="placeholder">Numbered, so repeats show: [NAME-1]</option><option value="bar">A solid bar</option></select></label>
+      <button type="submit" className="btn primary sm" disabled={!picked.length}>Redact</button>
+      <p className="muted small">To use your own lists of names, add the result to your files and open it in the Redact module.</p>
+    </form>
+  )
+}
+
 const SHOWN = 100
 /** Near duplicates, group by group. Nothing is ticked until the reader ticks it. */
 function Review({ table, groups, cols, onRemove, onClose }: { table: Table; groups: NearGroup[]; cols: string[]; onRemove: (rows: number[]) => void; onClose: () => void }) {
@@ -202,7 +225,7 @@ function Review({ table, groups, cols, onRemove, onClose }: { table: Table; grou
   )
 }
 
-const TABS = [['tidy', 'Tidy'], ['standardise', 'Standardise'], ['duplicates', 'Duplicates'], ['combine', 'Combine'], ['summarise', 'Summarise']] as const
+const TABS = [['tidy', 'Tidy'], ['standardise', 'Standardise'], ['duplicates', 'Duplicates'], ['redact', 'Redact'], ['combine', 'Combine'], ['summarise', 'Summarise']] as const
 
 export default function Sheet({ file, tray, onAdd: addFiles, recipes, onSaveRecipe, onDeleteRecipe, onOutput, onClose }: { file: TrayFile; tray: TrayFile[]; onAdd: (fs: File[]) => void; recipes: Recipe[]; onSaveRecipe: (r: Recipe) => void; onDeleteRecipe: (name: string) => void; onOutput: (f: File, steps: string[]) => void; onClose: () => void }) {
   const [book, setBook] = useState<Loaded | null>(null)
@@ -240,6 +263,9 @@ export default function Sheet({ file, tray, onAdd: addFiles, recipes, onSaveReci
   const table = results.at(-1)?.table ?? start
   const last = results.at(-1)
   const rows = useDeferredValue(table?.rows ?? [])
+  /** Redacted values that are still somewhere in the table, such as a name in a notes column. */
+  const left = useMemo(() => { const removed = results.flatMap((r) => r.removed ?? []); return table && removed.length ? leftBehind(table, removed) : null }, [results, table])
+  const redacted = results.some((r) => r.removed)
   const formulas = useMemo(() => (table ? countFormulas(table) : 0), [table])
 
   /** Set the steps, redoing the work from the first one that changed. */
@@ -292,10 +318,10 @@ export default function Sheet({ file, tray, onAdd: addFiles, recipes, onSaveReci
   const save = async (as: 'csv' | 'xlsx', to: 'download' | 'tray') => {
     setBusy(true)
     try {
-      const out = outputName(file.name, 'tidied', `.${as}`)
+      const out = outputName(file.name, redacted ? 'redacted' : 'tidied', `.${as}`)
       const type = as === 'csv' ? 'text/csv' : XLSX
       const data = as === 'csv' ? csv() : await xlsx()
-      if (to === 'tray') { onOutput(new File([typeof data === 'string' ? data : data.slice()], out, { type }), [...file.steps, 'Tidied']); setSent(as) }
+      if (to === 'tray') { onOutput(new File([typeof data === 'string' ? data : data.slice()], out, { type }), [...file.steps, 'Tidied', ...(redacted ? [redactedStep(results.reduce((n, r) => n + (r.items ?? 0), 0))] : [])]); setSent(as) }
       else { download(out, data, type); track('docstudio_output_downloaded', { module: 'sheet' }) }
     } catch { setMessage('The file couldn’t be made. It may be too large for this browser tab.') }
     setBusy(false)
@@ -322,6 +348,7 @@ export default function Sheet({ file, tray, onAdd: addFiles, recipes, onSaveReci
               <div className="dr-tabs sh-tabs" role="group" aria-label="Kind of change">{TABS.map(([id, label]) => <button key={id} type="button" aria-pressed={tab === id} className={tab === id ? 'on' : undefined} onClick={() => setTab(id)}>{label}</button>)}</div>
               {tab === 'tidy' && <Tidy table={table} onAdd={add} />}
               {tab === 'standardise' && <Standardise table={table} onAdd={add} />}
+              {tab === 'redact' && <RedactColumns table={table} onAdd={add} />}
               {tab === 'combine' && <Combine file={file} tray={tray} table={table} onAdd={addFiles} busy={busy} onRun={show} />}
               {tab === 'summarise' && <Summarise table={table} busy={busy} onRun={show} />}
               {tab === 'duplicates' && <Duplicates table={table} onAdd={add} onReview={look} busy={busy} />}
@@ -364,6 +391,12 @@ export default function Sheet({ file, tray, onAdd: addFiles, recipes, onSaveReci
             {outcome ? <OutcomeView key={outcome.id} outcome={outcome} name={file.name} onOutput={(f) => onOutput(f, [...file.steps, outcome.step])} onClose={() => setOutcome(null)} /> : review ? <Review key={review.groups.length + review.cols.join()} table={table} groups={review.groups} cols={review.cols} onClose={() => setReview(null)} onRemove={(r) => add({ type: 'drop', rows: r, why: `Remove ${rowsText(r.length)} picked from near duplicates` })} /> : <>
               <Preview columns={table.columns} rows={rows} page={page} onPage={setPage} changed={last?.changed} />
               {!!last?.changed.size && <p className="muted small">Cells the last step changed are marked with a bar.</p>}
+              {left && (left.count ? (
+                <div className="dr-warn" role="note">
+                  <p><b>{left.count === 1 ? 'A redacted value is still in 1 other cell.' : `Redacted values are still in ${num(left.count)} other cells.`}</b> Redact those columns too, or use Find and replace.</p>
+                  <details><summary>See where</summary><ul>{left.items.map((x, i) => <li key={i}>Row {num(x.row + 1)}, {x.col}: “{x.value}”</li>)}</ul>{left.count > left.items.length && <p>And {num(left.count - left.items.length)} more.</p>}</details>
+                </div>
+              ) : <p className="sh-ok" role="note">Checked: no redacted value is left in the table. This looks for whole values, so read through free text for nicknames and part names.</p>)}
               <h3>Save the result</h3>
               {formulas > 0 && <Tick checked={guard} onChange={setGuard}>In the CSV, put an apostrophe in front of {formulas === 1 ? 'the cell' : `the ${num(formulas)} cells`} a spreadsheet would run as a formula. Do this if the file came from people you don’t know.</Tick>}
               <div className="dr-done-actions">
@@ -372,7 +405,7 @@ export default function Sheet({ file, tray, onAdd: addFiles, recipes, onSaveReci
                 <button type="button" className="btn ghost" disabled={busy || sent !== ''} onClick={() => void save(file.type === 'xlsx' && !long ? 'xlsx' : 'csv', 'tray')}>{sent ? 'Added to your files' : 'Add to your files for the next step'}</button>
               </div>
               {long && <p className="small dr-warn" role="note">A cell holds more than 32,767 characters, which is more than Excel allows. Use CSV.</p>}
-              <p className="muted small">Your original isn’t changed. The new file has this sheet’s values only: no formulas, colours, charts or other sheets. In Excel, plain numbers and dates written as 2026-12-25 become real numbers and dates; codes with leading zeros stay as text.</p>
+              <p className="muted small">Your original isn’t changed. The new file has this sheet’s values only: no formulas, colours, charts or other sheets. In Excel, plain numbers and dates written as 2026-12-25 become real numbers and dates; codes with leading zeros stay as text.{redacted ? ' The original file still has everything you redacted, so share only the new one.' : ''}</p>
             </>}
           </div>
         </div>
