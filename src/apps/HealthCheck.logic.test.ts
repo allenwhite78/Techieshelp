@@ -29,3 +29,10 @@ describe('health check planner', () => {
     expect(config({ ...DEFAULTS, platform: 'azure-lb' })).toContain('--interval 10 --probe-threshold 3')
   })
 })
+
+describe('AWS limits', () => {
+  it('lets a Network Load Balancer check every 5 seconds, and refuses TCP checks on an ALB', () => {
+    expect(check({ ...DEFAULTS, platform: 'aws-nlb', protocol: 'tcp', interval: 5, timeout: 3 }).filter((x) => x.level === 'error')).toEqual([])
+    expect(check({ ...DEFAULTS, platform: 'aws-alb', protocol: 'tcp' }).some((x) => x.level === 'error' && /HTTP or HTTPS/.test(x.msg))).toBe(true)
+  })
+})

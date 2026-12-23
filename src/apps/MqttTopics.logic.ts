@@ -35,7 +35,7 @@ export function check(d: Design): Issue[] {
     if (/[+#]/.test(p)) add('error', 'Contains + or #. Wildcards are for subscriptions; define concrete topics and let the ACL use wildcards.')
     if (p.startsWith('$')) add('error', 'Topics starting with $ are reserved for the broker ($SYS, $aws).')
     if (/[A-Z]/.test(p.replace(PH, ''))) add('warn', 'Mixed case. Topics are case-sensitive; lower case avoids “Telemetry” vs “telemetry” bugs.')
-    if (p.split('/').length > 8) add('warn', `${p.split('/').length} levels. AWS IoT Core allows at most 8 slashes (7 levels deep is safer); deep trees are hard to secure.`)
+    if (p.split('/').length > 8) add('warn', `${p.split('/').length} levels. AWS IoT Core allows at most 7 slashes, so 8 levels; deep trees are hard to secure.`)
     if (new TextEncoder().encode(p).length > 256) add('warn', 'Longer than 256 bytes, the AWS IoT Core limit.')
     if (!t.pub.length) add('warn', 'Nobody can publish to this topic.')
     if (!t.sub.length) add('warn', 'Nobody subscribes to this topic.')
@@ -49,6 +49,8 @@ export function check(d: Design): Issue[] {
 /** Does an MQTT subscription filter match a topic? */
 export function matches(filter: string, topic: string): boolean {
   const f = filter.split('/'), t = topic.split('/')
+  // Broker topics such as $SYS never match a filter that starts with a wildcard (MQTT 5.0 §4.7.2).
+  if (topic.startsWith('$') && /^[+#]/.test(filter)) return false
   for (let i = 0; i < f.length; i++) {
     if (f[i] === '#') return true
     if (i >= t.length) return false

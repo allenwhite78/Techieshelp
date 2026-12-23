@@ -27,6 +27,22 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   it_product_lifecycle: [{ product: 'PostgreSQL' }, ['PostgreSQL', 'Dates as of']],
   redact_text: [{ text: 'Jo Bloggs (jo.bloggs@contoso.com) asked about NI QQ 12 34 56 C.', always: ['Jo Bloggs'] }, ['[PERSON-1]', '[EMAIL-1]', 'Checked: no redacted value']],
   standardise_values: [{ values: ['13/04/2026', '3 May 2026', 'soon'], kind: 'date' }, ['2 of 3 value(s) fit, read day first', '13/04/2026 -> 2026-04-13', 'soon -> unchanged']],
+  name_azure_resources: [{ workload: 'payments', environment: 'prod', resources: ['rg', 'st', 'vm'] }, ['`rg-payments-prod-uks-001`', '`stpaymentsproduks001`', 'PROBLEM: 24 characters; the limit is 15']],
+  plan_health_checks: [{ platform: 'aws-nlb', protocol: 'tcp', port: 443, intervalSeconds: 5, timeoutSeconds: 3 }, ['dropped after 13 to 18 s', 'aws elbv2 modify-target-group', 'WARN: A TCP check']],
+  estimate_spot_savings: [{ workloads: [{ name: 'ETL', kind: 'batch', instances: 10, hourlyPrice: 1, hoursPerMonth: 100, checkpoints: true }, { name: 'SQL', kind: 'database', instances: 1, hourlyPrice: 1 }] }, ['from $1,730 on demand', '| ETL | good |', '| SQL | avoid | $730 | not counted |']],
+  plan_partitions: [{ table: 'web_events', format: 'hive', gbPerDay: 12, retentionDays: 730, secondKey: 'region', secondKeyValues: 6, queriesFilteredBySecondKeyPct: 60 }, ['Partition by day', "'projection.enabled' = 'true'", 'region has 6 values']],
+  compare_file_formats: [{ rows: 1e8 }, ['| CSV |', '| Parquet + Snappy |', 'Estimates, not measurements']],
+  design_mqtt_topics: [{ topics: [{ pattern: 'contoso/{site}/{device}/telemetry', publishers: ['device'], subscribers: ['backend'] }], testTopic: 'contoso/leeds/s1/telemetry' }, ['pattern write contoso/+/%c/telemetry', 'topic read contoso/+/+/telemetry', 'would reach: backend']],
+  allocate_kubernetes_cost: [{ nodePools: [{ nodes: 2, vcpu: 4, memoryGiB: 16, hourlyPrice: 0.5 }], namespaces: 'kube-system, 500m, 1Gi\npayments, 2, 8Gi' }, ['Cluster: £730 a month', 'Requested: 2.5 of 8 cores, 9 of 32 GiB', '| payments |', '| Idle capacity |', 'Shared services: kube-system']],
+  build_alert_rule: [{ alert: 'latency', service: 'checkout-api', platform: 'all' }, ['- alert: checkout-api-latency', '--extended-statistic p95', 'avg HttpResponseTime > 0.5', '--window-size 15m --evaluation-frequency 1m', 'uses 15 minutes instead of 10', 'runbook link']],
+  build_tag_strategy: [{ organisation: 'Contoso', preset: 'minimum', clouds: ['azure', 'gcp'] }, ['# Contoso tagging standard', '`cost-centre`', '`cost_centre`']],
+  build_cloud_budget: [{ cloud: 'azure', name: 'platform', amount: 5000, startMonth: '2027-01', emails: ['finops@contoso.com'], format: 'bicep' }, ["'Microsoft.Consumption/budgets@", '- 80% spent: GBP 4,000', 'doesn’t stop spending']],
+  build_vpn_tunnel: [{ siteA: { name: 'hub', platform: 'azure', publicIp: '203.0.113.10', networks: ['10.10.0.0/16'] }, siteB: { name: 'leeds', platform: 'fortigate', publicIp: '198.51.100.20', networks: ['192.168.10.0/24'] } }, ['New-AzIpsecPolicy', 'config vpn ipsec phase1-interface', '<pre-shared key>', 'don’t paste it into a chat']],
+  estimate_query_cost: [{ tables: [{ name: 'events', gb: 1000, format: 'csv', columns: 40, daysOfData: 365 }], queries: [{ name: 'Daily', table: 'events', columnsRead: 5, daysRead: 1, runsPerDay: 1 }] }, ['Amazon Athena: $152.20 a month', 'Convert events to Parquet', 'Partition events by date', 'All together']],
+  plan_synthetic_checks: [{ checks: [{ name: 'Home', target: 'https://www.contoso.com/', everyMinutes: 1, locations: 3, critical: true, expect: '200' }] }, ['Runs a month: 129,600', '| Home | 129,600 | 2 min |', '- Datadog: $65']],
+  build_retry_policy: [{ safeToRepeat: false, attempts: 3, jitter: 'none' }, ['| 3 | 2 s |', 'Retries on: timeouts, network errors, 408, 429, 502, 503, 504', 'isn’t idempotent']],
+  build_ai_tool_schema: [{ name: 'get_user', description: 'Look up one employee by email address. Read-only; use before changing an account.', parameters: [{ name: 'email', description: 'Work email', format: 'email' }, { name: 'include', type: 'object', description: 'Extras', required: false, fields: [{ name: 'groups', type: 'boolean', description: 'Group names' }] }], sampleCall: '{"email":"nope"}' }, ['"input_schema"', '"groups"', '- email isn’t an email address']],
+  check_ot_segmentation: [{ site: 'Contoso Water', zones: [{ name: 'Corporate', level: 4, assets: ['ERP'] }, { name: 'Control', level: 1, assets: ['PLC'] }], flows: [{ from: 'Corporate', to: 'Control', protocol: 'modbus', purpose: 'Energy report' }] }, ['# Zones and conduits: Contoso Water', 'crosses between IT and OT directly', 'no industrial DMZ', 'Not allowed']],
   explain_cron: [{ expression: '0 9 * * 1-5' }, ['Next runs', 'OnCalendar']],
   chmod: [{ mode: '755' }, ['rwxr-xr-x']],
   test_regex: [{ pattern: '(\\d+)-(\\d+)', flags: 'g', text: 'a 10-20 b 30-40' }, ['2 match', '"10-20"']],
@@ -151,6 +167,19 @@ describe('document builders explain bad input', () => {
     expect(await call('build_data_contract', { name: 'x', schema: 'create table t (a int)', columns: [{ name: 'b' }] })).toBe('Error: "b" isn’t a column in the schema: a')
     expect(await call('plan_capacity', { cpuMsPerRequest: 0 })).toMatch(/^Error:/)
     expect(await call('estimate_battery_life', { reportEveryMinutes: 0.001 })).toMatch(/awake for longer/)
+  })
+})
+
+describe('batch 6 refuses what won’t work', () => {
+  const call = (name: string, args: Record<string, unknown>) => { const t = MCP_TOOLS.find((x) => x.name === name)!; return t.run(z.object(t.input).parse(args)) }
+  it('says why instead of writing configuration', async () => {
+    const side = (name: string, net: string) => ({ name, platform: 'azure', publicIp: '203.0.113.10', networks: [net] })
+    expect(await call('build_vpn_tunnel', { siteA: side('a', '10.0.0.0/8'), siteB: side('b', '10.1.0.0/16') })).toMatch(/won’t work[\s\S]*overlap/)
+    await expect(async () => call('build_vpn_tunnel', { siteA: side('a"; rm', '10.0.0.0/8'), siteB: side('b', '10.1.0.0/16') })).rejects.toThrow()
+    expect(await call('design_mqtt_topics', { topics: [{ pattern: '$SYS/x' }] })).toMatch(/No rules were written/)
+    expect(await call('build_cloud_budget', { cloud: 'gcp', name: 'a', amount: 1, startMonth: '2027-01', format: 'bicep' })).toMatch(/Bicep is Azure only/)
+    expect(await call('estimate_query_cost', { tables: [{ name: 'a', gb: 1, format: 'csv', columns: 1, daysOfData: 1 }], queries: [{ name: 'q', table: 'b', daysRead: 1, runsPerDay: 1 }] })).toMatch(/isn’t in the tables: a/)
+    expect(await call('allocate_kubernetes_cost', { nodePools: [{ nodes: 1, vcpu: 1, memoryGiB: 1, hourlyPrice: 1 }], namespaces: 'nothing here' })).not.toMatch(/NaN/)
   })
 })
 

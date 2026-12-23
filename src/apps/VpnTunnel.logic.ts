@@ -35,6 +35,11 @@ export type Issue = { level: 'error' | 'warn'; msg: string; field?: string }
 const isGcm = (e: Enc) => e.endsWith('gcm')
 const bits = (e: Enc) => (e.startsWith('aes256') ? 256 : 128)
 
+const OCTETS = /^(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}$/
+const isCidr = (x: string) => { const [ip, p, more] = x.split('/'); return OCTETS.test(ip) && /^\d{1,2}$/.test(p ?? '') && Number(p) <= 32 && more === undefined }
+/** First and last address of a network, as numbers. */
+const span = (x: string): [number, number] => { const [ip, p] = x.split('/'); const size = 2 ** (32 - Number(p)); const n = ip.split('.').reduce((a, o) => a * 256 + Number(o), 0); const from = Math.floor(n / size) * size; return [from, from + size - 1] }
+
 export function check(i: Inputs): Issue[] {
   const out: Issue[] = []
   for (const side of [i.a, i.b]) {
@@ -47,16 +52,18 @@ export function check(i: Inputs): Issue[] {
     if (c.fixedP1 && i.p1Life !== c.fixedP1) out.push({ level: 'error', field: 'p1Life', msg: `${n} uses a fixed IKE SA lifetime of ${c.fixedP1} seconds; set phase 1 to ${c.fixedP1}.` })
     if (c.p1Life && (i.p1Life < c.p1Life[0] || i.p1Life > c.p1Life[1])) out.push({ level: 'error', field: 'p1Life', msg: `${n} accepts a phase 1 lifetime of ${c.p1Life[0]}–${c.p1Life[1]} seconds.` })
     if (c.p2Life && (i.p2Life < c.p2Life[0] || i.p2Life > c.p2Life[1])) out.push({ level: 'error', field: 'p2Life', msg: `${n} accepts a phase 2 lifetime of ${c.p2Life[0]}–${c.p2Life[1]} seconds.` })
-    if (!/^\d{1,3}(\.\d{1,3}){3}$/.test(side.publicIp.trim())) out.push({ level: 'error', field: 'ip', msg: `Enter the public IPv4 address for ${side.name || n}.` })
-    if (!cidrs(side.subnets).length || cidrs(side.subnets).some((x) => !/^\d{1,3}(\.\d{1,3}){3}\/\d{1,2}$/.test(x))) out.push({ level: 'error', field: 'subnets', msg: `Enter the networks behind ${side.name || n} in CIDR form.` })
+    if (!OCTETS.test(side.publicIp.trim())) out.push({ level: 'error', field: 'ip', msg: `Enter the public IPv4 address for ${side.name || n}.` })
+    if (!cidrs(side.subnets).length || cidrs(side.subnets).some((x) => !isCidr(x))) out.push({ level: 'error', field: 'subnets', msg: `Enter the networks behind ${side.name || n} in CIDR form.` })
   }
   if (i.ike === 1 && isGcm(i.p1Enc)) out.push({ level: 'error', field: 'p1Enc', msg: 'AES-GCM in phase 1 needs IKEv2.' })
   if (i.ike === 1) out.push({ level: 'warn', msg: 'IKEv1 is legacy. Use IKEv2 unless one end can’t.' })
   if (i.dh === 14 || i.pfs === 14) out.push({ level: 'warn', msg: 'DH group 14 (2048-bit MODP) is the minimum; group 19 or 20 (elliptic curve) is stronger and faster.' })
   if (i.p1Integ === 'sha1' || (!isGcm(i.p2Enc) && i.p2Integ === 'sha1')) out.push({ level: 'warn', msg: 'SHA-1 is deprecated; use SHA-256 or better.' })
   if (i.pfs === 0) out.push({ level: 'warn', msg: 'Without PFS, one compromised IKE key exposes all past phase 2 traffic.' })
-  const overlap = cidrs(i.a.subnets).find((x) => cidrs(i.b.subnets).includes(x))
-  if (overlap) out.push({ level: 'error', field: 'subnets', msg: `${overlap} is on both sides. The networks at each end must not overlap.` })
+  for (const x of cidrs(i.a.subnets).filter(isCidr)) for (const y of cidrs(i.b.subnets).filter(isCidr)) {
+    const [a, b] = [span(x), span(y)]
+    if (a[0] <= b[1] && b[0] <= a[1]) out.push({ level: 'error', field: 'subnets', msg: x === y ? `${x} is on both sides. The networks at each end must not overlap.` : `${x} and ${y} overlap. The networks at each end must not.` })
+  }
   return out
 }
 

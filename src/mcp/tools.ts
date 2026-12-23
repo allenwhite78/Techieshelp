@@ -9,6 +9,22 @@
  * to the tool page. New tools: add an entry here, or list the tool in ./coverage.ts with a reason.
  */
 import { z } from 'zod'
+import * as Naming from '../apps/CloudNaming.logic'
+import * as Health from '../apps/HealthCheck.logic'
+import * as Spot from '../apps/SpotSavings.logic'
+import * as Partition from '../apps/Partition.logic'
+import * as FileFormat from '../apps/FileFormat.logic'
+import * as Mqtt from '../apps/MqttTopics.logic'
+import * as K8sCost from '../apps/K8sCost.logic'
+import * as Alert from '../apps/AlertRule.logic'
+import * as Tags from '../apps/TagStrategy.logic'
+import * as Budget from '../apps/BudgetAlerts.logic'
+import * as Vpn from '../apps/VpnTunnel.logic'
+import * as QueryCost from '../apps/QueryCost.logic'
+import * as Synthetic from '../apps/Synthetic.logic'
+import * as Retry from '../apps/Retry.logic'
+import * as ToolSchema from '../apps/ToolSchema.logic'
+import * as OtSeg from '../apps/OtSeg.logic'
 import * as Cidr from '../apps/CidrPlanner.logic'
 import * as Overlap from '../apps/OverlapChecker.logic'
 import * as Routes from '../apps/RouteSummary.logic'
@@ -163,6 +179,12 @@ const riskAnswer = (key: string) => {
   return z.enum(q.options.map((o) => o.label) as [string, ...string[]]).describe(q.label)
 }
 const riskIndex = (key: string, label: string) => ChangeRisk.QUESTIONS.find((x) => x.key === key)!.options.findIndex((o) => o.label === label)
+
+/** One end of a VPN, and the Diffie-Hellman groups on offer (batch 6). Names go into configuration, so they stay simple. */
+const vpnDh = z.union([z.literal(14), z.literal(19), z.literal(20), z.literal(21), z.literal(24)])
+const vpnSide = z.object({ name: z.string().regex(/^[A-Za-z][\w-]{0,30}$/, 'letters, digits, hyphens and underscores'), platform: z.enum(Object.keys(Vpn.PLATFORMS) as [Vpn.Platform, ...Vpn.Platform[]]), publicIp: z.string(), networks: z.array(z.string()).min(1).max(20).describe('Networks behind this end, for example 10.10.0.0/16') })
+/** A parameter of an AI tool being defined (batch 6). */
+const aiParam = z.object({ name: z.string().min(1), type: z.enum(['string', 'integer', 'number', 'boolean']).default('string'), description: z.string().default(''), required: z.boolean().default(true), allowed: z.array(z.string()).default([]), min: z.number().optional().describe('Smallest number, or shortest length'), max: z.number().optional(), pattern: z.string().default(''), format: z.enum(['email', 'date', 'date-time', 'uri']).optional() })
 
 function tool<S extends z.ZodRawShape>(t: { name: string; slug: string; title: string; description: string; input: S; run: (a: z.infer<z.ZodObject<S>>) => string | Promise<string> }): McpTool {
   return t as unknown as McpTool
@@ -2288,6 +2310,323 @@ export const MCP_TOOLS: McpTool[] = [
       const body = { odcs: () => DataContract.yaml(s, undefined, a.standard), dbt: () => DataContract.dbt(s), sql: () => DataContract.sqlChecks(s), markdown: () => DataContract.markdown(s) }[a.output]()
       const pii = columns.filter((c) => c.pii).map((c) => c.name)
       return lines(body, notes('Checks:', DataContract.checks(s).map((c) => c.text)) || null, pii.length ? `\nMarked as personal data, partly from column names: ${pii.join(', ')}. Confirm each one.` : null, /^\s*create\s/i.test(a.schema) ? null : '\nTypes and required columns were worked out from the sample: check them against the real table, and check that the examples are safe to share.')
+    },
+  }),
+  /* ---------- batch 6: cloud platform, integration and operations tools ---------- */
+  tool({
+    name: 'name_azure_resources',
+    slug: 'cloud-naming-generator',
+    title: 'Azure resource names',
+    description: 'Builds consistent Azure resource names from an organisation, workload, environment, region and number, using Microsoft’s Cloud Adoption Framework abbreviations, and checks each against its length and character rules.',
+    input: {
+      workload: z.string().min(1), environment: z.string().min(1).describe('For example prod, test, dev'), organisation: z.string().default('').describe('Short prefix; leave empty for none'), region: z.string().default('uksouth').describe('Azure region name, for example uksouth'),
+      number: z.number().int().min(1).max(999).default(1), order: z.enum(['type-first', 'type-last']).default('type-first'),
+      resources: z.array(z.enum(Naming.RESOURCES.map((r) => r.key) as [string, ...string[]])).min(1).default(Naming.DEFAULT_RESOURCES).describe(Naming.RESOURCES.map((r) => `${r.key}: ${r.label}`).join('; ')),
+    },
+    run: (a) => {
+      const rows = Naming.generate({ org: a.organisation, workload: a.workload, env: a.environment, region: a.region, instance: a.number, order: a.order, resources: a.resources })
+      return lines(
+        '| Resource | Name | Length | Notes |', '|---|---|---|---|',
+        ...rows.map((r) => `| ${r.rule.label} | \`${r.name}\` | ${r.name.length} of ${r.rule.max} | ${[...r.problems.map((p) => `PROBLEM: ${p}`), r.note, r.rule.global ? 'must be unique across Azure' : null].filter(Boolean).join('; ')} |`),
+        rows.some((r) => r.problems.length) ? '\nFix the names marked PROBLEM before using them.' : null, `\nRules last checked ${Naming.LAST_CHECKED}.`,
+      )
+    },
+  }),
+  tool({
+    name: 'plan_health_checks',
+    slug: 'load-balancer-health-check-planner',
+    title: 'Load balancer health checks',
+    description: 'Works out how long a load balancer takes to drop a failed server and bring it back, checks the settings against the platform’s limits, and writes the configuration for Azure, AWS, HAProxy, Nginx or F5.',
+    input: {
+      platform: z.enum(Object.keys(Health.PLATFORMS) as [Health.Platform, ...Health.Platform[]]), protocol: z.enum(['http', 'https', 'tcp']).default('http'), port: z.number().int().default(8080), path: z.string().default('/healthz'),
+      intervalSeconds: z.number().positive().default(10), timeoutSeconds: z.number().positive().default(5), unhealthyAfter: z.number().int().positive().default(3).describe('Failures in a row'), healthyAfter: z.number().int().positive().default(2).describe('Successes in a row, where the platform has this setting'), drainSeconds: z.number().min(0).default(30),
+    },
+    run: (a) => {
+      const i: Health.Inputs = { platform: a.platform, protocol: a.protocol, port: a.port, path: a.path, interval: a.intervalSeconds, timeout: a.timeoutSeconds, unhealthy: a.unhealthyAfter, healthy: a.healthyAfter, drain: a.drainSeconds }
+      const issues = Health.check(i), t = Health.timings(i)
+      if (hasErrors(issues)) return lines('These settings won’t work:', ...issueLines(issues))
+      // Nginx watches real requests and F5 counts time without an answer, so the probe arithmetic doesn't describe them.
+      const timing = a.platform === 'nginx' ? [`Out of use for ${n(i.interval)} s after ${i.unhealthy} failed requests within ${n(i.interval)} s. How soon that happens depends on traffic.`]
+        : a.platform === 'f5' ? [`Marked down after ${n(i.timeout)} s without a good answer.`]
+          : [`Failed server dropped after ${n(t.detectBest)} to ${n(t.detectWorst)} s`, `Back in use after about ${n(t.recover)} s of good checks`]
+      return lines(...timing, Health.PLATFORMS[a.platform].note, ...issueLines(issues), '', Health.config(i), '\nNames, addresses and ARNs are examples: replace them.')
+    },
+  }),
+  tool({
+    name: 'estimate_spot_savings',
+    slug: 'spot-savings-estimator',
+    title: 'Spot VM savings',
+    description: 'Rates each workload for spot or preemptible VMs and estimates the monthly saving after work lost to interruptions. Uses the discount and interruption rate you give; it doesn’t look up live prices.',
+    input: {
+      workloads: z.array(z.object({ name: z.string().min(1), kind: z.enum(Object.keys(Spot.KINDS) as [Spot.Kind, ...Spot.Kind[]]), instances: z.number().int().positive(), hourlyPrice: z.number().min(0).describe('On-demand price per instance'), hoursPerMonth: z.number().min(0).max(744).default(730), checkpoints: z.boolean().default(false).describe('Saves progress, so little is lost') })).min(1).max(100),
+      discountPct: z.number().min(0).max(95).default(70), interruptionsPerMonth: z.number().min(0).default(2).describe('Per instance'), hoursLostEach: z.number().min(0).default(1), currency: z.string().max(3).default('$'), commands: z.boolean().default(false).describe('Add example Azure, AWS and Google Cloud commands'),
+    },
+    run: (a) => {
+      const r = Spot.calc({ workloads: a.workloads.map((w) => ({ name: w.name, kind: w.kind, instances: w.instances, hourly: w.hourlyPrice, hours: w.hoursPerMonth, checkpoint: w.checkpoints })), discount: a.discountPct, interruptionsPerMonth: a.interruptionsPerMonth, reworkHours: a.hoursLostEach, currency: a.currency })
+      const m = (v: number) => `${a.currency}${num(v)}`
+      return lines(
+        `Saving on suitable workloads: ${m(r.saving)} a month, from ${m(r.onDemand)} on demand`, '', '| Workload | Spot? | On demand | Net saving | Why |', '|---|---|---|---|---|',
+        ...r.rows.map((x) => `| ${x.name} | ${x.rating} | ${m(x.onDemand)} | ${x.rating === 'avoid' ? 'not counted' : m(x.net)} | ${x.why} |`),
+        `\nAssumes ${n(a.discountPct)}% off and ${n(a.interruptionsPerMonth)} interruption(s) a month for each instance. Both vary by region, size and time: check current prices.`, a.commands ? `\n${Spot.setup()}` : null,
+      )
+    },
+  }),
+  tool({
+    name: 'plan_partitions',
+    slug: 'partitioning-planner',
+    title: 'Data lake partitioning',
+    description: 'Chooses how to partition a data lake table from its size, retention and query patterns: hour, day, month, year or none, a second key or clustering, and target file sizes. Writes the table definition for Athena, Iceberg or Delta Lake.',
+    input: {
+      table: z.string().regex(/^[A-Za-z_]\w*$/, 'letters, digits and underscores').default('events'), format: z.enum(['hive', 'iceberg', 'delta']).default('iceberg').describe('hive: Parquet with Athena partition projection'), location: z.string().default('s3://contoso-datalake/curated'), timestampColumn: z.string().regex(/^[A-Za-z_]\w*$/, 'letters, digits and underscores').default('event_ts'),
+      gbPerDay: z.number().positive(), retentionDays: z.number().positive(), loadsPerDay: z.number().positive().default(24), typicalQueryDays: z.number().positive().default(7), queriesFilteredByDatePct: z.number().min(0).max(100).default(90),
+      secondKey: z.string().regex(/^(?:[A-Za-z_]\w*)?$/, 'letters, digits and underscores').default('').describe('Another column queries often filter on'), secondKeyValues: z.number().int().positive().default(1).describe('How many different values it has'), queriesFilteredBySecondKeyPct: z.number().min(0).max(100).default(0),
+    },
+    run: (a) => {
+      const s: Partition.Inputs = { table: a.table, bucket: a.location, tsCol: a.timestampColumn, format: a.format, gbPerDay: a.gbPerDay, retentionDays: a.retentionDays, ingestPerDay: a.loadsPerDay, queryDays: a.typicalQueryDays, dateFilterPct: a.queriesFilteredByDatePct, key2: a.secondKey, key2Card: a.secondKeyValues, key2FilterPct: a.queriesFilteredBySecondKeyPct }
+      const p = Partition.plan(s)
+      return lines(
+        p.grain === 'none' ? 'Don’t partition by date' : `Partition by ${p.grain}: about ${Partition.fmtGb(p.perPartGb)} each, ${num(p.partitionsTotal)} partition(s) in all`, `Table size at full retention: ${Partition.fmtGb(p.totalGb)}`, `A typical query reads about ${n(p.typical * 100, 1)}% of the table`,
+        `Files: aim for ${p.targetMb} MB, about ${num(p.filesPerPart)} per partition`, p.key2Why ? `Second key: ${p.key2Why}` : null, notes('Advice:', Partition.advice(s)) || null, '', Partition.ddl(s),
+      )
+    },
+  }),
+  tool({
+    name: 'compare_file_formats',
+    slug: 'file-format-comparer',
+    title: 'Data file formats',
+    description: 'Estimates file size, data scanned and monthly query cost for the same data as CSV, JSON, Avro, Parquet and ORC. Estimates come from typical encoding and compression, so test with real data before deciding.',
+    input: {
+      rows: z.number().positive(), integers: z.number().int().min(0).default(6).describe('Number of columns'), decimals: z.number().int().min(0).default(4), text: z.number().int().min(0).default(8), timestamps: z.number().int().min(0).default(2), booleans: z.number().int().min(0).default(0),
+      textLength: z.number().positive().default(12), distinctTextPct: z.number().min(0).max(100).default(2).describe('How varied the text is'), emptyPct: z.number().min(0).max(100).default(5), columnNameLength: z.number().positive().default(12),
+      columnsRead: z.number().int().positive().default(4), partitionReadPct: z.number().positive().max(100).default(100).describe('% of the data a query needs after partition filters'), queriesPerMonth: z.number().min(0).default(3000), dollarsPerTb: z.number().min(0).default(5),
+    },
+    run: (a) => {
+      const i: FileFormat.Inputs = { rows: a.rows, ints: a.integers, floats: a.decimals, strings: a.text, timestamps: a.timestamps, bools: a.booleans, strLen: a.textLength, distinctPct: a.distinctTextPct, nullPct: a.emptyPct, keyLen: a.columnNameLength, colsRead: a.columnsRead, partitionPct: a.partitionReadPct, queries: a.queriesPerMonth, pricePerTb: a.dollarsPerTb }
+      if (a.integers + a.decimals + a.text + a.timestamps + a.booleans < 1) return fail('give at least one column')
+      const rows = FileFormat.compare(i)
+      return lines('| Format | Size | Read per query | Query cost a month | One file read in parallel |', '|---|---|---|---|---|', ...rows.map((r) => `| ${r.label} | ${FileFormat.bytes(r.bytes)} | ${FileFormat.bytes(r.scannedPerQuery)} | ${FileFormat.money(r.monthly)} | ${r.splittable ? 'yes' : 'no'} |`), notes('Advice:', FileFormat.advice(i, rows)), `\nEstimates, not measurements. Example price: $${n(a.dollarsPerTb)} per TB scanned.`)
+    },
+  }),
+  tool({
+    name: 'design_mqtt_topics',
+    slug: 'mqtt-topic-designer',
+    title: 'MQTT topics and access rules',
+    description: 'Checks an MQTT topic design for naming mistakes, reserved topics and devices that could impersonate each other, then writes least-privilege access rules for Mosquitto or AWS IoT Core. Can also say who would receive a message.',
+    input: {
+      topics: z.array(z.object({ pattern: z.string().min(1).describe('Use {placeholders}, for example contoso/{site}/{device}/telemetry'), publishers: z.array(z.string()).default([]), subscribers: z.array(z.string()).default([]), qos: z.union([z.literal(0), z.literal(1), z.literal(2)]).default(1), retain: z.boolean().default(false), description: z.string().default('') })).min(1).max(100),
+      deviceRole: z.string().default('device').describe('The role limited to its own topics; it needs a level of the same name, such as {device}'), output: z.enum(['mosquitto', 'aws', 'commands', 'checks-only']).default('mosquitto'), testTopic: z.string().default('').describe('A real topic, to list who would receive it'),
+    },
+    run: (a) => {
+      const d: Mqtt.Design = { identity: a.deviceRole, roles: [...new Set([a.deviceRole, ...a.topics.flatMap((t) => [...t.publishers, ...t.subscribers])])], topics: a.topics.map((t) => ({ pattern: t.pattern, desc: t.description, qos: t.qos, retain: t.retain, pub: t.publishers, sub: t.subscribers })) }
+      const bad = d.roles.find((r) => !/^[\w-]+$/.test(r))
+      if (bad) return fail(`"${bad}" can’t be a role name: use letters, digits, hyphens and underscores`)
+      const issues = Mqtt.check(d)
+      const found = issues.length ? notes('Checks:', issues.map((x) => `${x.level === 'error' ? 'ERROR' : 'WARN'}: ${d.topics[x.topic].pattern}: ${x.msg}`)) : '\nNo problems found.'
+      const who = a.testTopic ? Mqtt.whoCanSee(d, a.testTopic) : []
+      const body = hasErrors(issues) || a.output === 'checks-only' ? null : a.output === 'aws' ? Mqtt.awsPolicy(d) : a.output === 'commands' ? Mqtt.examples(d) : Mqtt.mosquittoAcl(d)
+      return lines(body, found.trimStart(), a.testTopic ? `\n${a.testTopic} would reach: ${who.length ? [...new Set(who.map((w) => w.role))].join(', ') : 'nobody'}` : null, hasErrors(issues) && a.output !== 'checks-only' ? '\nNo rules were written: fix the errors first.' : null, body && a.output === 'aws' ? '\nThe region and account number are examples. The policy covers the device role only.' : null)
+    },
+  }),
+  tool({
+    name: 'allocate_kubernetes_cost',
+    slug: 'k8s-cost-estimator',
+    title: 'Kubernetes cost by namespace',
+    description: 'Splits a Kubernetes cluster’s monthly cost across namespaces by the CPU and memory they request, with shared services and idle capacity shown separately or shared out. Needs your own node prices.',
+    input: {
+      nodePools: z.array(z.object({ name: z.string().default('nodes'), nodes: z.number().positive(), vcpu: z.number().positive(), memoryGiB: z.number().positive(), hourlyPrice: z.number().min(0) })).min(1).max(50),
+      namespaces: z.string().min(1).max(200_000).describe('One per line: name, CPU, memory. For example "payments, 1500m, 4Gi"'), sharedNamespaces: z.array(z.string()).optional().describe('Defaults to system, monitoring and ingress namespaces, found by name'),
+      cpuSharePct: z.number().min(0).max(100).default(65).describe('% of node cost put down to CPU; the rest is memory'), shareOutSharedServices: z.boolean().default(true), shareOutIdle: z.boolean().default(false), controlPlaneMonthly: z.number().min(0).default(0), currency: z.string().max(3).default('£'), format: z.enum(['table', 'csv']).default('table'),
+    },
+    run: (a) => {
+      const ns = K8sCost.parseNamespaces(a.namespaces).map((x) => (a.sharedNamespaces ? { ...x, shared: a.sharedNamespaces.includes(x.name) } : x))
+      if (!ns.length) return fail('no namespaces found. Give one per line: name, CPU, memory')
+      const s: K8sCost.Spec = { currency: a.currency, pools: a.nodePools.map((p) => ({ name: p.name, nodes: p.nodes, vcpu: p.vcpu, memGiB: p.memoryGiB, hourly: p.hourlyPrice })), namespaces: ns, cpuShare: a.cpuSharePct, idle: a.shareOutIdle ? 'spread' : 'separate', spreadShared: a.shareOutSharedServices, controlPlane: a.controlPlaneMonthly }
+      if (a.format === 'csv') return K8sCost.toCsv(s)
+      const r = K8sCost.allocate(s), m = (v: number) => `${a.currency}${num(v, 2)}`
+      return lines(
+        `Cluster: ${m(r.monthly)} a month (${m(r.perCore)} per core, ${m(r.perGiB)} per GiB)`, `Requested: ${n(r.requested.cpu)} of ${n(r.capacity.cpu)} cores, ${n(r.requested.memGiB)} of ${n(r.capacity.memGiB)} GiB`,
+        r.overcommitted ? 'WARNING: namespaces request more than the nodes have, so check the figures.' : null, '', '| Namespace | Total a month | Share | Shared services | Idle |', '|---|---|---|---|---|',
+        ...r.rows.filter((x) => !(x.shared && a.shareOutSharedServices && x.total === 0)).map((x) => `| ${x.name}${x.shared ? ' (shared)' : ''} | ${m(x.total)} | ${n(x.pct, 1)}% | ${m(x.sharedCost)} | ${m(x.idleCost)} |`), r.idle > 0 ? `| Idle capacity | ${m(r.idle)} | ${n((r.idle / r.monthly) * 100, 1)}% | | |` : null,
+        `\nShared services: ${ns.filter((x) => x.shared).map((x) => x.name).join(', ') || 'none'}. Based on requests, not what was used.`,
+      )
+    },
+  }),
+  tool({
+    name: 'build_alert_rule',
+    slug: 'alert-rule-builder',
+    title: 'Monitoring alert rule',
+    description: 'Writes one alert as a Prometheus rule, an AWS CloudWatch alarm or an Azure Monitor alert, and warns about settings that cause noise or pages nobody needs. Covers error rate, latency, target down, CPU, disk and memory.',
+    input: {
+      alert: z.enum(Alert.PRESETS.map((p) => p.key) as [string, ...string[]]).describe(Alert.PRESETS.map((p) => `${p.key}: ${p.label}`).join('; ')), platform: z.enum(['prometheus', 'cloudwatch', 'azure', 'all']).default('prometheus'), name: z.string().regex(/^[A-Za-z][\w-]*$/, 'letters, digits, hyphens and underscores').optional(), service: z.string().regex(/^[\w.-]+$/, 'letters, digits, dots and hyphens').describe('Job or service name'),
+      threshold: z.number().optional().describe('Defaults to a usual value for this alert'), forMinutes: z.number().int().min(1).max(1440).optional(), checkEveryMinutes: z.number().int().min(1).max(60).default(1), severity: z.enum(['critical', 'warning', 'info']).optional(), team: z.string().regex(/^[\w .-]*$/).default(''), runbookUrl: z.string().regex(/^(https?:\/\/[^\s"\\]+)?$/, 'a web address').default(''),
+      azureResourceId: z.string().regex(/^[\w/.()-]*$/).default(''), azureActionGroup: z.string().regex(/^[\w/.()-]*$/).default(''), snsTopicArn: z.string().regex(/^[\w:.-]*$/).default(''), missingData: z.enum(['notBreaching', 'breaching', 'missing', 'ignore']).default('notBreaching').describe('CloudWatch only'),
+    },
+    run: (a) => {
+      const p = Alert.PRESETS.find((x) => x.key === a.alert)!, d = Alert.DEFAULT_RULE
+      const r: Alert.Rule = {
+        preset: p.key, name: a.name ?? `${a.service}-${p.key}`.replace(/\./g, '-'), job: a.service, op: p.op, threshold: a.threshold ?? p.threshold, forMin: a.forMinutes ?? p.forMin, evalMin: a.checkEveryMinutes, severity: a.severity ?? p.severity, team: a.team, runbook: a.runbookUrl, summary: p.summary,
+        resource: a.azureResourceId || d.resource, actionGroup: a.azureActionGroup || 'ag-oncall', snsTopic: a.snsTopicArn || 'arn:aws:sns:eu-west-2:123456789012:oncall', missing: a.missingData,
+      }
+      const want = a.platform === 'all' ? (['prometheus', 'cloudwatch', 'azure'] as const) : [a.platform]
+      const seen = Alert.checks(r).filter((c) => !(/^CloudWatch:/.test(c.msg) && !want.includes('cloudwatch' as never)) && !(/^Azure Monitor:/.test(c.msg) && !want.includes('azure' as never)))
+      return lines(...want.map((w) => `## ${{ prometheus: 'Prometheus', cloudwatch: 'CloudWatch', azure: 'Azure Monitor' }[w]}\n${{ prometheus: Alert.prometheus, cloudwatch: Alert.cloudwatch, azure: Alert.azure }[w](r)}`), ...issueLines(seen), want.some((w) => w !== 'prometheus') ? '\nResource names, IDs and ARNs you didn’t give are examples: replace them.' : null)
+    },
+  }),
+  tool({
+    name: 'build_tag_strategy',
+    slug: 'tag-strategy-builder',
+    title: 'Cloud tagging standard',
+    description: 'Writes a cloud tagging standard for Azure, AWS and Google Cloud, checked against each cloud’s naming rules, or the policy that enforces it: an Azure Policy script, an AWS tag policy or an AWS service control policy.',
+    input: {
+      organisation: z.string().default(''), preset: z.enum(['minimum', 'standard', 'full']).default('standard').describe('Used when no tags are given: 4, 7 or 10 tags'), tags: z.array(z.object({ name: z.string().min(1).regex(/^[\w .:-]+$/, 'letters, digits, spaces, dots, colons, hyphens and underscores'), required: z.boolean().default(false), allowedValues: z.array(z.string().regex(/^[^,]*$/, 'no commas')).default([]), example: z.string().default(''), purpose: z.string().default('') })).max(50).optional(),
+      style: z.enum(['pascal', 'lower', 'kebab', 'snake']).default('kebab'), clouds: z.array(z.enum(['azure', 'aws', 'gcp'])).min(1).default(['azure']), enforcement: z.enum(['audit', 'deny']).default('audit').describe('deny blocks deployments: start with audit'), output: z.enum(['standard', 'azure-policy', 'aws-tag-policy', 'aws-scp']).default('standard'),
+    },
+    run: (a) => {
+      const s: Tags.Spec = { org: a.organisation, convention: a.style, enforce: a.enforcement, azure: a.clouds.includes('azure'), aws: a.clouds.includes('aws'), gcp: a.clouds.includes('gcp'), tags: a.tags?.length ? a.tags.map((t) => ({ name: t.name, required: t.required, values: t.allowedValues.join(', '), example: t.example, purpose: t.purpose })) : Tags.PRESETS[a.preset].tags }
+      const v = Tags.validate(s)
+      if (v.errors.length) return lines('Fix these first:', ...v.errors.map((e) => `- ${e}`))
+      const body = { standard: () => Tags.toMarkdown(s), 'azure-policy': () => Tags.toAzureCli(s), 'aws-tag-policy': () => JSON.stringify(Tags.awsTagPolicy(s), null, 2), 'aws-scp': () => JSON.stringify(Tags.awsScp(s), null, 2) }[a.output]()
+      return lines(body, notes('Checks:', v.warnings) || null, a.output === 'aws-scp' || (a.enforcement === 'deny' && a.output !== 'standard') ? '\nThis blocks deployments without the right tags. Try it on a test subscription or account first.' : null)
+    },
+  }),
+  tool({
+    name: 'build_cloud_budget',
+    slug: 'budget-alert-generator',
+    title: 'Cloud budget and alerts',
+    description: 'Writes a cloud budget with spending alerts for Azure, AWS or Google Cloud, as a script, Terraform or (Azure) Bicep, and shows what each alert means in money. Budgets warn; they don’t stop spending.',
+    input: {
+      cloud: z.enum(['azure', 'aws', 'gcp']), name: z.string().min(1).max(63), amount: z.number().positive(), currency: z.string().length(3).default('GBP').describe('Must match the billing currency'), period: z.enum(['monthly', 'quarterly', 'annual']).default('monthly'), startMonth: z.string().regex(/^\d{4}-\d{2}$/, 'use YYYY-MM').describe('For Azure, this month or later'),
+      emails: z.array(z.string()).default([]), alerts: z.array(z.object({ pct: z.number().positive(), forecast: z.boolean().default(false).describe('Warn when spending is on course to reach it') })).min(1).default(Budget.DEFAULT_THRESHOLDS), format: z.enum(['cli', 'terraform', 'bicep']).default('cli'),
+      azureResourceGroup: z.string().default('').describe('Leave empty for the whole subscription'), gcpBillingAccount: z.string().default(''), gcpProject: z.string().default('').describe('Leave empty for the whole billing account'),
+    },
+    run: (a) => {
+      const s: Budget.Spec = { cloud: a.cloud, format: a.format, name: a.name, amount: a.amount, currency: a.currency.toUpperCase(), period: a.period, start: a.startMonth, thresholds: a.alerts, emails: a.emails.join(', '), resourceGroup: a.azureResourceGroup, billingAccount: a.gcpBillingAccount, project: a.gcpProject }
+      const e = Budget.validate(s)
+      if (a.format === 'bicep' && a.cloud === 'gcp') e.push('Bicep is Azure only.')
+      if (e.length) return lines('Fix these first:', ...e.map((x) => `- ${x}`))
+      return lines(Budget.generate(s), 'Alerts:', ...Budget.alertAmounts(s).map((t) => `- ${n(t.pct)}% ${t.forecast ? 'forecast' : 'spent'}: ${s.currency} ${num(t.value, 2)}`), a.cloud === 'gcp' && !a.gcpBillingAccount ? '\nThe billing account ID is an example: replace it.' : null, '\nCost data arrives hours late, and a budget doesn’t stop spending.')
+    },
+  }),
+  tool({
+    name: 'build_vpn_tunnel',
+    slug: 'vpn-tunnel-builder',
+    title: 'Site-to-site VPN settings',
+    description: 'Writes matching IPsec settings for both ends of a site-to-site VPN (Azure, AWS, FortiGate, Palo Alto, Cisco IOS-XE, strongSwan, pfSense), and checks that both platforms support them and the networks don’t overlap. Never asks for or returns the pre-shared key.',
+    input: {
+      ...Object.fromEntries((['siteA', 'siteB'] as const).map((k) => [k, vpnSide])) as Record<'siteA' | 'siteB', typeof vpnSide>,
+      ikeVersion: z.union([z.literal(1), z.literal(2)]).default(2), phase1Encryption: z.enum(['aes256gcm', 'aes128gcm', 'aes256', 'aes128']).default('aes256gcm'), phase1Hash: z.enum(['sha512', 'sha384', 'sha256', 'sha1']).default('sha384'), dhGroup: vpnDh.default(20), phase1Seconds: z.number().int().positive().default(28800),
+      phase2Encryption: z.enum(['aes256gcm', 'aes128gcm', 'aes256', 'aes128']).default('aes256gcm'), phase2Hash: z.enum(['sha512', 'sha384', 'sha256', 'sha1']).default('sha256').describe('Ignored with GCM, which checks integrity itself'), pfsGroup: z.union([z.literal(0), vpnDh]).default(20).describe('0 turns it off'), phase2Seconds: z.number().int().positive().default(3600),
+    },
+    run: (a) => {
+      const side = (s: typeof a.siteA): Vpn.Side => ({ platform: s.platform, name: s.name, publicIp: s.publicIp, subnets: s.networks.join(', ') })
+      const i: Vpn.Inputs = { a: side(a.siteA), b: side(a.siteB), ike: a.ikeVersion, p1Enc: a.phase1Encryption, p1Integ: a.phase1Hash, dh: a.dhGroup, p1Life: a.phase1Seconds, p2Enc: a.phase2Encryption, p2Integ: a.phase2Hash, pfs: a.pfsGroup, p2Life: a.phase2Seconds }
+      if (i.a.name === i.b.name) return fail('give each site a different name')
+      const issues = Vpn.check(i)
+      if (hasErrors(issues)) return lines('These settings won’t work:', ...issueLines(issues))
+      return lines(Vpn.summary(i), ...issueLines(issues), `\n## ${i.a.name}\n${Vpn.config(i, 'a')}`, `\n## ${i.b.name}\n${Vpn.config(i, 'b')}`, '\nReplace <pre-shared key> yourself with the same long random value at both ends, and don’t paste it into a chat. Interface names, resource groups and IDs are examples. Vendors change what they support: check the current documentation.')
+    },
+  }),
+  tool({
+    name: 'estimate_query_cost',
+    slug: 'query-cost-estimator',
+    title: 'Data lake query cost',
+    description: 'Estimates the data scanned and monthly cost of a set of queries on Amazon Athena, BigQuery on-demand and Redshift Spectrum, then ranks what would save most: Parquet, date partitions, fewer columns or caching.',
+    input: {
+      tables: z.array(z.object({ name: z.string().min(1), gb: z.number().positive().describe('Stored size'), format: z.enum(QueryCost.FORMATS.map((f) => f.key) as [QueryCost.FormatKey, ...QueryCost.FormatKey[]]), columns: z.number().int().positive(), partitionedByDate: z.boolean().default(false), daysOfData: z.number().positive() })).min(1).max(100),
+      queries: z.array(z.object({ name: z.string().min(1), table: z.string().min(1), columnsRead: z.number().int().positive().optional().describe('Leave out for SELECT *'), daysRead: z.number().positive(), runsPerDay: z.number().positive() })).min(1).max(200),
+      prices: z.object({ athena: z.number().min(0).default(5), bigquery: z.number().min(0).default(6.25), spectrum: z.number().min(0).default(5) }).optional().describe('Dollars per TB (BigQuery: per TiB)'), suggestFor: z.enum(['athena', 'bigquery', 'spectrum']).default('athena'),
+    },
+    run: (a) => {
+      const missing = a.queries.find((q) => !a.tables.some((t) => t.name === q.table))
+      if (missing) return fail(`"${missing.name}" reads "${missing.table}", which isn’t in the tables: ${a.tables.map((t) => t.name).join(', ')}`)
+      const w: QueryCost.Workload = {
+        tables: a.tables.map((t) => ({ name: t.name, gb: t.gb, format: t.format, columns: t.columns, partitioned: t.partitionedByDate, days: t.daysOfData })), prices: a.prices ?? QueryCost.DEFAULT_PRICES, free: true,
+        queries: a.queries.map((q) => { const table = a.tables.findIndex((t) => t.name === q.table); return { name: q.name, table, cols: q.columnsRead ?? a.tables[table].columns, star: q.columnsRead === undefined, days: q.daysRead, perDay: q.runsPerDay } }),
+      }
+      const c = QueryCost.cost(w), save = QueryCost.savings(w, a.suggestFor)
+      const label = QueryCost.ENGINES.find((e) => e.key === a.suggestFor)!.label
+      return lines(
+        ...QueryCost.ENGINES.map((e) => `${e.label}: ${QueryCost.money(c.totals[e.key])} a month, ${QueryCost.bytes(c.bytes[e.key])} scanned`), '', '| Query | Athena | BigQuery | Spectrum |', '|---|---|---|---|', ...c.rows.map((r) => `| ${r.q.name} | ${QueryCost.money(r.monthly.athena)} | ${QueryCost.money(r.monthly.bigquery)} | ${QueryCost.money(r.monthly.spectrum)} |`),
+        save.length ? notes(`Savings on ${label}, each on its own:`, save.map((s) => `${s.title}: ${QueryCost.money(s.before)} to ${QueryCost.money(s.after)} a month. ${s.detail}`)) : null, save.length > 1 ? `\nAll together: ${QueryCost.money(QueryCost.cost(QueryCost.allApplied(w, a.suggestFor)).totals[a.suggestFor])} a month.` : null,
+        `\nEstimates of data scanned only. ${a.prices ? 'Your prices.' : `Example US list prices, last checked ${QueryCost.LAST_CHECKED}.`} BigQuery’s total takes off its free 1 TiB.`,
+      )
+    },
+  }),
+  tool({
+    name: 'plan_synthetic_checks',
+    slug: 'synthetic-check-planner',
+    title: 'Synthetic monitoring checks',
+    description: 'Plans uptime checks from outside: monthly runs, worst-case time to notice an outage, and rough cost on Datadog, Grafana, New Relic, CloudWatch and Azure. Can write blackbox_exporter, k6 or Datadog Terraform configuration.',
+    input: {
+      checks: z.array(z.object({ name: z.string().min(1), target: z.string().min(1).describe('URL, or host:port'), kind: z.enum(['http', 'browser', 'ssl', 'dns', 'tcp']).default('http'), everyMinutes: z.number().positive().max(1440).default(5), locations: z.number().int().min(1).max(50).default(2), critical: z.boolean().default(false), expect: z.string().default('').describe('Status code, or text on the page') })).min(1).max(200),
+      failuresBeforeAlert: z.number().int().min(1).max(20).default(2), certificateWarningDays: z.number().int().min(1).max(90).default(21), output: z.enum(['plan', 'blackbox', 'k6', 'datadog', 'csv']).default('plan'),
+    },
+    run: (a) => {
+      const p: Synthetic.Plan = { checks: a.checks.map((c) => ({ name: c.name, target: c.target, kind: c.kind, every: c.everyMinutes, locations: c.locations, critical: c.critical, expect: c.expect })), failures: a.failuresBeforeAlert, certDays: a.certificateWarningDays }
+      const advice = notes('Checks:', Synthetic.checks(p).map((x) => x.text)) || null
+      if (a.output !== 'plan') return lines({ blackbox: Synthetic.blackbox, k6: Synthetic.k6, datadog: Synthetic.datadog, csv: Synthetic.csv }[a.output](p), advice)
+      const t = Synthetic.totals(p)
+      return lines(
+        `Runs a month: ${num(t.all)} (${num(t.api)} simple, ${num(t.browser)} browser)`, '', '| Check | Runs a month | Longest before an alert |', '|---|---|---|', ...p.checks.map((c) => `| ${c.name} | ${num(Synthetic.runs(c))} | ${n(Synthetic.detect(c, p.failures))} min |`), advice,
+        '\nRough monthly cost:', ...Synthetic.quotes(p).map((q) => `- ${q.name}: ${Synthetic.usd(q.total)}${q.plus ? ` plus ${q.plus}` : ''}${!q.browser && t.browser ? ' (browser checks not covered)' : ''}. ${q.detail}. ${q.note}`), `\nList prices last checked ${Synthetic.LAST_CHECKED}: confirm before buying.`,
+      )
+    },
+  }),
+  tool({
+    name: 'build_retry_policy',
+    slug: 'integration-retry-builder',
+    title: 'Retry policy',
+    description: 'Works out a retry policy with backoff and jitter: when each attempt happens, the longest a caller waits, and risks such as duplicate payments or retry storms. Writes it for Step Functions, Azure Functions, Logic Apps, Python, .NET, TypeScript or queues.',
+    input: {
+      name: z.string().regex(/^[A-Za-z][\w-]*$/, 'letters, digits, hyphens and underscores').default('call-api'), attempts: z.number().int().min(1).max(20).default(5).describe('In all, counting the first'), firstWaitSeconds: z.number().positive().default(1), multiplier: z.number().min(1).max(10).default(2), longestWaitSeconds: z.number().positive().default(30), jitter: z.enum(['none', 'full', 'equal', 'decorrelated']).default('full'),
+      timeoutSeconds: z.number().min(0).default(10).describe('For each attempt; 0 for none'), callerWaitsSeconds: z.number().min(0).default(0).describe('Longest the caller will wait in all; 0 for no limit'), safeToRepeat: z.boolean().describe('Whether doing it twice does no harm'), idempotencyKey: z.boolean().default(false), honourRetryAfter: z.boolean().default(true), retryOn500: z.boolean().default(false),
+      layersRetrying: z.number().int().min(1).max(10).default(1), callers: z.number().int().min(1).default(50).describe('How many would fail at once in an outage'), deadLetterQueue: z.boolean().default(true), circuitBreaker: z.boolean().default(false), output: z.enum(['plan', 'step-functions', 'azure-functions', 'logic-apps', 'python', 'dotnet', 'typescript', 'queues']).default('plan'),
+    },
+    run: (a) => {
+      const p: Retry.Policy = { name: a.name, attempts: a.attempts, initial: a.firstWaitSeconds, multiplier: a.multiplier, maxDelay: a.longestWaitSeconds, jitter: a.jitter, timeout: a.timeoutSeconds, budget: a.callerWaitsSeconds, retryAfter: a.honourRetryAfter, idempotent: a.safeToRepeat, idemKey: a.idempotencyKey, codes: { ...Retry.DEFAULTS.codes, s500: a.retryOn500 }, layers: a.layersRetrying, clients: a.callers, dlq: a.deadLetterQueue, breaker: a.circuitBreaker }
+      const advice = issueLines(Retry.advice(p).filter((x) => x.level !== 'ok'))
+      const code = { 'step-functions': Retry.stepFunctions, 'azure-functions': Retry.azureFunctions, 'logic-apps': Retry.logicApps, python: Retry.python, dotnet: Retry.polly, typescript: Retry.typescript, queues: Retry.queues } as const
+      if (a.output !== 'plan') return lines(code[a.output](p), ...advice)
+      const span = (x: number, y: number) => (x === y ? Retry.fmtS(x) : `${Retry.fmtS(x)} to ${Retry.fmtS(y)}`)
+      return lines('| Attempt | Wait before it | Starts at |', '|---|---|---|', ...Retry.timeline(p).map((s) => `| ${s.attempt} | ${s.attempt === 1 ? 'none' : span(s.waitMin, s.waitMax)} | ${s.attempt === 1 ? '0 s' : span(s.startMin, s.startMax)} |`), `\nRetries on: ${[p.codes.timeout ? 'timeouts' : '', p.codes.network ? 'network errors' : '', ...Retry.retriedCodes(p).map(String)].filter(Boolean).join(', ')}`, ...advice)
+    },
+  }),
+  tool({
+    name: 'build_ai_tool_schema',
+    slug: 'tool-schema-builder',
+    title: 'AI tool definition',
+    description: 'Writes a tool (function calling) definition for Claude, OpenAI, Gemini or MCP from one list of parameters, with a TypeScript type or JSON Schema, checks the names and descriptions, and can test a sample call against it.',
+    input: {
+      name: z.string().min(1), description: z.string().min(1).describe('What it does, when to use it and when not to'), strict: z.boolean().default(true).describe('OpenAI strict mode'),
+      parameters: z.array(aiParam.extend({ type: z.enum(['string', 'integer', 'number', 'boolean', 'array', 'object']).default('string'), itemType: z.enum(['string', 'integer', 'number', 'boolean']).default('string').describe('For arrays'), fields: z.array(aiParam).default([]).describe('For objects') })).max(50).default([]),
+      target: z.enum(['claude', 'openai-responses', 'openai-chat', 'gemini', 'mcp', 'json-schema', 'typescript']).default('claude'), sampleCall: z.string().default('').describe('JSON arguments to test'),
+    },
+    run: (a) => {
+      const one = (x: z.infer<typeof aiParam>, more: Partial<ToolSchema.Param> = {}) => ToolSchema.p(x.name, x.type as ToolSchema.PType, x.description, { required: x.required, enumValues: x.allowed.join(', '), min: x.min === undefined ? '' : String(x.min), max: x.max === undefined ? '' : String(x.max), pattern: x.pattern, format: x.format ?? '', ...more })
+      if ([...a.parameters, ...a.parameters.flatMap((x) => x.fields)].some((x) => x.allowed.some((v) => v.includes(',')))) return fail('allowed values can’t contain commas')
+      const t: ToolSchema.Tool = { name: a.name, description: a.description, strict: a.strict, params: a.parameters.map((x) => one(x as never, { type: x.type, items: x.itemType, children: x.fields.map((f) => one(f)) })) }
+      const make = { claude: ToolSchema.anthropic, 'openai-responses': ToolSchema.openaiResponses, 'openai-chat': ToolSchema.openaiChat, gemini: ToolSchema.gemini, mcp: ToolSchema.mcp, 'json-schema': ToolSchema.jsonSchema }
+      const v = a.sampleCall ? ToolSchema.validate(t, a.sampleCall) : null
+      return lines(a.target === 'typescript' ? ToolSchema.typescript(t) : JSON.stringify(make[a.target](t), null, 2), ...issueLines(ToolSchema.checks(t).filter((c) => c.level !== 'ok' && (a.target.startsWith('openai') || !/strict mode/.test(c.text)))), v ? `\nSample call: ${v.parseError ? `not valid JSON (${v.parseError})` : v.ok ? 'fits' : `doesn’t fit\n${v.issues.map((x) => `- ${x.path} ${x.message}`).join('\n')}`}` : `\nExample call:\n${ToolSchema.example(t)}`)
+    },
+  }),
+  tool({
+    name: 'check_ot_segmentation',
+    slug: 'ot-segmentation-planner',
+    title: 'OT network segmentation',
+    description: 'Checks planned traffic between zones of an industrial network against Purdue levels and IEC 62443 zoning: direct IT to OT links, unprotected industrial protocols, remote access and safety systems. Writes a zones and conduits document or a firewall rule outline.',
+    input: {
+      site: z.string().default(''), zones: z.array(z.object({ name: z.string().min(1), level: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3), z.literal(3.5), z.literal(4), z.literal(5)]).describe('Purdue level; 3.5 is the industrial DMZ, 5 is the internet or cloud'), securityLevel: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]).default(2).describe('IEC 62443 target, SL 1 to 4'), safety: z.boolean().default(false).describe('A safety instrumented system'), assets: z.array(z.string()).default([]) })).min(1).max(50),
+      flows: z.array(z.object({ from: z.string().min(1), to: z.string().min(1), protocol: z.enum(OtSeg.PROTOCOLS.map((p) => p.key) as [OtSeg.Proto, ...OtSeg.Proto[]]), purpose: z.string().default('') })).max(200).default([]), output: z.enum(['document', 'firewall', 'findings']).default('document'),
+    },
+    run: (a) => {
+      const names = a.zones.map((z) => z.name)
+      if (new Set(names).size !== names.length) return fail('two zones have the same name')
+      const lost = a.flows.flatMap((f) => [f.from, f.to]).find((x) => !names.includes(x))
+      if (lost) return fail(`"${lost}" isn’t one of the zones: ${names.join(', ')}`)
+      const p: OtSeg.Plan = { site: a.site, zones: a.zones.map((z) => ({ id: z.name, name: z.name, level: z.level, sl: z.securityLevel, safety: z.safety })), assets: a.zones.flatMap((z) => z.assets.map((x) => ({ name: x, zone: z.name, kind: '' }))), flows: a.flows.map((f) => ({ from: f.from, to: f.to, proto: f.protocol, purpose: f.purpose })) }
+      const found = OtSeg.analyse(p).map((f) => `${{ bad: 'FIX', warn: 'REVIEW', info: 'NOTE' }[f.level]}: ${f.text}`)
+      return lines(a.output === 'findings' ? (found.length ? found.map((x) => `- ${x}`).join('\n') : 'No problems found in these flows.') : a.output === 'firewall' ? `${OtSeg.firewall(p)}${notes('Findings:', found)}` : OtSeg.document(p), '\nA planning aid, not a certified assessment. Have an OT engineer and the safety team review it, and test changes outside production.')
     },
   }),
 ]

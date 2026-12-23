@@ -40,3 +40,15 @@ describe('MQTT topics', () => {
     expect(examples(SAMPLE)).toContain("-t 'contoso/site-01/sensor-0042/telemetry'")
   })
 })
+
+describe('reserved topics and depth', () => {
+  it('never matches broker topics with a leading wildcard', () => {
+    expect(matches('#', '$SYS/broker/load')).toBe(false)
+    expect(matches('+/broker', '$SYS/broker')).toBe(false)
+    expect(matches('$SYS/#', '$SYS/broker/load')).toBe(true)
+  })
+  it('allows AWS’s 8 levels and warns at 9', () => {
+    const deep = (n: number) => check({ ...EMPTY, topics: [{ ...EMPTY.topics[0], pattern: ['{device}', ...Array.from({ length: n - 1 }, () => 'x')].join('/') }] }).some((x) => /at most 7 slashes/.test(x.msg))
+    expect([deep(8), deep(9)]).toEqual([false, true])
+  })
+})

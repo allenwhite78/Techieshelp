@@ -39,3 +39,15 @@ describe('VPN tunnel builder', () => {
     expect(psk()).not.toBe(k)
   })
 })
+
+describe('addresses', () => {
+  const errs = (a: string, b: string, ip = '203.0.113.10') => check({ ...DEFAULTS, a: { ...DEFAULTS.a, subnets: a, publicIp: ip }, b: { ...DEFAULTS.b, subnets: b } }).filter((x) => x.level === 'error').map((x) => x.msg)
+  it('finds networks that overlap without being the same', () => {
+    expect(errs('10.0.0.0/8', '192.168.1.0/24, 10.20.0.0/16')).toEqual(['10.0.0.0/8 and 10.20.0.0/16 overlap. The networks at each end must not.'])
+    expect(errs('10.1.0.0/16', '10.2.0.0/16')).toEqual([])
+  })
+  it('refuses addresses that can’t exist', () => {
+    expect(errs('10.1.0.0/16', '10.2.0.0/33').join()).toMatch(/CIDR/)
+    expect(errs('10.1.0.0/16', '10.2.0.0/16', '203.0.113.300').join()).toMatch(/public IPv4/)
+  })
+})

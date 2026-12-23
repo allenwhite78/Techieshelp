@@ -16,12 +16,12 @@ export const PRESETS: Preset[] = [
   { key: 'latency', label: 'p95 latency', op: '>', threshold: 0.5, forMin: 10, severity: 'warning', symptom: true, summary: '95th percentile latency is over {t} s', p: {
     prometheus: { expr: 'histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="{job}"}[5m])))', unit: 's' },
     cloudwatch: { namespace: 'AWS/ApplicationELB', metric: 'TargetResponseTime', stat: 'p95', dims: 'Name=LoadBalancer,Value=app/{job}/0123456789abcdef', unit: 's' },
-    azure: { azMetric: 'HttpResponseTime', azAgg: 'average', unit: 's', note: 'App Service only offers average response time as a metric alert; use a log alert on requests for percentiles.' },
+    azure: { azMetric: 'HttpResponseTime', azAgg: 'avg', unit: 's', note: 'App Service only offers average response time as a metric alert; use a log alert on requests for percentiles.' },
   } },
   { key: 'down', label: 'Target down', op: '==', threshold: 0, forMin: 2, severity: 'critical', symptom: true, summary: '{job} is not responding', p: {
     prometheus: { expr: 'up{job="{job}"}', unit: '' },
     cloudwatch: { namespace: 'AWS/EC2', metric: 'StatusCheckFailed', stat: 'Maximum', dims: 'Name=InstanceId,Value=i-0123456789abcdef0', unit: 'count', note: 'Alarms when the instance status check fails (threshold becomes ≥ 1).' },
-    azure: { azMetric: 'VmAvailabilityMetric', azAgg: 'average', unit: '', note: 'VM availability is 1 when up, 0 when down (threshold becomes < 1).' },
+    azure: { azMetric: 'VmAvailabilityMetric', azAgg: 'avg', unit: '', note: 'VM availability is 1 when up, 0 when down (threshold becomes < 1).' },
   } },
   { key: 'cpu', label: 'CPU high', op: '>', threshold: 90, forMin: 15, severity: 'warning', symptom: false, summary: 'CPU above {t}% for {for} minutes', p: {
     prometheus: { expr: '100 - (avg by (instance) (rate(node_cpu_seconds_total{job="{job}",mode="idle"}[5m])) * 100)', unit: '%' },
@@ -45,6 +45,11 @@ export const DEFAULT_RULE: Rule = { preset: 'http5xx', name: 'CheckoutHighErrorR
 
 const preset = (k: string) => PRESETS.find((p) => p.key === k) ?? PRESETS[0]
 const fill = (s: string, r: Rule) => s.replace(/\{job\}/g, r.job || 'service').replace(/\{t\}/g, String(r.threshold)).replace(/\{for\}/g, String(r.forMin))
+/** Metric alerts take only these windows and frequencies, in minutes (Microsoft's metric alert schema). */
+const AZ_WINDOWS = [1, 5, 15, 30, 60, 360, 720, 1440], AZ_EVERY = [1, 5, 15, 30, 60]
+const upTo = (list: number[], v: number) => list.find((x) => x >= v) ?? list[list.length - 1]
+/** The nearest window at least as long as asked for, and how often to check: never less often than the window. */
+export const azureTiming = (r: Pick<Rule, 'forMin' | 'evalMin'>) => { const window = upTo(AZ_WINDOWS, r.forMin); return { window, every: Math.min(upTo(AZ_EVERY, r.evalMin), window) } }
 const AZ_SEV: Record<Sev, number> = { critical: 0, warning: 2, info: 3 }
 
 export function prometheus(r: Rule): string {
@@ -114,7 +119,7 @@ export function azure(r: Rule): string {
   --resource-group ${rg} \\
   --scopes "${r.resource}" \\
   --condition "${p.azAgg} ${metric} ${op} ${threshold}" \\
-  --window-size ${r.forMin}m --evaluation-frequency ${r.evalMin}m \\
+  --window-size ${azureTiming(r).window}m --evaluation-frequency ${azureTiming(r).every}m \\
   --severity ${AZ_SEV[r.severity]} \\
   --action ${r.actionGroup} \\
   --description "${fill(r.summary, r).replace(/"/g, '\\"')}. Runbook: ${r.runbook}" \\
@@ -132,6 +137,7 @@ export function checks(r: Rule): { level: 'warn' | 'info'; msg: string }[] {
   if (r.preset === 'disk' && r.threshold > 95) w.push({ level: 'info', msg: 'At 95%+ there may be minutes left. Consider predict_linear(node_filesystem_avail_bytes[6h], 24*3600) < 0 to alert a day before the disk fills.' })
   if (!r.team.trim()) w.push({ level: 'info', msg: 'Add a team label so the alert routes to an owner.' })
   if (r.evalMin > r.forMin) w.push({ level: 'warn', msg: 'The evaluation interval is longer than the alert window.' })
+  if (r.preset !== 'disk' && azureTiming(r).window !== r.forMin) w.push({ level: 'info', msg: `Azure Monitor: metric alerts have fixed windows, so this uses ${azureTiming(r).window} minutes instead of ${r.forMin}.` })
   for (const k of ['cloudwatch', 'azure'] as const) if (pr.p[k].note) w.push({ level: 'info', msg: `${k === 'cloudwatch' ? 'CloudWatch' : 'Azure Monitor'}: ${pr.p[k].note}` })
   return w
 }

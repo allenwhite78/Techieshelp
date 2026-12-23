@@ -9,7 +9,7 @@ export const PLATFORMS: Record<Platform, { name: string; interval: [number, numb
   'azure-lb': { name: 'Azure Load Balancer', interval: [5, 2147483646], unhealthy: [1, 2147483647], note: 'Probe threshold sets failures before marking down; a single success marks it up again. No separate timeout.' },
   'app-gateway': { name: 'Azure Application Gateway', interval: [1, 86400], timeout: [1, 86400], unhealthy: [1, 20], note: 'Healthy again after one successful probe.' },
   'aws-alb': { name: 'AWS Application Load Balancer', interval: [5, 300], timeout: [2, 120], unhealthy: [2, 10], healthy: [2, 10], note: 'Timeout must be less than the interval.' },
-  'aws-nlb': { name: 'AWS Network Load Balancer', interval: [10, 30], timeout: [2, 10], unhealthy: [2, 10], healthy: [2, 10], note: 'NLB intervals are 10 or 30 seconds (newer target groups allow 5–300).' },
+  'aws-nlb': { name: 'AWS Network Load Balancer', interval: [5, 300], timeout: [2, 120], unhealthy: [2, 10], healthy: [2, 10], note: 'Checks come from several places at once, so targets see more of them than the interval suggests.' },
   haproxy: { name: 'HAProxy', interval: [1, 3600], timeout: [1, 3600], unhealthy: [1, 100], healthy: [1, 100], note: 'inter, fall and rise on the server line; timeout check sets the probe timeout.' },
   nginx: { name: 'Nginx (open source)', interval: [1, 3600], unhealthy: [1, 100], note: 'Open-source Nginx only has passive checks: max_fails failures within fail_timeout takes a server out for fail_timeout.' },
   f5: { name: 'F5 BIG-IP', interval: [1, 86400], timeout: [1, 86400], unhealthy: [1, 1000], note: 'F5 marks a member down when no good response arrives within the timeout (usually 3 × interval + 1).' },
@@ -26,6 +26,8 @@ export function check(i: Inputs): Issue[] {
   range(i.unhealthy, p.unhealthy, 'unhealthy threshold')
   range(i.healthy, p.healthy, 'healthy threshold')
   if (p.timeout && i.timeout >= i.interval && i.platform !== 'f5') out.push({ level: 'error', msg: 'The timeout must be shorter than the interval, or probes overlap.' })
+  if (i.platform === 'aws-alb' && i.protocol === 'tcp') out.push({ level: 'error', msg: 'An Application Load Balancer can only check over HTTP or HTTPS. Use a Network Load Balancer for TCP checks.' })
+  if (i.platform === 'app-gateway' && i.protocol === 'tcp') out.push({ level: 'error', msg: 'This writes HTTP and HTTPS probes for Application Gateway. Choose one of those.' })
   if (!(i.port >= 1 && i.port <= 65535)) out.push({ level: 'error', msg: 'Port must be 1–65535.' })
   if (i.protocol !== 'tcp' && !/^\/[\w\-./?=&%]*$/.test(i.path)) out.push({ level: 'error', msg: 'The path must start with /.' })
   if (i.unhealthy === 1 && i.platform !== 'nginx') out.push({ level: 'warn', msg: 'A threshold of 1 removes a backend after a single slow response, which causes flapping. Use 2 or 3.' })
