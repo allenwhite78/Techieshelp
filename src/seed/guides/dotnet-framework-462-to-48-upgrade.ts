@@ -120,7 +120,7 @@ export const dotnetFramework462To48Upgrade: GuideSeed = {
       title: 'Restart, update and check',
       diagramFocus: ['v48', 'apps'],
       why: 'The new version isn’t fully in place until the restart. Its security fixes then come as their own .NET Framework updates.',
-      powershell: "Invoke-Command -ComputerName {{server1}} -ScriptBlock { Restart-Computer -Force }\n\n# give it a few minutes to come back, then:\nInvoke-Command -ComputerName {{server1}} -ScriptBlock {\n  Get-ItemPropertyValue -LiteralPath 'HKLM:SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full' -Name Release\n}",
+      powershell: "Invoke-Command -ComputerName {{server1}} -ScriptBlock { shutdown.exe /r /t 5 }\n\n# give it a few minutes to come back, then:\nInvoke-Command -ComputerName {{server1}} -ScriptBlock {\n  Get-ItemPropertyValue -LiteralPath 'HKLM:SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full' -Name Release\n}",
       watchOut: 'Run Windows Update again after the restart, because updates for 4.8 are offered only once it’s installed. The first start of each application can be slower than usual.',
       verify: { expected: '528040 or higher for 4.8, or 533320 or higher for 4.8.1. The applications work, and Windows Update has nothing left to install.' },
       rollback: 'As in step 4.',
