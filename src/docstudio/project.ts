@@ -119,7 +119,7 @@ export const MODULES: ModuleInfo[] = [
   },
   {
     id: 'sheet', name: 'Spreadsheet workbench', release: 'Release 5',
-    summary: 'Tidy a CSV or Excel sheet: trim, split, join and replace; give dates, phone numbers, postcodes and names one format; find duplicates and near duplicates. Save the steps and run them on next month’s file.',
+    summary: 'Tidy a CSV or Excel sheet: trim, split, join and replace; give dates, phone numbers, postcodes and names one format; find duplicates and near duplicates. Match two lists, compare two versions, merge, split and summarise. Save the steps and run them on next month’s file.',
     types: ['csv', 'xlsx'],
   },
 ]

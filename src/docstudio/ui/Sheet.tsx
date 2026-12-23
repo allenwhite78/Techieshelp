@@ -9,31 +9,11 @@ import { outputName } from '../project'
 import { DEFAULT_NEAR, nearDuplicates, type NearGroup, type NearOptions } from '../sheet/duplicates'
 import { describe, findRegex, readRecipe, recipeFileName, recipeJson, reusable, runRecipe, toRecipe, type Recipe, type Step, type StepResult } from '../sheet/recipe'
 import { DATE_OUT, dateEvidence, KINDS, PHONE_OUT, standardise, type DateOrder, type DateOut, type Kind, type PhoneOut } from '../sheet/standardise'
-import { countFormulas, excelValue, MAX_ROWS, openSpreadsheet, toCsv, toTable, type Grid, type Loaded, type Table } from '../sheet/table'
+import { countFormulas, MAX_ROWS, openSpreadsheet, toCsv, toTable, type Grid, type Loaded, type Table } from '../sheet/table'
 import type { TrayFile } from '../types'
 import { download } from './apply'
-
-const XLSX = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-const PAGE = 100
-const num = (x: number) => x.toLocaleString('en-GB')
-const rowsText = (x: number) => `${num(x)} row${x === 1 ? '' : 's'}`
-
-/** Tick columns, or every column at once. */
-function Columns({ columns, value, onChange, label = 'Columns', every = false }: { columns: string[]; value: string[] | null; onChange: (v: string[] | null) => void; label?: string; every?: boolean }) {
-  return (
-    <fieldset className="sh-cols">
-      <legend>{label}</legend>
-      {every && <label className="dr-inline"><input type="checkbox" checked={value === null} onChange={(e) => onChange(e.target.checked ? null : [])} /> Every column</label>}
-      {value !== null && <div className="sh-cols-list">{columns.map((c) => (
-        <label key={c} className="dr-inline"><input type="checkbox" checked={value.includes(c)} onChange={(e) => onChange(e.target.checked ? columns.filter((x) => x === c || value.includes(x)) : value.filter((x) => x !== c))} /> <span>{c}</span></label>
-      ))}</div>}
-    </fieldset>
-  )
-}
-function Column({ columns, value, onChange, label = 'Column' }: { columns: string[]; value: string; onChange: (v: string) => void; label?: string }) {
-  return <label className="ds-field">{label}<select value={value} onChange={(e) => onChange(e.target.value)}><option value="">Choose a column</option>{columns.map((c) => <option key={c}>{c}</option>)}</select></label>
-}
-const Tick = ({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode }) => <label className="dr-inline"><input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} /> <span>{children}</span></label>
+import { Column, Columns, num, Preview, rowsText, Tick, tooLong, workbook, XLSX } from './sheet-parts'
+import { Combine, OutcomeView, Summarise, type Outcome } from './SheetCombine'
 
 type TidyId = 'trim' | 'replace' | 'case' | 'split' | 'join' | 'fill' | 'empty' | 'rename' | 'remove'
 const TIDY: { id: TidyId; label: string }[] = [
@@ -222,9 +202,9 @@ function Review({ table, groups, cols, onRemove, onClose }: { table: Table; grou
   )
 }
 
-const TABS = [['tidy', 'Tidy'], ['standardise', 'Standardise'], ['duplicates', 'Duplicates']] as const
+const TABS = [['tidy', 'Tidy'], ['standardise', 'Standardise'], ['duplicates', 'Duplicates'], ['combine', 'Combine'], ['summarise', 'Summarise']] as const
 
-export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onOutput, onClose }: { file: TrayFile; recipes: Recipe[]; onSaveRecipe: (r: Recipe) => void; onDeleteRecipe: (name: string) => void; onOutput: (f: File, steps: string[]) => void; onClose: () => void }) {
+export default function Sheet({ file, tray, onAdd: addFiles, recipes, onSaveRecipe, onDeleteRecipe, onOutput, onClose }: { file: TrayFile; tray: TrayFile[]; onAdd: (fs: File[]) => void; recipes: Recipe[]; onSaveRecipe: (r: Recipe) => void; onDeleteRecipe: (name: string) => void; onOutput: (f: File, steps: string[]) => void; onClose: () => void }) {
   const [book, setBook] = useState<Loaded | null>(null)
   const [sheet, setSheet] = useState(0)
   const [grid, setGrid] = useState<Grid | null>(null)
@@ -236,6 +216,7 @@ export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onO
   const [page, setPage] = useState(0)
   const [message, setMessage] = useState('')
   const [review, setReview] = useState<{ groups: NearGroup[]; cols: string[] } | null>(null)
+  const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [busy, setBusy] = useState(false)
   const [guard, setGuard] = useState(false)
   const [name, setName] = useState('')
@@ -265,7 +246,7 @@ export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onO
   const put = (next: Step[], from: number, base = start) => {
     if (!base) return
     const r = runRecipe(base, next, results, from)
-    setSteps(next); setResults(r); setPage(0); setSent(''); setReview(null)
+    setSteps(next); setResults(r); setPage(0); setSent(''); setReview(null); setOutcome(null)
     return r
   }
   const add = (s: Step) => { const r = put([...steps, s], steps.length); if (r) setMessage(`${describe(s)}. ${r.at(-1)!.summary}.`) }
@@ -276,7 +257,7 @@ export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onO
     setMessage(`Undone: ${describe(steps[i])}${next.length < steps.length - 1 ? ', and the rows you removed by hand after it' : ''}.`)
   }
   /** Another sheet or header setting is a different table: keep the steps that still make sense and run them again. */
-  const restart = (g: Grid, h: boolean) => { const keep = reusable(steps); const base = toTable(g.rows, h); setSteps(keep); setResults(runRecipe(base, keep)); setPage(0); setSent(''); setReview(null) }
+  const restart = (g: Grid, h: boolean) => { const keep = reusable(steps); const base = toTable(g.rows, h); setSteps(keep); setResults(runRecipe(base, keep)); setPage(0); setSent(''); setReview(null); setOutcome(null) }
   const openSheet = async (i: number) => { if (!book) return; setBusy(true); try { const g = await book.read(i); setSheet(i); setGrid(g); if (g.rows.length <= MAX_ROWS) restart(g, headers) } catch { setError('This sheet couldn’t be read.') } setBusy(false) }
 
   const addRecipe = (r: Recipe) => { const out = put([...steps, ...r.steps], steps.length); const skipped = out?.slice(steps.length).filter((x) => x.skipped).length ?? 0; setMessage(`Added ${r.steps.length} step${r.steps.length === 1 ? '' : 's'} from “${r.name}”.${skipped ? ` ${skipped} skipped: see the recipe.` : ''}`) }
@@ -289,18 +270,25 @@ export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onO
     setTimeout(() => {
       const groups = nearDuplicates(table.rows, cols.map((c) => table.columns.indexOf(c)), o)
       setBusy(false)
+      setOutcome(null)
       setReview(groups && { cols, groups })
       setMessage(groups ? '' : `Stopped: many values in ${cols.join(', ')} share the same text, so comparing them all at this likeness would take too long. Choose a higher likeness, or tick a column that tells rows apart.`)
     }, 30)
   }
 
-  const csv = () => toCsv(table!, { delimiter: book?.delimiter ?? ',', headers, guard: guard && formulas > 0 })
-  const xlsx = async (): Promise<Uint8Array> => {
-    const [{ buildXlsx }, { default: JSZip }] = await Promise.all([import('@/itcal/export/xlsx'), import('jszip')])
-    const out = await buildXlsx([{ name: book && file.type === 'xlsx' ? book.sheets[sheet].name : 'Data', columns: table!.columns.map((header, c) => ({ header, width: Math.min(50, Math.max(header.length + 4, 10, ...table!.rows.slice(0, 200).map((r) => r[c].length + 2))) })), rows: table!.rows.map((r) => r.map(excelValue)) }], JSZip, { title: file.name.replace(/\.[^.]+$/, ''), creator: 'Techies Help Document Studio' })
-    return out instanceof Uint8Array ? out : new Uint8Array(await out.arrayBuffer())
+  /** Work out a result (a match, a comparison, a summary) beside the table, which it never changes. */
+  const show = (work: () => Promise<Outcome | string>) => {
+    setBusy(true)
+    setTimeout(() => {
+      work().then((o) => { setReview(null); setOutcome(typeof o === 'string' ? null : o); setMessage(typeof o === 'string' ? o : '') })
+        .catch(() => setMessage('That didn’t work. One of the files may be damaged or too large for this browser tab.'))
+        .finally(() => setBusy(false))
+    }, 30)
   }
-  const long = useMemo(() => !!table?.rows.some((r) => r.some((v) => v.length > 32767)), [table])
+
+  const csv = () => toCsv(table!, { delimiter: book?.delimiter ?? ',', headers, guard: guard && formulas > 0 })
+  const xlsx = () => workbook([{ name: book && file.type === 'xlsx' ? book.sheets[sheet].name : 'Data', table: table! }], file.name)
+  const long = useMemo(() => !!table && tooLong(table), [table])
   const save = async (as: 'csv' | 'xlsx', to: 'download' | 'tray') => {
     setBusy(true)
     try {
@@ -313,8 +301,6 @@ export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onO
     setBusy(false)
   }
 
-  const pages = Math.max(1, Math.ceil(rows.length / PAGE))
-  const at = Math.min(page, pages - 1)
   const saveable = reusable(steps)
 
   return (
@@ -336,6 +322,8 @@ export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onO
               <div className="dr-tabs sh-tabs" role="group" aria-label="Kind of change">{TABS.map(([id, label]) => <button key={id} type="button" aria-pressed={tab === id} className={tab === id ? 'on' : undefined} onClick={() => setTab(id)}>{label}</button>)}</div>
               {tab === 'tidy' && <Tidy table={table} onAdd={add} />}
               {tab === 'standardise' && <Standardise table={table} onAdd={add} />}
+              {tab === 'combine' && <Combine file={file} tray={tray} table={table} onAdd={addFiles} busy={busy} onRun={show} />}
+              {tab === 'summarise' && <Summarise table={table} busy={busy} onRun={show} />}
               {tab === 'duplicates' && <Duplicates table={table} onAdd={add} onReview={look} busy={busy} />}
             </section>
             <section className="ds-card" aria-labelledby="sh-recipe">
@@ -373,14 +361,8 @@ export default function Sheet({ file, recipes, onSaveRecipe, onDeleteRecipe, onO
           <div className="ds-card sh-main">
             <p className="sh-count" role="status">{message && <><b>{message}</b> </>}{rowsText(table.rows.length)}, {num(table.columns.length)} column{table.columns.length === 1 ? '' : 's'}{start && start.rows.length !== table.rows.length ? ` (${rowsText(start.rows.length)} to start with)` : ''}.</p>
             {grid!.notes.length > 0 && steps.length === 0 && <ul className="ds-notes">{grid!.notes.map((x) => <li key={x}>{x}</li>)}</ul>}
-            {review ? <Review key={review.groups.length + review.cols.join()} table={table} groups={review.groups} cols={review.cols} onClose={() => setReview(null)} onRemove={(r) => add({ type: 'drop', rows: r, why: `Remove ${rowsText(r.length)} picked from near duplicates` })} /> : <>
-              <div className="dv-table-wrap" tabIndex={0} role="region" aria-label="Table preview">
-                <table className="dv-table sh-table">
-                  <thead><tr><th scope="col"><span className="sr-only">Row</span></th>{table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-                  <tbody>{rows.slice(at * PAGE, (at + 1) * PAGE).map((r, i) => { const n = at * PAGE + i; return <tr key={n}><th scope="row">{num(n + 1)}</th>{r.map((v, c) => { const ch = last?.changed.has(`${n}:${c}`); return <td key={c} className={ch ? 'sh-ch' : undefined}>{v}</td> })}</tr> })}</tbody>
-                </table>
-              </div>
-              {pages > 1 && <p className="sh-pager"><button type="button" className="btn ghost sm" disabled={at === 0} onClick={() => setPage(at - 1)}>Previous</button> <span>Rows {num(at * PAGE + 1)} to {num(Math.min(rows.length, (at + 1) * PAGE))} of {num(rows.length)}</span> <button type="button" className="btn ghost sm" disabled={at >= pages - 1} onClick={() => setPage(at + 1)}>Next</button></p>}
+            {outcome ? <OutcomeView key={outcome.id} outcome={outcome} name={file.name} onOutput={(f) => onOutput(f, [...file.steps, outcome.step])} onClose={() => setOutcome(null)} /> : review ? <Review key={review.groups.length + review.cols.join()} table={table} groups={review.groups} cols={review.cols} onClose={() => setReview(null)} onRemove={(r) => add({ type: 'drop', rows: r, why: `Remove ${rowsText(r.length)} picked from near duplicates` })} /> : <>
+              <Preview columns={table.columns} rows={rows} page={page} onPage={setPage} changed={last?.changed} />
               {!!last?.changed.size && <p className="muted small">Cells the last step changed are marked with a bar.</p>}
               <h3>Save the result</h3>
               {formulas > 0 && <Tick checked={guard} onChange={setGuard}>In the CSV, put an apostrophe in front of {formulas === 1 ? 'the cell' : `the ${num(formulas)} cells`} a spreadsheet would run as a formula. Do this if the file came from people you don’t know.</Tick>}

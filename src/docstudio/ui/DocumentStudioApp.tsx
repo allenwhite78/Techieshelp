@@ -316,7 +316,7 @@ export default function DocumentStudioApp() {
           ) : redacting && current && module === 'images' ? (
             <Images file={current} tray={tray} pageSize={project?.settings.pageSize ?? 'A4'} onSelectFile={setSelected} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : redacting && current && module === 'sheet' ? (
-            <Sheet key={current.id} file={current} recipes={project?.recipes ?? []} onSaveRecipe={(r) => void saveRecipe(r)} onDeleteRecipe={(n) => void deleteRecipe(n)} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
+            <Sheet key={current.id} file={current} tray={tray} onAdd={(fs) => void addFiles(fs, { select: false })} recipes={project?.recipes ?? []} onSaveRecipe={(r) => void saveRecipe(r)} onDeleteRecipe={(n) => void deleteRecipe(n)} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : redacting && current && module === 'sign' ? (
             <Sign key={current.id} file={current} sets={project?.formAnswers ?? []} keeps={project ? storesData('documents', project) : false} onSaveSet={(s) => void saveAnswers(s)} onDeleteSet={(n) => void deleteAnswers(n)} onOutput={(f, steps) => void onOutput(f, steps)} onClose={stopRun} />
           ) : redacting && current && module === 'bundle' ? (
