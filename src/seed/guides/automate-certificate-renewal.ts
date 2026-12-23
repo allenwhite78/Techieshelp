@@ -14,6 +14,8 @@
  *   - a scheduled task runs daily at 9:00 as SYSTEM; the renewal period defaults to 55 days (settings.json);
  *   - test with --renew --force --verbose; logs go to Event Viewer and %programdata%\win-acme\<server>\Log;
  *   - email needs a mail server in settings.json; cancelling leaves the certificate and bindings in place.
+ * - win-acme 2.4.1 release notes and source (checked 23 Dec 2026): new installs default to ZeroSSL; --baseuri picks another
+ *   authority; renewals are kept per authority, and its own scheduled task passes --baseuri.
  * - Microsoft Learn, Key Vault certificate autorotation tutorial (8 Jul 2026): Issuance Policy → Lifetime Action Type → Automatically
  *   renew at a given time (default 80% of lifetime); autorotation only with partnered CAs (DigiCert, GlobalSign).
  *   Renewal overview (10 Apr 2026): certificate contacts are emailed before and after auto-renewal.
@@ -32,6 +34,7 @@ const S = {
   wacsStart: { title: 'win-acme: Getting started', url: `${WACS}/getting-started` },
   wacsRenew: { title: 'win-acme: Automatic renewal', url: `${WACS}/automatic-renewal` },
   wacsManage: { title: 'win-acme: Renewal management', url: `${WACS}/renewal-management` },
+  wacsRelease: { title: 'win-acme releases (2.4.1)', url: 'https://github.com/win-acme/win-acme/releases' },
   kvRotate: { title: 'Tutorial: Configure certificate autorotation in Key Vault', url: `${LEARN}/azure/key-vault/certificates/tutorial-rotate-certificates` },
   kvRenew: { title: 'Renew your Azure Key Vault certificates', url: `${LEARN}/azure/key-vault/certificates/overview-renew-certificate` },
   azCert: { title: 'az keyvault certificate', url: `${LEARN}/cli/azure/keyvault/certificate` },
@@ -63,7 +66,7 @@ export const automateCertificateRenewal: GuideSeed = {
   costNote: 'Free with Let’s Encrypt; Key Vault certificates from DigiCert or GlobalSign are billed by the CA',
   costGbp: null,
   freeToTry: true,
-  worksWith: 'Certbot 5.11 with nginx on Linux, win-acme 2.2.9 with IIS on Windows Server, Azure Key Vault (December 2026)',
+  worksWith: 'Certbot 5.11 with nginx on Linux, win-acme 2.2.9 and 2.4.1 with IIS on Windows Server, Azure Key Vault (December 2026)',
   licences: 'None for Certbot or win-acme. Key Vault auto-renewal needs a DigiCert or GlobalSign account linked to the vault as an issuer.',
   roles: [{ role: 'sudo on the Linux web server' }, { role: 'Local administrator on the IIS server' }, { role: 'Key Vault Certificates Officer (or equivalent) on the vault' }],
   prerequisites: [
@@ -129,27 +132,27 @@ export const automateCertificateRenewal: GuideSeed = {
         breadcrumb: [{ item: 'win-acme.com' }, { item: 'Download' }],
         settings: [
           { setting: 'Download', value: 'The current x64 trimmed release, unzipped to %programfiles%\\win-acme (not a temporary folder)' },
-          { setting: 'Run', value: 'wacs.exe as administrator' },
+          { setting: 'Run', value: 'In an administrator terminal, in that folder: .\\wacs.exe --baseuri https://acme-v02.api.letsencrypt.org/' },
           { setting: 'Main menu', value: 'N: create a certificate with default settings' },
           { setting: 'Domains', value: 'Pick {{domain}} from the IIS site bindings' },
           { setting: 'First run', value: 'Agree to the terms and give an email address for the ACME account' },
         ],
       },
-      watchOut: 'Validation uses HTTP by default, so port 80 must reach the server. Note which certificate the HTTPS binding used before, in case you need to put it back.',
+      watchOut: 'From version 2.4.1, new installs use ZeroSSL unless you choose another certificate authority; --baseuri chooses Let’s Encrypt. win-acme keeps each authority’s renewals separately, so use the same address every time you run it. Validation uses HTTP by default, so port 80 must reach the server. Note which certificate the HTTPS binding used before, in case you need to put it back.',
       verify: { expected: 'The IIS site has an HTTPS binding for {{domain}} using the new certificate, and the browser shows a certificate issued by Let’s Encrypt.' },
-      rollback: 'In IIS Manager, edit the site’s https binding and select the previous certificate. Cancel the renewal in wacs.exe → Manage renewals (cancelling leaves the certificate and bindings as they are).',
-      sources: [S.wacsStart, S.wacsManage],
+      rollback: 'In IIS Manager, edit the site’s https binding and select the previous certificate. Cancel the renewal under Manage renewals, after starting wacs.exe with the same --baseuri (cancelling leaves the certificate and bindings as they are).',
+      sources: [S.wacsStart, S.wacsManage, S.wacsRelease],
     },
     {
       key: 'wacs-test',
       title: 'Prove win-acme renewal works',
       diagramFocus: ['iis'],
-      why: 'win-acme’s scheduled task runs every day at 9:00 and renews when due (55 days by default); forcing one now shows the whole chain works.',
-      powershell: '& "$env:ProgramFiles\\win-acme\\wacs.exe" --renew --force --verbose',
+      why: 'win-acme’s scheduled task runs every day from 9:00, with a random delay of up to four hours, and renews when due (55 days by default); forcing one now shows the whole chain works.',
+      powershell: '& "$env:ProgramFiles\\win-acme\\wacs.exe" --renew --force --verbose --baseuri https://acme-v02.api.letsencrypt.org/',
       watchOut: 'A forced renewal issues a real certificate, so don’t loop it: Let’s Encrypt has rate limits. To get emails on failure, set a mail server in settings.json and use More options → Test email notification.',
       verify: { expected: 'The run ends without errors, the binding shows a certificate issued today, and the renewal is logged in Event Viewer and %programdata%\\win-acme\\…\\Log.' },
       rollback: 'Nothing to undo: the forced renewal replaces the certificate with an equivalent one.',
-      sources: [S.wacsRenew],
+      sources: [S.wacsRenew, S.wacsRelease],
     },
     {
       key: 'keyvault',
@@ -201,5 +204,5 @@ export const automateCertificateRenewal: GuideSeed = {
   ],
   status: 'published',
   reviewIntervalDays: 30,
-  reviewNotes: 'Written 12 Dec 2026 by build chat 2 (content plan YG1). Every command checked with the tool’s own help: certbot 5.11.0 (--help all: --nginx, -d, renew, --dry-run, certificates, delete, rollback, --deploy-hook), Azure CLI 2.94.1 (az keyvault certificate contact add, show --query, list-versions, get-default-policy for the lifetimeActions shape) and OpenSSL 3.0 (s_client -connect/-servername, x509 -enddate/-checkend). win-acme options are from its 2.2.9.1 manual (Windows-only, so not run here). The snap install commands aren’t in Certbot’s docs (they point to certbot.eff.org/instructions), so the guide links there rather than copying commands. The IIS binding rollback is the standard binding edit; win-acme documents that cancelling leaves bindings untouched.',
+  reviewNotes: 'Written 12 Dec 2026 by build chat 2 (content plan YG1). Every command checked with the tool’s own help: certbot 5.11.0 (--help all: --nginx, -d, renew, --dry-run, certificates, delete, rollback, --deploy-hook), Azure CLI 2.94.1 (az keyvault certificate contact add, show --query, list-versions, get-default-policy for the lifetimeActions shape) and OpenSSL 3.0 (s_client -connect/-servername, x509 -enddate/-checkend). win-acme options are from its 2.2.9.1 manual (Windows-only, so not run here). Updated 23 Dec 2026: win-acme 2.4.1 makes ZeroSSL the default for new installs, so both commands now pass --baseuri for Let’s Encrypt. That its renewals are kept per authority comes from its settings page and source code. The snap install commands aren’t in Certbot’s docs (they point to certbot.eff.org/instructions), so the guide links there rather than copying commands. The IIS binding rollback is the standard binding edit; win-acme documents that cancelling leaves bindings untouched.',
 }
