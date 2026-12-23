@@ -296,3 +296,18 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .sh-save .btn { margin: 0 6px 6px 0; }
 /* On a phone, the table comes straight after the form, so each step's result is in view; the recipe follows. */
 @media (max-width: 900px) { .sh-grid { grid-template-columns: minmax(0, 1fr); } .sh-side { display: contents; } .sh-main { order: 1; } .sh-side > section + section { order: 2; } }
+
+/* Spreadsheet workbench: combine and summarise */
+.sh-pair { border: 1px solid var(--line-2); border-radius: 8px; margin: 0; padding: 6px 10px 10px; display: grid; gap: 8px; min-width: 0; }
+.sh-pair legend { font-size: 13px; padding: 0 4px; }
+.sh-form > .linkish, .sh-pair .linkish { justify-self: start; min-height: 24px; }
+.sh-main .sh-tabs { margin: 10px 0; }
+.sh-bars { margin: 12px 0; }
+.sh-bars figcaption { font-size: 14px; margin-bottom: 8px; }
+.sh-bar { display: grid; grid-template-columns: minmax(0, 28%) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; margin-bottom: 6px; }
+.sh-bar-l { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-bar-v { font-variant-numeric: tabular-nums; min-width: 5ch; text-align: right; }
+.sh-bar-t { position: relative; height: 16px; }
+.sh-bar-t > span { position: absolute; top: 0; bottom: 0; min-width: 1px; background: var(--brand); border-radius: 0 4px 4px 0; }
+.sh-bar-t > span.neg { border-radius: 4px 0 0 4px; }
+@media (forced-colors: active) { .sh-bar-t > span { background: CanvasText; } }
