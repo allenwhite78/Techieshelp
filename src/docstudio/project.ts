@@ -122,6 +122,11 @@ export const MODULES: ModuleInfo[] = [
     summary: 'Tidy a CSV or Excel sheet: trim, split, join and replace; give dates, phone numbers, postcodes and names one format; find duplicates and near duplicates. Redact columns, match two lists, compare two versions, merge, split and summarise. Save the steps and run them on next month’s file.',
     types: ['csv', 'xlsx'],
   },
+  {
+    id: 'merge', name: 'Mail merge', release: 'Release 6',
+    summary: 'Fill a Word template from a spreadsheet: one letter per row, as separate Word files or one document to print. It checks for missing columns, empty values and repeated file names first, shows any row before you start, and never sends anything.',
+    types: ['docx', 'csv', 'xlsx'],
+  },
 ]
 
 /** The modules that can open a file of this type (the studio suggests them when a file is dropped, handoff §1). */
