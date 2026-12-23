@@ -7,6 +7,7 @@ import { TYPE_LABEL } from './intake'
 import type { Workflow } from './workflows'
 import type { AnswerSet } from './forms'
 import type { Policy } from './policy'
+import type { Recipe } from './sheet/recipe'
 import type { RedactLists, RedactSettings } from './redact'
 import type { DocType, FileRef, ModuleId, TrayFile } from './types'
 
@@ -33,6 +34,8 @@ export type DocProject = {
   policies?: Policy[]
   /** Workflows the reader saved: steps only, no content. */
   workflows?: Workflow[]
+  /** Spreadsheet recipes the reader saved on purpose: column names and any find-and-replace text, never rows. */
+  recipes?: Recipe[]
   /** Saved form answers (Fill, annotate and sign). Content, so kept only when the project stores data. */
   formAnswers?: AnswerSet[]
 }
@@ -113,6 +116,11 @@ export const MODULES: ModuleInfo[] = [
     id: 'images', name: 'Images and screenshots', release: 'Release 4',
     summary: 'Add step numbers, arrows, callouts and solid redaction boxes to screenshots; crop them; resize, convert and shrink many pictures at once; or turn screenshots into a step-by-step Word document or PDF.',
     types: ['png', 'jpeg', 'webp'],
+  },
+  {
+    id: 'sheet', name: 'Spreadsheet workbench', release: 'Release 5',
+    summary: 'Tidy a CSV or Excel sheet: trim, split, join and replace; give dates, phone numbers, postcodes and names one format; find duplicates and near duplicates. Save the steps and run them on next month’s file.',
+    types: ['csv', 'xlsx'],
   },
 ]
 

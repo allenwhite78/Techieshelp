@@ -258,3 +258,41 @@ mark.dr-mark.focus, .dr-hl.focus, .dr-box.focus { outline: 3px solid var(--text)
 .dcmp del { text-decoration: line-through; background: color-mix(in srgb, #dc2626 20%, transparent); color: var(--text); }
 .dcmp ins.num, .dcmp del.num { outline: 2px solid var(--amber); outline-offset: 0; }
 .dcmp .at { box-shadow: 0 0 0 3px var(--accent); }
+
+/* Spreadsheet workbench (release 5) */
+.sh-grid { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 12px; align-items: start; }
+.sh-side { display: grid; gap: 12px; min-width: 0; }
+.sh-main h3 { font-size: 16px; }
+.sh-main h3:focus { outline: none; }
+.sh-tabs { margin-top: 10px; flex-wrap: wrap; }
+.sh-form { display: grid; gap: 8px; }
+.sh-form .ds-field { margin: 0; }
+.sh-form > p { margin: 0; }
+.sh-form .btn { justify-self: start; }
+.sh-form select, .sh-form input:not([type]), .sh-save input { width: 100%; box-sizing: border-box; }
+.sh-cols { border: 0; margin: 0; padding: 0; min-width: 0; }
+.sh-cols legend { padding: 0; font-size: 14px; }
+.sh-cols-list { max-height: 220px; overflow: auto; border: 1px solid var(--line-2); border-radius: 8px; padding: 4px 8px; }
+.sh-cols-list span, .sh-samples li, .sh-steps li, .sh-groups label { overflow-wrap: anywhere; }
+.sh-samples ul, .sh-saved { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; display: grid; gap: 4px; }
+.sh-samples p { margin: 0; }
+.sh-samples { padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 8px; }
+.sh-note { margin: 0; }
+.sh-steps { margin: 0 0 12px; padding-left: 20px; display: grid; gap: 10px; font-size: 14px; }
+.sh-steps li > span, .sh-steps li > button, .sh-steps li > details { display: block; }
+.sh-saved { margin: 0 0 12px; font-size: 14px; }
+.sh-save { border-top: 1px solid var(--line-2); padding-top: 10px; }
+.sh-count { margin: 0 0 10px; }
+.sh-table td.sh-ch { box-shadow: inset 3px 0 0 var(--brand); background: color-mix(in oklab, var(--brand) 12%, transparent); }
+.sh-pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+.sh-groups { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sh-groups fieldset { border: 1px solid var(--line-2); border-radius: 8px; margin: 0; padding: 6px 10px; min-width: 0; }
+.sh-groups legend { font-size: 13px; padding: 0 4px; }
+.sh-off b { text-decoration: line-through; }
+/* Tap targets at least 24px apart (WCAG 2.2, 2.5.8). */
+.sh-steps .linkish, .sh-saved .linkish { min-height: 24px; }
+.sh-steps summary { padding: 3px 0; cursor: pointer; }
+.sh-cols .dr-inline, .sh-groups .dr-inline { min-height: 24px; margin: 0; align-items: center; }
+.sh-save .btn { margin: 0 6px 6px 0; }
+/* On a phone, the table comes straight after the form, so each step's result is in view; the recipe follows. */
+@media (max-width: 900px) { .sh-grid { grid-template-columns: minmax(0, 1fr); } .sh-side { display: contents; } .sh-main { order: 1; } .sh-side > section + section { order: 2; } }
