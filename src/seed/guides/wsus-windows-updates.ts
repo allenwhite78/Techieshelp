@@ -26,9 +26,9 @@ export const wsusWindowsUpdates: GuideSeed = {
   title: 'WSUS for Windows updates',
   summary: 'Install Windows Server Update Services, sync only the products, classifications and languages you need, protect client connections with TLS, point a pilot group of computers at it with Group Policy, and approve updates to that group first. Includes the honest caveat: WSUS still works, but Microsoft no longer develops it.',
   outcome: 'By the end a WSUS server syncs from Microsoft Update over a small, chosen catalogue, pilot computers get updates from it over HTTPS, and you approve updates to the pilot before everyone else.',
-  inShort: 'To set up WSUS, add the Windows Server Update Services role in Server Manager, choose a database and a content folder, then run the WSUS Configuration Wizard: sync from Microsoft Update, pick only the languages, products and classifications you need, and set a sync schedule. Bind a TLS certificate with wsusutil configuressl, create a pilot computer group, point pilot computers at https://your-server:8531 with the “Specify intranet Microsoft update service location” policy, and approve updates to the pilot group first. Microsoft no longer develops WSUS, so consider Windows Autopatch or Intune for new estates.',
+  inShort: 'To set up WSUS, add the Windows Server Update Services role in Server Manager, choose a database and a content folder, then run the WSUS Configuration Wizard: sync from Microsoft Update, pick only the languages, products and classifications you need, and set a sync schedule. Bind a TLS certificate with wsusutil configuressl, create a pilot computer group, point pilot computers at https://your-server:8531 with the “Specify intranet Microsoft update service location” policy, and approve updates to the pilot group first. Microsoft no longer develops WSUS and plans to leave it out of Windows Server 2028, so consider Windows Autopatch or Intune for new estates.',
   keyPoints: [
-    { point: 'Microsoft no longer actively develops WSUS, but its existing features remain available.' },
+    { point: 'WSUS gets no new features, and Microsoft plans to leave the role out of Windows Server 2028. On Windows Server 2025 and earlier it stays supported.' },
     { point: 'Sync only the languages, products and classifications you actually use, to keep the database and disk small.' },
     { point: 'Clients use port 8530 (HTTP) and 8531 (HTTPS); protect them with TLS.' },
     { point: 'Point computers at WSUS with “Specify intranet Microsoft update service location” in Group Policy.' },
@@ -182,12 +182,13 @@ export const wsusWindowsUpdates: GuideSeed = {
     { label: 'Windows update rings and Autopatch with Intune', href: '/guides/intune-windows-update-rings-autopatch' },
   ],
   faqs: [
-    { question: 'Is WSUS deprecated?', answer: 'Microsoft lists WSUS as no longer actively developed. Its existing capabilities and content remain available, but it won’t get new features.' },
+    { question: 'Is WSUS deprecated?', answer: 'Yes. It gets no new features, but it’s supported for as long as the Windows Server version it runs on.' },
+    { question: 'Is WSUS in Windows Server 2028?', answer: 'Microsoft plans to remove the role from Windows Server 2028, which is still in preview, so that could change. You can still run WSUS on Windows Server 2025 or earlier, and use it to update servers running 2028.' },
     { question: 'Which ports does WSUS use?', answer: '8530 for HTTP and 8531 for HTTPS by default. The WSUS server also needs outbound 80 and 443 to the Microsoft Update domains.' },
     { question: 'How do I point computers at WSUS?', answer: 'Enable “Specify intranet Microsoft update service location” under Computer Configuration → Policies → Administrative Templates → Windows Components → Windows Update, with the server’s URL and port.' },
     { question: 'Should I auto-approve updates in WSUS?', answer: 'An automatic approval rule for security and critical updates to a pilot group is a common start. Avoid auto-approving the Upgrades classification, which can move devices to a new Windows release.' },
   ],
   status: 'published',
   reviewIntervalDays: 180,
-  reviewNotes: 'Written 11 Dec 2026 from Microsoft Learn: WSUS deploy pages 1–4 and the removed/deprecated features list. No WSUS PowerShell install is shown because Learn’s install page only gives the wizard; wsusutil configuressl is from the Configure WSUS page. The starting classifications are our suggestion.',
+  reviewNotes: 'Updated 23 Dec 2026 with the planned removal from Windows Server 2028, from Microsoft’s removed features page (17 Nov 2026). Written 11 Dec 2026 from Microsoft Learn: WSUS deploy pages 1–4 and the removed/deprecated features list. No WSUS PowerShell install is shown because Learn’s install page only gives the wizard; wsusutil configuressl is from the Configure WSUS page. The starting classifications are our suggestion.',
 }

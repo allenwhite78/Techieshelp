@@ -214,8 +214,34 @@ export const CURATED_DATES: ItEvent[] = [
  * `lifecycleNote` (our own words, the vendor's page, and the day it was checked). For a product the import already
  * lists, use its id: the note is added to it.
  */
+/**
+ * Products whose vendor publishes no end dates (C2, 23 Dec 2026). Each note says what the vendor does publish, from its
+ * own page. No version numbers that go out of date every few months, unless the policy itself is per version.
+ */
+const NOTES_CHECKED = '2026-12-23'
+const undated = (id: string, name: string, vendor: string, category: ProductInfo['category'], text: string, source: string): ProductInfo =>
+  ({ id, name, vendor, category, cycles: [], lifecycleNote: { text, source, lastChecked: NOTES_CHECKED } })
+const UNDATED: ProductInfo[] = [
+  undated('wsus', 'Windows Server Update Services (WSUS)', 'Microsoft', 'windows-server',
+    'WSUS has no end date of its own: it’s supported for as long as the Windows Server version it runs on. Microsoft has stopped adding features, and plans to leave the role out of Windows Server 2028, which is still in preview.',
+    'https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server'),
+  undated('pfsense', 'pfSense', 'Netgate', 'networking',
+    'Netgate marks each pfSense Plus and pfSense CE release as supported or unsupported, but gives no end dates. Only the newest release series of each was marked as supported when we checked, so plan to upgrade soon after each new one.',
+    'https://docs.netgate.com/pfsense/en/latest/releases/versions.html'),
+  undated('caddy', 'Caddy', 'Caddy', 'runtimes',
+    'Caddy publishes no end dates. Its security policy supports only the latest version 2 release, so a fix means upgrading to the newest one.',
+    'https://github.com/caddyserver/caddy/blob/master/.github/SECURITY.md'),
+  undated('certbot', 'Certbot', 'Electronic Frontier Foundation', 'certificates',
+    'Certbot publishes no end dates. Version 5 has full support, version 4 gets fixes only at the team’s discretion, and version 3 and earlier get none. Certbot from a Linux distribution’s own packages may be older.',
+    'https://github.com/certbot/certbot/blob/main/SECURITY.md'),
+  undated('win-acme', 'win-acme', 'win-acme', 'certificates',
+    'win-acme publishes no end dates. Version 2.4.1 (November 2026) was its first release in over two years, and its support has moved to the simple-acme project. New installs now use ZeroSSL unless you choose another certificate authority.',
+    'https://github.com/win-acme/win-acme/releases'),
+]
+
 export const CURATED_DATE_PRODUCTS: ProductInfo[] = [
   { id: 'system-center', name: 'Microsoft System Center', vendor: 'Microsoft', category: 'windows-server', cycles: [{ id: '2025', label: '2025' }, { id: '2022', label: '2022' }, { id: '2019', label: '2019' }] },
   ...awsProducts(),
   ...azureProducts(),
+  ...UNDATED,
 ]
