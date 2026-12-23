@@ -9,8 +9,8 @@ export type DocType = 'pdf' | 'docx' | 'xlsx' | 'pptx' | 'csv' | 'png' | 'jpeg' 
 /** How each type is shown in the viewer. */
 export type ViewKind = 'pdf' | 'image' | 'document' | 'table' | 'text'
 
-/** The modules, in the order the studio home shows them (handoff §12). Release 1: redact and clean; release 2: pdf and bundle; release 3: compare; release 4: sign and images. */
-export type ModuleId = 'redact' | 'clean' | 'pdf' | 'bundle' | 'compare' | 'sign' | 'images'
+/** The modules, in the order the studio home shows them (handoff §12). Release 1: redact and clean; release 2: pdf and bundle; release 3: compare; release 4: sign and images; release 5: sheet. */
+export type ModuleId = 'redact' | 'clean' | 'pdf' | 'bundle' | 'compare' | 'sign' | 'images' | 'sheet'
 
 /** What the tray knows about a file: enough to describe it without reading it again. */
 export type FileInfo = {
