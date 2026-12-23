@@ -28,6 +28,8 @@ for (const p of pages) {
   const rows = []
   for (let i = 0; i < runs; i++) {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } })
+    // The beacon skips automated browsers; this measures what a reader's browser does, so say it isn't one.
+    await ctx.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }))
     await ctx.addInitScript(OBSERVE)
     await ctx.addInitScript(() => { try { localStorage.setItem('th-consent-v1', JSON.stringify({ analytics: false, ads: false, at: 'test' })) } catch {} })
     const page = await ctx.newPage()

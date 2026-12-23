@@ -11,6 +11,8 @@ export const FLUSH_HITS = 500
 export const MAX_BODY_BYTES = 1024
 /** Distinct values kept per day for referrer domains and 404 paths; the rest are counted as "(other)" (§3). */
 export const DIM_CAP = 200
+/** Distinct landing rows (page and source) kept per day; the rest count as "other pages" (S4). */
+export const LANDING_CAP = 500
 /** Hits per minute from one connection before the rest are dropped (counted in memory under a hashed key). */
 export const RATE_PER_MINUTE = 120
 /** The pseudonymous visitor hash also covers the site, so the same visitor on another site couldn't match. */
@@ -47,8 +49,8 @@ export const AI_REFERRERS = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 
 
 /** The stats tables, in the order the size panel shows them. Names are constants, so building SQL from them is safe. */
 export const STATS_TABLES = [
-  'site_stats_daily_pages', 'site_stats_daily_dims', 'site_stats_daily_events',
-  'site_stats_monthly_pages', 'site_stats_monthly_dims', 'site_stats_monthly_events',
+  'site_stats_daily_pages', 'site_stats_daily_dims', 'site_stats_daily_events', 'site_stats_daily_landings',
+  'site_stats_monthly_pages', 'site_stats_monthly_dims', 'site_stats_monthly_events', 'site_stats_monthly_landings',
   'site_stats_seen', 'site_stats_salt', 'site_stats_state', 'site_stats_log',
 ] as const
 
