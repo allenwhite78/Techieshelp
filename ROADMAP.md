@@ -925,7 +925,7 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 
 ### Setup guides
 
-139 of 168 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
+142 of 171 planned so far are live. Content lives in `src/seed/guides`, diagrams in `src/guides/scenes`; run `npm run sync:guides` after a release. Lock-out-risk guides stay drafts until Chalks approves them.
 
 | # | Guide | Wave | Type | Status |
 |---|---|---|---|---|
@@ -1086,17 +1086,20 @@ Budgets, business cases, strategy, skills and careers for IT leads and engineers
 | 155 | **Move AWS Lambda functions off old runtimes** <br>`/guides/aws-lambda-old-runtimes-upgrade` | G7 | migrate | ✅ Live |
 | 156 | **Upgrade Red Hat OpenShift 4.20 to 4.22** <br>`/guides/openshift-420-to-422-upgrade` | G7 | migrate | ✅ Live |
 | 157 | **Upgrade Oracle Database 21c to 26ai with AutoUpgrade** <br>`/guides/oracle-database-21c-to-26ai-upgrade` | G7 | migrate | ✅ Live |
-| 158 | **Move Office 2016, 2019 and 2021 to Microsoft 365 Apps with the Office Deployment Tool** <br>`/guides/office-to-microsoft-365-apps` | D | migrate | ✅ Live |
-| 159 | **Upgrade MySQL 8.0 to MySQL 8.4 LTS in place** <br>`/guides/mysql-80-to-84-upgrade` | G7 | migrate | ✅ Live |
-| 160 | **Move a PHP site from PHP 8.2 to PHP 8.4 on Debian** <br>`/guides/php-82-to-84-debian` | G7 | migrate | ✅ Live |
-| 161 | **Move a Node.js app to Node.js 26 LTS** <br>`/guides/nodejs-to-26-lts` | G7 | migrate | ✅ Live |
-| 162 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
-| 163 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
-| 164 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
-| 165 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
-| 166 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
-| 167 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
-| 168 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
+| 158 | **Upgrade HAProxy 2.6 to 3.2 LTS** <br>`/guides/haproxy-26-to-32-upgrade` | G7 | migrate | ✅ Live |
+| 159 | **Move Amazon ElastiCache from Redis 6 to Valkey** <br>`/guides/elasticache-redis-6-to-valkey-upgrade` | G7 | migrate | ✅ Live |
+| 160 | **Upgrade Team Foundation Server 2017 to Azure DevOps Server** <br>`/guides/tfs-2017-to-azure-devops-server-upgrade` | G7 | migrate | ✅ Live |
+| 161 | **Move Office 2016, 2019 and 2021 to Microsoft 365 Apps with the Office Deployment Tool** <br>`/guides/office-to-microsoft-365-apps` | D | migrate | ✅ Live |
+| 162 | **Upgrade MySQL 8.0 to MySQL 8.4 LTS in place** <br>`/guides/mysql-80-to-84-upgrade` | G7 | migrate | ✅ Live |
+| 163 | **Move a PHP site from PHP 8.2 to PHP 8.4 on Debian** <br>`/guides/php-82-to-84-debian` | G7 | migrate | ✅ Live |
+| 164 | **Move a Node.js app to Node.js 26 LTS** <br>`/guides/nodejs-to-26-lts` | G7 | migrate | ✅ Live |
+| 165 | **Move a Python app from Python 3.10 to Python 3.13** <br>`/guides/python-310-to-313-upgrade` | G7 | migrate | ✅ Live |
+| 166 | **Move a Java app from JDK 17 to JDK 25 LTS** <br>`/guides/java-17-to-25-lts` | G7 | migrate | ✅ Live |
+| 167 | **Upgrade Citrix Virtual Apps and Desktops 2203 LTSR to 2607 LTSR** <br>`/guides/citrix-2203-to-2607-ltsr` | G7 | migrate | ✅ Live |
+| 168 | **Upgrade a Palo Alto Networks firewall from PAN-OS 11.1 or 11.2 to 12.1** <br>`/guides/panos-11-to-12-1-upgrade` | G7 | migrate | ✅ Live |
+| 169 | **Add an MCP server to Claude Desktop, Claude Code and VS Code** <br>`/guides/mcp-server-claude-vscode` | M | integrate | ✅ Live |
+| 170 | **Run MCP servers safely in an organisation** <br>`/guides/mcp-servers-safely-organisation` | M | baseline | ✅ Live |
+| 171 | **Exchange Online: move printers and apps off SMTP AUTH Basic authentication** <br>`/guides/exchange-online-smtp-auth-basic` | D | migrate | ✅ Live |
 
 ### Site-wide work
 
