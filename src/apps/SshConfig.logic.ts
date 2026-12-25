@@ -1,4 +1,16 @@
 /** ~/.ssh/config entries, ssh-keygen commands and authorized_keys restrictions. Pure functions. */
+import type { Source } from './kit/sources'
+import { parseCidr } from './CidrPlanner.logic'
+import { parseIpv6 } from './Ipv6.logic'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['OpenSSH']
+export const SOURCES: Source[] = [
+  { label: 'ssh_config(5)', url: 'https://man.openbsd.org/ssh_config' },
+  { label: 'sshd(8), authorized_keys format', url: 'https://man.openbsd.org/sshd#AUTHORIZED_KEYS_FILE_FORMAT' },
+  { label: 'ssh-keygen(1)', url: 'https://man.openbsd.org/ssh-keygen' },
+  { label: 'OpenSSH 7.7 release notes (expiry-time)', url: 'https://www.openssh.com/txt/release-7.7' },
+]
 
 export type Host = { alias: string; hostname: string; user: string; port: number; identity: string; jump: string; forwardAgent: boolean; localForward: string }
 export type Inputs = {
@@ -31,6 +43,29 @@ export const DEFAULTS: Inputs = {
 
 export type Issue = { field: string; msg: string }
 const TOKEN = /^[\w.@:~/%*?-]+$/
+const isPort = (p: string) => /^\d{1,5}$/.test(p) && Number(p) >= 1 && Number(p) <= 65535
+
+/** sshd refuses the key when a CIDR has bits set after its mask, e.g. 192.0.2.5/24. */
+function badCidr(text: string): boolean {
+  const m = /^!?([^/]+)\/(\d{1,3})$/.exec(text)
+  if (!m) return text.includes('/')
+  const len = Number(m[2])
+  if (m[1].includes(':')) {
+    const v = parseIpv6(m[1])
+    return v === null || len > 128 || (v & ((1n << BigInt(128 - len)) - 1n)) !== 0n
+  }
+  const c = parseCidr(`${m[1]}/${len}`)
+  return typeof c === 'string' || c.ip !== c.base
+}
+
+/** YYYYMMDD, optionally with HHMM: a date that exists. */
+function realDate(t: string): boolean {
+  const m = /^(\d{4})(\d\d)(\d\d)(?:(\d\d)(\d\d))?$/.exec(t)
+  if (!m) return false
+  const [y, mo, d, h, mi] = m.slice(1).map((x) => Number(x ?? 0))
+  const v = new Date(Date.UTC(y, mo - 1, d))
+  return v.getUTCFullYear() === y && v.getUTCMonth() === mo - 1 && v.getUTCDate() === d && h < 24 && mi < 60
+}
 
 export function check(i: Inputs): Issue[] {
   const out: Issue[] = []
@@ -41,17 +76,22 @@ export function check(i: Inputs): Issue[] {
     if (aliases.has(h.alias)) out.push({ field: `alias${k}`, msg: `${n}: alias “${h.alias}” is used twice; SSH uses the first match` })
     aliases.add(h.alias)
     if (h.hostname && !TOKEN.test(h.hostname)) out.push({ field: `hostname${k}`, msg: `${n}: host names and IPs can’t contain spaces` })
+    if (/%(?![h%])/.test(h.hostname)) out.push({ field: `hostname${k}`, msg: `${n}: only %h and %% can be used in a host name` })
     if (h.user && !/^[a-z_][\w.-]*\$?$/i.test(h.user)) out.push({ field: `user${k}`, msg: `${n}: not a valid user name` })
     if (!(h.port >= 1 && h.port <= 65535)) out.push({ field: `port${k}`, msg: `${n}: port must be 1–65535` })
     if (h.identity && !TOKEN.test(h.identity)) out.push({ field: `identity${k}`, msg: `${n}: key paths can’t contain spaces` })
     if (h.jump && !h.jump.split(',').every((j) => TOKEN.test(j.trim()))) out.push({ field: `jump${k}`, msg: `${n}: jump hosts are aliases or user@host, comma separated` })
+    if (h.jump && h.jump.split(',').some((j) => { const p = /^[^:]+:(\d+)$/.exec(j.trim()); return p && !isPort(p[1]) })) out.push({ field: `jump${k}`, msg: `${n}: the jump host’s port must be 1–65535` })
     if (h.jump && h.jump.split(',').map((x) => x.trim()).includes(h.alias)) out.push({ field: `jump${k}`, msg: `${n}: a host can’t jump through itself` })
-    if (h.localForward && !/^\d{1,5}:[\w.-]+:\d{1,5}$/.test(h.localForward.trim())) out.push({ field: `lf${k}`, msg: `${n}: use localport:host:remoteport, e.g. 5432:localhost:5432` })
+    const lf = /^(\d+):[\w.-]+:(\d+)$/.exec(h.localForward.trim())
+    if (h.localForward && !(lf && isPort(lf[1]) && isPort(lf[2]))) out.push({ field: `lf${k}`, msg: `${n}: use localport:host:remoteport, e.g. 5432:localhost:5432` })
   })
   if (i.akFrom && !i.akFrom.split(',').every((x) => /^!?[\w.*:/?-]+$/.test(x.trim()))) out.push({ field: 'akFrom', msg: 'from= takes addresses, CIDRs or host patterns, comma separated' })
-  if (i.akExpiry && !/^\d{8}(\d{4})?$/.test(i.akExpiry)) out.push({ field: 'akExpiry', msg: 'Use YYYYMMDD, e.g. 20271231' })
+  else if (i.akFrom && i.akFrom.split(',').some((x) => badCidr(x.trim()))) out.push({ field: 'akFrom', msg: 'Check the CIDR: use the network address, e.g. 192.0.2.0/24 rather than 192.0.2.5/24. The server refuses the key otherwise' })
+  if (i.akExpiry && !realDate(i.akExpiry)) out.push({ field: 'akExpiry', msg: 'Use a real date as YYYYMMDD, e.g. 20271231' })
   if (i.akCommand.includes('"')) out.push({ field: 'akCommand', msg: 'The forced command can’t contain double quotes' })
-  if (i.akPortForward && !/^[\w.*-]+:\d{1,5}$/.test(i.akPortForward)) out.push({ field: 'akPortForward', msg: 'permitopen takes host:port' })
+  const po = /^[\w.-]+:(\*|\d+)$/.exec(i.akPortForward)
+  if (i.akPortForward && !(po && (po[1] === '*' || isPort(po[1])))) out.push({ field: 'akPortForward', msg: 'permitopen takes host:port, or host:* for any port. The host must be exact: wildcards don’t match' })
   return out
 }
 
@@ -108,9 +148,9 @@ export function explainAk(i: Inputs): string[] {
   const out: string[] = []
   if (i.akRestrict) out.push('restrict: turns off port, agent and X11 forwarding and PTY allocation, now and in future OpenSSH versions.')
   if (i.akRestrict && i.akPty && !i.akCommand) out.push('pty: gives back an interactive terminal.')
-  if (i.akPortForward) out.push(`permitopen: forwarding allowed only to ${i.akPortForward}.`)
+  if (i.akPortForward) out.push(`permitopen: local forwarding (ssh -L) allowed only to ${i.akPortForward}. port-forwarding also allows remote forwarding (ssh -R); add permitlisten="host:port" to limit that.`)
   if (i.akFrom) out.push(`from: the key only works from ${i.akFrom}.`)
   if (i.akCommand) out.push('command: whatever the client asks for, only this command runs (ideal for backups and automation).')
-  if (i.akExpiry) out.push(`expiry-time: the key stops working after ${i.akExpiry}.`)
+  if (i.akExpiry) out.push(`expiry-time: the key stops working ${i.akExpiry.length === 8 ? 'at the start of' : 'at'} ${i.akExpiry}, in the server’s time zone.`)
   return out
 }

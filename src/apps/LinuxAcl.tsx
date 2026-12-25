@@ -1,7 +1,8 @@
 'use client'
 import { useState } from 'react'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { check, commands, decode, explainGetfacl, permStr, preview, type Entry, type Perm } from './LinuxAcl.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SOURCES, check, commands, decode, explainGetfacl, permStr, preview, type Entry, type Perm } from './LinuxAcl.logic'
 
 const TOOL = 'linux-acl-builder'
 const DEFAULTS = { path: '/srv/projects', recursive: true, action: 'modify', withDefaults: true, dirs: true, owner: 'root', group: 'staff', mode: '750', e: 'user:alice:rwX,group:auditors:rX' }
@@ -39,7 +40,7 @@ export default function LinuxAcl({ query }: ToolProps) {
 
       <div className="table-wrap">
         <table className="result compact">
-          <thead><tr><th>Who</th><th>Name</th><th>r</th><th>w</th><th>x</th><th title="Execute only on folders and files already executable">X</th><th>Default</th><th><span className="sr-only">Actions</span></th></tr></thead>
+          <thead><tr><th>Who</th><th>Name</th><th>r</th><th>w</th><th><span style={{ textTransform: 'none' }}>x (run)</span></th><th title="Execute only on folders and files already executable"><span style={{ textTransform: 'none' }}>X (folders)</span></th><th>Default</th><th><span className="sr-only">Actions</span></th></tr></thead>
           <tbody>
             {entries.map((e, i) => (
               <tr key={i}>
@@ -82,7 +83,7 @@ export default function LinuxAcl({ query }: ToolProps) {
           {explainGetfacl(pasted).map((r, i) => <tr key={i}><td className="mono" style={{ whiteSpace: 'nowrap' }}>{r.line}</td><td style={{ whiteSpace: 'normal' }}>{r.meaning}</td></tr>)}
         </tbody></table></div>
       )}
-      <p className="note">ACLs need filesystem support (ext4, XFS and Btrfs have it on by default). A “+” after the permissions in ls -l means a file has an ACL. The mask caps what named users and groups get; chmod on the group bits changes the mask.</p>
+      <p className="note">ACLs need filesystem support (ext4, XFS and Btrfs have it on by default). A “+” after the permissions in ls -l means a file has an ACL. The mask caps what named users and groups get; chmod on the group bits changes the mask. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

@@ -2,10 +2,11 @@
 import Link from '../components/Link'
 import { useCallback, useRef, useState } from 'react'
 import { Field, OutputBox, ToolBar, useRunShortcut, useUrlState, type ToolProps } from './kit'
+import { SourceLinks } from './kit/sources'
 import { PROVIDERS, query, reverseName, type DohOk, type Provider } from './kit/doh'
 import { BlockedPanel, ResolverChoice, SwitchedNote, useNetwork } from './kit/doh-ui'
 import LocalCompare from './kit/local-compare/LocalCompare'
-import { MAX_IPS, SAMPLE_RESULTS, SAMPLE_TEXT, checkIp, parseIps, type IpCheck } from './ReverseDns.logic'
+import { LAST_CHECKED, SOURCES, MAX_IPS, SAMPLE_RESULTS, SAMPLE_TEXT, checkIp, parseIps, type IpCheck } from './ReverseDns.logic'
 import { track } from '@/lib/track'
 
 const TOOL = 'reverse-dns-checker'
@@ -114,8 +115,7 @@ export default function ReverseDns({ query: q }: ToolProps) {
       </div>
       <LocalCompare tool={TOOL} name={first ? reverseName(first) : '25.2.0.192.in-addr.arpa'} type="PTR" pub={pub} providerLabel={rows ? PROVIDERS[rows.provider].short : undefined} />
       <p className="note">
-        Related: <Link href="/apps/dns-lookup">DNS Lookup</Link> · <Link href="/apps/mail-flow-troubleshooter">Email Delivery Troubleshooter</Link> · <Link href="/apps/email-header-analyzer">Email Header Analyzer</Link>
-      </p>
+        Related: <Link href="/apps/dns-lookup">DNS Lookup</Link> · <Link href="/apps/mail-flow-troubleshooter">Email Delivery Troubleshooter</Link> · <Link href="/apps/email-header-analyzer">Email Header Analyzer</Link>. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

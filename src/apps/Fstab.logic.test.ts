@@ -9,7 +9,7 @@ describe('fstab builder', () => {
   })
   it('NFS v4.2 and v3', () => {
     const i = { ...DEFAULTS, kind: 'nfs' as const, server: 'nas01', share: '/exports/data', automount: false }
-    expect(fstabLine(i)).toBe('nas01:/exports/data  /mnt/finance  nfs4  vers=4.2,hard,timeo=600,retrans=2,_netdev,nofail,x-systemd.mount-timeout=30  0  0')
+    expect(fstabLine(i)).toBe('nas01:/exports/data  /mnt/finance  nfs  vers=4.2,hard,timeo=600,retrans=2,_netdev,nofail,x-systemd.mount-timeout=30  0  0')
     expect(fstabLine({ ...i, nfsVersion: '3' })).toContain('  nfs  vers=3')
   })
   it('local disk by UUID with fsck pass', () => {

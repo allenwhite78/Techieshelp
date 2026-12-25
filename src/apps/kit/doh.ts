@@ -309,13 +309,15 @@ export function ipScope(ip: Ip): 'public' | 'private' | 'loopback' | 'link-local
     if (b[0] === 169 && b[1] === 254) return 'link-local'
     if (b[0] === 100 && b[1] >= 64 && b[1] <= 127) return 'cgnat'
     if ((b[0] === 192 && b[1] === 0 && b[2] === 2) || (b[0] === 198 && b[1] === 51 && b[2] === 100) || (b[0] === 203 && b[1] === 0 && b[2] === 113)) return 'documentation'
-    if (b[0] === 0 || b[0] >= 224) return 'other'
+    // 198.18.0.0/15 is for benchmarks (RFC 2544); 192.0.0.0/24 is for protocol use (RFC 6890).
+    if (b[0] === 0 || b[0] >= 224 || (b[0] === 198 && (b[1] & 0xfe) === 18) || (b[0] === 192 && b[1] === 0 && b[2] === 0)) return 'other'
     return 'public'
   }
   if (b.every((x, i) => (i === 15 ? x === 1 : x === 0))) return 'loopback'
   if ((b[0] & 0xfe) === 0xfc) return 'private'
   if (b[0] === 0xfe && (b[1] & 0xc0) === 0x80) return 'link-local'
-  if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0x0d && b[3] === 0xb8) return 'documentation'
+  // 2001:db8::/32 (RFC 3849) and 3fff::/20 (RFC 9637).
+  if ((b[0] === 0x20 && b[1] === 0x01 && b[2] === 0x0d && b[3] === 0xb8) || (b[0] === 0x3f && b[1] === 0xff && b[2] < 0x10)) return 'documentation'
   if ((b[0] & 0xe0) === 0x20) return 'public'
   return 'other'
 }

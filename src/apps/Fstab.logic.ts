@@ -1,4 +1,15 @@
 /** /etc/fstab lines and mount commands for local disks, NFS, SMB/CIFS and Azure Files. Pure functions. */
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['fstab(5)']
+export const SOURCES: Source[] = [
+  { label: 'fstab(5)', url: 'https://man7.org/linux/man-pages/man5/fstab.5.html' },
+  { label: 'nfs(5)', url: 'https://man7.org/linux/man-pages/man5/nfs.5.html' },
+  { label: 'mount.cifs(8)', url: 'https://manpages.debian.org/stable/cifs-utils/mount.cifs.8.en.html' },
+  { label: 'systemd.mount(5)', url: 'https://www.freedesktop.org/software/systemd/man/latest/systemd.mount.html' },
+  { label: 'Mount SMB Azure file shares on Linux', url: 'https://learn.microsoft.com/en-us/azure/storage/files/storage-how-to-use-files-linux' },
+]
 
 export type Kind = 'local' | 'nfs' | 'cifs' | 'azurefiles'
 export type Inputs = {
@@ -73,7 +84,8 @@ export function source(i: Inputs): string {
   }
 }
 
-export const fsType = (i: Inputs) => (i.kind === 'local' ? i.fs : i.kind === 'nfs' ? (i.nfsVersion === '3' ? 'nfs' : 'nfs4') : 'cifs')
+/** nfs(5): the nfs4 type in /etc/fstab is deprecated; vers= picks the version. */
+export const fsType = (i: Inputs) => (i.kind === 'local' ? i.fs : i.kind === 'nfs' ? 'nfs' : 'cifs')
 
 export function fstabLine(i: Inputs): string {
   const pass = i.kind === 'local' ? i.pass : 0

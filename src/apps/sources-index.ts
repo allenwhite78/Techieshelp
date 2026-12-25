@@ -65,11 +65,23 @@ import { LAST_CHECKED as MtuMssChecked, SOURCES as MtuMssSources } from './MtuMs
 import { LAST_CHECKED as DataSizeChecked, SOURCES as DataSizeSources } from './DataSize.logic'
 import { LAST_CHECKED as TimestampChecked, SOURCES as TimestampSources } from './Timestamp.logic'
 import { LAST_CHECKED as LogrotateChecked, SOURCES as LogrotateSources } from './Logrotate.logic'
+import { LAST_CHECKED as FstabChecked, SOURCES as FstabSources } from './Fstab.logic'
+import { LAST_CHECKED as SshConfigChecked, SOURCES as SshConfigSources } from './SshConfig.logic'
+import { LAST_CHECKED as SudoersChecked, SOURCES as SudoersSources } from './Sudoers.logic'
+import { LAST_CHECKED as SystemdChecked, SOURCES as SystemdSources } from './Systemd.logic'
+import { LAST_CHECKED as ReverseDnsChecked, SOURCES as ReverseDnsSources } from './ReverseDns.logic'
+import { LAST_CHECKED as LinuxAclChecked, SOURCES as LinuxAclSources } from './LinuxAcl.logic'
 
 export type ToolSources = { lastChecked: string; sources: Source[] }
 
 export const TOOL_SOURCES: Record<string, ToolSources> = {
   'logrotate-generator': { lastChecked: LogrotateChecked, sources: LogrotateSources },
+  'fstab-mount-builder': { lastChecked: FstabChecked, sources: FstabSources },
+  'ssh-config-builder': { lastChecked: SshConfigChecked, sources: SshConfigSources },
+  'sudoers-builder': { lastChecked: SudoersChecked, sources: SudoersSources },
+  'systemd-generator': { lastChecked: SystemdChecked, sources: SystemdSources },
+  'reverse-dns-checker': { lastChecked: ReverseDnsChecked, sources: ReverseDnsSources },
+  'linux-acl-builder': { lastChecked: LinuxAclChecked, sources: LinuxAclSources },
   'timestamp-converter': { lastChecked: TimestampChecked, sources: TimestampSources },
   'data-size-converter': { lastChecked: DataSizeChecked, sources: DataSizeSources },
   'mtu-mss-calculator': { lastChecked: MtuMssChecked, sources: MtuMssSources },

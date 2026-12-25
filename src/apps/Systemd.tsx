@@ -1,6 +1,7 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { CALENDAR_PRESETS, DEFAULTS, install, service, timer, unitName, validate, type Opts } from './Systemd.logic'
+import { SourceLinks } from './kit/sources'
+import { LAST_CHECKED, SOURCES, CALENDAR_PRESETS, DEFAULTS, install, service, timer, unitName, validate, type Opts } from './Systemd.logic'
 
 const TOOL = 'systemd-unit-generator'
 const BACKUP_SAMPLE = { ...DEFAULTS, name: 'nightly-backup', description: 'Nightly backup to S3', execStart: '/usr/local/bin/backup.sh', type: 'oneshot' as const, user: 'backup', workingDirectory: '', environment: '', environmentFile: '/etc/backup.env', timer: true, hardening: 'strict' as const, readWritePaths: '/var/backups' }
@@ -57,7 +58,7 @@ export default function Systemd({ query }: ToolProps) {
       <OutputBox tool={TOOL} label={`${n}.service`} value={ok ? service(o) : ''} filename={`${n}.service`} minRows={10} />
       {o.timer && <OutputBox tool={TOOL} label={`${n}.timer`} value={ok ? timer(o) : ''} filename={`${n}.timer`} minRows={6} />}
       <OutputBox tool={TOOL} label="Install and check" value={ok ? install(o) : ''} filename={`install-${n}.sh`} minRows={5} />
-      <p className="note">Files go in /etc/systemd/system/. Score the sandboxing with systemd-analyze security {n}.service. Generated in your browser.</p>
+      <p className="note">Files go in /etc/systemd/system/. Score the sandboxing with systemd-analyze security {n}.service. Generated in your browser. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

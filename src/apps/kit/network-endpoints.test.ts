@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
  */
 const ROOT = join(__dirname, '..', '..')
 const TOOL_FILES = ['apps/DnsLookup', 'apps/DnsPropagation', 'apps/ReverseDns', 'apps/Rdap', 'apps/WhatsMyIp', 'apps/DomainHealth', 'apps/kit/doh', 'apps/kit/doh-ui', 'apps/kit/local-compare/LocalCompare', 'apps/kit/local-compare/parse', 'apps/kit/local-compare/compare']
-const ALLOWED = ['cloudflare-dns.com', 'dns.google', 'data.iana.org', 'client.rdap.org', 'www.iana.org', 'developers.cloudflare.com', 'developers.google.com', 'www.gstatic.com', 'stat.ripe.net', 'www.ncsc.gov.uk', 'techieshelp.com', 'www.w3.org', 'www.rfc-editor.org'] // the last few are documentation links, never fetched
+const ALLOWED = ['cloudflare-dns.com', 'dns.google', 'data.iana.org', 'client.rdap.org', 'www.iana.org', 'developers.cloudflare.com', 'developers.google.com', 'www.gstatic.com', 'stat.ripe.net', 'www.ncsc.gov.uk', 'techieshelp.com', 'www.w3.org', 'www.rfc-editor.org', 'support.google.com'] // the last few are documentation links, never fetched
 
 const read = (base: string) => ['.ts', '.tsx', '.logic.ts'].map((ext) => join(ROOT, base + ext)).filter((f) => { try { return statSync(f).isFile() } catch { return false } }).map((f) => readFileSync(f, 'utf8')).join('\n')
 const walk = (dir: string): string[] => readdirSync(dir).flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n)) : [join(dir, n)]))

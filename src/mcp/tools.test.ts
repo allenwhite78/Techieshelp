@@ -95,7 +95,7 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   generate_systemd_unit: [{ name: 'backup', timer: true }, ['[Service]', '[Timer]', 'systemctl']],
   build_ssh_config: [{ hosts: [{ alias: 'bastion', hostname: 'bastion.contoso.com', user: 'alice' }, { alias: 'web1', hostname: '10.0.1.10', jump: 'bastion' }] }, ['Host bastion', 'ProxyJump bastion', 'ssh-keygen']],
   build_sudoers: [{ file: 'webops', rules: [{ who: '%webops', commands: '/usr/bin/systemctl restart nginx', nopasswd: true }, { who: 'bob', commands: '/usr/bin/vim', nopasswd: false }] }, ['%webops', 'NOPASSWD', 'visudo', /WARN|ERROR/]],
-  build_fstab_mount: [{ kind: 'nfs', server: 'nas01.contoso.local', share: '/exports/projects', mountpoint: '/mnt/projects' }, ['# /etc/fstab', 'nas01.contoso.local:/exports/projects', 'nfs4', 'nofail']],
+  build_fstab_mount: [{ kind: 'nfs', server: 'nas01.contoso.local', share: '/exports/projects', mountpoint: '/mnt/projects' }, ['# /etc/fstab', 'nas01.contoso.local:/exports/projects', 'nfs  vers=4.2', 'nofail']],
   generate_logrotate: [{ name: 'shop', paths: '/var/log/shop/*.log' }, ['/var/log/shop/*.log {', 'rotate 14', 'logrotate --debug /etc/logrotate.d/shop']],
   generate_reverse_proxy: [{ server: 'caddy', domain: 'app.contoso.com' }, ['app.contoso.com', 'reverse_proxy']],
   generate_tls_config: [{ server: 'nginx', level: 'modern' }, ['ssl_protocols TLSv1.3', '# Test']],

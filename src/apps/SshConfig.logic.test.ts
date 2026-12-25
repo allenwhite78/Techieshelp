@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULTS, authorizedKey, check, config, keygen } from './SshConfig.logic'
+import { DEFAULTS, authorizedKey, check, config, explainAk, keygen } from './SshConfig.logic'
 
 describe('SSH config builder', () => {
   it('writes hosts first and Host * last', () => {
@@ -23,5 +23,32 @@ describe('SSH config builder', () => {
     expect(check({ ...DEFAULTS, hosts: [{ ...h[0], jump: 'bastion' }] })[0].msg).toMatch(/itself/)
     expect(check({ ...DEFAULTS, hosts: [{ ...h[0], localForward: '5432' }] })[0].msg).toMatch(/localport/)
     expect(check({ ...DEFAULTS, akCommand: 'x"; rm' })[0].field).toBe('akCommand')
+  })
+})
+
+describe('checked against OpenSSH 9.6', () => {
+  const host = (p: Partial<(typeof DEFAULTS)['hosts'][0]>) => check({ ...DEFAULTS, hosts: [{ ...DEFAULTS.hosts[0], ...p }] }).length
+  it('refuses ports and tokens that ssh refuses', () => {
+    expect(host({ localForward: '99999:localhost:80' })).toBe(1)
+    expect(host({ localForward: '8080:localhost:0' })).toBe(1)
+    expect(host({ localForward: '8080:localhost:80' })).toBe(0)
+    expect(host({ jump: 'b:99999' })).toBe(1)
+    expect(host({ jump: 'a@b:2222' })).toBe(0)
+    expect(host({ hostname: '%z.example.com' })).toBe(1)
+    expect(host({ hostname: '%h.example.com' })).toBe(0)
+  })
+  it('refuses key options that would stop sshd accepting the key', () => {
+    const ak = (p: Partial<typeof DEFAULTS>) => check({ ...DEFAULTS, ...p }).length
+    for (const akFrom of ['192.0.2.5/24', '192.0.2.0/33', '2001:db8::1/32']) expect(ak({ akFrom }), akFrom).toBe(1)
+    for (const akFrom of ['192.0.2.0/24', '192.0.2.5/32', '2001:db8::/32', '*.contoso.com', '10.0.0.0/8,!10.1.0.0/16']) expect(ak({ akFrom }), akFrom).toBe(0)
+    for (const akExpiry of ['20271399', '20270229']) expect(ak({ akExpiry }), akExpiry).toBe(1)
+    expect(ak({ akExpiry: '202712312359' })).toBe(0)
+    expect(ak({ akPortForward: '*.lab:22' })).toBe(1)
+    expect(ak({ akPortForward: 'db1:*' })).toBe(0)
+  })
+  it('says when the key expires and that remote forwarding comes back too', () => {
+    const t = explainAk({ ...DEFAULTS, akExpiry: '20271231', akPortForward: 'db1:5432' }).join('\n')
+    expect(t).toContain('at the start of 20271231')
+    expect(t).toContain('permitlisten')
   })
 })

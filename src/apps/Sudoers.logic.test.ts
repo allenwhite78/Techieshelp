@@ -28,8 +28,26 @@ describe('sudoers builder', () => {
   })
   it('defaults lines and commands', () => {
     expect(generate({ ...DEFAULTS, timeout: 0, logInput: true })).toContain('Defaults:%webops, deploy timestamp_timeout=0')
-    expect(commands(DEFAULTS)).toContain('visudo -cf /etc/sudoers.d/webops')
+    expect(commands(DEFAULTS)).toContain('visudo -cf ./webops && sudo install')
     expect(commands(DEFAULTS)).toContain('sudo -l -U deploy')
-    expect(say({ ...DEFAULTS.rules[1], nopasswd: false })).toBe('user deploy may run /usr/local/bin/deploy-app as www-data on any host, after entering their own password')
+    expect(say({ ...DEFAULTS.rules[1], nopasswd: false })).toBe('user deploy may run /usr/local/bin/deploy-app (with any arguments) as www-data on any host, after entering their own password')
+  })
+})
+
+describe('checked against sudo 1.9', () => {
+  const rule = (commands: string, p = {}) => ({ who: 'alice', hosts: 'ALL', runas: 'root', commands, nopasswd: false, ...p })
+  const one = (commands: string, p = {}) => ({ ...DEFAULTS, rules: [rule(commands, p)] })
+  it('escapes #, which would otherwise start a comment and allow any arguments', () => {
+    expect(generate(one('/usr/bin/foo #tag'), false)).toContain('/usr/bin/foo \\#tag')
+    expect(generate(one('/usr/bin/foo a\\=b'), false)).toContain('/usr/bin/foo a\\=b')
+  })
+  it('always writes the timeout, as the default is 15 minutes on Debian and Ubuntu', () => {
+    expect(generate(DEFAULTS)).toContain('timestamp_timeout=5')
+  })
+  it('needs commas between hosts, refuses ! and says when any arguments are allowed', () => {
+    expect(check(one('/usr/bin/id', { hosts: 'web1 web2' })).some((x) => x.level === 'error')).toBe(true)
+    expect(check(one('/usr/bin/id', { hosts: 'web1, web2' })).some((x) => x.level === 'error')).toBe(false)
+    expect(check(one('!/usr/bin/su'))[0].msg).toContain('blocking a command with !')
+    expect(say(rule('/usr/bin/id'))).toContain('with any arguments')
   })
 })

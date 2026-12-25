@@ -24,6 +24,12 @@ import { STANDARDS as MtuMss } from './MtuMss.logic'
 import { STANDARDS as DataSize } from './DataSize.logic'
 import { STANDARDS as Timestamp } from './Timestamp.logic'
 import { STANDARDS as Logrotate } from './Logrotate.logic'
+import { STANDARDS as Fstab } from './Fstab.logic'
+import { STANDARDS as SshConfig } from './SshConfig.logic'
+import { STANDARDS as Sudoers } from './Sudoers.logic'
+import { STANDARDS as Systemd } from './Systemd.logic'
+import { STANDARDS as ReverseDns } from './ReverseDns.logic'
+import { STANDARDS as LinuxAcl } from './LinuxAcl.logic'
 
 export const TOOL_STANDARDS: Record<string, string[]> = {
   'cvss-calculator': Cvss,
@@ -47,6 +53,12 @@ export const TOOL_STANDARDS: Record<string, string[]> = {
   'data-size-converter': DataSize,
   'timestamp-converter': Timestamp,
   'logrotate-generator': Logrotate,
+  'fstab-mount-builder': Fstab,
+  'ssh-config-builder': SshConfig,
+  'sudoers-builder': Sudoers,
+  'systemd-generator': Systemd,
+  'reverse-dns-checker': ReverseDns,
+  'linux-acl-builder': LinuxAcl,
   'studio:diagram': ['ArchiMate 3.2', 'ArchiMate 4', 'C4 model'],
   'studio:cloud-costs': ['FOCUS 1.0–1.5', 'AWS CUR 2.0'],
 }
