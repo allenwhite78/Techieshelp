@@ -29,4 +29,8 @@ describe('Windows 11 readiness', () => {
     expect(parseFleet('Name,Foo\nx,y').error).toMatch(/CPU/)
     expect(parseFleet('Name,"CPU"\n"PC, 1","Intel Core i5-8400"').devices[0].name).toBe('PC, 1')
   })
+  it('knows the Intel N-series on Microsoft’s 25H2 list', () => {
+    expect(cpuSupport('Intel(R) Processor N100').ok).toBe(true)
+    expect(cpuSupport('Intel(R) Celeron(R) N3350').ok).not.toBe(true)
+  })
 })

@@ -138,12 +138,12 @@ export function markdown(p: Plan): string {
 
 // ---------- SQL ----------
 
-function cutoff(d: Dialect, months: number): string {
+function cutoff(d: Dialect, months: number, grace: number): string {
   switch (d) {
-    case 'postgres': return `CURRENT_DATE - INTERVAL '${months} months'`
-    case 'snowflake': return `DATEADD(month, -${months}, CURRENT_DATE())`
-    case 'sqlserver': return `DATEADD(month, -${months}, CAST(GETDATE() AS date))`
-    case 'bigquery': return `DATE_SUB(CURRENT_DATE(), INTERVAL ${months} MONTH)`
+    case 'postgres': return `CURRENT_DATE - INTERVAL '${months} months${grace ? ` ${grace} days` : ''}'`
+    case 'snowflake': return grace ? `DATEADD(day, -${grace}, DATEADD(month, -${months}, CURRENT_DATE()))` : `DATEADD(month, -${months}, CURRENT_DATE())`
+    case 'sqlserver': return grace ? `DATEADD(day, -${grace}, DATEADD(month, -${months}, CAST(GETDATE() AS date)))` : `DATEADD(month, -${months}, CAST(GETDATE() AS date))`
+    case 'bigquery': return grace ? `DATE_SUB(DATE_SUB(CURRENT_DATE(), INTERVAL ${months} MONTH), INTERVAL ${grace} DAY)` : `DATE_SUB(CURRENT_DATE(), INTERVAL ${months} MONTH)`
   }
 }
 
@@ -151,24 +151,25 @@ export const cols = (s: string) => s.split(/[,\s]+/).map((x) => x.trim()).filter
 
 export function sql(p: Plan): string {
   const L: string[] = [`-- Retention jobs (${DIALECTS[p.dialect]}). Generated ${LAST_CHECKED}; review before running.`, '-- Run a SELECT COUNT(*) with the same WHERE first, and check legal holds.', '']
-  const grace = Math.round(p.graceDays / 30)
+  const grace = Math.max(0, Math.round(p.graceDays))
   for (const r of schedule(p)) {
     if (r.where !== 'table') continue
     const d = r.dataset
     const col = d.dateColumn.trim() || 'created_at'
     const extra = r.cat.trigger === 'taxyear' ? 12 : 0
-    const m = r.months + grace + extra
-    const where = `${col} < ${cutoff(p.dialect, m)}`
+    // BigQuery won't compare a TIMESTAMP column with a DATE, so the column is cast there.
+    const where = `${p.dialect === 'bigquery' ? `CAST(${col} AS DATE)` : col} < ${cutoff(p.dialect, r.months + extra, grace)}`
     L.push(`-- ${d.name}: ${r.cat.label}, ${human(r.months)} ${r.trigger}${extra ? ' (plus up to a year to reach the end of the tax year)' : ''}${grace ? `, plus ${p.graceDays} days’ grace` : ''}`)
-    const hold = p.dialect === 'bigquery' ? '' : ' AND COALESCE(legal_hold, FALSE) = FALSE'
-    const holdNote = '-- Assumes a legal_hold boolean column; remove that condition if you track holds elsewhere.'
+    // SQL Server stores true and false as a bit: 1 or 0.
+    const hold = p.dialect === 'sqlserver' ? ' AND COALESCE(legal_hold, 0) = 0' : ' AND COALESCE(legal_hold, FALSE) = FALSE'
+    const holdNote = '-- Assumes a legal_hold true/false column; remove that condition if you track holds elsewhere.'
     if (d.action === 'anonymise') {
       const pc = cols(d.personalColumns)
       if (!pc.length) { L.push('-- No personal columns listed, so nothing to anonymise. List them in the dataset.', ''); continue }
       const sets = pc.map((c) => `${c} = NULL`).join(', ')
       L.push(holdNote, `UPDATE ${d.location} SET ${sets}${p.dialect === 'bigquery' ? '' : ', anonymised_at = CURRENT_TIMESTAMP'} WHERE ${where}${p.dialect === 'bigquery' ? '' : ' AND anonymised_at IS NULL'}${hold};`, '')
     } else if (d.action === 'archive') {
-      L.push(`-- Archive: copy to cold storage, then delete from the live table.`, `INSERT INTO ${d.location}_archive SELECT * FROM ${d.location} WHERE ${where};`, holdNote, `DELETE FROM ${d.location} WHERE ${where}${hold};`, '')
+      L.push(`-- Archive: copy to cold storage, then delete from the live table.`, holdNote, `INSERT INTO ${d.location}_archive SELECT * FROM ${d.location} WHERE ${where}${hold};`, `DELETE FROM ${d.location} WHERE ${where}${hold};`, '')
     } else if (d.action === 'review') {
       L.push(`SELECT * FROM ${d.location} WHERE ${where}; -- for manual review`, '')
     } else {
@@ -196,13 +197,14 @@ const ruleId = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replac
 export function s3Lifecycle(p: Plan): { bucket: string; json: string }[] {
   const byBucket = new Map<string, object[]>()
   for (const r of schedule(p)) {
-    if (r.where !== 's3') continue
+    if (r.where !== 's3' || r.action === 'review') continue // someone decides, so no rule
     const s = s3Parts(r.dataset.location)
     if (!s) continue
     const exp = days(r.months) + p.graceDays
     const rule: Record<string, unknown> = { ID: ruleId(`${r.dataset.name}-retention`), Status: 'Enabled', Filter: { Prefix: s.prefix } }
-    if (r.action === 'archive') rule.Transitions = [{ Days: Math.min(90, exp), StorageClass: 'GLACIER' }]
-    if (r.action !== 'review') rule.Expiration = { Days: exp }
+    // S3 refuses a rule that archives and deletes on the same day.
+    if (r.action === 'archive' && exp > 90) rule.Transitions = [{ Days: 90, StorageClass: 'GLACIER' }]
+    rule.Expiration = { Days: exp }
     rule.NoncurrentVersionExpiration = { NoncurrentDays: 30 }
     rule.AbortIncompleteMultipartUpload = { DaysAfterInitiation: 7 }
     byBucket.set(s.bucket, [...(byBucket.get(s.bucket) ?? []), rule])
@@ -213,13 +215,13 @@ export function s3Lifecycle(p: Plan): { bucket: string; json: string }[] {
 export function azureLifecycle(p: Plan): { account: string; json: string }[] {
   const byAcc = new Map<string, object[]>()
   for (const r of schedule(p)) {
-    if (r.where !== 'azure') continue
+    if (r.where !== 'azure' || r.action === 'review') continue
     const a = azParts(r.dataset.location)
     if (!a) continue
     const exp = days(r.months) + p.graceDays
     const baseBlob: Record<string, unknown> = {}
-    if (r.action === 'archive') baseBlob.tierToArchive = { daysAfterModificationGreaterThan: Math.min(90, exp) }
-    if (r.action !== 'review') baseBlob.delete = { daysAfterModificationGreaterThan: exp }
+    if (r.action === 'archive' && exp > 90) baseBlob.tierToArchive = { daysAfterModificationGreaterThan: 90 }
+    baseBlob.delete = { daysAfterModificationGreaterThan: exp }
     byAcc.set(a.account, [...(byAcc.get(a.account) ?? []), {
       enabled: true, name: ruleId(`${r.dataset.name}-retention`), type: 'Lifecycle',
       definition: { actions: { baseBlob, snapshot: { delete: { daysAfterCreationGreaterThan: 30 } }, version: { delete: { daysAfterCreationGreaterThan: 30 } } }, filters: { blobTypes: ['blockBlob'], prefixMatch: [`${a.container}/${a.prefix}`.replace(/\/$/, '/')] } },
@@ -242,6 +244,7 @@ export function checks(p: Plan): Advice[] {
     if (r.basis === 'statutory' && d.months > 0 && d.months > r.cat.months && !d.reason.trim() && r.cat.personal) out.push({ level: 'info', text: `${d.name}: kept ${human(r.months)} against a legal minimum of ${human(r.cat.months)}. Fine if justified; note why.` })
     if (r.where === 'table' && !d.dateColumn.trim()) out.push({ level: 'warn', text: `${d.name}: no date column, so the SQL can’t tell what’s old. Name the column holding “${r.trigger}”.` })
     if ((r.where === 's3' || r.where === 'azure') && r.cat.trigger === 'event') out.push({ level: 'warn', text: `${d.name}: lifecycle rules count from when a file was written, not ${r.trigger}. Write files per event (for example one folder per leaver) or delete them with a job instead.` })
+    if ((r.where === 's3' || r.where === 'azure') && d.action === 'archive' && days(r.months) + p.graceDays <= 90) out.push({ level: 'info', text: `${d.name}: kept too briefly to be worth archiving, so the rule only deletes it.` })
     if (d.action === 'anonymise' && !cols(d.personalColumns).length) out.push({ level: 'warn', text: `${d.name}: set to anonymise but no personal columns are listed.` })
     if (d.action === 'anonymise' && /(body|notes?|comments?|description|message|free_?text)/i.test(d.personalColumns)) out.push({ level: 'info', text: `${d.name}: free-text columns often hold names and contact details. Clearing them is right; also check attachments and related tables.` })
     if (d.action === 'anonymise' && cols(d.personalColumns).length && cols(d.personalColumns).length < 3) out.push({ level: 'info', text: `${d.name}: removing only ${cols(d.personalColumns).join(' and ')} may leave people identifiable from what’s left (postcode, date of birth, rare combinations). That’s pseudonymised, not anonymous.` })

@@ -22,13 +22,23 @@ describe('retention planner', () => {
   })
   it('writes SQL per dialect with holds and anonymisation', () => {
     const q = sql(SAMPLE)
-    expect(q).toContain("DELETE FROM hr.employees WHERE left_on < CURRENT_DATE - INTERVAL '73 months' AND COALESCE(legal_hold, FALSE) = FALSE;")
+    expect(q).toContain("DELETE FROM hr.employees WHERE left_on < CURRENT_DATE - INTERVAL '72 months 30 days' AND COALESCE(legal_hold, FALSE) = FALSE;")
     expect(q).toContain('UPDATE sales.customers SET first_name = NULL, last_name = NULL, email = NULL, phone = NULL, address_line1 = NULL, postcode = NULL, anonymised_at = CURRENT_TIMESTAMP')
-    expect(q).toContain("pay_date < CURRENT_DATE - INTERVAL '85 months'") // 72 + 1 grace + 12 tax year
+    expect(q).toContain("pay_date < CURRENT_DATE - INTERVAL '84 months 30 days'") // 72 + 12 tax year, and the grace period
     expect(q).not.toContain('web-events')
-    expect(sql({ ...SAMPLE, dialect: 'bigquery' })).toContain('DATE_SUB(CURRENT_DATE(), INTERVAL 73 MONTH)')
-    expect(sql({ ...SAMPLE, dialect: 'snowflake' })).toContain('DATEADD(month, -73, CURRENT_DATE())')
+    expect(sql({ ...SAMPLE, dialect: 'bigquery' })).toContain('CAST(left_on AS DATE) < DATE_SUB(DATE_SUB(CURRENT_DATE(), INTERVAL 72 MONTH), INTERVAL 30 DAY) AND COALESCE(legal_hold, FALSE) = FALSE')
+    expect(sql({ ...SAMPLE, dialect: 'snowflake' })).toContain('DATEADD(day, -30, DATEADD(month, -72, CURRENT_DATE()))')
     expect(sql(EMPTY)).toContain('No database tables')
+  })
+  it('keeps held rows in every dialect, and out of the archive copy', () => {
+    const ds = (action: 'archive' | 'review', location: string, category = 'vat') => ({ name: 'Invoices', category, location, dateColumn: 'issued_at', months: category === 'cctv' ? 1 : 0, action, personalColumns: '', reason: '' })
+    const q = sql({ ...EMPTY, dialect: 'sqlserver', datasets: [ds('archive', 'fin.invoices')] })
+    expect(q).not.toContain('FALSE')
+    expect(q.match(/COALESCE\(legal_hold, 0\) = 0;/g)).toHaveLength(2) // the copy and the delete
+    expect(s3Lifecycle({ ...EMPTY, datasets: [ds('review', 's3://b/x/')] })).toEqual([])
+    const short = JSON.parse(s3Lifecycle({ ...EMPTY, datasets: [ds('archive', 's3://b/x/', 'cctv')] })[0].json).Rules[0]
+    expect(short.Transitions).toBeUndefined()
+    expect(short.Expiration.Days).toBe(61)
   })
   it('writes lifecycle rules', () => {
     const s3 = s3Lifecycle(SAMPLE)

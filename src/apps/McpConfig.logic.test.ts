@@ -30,7 +30,7 @@ describe('MCP config', () => {
   it('writes claude mcp add commands', () => {
     const c = claudeCommands(picks)
     expect(c).toContain('claude mcp add --scope project filesystem -- npx -y @modelcontextprotocol/server-filesystem /srv/app /srv/docs')
-    expect(c).toContain('claude mcp add --transport http github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer $GITHUB_PERSONAL_ACCESS_TOKEN"')
+    expect(c).toContain("claude mcp add --scope project --transport http github https://api.githubcopilot.com/mcp/ --header 'Authorization: Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}'")
   })
   it('warns about risky combinations, secrets and broad folders', () => {
     const w = warnings([{ key: 'fetch', name: 'fetch', values: {} }, { key: 'filesystem', name: 'fs', values: { paths: '/' } }, { key: 'github', name: 'gh', values: { token: 'ghp_x' } }]).join(' ')
@@ -38,5 +38,9 @@ describe('MCP config', () => {
     expect(w).toMatch(/whole drive or home folder/)
     expect(w).toMatch(/Don’t paste the real github token/)
     expect(warnings([{ key: 'time', name: 'a', values: {} }, { key: 'memory', name: 'a', values: {} }]).join(' ')).toMatch(/same name/)
+  })
+  it('never lets the shell put a secret into the shared file', () => {
+    const c = claudeCommands([{ key: 'custom-stdio', name: 'My tool', values: { command: 'node', args: '/x/a.js;rm', envName: 'API_KEY' } }])
+    expect(c).toBe("claude mcp add --scope project my-tool -e 'API_KEY=${API_KEY}' -- node '/x/a.js;rm'\n")
   })
 })

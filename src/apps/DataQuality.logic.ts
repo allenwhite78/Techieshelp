@@ -169,7 +169,7 @@ function dbtTest(c: Check, column: string): { name: string; args?: Record<string
 }
 
 export function dbt(model: string, rules: Rule[]): string {
-  const m = toSnake(model) || 'my_model'
+  const m = toSnake(model.split('.').pop() ?? '') || 'my_model'
   const L: string[] = ['version: 2', '', 'models:', `  - name: ${m}`]
   const modelTests: string[] = []
   const pkgs = new Set<string>()
@@ -254,7 +254,7 @@ export function gx(model: string, rules: Rule[], dialect: Dialect): string {
 // ---------- SodaCL ----------
 
 export function soda(model: string, rules: Rule[]): string {
-  const t = toSnake(model) || 'my_table'
+  const t = toSnake(model.split('.').pop() ?? '') || 'my_table' // Soda takes the schema from its connection
   const L = ['# SodaCL, for Soda v3. Soda v4 uses data contracts with a different syntax.', `checks for ${t}:`]
   const thresh = (metric: string, r: Rule, cfg: string[] = []) => {
     if (r.severity === 'warn') { L.push(`  - ${metric}:`, '      warn: when > 0', ...cfg.map((x) => `      ${x}`)); return }
@@ -298,9 +298,12 @@ function notMatch(d: Dialect, c: string, p: string): string {
   }
 }
 
+/** A table name for SQL: schema and database parts are kept, so sales.orders stays sales.orders. */
+const sqlTable = (model: string) => model.split('.').map((x) => toSnake(x)).filter(Boolean).join('.') || 'my_table'
+
 /** Each check as a query returning the number of failing rows. */
 export function sqlChecks(model: string, rules: Rule[], d: Dialect): { name: string; sql: string; severity: Rule['severity'] }[] {
-  const t = toSnake(model) || 'my_table'
+  const t = sqlTable(model)
   const out: { name: string; sql: string; severity: Rule['severity'] }[] = []
   for (const r of rules) for (const c of r.checks) {
     const col = r.column
@@ -327,7 +330,7 @@ export function sqlScript(model: string, rules: Rule[], d: Dialect): string {
   if (!qs.length) return ''
   const parts = qs.map((q) => `SELECT ${sq(q.name)} AS check_name, ${sq(q.severity)} AS severity, (${q.sql}) AS failures`)
   const note = d === 'sqlserver' && rules.some((r) => r.checks.some((c) => c.k === 'regex')) ? '-- REGEXP_LIKE needs SQL Server 2025 or Azure SQL Database at compatibility level 170.\n' : ''
-  return `${note}-- Data quality checks for ${toSnake(model) || 'my_table'} (${DIALECTS[d]}). Any row with failures > 0 needs attention.\n${parts.join('\nUNION ALL\n')}\nORDER BY failures DESC;\n`
+  return `${note}-- Data quality checks for ${sqlTable(model)} (${DIALECTS[d]}). Any row with failures > 0 needs attention.\n${parts.join('\nUNION ALL\n')}\nORDER BY failures DESC;\n`
 }
 
 // ---------- Run on a sample ----------
