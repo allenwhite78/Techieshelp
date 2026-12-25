@@ -1,4 +1,12 @@
 /** sudoers rules from a form, with risk checks and a plain-English explanation. Pure functions. */
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['sudoers']
+export const SOURCES: Source[] = [
+  { label: 'sudoers(5)', url: 'https://www.sudo.ws/docs/man/sudoers.man/' },
+  { label: 'visudo(8)', url: 'https://www.sudo.ws/docs/man/visudo.man/' },
+]
 
 export type Rule = { who: string; hosts: string; runas: string; commands: string; nopasswd: boolean }
 export type Inputs = { file: string; rules: Rule[]; logInput: boolean; timeout: number }
@@ -24,7 +32,7 @@ const SAFE_ARGS: Record<string, RegExp> = {
 }
 
 const NAME = /^(?:%[a-z_][\w.-]*|[a-z_][\w.-]*\$?|#\d+|%#\d+|ALL)$/i
-const cmdList = (s: string) => s.split(/\n|,(?![^"]*")/).map((x) => x.trim()).filter(Boolean)
+const cmdList = (s: string) => s.split(/\n|(?<!\\),(?![^"]*")/).map((x) => x.trim()).filter(Boolean)
 
 export function check(i: Inputs): Issue[] {
   const out: Issue[] = []
@@ -33,12 +41,13 @@ export function check(i: Inputs): Issue[] {
     const n = k + 1
     if (!NAME.test(r.who.trim())) out.push({ level: 'error', rule: k, msg: `Rule ${n}: “${r.who}” isn’t a user, %group or ALL.` })
     if (r.who.trim() === 'ALL') out.push({ level: 'warn', rule: k, msg: `Rule ${n}: applies to every user on the system.` })
-    if (!/^[\w.,\s-]+$|^ALL$/.test(r.hosts.trim())) out.push({ level: 'error', rule: k, msg: `Rule ${n}: hosts must be ALL or host names.` })
+    if (!/^[\w.-]+(?:\s*,\s*[\w.-]+)*$/.test(r.hosts.trim())) out.push({ level: 'error', rule: k, msg: `Rule ${n}: hosts must be ALL or host names, separated by commas.` })
     if (!/^[\w.%-]+(?::[\w.%-]+)?$/.test(r.runas.trim())) out.push({ level: 'error', rule: k, msg: `Rule ${n}: run-as must be a user (optionally user:group).` })
     const cmds = cmdList(r.commands)
     if (!cmds.length) out.push({ level: 'error', rule: k, msg: `Rule ${n}: add at least one command.` })
     for (const c of cmds) {
       if (c === 'ALL') { out.push({ level: 'warn', rule: k, msg: `Rule ${n}: ALL commands means full ${r.runas || 'root'} access${r.nopasswd ? ' without a password' : ''}.` }); continue }
+      if (c.startsWith('!')) { out.push({ level: 'error', rule: k, msg: `Rule ${n}: blocking a command with ! doesn’t work: people can copy or rename the program and run that instead. List only what’s allowed.` }); continue }
       if (!c.startsWith('/')) out.push({ level: 'error', rule: k, msg: `Rule ${n}: “${c}” needs a full path (e.g. /usr/bin/${c.split(/\s/)[0]}), otherwise sudo rejects it.` })
       const bin = c.split(/\s+/)[0].split('/').pop() ?? ''
       const line = c.replace(/^\S*\//, '')
@@ -50,16 +59,21 @@ export function check(i: Inputs): Issue[] {
   return out
 }
 
+/** , : = \ and # have a meaning in sudoers. An unescaped # starts a comment, which would drop the arguments after it and so allow any. */
+const escapeCmd = (c: string) => c.replace(/\\[,:=\\#]|[,:=\\#]/g, (x) => (x.length === 2 ? x : `\\${x}`))
+
 const line = (r: Rule) => {
-  const cmds = cmdList(r.commands).map((c) => c.replace(/([,:=\\])/g, '\\$1'))
+  const cmds = cmdList(r.commands).map((c) => escapeCmd(c))
   return `${r.who.trim()} ${r.hosts.trim() || 'ALL'}=(${r.runas.trim() || 'root'}) ${r.nopasswd ? 'NOPASSWD: ' : ''}${cmds.join(', \\\n    ')}`
 }
 
 export function generate(i: Inputs, explain = true): string {
   const out = [`# /etc/sudoers.d/${i.file}`, '# Edit only with: sudo visudo -f /etc/sudoers.d/' + i.file, '']
-  if (i.timeout !== 5 || i.logInput) {
+  // Always written: the built-in default differs (5 minutes from sudo.ws, 15 on Debian and Ubuntu).
+  {
     const who = [...new Set(i.rules.map((r) => r.who.trim()))].join(', ')
-    if (i.timeout !== 5) { if (explain) out.push(`# ask for the password again after ${i.timeout} minute(s) of not using sudo`); out.push(`Defaults:${who} timestamp_timeout=${i.timeout}`) }
+    if (explain) out.push(i.timeout === 0 ? '# ask for the password every time' : `# ask for the password again after ${i.timeout} minute(s) of not using sudo`)
+    out.push(`Defaults:${who} timestamp_timeout=${i.timeout}`)
     if (i.logInput) { if (explain) out.push('# record what was typed and shown during sudo sessions (sudoreplay)'); out.push(`Defaults:${who} log_input, log_output`) }
     out.push('')
   }
@@ -73,14 +87,15 @@ export function generate(i: Inputs, explain = true): string {
 export function describe(r: Rule): string {
   const who = r.who.startsWith('%') ? `members of the ${r.who.slice(1)} group` : r.who === 'ALL' ? 'every user' : `user ${r.who}`
   const cmds = cmdList(r.commands)
-  const what = cmds.includes('ALL') ? 'any command' : cmds.length === 1 ? cmds[0] : `${cmds.length} specific commands`
+  const what = cmds.includes('ALL') ? 'any command' : cmds.length === 1 ? `${cmds[0]}${/\s/.test(cmds[0]) ? '' : ' (with any arguments)'}` : `${cmds.length} specific commands`
   return `${who} may run ${what} as ${r.runas || 'root'} on ${r.hosts === 'ALL' ? 'any host' : r.hosts}${r.nopasswd ? ', without a password' : ', after entering their own password'}`
 }
 
 export function commands(i: Inputs): string {
   return [
-    `sudo install -m 0440 -o root -g root ${i.file} /etc/sudoers.d/${i.file}`,
-    `sudo visudo -cf /etc/sudoers.d/${i.file}   # syntax check; fix any error before logging out`,
-    ...[...new Set(i.rules.map((r) => r.who.trim()).filter((w) => w !== 'ALL' && !w.startsWith('%')))].map((u) => `sudo -l -U ${u}   # what ${u} can now run`),
+    '# Check first: a syntax error in /etc/sudoers.d can stop sudo working for everyone',
+    `sudo visudo -cf ./${i.file} && sudo install -m 0440 -o root -g root ./${i.file} /etc/sudoers.d/${i.file}`,
+    'sudo visudo -c   # check the whole configuration',
+    ...[...new Set(i.rules.map((r) => r.who.trim()).filter((w) => w !== 'ALL' && !w.startsWith('%')))].map((u) => `sudo -l -U ${u.startsWith('#') ? `'${u}'` : u}   # what ${u} can now run`),
   ].join('\n')
 }

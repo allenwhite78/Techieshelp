@@ -1,7 +1,8 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { SourceLinks } from './kit/sources'
 import { useLocalDraft } from './kit/local'
-import { DEFAULTS, authorizedKey, check, config, explainAk, keygen, type Host, type Inputs } from './SshConfig.logic'
+import { LAST_CHECKED, SOURCES, DEFAULTS, authorizedKey, check, config, explainAk, keygen, type Host, type Inputs } from './SshConfig.logic'
 
 const TOOL = 'ssh-config-builder'
 const NEW: Host = { alias: '', hostname: '', user: '', port: 22, identity: '~/.ssh/id_ed25519', jump: '', forwardAgent: false, localForward: '' }
@@ -62,7 +63,7 @@ export default function SshConfig(_: ToolProps) {
         <Field label="Only from" hint="IPs, CIDRs or host patterns, comma separated" error={err('akFrom')}>{(id) => <input id={id} className="mono" value={i.akFrom} onChange={(e) => set({ akFrom: e.target.value })} />}</Field>
         <Field label="Forced command (optional)" hint="Runs instead of a shell, e.g. a backup script" error={err('akCommand')}>{(id) => <input id={id} className="mono" value={i.akCommand} onChange={(e) => set({ akCommand: e.target.value })} />}</Field>
         <Field label="Allow port forwarding to (optional)" hint="host:port" error={err('akPortForward')}>{(id) => <input id={id} className="mono" value={i.akPortForward} onChange={(e) => set({ akPortForward: e.target.value })} />}</Field>
-        <Field label="Expires (optional)" hint="YYYYMMDD; needs OpenSSH 8.2+" error={err('akExpiry')}>{(id) => <input id={id} className="mono" value={i.akExpiry} onChange={(e) => set({ akExpiry: e.target.value })} />}</Field>
+        <Field label="Expires (optional)" hint="YYYYMMDD: stops working as that day starts. Needs OpenSSH 7.7+" error={err('akExpiry')}>{(id) => <input id={id} className="mono" value={i.akExpiry} onChange={(e) => set({ akExpiry: e.target.value })} />}</Field>
       </div>
       <div className="field">
         <Check label="restrict (turn off everything not explicitly allowed)" checked={i.akRestrict} onChange={(v) => set({ akRestrict: v })} />
@@ -70,7 +71,7 @@ export default function SshConfig(_: ToolProps) {
       </div>
       <ul className="findings">{explainAk(i).map((x) => <li key={x}>{x}</li>)}</ul>
       <OutputBox tool={TOOL} label="Line for ~/.ssh/authorized_keys" value={issues.some((x) => x.field.startsWith('ak')) ? '' : authorizedKey(i)} minRows={2} wrap />
-      <p className="note">Replace “AAAA…your-public-key…” with the contents of the .pub file. Everything here stays in this browser; never paste a private key into any website.</p>
+      <p className="note">Replace “AAAA…your-public-key…” with the contents of the .pub file. Everything here stays in this browser; never paste a private key into any website. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { check, commands, explainGetfacl, preview, type Entry, type Opts } from './LinuxAcl.logic'
+import { check, commands, decode, explainGetfacl, preview, type Entry, type Opts } from './LinuxAcl.logic'
 
 const p = (s: string) => ({ r: s.includes('r'), w: s.includes('w'), x: s.includes('x'), X: s.includes('X') })
 const o: Opts = { path: '/srv/projects', recursive: true, action: 'modify', withDefaults: true, dirs: true }
@@ -36,5 +36,27 @@ describe('Linux ACL builder', () => {
     expect(e[1].meaning).toBe('User alice: read, write, execute (enter, for folders), but the mask limits it to read, execute (enter, for folders)')
     expect(e[3].meaning).toMatch(/^Inherited by new items: group auditors/)
     expect(e[4].meaning).toBe('Everyone else: no access')
+  })
+})
+
+describe('checked against setfacl 2.3', () => {
+  const o = { path: '/srv/x', recursive: false, action: 'modify' as const, withDefaults: false, dirs: false }
+  const base = { owner: 'root', group: 'root', mode: '750' }
+  const lines = (e: string, p = {}, b = {}) => preview(decode(e), { ...base, ...b }, { ...o, ...p }).split('\n').slice(3)
+  it('gives capital X where someone can already execute', () => {
+    expect(lines('user:amy:rX')).toEqual(['user::rwx', 'user:amy:r-x', 'group::r-x', 'mask::r-x', 'other::---'])
+    expect(lines('user:amy:rX', {}, { mode: '640' })).toContain('user:amy:r--')
+  })
+  it('copies the changed owner, group and other entries into a first default ACL', () => {
+    expect(lines('owning-group::rwx,user:amy:r:d', { dirs: true })).toEqual(['user::rwx', 'group::rwx', 'other::---', 'default:user::rwx', 'default:user:amy:r--', 'default:group::rwx', 'default:mask::rwx', 'default:other::---'])
+  })
+  it('shows what a mask leaves the owning group, and no mask without named entries', () => {
+    expect(lines('mask::r')).toContain('group::r-x\t#effective:r--')
+    expect(lines('other::r:d', { dirs: true }).some((l) => l.includes('mask'))).toBe(false)
+  })
+  it('refuses to remove entries that always exist, and restores with full paths', () => {
+    expect(check(decode('owner::'), { ...o, action: 'remove' }).some((x) => x.level === 'error')).toBe(true)
+    expect(commands(decode('user:amy:r'), o)).toContain('getfacl -R -p /srv/x')
+    expect(explainGetfacl('# flags: -s-')[0].meaning).toBe('Special bits: setgid (new items get this group)')
   })
 })

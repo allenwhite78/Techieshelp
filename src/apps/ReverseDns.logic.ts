@@ -3,7 +3,17 @@
  * PTR lookup for each IP, then the forward lookup of each PTR name, to see whether it comes back to the
  * same IP (forward-confirmed reverse DNS). Lookups use ./kit/doh.ts from the browser.
  */
+import type { Source } from './kit/sources'
 import { ipScope, normValue, parseIp, reverseName, type DohResult, type Ip } from './kit/doh'
+
+export const LAST_CHECKED = 'December 2026'
+export const STANDARDS = ['RFC 1035', 'RFC 3596']
+export const SOURCES: Source[] = [
+  { label: 'RFC 1035, section 3.5 (in-addr.arpa)', url: 'https://www.rfc-editor.org/rfc/rfc1035#section-3.5' },
+  { label: 'RFC 3596 (ip6.arpa and AAAA)', url: 'https://www.rfc-editor.org/rfc/rfc3596' },
+  { label: 'RFC 6890 (special-purpose addresses)', url: 'https://www.rfc-editor.org/rfc/rfc6890' },
+  { label: 'Google: email sender guidelines', url: 'https://support.google.com/a/answer/81126' },
+]
 
 export const MAX_IPS = 20
 export const MAX_PTRS = 3
@@ -47,7 +57,7 @@ export async function checkIp(input: string, ip: Ip | null, lookup: Lookup): Pro
   out.scope = scope
   if (scope !== 'public') {
     out.status = 'skipped'
-    out.notes.push(scope === 'private' ? 'A private address: its reverse DNS lives on your internal DNS, not the internet. Use “What you see” to check it.' : `This is a ${scope} address, so it has no public reverse DNS.`)
+    out.notes.push(scope === 'private' ? 'A private address: its reverse DNS lives on your internal DNS, not the internet. Use “What you see” to check it.' : `This is ${scope === 'other' ? 'a special-purpose address' : scope === 'cgnat' ? 'a carrier-grade NAT address' : `a ${scope} address`}, so it has no public reverse DNS.`)
     return out
   }
   const ptr = await lookup(reverseName(ip), 'PTR')

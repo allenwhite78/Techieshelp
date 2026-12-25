@@ -1,7 +1,8 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { SourceLinks } from './kit/sources'
 import { useLocalDraft } from './kit/local'
-import { DEFAULTS, check, explain, fstabLine, oneOff, setup, type Inputs } from './Fstab.logic'
+import { LAST_CHECKED, SOURCES, DEFAULTS, check, explain, fstabLine, oneOff, setup, type Inputs } from './Fstab.logic'
 
 const TOOL = 'fstab-mount-builder'
 
@@ -51,7 +52,7 @@ export default function Fstab(_: ToolProps) {
           <OutputBox tool={TOOL} label="Mount once without fstab" value={oneOff(i)} minRows={1} wrap />
         </>
       )}
-      <p className="note">Always run <span className="mono">findmnt --verify</span> or <span className="mono">mount -a</span> before rebooting: a bad fstab line without nofail can stop a server booting. Kept in this browser only.</p>
+      <p className="note">Always run <span className="mono">findmnt --verify</span> or <span className="mono">mount -a</span> before rebooting: a bad fstab line without nofail can stop a server booting. Kept in this browser only. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }
