@@ -93,4 +93,10 @@ describe('data quality rules', () => {
     expect(literal[1]).toBe('') // a raw string would keep both backslashes
     expect(JSON.parse(literal[2]!)).toBe('^[^@\\s]+@x$')
   })
+  it('keeps the schema in SQL, where it is part of the table name', () => {
+    const rules = parse('id: not_null').rules
+    expect(sqlScript('sales.orders', rules, 'postgres')).toContain('FROM sales.orders WHERE id IS NULL')
+    expect(dbt('sales.orders', rules)).toContain('- name: orders')
+    expect(soda('sales.orders', rules)).toContain('checks for orders:')
+  })
 })

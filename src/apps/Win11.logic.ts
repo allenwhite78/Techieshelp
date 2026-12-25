@@ -21,6 +21,8 @@ export function cpuSupport(cpu: string): { ok: boolean | null; why: string } {
     return { ok: false, why: `Intel ${gen}th generation Core is older than 8th generation` }
   }
   if ((m = c.match(/Core\s*([3579])\s+(\d{3})[A-Z]{0,2}/i))) return { ok: true, why: 'Intel Core (Series 1 or later)' }
+  // Microsoft's 25H2 list has the Intel Processor N90, N100 and N200 series.
+  if (/Intel.*\bN(?:9[57]|1[05]0|2[05]0)\b/i.test(c)) return { ok: true, why: 'Intel Processor N-series' }
   if ((m = c.match(/Xeon.*?(?:W-|E-|Silver|Gold|Platinum|Bronze)/i))) return { ok: null, why: 'Xeon: check the model against Microsoft’s Intel list (Skylake-SP and later are mostly supported)' }
   if ((m = c.match(/(Pentium|Celeron)\s*(?:Gold|Silver)?\s*([A-Z]?)(\d{4,5})/i))) {
     const num = Number(m[3])

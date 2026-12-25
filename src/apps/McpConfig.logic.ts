@@ -85,13 +85,17 @@ export function config(picks: Pick[], client: Client): string {
   return JSON.stringify({ mcpServers: servers }, null, 2) + '\n'
 }
 
-/** claude mcp add commands (Claude Code). */
+/**
+ * claude mcp add commands (Claude Code). Single quotes keep ${NAME} as a reference: in double quotes the shell would put
+ * the secret itself into .mcp.json, which is shared with the team. Checked with Claude Code 2.1.358.
+ */
+const shq = (a: string) => (/[^\w@%+=:,./~-]/.test(a) ? `'${a.replace(/'/g, `'\\''`)}'` : a)
 export function claudeCommands(picks: Pick[]): string {
   return picks.map((p) => {
     const name = slug(p.name || p.key), e = entry(p, 'claude-code') as { command?: string; args?: string[]; env?: Record<string, string>; url?: string; headers?: Record<string, string> }
-    if (e.url) return `claude mcp add --transport http ${name} ${e.url}${e.headers ? Object.entries(e.headers).map(([k, v]) => ` --header "${k}: ${v.replace(/\$\{(\w+)\}/, '$$$1')}"`).join('') : ''}`
-    const env = Object.entries(e.env ?? {}).map(([k]) => ` -e ${k}="$${k}"`).join('')
-    return `claude mcp add --scope project ${name}${env} -- ${e.command} ${(e.args ?? []).map((a) => (/\s|\$/.test(a) ? `"${a.replace(/\$\{(\w+)\}/, '$$$1')}"` : a)).join(' ')}`.trim()
+    if (e.url) return `claude mcp add --scope project --transport http ${name} ${shq(e.url)}${e.headers ? Object.entries(e.headers).map(([k, v]) => ` --header ${shq(`${k}: ${v}`)}`).join('') : ''}`
+    const env = Object.entries(e.env ?? {}).map(([k, v]) => ` -e ${shq(`${k}=${v}`)}`).join('')
+    return `claude mcp add --scope project ${name}${env} -- ${shq(e.command!)} ${(e.args ?? []).map(shq).join(' ')}`.trim()
   }).join('\n') + '\n'
 }
 

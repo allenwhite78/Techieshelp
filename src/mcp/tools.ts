@@ -9,6 +9,22 @@
  * to the tool page. New tools: add an entry here, or list the tool in ./coverage.ts with a reason.
  */
 import { z } from 'zod'
+import * as Mailbox from '../apps/MailboxChooser.logic'
+import * as Win11 from '../apps/Win11.logic'
+import * as Hybrid from '../apps/HybridBenefit.logic'
+import * as Rag from '../apps/RagPlanner.logic'
+import * as AiRoi from '../apps/AiRoi.logic'
+import * as IotCost from '../apps/IotCost.logic'
+import * as IotProtocol from '../apps/IotProtocol.data'
+import * as DataPattern from '../apps/DataPattern.data'
+import * as Retention from '../apps/Retention.logic'
+import * as DataQuality from '../apps/DataQuality.logic'
+import * as ObsCost from '../apps/ObsCost.logic'
+import * as DayRate from '../apps/DayRate.logic'
+import * as AiAct from '../apps/AiAct.logic'
+import * as Ndr from '../apps/MailFlow.ndr'
+import * as McpConfig from '../apps/McpConfig.logic'
+import * as Advisor from '../apps/kit/advisor'
 import * as Naming from '../apps/CloudNaming.logic'
 import * as Health from '../apps/HealthCheck.logic'
 import * as Spot from '../apps/SpotSavings.logic'
@@ -185,6 +201,27 @@ const vpnDh = z.union([z.literal(14), z.literal(19), z.literal(20), z.literal(21
 const vpnSide = z.object({ name: z.string().regex(/^[A-Za-z][\w-]{0,30}$/, 'letters, digits, hyphens and underscores'), platform: z.enum(Object.keys(Vpn.PLATFORMS) as [Vpn.Platform, ...Vpn.Platform[]]), publicIp: z.string(), networks: z.array(z.string()).min(1).max(20).describe('Networks behind this end, for example 10.10.0.0/16') })
 /** A parameter of an AI tool being defined (batch 6). */
 const aiParam = z.object({ name: z.string().min(1), type: z.enum(['string', 'integer', 'number', 'boolean']).default('string'), description: z.string().default(''), required: z.boolean().default(true), allowed: z.array(z.string()).default([]), min: z.number().optional().describe('Smallest number, or shortest length'), max: z.number().optional(), pattern: z.string().default(''), format: z.enum(['email', 'date', 'date-time', 'uri']).optional() })
+
+/** One optional answer per question of a "choose the best option" tool, and its ranked result (batch 7). */
+const camel = (id: string) => id.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
+const advisorInput = (qs: Advisor.Question[]) => Object.fromEntries(qs.map((q) => {
+  const one = z.enum(q.choices.map((c) => c.v) as [string, ...string[]])
+  const text = `${q.text} ${q.choices.map((c) => `${c.v} = ${c.label}`).join('; ')}`
+  return [camel(q.id), q.multi ? z.array(one).default([]).describe(text) : one.optional().describe(text)]
+}))
+function advise(qs: Advisor.Question[], cs: Advisor.Candidate[], a: Record<string, unknown>): string {
+  const answers: Advisor.Answers = Object.fromEntries(qs.map((q) => { const v = a[camel(q.id)]; return [q.id, Array.isArray(v) ? v as string[] : typeof v === 'string' ? [v] : []] }))
+  if (!Advisor.answeredCount(qs, answers)) return fail(`answer at least one question: ${qs.map((q) => camel(q.id)).join(', ')}`)
+  const all = Advisor.rank(cs, qs, answers)
+  const fit = all.filter((r) => !r.excluded), out = all.filter((r) => r.excluded)
+  if (!fit.length) return 'Every option is ruled out by these answers. Relax one of them.'
+  const skipped = qs.filter((q) => !answers[q.id].length)
+  return lines(...fit.slice(0, 3).map((r, i) => lines(`${i + 1}. ${r.candidate.name} (score ${r.score})`, `   ${r.candidate.summary}`, r.reasons.length > 0 && `   For: ${r.reasons.join('; ')}`, r.against.length > 0 && `   Against: ${r.against.join('; ')}`, r.candidate.watch?.length ? `   Watch for: ${r.candidate.watch.join('; ')}` : null)),
+    out.length > 0 && `\nRuled out: ${out.map((r) => `${r.candidate.name}${r.against.length ? ` (${r.against.join('; ')})` : ''}`).join(', ')}`,
+    skipped.length > 0 && `Not answered, so not counted: ${skipped.map((q) => camel(q.id)).join(', ')}`)
+}
+/** A yes/no list from a tool's own keys and labels, for example the AI Act's Annex III areas. */
+const keyList = (xs: readonly { key: string; label: string }[], what: string) => z.array(z.enum(xs.map((x) => x.key) as [string, ...string[]])).default([]).describe(`${what}: ${xs.map((x) => `${x.key} = ${x.label}`).join('; ')}`)
 
 function tool<S extends z.ZodRawShape>(t: { name: string; slug: string; title: string; description: string; input: S; run: (a: z.infer<z.ZodObject<S>>) => string | Promise<string> }): McpTool {
   return t as unknown as McpTool
@@ -2627,6 +2664,251 @@ export const MCP_TOOLS: McpTool[] = [
       const p: OtSeg.Plan = { site: a.site, zones: a.zones.map((z) => ({ id: z.name, name: z.name, level: z.level, sl: z.securityLevel, safety: z.safety })), assets: a.zones.flatMap((z) => z.assets.map((x) => ({ name: x, zone: z.name, kind: '' }))), flows: a.flows.map((f) => ({ from: f.from, to: f.to, proto: f.protocol, purpose: f.purpose })) }
       const found = OtSeg.analyse(p).map((f) => `${{ bad: 'FIX', warn: 'REVIEW', info: 'NOTE' }[f.level]}: ${f.text}`)
       return lines(a.output === 'findings' ? (found.length ? found.map((x) => `- ${x}`).join('\n') : 'No problems found in these flows.') : a.output === 'firewall' ? `${OtSeg.firewall(p)}${notes('Findings:', found)}` : OtSeg.document(p), '\nA planning aid, not a certified assessment. Have an OT engineer and the safety team review it, and test changes outside production.')
+    },
+  }),
+  tool({
+    name: 'choose_mailbox_type',
+    slug: 'mailbox-type-chooser',
+    title: 'Mailbox or group type',
+    description: 'Recommends a shared mailbox, Microsoft 365 group, distribution list, mail-enabled security group, dynamic distribution group or Team for a shared address, with the reasons and the PowerShell to create it.',
+    input: {
+      replyAsSharedAddress: z.boolean().default(false), sharedInbox: z.boolean().default(false).describe('Everyone works from one inbox'), calendar: z.boolean().default(false), files: z.boolean().default(false), chat: z.boolean().default(false),
+      externalSenders: z.boolean().default(false), grantsPermissions: z.boolean().default(false).describe('Also used to give access to resources'), automaticMembership: z.boolean().default(false).describe('Membership follows attributes such as department'), selfManaged: z.boolean().default(false), members: z.number().int().min(1).default(10),
+    },
+    run: (a) => {
+      const r = Mailbox.recommend({ replyAs: a.replyAsSharedAddress, sharedInbox: a.sharedInbox, calendar: a.calendar, files: a.files, chat: a.chat, external: a.externalSenders, permissions: a.grantsPermissions, autoMembership: a.automaticMembership, selfManaged: a.selfManaged, members: a.members })
+      const o = Mailbox.OPTIONS[r.best], next = r.ranked[1]
+      return lines(`Best fit: ${o.name}`, r.why[r.best].length > 0 && `Because ${r.why[r.best].join('; ')}.`, `Cost: ${o.cost}`, notes('Good:', o.pros), notes('Watch for:', o.cons), `\nNext best: ${Mailbox.OPTIONS[next].name} (score ${r.score[next]} against ${r.score[r.best]})`, `\nCreate it (example names; change them):\n${o.create}`)
+    },
+  }),
+  tool({
+    name: 'check_windows11_readiness',
+    slug: 'windows11-readiness',
+    title: 'Windows 11 readiness',
+    description: 'Checks devices against the Windows 11 hardware requirements (processor, TPM 2.0, Secure Boot, memory, storage) from their details or a CSV export, with the reason for each failure. Can also give the PowerShell that collects the details.',
+    input: {
+      devices: z.array(z.object({ name: z.string().default(''), processor: z.string(), tpm: z.string().default('').describe('For example 2.0, 1.2 or none'), secureBoot: z.string().default('').describe('yes, no, or empty if not known'), ramGB: z.number().min(0).default(0).describe('0 if not known'), diskGB: z.number().min(0).default(0).describe('0 if not known') })).max(500).default([]),
+      csv: z.string().max(200_000).default('').describe('Or a CSV with a header row: Name, Processor, TPM, SecureBoot, RAMGB, DiskGB'), collectScript: z.boolean().default(false).describe('Return the PowerShell to run on a device'),
+    },
+    run: (a) => {
+      if (a.collectScript && !a.devices.length && !a.csv) return Win11.POWERSHELL
+      const list: Win11.Device[] = a.devices.map((d) => ({ name: d.name, cpu: d.processor, tpm: d.tpm, secureBoot: d.secureBoot, ramGB: d.ramGB, diskGB: d.diskGB }))
+      if (a.csv) {
+        const p = Win11.parseFleet(a.csv, 5000)
+        if (p.error) return fail(p.error)
+        list.push(...p.devices)
+      }
+      if (!list.length) return fail('give devices or a CSV')
+      const res = list.map(Win11.checkDevice)
+      const n = (v: Win11.Verdict) => res.filter((r) => r.verdict === v).length
+      const word = { ready: 'READY', 'not-ready': 'NOT READY', check: 'CHECK' }
+      const shown = [...res].sort((x, y) => Number(x.verdict === 'ready') - Number(y.verdict === 'ready')).slice(0, 200)
+      const blank = list.filter((d) => !d.ramGB || !d.diskGB).length
+      return lines(`${res.length} device(s): ${n('ready')} ready, ${n('not-ready')} not ready, ${n('check')} to check`, ...shown.map((r, i) => `- ${r.device.name || `Device ${i + 1}`}: ${word[r.verdict]}${r.reasons.length ? `. ${r.reasons.join('. ')}` : ''}`), res.length > shown.length && `…and ${res.length - shown.length} more`, blank > 0 && `\nMemory or storage wasn’t given for ${blank} device(s), so it wasn’t checked there.`, '\nProcessors are matched by family. Confirm any doubt on Microsoft’s supported processor lists.', a.collectScript && `\n${Win11.POWERSHELL}`)
+    },
+  }),
+  tool({
+    name: 'estimate_hybrid_benefit',
+    slug: 'hybrid-benefit-calculator',
+    title: 'Azure Hybrid Benefit',
+    description: 'Works out the Windows Server and SQL Server core licences needed for Azure Hybrid Benefit on a set of VMs, how far the licences already owned stretch, and the monthly saving, with the Azure CLI commands to turn it on.',
+    input: {
+      vms: z.array(z.object({ name: z.string().min(1), vcpu: z.number().int().min(1).max(1000), count: z.number().int().min(1).default(1), hoursPerMonth: z.number().min(0).max(744).default(730), windows: z.boolean().default(true), sql: z.enum(['none', 'standard', 'enterprise']).default('none') })).min(1).max(200),
+      ownedWindowsCores: z.number().min(0).default(0).describe('Core licences with Software Assurance or a subscription'), ownedSqlStandardCores: z.number().min(0).default(0), ownedSqlEnterpriseCores: z.number().min(0).default(0),
+      windowsRate: z.number().min(0).default(Hybrid.DEFAULTS.winRate).describe('Licence cost per vCPU-hour in your region; the default is an example'), sqlStandardRate: z.number().min(0).default(Hybrid.DEFAULTS.sqlStdRate), sqlEnterpriseRate: z.number().min(0).default(Hybrid.DEFAULTS.sqlEntRate),
+    },
+    run: (a) => {
+      const r = Hybrid.calc({ vms: a.vms.map((v) => ({ name: v.name, vcpu: v.vcpu, count: v.count, hours: v.hoursPerMonth, os: v.windows ? 'windows' : 'linux', sql: v.sql })), winRate: a.windowsRate, sqlStdRate: a.sqlStandardRate, sqlEntRate: a.sqlEnterpriseRate, ownedWin: a.ownedWindowsCores, ownedSqlStd: a.ownedSqlStandardCores, ownedSqlEnt: a.ownedSqlEnterpriseCores, currency: '$' })
+      const need = (what: string, cores: number, short: number) => (cores ? `- ${what}: ${num(cores)} core licences needed, ${short ? `${num(short)} short` : 'covered'}` : null)
+      return lines('Licences', need('Windows Server', r.winNeeded, r.winShort), need('SQL Server Standard', r.stdNeeded, r.stdShort), need('SQL Server Enterprise', r.entNeeded, r.entShort), `\nSaving with the licences you own: ${usd(r.achievableMonthly)} a month, ${usd(r.achievableAnnual)} a year`, `Saving if every VM were covered: ${usd(r.maxMonthly)} a month`, '\n| VM | Windows cores | SQL cores | Most it could save a month |', '|---|---|---|---|', ...r.rows.map((v) => `| ${v.name} (${v.count} × ${v.vcpu} vCPU) | ${v.winCores} | ${v.sqlCores} | ${usd(v.winSave + v.sqlSave)} |`), '\nLicences have minimums per VM: 8 cores for Windows Server, 4 for SQL Server. Rates are examples in US dollars unless you gave your own.', `\n${Hybrid.commands()}`)
+    },
+  }),
+  tool({
+    name: 'plan_rag_system',
+    slug: 'rag-planner',
+    title: 'RAG size and cost',
+    description: 'Sizes a retrieval-augmented generation (RAG) system: number of chunks, embedding cost, vector storage and memory, tokens per question and monthly cost, with advice on chunk size, overlap and retrieval.',
+    input: {
+      documents: z.number().int().min(1).default(Rag.DEFAULTS.docs), pagesPerDocument: z.number().positive().default(Rag.DEFAULTS.pagesPerDoc), tokensPerPage: z.number().positive().default(Rag.DEFAULTS.tokensPerPage), chunkTokens: z.number().int().min(16).default(Rag.DEFAULTS.chunk), overlapTokens: z.number().int().min(0).default(Rag.DEFAULTS.overlap),
+      embedder: z.enum(Rag.EMBEDDERS.map((x) => x.key) as [string, ...string[]]).default(Rag.DEFAULTS.embedder).describe(Rag.EMBEDDERS.map((x) => `${x.key} = ${x.label}`).join('; ')), store: z.enum(Rag.STORES.map((x) => x.key) as [string, ...string[]]).default(Rag.DEFAULTS.store).describe(Rag.STORES.map((x) => `${x.key} = ${x.label}`).join('; ')),
+      model: z.enum(Rag.LLMS.map((x) => x.key) as [string, ...string[]]).default(Rag.DEFAULTS.llm).describe('Size of the answering model'), inputPricePerMillion: z.number().min(0).optional().describe('US dollars; overrides the example price'), outputPricePerMillion: z.number().min(0).optional(),
+      queriesPerMonth: z.number().min(0).default(Rag.DEFAULTS.queries), chunksRetrieved: z.number().int().min(1).max(200).default(Rag.DEFAULTS.topK), reranker: z.boolean().default(false), answerTokens: z.number().min(0).default(Rag.DEFAULTS.answerTokens), monthlyChangePercent: z.number().min(0).max(1000).default(Rag.DEFAULTS.churnPct),
+    },
+    run: (a) => {
+      if (a.overlapTokens >= a.chunkTokens) return fail('overlapTokens must be smaller than chunkTokens')
+      const e = Rag.EMBEDDERS.find((x) => x.key === a.embedder)!, st = Rag.STORES.find((x) => x.key === a.store)!, m = Rag.LLMS.find((x) => x.key === a.model)!
+      const i: Rag.Inputs = { ...Rag.DEFAULTS, docs: a.documents, pagesPerDoc: a.pagesPerDocument, tokensPerPage: a.tokensPerPage, chunk: a.chunkTokens, overlap: a.overlapTokens, embedder: e.key, embedPrice: e.pricePerM, dims: e.dims, store: st.key, storePrice: st.perGbMonth, churnPct: a.monthlyChangePercent, queries: a.queriesPerMonth, topK: a.chunksRetrieved, rerank: a.reranker, llm: m.key, inPrice: a.inputPricePerMillion ?? m.inPerM, outPrice: a.outputPricePerMillion ?? m.outPerM, context: m.context, answerTokens: a.answerTokens }
+      const p = Rag.plan(i)
+      return lines(`Chunks: ${num(p.chunks)} (${num(p.chunksPerDoc)} a document)`, `Vector store: ${num(p.storageGb, 2)} GB on disk, about ${num(p.ramGb, 2)} GB of memory for a fast index (${st.label})`, `Each question sends ${num(p.inputPerQuery)} tokens to the model, ${(p.contextShare * 100).toFixed(1)}% of its context`, `\nEmbedding everything once: ${Rag.usd(p.embedOnce)}`, `Each month: ${Rag.usd(p.monthly)}`, `- Answers: ${Rag.usd(p.llmMonthly)}`, `- Storage: ${Rag.usd(p.storageMonthly)}`, `- Embedding changes and questions: ${Rag.usd(p.embedMonthly + p.embedQuery)}`, p.perQuery > 0 && `A question costs about ${Rag.usd(p.perQuery)}`, notes('Advice:', Rag.advice(i, p)), `\n${st.note} Model prices are typical tiers, not quotes; checked ${Rag.LAST_CHECKED}.`)
+    },
+  }),
+  tool({
+    name: 'estimate_ai_roi',
+    slug: 'ai-roi-calculator',
+    title: 'AI assistant return on investment',
+    description: 'Estimates cost, value, payback and break-even time saved for an AI assistant rollout such as Microsoft 365 Copilot or Claude Team, allowing for slow adoption and for time saved that never turns into value, and shows which assumptions matter most.',
+    input: {
+      product: z.enum(AiRoi.PRESETS.map((x) => x.key) as [string, ...string[]]).optional().describe(`Fills in the list price: ${AiRoi.PRESETS.map((x) => `${x.key} = ${x.label}`).join('; ')}`), pricePerUserMonth: z.number().min(0).optional().describe('Needed if there is no product'), currency: z.enum(['£', '$', '€']).default('£').describe('For every figure'),
+      users: z.number().int().min(1), adoptionPercent: z.number().min(0).max(100).default(60).describe('Weekly active users once settled'), rampMonths: z.number().min(0).max(60).default(6), hoursSavedPerWeek: z.number().min(0).max(40).default(1.5).describe('Per active user'), valuePercent: z.number().min(0).max(100).default(50).describe('Share of time saved that becomes useful work'),
+      hourlyCost: z.number().min(0).describe('Salary plus on-costs, per hour'), weeksPerYear: z.number().min(1).max(52).default(46), oneOffCosts: z.number().min(0).default(0), runningCostsPerYear: z.number().min(0).default(0), months: z.number().int().min(1).max(120).default(36),
+    },
+    run: (a) => {
+      const preset = AiRoi.PRESETS.find((x) => x.key === a.product)
+      if (!preset && a.pricePerUserMonth === undefined) return fail('give a product or a pricePerUserMonth')
+      if (preset && preset.currency !== a.currency && a.pricePerUserMonth === undefined) return fail(`${preset.label} is listed in ${preset.currency}. Set currency to ${preset.currency}, or give pricePerUserMonth in ${a.currency}`)
+      const own = a.pricePerUserMonth !== undefined
+      const s: AiRoi.Inputs = { preset: own ? '' : preset!.key, currency: a.currency, price: a.pricePerUserMonth ?? preset!.price, users: a.users, adoption: a.adoptionPercent, ramp: a.rampMonths, hours: a.hoursSavedPerWeek, realise: a.valuePercent, rate: a.hourlyCost, weeks: a.weeksPerYear, oneOff: a.oneOffCosts, ongoing: a.runningCostsPerYear, horizon: a.months }
+      const r = AiRoi.summary(s), m = (v: number) => AiRoi.fmtMoney(v, a.currency)
+      return lines(`Over ${a.months} months: costs ${m(r.totalCost)}, value ${m(r.totalValue)}, net ${m(r.net)} (${Math.round(r.roi * 100)}% return)`, r.payback ? `Pays back in month ${r.payback}` : `Doesn’t pay back within ${a.months} months`, Number.isFinite(r.breakEvenHours) ? `Break-even: each active user must save ${num(r.breakEvenHours, 2)} hours a week (${num(r.breakEvenMinsPerDay)} minutes a day)` : 'Break-even can’t be worked out: nobody is active, or time saved has no value', Number.isFinite(r.costPerActive) && `Cost for each active user: ${a.currency}${r.costPerActive.toFixed(2)} a month`, notes('What moves the result most (each changed by 25%):', AiRoi.tornado(s).slice(0, 4).map((t) => `${t.label}: ${m(Math.min(t.lo, t.hi))} to +${m(Math.max(t.lo, t.hi))}`)), ...issueLines(AiRoi.checks(s)), preset && !own && `\nPrice: ${preset.note} Checked ${AiRoi.LAST_CHECKED}.`)
+    },
+  }),
+  tool({
+    name: 'compare_iot_platform_cost',
+    slug: 'iot-platform-cost',
+    title: 'IoT platform cost',
+    description: 'Compares the monthly cost of AWS IoT Core and Azure IoT Hub for a fleet of devices, from message count and size, twins or shadows and rules, with the right IoT Hub tier and ways to pay less.',
+    input: {
+      devices: z.number().int().min(1), messagesPerDeviceDay: z.number().min(0).describe('Sent by each device'), messageKB: z.number().positive().default(0.5), commandsPerDeviceDay: z.number().min(0).default(0).describe('Sent to each device'), twinUpdatesPerDeviceDay: z.number().min(0).default(0).describe('Device twin or shadow operations'), twinKB: z.number().positive().default(1),
+      connectedMinutesPerDay: z.number().min(0).max(1440).default(1440), percentThroughRules: z.number().min(0).max(100).default(100), actionsPerRule: z.number().min(0).max(100).default(1), awsBasicIngest: z.boolean().default(false),
+    },
+    run: (a) => {
+      const s: IotCost.Inputs = { ...IotCost.DEFAULTS, devices: a.devices, d2c: a.messagesPerDeviceDay, sizeKb: a.messageKB, c2d: a.commandsPerDeviceDay, twin: a.twinUpdatesPerDeviceDay, twinKb: a.twinKB, minutes: a.connectedMinutesPerDay, rules: a.percentThroughRules, actions: a.actionsPerRule, basicIngest: a.awsBasicIngest }
+      const c = IotCost.compare(s), b = c.a.best, u = IotCost.usd
+      return lines(`AWS IoT Core: ${u(c.w.total)} a month (${u(c.perDeviceAws)} a device)`, `- Connections ${u(c.w.conn)}, messages ${u(c.w.messaging)}, shadows ${u(c.w.shadow)}, rules ${u(c.w.rules)}`, b ? `Azure IoT Hub: ${u(b.monthly)} a month (${u(c.perDeviceAzure)} a device) on ${b.units} × ${b.label}` : 'Azure IoT Hub: no single hub is big enough; split the fleet across hubs', '\n| IoT Hub tier | Units | A month | |', '|---|---|---|---|', ...c.a.rows.map((r) => `| ${r.label} | ${r.units} | ${u(r.monthly)} | ${r.ok ? (r === b ? 'cheapest that fits' : 'fits') : r.why} |`), notes('Advice:', IotCost.advice(s)), `\nUS list prices, checked ${IotCost.LAST_CHECKED}. Storage and processing after the platform are extra.`)
+    },
+  }),
+  tool({
+    name: 'choose_iot_protocol',
+    slug: 'iot-protocol-selector',
+    title: 'IoT radio and network choice',
+    description: 'Ranks Wi-Fi, HaLow, Bluetooth LE, Zigbee, Thread, Z-Wave, LoRaWAN, NB-IoT, LTE-M, LTE Cat 1 and Ethernet for a device, from range, power, data and other needs, with the reasons and what to watch for.',
+    input: advisorInput(IotProtocol.QUESTIONS),
+    run: (a) => { const r = advise(IotProtocol.QUESTIONS, IotProtocol.CANDIDATES, a); return r.startsWith('Error:') ? r : `${r}\n\nChecked ${IotProtocol.LAST_CHECKED}.` },
+  }),
+  tool({
+    name: 'choose_data_integration_pattern',
+    slug: 'data-pattern-advisor',
+    title: 'Data integration pattern',
+    description: 'Ranks ways to move data (scheduled batch, incremental loads, change data capture, streaming, APIs, webhooks, file transfer, federation, data sharing, reverse ETL) for one source, from freshness, change, volume and team needs.',
+    input: advisorInput(DataPattern.QUESTIONS),
+    run: (a) => advise(DataPattern.QUESTIONS, DataPattern.CANDIDATES, a),
+  }),
+  tool({
+    name: 'build_retention_schedule',
+    slug: 'data-retention-planner',
+    title: 'Data retention schedule',
+    description: 'Builds a UK data retention schedule from a list of datasets, with the legal or usual period and its source, checks periods against legal minimums, and writes the deletion or anonymisation SQL and S3 or Azure lifecycle rules.',
+    input: {
+      organisation: z.string().default(''), owner: z.string().default(''), database: z.enum(['postgres', 'snowflake', 'sqlserver', 'bigquery']).default('postgres'), graceDays: z.number().int().min(0).max(365).default(30), scotland: z.boolean().default(false),
+      datasets: z.array(z.object({ name: z.string().min(1).regex(/^[^\r\n]*$/, 'one line'), category: z.enum(Retention.CATEGORIES.map((c) => c.id) as [string, ...string[]]).describe(Retention.CATEGORIES.map((c) => `${c.id} = ${c.label}`).join('; ')), location: z.string().default('').describe('schema.table, s3://bucket/prefix/ or an Azure blob URL'), dateColumn: z.string().regex(/^\w*$/, 'a column name').default(''), months: z.number().int().min(0).max(1200).default(0).describe('0 uses the usual period'), action: z.enum(['delete', 'anonymise', 'archive', 'review']).default('delete'), personalColumns: z.array(z.string().regex(/^\w+$/, 'a column name')).default([]), reason: z.string().default('') })).min(1).max(100),
+      output: z.enum(['schedule', 'sql', 'lifecycle', 'csv', 'checks']).default('schedule'),
+    },
+    run: (a) => {
+      const p: Retention.Plan = { org: a.organisation, owner: a.owner, dialect: a.database, graceDays: a.graceDays, scotland: a.scotland, datasets: a.datasets.map((d) => ({ ...d, personalColumns: d.personalColumns.join(', ') })) }
+      const s3 = Retention.s3Lifecycle(p), az = Retention.azureLifecycle(p)
+      const body = a.output === 'schedule' ? Retention.markdown(p) : a.output === 'csv' ? Retention.csv(p) : a.output === 'sql' ? Retention.sql(p) : a.output === 'lifecycle' ? ([...s3.map((x) => `S3 bucket ${x.bucket}:\n${x.json}`), ...az.map((x) => `Azure storage account ${x.account}:\n${x.json}`)].join('\n\n') || 'No S3 or Azure blob locations that are deleted or archived automatically.') : null
+      return lines(body, ...issueLines(Retention.checks(p)), '\nA starting point for your data protection lead, not legal advice. Check legal holds and test on a copy before anything is deleted.')
+    },
+  }),
+  tool({
+    name: 'build_data_quality_rules',
+    slug: 'data-quality-rules',
+    title: 'Data quality rules',
+    description: 'Turns short rules, one line per column, into dbt tests, Great Expectations, Soda checks or SQL, says which important checks are missing, and can test the rules on a small CSV or JSON sample or suggest rules from it.',
+    input: {
+      table: z.string().regex(/^[A-Za-z_][\w.]*$/, 'a table name, such as sales.orders'), rules: z.string().max(20_000).default('').describe(`One line per column, "column: check, check [warn]". Checks: ${DataQuality.HELP.map(([k, v]) => `${k} = ${v}`).join('; ')}`),
+      sample: z.string().max(200_000).default('').describe('Optional CSV or JSON rows; leave out personal data'), database: z.enum(['postgres', 'snowflake', 'bigquery', 'sqlserver']).default('postgres'), output: z.enum(['dbt', 'great-expectations', 'soda', 'sql', 'test-sample', 'suggest']).default('dbt'),
+    },
+    run: (a) => {
+      if (a.output === 'suggest') return a.sample.trim() ? DataQuality.suggest(a.sample) || 'No rules could be suggested from this sample.' : fail('give a sample to suggest rules from')
+      const p = DataQuality.parse(a.rules)
+      if (p.errors.length) return fail(p.errors.join('; '))
+      if (!p.rules.length) return fail('give at least one rule, such as "order_id: not_null, unique"')
+      if (a.output === 'test-sample') {
+        if (!a.sample.trim()) return fail('give a sample to test')
+        const r = DataQuality.run(a.sample, p.rules)
+        if (r.errors.length) return fail(r.errors.join('; '))
+        return lines(`${r.rows} row(s): ${r.results.filter((x) => x.status === 'pass').length} passed, ${r.results.filter((x) => x.status === 'fail').length} failed, ${r.results.filter((x) => x.status === 'skip').length} skipped`, ...r.results.map((x) => `- ${x.status.toUpperCase()}${x.status === 'fail' && x.severity === 'warn' ? ' (warn only)' : ''}: ${x.column}, ${x.check}${x.failures ? `: ${x.failures} row(s), such as ${x.examples.join(', ')}` : ''}${x.note ? ` (${x.note})` : ''}`), ...issueLines(DataQuality.advice(p, a.database, r.columns)))
+      }
+      const body = a.output === 'dbt' ? DataQuality.dbt(a.table, p.rules) : a.output === 'great-expectations' ? DataQuality.gx(a.table, p.rules, a.database) : a.output === 'soda' ? DataQuality.soda(a.table, p.rules) : DataQuality.sqlScript(a.table, p.rules, a.database)
+      return lines(body, ...issueLines(DataQuality.advice(p, a.database)))
+    },
+  }),
+  tool({
+    name: 'estimate_observability_cost',
+    slug: 'observability-cost',
+    title: 'Observability cost',
+    description: 'Estimates the monthly cost of logs, metrics and traces on Datadog, New Relic, Grafana Cloud, Amazon CloudWatch and Azure Monitor from the same volumes, line by line, with ways to send less.',
+    input: {
+      hosts: z.number().int().min(0), apmHosts: z.number().int().min(0).default(0).describe('Hosts with application tracing'), logsGBPerDay: z.number().min(0), logsIndexedPercent: z.number().min(0).max(100).default(30), averageLogBytes: z.number().min(50).default(600), logRetentionDays: z.number().int().min(1).max(3650).default(30),
+      metricSeries: z.number().int().min(0).default(0), tracesPerDay: z.number().min(0).default(0), averageTraceKB: z.number().min(0).default(8), tracesKeptPercent: z.number().min(0).max(100).default(20), fullUsers: z.number().int().min(0).default(1), breakdown: z.boolean().default(false),
+    },
+    run: (a) => {
+      const u: ObsCost.Usage = { hosts: a.hosts, apmHosts: a.apmHosts, logsGbDay: a.logsGBPerDay, indexedPct: a.logsIndexedPercent, avgLogBytes: a.averageLogBytes, logRetentionDays: a.logRetentionDays, series: a.metricSeries, tracesPerDay: a.tracesPerDay, avgTraceKb: a.averageTraceKB, sampledPct: a.tracesKeptPercent, fullUsers: a.fullUsers }
+      const q = [...ObsCost.quotes(u)].sort((x, y) => x.total - y.total)
+      return lines('| Platform | A month |', '|---|---|', ...q.map((x) => `| ${x.name} | ${ObsCost.usd(x.total)} |`), ...(a.breakdown ? q.map((x) => `\n${x.name}\n${x.lines.map((l) => `- ${l.item}: ${ObsCost.usd(l.cost)} (${l.detail})`).join('\n')}`) : []), notes('What each price assumes:', q.map((x) => `${x.name}: ${x.note}`)), ...issueLines(ObsCost.tips(u)), `\nUS list prices, checked ${ObsCost.LAST_CHECKED}. The platforms differ in what they include, so the cheapest isn’t always the best value.`)
+    },
+  }),
+  tool({
+    name: 'compare_day_rate_salary',
+    slug: 'day-rate-salary-converter',
+    title: 'Day rate and salary',
+    description: `Compares a UK contractor day rate through a limited company, an umbrella company and as a sole trader with a permanent salary: take-home pay, tax and the matching salary, for the ${DayRate.TAX_YEAR} tax year. Can also find the day rate that matches a salary.`,
+    input: {
+      dayRate: z.number().positive().optional(), matchSalary: z.number().positive().optional().describe('Find the day rate worth the same as this permanent salary'), billedDays: z.number().min(1).max(366).default(DayRate.DEFAULTS.days), directorSalary: z.number().min(0).default(DayRate.DEFAULTS.salary), expenses: z.number().min(0).default(DayRate.DEFAULTS.expenses).describe('A year'), companyPension: z.number().min(0).default(0).describe('Paid by the limited company, a year'), profitDrawnPercent: z.number().min(0).max(100).default(100),
+      umbrellaFeePerWeek: z.number().min(0).default(DayRate.DEFAULTS.margin), umbrellaPensionPercent: z.number().min(0).max(50).default(0), permanentPensionPercent: z.number().min(0).max(50).default(DayRate.DEFAULTS.permPension).describe('Paid by a permanent employer'), permanentBenefits: z.number().min(0).default(0).describe('Yearly value of other benefits'),
+    },
+    run: (a) => {
+      if (a.dayRate === undefined && a.matchSalary === undefined) return fail('give a dayRate, a matchSalary or both')
+      const s: DayRate.Inputs = { rate: a.dayRate ?? 0, days: a.billedDays, salary: a.directorSalary, expenses: a.expenses, erPension: a.companyPension, draw: a.profitDrawnPercent, margin: a.umbrellaFeePerWeek, eePension: a.umbrellaPensionPercent, permPension: a.permanentPensionPercent, benefits: a.permanentBenefits, target: a.matchSalary ?? 0 }
+      const g = DayRate.gbp
+      return lines(a.dayRate !== undefined && lines(`£${num(a.dayRate, 2)} a day for ${a.billedDays} days: ${g(a.dayRate * a.billedDays)} a year\n`, '| Way of working | Take-home | Pension | Left in company | Tax and NI | Matching salary |', '|---|---|---|---|---|---|', ...DayRate.compare(s).map(({ r, equiv, totalTax }) => `| ${r.label} | ${g(r.takeHome)} | ${g(r.pension)} | ${g(r.retained)} | ${g(totalTax)} | ${g(equiv)} |`), notes('Notes:', DayRate.notes(s))),
+        a.matchSalary !== undefined && `\nTo match a ${g(a.matchSalary)} salary: ${g(DayRate.rateFor(a.matchSalary, s, 'limited'))} a day through a limited company, ${g(DayRate.rateFor(a.matchSalary, s, 'umbrella'))} through an umbrella, ${g(DayRate.rateFor(a.matchSalary, s, 'sole'))} as a sole trader`,
+        `\nEngland, Wales and Northern Ireland rates for ${DayRate.TAX_YEAR}, checked ${DayRate.LAST_CHECKED}. An estimate, not tax advice; IR35 status depends on the contract and how the work is done.`)
+    },
+  }),
+  tool({
+    name: 'classify_ai_act_risk',
+    slug: 'eu-ai-act-classifier',
+    title: 'EU AI Act classification',
+    description: 'Classifies an AI system under the EU AI Act (outside, prohibited, high-risk, transparency duties or minimal risk) from answers about its use, with the reasons, obligations, article numbers and dates, including the 2026 Omnibus changes.',
+    input: {
+      name: z.string().default(''), purpose: z.string().default(''), role: z.enum(['provider', 'deployer', 'importer', 'distributor']).default('deployer').describe(AiAct.ROLES.map((r) => `${r.key} = ${r.hint}`).join('; ')),
+      isAiSystem: z.boolean().default(true), linkToEU: z.boolean().default(true).describe('On the EU market, used in the EU, or its output is'), exclusion: z.enum(['none', 'military', 'research', 'personal']).default('none').describe('Only if used solely for that purpose'),
+      prohibited: keyList(AiAct.PROHIBITED, 'Practices it matches'), safetyComponent: z.boolean().default(false).describe('A product, or safety part of one, that needs third-party assessment under the EU laws in Annex I'), highRiskAreas: keyList(AiAct.ANNEX_III, 'Annex III areas it is used in'),
+      exceptions: keyList(AiAct.DEROGATION, 'Article 6(3) conditions it meets'), profilesPeople: z.boolean().default(false), transparency: keyList(AiAct.TRANSPARENCY, 'What it does'), generalPurposeModel: z.enum(['no', 'gpai', 'systemic']).default('no').describe('You provide a general-purpose AI model, or one with systemic risk'),
+    },
+    run: (a) => lines(AiAct.record({ name: a.name, purpose: a.purpose, role: a.role, isAi: a.isAiSystem, eu: a.linkToEU, excluded: a.exclusion, prohibited: a.prohibited, annexI: a.safetyComponent, annexIII: a.highRiskAreas, derogation: a.exceptions, profiling: a.profilesPeople, transparency: a.transparency, gpai: a.generalPurposeModel }).trimEnd(), `\nChecked ${AiAct.LAST_CHECKED}. A first assessment, not legal advice.`),
+  }),
+  tool({
+    name: 'decode_email_bounce',
+    slug: 'mail-flow-troubleshooter',
+    title: 'Email bounce decoder',
+    description: 'Explains an email bounce message (non-delivery report) or a status code such as 5.7.509: what it means, whether it is permanent, who has to fix it and how. Covers Exchange Online, Gmail and the standard codes.',
+    input: { bounce: z.string().min(3).max(50_000).describe('The code, or the diagnostic part of the message. Leave out names and addresses') },
+    run: (a) => {
+      const bare = /^\s*#?([245]\.\d{1,3}\.\d{1,3})\s*$/.exec(a.bounce)
+      const codes = bare ? [Ndr.decodeCode(bare[1])] : Ndr.parseNdr(a.bounce).codes
+      if (!codes.length) return 'No status code found. Paste the part headed "Diagnostic information for administrators", or a code such as 5.7.1.'
+      return codes.slice(0, 5).map((d) => lines(`${d.smtp && d.smtp !== d.status ? `${d.smtp} ` : ''}${d.status}: ${d.specific?.title ?? d.generic}`, `${d.permanent ? 'Permanent: it won’t be retried.' : 'Temporary: the server normally keeps trying.'}`, d.specific ? `Meaning: ${d.specific.meaning}` : `Area: ${d.subject}`, d.specific && `Fix: ${d.specific.fix}`, d.specific && Ndr.WHO_LABEL[d.specific.who])).join('\n\n')
+    },
+  }),
+  tool({
+    name: 'build_mcp_config',
+    slug: 'mcp-config-builder',
+    title: 'MCP client configuration',
+    description: 'Writes the configuration that connects MCP servers to Claude Desktop, Claude Code, VS Code or Grok Build (formerly Cursor), with secrets as environment variable references, and says what each server can reach and how risky the mix is. Never put a real token in the input.',
+    input: {
+      client: z.enum(['claude-desktop', 'claude-code', 'vscode', 'cursor']).describe('cursor = Grok Build'),
+      servers: z.array(z.object({ type: z.enum(McpConfig.SERVERS.map((s) => s.key) as [string, ...string[]]), name: z.string().regex(/^[\w -]*$/, 'letters, numbers, spaces and hyphens').default(''), folders: z.string().default('').describe('filesystem: allowed folders, space-separated'), repository: z.string().default('').describe('git: path'), command: z.string().default('').describe('custom-stdio'), args: z.string().default('').describe('custom-stdio, space-separated'), secretVariable: z.string().regex(/^([A-Za-z_]\w*)?$/, 'the variable’s name, not its value').default('').describe('custom-stdio: name of the environment variable'), url: z.string().regex(/^(https?:\/\/[^\s"'`$\\;|&<>]+)?$/, 'a web address').default('').describe('custom-http') })).min(1).max(20),
+    },
+    run: (a) => {
+      const need = a.servers.map((s) => (s.type === 'filesystem' && !s.folders ? 'filesystem needs folders' : s.type === 'git' && !s.repository ? 'git needs a repository' : s.type === 'custom-stdio' && !s.command ? 'custom-stdio needs a command' : s.type === 'custom-http' && !s.url ? 'custom-http needs a url' : '')).filter(Boolean)
+      if (need.length) return fail(need.join('; '))
+      const picks: McpConfig.Pick[] = a.servers.map((s) => ({ key: s.type, name: s.name, values: { paths: s.folders, repo: s.repository, command: s.command, args: s.args, envName: s.secretVariable, url: s.url } }))
+      const c = McpConfig.CLIENTS[a.client], defs = [...new Set(a.servers.map((s) => s.type))].map((k) => McpConfig.SERVERS.find((x) => x.key === k)!)
+      const env = [...new Set([...defs.flatMap((d) => d.fields.filter((f) => f.secret && f.env).map((f) => f.env!)), ...a.servers.map((s) => s.secretVariable).filter(Boolean)])]
+      return lines(`${c.label}: ${c.file}`, c.note, '', McpConfig.config(picks, a.client).trimEnd(), a.client === 'claude-code' && `\nOr:\n${McpConfig.claudeCommands(picks).trimEnd()}`, env.length > 0 && `\n${a.client === 'claude-desktop' ? 'Replace these placeholders in the file yourself' : 'Set these environment variables yourself'}: ${env.join(', ')}. Don’t give their values to an assistant.`, notes('What each can reach:', defs.map((d) => `${d.label} (${d.risk} risk): ${d.access} ${d.advice}`)), notes('Warnings:', McpConfig.warnings(picks)), `\nChecked ${McpConfig.LAST_CHECKED}.`)
     },
   }),
 ]

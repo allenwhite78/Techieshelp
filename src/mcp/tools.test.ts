@@ -27,6 +27,21 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   it_product_lifecycle: [{ product: 'PostgreSQL' }, ['PostgreSQL', 'Dates as of']],
   redact_text: [{ text: 'Jo Bloggs (jo.bloggs@contoso.com) asked about NI QQ 12 34 56 C.', always: ['Jo Bloggs'] }, ['[PERSON-1]', '[EMAIL-1]', 'Checked: no redacted value']],
   standardise_values: [{ values: ['13/04/2026', '3 May 2026', 'soon'], kind: 'date' }, ['2 of 3 value(s) fit, read day first', '13/04/2026 -> 2026-04-13', 'soon -> unchanged']],
+  choose_mailbox_type: [{ replyAsSharedAddress: true, sharedInbox: true }, ['Best fit: Shared mailbox', 'New-Mailbox -Shared']],
+  check_windows11_readiness: [{ devices: [{ name: 'PC1', processor: 'Intel Core i5-7500', tpm: '2.0', secureBoot: 'yes', ramGB: 8, diskGB: 256 }, { name: 'PC2', processor: 'Intel Core i7-8650U', tpm: '2.0', secureBoot: 'yes', ramGB: 16, diskGB: 512 }] }, ['1 ready, 1 not ready', 'PC1: NOT READY', 'PC2: READY']],
+  estimate_hybrid_benefit: [{ vms: [{ name: 'Web', vcpu: 4, count: 6 }], ownedWindowsCores: 24 }, ['48 core licences needed, 24 short', 'licenseType=Windows_Server']],
+  plan_rag_system: [{ documents: 1000 }, ['Chunks: 9,000 (9 a document)', '3,000 tokens']],
+  estimate_ai_roi: [{ product: 'm365-ent', users: 200, hourlyCost: 32 }, ['Pays back in month', 'Break-even']],
+  compare_iot_platform_cost: [{ devices: 2000, messagesPerDeviceDay: 288, commandsPerDeviceDay: 2 }, ['AWS IoT Core: $', '2 × Standard S1', '| Free | 73 | $0 |']],
+  choose_iot_protocol: [{ range: 'site', power: 'years' }, ['1. LoRaWAN', 'Ruled out: Bluetooth Low Energy', 'Not answered']],
+  choose_data_integration_pattern: [{ direction: 'in', source: 'db', latency: 'minutes', changes: 'all', sourceLoad: 'fragile' }, ['1. Change data capture']],
+  build_retention_schedule: [{ owner: 'DPO', datasets: [{ name: 'Invoices', category: 'vat', location: 'fin.invoices', dateColumn: 'issued_at', action: 'archive' }] }, ['| Invoices | VAT records and invoices | 6 years |', 'not legal advice']],
+  build_data_quality_rules: [{ table: 'sales.orders', rules: 'order_id: not_null, unique', output: 'sql' }, ['FROM sales.orders WHERE order_id IS NULL', 'No freshness check']],
+  estimate_observability_cost: [{ hosts: 40, logsGBPerDay: 20 }, ['Datadog', 'Azure Monitor', 'list prices']],
+  compare_day_rate_salary: [{ dayRate: 500, matchSalary: 75000 }, ['£110,000 a year', 'Umbrella company', 'To match a £75,000 salary']],
+  classify_ai_act_risk: [{ name: 'Screening', highRiskAreas: ['employment'], profilesPeople: true }, ['High-risk', 'Art. 26(7)']],
+  decode_email_bounce: [{ bounce: '550 5.7.509 Access denied' }, ['DMARC rejected', 'The sender’s email admin']],
+  build_mcp_config: [{ client: 'claude-code', servers: [{ type: 'github' }] }, ['"Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}"', "--header 'Authorization: Bearer ${GITHUB"]],
   name_azure_resources: [{ workload: 'payments', environment: 'prod', resources: ['rg', 'st', 'vm'] }, ['`rg-payments-prod-uks-001`', '`stpaymentsproduks001`', 'PROBLEM: 24 characters; the limit is 15']],
   plan_health_checks: [{ platform: 'aws-nlb', protocol: 'tcp', port: 443, intervalSeconds: 5, timeoutSeconds: 3 }, ['dropped after 13 to 18 s', 'aws elbv2 modify-target-group', 'WARN: A TCP check']],
   estimate_spot_savings: [{ workloads: [{ name: 'ETL', kind: 'batch', instances: 10, hourlyPrice: 1, hoursPerMonth: 100, checkpoints: true }, { name: 'SQL', kind: 'database', instances: 1, hourlyPrice: 1 }] }, ['from $1,730 on demand', '| ETL | good |', '| SQL | avoid | $730 | not counted |']],
@@ -180,6 +195,19 @@ describe('batch 6 refuses what won’t work', () => {
     expect(await call('build_cloud_budget', { cloud: 'gcp', name: 'a', amount: 1, startMonth: '2027-01', format: 'bicep' })).toMatch(/Bicep is Azure only/)
     expect(await call('estimate_query_cost', { tables: [{ name: 'a', gb: 1, format: 'csv', columns: 1, daysOfData: 1 }], queries: [{ name: 'q', table: 'b', daysRead: 1, runsPerDay: 1 }] })).toMatch(/isn’t in the tables: a/)
     expect(await call('allocate_kubernetes_cost', { nodePools: [{ nodes: 1, vcpu: 1, memoryGiB: 1, hourlyPrice: 1 }], namespaces: 'nothing here' })).not.toMatch(/NaN/)
+  })
+})
+
+describe('batch 7 says what is missing', () => {
+  const call = (name: string, args: Record<string, unknown>) => { const t = MCP_TOOLS.find((x) => x.name === name)!; return t.run(z.object(t.input).parse(args)) }
+  it('asks for it instead of guessing', async () => {
+    expect(await call('choose_iot_protocol', {})).toMatch(/^Error: answer at least one question: range, /)
+    expect(await call('estimate_ai_roi', { product: 'claude-team', users: 5, hourlyCost: 30 })).toMatch(/^Error: Claude Team .* listed in \$/)
+    expect(await call('compare_day_rate_salary', {})).toMatch(/^Error: give a dayRate/)
+    expect(await call('build_mcp_config', { client: 'vscode', servers: [{ type: 'git' }] })).toBe('Error: git needs a repository')
+    expect(await call('build_data_quality_rules', { table: 'a', rules: 'x: nonsense' })).toMatch(/^Error: .*Unknown check/)
+    expect(await call('decode_email_bounce', { bounce: 'hello there' })).toMatch(/^No status code found/)
+    await expect(async () => call('build_mcp_config', { client: 'claude-code', servers: [{ type: 'custom-http', url: 'https://x.example/$(id)' }] })).rejects.toThrow()
   })
 })
 

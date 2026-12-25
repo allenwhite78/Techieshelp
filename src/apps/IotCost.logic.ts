@@ -106,4 +106,4 @@ export function advice(s: Inputs): string[] {
   return out
 }
 
-export const usd = (n: number) => (!Number.isFinite(n) ? '–' : n >= 1000 ? `$${Math.round(n).toLocaleString('en-US')}` : n >= 1 ? `$${n.toFixed(2)}` : `$${n.toFixed(3)}`)
+export const usd = (n: number) => (!Number.isFinite(n) ? '–' : n === 0 ? '$0' : n >= 1000 ? `$${Math.round(n).toLocaleString('en-US')}` : n >= 1 ? `$${n.toFixed(2)}` : `$${n.toFixed(3)}`)
