@@ -28,26 +28,26 @@ export const MCP_EXCLUDED: Record<string, string> = {
 /** Suitable for MCP and not added yet: added in batches. Never add new tools here. */
 export const MCP_BACKLOG: string[] = [
   'cloud-service-selector', 'ha-dr-planner', 'database-storage-selector', 'integration-pattern-advisor', 'iam-blueprint-generator',
-  'cloud-naming-generator', 'well-architected-checklist',
+  'well-architected-checklist',
   'incident-response-playbooks', 'compliance-readiness-mapper',
   'json-yaml-formatter', 'm365-license-matrix', 'conditional-access-planner',
   'phishing-triage-checklist', 'security-policy-generator', 'wifi-planner', 'gpo-intune-mapper', 'teams-policy-comparer', 'sharepoint-permission-planner',
-  'mail-flow-troubleshooter', 'intune-compliance-baseline', 'copilot-readiness-checklist', 'm365-governance-generator', 'tag-strategy-builder',
-  'idle-resource-finder', 'k8s-cost-estimator', 'budget-alert-generator', 'saas-spend-tracker', 'nfr-builder',
+  'mail-flow-troubleshooter', 'intune-compliance-baseline', 'copilot-readiness-checklist', 'm365-governance-generator', 
+  'idle-resource-finder', 'saas-spend-tracker', 'nfr-builder',
   'tech-debt-register', 'architecture-principles', 'hld-generator', 'vendor-security-questionnaire',
-  'dpia-screening', 'jml-access-checklist', 'vpn-tunnel-builder', 'rack-elevation-planner', 'load-balancer-health-check-planner',
+  'dpia-screening', 'jml-access-checklist', 'rack-elevation-planner', 
   'purview-label-planner', 'mailbox-type-chooser', 'windows11-readiness',
-  'hybrid-benefit-calculator', 'spot-savings-estimator',   'rag-planner', 'ai-model-selector', 'ai-roi-calculator', 'agent-instructions-builder', 'mcp-config-builder', 'it-prompt-library',
-  'tool-schema-builder', 'ai-acceptable-use-policy', 'eu-ai-act-classifier', 'ai-vendor-questionnaire', 'prompt-injection-tests', 'ai-paste-redactor',
+  'hybrid-benefit-calculator', 'rag-planner', 'ai-model-selector', 'ai-roi-calculator', 'agent-instructions-builder', 'mcp-config-builder', 'it-prompt-library',
+  'ai-acceptable-use-policy', 'eu-ai-act-classifier', 'ai-vendor-questionnaire', 'prompt-injection-tests', 'ai-paste-redactor',
   'iot-platform-cost', 'iot-protocol-selector',
-  'mqtt-topic-designer', 'iot-provisioning-helper', 'ot-segmentation-planner',
-  'psti-readiness', 'query-cost-estimator', 'partitioning-planner', 'data-pattern-advisor',
-  'data-quality-rules', 'data-product-canvas', 'data-retention-planner', 'integration-retry-builder', 'file-format-comparer',
+  'iot-provisioning-helper', 
+  'psti-readiness', 'data-pattern-advisor',
+  'data-quality-rules', 'data-product-canvas', 'data-retention-planner', 
   'kb-article-builder',
-  'root-cause-worksheet', 'service-catalogue-entry', 'alert-rule-builder', 'observability-cost',
-  'golden-signals-dashboard', 'synthetic-check-planner', 'it-budget-planner', 'it-strategy-on-a-page',
+  'root-cause-worksheet', 'service-catalogue-entry', 'observability-cost',
+  'golden-signals-dashboard', 'it-budget-planner', 'it-strategy-on-a-page',
   'day-rate-salary-converter', 'cert-path-planner', 'skills-matrix', 'interview-question-bank', 'contract-renewal-calendar',
 ]
 
 /** The backlog size when the MCP server launched; the test fails if the list grows. */
-export const MCP_BACKLOG_MAX = 82
+export const MCP_BACKLOG_MAX = 66

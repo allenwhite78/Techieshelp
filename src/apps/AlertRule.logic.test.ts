@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_RULE, azure, checks, cloudwatch, prometheus } from './AlertRule.logic'
+import { DEFAULT_RULE, azure, checks, cloudwatch, prometheus, azureTiming, PRESETS } from './AlertRule.logic'
 
 describe('alert rules', () => {
   it('writes a Prometheus rule', () => {
@@ -35,5 +35,13 @@ describe('alert rules', () => {
     expect(w).toMatch(/runbook/)
     expect(w).toMatch(/cause, not a symptom/)
     expect(w).toMatch(/team label/)
+  })
+})
+
+describe('Azure Monitor commands', () => {
+  it('uses only the aggregations the CLI takes, and windows metric alerts allow', () => {
+    for (const p of PRESETS.filter((x) => x.key !== 'disk')) expect(azure({ ...DEFAULT_RULE, preset: p.key, op: p.op, threshold: p.threshold, forMin: p.forMin })).toMatch(/--condition "(avg|min|max|total|count) [\s\S]*--window-size (1|5|15|30|60|360|720|1440)m --evaluation-frequency (1|5|15|30|60)m/)
+    expect(azureTiming({ forMin: 10, evalMin: 1 })).toEqual({ window: 15, every: 1 })
+    expect(azureTiming({ forMin: 5, evalMin: 10 })).toEqual({ window: 5, every: 5 })
   })
 })
