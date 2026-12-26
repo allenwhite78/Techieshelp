@@ -54,3 +54,8 @@ node_modules/
 /public/templates/
 packages/mcp/dist/
 /public/engines/
+
+# Shorts pipeline: tools, frames and finished videos (video/README.md)
+/video/.cache/
+/video/out/
+__pycache__/
