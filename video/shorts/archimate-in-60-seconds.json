@@ -1,0 +1,307 @@
+{
+  "slug": "archimate-in-60-seconds",
+  "title": [
+    "ArchiMate",
+    "in 60 seconds"
+  ],
+  "voice": "bm_george",
+  "speed": 1.1,
+  "model": {
+    "template": "am-layered-view"
+  },
+  "opening": "finished",
+  "thumbnail": 5,
+  "floors": [
+    {
+      "id": "business",
+      "label": "Business layer",
+      "slots": [
+        "customer",
+        "claimSvc",
+        "process"
+      ]
+    },
+    {
+      "id": "application",
+      "label": "Application layer",
+      "slots": [
+        "data",
+        "app",
+        "appSvc"
+      ]
+    },
+    {
+      "id": "technology",
+      "label": "Technology layer",
+      "slots": [
+        "techSvc",
+        "node",
+        "db"
+      ]
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "say": "How do you show a business, its software and its servers in one picture?",
+      "source": [
+        "/walkthroughs/request-through-all-layers"
+      ]
+    },
+    {
+      "id": "name",
+      "say": "ArchiMate. Three layers, one model.",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes"
+      ],
+      "pause": 0.45
+    },
+    {
+      "id": "business",
+      "say": "At the top, business.",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes"
+      ],
+      "floor": "business"
+    },
+    {
+      "id": "served",
+      "say": "A customer is served by claims handling.",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes",
+        "studio:am-layered-view"
+      ],
+      "show": {
+        "customer": "customer",
+        "claimSvc": "claims"
+      }
+    },
+    {
+      "id": "process",
+      "say": "The process, handle claim, realises that service.",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes",
+        "studio:am-layered-view"
+      ],
+      "show": {
+        "process": "process"
+      },
+      "draw": {
+        "process>claimSvc": "realises"
+      },
+      "pause": 0.45
+    },
+    {
+      "id": "application",
+      "say": "In the middle, applications.",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes"
+      ],
+      "floor": "application"
+    },
+    {
+      "id": "data",
+      "say": "The claims system uses the claim data,",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes",
+        "studio:am-layered-view"
+      ],
+      "show": {
+        "app": "claims system",
+        "data": "claim data"
+      }
+    },
+    {
+      "id": "registration",
+      "say": "and offers claim registration, which serves the process above.",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes",
+        "studio:am-layered-view"
+      ],
+      "show": {
+        "appSvc": "claim reg"
+      },
+      "draw": {
+        "appSvc>process": "serves"
+      },
+      "pause": 0.4
+    },
+    {
+      "id": "technology",
+      "say": "At the bottom, technology.",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes"
+      ],
+      "floor": "technology"
+    },
+    {
+      "id": "server",
+      "say": "An application server, with PostgreSQL inside,",
+      "source": [
+        "/walkthroughs/archimate-in-5-minutes",
+        "studio:am-layered-view"
+      ],
+      "show": {
+        "node": "application",
+        "db": "PostgreSQL"
+      }
+    },
+    {
+      "id": "database",
+      "say": "provides the database service behind the claims system.",
+      "source": [
+        "studio:am-layered-view"
+      ],
+      "show": {
+        "techSvc": "database"
+      },
+      "draw": {
+        "techSvc>app": "behind"
+      },
+      "pause": 0.5
+    },
+    {
+      "id": "square",
+      "say": "Square corners: who acts, or what's acted on.",
+      "source": [
+        "/cheat-sheets/archimate-notation"
+      ],
+      "heading": {
+        "text": "Square corners",
+        "sub": "Who acts, or what’s acted on"
+      },
+      "focus": "square"
+    },
+    {
+      "id": "rounded",
+      "say": "Rounded corners: behaviour, what gets done.",
+      "source": [
+        "/cheat-sheets/archimate-notation"
+      ],
+      "heading": {
+        "text": "Rounded corners",
+        "sub": "What gets done"
+      },
+      "focus": "rounded",
+      "pause": 0.45
+    },
+    {
+      "id": "read",
+      "say": "Now read it from the bottom up.",
+      "source": [
+        "/cheat-sheets/archimate-notation"
+      ],
+      "heading": {
+        "text": "Read it bottom-up"
+      }
+    },
+    {
+      "id": "chain",
+      "say": "Technology serves applications. Applications serve the business. And the business serves the customer.",
+      "source": [
+        "/cheat-sheets/archimate-notation",
+        "/walkthroughs/archimate-in-5-minutes"
+      ],
+      "focus": [
+        {
+          "at": "Technology",
+          "elements": [
+            "node",
+            "db",
+            "techSvc"
+          ],
+          "relations": [
+            "node>db",
+            "node>techSvc",
+            "techSvc>app"
+          ]
+        },
+        {
+          "at": "applications#2",
+          "elements": [
+            "app",
+            "data",
+            "appSvc"
+          ],
+          "relations": [
+            "app>data",
+            "app>appSvc",
+            "appSvc>process"
+          ]
+        },
+        {
+          "at": "And the",
+          "elements": [
+            "process",
+            "claimSvc",
+            "customer"
+          ],
+          "relations": [
+            "process>claimSvc",
+            "claimSvc>customer"
+          ]
+        }
+      ],
+      "pause": 0.5
+    },
+    {
+      "id": "version",
+      "say": "That's ArchiMate 3.2. In version 4, layers become domains.",
+      "source": [
+        "/cheat-sheets/archimate-4-notation"
+      ],
+      "heading": {
+        "text": "ArchiMate 3.2",
+        "sub": "In version 4, layers become domains"
+      },
+      "pause": 0.4
+    },
+    {
+      "id": "end",
+      "say": "Get the ArchiMate notation cheat sheet at techieshelp.com.",
+      "source": [
+        "/cheat-sheets/archimate-notation"
+      ]
+    }
+  ],
+  "endCard": {
+    "kicker": "Free cheat sheet",
+    "title": [
+      "ArchiMate",
+      "notation"
+    ]
+  },
+  "upload": {
+    "title": "ArchiMate in 60 seconds: business, apps and servers in one picture",
+    "description": "How do you show a business, its software and its servers in one picture? ArchiMate: three layers, one model. A quick 3D tour of the layers, the shapes and how to read them from the bottom up.",
+    "links": [
+      {
+        "label": "Free ArchiMate cheat sheet",
+        "path": "/cheat-sheets/archimate-notation"
+      },
+      {
+        "label": "Step-by-step walkthrough",
+        "path": "/walkthroughs/archimate-in-5-minutes"
+      },
+      {
+        "label": "Draw your own in your browser, free",
+        "path": "/diagram-studio"
+      }
+    ],
+    "hashtags": [
+      "#ArchiMate",
+      "#EnterpriseArchitecture",
+      "#Shorts"
+    ],
+    "tags": [
+      "ArchiMate",
+      "ArchiMate 3.2",
+      "ArchiMate tutorial",
+      "enterprise architecture",
+      "solution architecture",
+      "TOGAF",
+      "architecture diagram",
+      "Techies Help"
+    ]
+  }
+}
