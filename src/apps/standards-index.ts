@@ -26,6 +26,11 @@ import { STANDARDS as Timestamp } from './Timestamp.logic'
 import { STANDARDS as Logrotate } from './Logrotate.logic'
 import { STANDARDS as Fstab } from './Fstab.logic'
 import { STANDARDS as SshConfig } from './SshConfig.logic'
+import { STANDARDS as TlsConfig } from './TlsConfig.logic'
+import { STANDARDS as SecurityHeaders } from './SecurityHeaders.logic'
+import { STANDARDS as Dockerfile } from './Dockerfile.logic'
+import { STANDARDS as DockerCompose } from './DockerCompose.logic'
+import { STANDARDS as K8sYaml } from './K8sYaml.logic'
 import { STANDARDS as Sudoers } from './Sudoers.logic'
 import { STANDARDS as Systemd } from './Systemd.logic'
 import { STANDARDS as ReverseDns } from './ReverseDns.logic'
@@ -55,6 +60,11 @@ export const TOOL_STANDARDS: Record<string, string[]> = {
   'logrotate-generator': Logrotate,
   'fstab-mount-builder': Fstab,
   'ssh-config-builder': SshConfig,
+  'tls-config-generator': TlsConfig,
+  'security-headers': SecurityHeaders,
+  'dockerfile-generator': Dockerfile,
+  'docker-compose-builder': DockerCompose,
+  'kubernetes-yaml-generator': K8sYaml,
   'sudoers-builder': Sudoers,
   'systemd-generator': Systemd,
   'reverse-dns-checker': ReverseDns,

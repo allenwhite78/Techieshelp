@@ -9,7 +9,7 @@ describe('Docker Compose builder', () => {
     expect(y.name).toBe('shop')
     expect(y.services.web.build).toBe('.')
     expect(y.services.web.depends_on).toEqual({ db: { condition: 'service_healthy' }, redis: { condition: 'service_healthy' } })
-    expect(y.services.db.healthcheck.test).toEqual(['CMD-SHELL', 'pg_isready -U app -d app'])
+    expect(y.services.db.healthcheck.test).toEqual(['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U app -d app'])
     expect(Object.keys(y.volumes)).toEqual(['pgdata', 'redisdata'])
     expect(y.services.web.deploy.resources.limits.memory).toBe('512M')
     expect(check(SAMPLE).filter((i) => i.level === 'error')).toEqual([])
@@ -34,5 +34,14 @@ describe('Docker Compose builder', () => {
     expect(parsePort('3000')).toEqual({ ip: undefined, host: undefined, container: '3000' })
     expect(parsePort('abc')).toBeNull()
     expect(envVars(SAMPLE)).toEqual(['POSTGRES_PASSWORD'])
+  })
+
+  it('warns about a lone $, keeps Windows paths whole and quotes yes', () => {
+    const s = { ...emptyService('a'), image: 'x:1', env: 'A=yes\nP=pa$word', volumes: 'C:\\data:/data' }
+    expect(check([s]).some((w) => w.msg.includes('$$'))).toBe(true)
+    expect(check([{ ...s, env: 'P=pa$$word\nQ=${Q}' }]).some((w) => w.msg.includes('$$'))).toBe(false)
+    const out = generate([s], 'demo')
+    expect(out).toContain('"yes"')
+    expect(out).not.toMatch(/^volumes:/m)
   })
 })

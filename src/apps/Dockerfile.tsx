@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
-import { Check, Field, OutputBox, Segmented, ToolBar, useDebounced, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, DOCKERIGNORE, ENTRIES, LINT_SAMPLE, VERSIONS, generate, lint, type Inputs, type Stack } from './Dockerfile.logic'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, useDebounced, useUrlState, type ToolProps } from './kit'
+import { DEFAULTS, DOCKERIGNORE, ENTRIES, LAST_CHECKED, LINT_SAMPLE, SOURCES, VERSIONS, generate, lint, type Inputs, type Stack } from './Dockerfile.logic'
 
 const TOOL = 'dockerfile-generator'
 const STACKS: { value: Stack; label: string }[] = [{ value: 'node', label: 'Node.js' }, { value: 'python', label: 'Python' }, { value: 'dotnet', label: '.NET' }, { value: 'go', label: 'Go' }, { value: 'java', label: 'Java' }, { value: 'static', label: 'Static site' }]
@@ -30,7 +30,7 @@ export default function Dockerfile({ query }: ToolProps) {
           {(stack === 'node' || stack === 'dotnet') && <Check label={stack === 'node' ? 'Distroless runtime image' : 'Chiseled (distroless) runtime image'} checked={s.distroless} onChange={(v) => set({ distroless: v })} hint="No shell or package manager in production: smaller and fewer CVEs, harder to debug" />}
           <OutputBox tool={TOOL} label="Dockerfile" value={generate(i)} filename="Dockerfile" minRows={18} />
           <OutputBox tool={TOOL} label=".dockerignore" value={DOCKERIGNORE} filename=".dockerignore" minRows={6} />
-          <p className="note">Dependencies are installed before the source is copied, so code changes don’t re-download packages. Cache mounts need BuildKit (the default in current Docker). Pin base images to a digest in production and rebuild regularly for security fixes.</p>
+          <p className="note">Dependencies are installed before the source is copied, so code changes don’t re-download packages. Cache mounts need BuildKit (the default in current Docker). Pin base images to a digest in production and rebuild regularly for security fixes. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
         </>
       ) : (
         <>
