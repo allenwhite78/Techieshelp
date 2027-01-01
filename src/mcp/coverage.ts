@@ -22,31 +22,30 @@ export const MCP_EXCLUDED: Record<string, string> = {
   'web-serial-terminal': 'Needs the browser’s Web Serial API and a connected device.',
   'ble-explorer': 'Needs the browser’s Web Bluetooth API and a nearby device.',
   'architecture-diagram-generator': 'A visual editor; text exports (Mermaid, ArchiMate exchange) will come with Diagram Studio.',
+  'prompt-injection-tests': 'Its output is prompt injection text. Returned to an AI assistant, those test messages could be followed or blocked instead of saved.',
   'archimate-4-converter': 'Reads whole model files with the browser’s XML parser; the MCP package has no XML parser and models are too large to pass as tool arguments.',
 }
 
 /** Suitable for MCP and not added yet: added in batches. Never add new tools here. */
 export const MCP_BACKLOG: string[] = [
-  'cloud-service-selector', 'ha-dr-planner', 'database-storage-selector', 'integration-pattern-advisor', 'iam-blueprint-generator',
+  'cloud-service-selector', 'database-storage-selector', 'integration-pattern-advisor', 'iam-blueprint-generator',
   'well-architected-checklist',
   'incident-response-playbooks', 'compliance-readiness-mapper',
   'json-yaml-formatter', 'm365-license-matrix', 'conditional-access-planner',
-  'phishing-triage-checklist', 'security-policy-generator', 'wifi-planner', 'gpo-intune-mapper', 'teams-policy-comparer', 'sharepoint-permission-planner',
-  'intune-compliance-baseline', 'copilot-readiness-checklist', 'm365-governance-generator',
-  'idle-resource-finder', 'saas-spend-tracker', 'nfr-builder',
-  'tech-debt-register', 'architecture-principles', 'hld-generator', 'vendor-security-questionnaire',
-  'dpia-screening', 'jml-access-checklist', 'rack-elevation-planner',
-  'purview-label-planner',
-  'ai-model-selector', 'agent-instructions-builder', 'it-prompt-library',
-  'ai-acceptable-use-policy', 'ai-vendor-questionnaire', 'prompt-injection-tests', 'ai-paste-redactor',
+  'phishing-triage-checklist', 'security-policy-generator', 'gpo-intune-mapper', 'sharepoint-permission-planner',
+  'copilot-readiness-checklist',
+  'idle-resource-finder', 'saas-spend-tracker',
+  'tech-debt-register', 'architecture-principles',
+  'rack-elevation-planner',
+  'ai-model-selector', 'it-prompt-library',
+  'ai-paste-redactor',
   'iot-provisioning-helper',
-  'psti-readiness',
-  'data-product-canvas',
-  'kb-article-builder',
+ 
+ 
   'root-cause-worksheet', 'service-catalogue-entry',
-  'golden-signals-dashboard', 'it-budget-planner', 'it-strategy-on-a-page',
+  'it-budget-planner', 'it-strategy-on-a-page',
   'cert-path-planner', 'skills-matrix', 'interview-question-bank', 'contract-renewal-calendar',
 ]
 
 /** The backlog size when the MCP server launched; the test fails if the list grows. */
-export const MCP_BACKLOG_MAX = 51
+export const MCP_BACKLOG_MAX = 32

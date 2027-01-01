@@ -78,7 +78,7 @@ export function fmtMinutes(m: number): string {
   if (m < 60) return `${Math.round(m)} min`
   if (m < 1440) { const h = m / 60; return `${Number.isInteger(h) ? h : h.toFixed(1)} h` }
   const d = m / 1440
-  return `${Number.isInteger(d) ? d : d.toFixed(1)} days`
+  return d === 1 ? '1 day' : `${Number.isInteger(d) ? d : d.toFixed(1)} days`
 }
 
 /** Parse "15m", "4h", "2d", "30s", "0" or a plain number of minutes. */
@@ -109,4 +109,4 @@ export function downtime(availability: number): { year: number; month: number; w
   return { year: down * 525_600, month: down * 43_800, week: down * 10_080 } // minutes
 }
 
-export const nines = (a: number) => (a >= 1 ? '∞' : (-Math.log10(1 - a)).toFixed(1))
+export const nines = (a: number) => (a >= 1 ? '∞' : (Math.floor(-Math.log10(1 - a) * 10 + 1e-6) / 10).toFixed(1))

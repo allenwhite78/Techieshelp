@@ -43,6 +43,7 @@ export type Spec = {
   dfs: boolean
   share6: number // % of clients that support 6 GHz
 }
+export const DEFAULTS: Spec = { region: 'uk', gen: 'wifi6e', env: 'open', floors: 2, areaPerFloor: 1200, coverageM2: 0, users: 220, devicesPerUser: 2, concurrency: 60, mbpsPerDevice: 4, clientsPerRadio: 40, band24: true, band5: true, band6: true, width5: 40, width6: 80, dfs: true, share6: 40 }
 
 // ── Channels ────────────────────────────────────────────────────────────────
 

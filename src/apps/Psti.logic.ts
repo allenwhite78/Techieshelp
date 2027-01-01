@@ -207,10 +207,10 @@ export function disclosure(s: Spec): string {
 export function securityTxt(s: Spec): string {
   const exp = new Date(Date.now() + 365 * 86400000).toISOString().replace(/\.\d+Z$/, '.000Z')
   return [
-    `Contact: ${s.contact.includes('@') ? `mailto:${s.contact}` : s.contact || 'mailto:security@example.com'}`,
+    `Contact: ${/^[^:/\s]+@/.test(s.contact) ? `mailto:${s.contact}` : s.contact || 'mailto:security@example.com'}`,
     `Expires: ${exp}`,
     'Preferred-Languages: en',
-    'Policy: https://www.example.com/security/vulnerability-disclosure',
+    '# Add your published disclosure policy here, for example: Policy: https://www.example.com/security/vulnerability-disclosure',
   ].join('\n')
 }
 
@@ -223,7 +223,7 @@ export function gapReport(s: Spec): string {
   const L = [`# PSTI readiness: ${[s.brand, s.product, s.model].filter(Boolean).join(' ') || 'product'}`, '', `Scope: ${scope(s).why}`, '']
   L.push('## Legal requirements (must fix before UK sale)', '')
   if (!sum.legalGaps.length) L.push('No gaps recorded.')
-  for (const x of sum.legalGaps) L.push(`- [${x.status === 'partly' ? 'Partly' : 'Missing'}] ${x.g.title}: ${x.i.text}`)
+  for (const x of sum.legalGaps) L.push(`- [${x.status === 'partly' ? 'Partly' : x.status === 'no' ? 'Missing' : 'Not assessed'}] ${x.g.title}: ${x.i.text}`)
   L.push('', '## Wider ETSI EN 303 645 provisions (good practice)', '')
   if (!sum.etsiGaps.length) L.push('No gaps recorded.')
   for (const x of sum.etsiGaps) L.push(`- [${x.status === 'partly' ? 'Partly' : x.status === 'no' ? 'Missing' : 'Not assessed'}] ${x.g.title} (${x.g.ref}): ${x.i.text}`)

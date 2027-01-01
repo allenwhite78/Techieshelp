@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { parse } from 'yaml'
 import { DEFAULTS, alerts, checks, dashboard, promql, queries } from './GoldenSignals.logic'
 
 describe('golden signals', () => {
@@ -35,5 +36,10 @@ describe('golden signals', () => {
     expect(checks(DEFAULTS)[0].level).toBe('ok')
     expect(checks({ ...DEFAULTS, window: '1m', scrape: 30 }).some((a) => /fewer than four samples/.test(a.text))).toBe(true)
     expect(checks({ ...DEFAULTS, window: 'five' }).some((a) => /isn’t a Prometheus duration/.test(a.text))).toBe(true)
+  })
+  it('stays valid YAML with an awkward service name, and fires when there are no metrics at all', () => {
+    const y = parse(alerts({ ...DEFAULTS, service: 'a b: "c"' })) as { groups: { rules: { labels: { service: string } }[] }[] }
+    expect(y.groups[0].rules[0].labels.service).toBe('a b: c')
+    expect(alerts(DEFAULTS)).toContain('or vector(0)) == 0')
   })
 })

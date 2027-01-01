@@ -28,4 +28,9 @@ describe('joiner, mover, leaver checklist', () => {
     expect(ps).toContain("displayName eq 'O''Brien''s Team'")
     expect(markdown({ ...DEFAULTS, stage: 'mover' })).toContain('# Mover checklist')
   })
+  it('asks for the permissions it uses, and escapes $ in values', () => {
+    expect(powershell({ ...DEFAULTS, stage: 'joiner', role: 'contractor' })).toContain('User-LifeCycleInfo.ReadWrite.All')
+    expect(powershell(DEFAULTS)).not.toContain('left Contoso')
+    expect(powershell({ ...DEFAULTS, upn: 'a$b@contoso.com' })).toContain('a`$b@contoso.com')
+  })
 })

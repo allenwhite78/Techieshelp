@@ -1,14 +1,9 @@
 'use client'
 import { useState } from 'react'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { LEVELS, PLATFORM_LABELS, platforms, policyName, settings, toJson, toMarkdown, toPowerShell, validate, type Level, type Platform } from './IntuneCompliance.logic'
+import { DEFAULTS, LEVELS, PLATFORM_LABELS, platforms, policyName, settings, toJson, toMarkdown, toPowerShell, validate, type Level, type Platform } from './IntuneCompliance.logic'
 
 const TOOL = 'intune-compliance-baseline'
-const DEFAULTS = {
-  level: 'standard' as Level, windows: true, macos: true, ios: true, android: true,
-  winOs: '10.0.19045', macOs: '15.0', iosOs: '18.0', androidOs: '13.0', graceHours: 24, mde: false, prefix: 'CP',
-}
-
 export default function IntuneCompliance({ query }: ToolProps) {
   const [s, set, reset] = useUrlState(DEFAULTS, query)
   const [format, setFormat] = useState<'ps' | 'json' | 'md'>('ps')

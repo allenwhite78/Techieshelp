@@ -24,6 +24,12 @@ export type Spec = {
   guestExpiryDays: number
 }
 
+export const SAMPLE: Spec = {
+  org: 'Contoso', tenant: 'contoso', prefix: 'GRP-[Department]-', suffix: '', blockedWords: 'CEO, Payroll, HR, Legal', creation: 'group', creatorsGroup: 'Teams Creators',
+  guests: 'allow', guestOwners: false, expiryDays: 365, expiryContact: 'it-team@contoso.com', minOwners: 2, labels: true, guidelinesUrl: '',
+  sharing: 'ExternalUserSharingOnly', defaultLink: 'Direct', guestExpiryDays: 90,
+}
+
 export const ATTRIBUTES = ['Department', 'Company', 'Office', 'StateOrProvince', 'CountryOrRegion', 'Title']
 
 export const SHARING_LABELS: Record<Sharing, string> = {
@@ -93,7 +99,7 @@ export function toPowerShell(s: Spec): string {
   ]
   if (s.creation === 'group') lines.push(
     `$creators = (Invoke-MgGraphRequest -Uri "https://graph.microsoft.com/v1.0/groups?\`$filter=displayName eq '${s.creatorsGroup.trim()}'").value | Select-Object -First 1`,
-    "if (-not $creators) { throw 'Group not found: ${s.creatorsGroup.trim()}' }",
+    `if (-not $creators) { throw 'Group not found: ${s.creatorsGroup.trim()}' }`,
     "$values += @{ name = 'GroupCreationAllowedGroupId'; value = $creators.id }",
   )
   lines.push(

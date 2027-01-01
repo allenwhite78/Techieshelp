@@ -40,4 +40,8 @@ describe('M365 governance generator', () => {
     expect(md).toContain('Only members of **Teams Creators**')
     expect(md).not.toMatch(/\n\n\n/)
   })
+  it('names the group in the error, not the code', () => {
+    expect(toPowerShell(base)).toContain("throw 'Group not found: Teams Creators'")
+    expect(toPowerShell(base)).not.toContain('${s.')
+  })
 })

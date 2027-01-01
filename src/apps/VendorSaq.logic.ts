@@ -29,7 +29,7 @@ export function tier(p: Profile): { tier: Tier; why: string[] } {
   if (p.volume === 'large' && dataScore >= 2) { score += 1; why.push('holds a large volume of records') }
   if (p.service === 'managed') score += 1
   const t: Tier = score >= 5 ? 3 : score >= 2 ? 2 : 1
-  if (!why.length) why.push('low data sensitivity, no access to our systems and low criticality')
+  if (!why.length) why.push(t === 1 ? 'has low data sensitivity, little access to our systems and low criticality' : 'handles some of our data or supports work we rely on')
   return { tier: t, why }
 }
 

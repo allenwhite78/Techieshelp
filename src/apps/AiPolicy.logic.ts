@@ -128,7 +128,7 @@ export function policy(s: Spec): string {
   L.push('Personal data about customers, colleagues or anyone else may only be used in tools marked as allowing it, and only the minimum needed for the task. Never enter special category data (health, ethnicity, religion, sexual orientation and similar) unless the tool is approved for Restricted data and a data protection impact assessment covers the use.', '')
   L.push('## 6. Human review', '', 'A person with the right knowledge must review AI output before it is used for:', '', ...pick(REVIEW, s.review).map((x) => `- ${x}`), '', 'Check facts, figures, names, quotes and references against a reliable source: AI tools can produce confident, plausible errors.', '')
   if (s.disclose.length) L.push('## 7. Being open about AI use', '', 'Tell people when AI has been used for:', '', ...pick(DISCLOSE, s.disclose).map((x) => `- ${x}`), '', 'A short line such as “This reply was drafted with AI and checked by our team” is enough.', '')
-  L.push(`## ${s.disclose.length ? 8 : 7}. Not allowed`, '', 'You must not:', '', ...pick(PROHIBITED, s.prohibited).map((x) => `- ${x}`), '- Use AI to produce content that is unlawful, harassing, discriminatory or that breaches our other policies', '')
+  L.push(`## ${s.disclose.length ? 8 : 7}. Not allowed`, '', 'These are not allowed:', '', ...pick(PROHIBITED, s.prohibited).map((x) => `- ${x}`), '- Using AI to produce content that is unlawful, harassing, discriminatory or that breaches our other policies', '')
   let n = s.disclose.length ? 9 : 8
   L.push(`## ${n++}. AI agents and automation`, '', AGENTS[s.agents], '')
   L.push(`## ${n++}. Intellectual property and confidentiality`, '', '- Do not enter information that belongs to customers, suppliers or partners unless your agreement with them allows it.', '- Check AI-generated code for licence issues and security flaws as you would any other code; do not accept large blocks you do not understand.', '- Do not ask AI tools to reproduce copyrighted material such as articles, books or song lyrics.', `- Content you create with AI for ${org} belongs to ${org} in the same way as other work.`, '')
@@ -147,7 +147,7 @@ export function summary(s: Spec): string {
   L.push('- Check everything AI produces before you use it; you are responsible for it')
   if (s.review.length) L.push(`- Get a person to review it before it is used for: ${pick(REVIEW, s.review).map((x) => x.replace(/ \(.*\)$/, '').toLowerCase()).join('; ')}`)
   if (s.disclose.length) L.push('- Say when AI wrote or made something customers or the public will see')
-  L.push(`- Report mistakes and concerns to ${s.contact || '[contact]'} straight away`, '', '**Don’t**', '')
+  L.push(`- Report mistakes and concerns to ${s.contact || '[contact]'} straight away`, '', '**Not allowed**', '')
   for (const p of pick(PROHIBITED, s.prohibited)) L.push(`- ${p.replace(/^./, (c) => c)}`)
   const max = ok.map((t) => `${t.name}: up to ${clsLabel(t.maxData)}`)
   if (max.length) L.push('', '**What data can go where**', '', ...max.map((m) => `- ${m}`))

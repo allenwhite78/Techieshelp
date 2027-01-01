@@ -149,6 +149,25 @@ import * as Toil from '../apps/Toil.logic'
 import * as UnitCost from '../apps/UnitEconomics.logic'
 import * as SlaOla from '../apps/SlaOla.logic'
 import * as DataContract from '../apps/DataContract.logic'
+import * as HaDr from '../apps/HaDrPlanner.logic'
+import * as Wifi from '../apps/WifiPlanner.logic'
+import * as TeamsPol from '../apps/TeamsPolicy.logic'
+import { SETTINGS as TEAMS_SETTINGS } from '../apps/TeamsPolicy.data'
+import * as IntuneComp from '../apps/IntuneCompliance.logic'
+import * as M365Gov from '../apps/M365Governance.logic'
+import * as Nfr from '../apps/Nfr.logic'
+import * as Hld from '../apps/Hld.logic'
+import * as Dpia from '../apps/Dpia.logic'
+import * as Jml from '../apps/Jml.logic'
+import * as Purview from '../apps/Purview.logic'
+import * as AgentDocs from '../apps/AgentInstructions.logic'
+import * as AiUse from '../apps/AiPolicy.logic'
+import * as DataProduct from '../apps/DataProduct.logic'
+import * as Kb from '../apps/KbArticle.logic'
+import * as Psti from '../apps/Psti.logic'
+import * as Golden from '../apps/GoldenSignals.logic'
+import * as AiVendor from '../apps/AiVendor.logic'
+import * as VendorSaq from '../apps/VendorSaq.logic'
 import { pluginChecks as homebridgePluginChecks } from '../apps/Homebridge.plugins'
 import { calendarData } from '../itcal/data'
 import importedCalendar from '../itcal/data/endoflife.json'
@@ -2910,6 +2929,303 @@ export const MCP_TOOLS: McpTool[] = [
       const env = [...new Set([...defs.flatMap((d) => d.fields.filter((f) => f.secret && f.env).map((f) => f.env!)), ...a.servers.map((s) => s.secretVariable).filter(Boolean)])]
       return lines(`${c.label}: ${c.file}`, c.note, '', McpConfig.config(picks, a.client).trimEnd(), a.client === 'claude-code' && `\nOr:\n${McpConfig.claudeCommands(picks).trimEnd()}`, env.length > 0 && `\n${a.client === 'claude-desktop' ? 'Replace these placeholders in the file yourself' : 'Set these environment variables yourself'}: ${env.join(', ')}. Don’t give their values to an assistant.`, notes('What each can reach:', defs.map((d) => `${d.label} (${d.risk} risk): ${d.access} ${d.advice}`)), notes('Warnings:', McpConfig.warnings(picks)), `\nChecked ${McpConfig.LAST_CHECKED}.`)
     },
+  }),
+  // ── Batch 8: planning, policy and document builders ──
+  tool({
+    name: 'plan_disaster_recovery',
+    slug: 'ha-dr-planner',
+    title: 'HA and DR planner',
+    description: 'Picks the cheapest disaster recovery strategy (backup and restore, pilot light, warm standby or active/active) that meets each workload’s recovery time and data loss targets, with AWS and Azure building blocks and how to test it. Can also work out the availability of a chain of components.',
+    input: {
+      workloads: z.array(z.object({ name: z.string().min(1), rto: z.string().describe('Longest acceptable outage, for example 15m, 4h or 2d'), rpo: z.string().describe('Most data you can lose, for example 0, 15m or 1d') })).max(50).default([]),
+      components: z.array(z.object({ name: z.string().min(1), sla: z.number().min(0).max(100).describe('Availability in %'), instances: z.number().int().min(1).max(20).default(1).describe('Independent copies in parallel') })).max(30).default([]).describe('Everything a request passes through, in series'),
+    },
+    run: (a) => {
+      if (!a.workloads.length && !a.components.length) return fail('give workloads, components or both')
+      const ws = a.workloads.map((w) => ({ name: w.name, rto: HaDr.parseDuration(w.rto), rpo: HaDr.parseDuration(w.rpo) }))
+      const bad = ws.find((w) => w.rto === null || w.rpo === null)
+      if (bad) return fail(`"${bad.name}": write times like 15m, 4h or 2d`)
+      const total = HaDr.composite(a.components), d = HaDr.downtime(total)
+      return lines(...(ws as HaDr.Workload[]).map((w) => { const s = HaDr.pickStrategy(w), why = HaDr.whyNotCheaper(w); return lines(`${w.name} (RTO ${HaDr.fmtMinutes(w.rto)}, RPO ${HaDr.fmtMinutes(w.rpo)}): ${s.name}, relative cost ${s.cost} of 4`, `  ${s.what}`, why && `  ${why}`, `  AWS: ${s.aws}`, `  Azure: ${s.azure}`, `  Test: ${s.test}`, '') }),
+        a.components.length > 0 && lines(`Chain of ${a.components.length}: ${n(total * 100, 4)}% available (${HaDr.nines(total)} nines), about ${HaDr.fmtMinutes(d.year)} down a year, ${HaDr.fmtMinutes(d.month)} a month.`, 'This assumes failures are independent, which shared regions, networks and deployments often break.'))
+    },
+  }),
+  tool({
+    name: 'plan_wifi',
+    slug: 'wifi-planner',
+    title: 'Wi-Fi planner',
+    description: 'Estimates how many Wi-Fi access points a building needs (from coverage, capacity and client numbers) and gives each a 2.4, 5 and 6 GHz channel for the UK, EU or US. A planning estimate, not a survey.',
+    input: {
+      region: z.enum(['uk', 'eu', 'us']).default('uk'), gen: z.enum(['wifi6', 'wifi6e', 'wifi7']).default('wifi6e'),
+      env: z.enum(Object.keys(Wifi.ENV) as [Wifi.Env, ...Wifi.Env[]]).default('open').describe(Object.entries(Wifi.ENV).map(([k, v]) => `${k} = ${v.label}`).join('; ')),
+      floors: z.number().int().min(1).max(50), areaPerFloor: z.number().min(1).max(100_000).describe('m²'), users: z.number().int().min(1).max(100_000),
+      devicesPerUser: z.number().min(0.1).max(10).default(2), concurrency: z.number().min(1).max(100).default(60).describe('% of devices active at once'), mbpsPerDevice: z.number().min(0.1).max(1000).default(4), clientsPerRadio: z.number().int().min(1).max(200).default(40),
+      coverageM2: z.number().min(0).default(0).describe('m² per access point; 0 uses the building type’s figure'),
+      band24: z.boolean().default(true), band5: z.boolean().default(true), band6: z.boolean().optional().describe('On by default, except for Wi-Fi 6'), width5: z.union([z.literal(20), z.literal(40), z.literal(80), z.literal(160)]).default(40), width6: z.union([z.literal(20), z.literal(40), z.literal(80), z.literal(160), z.literal(320)]).default(80), dfs: z.boolean().default(true), share6: z.number().min(0).max(100).default(40).describe('% of clients that support 6 GHz'),
+    },
+    run: (a) => {
+      const s: Wifi.Spec = { ...a, band6: a.band6 ?? a.gen !== 'wifi6' }
+      const z1 = Wifi.sizing(s)
+      if (z1.total > 500) return fail(`this needs about ${n(z1.total)} access points; plan one building, or part of it, at a time (500 at most)`)
+      const p = Wifi.channelPlan(s, z1.perFloor), found = Wifi.checks(s, p, z1)
+      const blocked = found.filter((f) => f.level === 'error')
+      if (blocked.length) return fail(blocked.map((f) => f.msg).join(' '))
+      return lines(Wifi.toMarkdown(s, z1, p), ...issueLines(found))
+    },
+  }),
+  tool({
+    name: 'compare_teams_policies',
+    slug: 'teams-policy-comparer',
+    title: 'Teams policy comparison',
+    description: 'Compares Microsoft Teams meeting, messaging or calling policies from the output of Get-CsTeamsMeetingPolicy (and its messaging and calling equivalents), flags risky settings, and can write the PowerShell that makes one policy match another.',
+    input: {
+      policies: z.string().min(1).max(200_000).describe('Output of Get-CsTeams…Policy | Format-List, or piped to ConvertTo-Json'),
+      type: z.enum(['auto', 'meeting', 'messaging', 'calling']).default('auto'), differencesOnly: z.boolean().default(true),
+      reference: z.string().default('').describe('Name of the policy to copy from'), target: z.string().default('').describe('Name of the policy to change to match it'),
+    },
+    run: (a) => {
+      const ps = TeamsPol.parse(a.policies)
+      if (!ps.length) return fail('no policies found; paste the output of Get-CsTeamsMeetingPolicy | Format-List')
+      const type = a.type === 'auto' ? TeamsPol.detectType(ps) : a.type
+      const known = new Set(TEAMS_SETTINGS[type].map((x) => x.name))
+      if (!ps.some((p) => Object.keys(p.values).some((k) => known.has(k)))) return fail(`none of these settings belong to a Teams ${a.type === 'auto' ? 'meeting, messaging or calling' : type} policy`)
+      const at = (name: string) => ps.findIndex((p) => TeamsPol.shortName(p.identity).toLowerCase() === TeamsPol.shortName(name.trim()).toLowerCase())
+      const names = ps.map((p) => TeamsPol.shortName(p.identity)).join(', ')
+      if (Boolean(a.reference) !== Boolean(a.target)) return fail('give both reference and target for a script')
+      if (a.reference && (at(a.reference) < 0 || at(a.target) < 0)) return fail(`policy not found; the policies here are: ${names}`)
+      if (a.reference && at(a.reference) === at(a.target)) return fail('reference and target are the same policy')
+      return lines(TeamsPol.toMarkdown(ps, type, a.differencesOnly).trimEnd(), a.reference ? `\n${TeamsPol.alignScript(ps, type, at(a.reference), at(a.target)).trimEnd()}` : null)
+    },
+  }),
+  tool({
+    name: 'build_intune_compliance',
+    slug: 'intune-compliance-baseline',
+    title: 'Intune compliance policies',
+    description: 'Writes Microsoft Intune device compliance policies for Windows, macOS, iOS and Android at a basic, standard or strict level, as PowerShell for Microsoft Graph, JSON or a readable summary. Nothing is sent to your tenant.',
+    input: {
+      level: z.enum(['basic', 'standard', 'strict']).default('standard').describe(Object.entries(IntuneComp.LEVELS).map(([k, v]) => `${k}: ${v.help}`).join(' ')),
+      platforms: z.array(z.enum(['windows', 'macos', 'ios', 'android'])).min(1).default(['windows', 'macos', 'ios', 'android']),
+      minimumWindows: z.string().default(IntuneComp.DEFAULTS.winOs), minimumMacos: z.string().default(IntuneComp.DEFAULTS.macOs), minimumIos: z.string().default(IntuneComp.DEFAULTS.iosOs), minimumAndroid: z.string().default(IntuneComp.DEFAULTS.androidOs),
+      graceHours: z.number().int().min(0).max(8760).default(24), defenderForEndpoint: z.boolean().default(false).describe('Use the Defender risk score; needs the Intune connection (standard and strict)'), prefix: z.string().max(40).default('CP'), format: z.enum(['powershell', 'json', 'summary']).default('powershell'),
+    },
+    run: (a) => {
+      const on = (p: IntuneComp.Platform) => a.platforms.includes(p)
+      const s: IntuneComp.Spec = { level: a.level, windows: on('windows'), macos: on('macos'), ios: on('ios'), android: on('android'), winOs: a.minimumWindows, macOs: a.minimumMacos, iosOs: a.minimumIos, androidOs: a.minimumAndroid, graceHours: a.graceHours, mde: a.defenderForEndpoint, prefix: a.prefix }
+      const e = IntuneComp.validate(s)
+      if (e.length) return fail(e.join(' '))
+      return lines((a.format === 'json' ? IntuneComp.toJson(s) : a.format === 'summary' ? IntuneComp.toMarkdown(s) : IntuneComp.toPowerShell(s)).trimEnd(), a.format === 'json' ? '\nPost each one to /beta/deviceManagement/deviceCompliancePolicies: v1.0 refuses some of the Windows and macOS settings.' : null, '\nAssign to a pilot group first. Devices that fail are only blocked if a Conditional Access policy requires a compliant device.')
+    },
+  }),
+  tool({
+    name: 'build_m365_governance',
+    slug: 'm365-governance-generator',
+    title: 'Microsoft 365 governance',
+    description: 'Writes a governance policy for Teams, Microsoft 365 groups and SharePoint (who can create them, naming, guests, sharing, expiry) and the PowerShell that applies it.',
+    input: {
+      org: z.string().min(1), tenant: z.string().min(1).describe('The part before .onmicrosoft.com'),
+      prefix: z.string().default('').describe(`Group name prefix; can use ${M365Gov.ATTRIBUTES.map((x) => `[${x}]`).join(', ')}`), suffix: z.string().default(''), blockedWords: z.string().default('').describe('Comma separated'),
+      creation: z.enum(['everyone', 'group']).default('group'), creatorsGroup: z.string().default('').describe('Security group allowed to create groups, when creation is group'),
+      guests: z.enum(['allow', 'existing', 'none']).default('allow'), guestOwners: z.boolean().default(false), expiryDays: z.number().int().min(0).default(365).describe('0 = never'), expiryContact: z.string().default('').describe('Email for groups with no owner; needed when groups expire'), minOwners: z.number().int().min(1).default(2), labels: z.boolean().default(true).describe('Use sensitivity labels on groups'), guidelinesUrl: z.string().default(''),
+      sharing: z.enum(Object.keys(M365Gov.SHARING_LABELS) as [M365Gov.Sharing, ...M365Gov.Sharing[]]).default('ExternalUserSharingOnly').describe(Object.entries(M365Gov.SHARING_LABELS).map(([k, v]) => `${k} = ${v}`).join('; ')), defaultLink: z.enum(['Direct', 'Internal']).default('Direct'), guestExpiryDays: z.number().int().min(0).default(90),
+      output: z.enum(['both', 'policy', 'powershell']).default('both'),
+    },
+    run: ({ output, ...s }) => {
+      const e = M365Gov.validate(s)
+      if (s.expiryDays > 0 && !s.expiryContact.trim()) e.push('Give an expiryContact, or set expiryDays to 0.')
+      if (e.length) return fail(e.join(' '))
+      return lines(output !== 'powershell' && M365Gov.toMarkdown(s).trimEnd(), output === 'both' && '\n---\n', output !== 'policy' && M365Gov.toPowerShell(s).trimEnd())
+    },
+  }),
+  tool({
+    name: 'build_nfrs',
+    slug: 'nfr-builder',
+    title: 'Non-functional requirements',
+    description: 'Writes measurable non-functional requirements with IDs, how each is measured and its acceptance test. Or checks requirements you already have for words that can’t be tested, such as "fast" or "user-friendly".',
+    input: {
+      system: z.string().default('').describe('Name of the system'),
+      attributes: z.array(z.enum(Nfr.ATTRS.map((x) => x.id) as [string, ...string[]])).default(['availability', 'performance', 'recoverability', 'security', 'observability']),
+      values: z.record(z.string(), z.record(z.string(), z.string())).default({}).describe(`Your figures, by attribute, for example {"availability":{"pct":"99.95"}}. Fields and defaults: ${Nfr.ATTRS.map((x) => `${x.id}: ${x.fields.map((f) => `${f.key} (${f.def})`).join(', ')}`).join('; ')}`),
+      check: z.array(z.string()).max(200).default([]).describe('Existing requirements to check instead'),
+      format: z.enum(['markdown', 'csv']).default('markdown'),
+    },
+    run: (a) => {
+      if (a.check.length) return a.check.map((r) => { const m = Nfr.VAGUE.exec(r); return m ? `VAGUE ("${m[0]}"): ${r}\n  Say how much, under what conditions, and how you will measure it.` : /\d/.test(r) ? `OK: ${r}` : `NO NUMBER: ${r}\n  Add a target that can be measured.` }).join('\n')
+      for (const [id, v] of Object.entries(a.values)) {
+        const at = Nfr.ATTRS.find((x) => x.id === id)
+        if (!at) return fail(`no attribute "${id}"; use ${Nfr.ATTRS.map((x) => x.id).join(', ')}`)
+        const odd = Object.keys(v).find((k) => !at.fields.some((f) => f.key === k))
+        if (odd) return fail(`${id} has no field "${odd}"; use ${at.fields.map((f) => f.key).join(', ')}`)
+      }
+      const ids = new Set([...a.attributes, ...Object.keys(a.values)])
+      const s: Nfr.State = { system: a.system, sel: Object.fromEntries(Nfr.ATTRS.map((x) => [x.id, { on: ids.has(x.id), values: a.values[x.id] ?? {} }])) }
+      return lines(a.format === 'csv' ? Nfr.toCsv(s) : Nfr.markdown(s), a.format === 'markdown' ? '\nFigures you didn’t give are examples: agree each one with the business owner.' : null)
+    },
+  }),
+  tool({
+    name: 'build_high_level_design',
+    slug: 'hld-generator',
+    title: 'High-level design document',
+    description: 'Writes a high-level design document in Markdown from what you know, with a TODO wherever something is missing, and says how complete it is.',
+    input: {
+      name: z.string().min(1).describe('Solution name'), owner: z.string().default(''), version: z.string().default('0.1'), status: z.enum(['Draft', 'For review', 'Approved']).default('Draft'),
+      ...Object.fromEntries(Hld.FIELDS.map((f) => [f.key, z.string().max(10_000).default('').describe(`${f.label}. ${f.hint}`)])) as Record<Exclude<keyof Hld.Hld, 'name' | 'owner' | 'version' | 'status'>, z.ZodDefault<z.ZodString>>,
+    },
+    run: (a) => Hld.markdown(a as Hld.Hld),
+  }),
+  tool({
+    name: 'screen_dpia',
+    slug: 'dpia-screening',
+    title: 'DPIA screening',
+    description: 'Says whether a project needs a data protection impact assessment under UK GDPR, from the Article 35 cases, the ICO’s list and the EDPB criteria, and writes the screening record. Not legal advice.',
+    input: {
+      project: z.string().min(1), screenedBy: z.string().default(''),
+      applies: z.array(z.enum(Dpia.CRITERIA.map((c) => c.id) as [string, ...string[]])).describe(`Every criterion that applies; empty if none do. ${Dpia.CRITERIA.map((c) => `${c.id} = ${c.q}`).join('; ')}`),
+    },
+    run: (a) => Dpia.record(a.project, a.screenedBy, a.applies),
+  }),
+  tool({
+    name: 'joiner_mover_leaver_checklist',
+    slug: 'jml-access-checklist',
+    title: 'Joiner, mover, leaver checklist',
+    description: 'Writes an access checklist for someone joining, moving or leaving, with an owner and timing for each step, and optionally the Microsoft Graph and Exchange Online PowerShell. Use a placeholder address if you’d rather not share a real one.',
+    input: {
+      stage: z.enum(['joiner', 'mover', 'leaver']), user: z.string().default('user@contoso.com').describe('Sign-in address'), manager: z.string().default('manager@contoso.com'),
+      role: z.enum(['standard', 'manager', 'admin', 'contractor']).default('standard'), immediate: z.boolean().default(false).describe('Leaver: urgent, so access stops straight away'),
+      systems: keyList(Jml.SYSTEMS, 'Systems they use').default(['m365']), laptop: z.boolean().default(true), phone: z.boolean().default(false),
+      licenceSku: z.string().regex(/^[\w-]*$/).default('').describe('Joiner: for example SPE_E3'), groups: textList('Groups to add (joiner and mover)'), oldGroups: textList('Groups to remove (mover)'), powershell: z.boolean().default(false),
+    },
+    run: (a) => {
+      const i: Jml.Inputs = { stage: a.stage, upn: a.user, manager: a.manager, role: a.role, immediate: a.immediate, systems: a.systems, laptop: a.laptop, phone: a.phone, licenceSku: a.licenceSku, groups: a.groups.join('\n'), oldGroups: a.oldGroups.join('\n') }
+      return lines(Jml.markdown(i), a.powershell ? `\nRead it before you run it: it changes the account.\n\n${Jml.powershell(i)}` : null)
+    },
+  }),
+  tool({
+    name: 'plan_purview_labels',
+    slug: 'purview-label-planner',
+    title: 'Purview label plan',
+    description: 'Checks a plan for Microsoft Purview sensitivity and retention labels, and writes it up as tables and as Security & Compliance PowerShell.',
+    input: {
+      org: z.string().min(1),
+      sensitivity: z.array(z.object({ name: z.string(), group: z.string().default('').describe('Name of the label this one sits under'), tooltip: z.string().default(''), encrypt: z.boolean().default(false), openableBy: z.string().default('').describe('Who can open it, when encrypted; "User-defined" lets the author choose'), footer: z.string().default(''), watermark: z.string().default('') })).max(50).default([]),
+      retention: z.array(z.object({ name: z.string(), years: z.number(), then: z.enum(['delete', 'review', 'keep']).default('review'), from: z.enum(['created', 'modified', 'labelled']).default('created'), record: z.boolean().default(false) })).max(100).default([]),
+      powershell: z.boolean().default(true),
+    },
+    run: (a) => {
+      if (!a.sensitivity.length && !a.retention.length) return fail('give at least one sensitivity or retention label')
+      const p: Purview.Plan = { org: a.org, sens: a.sensitivity.map((s) => ({ name: s.name, parent: s.group, tooltip: s.tooltip, encrypt: s.encrypt, footer: s.footer, watermark: s.watermark, audience: s.openableBy })), ret: a.retention.map((r) => ({ name: r.name, years: r.years, action: r.then, trigger: r.from, record: r.record })) }
+      const found = Purview.check(p), stop = found.some((f) => f.level === 'error')
+      return lines(Purview.table(p), ...issueLines(found), a.powershell ? (stop ? '\nNo PowerShell was written: fix the errors first.' : `\n${Purview.powershell(p)}`) : null)
+    },
+  }),
+  tool({
+    name: 'build_agent_instructions',
+    slug: 'agent-instructions-builder',
+    title: 'AI coding agent instructions',
+    description: 'Writes an instruction file for AI coding agents from facts about a repository: CLAUDE.md, AGENTS.md, GitHub Copilot instructions or a Grok Build (formerly Cursor) rule. Warns about secrets, vague rules and missing test commands. Returns the text and doesn’t write any file.',
+    input: {
+      target: z.enum(Object.keys(AgentDocs.TARGETS) as [AgentDocs.Target, ...AgentDocs.Target[]]).default('agents').describe(Object.entries(AgentDocs.TARGETS).map(([k, v]) => `${k} = ${v.label}`).join('; ')),
+      ...optionsFrom(AgentDocs.BLANK, {}, { structure: '"path: purpose", one per line', install: 'Command', dev: 'Command', build: 'Command', test: 'Command', lint: 'Command', typecheck: 'Command', format: 'Command', conventions: 'One per line', dos: 'One per line', donts: 'One per line', docs: '"path: what it covers", one per line' }),
+    },
+    run: ({ target, ...a }) => {
+      const s = merged(AgentDocs.BLANK, a), t = AgentDocs.TARGETS[target]
+      if (!Object.values(s).some((v) => v.trim())) return fail('give at least a name, summary or some commands')
+      return lines(`File: ${t.path}`, t.note, '', AgentDocs.render(s, target).trimEnd(), '', ...issueLines(AgentDocs.checks(s)))
+    },
+  }),
+  tool({
+    name: 'build_ai_use_policy',
+    slug: 'ai-acceptable-use-policy',
+    title: 'AI acceptable use policy',
+    description: 'Writes an AI acceptable use policy for staff, with approved tools, the data each may hold, human review, disclosure and banned uses, plus a one-page summary. UK wording. A draft for HR and legal to review.',
+    input: {
+      org: z.string().min(1), owner: z.string().default(''), contact: z.string().default('').describe('Where to report problems'), effective: isoDay, reviewMonths: z.number().int().min(1).max(60).default(12),
+      tools: z.array(z.object({ name: z.string().min(1), status: z.enum(['approved', 'limited', 'prohibited']).default('approved'), maxData: z.enum(AiUse.CLASSES.map((c) => c.key) as [AiUse.Cls, ...AiUse.Cls[]]).default('internal').describe('Most sensitive data allowed'), personal: z.boolean().default(false).describe('Personal data allowed'), notes: z.string().default('') })).max(50).default([]),
+      review: keyList(AiUse.REVIEW, 'Needs human review').default(AiUse.EMPTY.review), disclose: keyList(AiUse.DISCLOSE, 'Must be disclosed').default(AiUse.EMPTY.disclose), prohibited: keyList(AiUse.PROHIBITED, 'Banned uses').default(AiUse.EMPTY.prohibited),
+      agents: z.enum(['none', 'approved', 'review']).default('approved').describe('AI agents that act on systems: none = banned, approved = only ones IT approves, review = staff may build them'), training: z.enum(['none', 'once', 'annual']).default('annual'), exceptions: z.string().default(''), extra: z.string().default(''),
+      output: z.enum(['policy', 'summary', 'register']).default('policy'),
+    },
+    run: ({ output, ...s }) => lines((output === 'summary' ? AiUse.summary(s) : output === 'register' ? AiUse.register(s) : AiUse.policy(s)).trimEnd(), ...(output === 'register' ? [] : ['', ...issueLines(AiUse.checks(s)), `Checked ${AiUse.LAST_CHECKED}.`])),
+  }),
+  tool({
+    name: 'build_data_product_canvas',
+    slug: 'data-product-canvas',
+    title: 'Data product canvas',
+    description: `Writes a data product canvas (purpose, consumers, inputs, outputs, quality, access, cost) in Markdown or as an Open Data Product Standard ${DataProduct.ODPS_VERSION} YAML file, and lists what is missing.`,
+    input: {
+      name: z.string().min(1),
+      ...optionsFrom(Object.fromEntries(Object.entries(DataProduct.EMPTY).filter(([k]) => k !== 'name')), { status: DataProduct.STATUSES, kind: Object.keys(DataProduct.KINDS), classification: DataProduct.CLASSES }, { inputs: '"name: where it comes from", one per line', outputs: `"name: type: location", one per line. Types: ${DataProduct.PORT_TYPES.join(', ')}`, consumers: 'One per line', useCases: 'One per line', entities: 'One per line', quality: 'One rule per line', metrics: 'One per line', costMonthly: '£ a month', review: 'YYYY-MM-DD', availability: '%' }),
+      format: z.enum(['canvas', 'odps']).default('canvas'),
+    },
+    run: ({ format, ...a }) => {
+      const s = merged(DataProduct.EMPTY, a), c = DataProduct.completeness(s)
+      return lines((format === 'odps' ? DataProduct.odps(s) : DataProduct.markdown(s)).trimEnd(), '', `${c.pct}% complete.${c.missing.length ? ` Missing: ${c.missing.join(', ')}.` : ''}`, format === 'odps' ? 'Replace the placeholder id with your own UUID.' : null, ...issueLines(DataProduct.checks(s)))
+    },
+  }),
+  tool({
+    name: 'build_kb_article',
+    slug: 'kb-article-builder',
+    title: 'Knowledge base article',
+    description: 'Writes a support knowledge base article (symptoms, cause, steps, workaround, how to check it worked) in Markdown, HTML or plain text, and checks its reading level and jargon.',
+    input: {
+      title: z.string().min(1), audience: z.enum(['user', 'it']).default('user'), service: z.string().default(''), steps: textList('Fix steps, in order'), symptoms: textList('What the person sees'), errors: textList('Exact error messages'), environment: textList('Where it happens'), cause: z.string().default(''), workaround: z.string().default(''), verify: z.string().default('').describe('How to check it worked'), keywords: z.string().default('').describe('Words people search for, comma separated'), related: textList('"Title: link"'), owner: z.string().default(''), reviewMonths: z.number().int().min(1).max(60).default(12), format: z.enum(['markdown', 'html', 'plain']).default('markdown'),
+    },
+    run: ({ format, ...a }) => {
+      const k: Kb.Article = { ...a, steps: a.steps.join('\n'), symptoms: a.symptoms.join('\n'), errors: a.errors.join('\n'), environment: a.environment.join('\n'), related: a.related.join('\n') }
+      return lines((format === 'html' ? Kb.html(k) : format === 'plain' ? Kb.plain(k) : Kb.markdown(k)).trimEnd(), '', ...issueLines(Kb.checks(k)))
+    },
+  }),
+  tool({
+    name: 'check_psti_readiness',
+    slug: 'psti-readiness',
+    title: 'UK PSTI readiness',
+    description: 'Checks a consumer connected product against the UK’s PSTI security requirements (passwords, reporting security issues, update period, statement of compliance) and lists the gaps. Can also draft the statement of compliance, the disclosure policy or a security.txt. Not legal advice.',
+    input: {
+      product: z.string().min(1), type: z.enum(Psti.PRODUCT_TYPES.map((x) => x.key) as [string, ...string[]]).default('smart').describe(Psti.PRODUCT_TYPES.map((x) => `${x.key} = ${x.label}`).join('; ')), role: z.enum(['manufacturer', 'importer', 'distributor']).default('manufacturer'),
+      answers: z.record(z.string(), z.enum(['yes', 'partly', 'no', 'na'])).default({}).describe(`Answers by id. ${Psti.PSTI.flatMap((g) => g.items).map((x) => `${x.id} = ${x.text}`).join('; ')}`),
+      brand: z.string().default(''), model: z.string().default(''), batch: z.string().default(''), manufacturer: z.string().default(''), address: z.string().default(''), representative: z.string().default(''), contact: z.string().default('').describe('Where to report security issues'), acknowledgeDays: z.number().int().min(1).default(5), updateDays: z.number().int().min(1).default(30), supportEnd: isoDay.describe('Security updates until'), signatory: z.string().default(''), signatoryRole: z.string().default(''), place: z.string().default(''), standard: z.enum(['none', 'etsi', 'iso29147']).default('none').describe('Standard you rely on'), soldInEu: z.boolean().default(false),
+      output: z.enum(['gaps', 'statement', 'disclosure', 'securityTxt']).default('gaps'),
+    },
+    run: (a) => {
+      const ids = new Set([...Psti.PSTI, ...Psti.ETSI].flatMap((g) => g.items.map((x) => x.id)))
+      const odd = Object.keys(a.answers).find((k) => !ids.has(k))
+      if (odd) return fail(`no question "${odd}"`)
+      const s: Psti.Spec = { ...Psti.EMPTY, product: a.product, type: a.type, role: a.role, answers: a.answers, brand: a.brand, model: a.model, batch: a.batch, manufacturer: a.manufacturer, address: a.address, rep: a.representative, contact: a.contact, ackDays: a.acknowledgeDays, updateDays: a.updateDays, supportEnd: a.supportEnd, signatory: a.signatory, role2: a.signatoryRole, place: a.place, std: a.standard, euToo: a.soldInEu }
+      const type = Psti.PRODUCT_TYPES.find((x) => x.key === a.type)!
+      if (a.output === 'securityTxt' && !a.contact) return fail('a security.txt needs a contact')
+      return lines(type.scope === 'out' && `Out of scope: ${type.label}. ${type.why}\n`, (a.output === 'statement' ? Psti.statement(s) : a.output === 'disclosure' ? Psti.disclosure(s) : a.output === 'securityTxt' ? Psti.securityTxt(s) : Psti.gapReport(s)).trimEnd(), a.output === 'securityTxt' ? null : notes('Warnings:', Psti.warnings(s)), a.output === 'securityTxt' ? null : `\nNot legal advice. Checked ${Psti.LAST_CHECKED}.`)
+    },
+  }),
+  tool({
+    name: 'build_golden_signals',
+    slug: 'golden-signals-dashboard',
+    title: 'Golden signals monitoring',
+    description: 'Writes PromQL, Prometheus alert rules (with error budget burn rates) or a Grafana dashboard for the four golden signals: latency, traffic, errors and saturation.',
+    input: {
+      service: z.string().min(1), source: z.enum(['otel', 'classic', 'nginx']).default('otel').describe(Object.entries(Golden.SOURCES).map(([k, v]) => `${k} = ${v.name}`).join('; ')),
+      label: z.string().regex(/^[A-Za-z_]\w*$/, 'a Prometheus label name').optional().describe('Label that picks the service; defaults to service_name, job or ingress'), value: z.string().default('').describe('Its value; defaults to the service name'),
+      namespace: z.string().regex(/^[a-z0-9-]*$/).default('default'), window: z.string().regex(/^\d+[smh]$/, 'for example 5m').default('5m'), scrape: z.number().int().min(1).max(3600).default(30).describe('Scrape interval, seconds'), saturation: z.enum(['k8s', 'node', 'none']).default('k8s'), latencyMs: z.number().min(1).default(500), errorPct: z.number().min(0.01).max(100).default(1), slo: z.number().min(50).max(99.999).default(99.9), output: z.enum(['promql', 'alerts', 'dashboard']).default('alerts'),
+    },
+    run: (a) => {
+      const s: Golden.Spec = { service: a.service, source: a.source, label: a.label ?? { otel: 'service_name', classic: 'job', nginx: 'ingress' }[a.source], value: a.value || a.service, namespace: a.namespace, window: a.window, scrape: a.scrape, sat: a.saturation, latencyMs: a.latencyMs, errorPct: a.errorPct, slo: a.slo }
+      if (a.output === 'dashboard') return Golden.dashboard(s).trimEnd()
+      return lines((a.output === 'promql' ? Golden.promql(s) : Golden.alerts(s)).trimEnd(), '', ...issueLines(Golden.checks(s)).map((l) => `# ${l}`))
+    },
+  }),
+  tool({
+    name: 'build_ai_vendor_questionnaire',
+    slug: 'ai-vendor-questionnaire',
+    title: 'AI supplier questionnaire',
+    description: 'Writes the questions to ask an AI supplier, chosen by risk tier from the data it sees, what its output is used for and whether it can act, with what a good answer and a red flag look like.',
+    input: { vendor: z.string().min(1), product: z.string().default(''), kind: z.enum(AiVendor.KINDS.map((k) => k.key) as [AiVendor.Profile['kind'], ...AiVendor.Profile['kind'][]]).default('feature').describe(AiVendor.KINDS.map((k) => `${k.key} = ${k.label}`).join('; ')), data: z.enum(['none', 'internal', 'confidential', 'personal', 'special']).default('internal'), output: z.enum(['internal', 'customer', 'decisions']).default('internal').describe('Used internally, shown to customers, or for decisions about people'), actions: z.boolean().default(false).describe('It can act in your systems'), euUsers: z.boolean().default(false), format: z.enum(['markdown', 'csv']).default('markdown') },
+    run: ({ format, ...p }) => { return format === 'csv' ? AiVendor.toCsv(p) : lines(AiVendor.toMarkdown(p).trimEnd(), '\n---\n\n## For your eyes: how to judge the answers', ...AiVendor.build(p).map((q, i) => `\n${i + 1}. Good: ${q.good}\n   Red flag: ${q.red}`)) },
+  }),
+  tool({
+    name: 'build_supplier_security_questionnaire',
+    slug: 'vendor-security-questionnaire',
+    title: 'Supplier security questionnaire',
+    description: 'Writes a security questionnaire sized to a supplier’s risk (data, access, criticality), with each question mapped to ISO 27001:2022 and, where it applies, Cyber Essentials (mapping in the CSV).',
+    input: { supplier: z.string().min(1), service: z.enum(['saas', 'managed', 'software', 'hardware', 'professional']).default('saas'), data: z.enum(['none', 'internal', 'personal', 'special', 'payment']).default('internal'), access: z.enum(['none', 'remote', 'admin', 'onsite']).default('none').describe('Access to your network or sites'), critical: z.enum(['low', 'medium', 'high']).default('medium'), volume: z.enum(['small', 'large']).default('small').describe('Number of records or people'), format: z.enum(['markdown', 'csv']).default('markdown') },
+    run: ({ format, ...p }) => format === 'csv' ? VendorSaq.toCsv(p) : lines(VendorSaq.toMarkdown(p).trimEnd(), `\nFor your records: ${VendorSaq.TIER_TEXT[VendorSaq.tier(p).tier]}`),
   }),
 ]
 
