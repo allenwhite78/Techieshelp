@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { categoryOf, cycleLabel, importProduct, isMajor, parseProductFile, releaseLink } from './endoflife'
-import { acceptPending, mergeImport, prSummary, type ImportedFile } from './review'
+import { acceptPending, archiveSince, mergeImport, prSummary, tooManyDropped, type ImportedFile } from './review'
 
 /** Pins the endoflife.date front-matter shape we rely on (a trimmed copy of products/windows-server.md). */
 const FIXTURE = `---
@@ -123,5 +123,25 @@ describe('review gate', () => {
     expect(a.file.events[0]!.date).toBe('2027-09-01')
     expect(a.file.pending).toEqual([])
     expect(a.entry).toEqual({ id: 'p/2/eol', from: '2027-06-01', to: '2027-09-01', accepted: '2026-12-13', note: 'Vendor page confirms' })
+  })
+  it('keeps dates for at least two full years, and never drops a whole year in one night', () => {
+    expect(archiveSince(new Date('2026-12-31T03:00:00Z'))).toBe('2025-01-01')
+    expect(archiveSince(new Date('2027-01-01T03:00:00Z'))).toBe('2025-01-01')
+    expect(archiveSince(new Date('2028-01-31T03:00:00Z'))).toBe('2025-01-01')
+    expect(archiveSince(new Date('2028-02-01T03:00:00Z'))).toBe('2025-02-01')
+  })
+  it('drops year-old releases without review', () => {
+    const ga = { ...ev('p/1/ga', '2025-12-20'), milestone: 'ga' as const }
+    const m = mergeImport(base([ga as never, ev('p/1/eol', '2028-01-01')]), fresh([ev('p/1/eol', '2028-01-01')]), '2026-01-01')
+    expect(m.agedOut.map((e) => e.id)).toEqual(['p/1/ga'])
+    expect(m.file.pending).toEqual([])
+  })
+  it('refuses an import that drops more than a tenth of the dates', () => {
+    const keep = Array.from({ length: 9 }, (_, i) => ev(`p/${i}/eol`, '2028-01-01'))
+    const one = base([...keep, ev('p/old/eol', '2024-06-01')])
+    expect(tooManyDropped(one, mergeImport(one, fresh(keep)))).toBeUndefined()
+    const two = base([...keep, ev('p/old/eol', '2024-06-01'), ev('p/older/eol', '2024-05-01')])
+    expect(tooManyDropped(two, mergeImport(two, fresh(keep)))).toMatch(/drop 2 of 11/)
+    expect(tooManyDropped(undefined, mergeImport(undefined, fresh(keep)))).toBeUndefined()
   })
 })

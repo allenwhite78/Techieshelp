@@ -20,6 +20,8 @@ describe('IT Calendar MCP answers', () => {
   })
   it('gives a product lifecycle, or one version', () => {
     expect(productLifecycle(data, 'PostgreSQL', '2026-12-14')).toMatch(/^PostgreSQL .*versions?\./)
-    expect(productLifecycle(data, 'PostgreSQL 13', '2026-12-14')).toMatch(/1 version\./)
+    // Any version will do: a fixed one fails the test when it's too old for the calendar to keep.
+    const newest = data.products.find((p) => p.id === 'postgresql')!.cycles.map((c) => Number(c.id)).sort((a, b) => b - a)[0]
+    expect(productLifecycle(data, `PostgreSQL ${newest}`, '2026-12-14')).toMatch(/1 version\./)
   })
 })
