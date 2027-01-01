@@ -24,4 +24,9 @@ describe('Purview label planner', () => {
   it('summary table', () => {
     expect(table(SAMPLE)).toContain('| Confidential › Specific People |')
   })
+  it('makes a label with labels inside it a group, and doesn’t publish the group', () => {
+    const ps = powershell(SAMPLE)
+    expect(ps).toMatch(/-Name "Confidential" .* -IsLabelGroup\n/)
+    expect(ps).not.toMatch(/-Labels [^\n]*"Confidential"[,\s]/)
+  })
 })

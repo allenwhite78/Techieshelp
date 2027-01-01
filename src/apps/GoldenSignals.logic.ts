@@ -19,7 +19,7 @@ export const SOURCES: Record<Source, { name: string; count: string; bucket: stri
 
 export const DEFAULTS: Spec = { service: 'checkout', source: 'otel', label: 'service_name', value: 'checkout', namespace: 'shop', window: '5m', scrape: 30, sat: 'k8s', latencyMs: 500, errorPct: 1, slo: 99.9 }
 
-const sel = (s: Spec, extra = '') => `{${[`${s.label}="${s.value}"`, extra].filter(Boolean).join(', ')}}`
+const sel = (s: Spec, extra = '') => `{${[`${s.label}=${JSON.stringify(s.value)}`, extra].filter(Boolean).join(', ')}}`
 const w = (s: Spec) => s.window || '5m'
 
 export function queries(s: Spec) {
@@ -83,6 +83,8 @@ export function alerts(s: Spec): string {
   const q = queries(s)
   const budget = 1 - s.slo / 100
   const name = (s.service || 'service').replace(/[^A-Za-z0-9]+/g, '_')
+  s = { ...s, service: s.service.replace(/["\\\r\n]/g, '') }
+  const label = /^[A-Za-z][\w.-]*$/.test(s.service) ? s.service : JSON.stringify(s.service)
   const burn = (long: string, short: string, factor: number, sev: string, forDur: string) => `      - alert: ${name}ErrorBudgetBurn${factor === 14.4 ? 'Fast' : 'Slow'}
         expr: |
           (${indent(q.err(long), 12)}) > (${factor} * ${budget.toFixed(5)})
@@ -91,7 +93,7 @@ export function alerts(s: Spec): string {
         for: ${forDur}
         labels:
           severity: ${sev}
-          service: ${s.service}
+          service: ${label}
         annotations:
           summary: "${s.service} is burning its ${s.slo}% error budget ${factor}x too fast"
           description: "At this rate the 30-day error budget runs out in ${Math.round(720 / factor)} hours."`
@@ -106,7 +108,7 @@ ${burn('6h', '30m', 6, 'page', '15m')}
         for: 10m
         labels:
           severity: ticket
-          service: ${s.service}
+          service: ${label}
         annotations:
           summary: "${s.service} p95 latency above ${s.latencyMs} ms"
       - alert: ${name}HighErrorRate
@@ -115,16 +117,16 @@ ${burn('6h', '30m', 6, 'page', '15m')}
         for: 10m
         labels:
           severity: ticket
-          service: ${s.service}
+          service: ${label}
         annotations:
           summary: "${s.service} 5xx rate above ${s.errorPct}%"
       - alert: ${name}NoTraffic
         expr: |
-          ${q.traffic} == 0
+          (${q.traffic} or vector(0)) == 0
         for: 15m
         labels:
           severity: ticket
-          service: ${s.service}
+          service: ${label}
         annotations:
           summary: "${s.service} has received no requests for 15 minutes"
 `

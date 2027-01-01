@@ -85,19 +85,23 @@ export function checklist(i: Inputs): Item[] {
   return out
 }
 
-const q = (s: string) => `"${s.replace(/"/g, '`"')}"`
+/** A PowerShell double-quoted string: backtick, $ and " would otherwise be read as code. */
+const q = (s: string) => `"${s.replace(/[`$"]/g, '`$&')}"`
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean)
 
 export function powershell(i: Inputs): string {
   const u = i.upn.trim() || 'user@contoso.com'
   const m = i.manager.trim() || 'manager@contoso.com'
-  const out = ['# Microsoft Graph and Exchange Online PowerShell', 'Connect-MgGraph -Scopes "User.ReadWrite.All","Group.ReadWrite.All","Directory.AccessAsUser.All","UserAuthenticationMethod.ReadWrite.All"', 'Connect-ExchangeOnline', `$user = Get-MgUser -UserId ${q(u)}`, '']
+  const contractor = i.stage === 'joiner' && i.role === 'contractor'
+  const devices = i.stage === 'leaver' && (i.laptop || i.phone)
+  const scopes = ['User.ReadWrite.All', 'Group.ReadWrite.All', 'Directory.AccessAsUser.All', 'UserAuthenticationMethod.ReadWrite.All', ...(contractor ? ['User-LifeCycleInfo.ReadWrite.All'] : []), ...(devices ? ['DeviceManagementManagedDevices.Read.All', 'DeviceManagementManagedDevices.PrivilegedOperations.All'] : [])]
+  const out = ['# Microsoft Graph and Exchange Online PowerShell', `Connect-MgGraph -Scopes ${scopes.map((x) => `"${x}"`).join(',')}`, 'Connect-ExchangeOnline', `$user = Get-MgUser -UserId ${q(u)}`, '']
   if (i.stage === 'joiner') {
     out.push('# Licence and groups')
     if (i.licenceSku) out.push(`$sku = Get-MgSubscribedSku | Where-Object SkuPartNumber -eq ${q(i.licenceSku)}`, 'Set-MgUserLicense -UserId $user.Id -AddLicenses @{SkuId = $sku.SkuId} -RemoveLicenses @()')
     for (const g of lines(i.groups)) out.push(`New-MgGroupMember -GroupId (Get-MgGroup -Filter "displayName eq '${g.replace(/'/g, "''")}'").Id -DirectoryObjectId $user.Id`)
     out.push(`Set-MgUserManagerByRef -UserId $user.Id -BodyParameter @{ "@odata.id" = "https://graph.microsoft.com/v1.0/users/${m}" }`)
-    if (i.role === 'contractor') out.push('# Contract end: set employeeLeaveDateTime for Lifecycle Workflows', 'Update-MgUser -UserId $user.Id -EmployeeLeaveDateTime (Get-Date "2027-06-30")')
+    if (contractor) out.push('# Contract end, for Lifecycle Workflows. Setting it needs a Global Administrator.', '$contractEnd = Get-Date "2027-06-30"   # CHANGE THIS to the contract’s end date', 'Update-MgUser -UserId $user.Id -EmployeeLeaveDateTime $contractEnd')
     out.push('', '# Day 1: Temporary Access Pass for passwordless / MFA setup (valid 8 hours, one use)', 'New-MgUserAuthenticationTemporaryAccessPassMethod -UserId $user.Id -BodyParameter @{ lifetimeInMinutes = 480; isUsableOnce = $true }')
   }
   if (i.stage === 'mover') {
@@ -107,9 +111,9 @@ export function powershell(i: Inputs): string {
   }
   if (i.stage === 'leaver') {
     out.push('# 1. Stop access now', 'Update-MgUser -UserId $user.Id -AccountEnabled:$false', 'Revoke-MgUserSignInSession -UserId $user.Id', '', '# 2. Remove MFA methods (keeps attackers from re-registering)', 'Get-MgUserAuthenticationMethod -UserId $user.Id | Where-Object { $_.AdditionalProperties."@odata.type" -ne "#microsoft.graph.passwordAuthenticationMethod" } | ForEach-Object { Write-Host "Remove method $($_.Id) in the Entra admin centre or with the type-specific Remove-MgUserAuthentication* cmdlet" }', '')
-    if (has(i, 'm365')) out.push('# 3. Mailbox: convert to shared, give the manager access, set an auto-reply', `Set-Mailbox -Identity ${q(u)} -Type Shared`, `Add-MailboxPermission -Identity ${q(u)} -User ${q(m)} -AccessRights FullAccess -AutoMapping $true`, `Set-MailboxAutoReplyConfiguration -Identity ${q(u)} -AutoReplyState Enabled -ExternalAudience All -ExternalMessage "I have left Contoso. Please contact ${m}." -InternalMessage "I have left. Please contact ${m}."`, `Get-InboxRule -Mailbox ${q(u)} | Where-Object { $_.ForwardTo -or $_.RedirectTo -or $_.ForwardAsAttachmentTo } | Format-List Name, ForwardTo, RedirectTo   # check for forwarding`, '')
+    if (has(i, 'm365')) out.push('# 3. Mailbox: convert to shared, give the manager access, set an auto-reply', `Set-Mailbox -Identity ${q(u)} -Type Shared`, `Add-MailboxPermission -Identity ${q(u)} -User ${q(m)} -AccessRights FullAccess -AutoMapping $true`, `Set-MailboxAutoReplyConfiguration -Identity ${q(u)} -AutoReplyState Enabled -ExternalAudience All -ExternalMessage ${q(`I have left the organisation. Please contact ${m}.`)} -InternalMessage ${q(`I have left. Please contact ${m}.`)}`, `Get-InboxRule -Mailbox ${q(u)} | Where-Object { $_.ForwardTo -or $_.RedirectTo -or $_.ForwardAsAttachmentTo } | Format-List Name, ForwardTo, RedirectTo   # check for forwarding`, '')
     out.push('# 4. Remove from groups, then licences', 'Get-MgUserMemberOf -UserId $user.Id -All | Where-Object { $_.AdditionalProperties."@odata.type" -eq "#microsoft.graph.group" } | ForEach-Object { Remove-MgGroupMemberByRef -GroupId $_.Id -DirectoryObjectId $user.Id -ErrorAction SilentlyContinue }', '$skus = (Get-MgUserLicenseDetail -UserId $user.Id).SkuId', 'if ($skus) { Set-MgUserLicense -UserId $user.Id -AddLicenses @() -RemoveLicenses $skus }')
-    if (i.laptop || i.phone) out.push('', '# 5. Devices (Intune): retire or wipe', `Get-MgDeviceManagementManagedDevice -Filter "userPrincipalName eq '${u}'" | Select-Object Id, DeviceName, OperatingSystem`, '# Invoke-MgRetireDeviceManagementManagedDevice -ManagedDeviceId <id>   # company data only', '# Clear-MgDeviceManagementManagedDevice -ManagedDeviceId <id>          # full wipe of a company device')
+    if (devices) out.push('', '# 5. Devices (Intune): retire or wipe', `Get-MgDeviceManagementManagedDevice -Filter "userPrincipalName eq '${u.replace(/'/g, "''")}'" | Select-Object Id, DeviceName, OperatingSystem`, '# Invoke-MgRetireDeviceManagementManagedDevice -ManagedDeviceId <id>   # company data only', '# Clear-MgDeviceManagementManagedDevice -ManagedDeviceId <id>          # full wipe of a company device')
   }
   return out.join('\n')
 }

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { SAMPLE_HEADERS } from '../apps/HeaderAnalyzer.logic'
 import { SAMPLE_CERT, SAMPLE_CSR } from '../apps/CertToolkit.samples'
 import { MCP_TOOLS, clockIn } from './tools'
+import { SAMPLE as TEAMS_SAMPLE } from '../apps/TeamsPolicy.data'
 import * as Secrets from '../apps/SecretsScanner.logic'
 
 /** One realistic call per tool, through the same input schema the MCP server uses (so defaults apply). */
@@ -148,6 +149,24 @@ const CASES: Record<string, [Record<string, unknown>, (string | RegExp)[]]> = {
   build_sla: [{ service: 'Customer portal', teams: [{ name: 'Web team', kind: 'resolver', priorities: { P1: { responseMinutes: 15, resolveHours: 6 }, P2: { responseMinutes: 30, resolveHours: 5 }, P3: { responseMinutes: 60, resolveHours: 8 }, P4: { responseMinutes: 60, resolveHours: 40 } } }] }, ['# Service Level Agreement: Customer portal', '# Operational Level Agreement: Web team', 'P1: the OLAs add up to 6.25 hours but the SLA promises 4 hours']],
   build_data_contract: [{ name: 'Store orders', schema: 'CREATE TABLE orders (order_id uuid PRIMARY KEY, email text NOT NULL, total numeric(10,2))', owner: 'Retail', ownerEmail: 'data@contoso.example.com', columns: [{ name: 'total', description: 'Order total in GBP' }], rules: [{ kind: 'unique', column: 'order_id' }] }, ['apiVersion: v3.2.0', 'store_orders', 'Order total in GBP', 'Marked as personal data, partly from column names: email']],
   generate_gitignore: [{ templates: ['node', 'python'], extra: '*.secret' }, ['node_modules/', '__pycache__/', '# Project-specific', '*.secret']],
+  plan_disaster_recovery: [{ workloads: [{ name: 'Payments', rto: '15m', rpo: '0' }, { name: 'Intranet', rto: '2d', rpo: '1d' }], components: [{ name: 'SQL', sla: 99.9 }] }, ['Payments (RTO 15 min, RPO zero): Multi-site active/active', 'Intranet (RTO 2 days, RPO 1 day): Backup and restore', '99.9% available']],
+  plan_wifi: [{ floors: 1, areaPerFloor: 1000, users: 80 }, ['**4 access points**', '| AP-1-01 | 1 | 1 |']],
+  compare_teams_policies: [{ policies: TEAMS_SAMPLE, reference: 'Global', target: 'Contoso-Sales' }, ['# Meeting policy comparison', 'Who can bypass the lobby', "Set-CsTeamsMeetingPolicy -Identity 'Contoso-Sales' @settings"]],
+  build_intune_compliance: [{ platforms: ['windows'], level: 'strict' }, ['graph.microsoft.com/beta/', '"signatureOutOfDate": true', '"tpmRequired": true']],
+  build_m365_governance: [{ org: 'Contoso', tenant: 'contoso', creatorsGroup: 'Teams Creators', expiryContact: 'it@contoso.com' }, ['Only members of **Teams Creators**', "throw 'Group not found: Teams Creators'", 'contoso-admin.sharepoint.com']],
+  build_nfrs: [{ system: 'Portal', attributes: ['availability'], values: { cost: { monthly: '£900' } } }, ['NFR-AV-01', 'shall not exceed £900 a month']],
+  build_high_level_design: [{ name: 'Portal', purpose: 'Let customers see orders' }, ['# Portal: high-level design', 'Let customers see orders', '**TODO:**']],
+  screen_dpia: [{ project: 'CCTV', applies: ['e3', 'e5'] }, ['A DPIA is likely to be required', '- [x] Systematic monitoring']],
+  joiner_mover_leaver_checklist: [{ stage: 'leaver', powershell: true }, ['Block sign-in', 'DeviceManagementManagedDevices.PrivilegedOperations.All', 'I have left the organisation']],
+  plan_purview_labels: [{ org: 'Contoso', sensitivity: [{ name: 'Confidential', tooltip: 'x' }, { name: 'Staff', group: 'Confidential', tooltip: 'y' }], retention: [{ name: 'Finance', years: 7 }] }, ['| Confidential › Staff |', '-IsLabelGroup', '-Labels "Confidential-Staff"', '-RetentionDuration 2555']],
+  build_agent_instructions: [{ target: 'claude', name: 'Shop', test: 'npm test' }, ['File: CLAUDE.md', '`npm test`']],
+  build_ai_use_policy: [{ org: 'Contoso', tools: [{ name: 'Copilot' }] }, ['# Contoso AI Acceptable Use Policy', 'These are not allowed:', '| Copilot | Approved | Internal |']],
+  build_data_product_canvas: [{ name: 'Orders', outputs: 'orders: table: db.orders', format: 'odps' }, ['kind: DataProduct', 'name: Orders', '% complete']],
+  build_kb_article: [{ title: 'Printer offline', steps: ['Navigate to Settings', 'Restart it'] }, ['1. Navigate to Settings', 'navigate to → go to']],
+  check_psti_readiness: [{ product: 'Sensor', answers: { 'pw-counter': 'no' } }, ['[Missing] No universal default passwords: Unique passwords are not based on incremental counters', '[Not assessed] No universal default passwords: Every password']],
+  build_golden_signals: [{ service: 'check out: a' }, ['service: "check out: a"', 'or vector(0)) == 0']],
+  build_ai_vendor_questionnaire: [{ vendor: 'Fabrikam AI' }, ['# AI supplier questionnaire: Fabrikam AI', 'Red flag:']],
+  build_supplier_security_questionnaire: [{ supplier: 'Fabrikam' }, ['**Risk tier 2**', '**GOV-1.**']],
 }
 
 describe('MCP tools', () => {
@@ -208,6 +227,21 @@ describe('batch 7 says what is missing', () => {
     expect(await call('build_data_quality_rules', { table: 'a', rules: 'x: nonsense' })).toMatch(/^Error: .*Unknown check/)
     expect(await call('decode_email_bounce', { bounce: 'hello there' })).toMatch(/^No status code found/)
     await expect(async () => call('build_mcp_config', { client: 'claude-code', servers: [{ type: 'custom-http', url: 'https://x.example/$(id)' }] })).rejects.toThrow()
+  })
+})
+
+describe('batch 8 refuses what it can’t do properly', () => {
+  const call = (name: string, args: Record<string, unknown>) => { const t = MCP_TOOLS.find((x) => x.name === name)!; return t.run(z.object(t.input).parse(args)) }
+  it('says why', async () => {
+    expect(await call('plan_disaster_recovery', { workloads: [{ name: 'X', rto: 'soon', rpo: '1h' }] })).toBe('Error: "X": write times like 15m, 4h or 2d')
+    expect(await call('plan_wifi', { floors: 50, areaPerFloor: 100_000, users: 10 })).toMatch(/^Error: this needs about 20,000/)
+    expect(await call('compare_teams_policies', { policies: 'Name : x\nFoo : y' })).toMatch(/^Error: none of these settings/)
+    expect(await call('compare_teams_policies', { policies: TEAMS_SAMPLE, reference: 'Global', target: 'Nope' })).toMatch(/^Error: policy not found; .*Contoso-Sales/)
+    expect(await call('build_m365_governance', { org: 'C', tenant: 'c' })).toMatch(/^Error: Name the security group/)
+    expect(await call('build_nfrs', { check: ['The system must be fast', 'Respond in 300 ms'] })).toMatch(/^VAGUE \("fast"\)[\s\S]*\nOK: Respond/)
+    expect(await call('build_nfrs', { values: { cost: { weekly: '1' } } })).toBe('Error: cost has no field "weekly"; use monthly')
+    expect(await call('plan_purview_labels', { org: 'C', retention: [{ name: 'A, B', years: 1 }] })).toMatch(/ERROR: “A, B”: leave commas out[\s\S]*No PowerShell was written/)
+    expect(await call('check_psti_readiness', { product: 'X', output: 'securityTxt' })).toMatch(/^Error:/)
   })
 })
 

@@ -35,4 +35,8 @@ describe('Intune compliance baseline', () => {
     expect(ps.match(/@'\n/g)).toHaveLength(2)
     expect(ps).toContain('Invoke-MgGraphRequest -Method POST -Uri $uri')
   })
+  it('uses the beta endpoint and asks for up-to-date signatures', () => {
+    expect(toPowerShell(base)).toContain('graph.microsoft.com/beta/deviceManagement')
+    expect(settings('windows', { ...base, level: 'strict' }).find((r) => r.key === 'signatureOutOfDate')?.value).toBe(true)
+  })
 })

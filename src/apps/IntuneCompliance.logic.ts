@@ -18,6 +18,12 @@ export type Spec = {
   prefix: string
 }
 
+/** Oldest versions still getting security updates in January 2027. Windows 11 24H2 (26100) is for Enterprise and Education; Home and Pro need 25H2 (26200). */
+export const DEFAULTS: Spec = {
+  level: 'standard', windows: true, macos: true, ios: true, android: true,
+  winOs: '10.0.26100', macOs: '15.0', iosOs: '26.0', androidOs: '14.0', graceHours: 24, mde: false, prefix: 'CP',
+}
+
 export const PLATFORM_LABELS: Record<Platform, string> = {
   windows: 'Windows 10/11',
   macos: 'macOS',
@@ -66,7 +72,7 @@ export function settings(p: Platform, s: Spec): Row[] {
     }
     if (at(l, 'strict')) {
       add('tpmRequired', true, 'Require a TPM')
-      add('signatureOutOfDate', false, 'Antimalware signatures must be up to date')
+      add('signatureOutOfDate', true, 'Antimalware signatures must be up to date')
     }
     if (mde) {
       add('deviceThreatProtectionEnabled', true, 'Require the device to be at or under the machine risk score')
@@ -154,7 +160,7 @@ export function validate(s: Spec): string[] {
   if (platforms(s).length === 0) e.push('Choose at least one platform.')
   if (s.level !== 'basic') {
     const checks: [Platform, string, string][] = [['windows', s.winOs, 'Windows'], ['macos', s.macOs, 'macOS'], ['ios', s.iosOs, 'iOS'], ['android', s.androidOs, 'Android']]
-    for (const [p, v, l] of checks) if (s[p] && !VERSION_RE.test(v.trim())) e.push(`${l} minimum version should look like ${p === 'windows' ? '10.0.19045' : '15.0'}.`)
+    for (const [p, v, l] of checks) if (s[p] && !VERSION_RE.test(v.trim())) e.push(`${l} minimum version should look like ${p === 'windows' ? '10.0.26100' : '15.0'}.`)
   }
   if (s.graceHours < 0 || s.graceHours > 8760) e.push('Grace period must be between 0 and 8760 hours.')
   if (/["'`$]/.test(s.prefix)) e.push('Keep quotes and $ out of the name prefix.')
@@ -171,7 +177,8 @@ export function toPowerShell(s: Spec): string {
     '# Install-Module Microsoft.Graph.Authentication -Scope CurrentUser',
     "Connect-MgGraph -Scopes 'DeviceManagementConfiguration.ReadWrite.All' -NoWelcome",
     '',
-    "$uri = 'https://graph.microsoft.com/v1.0/deviceManagement/deviceCompliancePolicies'",
+    '# The beta endpoint, because v1.0 has no TPM, firewall, antivirus or Defender settings for Windows and refuses a policy that has them.',
+    "$uri = 'https://graph.microsoft.com/beta/deviceManagement/deviceCompliancePolicies'",
     "# Optional: an Entra group ID to assign the policies to. Leave empty to assign them later in the Intune admin centre.",
     "$groupId = ''",
     '',

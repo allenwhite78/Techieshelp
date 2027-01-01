@@ -1,10 +1,9 @@
 'use client'
 import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { ENV, GEN_LABEL, REGION_LABEL, USABLE, channelPlan, checks, sizing, toCsv, toMarkdown, type Band, type Env, type Gen, type Region, type Spec } from './WifiPlanner.logic'
+import { DEFAULTS, ENV, GEN_LABEL, REGION_LABEL, USABLE, channelPlan, checks, sizing, toCsv, toMarkdown, type Band, type Env, type Gen, type Region, type Spec } from './WifiPlanner.logic'
 import { useState } from 'react'
 
 const TOOL = 'wifi-planner'
-const DEFAULTS = { region: 'uk', gen: 'wifi6e', env: 'open', floors: 2, areaPerFloor: 1200, coverageM2: 0, users: 220, devicesPerUser: 2, concurrency: 60, mbpsPerDevice: 4, clientsPerRadio: 40, band24: true, band5: true, band6: true, width5: 40, width6: 80, dfs: true, share6: 40 }
 const HUE = [200, 140, 30, 280, 340, 90, 250, 0, 170, 60, 310, 110, 220, 20, 160, 260]
 
 export default function WifiPlanner({ query }: ToolProps) {
@@ -25,9 +24,9 @@ export default function WifiPlanner({ query }: ToolProps) {
     <div className="tool">
       <ToolBar tool={TOOL} onSample={() => reset()} share />
       <div className="tool-grid">
-        <Field label="Region">{(id) => <select id={id} value={s.region} onChange={(e) => set({ region: e.target.value })}>{(Object.keys(REGION_LABEL) as Region[]).map((r) => <option key={r} value={r}>{REGION_LABEL[r]}</option>)}</select>}</Field>
-        <Field label="Access points">{(id) => <select id={id} value={s.gen} onChange={(e) => set({ gen: e.target.value, band6: e.target.value === 'wifi6' ? false : s.band6, width6: e.target.value !== 'wifi7' && s.width6 === 320 ? 160 : s.width6 })}>{(Object.keys(GEN_LABEL) as Gen[]).map((g) => <option key={g} value={g}>{GEN_LABEL[g]}</option>)}</select>}</Field>
-        <Field label="Environment" hint={ENV[s.env as Env]?.note}>{(id) => <select id={id} value={s.env} onChange={(e) => set({ env: e.target.value })}>{(Object.keys(ENV) as Env[]).map((k) => <option key={k} value={k}>{ENV[k].label}</option>)}</select>}</Field>
+        <Field label="Region">{(id) => <select id={id} value={s.region} onChange={(e) => set({ region: e.target.value as Region })}>{(Object.keys(REGION_LABEL) as Region[]).map((r) => <option key={r} value={r}>{REGION_LABEL[r]}</option>)}</select>}</Field>
+        <Field label="Access points">{(id) => <select id={id} value={s.gen} onChange={(e) => set({ gen: e.target.value as Gen, band6: e.target.value === 'wifi6' ? false : s.band6, width6: e.target.value !== 'wifi7' && s.width6 === 320 ? 160 : s.width6 })}>{(Object.keys(GEN_LABEL) as Gen[]).map((g) => <option key={g} value={g}>{GEN_LABEL[g]}</option>)}</select>}</Field>
+        <Field label="Environment" hint={ENV[s.env as Env]?.note}>{(id) => <select id={id} value={s.env} onChange={(e) => set({ env: e.target.value as Env })}>{(Object.keys(ENV) as Env[]).map((k) => <option key={k} value={k}>{ENV[k].label}</option>)}</select>}</Field>
       </div>
       <h3>Building and users</h3>
       <div className="tool-grid">

@@ -79,9 +79,9 @@ function body(s: Spec, h: string, at = false): string {
 export type Target = 'claude' | 'agents' | 'copilot' | 'cursor'
 export const TARGETS: Record<Target, { label: string; path: string; note: string }> = {
   claude: { label: 'CLAUDE.md', path: 'CLAUDE.md', note: 'Read by Claude Code at the start of every session. Put it in the repository root; nested CLAUDE.md files apply to their folder. @path imports other files.' },
-  agents: { label: 'AGENTS.md', path: 'AGENTS.md', note: 'The open format read by OpenAI Codex, Jules, Cursor, Aider and others. Repository root; nested files apply to subfolders.' },
+  agents: { label: 'AGENTS.md', path: 'AGENTS.md', note: 'The open format read by OpenAI Codex, Jules, Grok Build (formerly Cursor), Aider and others. Repository root; nested files apply to subfolders.' },
   copilot: { label: 'Copilot', path: '.github/copilot-instructions.md', note: 'Repository custom instructions for GitHub Copilot chat, code review and the coding agent.' },
-  cursor: { label: 'Cursor rule', path: '.cursor/rules/project.mdc', note: 'A project rule that always applies. Split large rule sets into several .mdc files with globs.' },
+  cursor: { label: 'Grok Build rule (formerly Cursor)', path: '.cursor/rules/project.mdc', note: 'A project rule that always applies, read by the Grok Build desktop app. Its terminal app doesn’t read .mdc files, so put rules for both in AGENTS.md. Split large rule sets into several .mdc files with globs.' },
 }
 
 export function render(s: Spec, t: Target): string {

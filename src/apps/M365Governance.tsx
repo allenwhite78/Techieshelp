@@ -2,15 +2,9 @@
 import { useState } from 'react'
 import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { ATTRIBUTES, SHARING_LABELS, example, fixedLength, namingRequirement, toMarkdown, toPowerShell, validate, type Sharing, type Spec } from './M365Governance.logic'
+import { SAMPLE, ATTRIBUTES, SHARING_LABELS, example, fixedLength, namingRequirement, toMarkdown, toPowerShell, validate, type Sharing, type Spec } from './M365Governance.logic'
 
 const TOOL = 'm365-governance-generator'
-const SAMPLE: Spec = {
-  org: 'Contoso', tenant: 'contoso', prefix: 'GRP-[Department]-', suffix: '', blockedWords: 'CEO, Payroll, HR, Legal', creation: 'group', creatorsGroup: 'Teams Creators',
-  guests: 'allow', guestOwners: false, expiryDays: 365, expiryContact: 'it-team@contoso.com', minOwners: 2, labels: true, guidelinesUrl: '',
-  sharing: 'ExternalUserSharingOnly', defaultLink: 'Direct', guestExpiryDays: 90,
-}
-
 export default function M365Governance(_: ToolProps) {
   // Tenant, group names and contact addresses stay in this browser only.
   const [s, setS, clear] = useLocalDraft<Spec>('m365-gov', SAMPLE)

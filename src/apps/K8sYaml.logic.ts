@@ -3,6 +3,17 @@
  * Serialised with the yaml library so the output is always valid YAML.
  */
 import { stringify } from 'yaml'
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'January 2027'
+export const STANDARDS = ['Kubernetes 1.35 API', 'Pod Security Standards: restricted']
+export const SOURCES: Source[] = [
+  { label: 'Kubernetes: Deployments', url: 'https://kubernetes.io/docs/concepts/workloads/controllers/deployment/' },
+  { label: 'Kubernetes: Pod Security Standards', url: 'https://kubernetes.io/docs/concepts/security/pod-security-standards/' },
+  { label: 'Kubernetes: Ingress', url: 'https://kubernetes.io/docs/concepts/services-networking/ingress/' },
+  { label: 'Kubernetes: Ingress NGINX retirement', url: 'https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/' },
+  { label: 'Kubernetes: HorizontalPodAutoscaler', url: 'https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/' },
+]
 
 export type Inputs = {
   name: string; namespace: string; createNamespace: boolean; image: string; replicas: number; port: number
@@ -19,7 +30,7 @@ export const DEFAULTS: Inputs = {
   cpuReq: '100m', memReq: '128Mi', cpuLim: '', memLim: '256Mi',
   probe: 'http', probePath: '/healthz',
   service: 'ClusterIP', servicePort: 80,
-  ingress: true, host: 'shop.contoso.com', path: '/', tls: true, ingressClass: 'nginx', certManager: true,
+  ingress: true, host: 'shop.contoso.com', path: '/', tls: true, ingressClass: 'traefik', certManager: true,
   hpa: true, minReplicas: 3, maxReplicas: 10, cpuTarget: 70,
   pdb: true, hardened: true, configMap: true,
 }
@@ -54,6 +65,7 @@ export function parseEnv(text: string): { vars: [string, string][]; bad: string[
 export function check(i: Inputs, envText: string): Issue[] {
   const out: Issue[] = []
   if (!DNS1123.test(i.name) || i.name.length > 63) out.push({ level: 'error', field: 'name', msg: 'Lower-case letters, numbers and hyphens; start and end with a letter or number; up to 63 characters.' })
+  else if (i.service !== 'none' && /^\d/.test(i.name)) out.push({ level: 'warn', field: 'name', msg: 'Many clusters refuse a Service whose name starts with a number. Start with a letter.' })
   if (!DNS1123.test(i.namespace) || i.namespace.length > 63) out.push({ level: 'error', field: 'namespace', msg: 'Same rules as the name.' })
   if (!i.image.trim() || /\s/.test(i.image)) out.push({ level: 'error', field: 'image', msg: 'Give an image, e.g. nginx:1.27 or ghcr.io/org/app:1.0.0.' })
   else if (!/[:@]/.test(i.image.split('/').pop()!) || /:latest$/.test(i.image)) out.push({ level: 'warn', field: 'image', msg: 'Pin a version tag or digest rather than latest, so rollouts and rollbacks are predictable.' })
@@ -75,6 +87,7 @@ export function check(i: Inputs, envText: string): Issue[] {
   if (i.ingress) {
     if (i.service === 'none') out.push({ level: 'error', field: 'service', msg: 'An Ingress needs a Service to route to.' })
     if (!/^(\*\.)?([a-z0-9]([-a-z0-9]*[a-z0-9])?\.)+[a-z]{2,}$/.test(i.host)) out.push({ level: 'error', field: 'host', msg: 'A host name like app.contoso.com.' })
+    if (i.ingressClass === 'nginx') out.push({ level: 'warn', field: 'ingressClass', msg: 'The community Ingress NGINX controller retired in March 2026 and gets no security fixes. Move to another controller or Gateway API. (F5’s own NGINX controller uses this class name too, and is a separate product.)' })
     if (!i.path.startsWith('/')) out.push({ level: 'error', field: 'path', msg: 'Paths start with /.' })
   }
   if (i.probe === 'http' && !i.probePath.startsWith('/')) out.push({ level: 'error', field: 'probePath', msg: 'Health check paths start with /.' })
@@ -159,12 +172,14 @@ export function generate(i: Inputs, envText: string): string {
   })
   if (i.pdb) docs.push({ apiVersion: 'policy/v1', kind: 'PodDisruptionBudget', metadata: meta(i.name), spec: { minAvailable: 1, selector: { matchLabels: labels } } })
 
-  return docs.map((d) => stringify(d, { lineWidth: 0, aliasDuplicateObjects: false }).trimEnd()).join('\n---\n') + '\n'
+  return docs.map((d) => // YAML 1.1 quoting: Kubernetes reads a bare yes, no, on or off as true or false, and then rejects the ConfigMap
+    stringify(d, { lineWidth: 0, aliasDuplicateObjects: false, version: '1.1' }).trimEnd()).join('\n---\n') + '\n'
 }
 
 export const commands = (i: Inputs) => [
   `kubectl apply -f ${i.name}.yaml --dry-run=server   # validate against the cluster first`,
   `kubectl apply -f ${i.name}.yaml`,
   `kubectl -n ${i.namespace} rollout status deployment/${i.name}`,
+  ...(i.configMap ? [`kubectl -n ${i.namespace} rollout restart deployment/${i.name}   # after changing only the ConfigMap: pods don't pick it up by themselves`] : []),
   `kubectl -n ${i.namespace} get pods,svc${i.ingress ? ',ingress' : ''}${i.hpa ? ',hpa' : ''} -l app.kubernetes.io/name=${i.name}`,
 ].join('\n')

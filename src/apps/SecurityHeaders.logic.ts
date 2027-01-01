@@ -1,4 +1,15 @@
 /** Security Header & CSP Builder — pure logic. */
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'January 2027'
+export const STANDARDS = ['Content Security Policy Level 3', 'HSTS (RFC 6797)']
+export const SOURCES: Source[] = [
+  { label: 'MDN: Content-Security-Policy', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy' },
+  { label: 'MDN: Permissions-Policy', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy' },
+  { label: 'W3C: Content Security Policy Level 3', url: 'https://www.w3.org/TR/CSP3/' },
+  { label: 'RFC 6797: HSTS', url: 'https://www.rfc-editor.org/rfc/rfc6797' },
+  { label: 'nginx: add_header', url: 'https://nginx.org/en/docs/http/ngx_http_headers_module.html' },
+]
 
 export type HeaderOpts = {
   hsts: boolean; hstsAge: number; hstsSub: boolean; hstsPreload: boolean
@@ -13,7 +24,7 @@ export type HeaderOpts = {
   coop: boolean; corp: 'off' | 'same-origin' | 'same-site'; coep: boolean
 }
 
-export const PERMISSION_FEATURES = ['camera', 'microphone', 'geolocation', 'payment', 'usb', 'serial', 'bluetooth', 'browsing-topics', 'interest-cohort', 'display-capture', 'fullscreen']
+export const PERMISSION_FEATURES = ['camera', 'microphone', 'geolocation', 'payment', 'usb', 'serial', 'bluetooth', 'browsing-topics', 'display-capture', 'fullscreen']
 export const REFERRER = ['strict-origin-when-cross-origin', 'no-referrer', 'same-origin', 'strict-origin', 'no-referrer-when-downgrade']
 
 const hosts = (s: string) => s.split(/[\s,]+/).map((x) => x.trim()).filter(Boolean).map((x) => (/^(self|none|unsafe-|data:|blob:|https:|wss:|'|\*)/.test(x) ? (/^(self|none)$/.test(x) ? `'${x}'` : x) : x))
@@ -21,7 +32,9 @@ const hosts = (s: string) => s.split(/[\s,]+/).map((x) => x.trim()).filter(Boole
 export function buildCsp(o: HeaderOpts): string {
   const d: string[] = ["default-src 'self'"]
   const src = (name: string, list: string, extra: string[] = []) => {
-    const items = [...new Set(["'self'", ...extra, ...hosts(list)])]
+    const own = hosts(list)
+    // 'none' only works alone: beside anything else, browsers ignore it
+    const items = own.includes("'none'") && own.length === 1 && !extra.length ? own : [...new Set(["'self'", ...extra, ...own.filter((x) => x !== "'none'")])]
     d.push(`${name} ${items.join(' ')}`)
   }
   src('script-src', o.scriptSrc, [...(o.unsafeInlineScripts ? ["'unsafe-inline'"] : []), ...(o.unsafeEval ? ["'unsafe-eval'"] : [])])
@@ -32,7 +45,8 @@ export function buildCsp(o: HeaderOpts): string {
   if (o.frameSrc.trim()) src('frame-src', o.frameSrc)
   d.push("object-src 'none'", "base-uri 'self'", "form-action 'self'")
   d.push(`frame-ancestors ${o.frameAncestors === 'none' ? "'none'" : o.frameAncestors === 'self' ? "'self'" : ["'self'", ...hosts(o.frameAncestorsList)].join(' ')}`)
-  if (o.upgrade) d.push('upgrade-insecure-requests')
+  // browsers ignore this one in a report-only policy, and log an error for it
+  if (o.upgrade && !o.cspReportOnly) d.push('upgrade-insecure-requests')
   if (o.reportUri.trim()) d.push(`report-uri ${o.reportUri.trim()}`)
   return d.join('; ')
 }
@@ -83,7 +97,7 @@ export const SERVERS: { key: Server; label: string; file: string }[] = [
 export function render(server: Server, headers: [string, string][]): string {
   switch (server) {
     case 'nginx':
-      return `# Inside your server { } block. "always" also adds them to error responses.\n${headers.map(([k, v]) => `add_header ${k} "${dq(v)}" always;`).join('\n')}`
+      return `# Inside your server { } block. "always" also adds them to error responses.\n# A location with its own add_header ignores all of these: repeat them there.\n${headers.map(([k, v]) => `add_header ${k} "${dq(v)}" always;`).join('\n')}`
     case 'apache':
       return `<IfModule mod_headers.c>\n${headers.map(([k, v]) => `  Header always set ${k} "${dq(v)}"`).join('\n')}\n</IfModule>`
     case 'caddy':
