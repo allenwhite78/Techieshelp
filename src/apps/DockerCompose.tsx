@@ -1,8 +1,8 @@
 'use client'
 import { useState } from 'react'
-import { Field, OutputBox, ToolBar, type ToolProps } from './kit'
+import { Field, OutputBox, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { PRESETS, SAMPLE, check, emptyService, envVars, generate, type Service } from './DockerCompose.logic'
+import { LAST_CHECKED, PRESETS, SAMPLE, SOURCES, check, emptyService, envVars, generate, type Service } from './DockerCompose.logic'
 
 const TOOL = 'docker-compose-builder'
 type Draft = { project: string; services: Service[] }
@@ -73,7 +73,7 @@ export default function DockerCompose(_: ToolProps) {
       <OutputBox tool={TOOL} label="docker-compose.yml" value={yaml} placeholder={errors.length ? 'Fix the problems above to generate the file.' : 'Add a service to start.'} filename="docker-compose.yml" mime="text/yaml" minRows={14} />
       {vars.length > 0 && <OutputBox tool={TOOL} label=".env (fill in, don’t commit)" value={vars.map((v) => `${v}=`).join('\n')} filename=".env.example" minRows={3} />}
       <OutputBox tool={TOOL} label="Commands" value={['docker compose config        # validate and show the merged file', 'docker compose up -d', 'docker compose ps', 'docker compose logs -f'].join('\n')} filename="commands.txt" minRows={4} />
-      <p className="note">Follows the current Compose Specification (Docker Compose v2): there’s no version line, and depends_on waits for health checks. Your services stay in this browser only.</p>
+      <p className="note">Follows the current Compose Specification (Docker Compose v2 or later): there’s no version line, and depends_on waits for health checks. Your services stay in this browser only. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

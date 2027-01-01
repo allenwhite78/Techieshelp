@@ -1,6 +1,6 @@
 'use client'
-import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { PERMISSION_FEATURES, REFERRER, SAMPLE, SERVERS, buildHeaders, render, type HeaderOpts, type Server } from './SecurityHeaders.logic'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { LAST_CHECKED, PERMISSION_FEATURES, REFERRER, SAMPLE, SERVERS, SOURCES, buildHeaders, render, type HeaderOpts, type Server } from './SecurityHeaders.logic'
 
 const TOOL = 'security-headers'
 const STRICT = { ...SAMPLE, scriptSrc: '', styleSrc: '', imgSrc: 'data:', fontSrc: '', connectSrc: '', unsafeInlineStyles: false, cspReportOnly: false }
@@ -89,7 +89,7 @@ export default function SecurityHeaders({ query }: ToolProps) {
           </div>
         </div>
       </div>
-      <p className="note">Roll out in stages: start CSP in report-only mode, fix what it reports, then enforce. Test with your browser’s developer tools (Console and Network tabs).</p>
+      <p className="note">Roll out in stages: start CSP in report-only mode, fix what it reports, then enforce. Test with your browser’s developer tools (Console and Network tabs). Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

@@ -1026,7 +1026,7 @@ export const MCP_TOOLS: McpTool[] = [
     name: 'generate_dockerfile',
     slug: 'dockerfile-generator',
     title: 'Dockerfile generator and linter',
-    description: `Writes a multi-stage, non-root Dockerfile with a healthcheck for ${Object.keys(DockerfileGen.VERSIONS).join(', ')} (and a .dockerignore), or lints an existing Dockerfile (latest tags, root user, secrets in ENV, ADD vs COPY, apt caches and more).`,
+    description: `Writes a multi-stage, non-root Dockerfile (with a health check where the image can run one) for ${Object.keys(DockerfileGen.VERSIONS).join(', ')} (and a .dockerignore), or lints an existing Dockerfile (latest tags, root user, secrets in ENV, ADD vs COPY, apt caches and more).`,
     input: {
       lint: z.string().max(100_000).optional().describe('An existing Dockerfile to lint instead of generating one'),
       ...optionsFrom(DockerfileGen.DEFAULTS, { stack: Object.keys(DockerfileGen.VERSIONS) }, { version: 'Runtime version; defaults per stack', entry: 'Entry point, e.g. dist/server.js or app:app' }),

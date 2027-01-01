@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
-import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, check, commands, generate, type Inputs } from './K8sYaml.logic'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { DEFAULTS, LAST_CHECKED, SOURCES, check, commands, generate, type Inputs } from './K8sYaml.logic'
 
 const TOOL = 'kubernetes-yaml-generator'
 const SAMPLE_ENV = 'LOG_LEVEL=info\nASPNETCORE_URLS=http://+:8080'
@@ -90,7 +90,7 @@ export default function K8sYaml({ query }: ToolProps) {
       {issues.filter((x) => x.level === 'warn').map((w) => <p key={w.msg} className="muted">⚠ {w.msg}</p>)}
       <OutputBox tool={TOOL} label="Kubernetes manifests" value={yaml} placeholder={errors.length ? 'Fix the highlighted fields to generate the YAML.' : undefined} filename={`${s.name || 'app'}.yaml`} mime="text/yaml" minRows={16} />
       <OutputBox tool={TOOL} label="Apply" value={errors.length ? '' : commands(i)} filename="apply.sh" minRows={4} />
-      <p className="note">Uses stable APIs (apps/v1, networking.k8s.io/v1, autoscaling/v2, policy/v1). The hardened settings need an image that runs as a non-root user and only writes to /tmp; adjust runAsUser if your image uses a different UID. Generated in your browser.</p>
+      <p className="note">Uses stable APIs (apps/v1, networking.k8s.io/v1, autoscaling/v2, policy/v1). The hardened settings need an image that runs as a non-root user and only writes to /tmp; adjust runAsUser if your image uses a different UID. Generated in your browser. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

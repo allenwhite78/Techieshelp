@@ -16,7 +16,7 @@ describe('Dockerfile generator', () => {
     expect(d).toContain('USER node')
     expect(d).toContain('HEALTHCHECK')
     expect(d).toContain('CMD ["node", "dist/server.js"]')
-    expect(generate({ ...DEFAULTS, distroless: true })).toContain('gcr.io/distroless/nodejs22-debian12:nonroot')
+    expect(generate({ ...DEFAULTS, distroless: true })).toContain('gcr.io/distroless/nodejs24-debian13:nonroot')
   })
 })
 
@@ -31,5 +31,13 @@ describe('Dockerfile linter', () => {
   })
   it('copes with empty input', () => {
     expect(rules('')).toContain('DL-FROM')
+  })
+
+  it('does not name a user distroless lacks, or a health check .NET cannot run', () => {
+    expect(generate({ ...DEFAULTS, distroless: true })).not.toContain('node:node')
+    expect(generate({ ...DEFAULTS, stack: 'dotnet', version: '10.0', entry: 'MyApp.dll' })).not.toMatch(/^HEALTHCHECK/m)
+  })
+  it('skips comments inside a continued RUN', () => {
+    expect(lint('FROM alpine:3.20\nRUN echo a && \\\n  # sudo is not used\n  echo b').some((f) => /sudo/i.test(f.msg))).toBe(false)
   })
 })

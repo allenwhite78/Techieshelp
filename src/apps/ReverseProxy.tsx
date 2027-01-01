@@ -1,7 +1,7 @@
 'use client'
-import { Check, Field, OutputBox, Segmented, ToolBar, type ToolProps } from './kit'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, type ToolProps } from './kit'
 import { useLocalDraft } from './kit/local'
-import { DEFAULTS, FILES, check, commands, generate, type Inputs, type Server } from './ReverseProxy.logic'
+import { DEFAULTS, FILES, LAST_CHECKED, SOURCES, check, commands, generate, type Inputs, type Server } from './ReverseProxy.logic'
 
 const TOOL = 'reverse-proxy-generator'
 const SERVERS: { value: Server; label: string }[] = [
@@ -31,7 +31,7 @@ export default function ReverseProxy(_: ToolProps) {
         {txt('upstream', 'Backend (upstream)', 'Where the app listens, e.g. http://127.0.0.1:3000')}
         {txt('path', 'Path', '/ for the whole site, or /grafana to proxy only that path')}
         {i.server === 'traefik' ? txt('service', 'Compose service name') : txt('allow', 'Only allow (optional)', 'IPs or CIDRs, e.g. 10.0.0.0/8. Blank = everyone')}
-        {num('maxBodyMB', 'Upload limit (MB)', 'Nginx defaults to 1 MB, which breaks most uploads')}
+        {num('maxBodyMB', 'Upload limit (MB)', 'Nginx defaults to 1 MB, which breaks most uploads. 0 means no limit')}
         {num('timeoutSec', 'Backend timeout (seconds)', 'Raise for long reports or exports')}
       </div>
       <div className="tool-grid">
@@ -48,7 +48,7 @@ export default function ReverseProxy(_: ToolProps) {
       {i.server === 'traefik' && i.allow && <p className="note">IP allow list: {i.allow}</p>}
       <OutputBox tool={TOOL} label={FILES[i.server]} value={issues.length ? '' : generate(i)} placeholder="Fix the highlighted fields to generate the config" filename={FILES[i.server]} minRows={16} />
       <OutputBox tool={TOOL} label="Install and test" value={issues.length ? '' : commands(i)} minRows={3} />
-      <p className="note">The backend sees requests coming from the proxy, so configure the app to trust X-Forwarded-For and X-Forwarded-Proto from the proxy’s address only (for example, ASP.NET ForwardedHeaders, Express “trust proxy”, Django SECURE_PROXY_SSL_HEADER). Kept in this browser only.</p>
+      <p className="note">The backend sees requests coming from the proxy, so configure the app to trust X-Forwarded-For and X-Forwarded-Proto from the proxy’s address only (for example, ASP.NET ForwardedHeaders, Express “trust proxy”, Django SECURE_PROXY_SSL_HEADER). Kept in this browser only. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /></p>
     </div>
   )
 }

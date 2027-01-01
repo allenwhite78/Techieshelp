@@ -35,4 +35,34 @@ describe('reverse proxy generator', () => {
     expect(check({ ...DEFAULTS, allow: '10.0.0.0/8; rm -rf' }).map((x) => x.field)).toEqual(['allow'])
     expect(check(DEFAULTS)).toEqual([])
   })
+
+  it('gets the certificate before enabling the site', () => {
+    const c = commands({ ...DEFAULTS, server: 'nginx', tls: true })
+    expect(c.indexOf('certbot')).toBeLessThan(c.indexOf('sites-enabled'))
+  })
+  it('puts the IIS XML declaration first and names the locked sections', () => {
+    const c = generate({ ...DEFAULTS, server: 'iis', websockets: true, allow: '10.0.0.0/8' })
+    expect(c.startsWith('<?xml')).toBe(true)
+    expect(c).toContain('system.webServer/security/ipSecurity')
+  })
+  it('enforces the Apache upload limit on proxied requests, and 0 means no limit', () => {
+    expect(generate({ ...DEFAULTS, server: 'apache', maxBodyMB: 50 })).toContain('-gt 52428800')
+    expect(generate({ ...DEFAULTS, server: 'apache', maxBodyMB: 0 })).not.toContain('Content-Length')
+    expect(generate({ ...DEFAULTS, server: 'haproxy', maxBodyMB: 0 })).not.toContain('req.body_size')
+  })
+  it('limits the HAProxy allow list to this site', () => {
+    expect(generate({ ...DEFAULTS, server: 'haproxy', allow: '10.0.0.0/8' })).toContain('deny if host_app !allowed')
+  })
+  it('handles wildcard domains', () => {
+    const w = { ...DEFAULTS, domain: '*.example.com', tls: true }
+    expect(generate({ ...w, server: 'traefik' })).toContain('HostRegexp(')
+    expect(generate({ ...w, server: 'haproxy' })).toContain('hdr_end(host) -i .example.com')
+    expect(generate({ ...w, server: 'apache' })).toContain('ServerAlias *.example.com')
+    expect(generate({ ...w, server: 'nginx' })).toContain('/live/example.com/')
+  })
+  it('rejects addresses that are not real', () => {
+    expect(check({ ...DEFAULTS, allow: '10.0.0.999' }).length).toBeGreaterThan(0)
+    expect(check({ ...DEFAULTS, allow: '10.0.0.0/33' }).length).toBeGreaterThan(0)
+    expect(check({ ...DEFAULTS, allow: '10.0.0.0/8, 2001:db8::/32' })).toEqual([])
+  })
 })

@@ -3,6 +3,17 @@
  * (no top-level `version:`, which Compose now ignores and warns about).
  */
 import { stringify } from 'yaml'
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'January 2027'
+export const STANDARDS = ['Compose Specification']
+export const SOURCES: Source[] = [
+  { label: 'Compose file reference', url: 'https://docs.docker.com/reference/compose-file/' },
+  { label: 'Compose: interpolation', url: 'https://docs.docker.com/reference/compose-file/interpolation/' },
+  { label: 'postgres image', url: 'https://hub.docker.com/_/postgres' },
+  { label: 'mysql image', url: 'https://hub.docker.com/_/mysql' },
+  { label: 'rabbitmq image', url: 'https://hub.docker.com/_/rabbitmq' },
+]
 
 export type Service = {
   name: string
@@ -23,14 +34,14 @@ export type Service = {
 export const emptyService = (name = 'app'): Service => ({ name, image: '', build: '', ports: '', env: '', envFile: '', volumes: '', dependsOn: '', restart: 'unless-stopped', healthcheck: '', command: '', networks: '', memLimit: '' })
 
 export const PRESETS: Record<string, { label: string; service: Partial<Service> }> = {
-  postgres: { label: 'PostgreSQL', service: { name: 'db', image: 'postgres:17', env: 'POSTGRES_USER=app\nPOSTGRES_DB=app\nPOSTGRES_PASSWORD=${POSTGRES_PASSWORD}', volumes: 'pgdata:/var/lib/postgresql/data', healthcheck: 'pg_isready -U app -d app' } },
-  mysql: { label: 'MySQL', service: { name: 'mysql', image: 'mysql:8.4', env: 'MYSQL_DATABASE=app\nMYSQL_USER=app\nMYSQL_PASSWORD=${MYSQL_PASSWORD}\nMYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}', volumes: 'mysqldata:/var/lib/mysql', healthcheck: 'mysqladmin ping -h localhost' } },
-  redis: { label: 'Redis', service: { name: 'redis', image: 'redis:7-alpine', command: 'redis-server --appendonly yes', volumes: 'redisdata:/data', healthcheck: 'redis-cli ping' } },
+  postgres: { label: 'PostgreSQL', service: { name: 'db', image: 'postgres:17', env: 'POSTGRES_USER=app\nPOSTGRES_DB=app\nPOSTGRES_PASSWORD=${POSTGRES_PASSWORD}', volumes: 'pgdata:/var/lib/postgresql/data', healthcheck: 'pg_isready -h 127.0.0.1 -U app -d app' } },
+  mysql: { label: 'MySQL', service: { name: 'mysql', image: 'mysql:8.4', env: 'MYSQL_DATABASE=app\nMYSQL_USER=app\nMYSQL_PASSWORD=${MYSQL_PASSWORD}\nMYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}', volumes: 'mysqldata:/var/lib/mysql', healthcheck: 'mysqladmin ping -h 127.0.0.1' } },
+  redis: { label: 'Redis', service: { name: 'redis', image: 'redis:8-alpine', command: 'redis-server --appendonly yes', volumes: 'redisdata:/data', healthcheck: 'redis-cli ping' } },
   mongo: { label: 'MongoDB', service: { name: 'mongo', image: 'mongo:8', env: 'MONGO_INITDB_ROOT_USERNAME=root\nMONGO_INITDB_ROOT_PASSWORD=${MONGO_PASSWORD}', volumes: 'mongodata:/data/db' } },
   rabbitmq: { label: 'RabbitMQ', service: { name: 'rabbitmq', image: 'rabbitmq:4-management', ports: '127.0.0.1:15672:15672', volumes: 'rabbitdata:/var/lib/rabbitmq', healthcheck: 'rabbitmq-diagnostics -q ping' } },
-  nginx: { label: 'Nginx', service: { name: 'nginx', image: 'nginx:1.27-alpine', ports: '80:80\n443:443', volumes: './nginx.conf:/etc/nginx/conf.d/default.conf:ro' } },
+  nginx: { label: 'Nginx', service: { name: 'nginx', image: 'nginx:1.30-alpine', ports: '80:80\n443:443', volumes: './nginx.conf:/etc/nginx/conf.d/default.conf:ro' } },
   app: { label: 'Your app (build)', service: { name: 'web', build: '.', ports: '8080:8080', env: 'NODE_ENV=production', envFile: '.env' } },
-  adminer: { label: 'Adminer', service: { name: 'adminer', image: 'adminer:4', ports: '127.0.0.1:8081:8080' } },
+  adminer: { label: 'Adminer', service: { name: 'adminer', image: 'adminer:5', ports: '127.0.0.1:8081:8080' } },
 }
 
 export const SAMPLE: Service[] = [
@@ -44,6 +55,10 @@ const list = (s: string) => (s ?? '').split(/[,\s]+/).map((x) => x.trim()).filte
 const NAME = /^[a-z0-9][a-z0-9_.-]*$/
 /** A volume source that is a path (bind mount) rather than a named volume. */
 const isBind = (src: string) => /^[./~]|^[A-Za-z]:[\\/]|^\$\{/.test(src)
+/** The part before the container path, keeping a Windows drive letter and a ${VAR:-default} whole. */
+const volumeSource = (v: string) => /^(?:[A-Za-z]:[\\/][^:]*|\$\{[^}]*\}[^:]*|[^:]*)/.exec(v)![0]
+/** A lone $NAME: Compose swaps it for a variable before the container sees it. */
+const LONE_DOLLAR = /(?<!\$)(?:\$\$)*\$(?=[A-Za-z_])/
 
 export function parsePort(p: string): { host?: string; container: string; ip?: string } | null {
   const m = /^(?:(\d{1,3}(?:\.\d{1,3}){3}|\[[0-9a-f:]+\]):)?(?:(\d{1,5}(?:-\d{1,5})?):)?(\d{1,5}(?:-\d{1,5})?)(?:\/(tcp|udp))?$/i.exec(p.trim())
@@ -75,6 +90,7 @@ export function check(services: Service[]): Issue[] {
     }
     for (const v of lines(s.env)) if (!/^[A-Za-z_][A-Za-z0-9_]*=/.test(v)) e(`Environment line “${v}” should be KEY=value.`)
     if (lines(s.env).some((v) => /(PASSWORD|SECRET|TOKEN|API_KEY)=(?!\$\{)./i.test(v))) w('A password or key is written in plain text: use ${VARIABLE} and put the value in a .env file that isn’t committed.')
+    for (const [what, text] of [['environment', s.env], ['command', s.command], ['health check', s.healthcheck]] as const) if (LONE_DOLLAR.test(text)) w(`The ${what} has a $ that Compose will read as a variable. Write $$ for a real dollar sign, or ${'$'}{NAME} if you mean a variable.`)
     for (const v of lines(s.volumes)) if (!/^[^:]+:[^:]+(:(ro|rw|z|Z|ro,z|ro,Z))?$/.test(v) && !/^[A-Za-z]:\\[^:]*:[^:]+/.test(v)) e(`Volume “${v}” should be source:/path or source:/path:ro.`)
     for (const d of list(s.dependsOn)) {
       if (!names.includes(d)) e(`Depends on “${d}”, which isn’t a service here.`)
@@ -104,12 +120,14 @@ export function generate(services: Service[], project: string): string {
   for (const s of services) {
     const env = lines(s.env)
     const vols = lines(s.volumes)
-    for (const v of vols) { const src = v.split(':')[0]; if (!isBind(src)) named.add(src) }
+    for (const v of vols) { const src = volumeSource(v); if (!isBind(src)) named.add(src) }
     for (const n of list(s.networks)) nets.add(n)
     const deps = list(s.dependsOn).filter((d) => byName[d])
     ;(doc.services as Record<string, unknown>)[s.name] = {
       ...(s.build.trim() ? { build: s.build.trim() } : { image: s.image.trim() }),
       ...(s.build.trim() && s.image.trim() ? { image: s.image.trim() } : {}),
+      // RabbitMQ names its data folder after the host, so a random name loses the queues when the container is replaced
+      ...(/(^|\/)rabbitmq:/.test(s.image) ? { hostname: s.name } : {}),
       ...(s.restart ? { restart: s.restart } : {}),
       ...(s.command.trim() ? { command: s.command.trim() } : {}),
       ...(lines(s.ports).length ? { ports: lines(s.ports) } : {}),
@@ -124,11 +142,11 @@ export function generate(services: Service[], project: string): string {
   }
   if (named.size) doc.volumes = Object.fromEntries([...named].map((v) => [v, {}]))
   if (nets.size) doc.networks = Object.fromEntries([...nets].map((n) => [n, {}]))
-  return stringify(doc, { lineWidth: 0, aliasDuplicateObjects: false })
+  return stringify(doc, { lineWidth: 0, aliasDuplicateObjects: false, version: '1.1' })
 }
 
 /** Variables referenced as ${NAME} that belong in a .env file. */
 export function envVars(services: Service[]): string[] {
-  const all = services.flatMap((s) => [...`${s.env}\n${s.volumes}\n${s.ports}\n${s.command}`.matchAll(/\$\{([A-Za-z_][A-Za-z0-9_]*)(?:[:?-][^}]*)?\}/g)].map((m) => m[1]))
+  const all = services.flatMap((s) => [...`${s.env}\n${s.volumes}\n${s.ports}\n${s.command}\n${s.healthcheck}`.matchAll(/\$\{([A-Za-z_][A-Za-z0-9_]*)(?:[:?-][^}]*)?\}/g)].map((m) => m[1]))
   return [...new Set(all)]
 }

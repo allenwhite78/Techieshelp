@@ -45,4 +45,9 @@ describe('Kubernetes YAML generator', () => {
   it('parses env lines', () => {
     expect(parseEnv('# c\nA=1\nB = two words\nbad line\n1X=2')).toEqual({ vars: [['A', '1'], ['B', 'two words']], bad: ['bad line', '1X=2'] })
   })
+
+  it('quotes yes in a ConfigMap and warns about the retired ingress controller', () => {
+    expect(generate(DEFAULTS, 'FLAG=yes')).toContain('FLAG: "yes"')
+    expect(check({ ...DEFAULTS, ingress: true, ingressClass: 'nginx' }, '').some((x) => x.msg.includes('retired'))).toBe(true)
+  })
 })

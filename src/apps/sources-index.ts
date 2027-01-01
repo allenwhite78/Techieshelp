@@ -67,6 +67,12 @@ import { LAST_CHECKED as TimestampChecked, SOURCES as TimestampSources } from '.
 import { LAST_CHECKED as LogrotateChecked, SOURCES as LogrotateSources } from './Logrotate.logic'
 import { LAST_CHECKED as FstabChecked, SOURCES as FstabSources } from './Fstab.logic'
 import { LAST_CHECKED as SshConfigChecked, SOURCES as SshConfigSources } from './SshConfig.logic'
+import { LAST_CHECKED as ReverseProxyChecked, SOURCES as ReverseProxySources } from './ReverseProxy.logic'
+import { LAST_CHECKED as TlsConfigChecked, SOURCES as TlsConfigSources } from './TlsConfig.logic'
+import { LAST_CHECKED as SecurityHeadersChecked, SOURCES as SecurityHeadersSources } from './SecurityHeaders.logic'
+import { LAST_CHECKED as DockerfileChecked, SOURCES as DockerfileSources } from './Dockerfile.logic'
+import { LAST_CHECKED as DockerComposeChecked, SOURCES as DockerComposeSources } from './DockerCompose.logic'
+import { LAST_CHECKED as K8sYamlChecked, SOURCES as K8sYamlSources } from './K8sYaml.logic'
 import { LAST_CHECKED as SudoersChecked, SOURCES as SudoersSources } from './Sudoers.logic'
 import { LAST_CHECKED as SystemdChecked, SOURCES as SystemdSources } from './Systemd.logic'
 import { LAST_CHECKED as ReverseDnsChecked, SOURCES as ReverseDnsSources } from './ReverseDns.logic'
@@ -78,6 +84,12 @@ export const TOOL_SOURCES: Record<string, ToolSources> = {
   'logrotate-generator': { lastChecked: LogrotateChecked, sources: LogrotateSources },
   'fstab-mount-builder': { lastChecked: FstabChecked, sources: FstabSources },
   'ssh-config-builder': { lastChecked: SshConfigChecked, sources: SshConfigSources },
+  'reverse-proxy-generator': { lastChecked: ReverseProxyChecked, sources: ReverseProxySources },
+  'tls-config-generator': { lastChecked: TlsConfigChecked, sources: TlsConfigSources },
+  'security-headers': { lastChecked: SecurityHeadersChecked, sources: SecurityHeadersSources },
+  'dockerfile-generator': { lastChecked: DockerfileChecked, sources: DockerfileSources },
+  'docker-compose-builder': { lastChecked: DockerComposeChecked, sources: DockerComposeSources },
+  'kubernetes-yaml-generator': { lastChecked: K8sYamlChecked, sources: K8sYamlSources },
   'sudoers-builder': { lastChecked: SudoersChecked, sources: SudoersSources },
   'systemd-generator': { lastChecked: SystemdChecked, sources: SystemdSources },
   'reverse-dns-checker': { lastChecked: ReverseDnsChecked, sources: ReverseDnsSources },

@@ -1,11 +1,23 @@
 /** Multi-stage Dockerfiles for common stacks, and a best-practice linter for pasted Dockerfiles. Pure functions. */
+import type { Source } from './kit/sources'
+
+export const LAST_CHECKED = 'January 2027'
+export const STANDARDS = ['Dockerfile syntax 1']
+export const SOURCES: Source[] = [
+  { label: 'Docker: Dockerfile reference', url: 'https://docs.docker.com/reference/dockerfile/' },
+  { label: 'Docker: building best practices', url: 'https://docs.docker.com/build/building/best-practices/' },
+  { label: 'Distroless images', url: 'https://github.com/GoogleContainerTools/distroless' },
+  { label: '.NET 10 images use Ubuntu', url: 'https://learn.microsoft.com/dotnet/core/compatibility/containers/10.0/default-images-use-ubuntu' },
+  { label: 'Docker official images: tags', url: 'https://github.com/docker-library/official-images' },
+  { label: 'hadolint rules', url: 'https://github.com/hadolint/hadolint' },
+]
 
 export type Stack = 'node' | 'python' | 'dotnet' | 'go' | 'java' | 'static'
 export type Inputs = { stack: Stack; version: string; port: number; entry: string; healthPath: string; distroless: boolean }
 
-export const VERSIONS: Record<Stack, string> = { node: '22', python: '3.12', dotnet: '8.0', go: '1.23', java: '21', static: '1.27' }
+export const VERSIONS: Record<Stack, string> = { node: '24', python: '3.14', dotnet: '10.0', go: '1.27', java: '25', static: '1.30' }
 export const ENTRIES: Record<Stack, string> = { node: 'dist/server.js', python: 'app:app', dotnet: 'MyApp.dll', go: './cmd/server', java: 'app.jar', static: 'dist' }
-export const DEFAULTS: Inputs = { stack: 'node', version: '22', port: 3000, entry: ENTRIES.node, healthPath: '/healthz', distroless: false }
+export const DEFAULTS: Inputs = { stack: 'node', version: VERSIONS.node, port: 3000, entry: ENTRIES.node, healthPath: '/healthz', distroless: false }
 
 const hc = (i: Inputs, cmd: string) => (i.healthPath ? [`HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \\`, `  CMD ${cmd}`] : [])
 
@@ -16,23 +28,24 @@ export function generate(i: Inputs): string {
     case 'node':
       return [
         '# syntax=docker/dockerfile:1',
-        `FROM node:${v}-bookworm-slim AS deps`,
+        `FROM node:${v}-slim AS deps`,
         'WORKDIR /app',
         'COPY package.json package-lock.json ./',
         'RUN --mount=type=cache,target=/root/.npm npm ci',
         '',
-        `FROM node:${v}-bookworm-slim AS build`,
+        `FROM node:${v}-slim AS build`,
         'WORKDIR /app',
         'COPY --from=deps /app/node_modules ./node_modules',
         'COPY . .',
         'RUN npm run build && npm prune --omit=dev',
         '',
-        i.distroless ? `FROM gcr.io/distroless/nodejs${v}-debian12:nonroot` : `FROM node:${v}-bookworm-slim`,
+        i.distroless ? `FROM gcr.io/distroless/nodejs${v}-debian13:nonroot` : `FROM node:${v}-slim`,
         'WORKDIR /app',
         'ENV NODE_ENV=production',
-        'COPY --from=build --chown=node:node /app/node_modules ./node_modules',
-        `COPY --from=build --chown=node:node /app/${i.entry.split('/')[0]} ./${i.entry.split('/')[0]}`,
-        'COPY --from=build --chown=node:node /app/package.json ./',
+        // distroless has no "node" user, so a named owner fails the build
+        `COPY --from=build --chown=${i.distroless ? '65532:65532' : 'node:node'} /app/node_modules ./node_modules`,
+        `COPY --from=build --chown=${i.distroless ? '65532:65532' : 'node:node'} /app/${i.entry.split('/')[0]} ./${i.entry.split('/')[0]}`,
+        `COPY --from=build --chown=${i.distroless ? '65532:65532' : 'node:node'} /app/package.json ./`,
         ...(i.distroless ? [] : ['USER node']),
         `EXPOSE ${p}`,
         ...(i.distroless ? [] : hc(i, `node -e "fetch('http://localhost:${p}${i.healthPath}').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"`)),
@@ -76,9 +89,9 @@ export function generate(i: Inputs): string {
         `ENV ASPNETCORE_HTTP_PORTS=${p}`,
         'USER $APP_UID',
         `EXPOSE ${p}`,
-        ...(i.distroless ? [] : hc(i, `curl --fail http://localhost:${p}${i.healthPath} || exit 1`)),
         `ENTRYPOINT ["dotnet", "${i.entry}"]`,
-        ...(i.distroless ? [] : ['# The aspnet image has no curl: install it, or use a small health-check binary instead of HEALTHCHECK']),
+        '# No HEALTHCHECK: this image has no curl or wget, so one that used them would always report unhealthy.',
+        '# Check the app from outside (Kubernetes probes, a load balancer), or add a small health-check program.',
       ].join('\n')
     case 'go':
       return [
@@ -90,7 +103,7 @@ export function generate(i: Inputs): string {
         'COPY . .',
         `RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/app ${i.entry}`,
         '',
-        'FROM gcr.io/distroless/static-debian12:nonroot',
+        'FROM gcr.io/distroless/static-debian13:nonroot',
         'COPY --from=build /out/app /app',
         `EXPOSE ${p}`,
         'USER nonroot:nonroot',
@@ -121,7 +134,7 @@ export function generate(i: Inputs): string {
     case 'static':
       return [
         '# syntax=docker/dockerfile:1',
-        'FROM node:22-bookworm-slim AS build',
+        `FROM node:${VERSIONS.node}-slim AS build`,
         'WORKDIR /app',
         'COPY package.json package-lock.json ./',
         'RUN npm ci',
@@ -151,7 +164,7 @@ export function lint(text: string): Finding[] {
   text.split('\n').forEach((raw, k) => {
     const l = raw.replace(/\r$/, '')
     if (!buf) start = k + 1
-    if (/^\s*#/.test(l) && !buf) return
+    if (/^\s*#/.test(l)) return // Docker drops comment lines, even in the middle of a continued instruction
     buf += (buf ? ' ' : '') + l.replace(/\\\s*$/, '').trim()
     if (!/\\\s*$/.test(l)) { if (buf.trim()) lines.push({ n: start, s: buf.trim() }); buf = '' }
   })
@@ -169,7 +182,7 @@ export function lint(text: string): Finding[] {
     else if (/:latest$/.test(img)) add(f.n, 'warn', 'DL3007', `${img} uses :latest. Pin a version (and ideally a digest).`)
   }
   const final = froms.length ? ins.slice(ins.indexOf(froms[froms.length - 1])) : ins
-  const finalImg = froms.length ? froms[froms.length - 1].args.split(/\s+/)[0] : ''
+  const finalImg = froms.length ? froms[froms.length - 1].args.replace(/--platform=\S+\s*/, '').split(/\s+/)[0] : ''
   const userLines = final.filter((x) => x.op === 'USER')
   const lastUser = userLines.length ? userLines[userLines.length - 1].args.trim() : ''
   if (!/nonroot|distroless|chiseled|unprivileged/i.test(finalImg) && (!lastUser || /^(root|0)(:|$)/.test(lastUser))) add(froms.length ? froms[froms.length - 1].n : 1, 'warn', 'USER', 'The final image runs as root. Create a user and add USER before CMD.')
@@ -184,9 +197,9 @@ export function lint(text: string): Finding[] {
     if (x.op === 'RUN') {
       if (/apt-get\s+install/.test(a) && !/--no-install-recommends/.test(a)) add(x.n, 'info', 'DL3015', 'Add --no-install-recommends to apt-get install to keep the image small.')
       if (/apt-get\s+install/.test(a) && !/rm -rf \/var\/lib\/apt\/lists/.test(a)) add(x.n, 'info', 'DL3009', 'Remove the apt lists in the same RUN: && rm -rf /var/lib/apt/lists/*')
-      if (/apt-get\s+install/.test(a) && !/apt-get\s+update/.test(a)) add(x.n, 'warn', 'DL3005', 'apt-get install without apt-get update in the same RUN uses a stale cached index.')
+      if (/apt-get\s+install/.test(a) && !/apt-get\s+update/.test(a)) add(x.n, 'warn', 'APT-UPDATE', 'apt-get install without apt-get update in the same RUN uses a stale cached index.')
       if (/apt-get\s+upgrade|apt\s+upgrade|dist-upgrade/.test(a)) add(x.n, 'info', 'UPGRADE', 'Upgrading packages in the image makes builds unrepeatable. Use a newer base image instead.')
-      if (/apk\s+add/.test(a) && !/--no-cache/.test(a)) add(x.n, 'info', 'DL3018', 'Use apk add --no-cache.')
+      if (/apk\s+add/.test(a) && !/--no-cache/.test(a)) add(x.n, 'info', 'DL3019', 'Use apk add --no-cache.')
       if (/pip\s+install/.test(a) && !/--no-cache-dir|--mount=type=cache/.test(a)) add(x.n, 'info', 'DL3042', 'Use pip install --no-cache-dir (or a cache mount).')
       if (/\bsudo\b/.test(a)) add(x.n, 'warn', 'DL3004', 'Don’t use sudo in a Dockerfile; switch USER instead.')
       if (/curl[^|]*\|\s*(ba)?sh|wget[^|]*\|\s*(ba)?sh/.test(a)) add(x.n, 'warn', 'PIPE-SH', 'Piping a download into a shell runs unverified code. Download, check the checksum, then run.')

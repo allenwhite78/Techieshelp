@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
-import { Check, Field, OutputBox, Segmented, ToolBar, useUrlState, type ToolProps } from './kit'
-import { DEFAULTS, LEVELS, generate, testCommands, type Inputs, type Level, type Server } from './TlsConfig.logic'
+import { Check, Field, OutputBox, Segmented, SourceLinks, ToolBar, useUrlState, type ToolProps } from './kit'
+import { DEFAULTS, LAST_CHECKED, LEVELS, SOURCES, generate, testCommands, type Inputs, type Level, type Server } from './TlsConfig.logic'
 
 const TOOL = 'tls-config-generator'
 const SERVERS: { value: Server; label: string }[] = [
@@ -46,10 +46,10 @@ export default function TlsConfig({ query }: ToolProps) {
         <dt>Oldest clients supported</dt><dd>{L.clients}</dd>
         <dt>Certificate key</dt><dd className="mono">{L.certKey}</dd>
       </dl>
-      {level === 'old' && <p className="alert danger">“Old” enables TLS 1.0, TLS 1.1 and 3DES, which PCI DSS and most security baselines prohibit. Use it only on a separate endpoint for clients that can’t be upgraded.</p>}
+      {level === 'old' && <p className="alert danger">The guidelines removed this profile in version 6.0. “Old” enables TLS 1.0, TLS 1.1 and 3DES, which PCI DSS and most security baselines prohibit. Use it only on a separate endpoint for clients that can’t be upgraded.</p>}
       <OutputBox tool={TOOL} label={`${SERVERS.find((x) => x.value === server)!.label} configuration`} value={domainErr ? '' : generate(i)} filename={`tls-${server}.${EXT[server]}`} minRows={14} />
       <OutputBox tool={TOOL} label="Test it" value={domainErr ? '' : testCommands(i)} filename="tls-test.sh" minRows={5} />
-      <p className="note">Based on Mozilla’s Server Side TLS guidelines v5.7 (last checked Dec 2026). TLS 1.3 cipher suites are fixed and secure by default, so modern profiles don’t list them. After changing settings, test with an external scanner such as SSL Labs.</p>
+      <p className="note">Modern and intermediate follow the Server Side TLS guidelines 6.0, which began at Mozilla. Last checked {LAST_CHECKED}.<SourceLinks sources={SOURCES} /> TLS 1.3 cipher suites are fixed and secure by default, so modern profiles don’t list them. After changing settings, test with an external scanner such as SSL Labs.</p>
     </div>
   )
 }
